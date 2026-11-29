@@ -57,7 +57,14 @@
                 "initialPersonalRelationship_isA":false
             }
         ],
-        "initialInventory": [],
+        "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_jp_gu_floral_longdress" },
+      { "ID": "clothing_jp_gu_cardigan" },
+      { "ID": "clothing_jp_gu_ballet_flats" }
+    ],
         "_comment_defaultHairstyle": "Brown hair in an updo bun (source docs + portrait).",
         "defaultHairstyle": {
             "hairstyleID": "hairstyle_bun",

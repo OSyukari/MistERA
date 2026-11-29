@@ -1183,7 +1183,11 @@
       },
       {
         "ID": "clothing_skin_socks"
-      }
+      },
+      { "ID": "clothing_jp_gu_chiffon_blouse" },
+      { "ID": "clothing_jp_gu_highwaist_skirt" },
+      { "ID": "clothing_jp_gu_cardigan" },
+      { "ID": "clothing_jp_gu_ballet_flats" }
     ],
     "_comment_defaultHairstyle": "Chestnut-brown hair tied up, with long face-framing locks (portrait + character card).",
     "defaultHairstyle": {

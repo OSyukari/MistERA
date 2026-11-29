@@ -15,9 +15,9 @@
                 "membertype_jp_mall_salon_assistant"
             ],
             "joinableMemberTypes": [],
-            "_comment_fallbackWorkers": "Only the stylist gets a fallback worker. Neither post has a workCommand or a service COM yet (pure standby presence), so stylist/assistant are mechanically interchangeable - the assistant is left open for a real NPC/the player, with no fallback worker behind it.",
+            "_comment_fallbackWorkers": "WIP store: fallback disabled (maxFallback 0) and no self-checkout.",
             "fallbackWorkers":[
-                {"memberTypeID":"membertype_jp_mall_salon_stylist","headcount":1,"maxFallback":1,"templateID":"jp_store_clerk"}
+                {"memberTypeID":"membertype_jp_mall_salon_stylist","headcount":1,"maxFallback":0,"templateID":"jp_store_clerk"}
             ],
                 "activeHoursStart":10,
                 "activeHoursEnd":19,

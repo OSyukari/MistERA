@@ -77,8 +77,8 @@
                 "dispatch_bath_3": "洗浴单间三",
                 "membertype_neon_kiryu_owner": "桐生组经营人",
                 "membertype_neon_dispatch_reception": "派遣事务所前台",
-                "membertype_neon_dispatch_manager": "派遣事务所经理 18-05",
-                "membertype_neon_dispatch_driver": "司机待岗 18-05",
+                "membertype_neon_dispatch_manager": "经理",
+                "membertype_neon_dispatch_driver": "司机待岗",
                 "membertype_neon_dispatch_worker": "派遣员工待岗（派遣暂未开放）",
                 "neon_dispatch_worker_evening": "派遣员工待岗 18-22",
                 "neon_dispatch_worker_night": "派遣员工待岗 22-05"

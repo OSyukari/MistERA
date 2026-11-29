@@ -28,7 +28,14 @@
       { "baseID": "BocchiRock_Char_Seika_Ijichi", "initialPersonalRelationship": "relationship_colleague" },
       { "baseID": "BocchiRock_Char_Hitori_Gotoh", "initialPersonalRelationship": "relationship_acquaintance" }
     ],
-    "initialInventory": [],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_stocking" },
+      { "ID": "clothing_jp_gu_offshoulder_onepiece" },
+      { "ID": "clothing_inner_choker" },
+      { "ID": "clothing_inner_boots" }
+    ],
     "defaultHairstyle": { "hairstyleID": "hairstyle_straight_long", "slotSelection": { "front": "hair_front_straight_bangs" } },
     "CharacterCard": "<PA_San>\nIdentity: PA-san, 24-year-old sound engineer at STARRY and system engineer. Her real name is withheld; she is secretly the VTuber Alto Otogi.\nHome: Lives alone. Her night-work rhythm stems from chronic oversleeping that caused her to leave high school.\nCharacter: Her goth presentation initially intimidates people, but she is easygoing, kind, and professional at work. She guards her real name and VTuber identity closely. She is insecure about Alto Otogi's modest audience and can become unexpectedly emotional or jealous around its few devoted viewers. She mixes auditions and lives, records Kessoku Band, and backs Seika when STARRY needs someone removed.\nAppearance: Pale skin, long thick black hime-cut hair, green eyes, lip piercing, choker, and goth clothing.\n</PA_San>",
     "Skills": null

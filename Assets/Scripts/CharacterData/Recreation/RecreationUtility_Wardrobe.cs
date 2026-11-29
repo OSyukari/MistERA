@@ -17,7 +17,7 @@ public static partial class RecreationUtility
     public static bool WardrobeAllows(Character_Trainable c, Manageable venue, RecreationActivity activity, int day, MemberType type = null)
     {
         if (c == null) return false;
-        if (c.Wardrobe == null) return activity?.wardrobeRequirements == null && activity?.outfit == null
+        if (c.Wardrobe == null) return activity?.wardrobeRequirements == null && activity?.HasOutfitDefinition != true
             && (activity == null || (type ?? venue?.GetMemberType(c))?.wardrobeRequirements == null);
         return c.Wardrobe.TryActivityOutfit(venue, activity, type ?? venue?.GetMemberType(c), day, out _, out _);
     }

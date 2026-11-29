@@ -457,21 +457,58 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
     }
 
 
-    public bool isMealHourAt(int hour)
+    public virtual bool isMealHourAt(int hour)
     {
         return this.mealHours.Contains(hour);
     }
 
     /// <summary>
-    /// This faction has a meal spot c could eat at: a "food_meal" command posted in its rooms (what TryFindMealNode
-    /// searches - com_furniture_getmeal, one GenerateAP command making one ActionPackage_ItemConsume per meal item in
-    /// stock) in a room c may enter (Room_Instance.CanBeAccessedBy), with any meal package for c that validates. The
-    /// packages are checked ahead of time (ActionPackage.ignoreActorRoom - c need not be there) against the current state
-    /// (stock, seats, c's stats); the meal hour itself is not checked here (ActionPackage.ignoreMealHour).
+    /// All distinct Manageable factions sharing this faction's physical host floor (the host itself plus every
+    /// subfaction owning a room on it via subfactionOwnerOverwrite, e.g. mall tenants sharing floor_jp_shopping_street).
+    /// </summary>
+    public List<Manageable> GetSharedFloorFactions()
+    {
+        var result = new List<Manageable>();
+        var seen = new HashSet<Manageable>();
+
+        Manageable host = this;
+        var visited = new HashSet<Manageable> { host };
+        while (host is Manageable_Subfaction sub && sub.Parent != null && visited.Add(sub.Parent))
+            host = sub.Parent;
+
+        if (seen.Add(host)) result.Add(host);
+        if (host.managedRoomRefs != null)
+        {
+            foreach (var room in host.ManagedRooms.Values)
+            {
+                if (room?.FactionOwner is Manageable owner && seen.Add(owner))
+                    result.Add(owner);
+            }
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// This faction (or a sibling/host faction sharing its physical floor, e.g. a mall's food court) has a meal spot
+    /// c could eat at: a "food_meal" command posted in its rooms (what TryFindMealNode searches - com_furniture_getmeal,
+    /// one GenerateAP command making one ActionPackage_ItemConsume per meal item in stock) in a room c may enter
+    /// (Room_Instance.CanBeAccessedBy), with any meal package for c that validates. The packages are checked ahead of
+    /// time (ActionPackage.ignoreActorRoom - c need not be there) against the current state (stock, seats, c's stats);
+    /// the meal hour itself is not checked here (ActionPackage.ignoreMealHour).
     /// </summary>
     public bool CanOfferMealTo(Character_Trainable c)
     {
         if (c == null) return false;
+        if (CanOfferMealLocally(c)) return true;
+        foreach (var sibling in GetSharedFloorFactions())
+        {
+            if (sibling != this && sibling.CanOfferMealLocally(c)) return true;
+        }
+        return false;
+    }
+
+    bool CanOfferMealLocally(Character_Trainable c)
+    {
         foreach (var kvpair in nonjobPosts)
         {
             var com = kvpair.Key;
@@ -2170,7 +2207,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
     }
 
     [JsonIgnore]
-    public bool isMealHour { get { return this.mealHours.Contains(scr_System_Time.current.getCurrentTime().Hour); } }
+    public bool isMealHour { get { return isMealHourAt(scr_System_Time.current.getCurrentTime().Hour); } }
 
     
     protected bool GetValidPaths(ref List<Job_CharaCOM> possibleJobs, Character_Trainable chara, ref string s, bool randInsteadofShortest = false)

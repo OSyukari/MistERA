@@ -1189,7 +1189,7 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
             this.memberTypeOwnerFaction = memberTypeOwnerFaction;
             box.notifyTarget = this;
 
-            description.text = BuildMemberTypeDescription(memberType);
+            description.text = Utility.BuildMemberTypeDescription(memberType);
 
             buttonText.linkText = "";
             buttonText.SetTextPreInit($"{this.memberTypeOwnerFaction.FactionDisplayName} : {(memberType != null ? memberType.DisplayName : "")}");
@@ -1310,42 +1310,6 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
     }
 
     /// <summary>
-    /// A MemberType's shift as job post description text (commands, hours, payout, days); a type without a workModule
-    /// (e.g. a household role like family doctor) shows its tooltip and what it provides (providedActivities) instead.
-    /// </summary>
-    static string BuildMemberTypeDescription(MemberType memberType)
-    {
-        if (memberType == null) return "error";
-        if (memberType.workModule == null)
-        {
-            var lines = new List<string>() { LocalizeDictionary.QueryThenParse(memberType.ID + "_tooltip", "") };
-            if (memberType.providedActivities != null && memberType.providedActivities.Count > 0)
-                lines.Add(LocalizeDictionary.QueryThenParse("ui_assignMemberType_provides").Replace("$list$",
-                    String.Join(", ", memberType.providedActivities.Where(a => a != null).Select(a => LocalizeDictionary.QueryThenParse(a.workModule?.jobPostID ?? a.ID)))));
-            return String.Join("\n", lines.Where(l => !string.IsNullOrEmpty(l)));
-        }
-
-        var strs = new List<string>();
-        // reuse JobPostPreset's display formatting (workCommands/activeHours/PrintPayout)
-        var display = new Manageable.JobPostPreset(memberType.workModule);
-        foreach (var cid in display.workCommands)
-        {
-            var c_com = scr_System_Serializer.current.GetByNameOrID_COM(cid);
-            if (c_com != null) strs.Add(c_com.DisplayName());
-            else Debug.LogError($"CANNOT FIND WORK PRESET COMMAND {cid}");
-        }
-        return LocalizeDictionary.QueryThenParse("management_jobpost_description_desc")
-            .Replace("$description$", String.Join(",", strs))
-            .Replace("$hourCount$", display.activeHours.Count.ToString())
-            .Replace("$hourRange$", display.PrintHourRanges)
-            .Replace("$payout$", display.PrintPayout)
-            .Replace("$paymentCadence$", PaymentCadenceUtility.DisplayName(display.paymentCadence))
-            .Replace("$days$", display.PrintActiveDays)
-            .Replace("$dayCount$", display.ActiveDayCountText)
-            .Replace("$additionalDescription$", "");
-    }
-
-    /// <summary>
     /// External job tab: one of the posts (the held MemberType or one of its siblings) at a work faction the character
     /// already belongs to. Never joins or leaves - joining/quitting is dialogue-event only. Usable only from the faction
     /// the job was arranged from (Character_Factions.GetWorkFactionSourceOrDefault); elsewhere shown invalid with that source. Clicking a sibling switches
@@ -1371,7 +1335,7 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
             this.workFaction = workFaction;
             box.notifyTarget = this;
 
-            box.description.text = BuildMemberTypeDescription(memberType);
+            box.description.text = Utility.BuildMemberTypeDescription(memberType);
 
             buttonText.linkText = "";
             buttonText.SetTextPreInit($"{this.workFaction.FactionDisplayName} : {(memberType != null ? memberType.DisplayName : "")}");

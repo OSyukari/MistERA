@@ -83,7 +83,7 @@
         }]
     },
     "Furnitures": { "list": [
-        { "ID": "furniture_otaku_hobby_counter", "displayName": "otaku_hobby_counter", "recipe": [], "furnitureSize": 2, "value": 40000, "givesJob": [{ "comID": ["otaku_hobby_duty"] }, { "comTags": ["furniture", "retailTrade"] }] },
+        { "ID": "furniture_otaku_hobby_counter", "displayName": "otaku_hobby_counter", "recipe": [], "furnitureSize": 2, "value": 40000, "Tags": ["retailCounter"], "givesJob": [{ "comID": ["otaku_hobby_duty"] }] },
         { "ID": "furniture_otaku_game_master", "displayName": "otaku_game_master", "recipe": [], "furnitureSize": 2, "value": 20000, "givesJob": [{ "comID": ["otaku_gamemaster_duty"] }] },
         { "ID": "furniture_otaku_boardgame_tables", "displayName": "otaku_boardgame_tables", "recipe": [], "furnitureSize": 0, "value": 60000, "givesJob": [{ "comID": ["otaku_boardgames_play"] }] }
     ] },
@@ -103,13 +103,13 @@
                 "jp_otaku_hobbyshop": "模型卡牌与桌游店（施工中）",
                 "membertype_otaku_hobby_staff": "桌游店员工",
                 "membertype_otaku_hobby_parttime": "模型卡牌店兼职",
-                "membertype_otaku_hobby_day": "店员日班 12–17",
-                "membertype_otaku_hobby_evening": "店员晚班 17–22",
-                "membertype_otaku_hobby_npc": "值班店员 12–22",
+                "membertype_otaku_hobby_day": "店员日班",
+                "membertype_otaku_hobby_evening": "店员晚班",
+                "membertype_otaku_hobby_npc": "值班店员",
                 "membertype_otaku_gamemaster_parttime": "桌游主持兼职",
-                "membertype_otaku_gamemaster_day": "桌游主持日班 12–17",
-                "membertype_otaku_gamemaster_evening": "桌游主持晚班 17–22",
-                "membertype_otaku_gamemaster_npc": "值班桌游主持 12–22",
+                "membertype_otaku_gamemaster_day": "桌游主持日班",
+                "membertype_otaku_gamemaster_evening": "桌游主持晚班",
+                "membertype_otaku_gamemaster_npc": "值班桌游主持",
                 "otaku_boardgames_name": "桌游店聚会",
                 "otaku_hobby_counter": "模型卡牌柜台",
                 "otaku_game_master": "规则与配件整理台",

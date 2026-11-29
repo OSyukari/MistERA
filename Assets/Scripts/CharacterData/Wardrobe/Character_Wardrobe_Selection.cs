@@ -8,10 +8,16 @@ public partial class Character_Wardrobe
     public const string PoolPrefix = "@wardrobe:";
     // Legacy outfits remain untouched automatic/template outfits. Editing never destroys the supplied alternative.
     [JsonProperty] List<OutfitSet> playerOutfits = new List<OutfitSet>();
+    /// <summary>Slot keys where the player explicitly toggled "use random outfit" ON.</summary>
+    [JsonProperty] HashSet<string> randomOutfitKeys = new HashSet<string>();
+    /// <summary>Sticky random pool selection per slot key (slotKey -> @wardrobe:... poolKey), cleared when replaced by another outfit.</summary>
+    [JsonProperty] Dictionary<string, string> activeRandomSelections = new Dictionary<string, string>();
     [JsonIgnore] readonly Dictionary<string, RecreationActivity> preparationActivities = new Dictionary<string, RecreationActivity>();
+    [JsonIgnore] readonly Dictionary<string, List<OutfitSet>> validRandomCache = new Dictionary<string, List<OutfitSet>>();
+    [JsonIgnore] readonly Dictionary<string, OutfitSet> filteredFallbackCache = new Dictionary<string, OutfitSet>();
+    [JsonIgnore] int validRandomCacheDay = -1;
 
     [JsonIgnore] public Manageable ResponsibleHome => owner?.FactionManager?.Faction_Home_Temporary ?? owner?.FactionManager?.Faction_Home;
-    [JsonIgnore] public bool PlayerProvidesActivityClothing => ResponsibleHome?.isPlayerFaction == true;
     [JsonIgnore] public IReadOnlyList<OutfitSet> PlayerOutfits => playerOutfits;
 
     [JsonIgnore] RecreationBooking earlyVisit;
@@ -59,6 +65,8 @@ public partial class Character_Wardrobe
 
     DressCode ResolveBaseDressCode(Character_Personality personality)
     {
+        if (scr_System_CentralControl.current != null && scr_System_CentralControl.current.isSafeMode)
+            return DressCode.Empty;
         var explicitCode = personality?.ExplicitDressCode;
         if (explicitCode != null) return explicitCode;
         var index = scr_System_Serializer.current?.MasterList?.Character_Personalities;
@@ -158,7 +166,7 @@ public partial class Character_Wardrobe
         return ResponsibleHome;
     }
 
-    public bool CanEdit(string key) => EditingFaction(key)?.isPlayerFaction == true;
+    public bool CanEdit(string key) => !OutfitUtility.IsHardcodedNonEditableKey(key) && EditingFaction(key)?.isPlayerFaction == true;
 
     public List<OutfitPiece> AvailablePieces(string key)
     {
@@ -179,7 +187,7 @@ public partial class Character_Wardrobe
     {
         removed = 0;
         if (!CanEdit(key)) return null;
-        var draft = GetOutfit(key)?.Clone() ?? new OutfitSet { key = key, overrideSkin = true, overrideInner = true, overrideOuter = true };
+        var draft = GetOutfit(key)?.Clone() ?? new OutfitSet { key = key, overrideSkin = false, overrideInner = true, overrideOuter = true };
         draft.playerEdited = true;
         var available = new HashSet<string>(AvailablePieces(key).Select(p => p.baseID));
         removed += draft.pieces.RemoveAll(p => p == null || !available.Contains(p.baseID));
@@ -224,8 +232,211 @@ public partial class Character_Wardrobe
     {
         if (!CanEdit(key)) return;
         playerOutfits.RemoveAll(o => o.key == key);
-        if (key.StartsWith(PoolPrefix, StringComparison.Ordinal)) knownKeys.Remove(key);
+        if (key.StartsWith(PoolPrefix, StringComparison.Ordinal))
+        {
+            knownKeys.Remove(key);
+            ClearRandomSelectionForPoolKey(key);
+        }
+        else
+        {
+            activeRandomSelections?.Remove(key);
+        }
         NotifyOutfitEdited(key);
+    }
+
+    // ---------------- random outfit pool & opt-in/opt-out ---------------- //
+
+    public static bool IsPoolKey(string key) => !string.IsNullOrEmpty(key) && key.StartsWith(PoolPrefix, StringComparison.Ordinal);
+
+    public bool IsUseRandomToggled(string key) => !string.IsNullOrEmpty(key) && randomOutfitKeys != null && randomOutfitKeys.Contains(key);
+
+    public void SetUseRandom(string key, bool enabled)
+    {
+        if (string.IsNullOrEmpty(key) || IsPoolKey(key) || OutfitUtility.IsHardcodedNonEditableKey(key)) return;
+        if (randomOutfitKeys == null) randomOutfitKeys = new HashSet<string>();
+        bool changed = enabled ? randomOutfitKeys.Add(key) : randomOutfitKeys.Remove(key);
+        if (!changed) return;
+        activeRandomSelections?.Remove(key);
+        InvalidateWanted();
+    }
+
+    /// <summary>
+    /// Whether this slot currently draws from the random outfit pool:
+    /// - Fixed slots (#default, #home, #sleep): opt-in (only when toggled ON).
+    /// - Activities and MemberTypes: opt-out (ON by default when no player outfit is set, or when explicitly toggled ON).
+    /// </summary>
+    public bool UsesRandomOutfit(string key)
+    {
+        if (string.IsNullOrEmpty(key) || IsPoolKey(key) || OutfitUtility.IsHardcodedNonEditableKey(key)) return false;
+        var kind = OutfitUtility.ParseKey(key, out _, out _);
+        if (kind == OutfitKeyKind.Reserved) return IsUseRandomToggled(key);
+        if (kind == OutfitKeyKind.Activity || kind == OutfitKeyKind.MemberType)
+            return IsUseRandomToggled(key) || GetPlayerOutfit(key) == null;
+        return false;
+    }
+
+    public void InvalidateRandomCache()
+    {
+        validRandomCache.Clear();
+        filteredFallbackCache.Clear();
+        validRandomCacheDay = -1;
+    }
+
+    /// <summary>
+    /// Shared fallback builder for any slot key: takes the character's fallback outfit (#default if set, else inventory),
+    /// projects its worn clothing, filters items by the slot's OutfitRequirements tag filters (anyTags_perItem / excludeTags),
+    /// and lazily caches the resulting OutfitSet. Invalidated whenever #default, wardrobe, dress code, or day changes.
+    /// </summary>
+    public OutfitSet GetFilteredFallbackOutfit(string slotKey)
+    {
+        if (owner == null || string.IsNullOrEmpty(slotKey) || IsPoolKey(slotKey) || slotKey == OutfitUtility.Key_Inventory)
+            return null;
+        int today = Today;
+        if (validRandomCacheDay != today)
+        {
+            validRandomCache.Clear();
+            filteredFallbackCache.Clear();
+            validRandomCacheDay = today;
+        }
+        if (filteredFallbackCache.TryGetValue(slotKey, out var cached)) return cached;
+
+        var requirements = RequirementsForKey(slotKey);
+        if (requirements == null || !requirements.HasItemTagFilters)
+        {
+            filteredFallbackCache[slotKey] = null;
+            return null;
+        }
+
+        var preview = new OutfitEquipmentPreview(owner);
+        var defaultOutfit = slotKey != OutfitUtility.Key_Default ? PersonalOutfit(OutfitUtility.Key_Default) : null;
+        if (defaultOutfit != null)
+        {
+            List<string> tags = null;
+            var resolvedDefault = ResolveForValidation(defaultOutfit, ResponsibleHome, today, ref tags);
+            preview.Apply(owner, resolvedDefault, out _, explain: false);
+        }
+        else
+        {
+            preview.Apply(owner, new OutfitSet(), out _, explain: false);
+        }
+
+        var result = new OutfitSet
+        {
+            key = slotKey,
+            overrideSkin = true,
+            overrideInner = true,
+            overrideOuter = true,
+            limitToLocaleFaction = false,
+            playerEdited = false
+        };
+        var seen = new HashSet<string>();
+        bool filteredAny = false;
+        foreach (var item in preview.Items)
+        {
+            var comp = item?.Comp_Equippable;
+            if (comp == null) continue;
+            if (comp.equipLayer != BodyEquipLayer.Skin && comp.equipLayer != BodyEquipLayer.Inner && comp.equipLayer != BodyEquipLayer.Outer)
+                continue;
+            if (!requirements.IsItemAllowed(item))
+            {
+                filteredAny = true;
+                continue;
+            }
+            var piece = OutfitPiece.FromItem(item);
+            if (piece == null) continue;
+            string dedup = piece.baseID + "|" + piece.nameOverwrite;
+            if (seen.Add(dedup)) result.pieces.Add(piece);
+        }
+        // If nothing was filtered out, the result is identical to the fallback outfit — no separate filtered outfit needed.
+        if (!filteredAny)
+        {
+            filteredFallbackCache[slotKey] = null;
+            return null;
+        }
+        filteredFallbackCache[slotKey] = result;
+        return result;
+    }
+
+    void ClearRandomSelectionForPoolKey(string poolKey)
+    {
+        if (string.IsNullOrEmpty(poolKey) || activeRandomSelections == null || activeRandomSelections.Count == 0) return;
+        List<string> toRemove = null;
+        foreach (var kv in activeRandomSelections)
+        {
+            if (kv.Value == poolKey)
+            {
+                if (toRemove == null) toRemove = new List<string>();
+                toRemove.Add(kv.Key);
+            }
+        }
+        if (toRemove != null)
+            foreach (var k in toRemove) activeRandomSelections.Remove(k);
+    }
+
+    /// <summary>
+    /// Lazily validates and caches all random pool outfits (@wardrobe:*) that satisfy this slot key's
+    /// dress code requirements and the character's base decency rules.
+    /// </summary>
+    public IReadOnlyList<OutfitSet> GetValidRandomOutfits(string slotKey)
+    {
+        if (string.IsNullOrEmpty(slotKey) || IsPoolKey(slotKey) || OutfitUtility.IsHardcodedNonEditableKey(slotKey))
+            return Array.Empty<OutfitSet>();
+        int today = Today;
+        if (validRandomCacheDay != today)
+        {
+            validRandomCache.Clear();
+            validRandomCacheDay = today;
+        }
+        if (validRandomCache.TryGetValue(slotKey, out var cached)) return cached;
+
+        var valid = new List<OutfitSet>();
+        var requirements = RequirementsForKey(slotKey);
+        var kind = OutfitUtility.ParseKey(slotKey, out var factionID, out _);
+        var venue = kind == OutfitKeyKind.Activity || kind == OutfitKeyKind.MemberType
+            ? scr_System_CampaignManager.current?.FindFactionByID(factionID) : EditingFaction(slotKey);
+        OutfitRequirements memberRequirements = null;
+        if (kind == OutfitKeyKind.Activity && venue != null)
+            memberRequirements = venue.GetMemberType(owner)?.wardrobeRequirements;
+
+        List<string> tags = null;
+        OutfitEquipmentPreview preview = null;
+        if (playerOutfits != null)
+        {
+            foreach (var outfit in playerOutfits)
+            {
+                if (outfit == null || !IsPoolKey(outfit.key)) continue;
+                if (ValidateOutfit(outfit, requirements, memberRequirements, venue, today, ref tags, ref preview,
+                    out _, out _, explain: false))
+                    valid.Add(outfit);
+            }
+        }
+        validRandomCache[slotKey] = valid;
+        return valid;
+    }
+
+    /// <summary>
+    /// Sticky random outfit selection for a non-visit slot (#default, #home, #sleep, MemberType):
+    /// keeps the pinned pool outfit until it is replaced by another outfit (ClearRandomSelectionForPoolKey)
+    /// or becomes invalid, then picks a fresh valid one.
+    /// </summary>
+    OutfitSet SelectStickyRandomOutfit(string slotKey)
+    {
+        var valid = GetValidRandomOutfits(slotKey);
+        if (valid.Count == 0)
+        {
+            activeRandomSelections?.Remove(slotKey);
+            return null;
+        }
+        if (activeRandomSelections == null) activeRandomSelections = new Dictionary<string, string>();
+        if (activeRandomSelections.TryGetValue(slotKey, out var pinnedKey))
+        {
+            for (int i = 0; i < valid.Count; i++)
+                if (valid[i].key == pinnedKey) return valid[i];
+        }
+        int pick = UnityEngine.Random.Range(0, valid.Count);
+        var chosen = valid[pick];
+        activeRandomSelections[slotKey] = chosen.key;
+        return chosen;
     }
 
     bool ValidateOutfit(OutfitSet outfit, OutfitRequirements requirements, Manageable venue, int day, out string reason, bool trustSupplied = true)
@@ -295,17 +506,33 @@ public partial class Character_Wardrobe
 
     public bool ValidateDraft(OutfitSet draft, out string reason)
     {
-        var requirements = RequirementsForKey(draft?.key);
-        var kind = OutfitUtility.ParseKey(draft?.key, out var factionID, out _);
+        if (draft == null) { reason = "No outfit is assigned."; return false; }
+        // Random pool outfits are validated per-slot for dress code & decency; on creation only check item applicability & slot fit.
+        if (IsPoolKey(draft.key))
+        {
+            List<string> tags = null;
+            var resolved = ResolveForValidation(draft, ResponsibleHome, Today, ref tags);
+            var preview = new OutfitEquipmentPreview(owner);
+            return preview.Apply(owner, resolved, out reason, explain: true);
+        }
+        var requirements = RequirementsForKey(draft.key);
+        var kind = OutfitUtility.ParseKey(draft.key, out var factionID, out _);
         var venue = kind == OutfitKeyKind.Activity || kind == OutfitKeyKind.MemberType
-            ? scr_System_CampaignManager.current.FindFactionByID(factionID) : EditingFaction(draft?.key);
+            ? scr_System_CampaignManager.current.FindFactionByID(factionID) : EditingFaction(draft.key);
         return ValidateOutfit(draft, requirements, venue, Today, out reason);
     }
 
     static int Today => scr_System_Time.current != null ? scr_System_Time.current.getAbsoluteDay() : 0;
 
+    static readonly OutfitRequirements SleepRequirements = new OutfitRequirements
+    {
+        anyTags_perItem = new List<string> { "sleepwear", "underwear" }
+    };
+
     public OutfitRequirements RequirementsForKey(string key)
     {
+        if (key == OutfitUtility.Key_Sleep || key == OutfitUtility.Key_SleepTemp)
+            return SleepRequirements;
         var kind = OutfitUtility.ParseKey(key, out var factionID, out var id);
         var faction = scr_System_CampaignManager.current.FindFactionByID(factionID);
         if (kind == OutfitKeyKind.MemberType)
@@ -324,6 +551,45 @@ public partial class Character_Wardrobe
         foreach (var b in owner.FactionManager.RecreationBookings)
             if (b?.factionID == factionID && RecreationUtility.ResolveActivity(owner.FactionManager, b) is RecreationActivity a && a.ID == id) return a.wardrobeRequirements;
         return RecreationBoard.FindDef(id)?.AsActivity.wardrobeRequirements;
+    }
+
+    /// <summary>
+    /// True if this activity or memberType key has a dress code requirement or a supplied outfit definition
+    /// (meaning it should always be shown in the wardrobe UI even when no outfit is assigned yet).
+    /// </summary>
+    public bool RequiresOutfit(string key)
+    {
+        var kind = OutfitUtility.ParseKey(key, out var factionID, out var id);
+        var faction = scr_System_CampaignManager.current?.FindFactionByID(factionID);
+        if (kind == OutfitKeyKind.MemberType)
+        {
+            var current = faction?.GetMemberType(owner);
+            if (current != null && OutfitUtility.MemberTypeKey(factionID, current) == key)
+                return current.wardrobeRequirements != null || current.OutfitDefiner != null;
+            if (owner?.FactionManager?.RecreationBookings != null)
+            {
+                foreach (var booking in owner.FactionManager.RecreationBookings)
+                    if (booking?.factionID == factionID && booking.MemberType != null && OutfitUtility.MemberTypeKey(factionID, booking.MemberType) == key)
+                        return booking.MemberType.wardrobeRequirements != null || booking.MemberType.OutfitDefiner != null;
+            }
+            return FactionUtility.TryGetMemberType(id, out var type) && (type.wardrobeRequirements != null || type.OutfitDefiner != null);
+        }
+        if (kind == OutfitKeyKind.Activity)
+        {
+            if (preparationActivities.TryGetValue(key, out var prepared))
+                return prepared.wardrobeRequirements != null || prepared.HasOutfitDefinition;
+            var own = faction?.GetMemberType(owner)?.recreation?.GetActivity(id);
+            if (own != null) return own.wardrobeRequirements != null || own.HasOutfitDefinition;
+            if (owner?.FactionManager?.RecreationBookings != null)
+            {
+                foreach (var b in owner.FactionManager.RecreationBookings)
+                    if (b?.factionID == factionID && RecreationUtility.ResolveActivity(owner.FactionManager, b) is RecreationActivity a && a.ID == id)
+                        return a.wardrobeRequirements != null || a.HasOutfitDefinition;
+            }
+            var def = RecreationBoard.FindDef(id)?.AsActivity;
+            return def != null && (def.wardrobeRequirements != null || def.HasOutfitDefinition);
+        }
+        return false;
     }
 
     OutfitSet SelectPool(string context, OutfitRequirements requirements, OutfitRequirements memberRequirements,
@@ -356,11 +622,21 @@ public partial class Character_Wardrobe
     {
         if (giver == null || type == null) return null;
         var key = RegisterMemberType(giver, type);
-        var candidate = GetPlayerOutfit(key);
-        if (ValidateOutfit(candidate, type.wardrobeRequirements, giver.Faction, day, out _)) return candidate;
-        bool supplied = !giver.isPlayerFaction && (!(activityContext || type.recreation != null) || !PlayerProvidesActivityClothing);
-        if (!supplied) return null;
-        candidate = GetAutomaticOutfit(key) ?? GetAutomaticOutfit(OutfitUtility.GenericMemberTypeKey(type));
+        var playerAssigned = GetPlayerOutfit(key);
+        bool preferRandom = UsesRandomOutfit(key);
+        if (preferRandom)
+        {
+            var randomOutfit = SelectStickyRandomOutfit(key);
+            if (randomOutfit != null) return randomOutfit;
+        }
+        if (ValidateOutfit(playerAssigned, type.wardrobeRequirements, giver.Faction, day, out _)) return playerAssigned;
+        if (!preferRandom)
+        {
+            var randomFallback = SelectStickyRandomOutfit(key);
+            if (randomFallback != null) return randomFallback;
+        }
+        var candidate = GetAutomaticOutfit(key) ?? GetAutomaticOutfit(OutfitUtility.GenericMemberTypeKey(type)) ?? type.OutfitKeyType?.ResolveOutfitFor(owner);
+        if (candidate != null && !ConditionalOutfit.CanWearOutfit(owner, candidate)) return null;
         return ValidateOutfit(candidate, type.wardrobeRequirements, giver.Faction, day, out _) ? candidate : null;
     }
 
@@ -376,31 +652,54 @@ public partial class Character_Wardrobe
         var memberRequirements = type?.wardrobeRequirements;
         var memberKey = type == null ? null : OutfitUtility.MemberTypeKey(venue.ID, type);
         var assigned = GetPlayerOutfit(key) ?? (memberKey == null ? null : GetPlayerOutfit(memberKey));
-        if (requirements == null && memberRequirements == null && activity.outfit == null && assigned == null) return true;
+        bool requiresAny = requirements != null || memberRequirements != null || activity.HasOutfitDefinition;
+        bool preferRandom = UsesRandomOutfit(key);
         List<string> tags = null;
         OutfitEquipmentPreview preview = null;
-        if (ValidateOutfit(assigned, requirements, memberRequirements, venue, day, ref tags, ref preview,
-            out var direct, out _, explain: false))
-            selected = direct;
-        if (selected == null) selected = SelectPool(key, requirements, memberRequirements, venue, day,
-            visitStart ?? day, ref tags, ref preview);
-        if (selected == null && !PlayerProvidesActivityClothing)
+
+        if (preferRandom)
         {
-            var automatic = GetAutomaticOutfit(key) ?? activity.outfit;
-            if (ValidateOutfit(automatic, requirements, memberRequirements, venue, day, ref tags, ref preview,
+            selected = SelectPool(key, requirements, memberRequirements, venue, day, visitStart ?? day, ref tags, ref preview);
+            if (selected == null && ValidateOutfit(assigned, requirements, memberRequirements, venue, day, ref tags, ref preview,
+                out var directFallback, out _, explain: false))
+                selected = directFallback;
+        }
+        else
+        {
+            if (ValidateOutfit(assigned, requirements, memberRequirements, venue, day, ref tags, ref preview,
+                out var direct, out _, explain: false))
+                selected = direct;
+            if (selected == null) selected = SelectPool(key, requirements, memberRequirements, venue, day,
+                visitStart ?? day, ref tags, ref preview);
+        }
+
+        if (selected == null && !requiresAny && assigned == null) return true;
+
+        if (selected == null)
+        {
+            var automatic = GetAutomaticOutfit(key);
+            if (automatic == null || !ConditionalOutfit.CanWearOutfit(owner, automatic))
+                automatic = activity.ResolveOutfitFor(owner);
+            if (automatic != null && ValidateOutfit(automatic, requirements, memberRequirements, venue, day, ref tags, ref preview,
                 out var resolved, out _, explain: false))
                 selected = SnapshotForVisit(resolved, key, venue, day, ref tags);
-            else if (type != null && !venue.isPlayerFaction)
+            else if (type != null)
             {
-                automatic = GetAutomaticOutfit(memberKey) ?? type.OutfitKeyType?.outfit;
-                if (ValidateOutfit(automatic, requirements, memberRequirements, venue, day, ref tags, ref preview, out resolved, out _,
+                automatic = GetAutomaticOutfit(memberKey);
+                if (automatic == null || !ConditionalOutfit.CanWearOutfit(owner, automatic))
+                    automatic = type.OutfitKeyType?.ResolveOutfitFor(owner);
+                if (automatic != null && ValidateOutfit(automatic, requirements, memberRequirements, venue, day, ref tags, ref preview, out resolved, out _,
                     trustSupplied: requirements == null && memberRequirements == null, explain: false))
                     selected = SnapshotForVisit(resolved, memberKey, venue, day, ref tags);
             }
         }
-        else if (selected != null) selected = selected.Clone();
+        else selected = selected.Clone();
         if (selected == null)
-        { reason = "No valid activity outfit. Assign one or add a suitable outfit to the unclassified wardrobe."; return false; }
+        {
+            if (!requiresAny) return true;
+            reason = "No valid activity outfit. Assign one or add a suitable outfit to the random wardrobe.";
+            return false;
+        }
         reason = "";
         return true;
     }
@@ -415,9 +714,13 @@ public partial class Character_Wardrobe
 
     OutfitSet PersonalOutfit(string key)
     {
+        if (UsesRandomOutfit(key))
+        {
+            var randomOutfit = SelectStickyRandomOutfit(key);
+            if (randomOutfit != null) return randomOutfit;
+        }
         var edited = GetPlayerOutfit(key);
-        if (ValidateOutfit(edited, null, ResponsibleHome, Today, out _)) return edited;
-        var home = key == OutfitUtility.Key_Home || key == OutfitUtility.Key_Sleep ? owner.FactionManager.Faction_Home : ResponsibleHome;
-        return home?.isPlayerFaction == true ? null : GetAutomaticOutfit(key);
+        if (ValidateOutfit(edited, RequirementsForKey(key), ResponsibleHome, Today, out _)) return edited;
+        return GetAutomaticOutfit(key);
     }
 }

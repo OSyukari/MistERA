@@ -6,7 +6,7 @@
             "id":"clothing_jp_aoy_dress_shirt",
             "promptTags":["dress shirt","white shirt","button-up shirt"],
             "displayName":"Yofuku no Ao○ama Fitted Dress Shirt",
-            "Tags":["rarity_common"],
+            "Tags":["rarity_common","menswear"],
             "value":4500,
             "itemComps_Template":[
                 {
@@ -25,7 +25,7 @@
             "id":"clothing_jp_aoy_polo_shirt",
             "promptTags":["polo shirt","navy shirt","collared shirt"],
             "displayName":"Yofuku no Ao○ama Pique Polo Shirt",
-            "Tags":["rarity_common"],
+            "Tags":["rarity_common","menswear"],
             "value":3500,
             "itemComps_Template":[
                 {
@@ -43,7 +43,7 @@
             "id":"clothing_jp_aoy_slim_suit",
             "promptTags":["suit jacket","business suit","slim-fit suit","charcoal jacket"],
             "displayName":"Yofuku no Ao○ama Slim Suit Jacket",
-            "Tags":["rarity_common"],
+            "Tags":["rarity_common","menswear"],
             "value":22800,
             "itemComps_Template":[
                 {
@@ -72,7 +72,7 @@
             "id":"clothing_jp_aoy_chino_pants",
             "promptTags":["chinos","khaki pants","tapered pants"],
             "displayName":"Yofuku no Ao○ama Tapered Chinos",
-            "Tags":["rarity_common"],
+            "Tags":["rarity_common","menswear"],
             "value":4900,
             "itemComps_Template":[
                 {
@@ -101,7 +101,7 @@
             "id":"clothing_jp_aoy_denim_jeans",
             "promptTags":["jeans","denim","straight jeans"],
             "displayName":"Yofuku no Ao○ama Straight Denim Jeans",
-            "Tags":["rarity_common"],
+            "Tags":["rarity_common","menswear"],
             "value":5900,
             "itemComps_Template":[
                 {
@@ -129,7 +129,7 @@
             "id":"clothing_jp_aoy_bomber_jacket",
             "promptTags":["bomber jacket","black jacket","zipper"],
             "displayName":"Yofuku no Ao○ama Bomber Jacket",
-            "Tags":["rarity_common"],
+            "Tags":["rarity_common","menswear"],
             "value":8900,
             "itemComps_Template":[
                 {
@@ -158,7 +158,7 @@
             "id":"clothing_jp_aoy_boxer_briefs",
             "promptTags":["boxer briefs","male underwear"],
             "displayName":"Yofuku no Ao○ama Boxer Briefs",
-            "Tags":["rarity_common"],
+            "Tags":["rarity_common","menswear","underwear"],
             "value":1800,
             "itemComps_Template":[
                 {
@@ -176,7 +176,7 @@
             "id":"clothing_jp_aoy_leather_belt",
             "promptTags":["belt","leather belt"],
             "displayName":"Yofuku no Ao○ama Leather Belt",
-            "Tags":["rarity_common"],
+            "Tags":["rarity_common","menswear"],
             "value":3900,
             "itemComps_Template":[
                 {
@@ -194,7 +194,7 @@
             "id":"clothing_jp_aoy_silk_necktie",
             "promptTags":["necktie","silk necktie"],
             "displayName":"Yofuku no Ao○ama Silk Necktie",
-            "Tags":["rarity_common"],
+            "Tags":["rarity_common","menswear"],
             "value":2900,
             "itemComps_Template":[
                 {
@@ -212,7 +212,7 @@
             "id":"clothing_jp_aoy_casual_sneakers",
             "promptTags":["sneakers","white footwear","low-top shoes"],
             "displayName":"Yofuku no Ao○ama Low-Top Sneakers",
-            "Tags":["rarity_common"],
+            "Tags":["rarity_common","menswear"],
             "value":6900,
             "itemComps_Template":[
                 {

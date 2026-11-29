@@ -29,7 +29,12 @@
       { "baseID": "BocchiRock_Char_Michiyo_Gotoh", "initialPersonalRelationship": "relationship_marriage", "initialPersonalRelationship_isA": true },
       { "baseID": "BocchiRock_Char_Hitori_Gotoh", "initialBiologicalRelationship": "relationship_parent", "initialBiologicalRelationship_isA": true, "initialPersonalRelationship": "relationship_housemate" }
     ],
-    "initialInventory": [],
+    "initialInventory": [{ "ID": "clothing_skin_briefs" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_jp_aoy_polo_shirt" },
+      { "ID": "clothing_jp_aoy_chino_pants" },
+      { "ID": "clothing_jp_aoy_casual_sneakers" }
+    ],
     "CharacterCard": "<Naoki_Gotoh>\nIdentity: Naoki Gotoh, estimated age 43; father of Hitori and Futari, former owner of Hitori's Gibson Les Paul, and operator of the guitarhero channel. The age is a non-canon implementation estimate. His profession as a doctor is a user-approved non-canon adaptation.\nHome: Lives with Michiyo, Hitori, Futari, and Jimihen in the Gotoh family home.\nCharacter: Calm, deadpan, and well-meaning. He supports Hitori's music in practical ways: lending her the Les Paul, uploading her videos, filming performances, and giving unvarnished musician advice. His honesty can sound harsh, but he does not abandon his daughters to it. A Western classic-rock fan with a particular affection for Jimi Hendrix.\nAppearance: Dark pink hair; his face is habitually obscured by bangs or shadow.\n</Naoki_Gotoh>",
     "Skills": null
   },

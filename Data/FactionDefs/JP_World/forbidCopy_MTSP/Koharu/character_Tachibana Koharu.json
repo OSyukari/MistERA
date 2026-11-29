@@ -1181,7 +1181,10 @@
       },
       {
         "ID": "clothing_skin_socks"
-      }
+      },
+      { "ID": "clothing_jp_gu_offshoulder_onepiece" },
+      { "ID": "clothing_jp_gu_cardigan" },
+      { "ID": "clothing_jp_aoy_casual_sneakers" }
     ],
     "_comment_defaultHairstyle": "Dyed long wavy blonde hair, parted bangs (character card + portrait).",
     "defaultHairstyle": {

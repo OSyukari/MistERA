@@ -22,6 +22,8 @@ public class ModAbout : AssetPackAbout
 /// Runtime record of one data mod folder (Mods/&lt;folder&gt;, anything except Assetpacks). Not serialized;
 /// the toggle and load order live in scr_System_CentralControl.ModSetting.ModList.
 /// </summary>
+public enum ModBlockReason { None, Cycle, MissingDependency, DisabledDependency, BlockedDependency }
+
 public class ModInfo
 {
     public string id;               // ModID
@@ -35,6 +37,8 @@ public class ModInfo
     public bool toggled;            // user toggle
     public bool enabled;            // loads this session: toggled and not blocked
     public string blockedReason;    // null = not blocked; else why it can't load (missing/disabled dependency, cycle)
+    public ModBlockReason blockedReasonKind;
+    public string blockedReasonTarget;  // cycle text or dependency ModID
     public bool assetOnly;          // no json outside About/ (no defs, no patches): art only, saves don't depend on it
     public List<string> dependencies = new List<string>();  // cleaned About.dependency
     public Dictionary<string, bool> optionValues = new Dictionary<string, bool>();  // resolved asset loader options by key (ModLoader.ResolveAssetLoaderOptions)
@@ -315,6 +319,8 @@ public static class ModLoader
                 foreach (var id in cycle)
                 {
                     byID[id].blockedReason = $"dependency cycle: {text}";
+                    byID[id].blockedReasonKind = ModBlockReason.Cycle;
+                    byID[id].blockedReasonTarget = text;
                     if (byID[id].toggled) anyToggled = true;
                 }
                 if (anyToggled) Cycles.Add(cycle);
@@ -332,9 +338,9 @@ public static class ModLoader
                 if (m.blockedReason != null) continue;
                 foreach (var d in m.dependencies)
                 {
-                    if (!byID.TryGetValue(d, out var dep)) m.blockedReason = $"dependency [{d}] is not installed";
-                    else if (!dep.toggled) m.blockedReason = $"dependency [{d}] is disabled";
-                    else if (dep.blockedReason != null) m.blockedReason = $"dependency [{d}] cannot load";
+                    if (!byID.TryGetValue(d, out var dep)) { m.blockedReason = $"dependency [{d}] is not installed"; m.blockedReasonKind = ModBlockReason.MissingDependency; m.blockedReasonTarget = d; }
+                    else if (!dep.toggled) { m.blockedReason = $"dependency [{d}] is disabled"; m.blockedReasonKind = ModBlockReason.DisabledDependency; m.blockedReasonTarget = d; }
+                    else if (dep.blockedReason != null) { m.blockedReason = $"dependency [{d}] cannot load"; m.blockedReasonKind = ModBlockReason.BlockedDependency; m.blockedReasonTarget = d; }
                     else continue;
                     changed = true;
                     break;
@@ -512,7 +518,7 @@ public static class ModLoader
     {
         if (patchedTextCache.TryGetValue(file.FullName, out var cached)) return cached;
 
-        string text = File.ReadAllText(file.FullName);
+        string text = DefTextCache.ReadAllText(file);
         // ops before the first one that may edit this file are skipped without parsing (they would edit nothing, report nothing).
         // From that op on, every applicable op runs on the parsed tree, since an edit can create what a later op selects
         int first = -1;

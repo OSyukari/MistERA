@@ -42,7 +42,7 @@
   "COMs": { "list": [
     {
       "ID": "jp_sento_soak", "ActionPackageClass": "ActionPackage_Interaction", "displayName": "jp_sento_soak", "timeScale": 30, "comTags": ["furniture", "recreation", "jp_sento"],
-      "_comment_gate": "No requireActiveRecreationOffer: that API sees posted Fixed offers only, never Flexible bookings. Organized visits pay the booking fee; manual furniture use is not separately charged. Activity dispatch currently does not opt into respectRoomGender, so gender markers remain social metadata, not enforced routing.",
+      "_comment_gate": "No requireActiveRecreationOffer: that API sees posted Fixed offers only, never Flexible bookings. Organized visits pay the booking fee; manual furniture use is not separately charged. Activity dispatch respects the gender markers (RecreationActivity.respectRoomGender, default true): visitors use the bath of their own side; walking routes are not gendered.",
       "requirements": { "requirement": { "treatReceiverAsDoer": true } },
       "variants": [{ "displayName": "jp_sento_soak", "requirements": { "requirement": { "doerCount": 99 } } }], "AcceptanceCheck": { "baseAcceptanceValue": 10 }, "DifficultyCheck": { "baseD20Check": 5 },
       "results_EP": { "results_character": [{ "entry_conditions": { "applyToDoer": true }, "entry_results": { "type": "statMod_ST", "value": "4" } }] },
@@ -61,7 +61,7 @@
         "jp_sento": "钱汤（施工中）",
         "sento_entrance": "钱汤接待处", "sento_changing_male": "男更衣室", "sento_changing_female": "女更衣室", "sento_bath_male": "男浴池", "sento_bath_female": "女浴池",
         "recreation_offer_jp_sento": "结伴去钱汤",
-        "membertype_jp_sento_attendant": "钱汤值班员（15-24）",
+        "membertype_jp_sento_attendant": "值班员",
         "jp_sento_counter": "钱汤柜台",
         "jp_sento_bath": "公共浴池",
         "jp_sento_soak": "泡澡放松",

@@ -277,6 +277,9 @@ public class EventAPPreview
     public string permissions = "none";
     /// <summary>An alternative to the previous preview. Executable options always use the first valid configuration.</summary>
     public bool orPrevious = false;
+    /// <summary>Executable options: who requests the act (its master). "" = the event self (default), "none" = nobody
+    /// (self-initiated), else a target key - e.g. the doer's key for an act between NPCs the event self does not order.</summary>
+    public string requester = "";
 }
 
 /// <summary>
@@ -1062,15 +1065,17 @@ public class Event : I_SerializationCallbackReceiver
             AddStatus,
 
             /// <summary>
-            /// [string traderKey, string sellerKey] <br/>
+            /// [string traderKey, string sellerKeyOrJobOwner] <br/>
             /// Opens the retail trade menu (scr_System_CampaignManager.StartRetailExchange) for the first resolved trader
-            /// (keys resolve via EventUtility.TryResolveExecTargets), buying from the first resolved seller's CurrentlyActiveFaction.
-            /// Default paying faction is the trader's HomeFactions[0], same as com_special_retailTrade's doer_home.
+            /// (keys resolve via EventUtility.TryResolveExecTargets). When sellerKeyOrJobOwner is "jobOwner", buys from the
+            /// faction owning the job that launched the event (Result_Event's sourceJobRef, else trader.CurrentJob);
+            /// otherwise buys from the first resolved seller's CurrentlyActiveFaction.
+            /// Default paying faction is the trader's HomeFactions[0].
             /// </summary>
             StartRetailTrade,
 
             /// <summary>
-            /// [string traderKey, string sellerKey] <br/>
+            /// [string traderKey, string sellerKeyOrJobOwner] <br/>
             /// Same as StartRetailTrade, but the menu opening is queued via scr_UpdateHandler.AddEventCallback instead of
             /// run immediately, so it happens after the owning entry's line (itself queued the same way) is displayed.
             /// Trader, seller faction and payer are still resolved at execution time.

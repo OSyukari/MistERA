@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,6 +54,12 @@ public class Manageable_Subfaction : Manageable
             if (this.Parent != null) return this.Parent.MainExitCost;
             else return base.MainExitCost;
         }
+    }
+
+    public override bool isMealHourAt(int hour)
+    {
+        if (this.mealHours != null && this.mealHours.Count > 0) return this.mealHours.Contains(hour);
+        return this.Parent != null && this.Parent.isMealHourAt(hour);
     }
 
     [JsonIgnore] public Manageable Parent

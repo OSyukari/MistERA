@@ -1036,6 +1036,17 @@ public static class EventUtility
                 }
                 return false;
             }
+            case "roomHasFurnitureTag":
+            {
+                // roomHasFurnitureTag [furnitureTag] -- c's room contains a furniture carrying furnitureTag (e.g. "retailCounter")
+                if (r.parameters.Count < 2 || room == null) return false;
+                foreach (var f in room.Furnitures)
+                {
+                    var fb = f?.FurnitureBase;
+                    if (fb != null && fb.Tags != null && fb.Tags.Contains(r.parameters[1])) return true;
+                }
+                return false;
+            }
             case "hasFactionItemCount":
                 // hasFactionItemCount [factionID] [itemID] [minCount] -- c is unused (only required to exist), the check is against the named faction's inventory
                 if (r.parameters.Count < 4 || !int.TryParse(r.parameters[3], out var minItemCount)) return false;
@@ -1580,12 +1591,13 @@ public static class EventUtility
     }
     /// <summary>
     /// EventEntry_Question.npcDecides: the NPC self picks a random enabled isDefaultAccept option (loaded options
-    /// included), else the isDefaultCancel option; with neither, the event is terminated with an error log.
+    /// included) - an AP option only when it can be selected (CanSelectOption: performable, and not a sure refusal under
+    /// deterministic rolls) - else the isDefaultCancel option; with neither, the event is terminated with an error log.
     /// </summary>
     static void NpcDecide(EventInstance owner, Event.EventEntry.EventEntry_Question block)
     {
         var all = ExpandOptions(owner, block.options, block.loadOptionsKey, block.loadOptionsResults);
-        var accepts = all.FindAll(x => x.isDefaultAccept && !x.IsDisabled && isValid(x, owner));
+        var accepts = all.FindAll(x => x.isDefaultAccept && !x.IsDisabled && CanSelectOption(owner, x));
         var pick = accepts.Count > 0 ? Utility.GetRandomElement(accepts) : all.Find(x => x.isDefaultCancel && !x.IsDisabled);
         if (pick == null)
         {
@@ -1637,9 +1649,11 @@ public static class EventUtility
         if (scr_System_CentralControl.current.LogPrefs.DLog_Events) Debug.Log($"Executing branch ");
 #endif
         bool executed = false;
+        // in order: an AP option that cannot be selected (not performable, or a sure refusal under deterministic rolls)
+        // counts as invalid, so the branch falls through to the next option
         foreach (var p in block.options)
         {
-            var isvalid = isValid(p, owner);
+            var isvalid = CanSelectOption(owner, p);
             var executedd = isvalid && Execute(owner, p);
             if (executedd)
             {
@@ -2082,7 +2096,7 @@ public static class EventUtility
         var com = scr_System_Serializer.current?.MasterList?.COMs?.GetByID(preview.com);
         var job = receiver == null ? doer.InteractionJob : receiver.InteractionJob;
         if (com == null || job == null || job.ParentRoom == null) return null;
-        int requesterRef = op.RunsAP ? owner.Self?.RefID ?? -1 : -1;
+        int requesterRef = op.RunsAP ? PreviewRequesterRef(owner, op, preview) : -1;
         var ap = com.MakePackage(job, new List<int>() { doer.RefID }, receiver == null ? new List<int>() : new List<int>() { receiver.RefID }, requesterRef);
         if (ap != null)
         {
@@ -2090,6 +2104,13 @@ public static class EventUtility
             ap.SkipPermissions = OptionAPPermissions(op, preview) == PermissionModeSkip;
         }
         return ap;
+    }
+
+    /// <summary>EventAPPreview.requester: "" = the event self, "none" = nobody (-1), else the target key's single character</summary>
+    static int PreviewRequesterRef(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview)
+    {
+        if (string.IsNullOrEmpty(preview.requester)) return owner.Self?.RefID ?? -1;
+        return ResolvePreviewActor(owner, op, preview.requester)?.RefID ?? -1;
     }
 
     static string OptionAPPermissions(Event.EventEntry.Options op, EventAPPreview preview) =>
@@ -2400,7 +2421,7 @@ public static class EventUtility
             exec.arguments.Add(config.ignoreStatCost.ToString());
             exec.arguments.Add(config.forceAccept.ToString());
             exec.arguments.Add(OptionAPPermissions(option, config));
-            return ExecuteAPOnSingleChara(owner, exec, resolveInEvent: true);
+            return ExecuteAPOnSingleChara(owner, exec, resolveInEvent: true, requesterRefOverride: PreviewRequesterRef(owner, option, config));
         }
         return false;
     }
@@ -2626,7 +2647,8 @@ public static class EventUtility
         return true;
     }
 
-    static bool ExecuteAPOnSingleChara(EventInstance owner, Event.EventEntry.Executor exec, bool resolveInEvent = false)
+    /// <param name="requesterRefOverride">option APs: the requester EventAPPreview.requester resolved to (else event self / -1)</param>
+    static bool ExecuteAPOnSingleChara(EventInstance owner, Event.EventEntry.Executor exec, bool resolveInEvent = false, int? requesterRefOverride = null)
     {
         bool untilClimax = exec.Type == Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax;
         List<Character_Trainable> doers = null, receivers = null;
@@ -2759,7 +2781,7 @@ public static class EventUtility
         if (showExp || owner.EntryResultsSilentActive) owner.TrackExperience(collector.exp);
         var participantRefs = participants.Select(c => c.RefID).ToList();
         var doerRefs = doers.Select(c => c.RefID).ToList();
-        int requesterRef = resolveInEvent ? owner.Self?.RefID ?? -1 : -1;
+        int requesterRef = requesterRefOverride ?? (resolveInEvent ? owner.Self?.RefID ?? -1 : -1);
         var previousJobs = doers.ToDictionary(c => c, c => c.CurrentJob);
         checkpoints = required.ToDictionary(c => c, c => c.Stats.SexStimulation?.UnclampedSeverity ?? 0f);
         var previousFamily = owner.SilentFamily;
@@ -5210,11 +5232,25 @@ public static class EventUtility
                 if (exec.arguments.Count < 2) return false;
 
                 if (!TryResolveExecTargets(owner, exec.arguments[0], out var traders) || traders.Count < 1 || traders[0] == null) return false;
-                if (!TryResolveExecTargets(owner, exec.arguments[1], out var sellers) || sellers.Count < 1 || sellers[0] == null) return false;
                 var trader = traders[0];
-                var seller = sellers[0];
 
-                var shop = seller.FactionManager.CurrentlyActiveFaction;
+                Manageable shop = null;
+                if (exec.arguments[1] == "jobOwner")
+                {
+                    I_IsJobGiver jobOwner = null;
+                    if (owner.AppendStrings.TryGetValue(CraneMachineUtility.SourceJobRefKey, out var refs) && refs != null && refs.Count > 0 && int.TryParse(refs[0], out int jobRef))
+                    {
+                        var job = scr_System_CampaignManager.current.FindJobInstanceByID(jobRef, false);
+                        if (job != null) jobOwner = job.FactionOwner;
+                    }
+                    if (jobOwner == null && trader.CurrentJob != null) jobOwner = trader.CurrentJob.FactionOwner;
+                    shop = jobOwner as Manageable ?? jobOwner?.Faction;
+                }
+                else
+                {
+                    if (!TryResolveExecTargets(owner, exec.arguments[1], out var sellers) || sellers.Count < 1 || sellers[0] == null) return false;
+                    shop = sellers[0].FactionManager.CurrentlyActiveFaction;
+                }
                 if (shop == null) return false;
 
                 var payer = trader.FactionManager.HomeFactions.Count > 0 ? trader.FactionManager.HomeFactions[0] : null;

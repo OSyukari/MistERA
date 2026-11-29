@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -31,7 +31,17 @@ public class Requirement_Faction
     /// this tooltip. The crane event reads the same inventoryTags.
     /// </summary>
     public CraneMachineUtility.PrizeRequirement requireCranePrize = null;
-    public bool Validate(I_IsJobGiver m, out string tooltip, bool ignoreMealHour = false)
+    /// <summary>
+    /// Only valid while the faction has at least one entry in salesInventory (e.g. com_furniture_self_checkout).
+    /// Like requireMealHour / requireCranePrize, not part of isValid so the command is shown invalid with a tooltip.
+    /// </summary>
+    public bool requireSalesInventory = false;
+    /// <summary>
+    /// Only valid while the job's room is in its active hours (Room_Instance.IsCurrentlyActive, falling back to
+    /// Manageable.IsActiveHour when no room is passed). Not part of isValid so the command is shown invalid with a tooltip.
+    /// </summary>
+    public bool requireRoomActive = false;
+    public bool Validate(I_IsJobGiver m, out string tooltip, bool ignoreMealHour = false, Room_Instance room = null)
     {
         tooltip = "";
         var mm = m as Manageable;
@@ -46,6 +56,22 @@ public class Requirement_Faction
             tooltip = LocalizeDictionary.QueryThenParse("ui_RequireFactionExisting_requireCranePrize")
                     .Replace("$faction$", m == null ? "-" : m.FactionDisplayName);
             return false;
+        }
+        if (requireSalesInventory && (mm == null || mm.salesInventory == null || mm.salesInventory.Inventory.Count < 1))
+        {
+            tooltip = LocalizeDictionary.QueryThenParse("ui_RequireFactionExisting_requireSalesInventory")
+                    .Replace("$faction$", m == null ? "-" : m.FactionDisplayName);
+            return false;
+        }
+        if (requireRoomActive)
+        {
+            bool active = room != null ? room.IsCurrentlyActive() : (mm == null || mm.IsActiveHour());
+            if (!active)
+            {
+                tooltip = LocalizeDictionary.QueryThenParse("ui_RequireFactionExisting_requireRoomActive")
+                        .Replace("$faction$", m == null ? "-" : m.FactionDisplayName);
+                return false;
+            }
         }
         if (jobKeyword != "" && (m == null || mm == null || !mm.ExistOngoingProductionOrder(jobKeyword)))
         {

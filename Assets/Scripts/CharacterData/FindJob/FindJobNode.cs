@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -173,7 +173,30 @@ public class TryFindMealNode : TryFindNonJobByTagNode
         if (!c.canEat) return false;
         if (currentLocaleFaction == null) return false;
         if (!currentLocaleFaction.isMealHour) return false;
-        return base.TryGetJob(c, currentJobFaction, currentLocaleFaction, resetJob, currentHour, s);
+        if (base.TryGetJob(c, currentJobFaction, currentLocaleFaction, resetJob, currentHour, s)) return true;
+
+        // Shared physical floor fallback (e.g. mall store clerks eating at the mall food court):
+        // if neither currentLocaleFaction nor currentJobFaction has meal furniture locally, search
+        // sibling/host factions sharing the same physical floor that are currently in a meal hour.
+        if (currentLocaleFaction is Manageable localeManageable)
+        {
+            var possibleMeals = new List<Job_Furniture>();
+            foreach (var sibling in localeManageable.GetSharedFloorFactions())
+            {
+                if (sibling == localeManageable || (I_IsJobGiver)sibling == currentJobFaction) continue;
+                if (!sibling.isMealHour) continue;
+                possibleMeals.AddRange(sibling.GetValidJobs_Heuristics(Heuristic, 1, c, currentHour, filter, tagoverride: tag, s: s));
+            }
+            if (possibleMeals.Count > 0)
+            {
+                Job job = Utility.GetRandomElement(possibleMeals);
+                if (s != null) s.Add($"Changing job to shared-floor meal [{tag}] " + (job == null ? "NULL" : String.Join(",", job.allusableCOMStrings) + $"|{(job == null ? "null" : job.RefID)}| in room [" + job.ParentRoom.DisplayName + "]"));
+                c.ChangeCurrentJob(job, "", tag);
+                if (c.CurrentJob != job) Debug.LogError($"Error in changing job from {(c.CurrentJob == null ? "null" : c.CurrentJob.RefID)} to {(job == null ? "null" : job.RefID)}");
+                return true;
+            }
+        }
+        return false;
     }
 }
 
@@ -649,11 +672,29 @@ public class TryFindScheduledActivityNode : FindJobNode
         excludePrisonRooms = true
     };
 
+    /// <summary>VisitFilter, also skipping rooms whose gender marker is the opposite sex of the visitor's (respectRoomGender).</summary>
+    public static readonly PathingRoomFilter VisitFilterRespectGender = new PathingRoomFilter()
+    {
+        checkBlacklist = true,
+        skipPrivateRoom = false,
+        searchJobList = false,
+        searchNonJobList = true,
+        excludePrisonRooms = true,
+        respectRoomGender = true
+    };
+
+    /// <summary>The booked-visit search for activity: VisitFilterRespectGender unless it opts out (RecreationActivity.respectRoomGender false); no activity = gendered.</summary>
+    public static PathingRoomFilter VisitFilterFor(RecreationActivity activity)
+    {
+        return activity == null || activity.respectRoomGender ? VisitFilterRespectGender : VisitFilter;
+    }
+
     public override bool TryGetJob(Character_Trainable c, I_IsJobGiver currentJobFaction, I_IsJobGiver currentLocaleFaction, bool resetJob, int currentHour, List<string> s)
     {
         var booking = c.FactionManager?.GetEffectiveBooking(currentHour);
         if (!RecreationUtility.PrepareVisitOutfit(c, booking, currentJobFaction)) return false;
-        return RunVisit(c, currentJobFaction, resetJob, currentHour, Heuristic, filter, s);
+        return RunVisit(c, currentJobFaction, resetJob, currentHour, Heuristic, filter, s,
+            booking == null ? null : RecreationUtility.SandboxRoomRefs(booking.Faction, booking.GetActivity(c.FactionManager)));
     }
 
     /// <summary>
@@ -893,8 +934,10 @@ public class TryFindScheduledJobNode : FindJobNode
         var venue = booking.Faction;
         if (chargeFee && !booking.entranceFeeCharged && venue != null && (I_IsJobGiver)venue == c.FactionManager.CurrentLocaleFaction)
             RecreationUtility.ChargeEntranceFee(c, venue, booking.GetActivity(c.FactionManager), booking);
+        var activity = booking.GetActivity(c.FactionManager);
         return TryFindScheduledActivityNode.RunVisit(c, currentJobFaction, resetJob, currentHour,
-            FactionUtility.GetHeuristic(PathfindHeuristic.random), TryFindScheduledActivityNode.VisitFilter, s);
+            FactionUtility.GetHeuristic(PathfindHeuristic.random), TryFindScheduledActivityNode.VisitFilterFor(activity), s,
+            RecreationUtility.SandboxRoomRefs(venue, activity));
     }
 }
 

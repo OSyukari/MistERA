@@ -80,7 +80,13 @@
                 "initialPersonalRelationship_isA": false
             }
         ],
-        "initialInventory": [],
+        "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_stocking" },
+      { "ID": "clothing_jp_gu_floral_longdress" },
+      { "ID": "clothing_jp_gu_ballet_flats" }
+    ],
         "_comment_defaultHairstyle": "Black hair in a loose high ponytail (character card + portrait).",
         "defaultHairstyle": {
             "hairstyleID": "hairstyle_ponytail",

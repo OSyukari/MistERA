@@ -412,7 +412,7 @@ public class scr_System_Serializer : MonoBehaviour
         Observer_LoadProgress?.Invoke(0.10f, "Loading definitions...");
         yield return null;
         // before master dictionary load, central control player pref must exist to check language
-        LoadDefs(scr_System_CentralControl.current.isSafeMode);
+        yield return LoadDefs(scr_System_CentralControl.current.isSafeMode);
 
         Observer_LoadProgress?.Invoke(0.35f, "Loading characters...");
         yield return null;
@@ -768,18 +768,33 @@ public class scr_System_Serializer : MonoBehaviour
     /// </summary>
     readonly List<(FileInfo file, string text, ModInfo mod)> characterFiles = new List<(FileInfo, string, ModInfo)>();
 
-    protected void LoadDefs(bool safeMode)
+    /// <summary>
+    /// Coroutine: yields whenever a frame's worth of time has passed so the loading screen keeps updating
+    /// (on a cold HDD the per-file reads dominate and would otherwise freeze the editor for minutes).
+    /// Progress covers the [0.10, 0.35) slice of overall boot progress.
+    /// </summary>
+    protected IEnumerator LoadDefs(bool safeMode)
     {
         List<string> skippedFiles = new List<string>();
         List<string> loadedFiles = new List<string>();
         string path = DataPath;
         MasterList = new MasterList();
         MasterList.InitializeLists(true);
-        if (!Directory.Exists(path)) { Debug.LogError($"Error in LoadDefs, path [{path}] do not exist"); return; }
+        if (!Directory.Exists(path)) { Debug.LogError($"Error in LoadDefs, path [{path}] do not exist"); yield break; }
 
         characterFiles.Clear();
-        foreach (var (file, relativePath, mod) in GetDefJsonFiles())
+        var defFiles = GetDefJsonFiles();
+        DefTextCache.Begin();
+        var frameTimer = System.Diagnostics.Stopwatch.StartNew();
+        for (int i = 0; i < defFiles.Count; i++)
         {   // all files must be index_com files
+            if (frameTimer.ElapsedMilliseconds > 50)
+            {
+                Observer_LoadProgress?.Invoke(0.10f + 0.25f * i / defFiles.Count, $"Loading definitions... {i}/{defFiles.Count} files parsed");
+                yield return null;
+                frameTimer.Restart();
+            }
+            var (file, relativePath, mod) = defFiles[i];
             string text = ModLoader.ReadPatched(file, relativePath);
             // character candidates for LoadCharactersFoldersJSON, which applies its own filters (filtered files included).
             // Newtonsoft matches property names case-insensitively, so a file without "baseid" can't yield a baseID
@@ -808,6 +823,8 @@ public class scr_System_Serializer : MonoBehaviour
                 loadedFiles.Add($"Reading json file {file.FullName}");
             }
         }
+        DefTextCache.End();
+        Observer_LoadProgress?.Invoke(0.35f, $"Loading definitions... {defFiles.Count}/{defFiles.Count} files parsed");
         // About.json "Dictionary" of every installed mod, enabled or not (display text only, the mod manager needs disabled
         // mods' names too), in load order. Localization without def files, so art-only mods stay art-only
         foreach (var mod in Mods)
@@ -829,7 +846,10 @@ public class scr_System_Serializer : MonoBehaviour
         if (Directory.Exists(DataPath))
         {
             foreach (var file in new DirectoryInfo(DataPath).GetFiles("*.json", SearchOption.AllDirectories))
+            {
+                if (IsInXMetaFolder(file)) continue;
                 results.Add((file, ModLoader.RelativePath(DataPath, file), null));
+            }
         }
         foreach (var mod in Mods)
         {
@@ -837,11 +857,21 @@ public class scr_System_Serializer : MonoBehaviour
             foreach (var file in new DirectoryInfo(mod.folderPath).GetFiles("*.json", SearchOption.AllDirectories))
             {
                 // json inside the mod's Assetpacks/ is never loaded (art only there)
-                if (!mod.IsDataFile(file) || mod.IsInAssetPacks(file)) continue;
+                if (!mod.IsDataFile(file) || mod.IsInAssetPacks(file) || IsInXMetaFolder(file)) continue;
                 results.Add((file, ModLoader.RelativePath(mod.folderPath, file), mod));
             }
         }
         return results;
+    }
+
+    /// <summary>
+    /// True if any folder on the file's path is named "x_meta" (image metadata of unpacked character cards, never defs).
+    /// </summary>
+    private static bool IsInXMetaFolder(FileInfo file)
+    {
+        string path = file.FullName;
+        return path.Contains("\\x_meta\\", StringComparison.OrdinalIgnoreCase)
+            || path.Contains("/x_meta/", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>

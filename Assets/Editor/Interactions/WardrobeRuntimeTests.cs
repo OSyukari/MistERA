@@ -50,12 +50,14 @@ public static class WardrobeRuntimeTests
                     { [BodyPartEquipSlot.Lower] = new List<string> { "swimwear" } }, personalitySlotTags = new List<string> { "swimwear" } }
             };
             const int day = 100;
-            Require(!wardrobe.TryActivityOutfit(venue, swimming, null, day, out _, out _), "Player home received automatic activity clothes.");
-            Set(f, "Faction_Home_Temporary_Cache", trip);
             Require(wardrobe.TryActivityOutfit(venue, swimming, null, day, out var supplied, out _) && supplied != null,
+                "Player home did not receive supplied activity clothes.");
+            Set(f, "Faction_Home_Temporary_Cache", trip);
+            Require(wardrobe.TryActivityOutfit(venue, swimming, null, day, out supplied, out _) && supplied != null,
                 "NPC-managed temporary home did not enable supplied clothes.");
             trip.ManagerRefs.Add(0);
-            Require(!wardrobe.TryActivityOutfit(venue, swimming, null, day, out _, out _), "Player-managed temporary home enabled free clothes.");
+            Require(wardrobe.TryActivityOutfit(venue, swimming, null, day, out supplied, out _) && supplied != null,
+                "Player-managed temporary home did not receive supplied activity clothes.");
             Set(f, "Faction_Home_Temporary_Cache", null);
 
             var stock = new[] { new Item_Instance("clothing_jp_dkn_swim_trunks", ""), new Item_Instance("clothing_jp_dkn_rash_guard", "") };
@@ -124,6 +126,7 @@ public static class WardrobeRuntimeTests
             Require(removed == 2 && pruned.pieces.Count == 0, "Reopening an edit retained unavailable clothing.");
             Require(wardrobe.GetPlayerOutfit(poolKey).pieces.Count == 2, "Beginning/canceling an edit changed the saved outfit.");
             Require(wardrobe.SavePlayerOutfit(pruned, out _), "Could not save a pruned draft.");
+            swimming.outfit = null; // no supplied outfit either: nothing valid remains
             Require(!wardrobe.TryActivityOutfit(venue, swimming, null, day, out _, out _), "Activity remained available without a valid outfit.");
             Require((bool)prepare.Invoke(wardrobe, new object[] { visit }) && ReferenceEquals(visitOutfitField.GetValue(visit), visitOutfit),
                 "An edit rerolled the outfit for a visit already prepared.");
@@ -208,7 +211,38 @@ public static class WardrobeRuntimeTests
             c.Appearance = Humanoid_GenderAppearance.Inhuman;
             Require(!wardrobe.ValidateDraft(onePieceDraft, out _), "Animal was allowed to wear humanoid swimsuit.");
 
-            Debug.Log("Wardrobe selection, temporary-home ownership, inventory, save/load, dress code and intendedFor checks passed.");
+            // ConditionalOutfit: selects appearance-matched wearable outfit and filters out unwearable ones for animals.
+            var condActivity = new RecreationActivity
+            {
+                ID = "cond_swim",
+                outfit = new OutfitSet { overrideSkin = true, overrideInner = true, overrideOuter = true,
+                    pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_dkn_swim_trunks"), new OutfitPiece("clothing_jp_dkn_rash_guard") } },
+                conditionalOutfits = new List<ConditionalOutfit>
+                {
+                    new ConditionalOutfit
+                    {
+                        ID = "f", priority = 20, requireTags_any = new List<string> { "appearance_female" },
+                        outfit = new OutfitSet { overrideSkin = true, overrideInner = true, overrideOuter = true,
+                            pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_dkn_swimsuit_onepiece") } }
+                    },
+                    new ConditionalOutfit
+                    {
+                        ID = "m", priority = 10, requireTags_all = new List<string> { "appearance_male" },
+                        outfit = new OutfitSet { overrideSkin = true, overrideInner = true, overrideOuter = true,
+                            pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_dkn_swim_trunks") } }
+                    }
+                }
+            };
+            Require(condActivity.ResolveOutfitFor(c) == null, "Animal should not receive humanoid conditional or fallback outfit.");
+            Set(c, "_actorKeywords", new List<string> { "humanrace" });
+            c.Appearance = Humanoid_GenderAppearance.Female;
+            Require(condActivity.ResolveOutfitFor(c)?.pieces[0].baseID == "clothing_jp_dkn_swimsuit_onepiece", "Female did not receive female conditional outfit.");
+            c.Appearance = Humanoid_GenderAppearance.Male;
+            Require(condActivity.ResolveOutfitFor(c)?.pieces[0].baseID == "clothing_jp_dkn_swim_trunks", "Male did not receive male conditional outfit.");
+            var newDraft = wardrobe.BeginEdit(wardrobe.NewPoolKey(), out _);
+            Require(!newDraft.overrideSkin && newDraft.overrideInner && newDraft.overrideOuter, "New draft should default overrideSkin=false.");
+
+            Debug.Log("Wardrobe selection, temporary-home ownership, inventory, save/load, dress code, intendedFor and conditionalOutfit checks passed.");
         }
         finally { UnityEngine.Object.DestroyImmediate(c); }
     }

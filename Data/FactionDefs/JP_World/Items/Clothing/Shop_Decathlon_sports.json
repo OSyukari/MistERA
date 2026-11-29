@@ -6,7 +6,7 @@
             "id":"clothing_jp_dkn_sports_bra",
             "promptTags":["sports bra","athletic wear"],
             "displayName":"DECATHL○N Compression Sports Bra",
-            "Tags":["rarity_common","sportswear"],
+            "Tags":["rarity_common","sportswear","underwear"],
             "value":2800,
             "itemComps_Template":[
                 {
@@ -332,6 +332,46 @@
                     }
                 }
             ]
+        },
+        {
+            "_comment":"Sauna / bath towels use Inner layer so they stay usable in safe mode (which removes Skin items).",
+            "id":"clothing_jp_dkn_bathtowel_wrap",
+            "promptTags":["bath towel","towel wrap","wrapped in a towel"],
+            "displayName":"DECATHL○N Bath Towel (Wrap)",
+            "Tags":["rarity_common","bathtowel"],
+            "value":1800,
+            "itemComps_Template":[
+                {
+                    "compType":"ItemComponent_Equippable",
+                    "comp_Equippable": {
+                        "requireActorTags_any": ["humanrace", "humanoid", "android"],
+                        "intendedFor": { "appearance": ["Female"] },
+                        "equipSlot":["Torso"],
+                        "equipLayer":"Inner",
+                        "coverSlot":["Lower"],
+                        "revealing":"ShapeReveal"
+                    }
+                }
+            ]
+        },
+        {
+            "id":"clothing_jp_dkn_bathtowel_waist",
+            "promptTags":["bath towel","waist towel","towel around waist"],
+            "displayName":"DECATHL○N Bath Towel (Waist)",
+            "Tags":["rarity_common","bathtowel"],
+            "value":1500,
+            "itemComps_Template":[
+                {
+                    "compType":"ItemComponent_Equippable",
+                    "comp_Equippable": {
+                        "requireActorTags_any": ["humanrace", "humanoid", "android"],
+                        "intendedFor": { "appearance": ["Male"] },
+                        "equipSlot":["Lower"],
+                        "equipLayer":"Inner",
+                        "revealing":"ShapeReveal"
+                    }
+                }
+            ]
         }
     ]
     },
@@ -397,7 +437,13 @@
         "clothing_jp_dkn_swim_trunks_tooltip":"宽松的及膝泳裤，速干面料。",
 
         "clothing_jp_dkn_rash_guard":"防晒泳衣",
-        "clothing_jp_dkn_rash_guard_tooltip":"长袖防晒泳衣，防晒也防擦伤。"
+        "clothing_jp_dkn_rash_guard_tooltip":"长袖防晒泳衣，防晒也防擦伤。",
+
+        "clothing_jp_dkn_bathtowel_wrap":"裹胸浴巾",
+        "clothing_jp_dkn_bathtowel_wrap_tooltip":"柔软吸水的大号浴巾，从胸口一直裹到大腿，适合桑拿与更衣。",
+
+        "clothing_jp_dkn_bathtowel_waist":"围腰浴巾",
+        "clothing_jp_dkn_bathtowel_waist_tooltip":"厚实的棉质浴巾，系在腰间遮住下身，适合桑拿与更衣。"
             },
             "en-us":
             {
@@ -459,7 +505,13 @@
         "clothing_jp_dkn_swim_trunks_tooltip":"Loose knee-length swim trunks in quick-dry fabric.",
 
         "clothing_jp_dkn_rash_guard":"Rash Guard",
-        "clothing_jp_dkn_rash_guard_tooltip":"A long-sleeve rash guard that protects against sun and scrapes."
+        "clothing_jp_dkn_rash_guard_tooltip":"A long-sleeve rash guard that protects against sun and scrapes.",
+
+        "clothing_jp_dkn_bathtowel_wrap":"Wrap Bath Towel",
+        "clothing_jp_dkn_bathtowel_wrap_tooltip":"A soft, absorbent full-length bath towel wrapped from chest to thigh for the sauna and locker room.",
+
+        "clothing_jp_dkn_bathtowel_waist":"Waist Bath Towel",
+        "clothing_jp_dkn_bathtowel_waist_tooltip":"A thick cotton bath towel wrapped around the waist for the sauna and locker room."
             }
         }
     }

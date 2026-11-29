@@ -29,7 +29,15 @@
       { "baseID": "BocchiRock_Char_Hitori_Gotoh", "initialPersonalRelationship": "relationship_friend" },
       { "baseID": "BocchiRock_Char_Ikuyo_Kita", "initialPersonalRelationship": "relationship_friend" }
     ],
-    "initialInventory": [],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_jp_aoy_dress_shirt" },
+      { "ID": "clothing_jp_gu_skinny_jeans" },
+      { "ID": "clothing_jp_aoy_bomber_jacket" },
+      { "ID": "clothing_jp_aoy_casual_sneakers" }
+    ],
     "defaultHairstyle": { "hairstyleID": "hairstyle_bob", "slotSelection": { "front": "hair_front_straight_bangs" } },
     "CharacterCard": "<Ryo_Yamada>\nIdentity: Ryo Yamada, Kessoku Band bassist, backing vocalist, and composer.\nCurrent timeline: Lives alone in a small Saitama apartment after being kicked out of her family home. She remains active in Kessoku Band and posts as worldwideyamada on Twitta.\nCharacter: Quiet and cool at first glance, but actually eccentric, mischievous, and pleased to be regarded as a weirdo. She prefers solitude and escapes obligations with implausible excuses, yet becomes intensely articulate about music and insists on artistic honesty. From a wealthy family but perpetually broke after buying equipment, she casually borrows money and treats roadside weeds as a meal. Nijika is her deepest social anchor.\nAppearance: Short blue hair with two black square clips, light chartreuse eyes, and a mole under the left eye.\n</Ryo_Yamada>",
     "Skills": null

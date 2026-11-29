@@ -784,6 +784,20 @@ public static partial class RecreationUtility
         result.Sort((a, b) => OccurrenceStart(a).CompareTo(OccurrenceStart(b)));
     }
 
+    /// <summary>
+    /// The RefIDs of venue's rooms listed in activity.sandboxRoomIDs - the restrictRoomList its participants' sandbox
+    /// searches use (TryFindScheduledActivityNode.RunVisit). Null = no restriction (no list, or no venue).
+    /// </summary>
+    public static List<int> SandboxRoomRefs(Manageable venue, RecreationActivity activity)
+    {
+        var ids = activity?.sandboxRoomIDs;
+        if (venue == null || ids == null || ids.Count == 0 || venue.ManagedRooms == null) return null;
+        var result = new List<int>(ids.Count);
+        foreach (var r in venue.ManagedRooms.Values)
+            if (r?.Base != null && ids.Contains(r.Base.ID)) result.Add(r.RefID);
+        return result;
+    }
+
     static void FillActivityRooms(Manageable venue, RecreationActivity activity, Character_Trainable host, List<Room_Instance> result)
     {
         if (venue == null) return;

@@ -102,6 +102,8 @@ public partial class Character_Wardrobe
         if (activePieces == null) activePieces = new Dictionary<int, OutfitPiece>();
         if (seededKeys == null) seededKeys = new List<string>();
         if (playerOutfits == null) playerOutfits = new List<OutfitSet>();
+        if (randomOutfitKeys == null) randomOutfitKeys = new HashSet<string>();
+        if (activeRandomSelections == null) activeRandomSelections = new Dictionary<string, string>();
         playerOutfits.RemoveAll(x => x == null || string.IsNullOrEmpty(x.key));
         foreach (var edited in playerOutfits)
         {
@@ -157,7 +159,7 @@ public partial class Character_Wardrobe
         if (jobGiver == null || memberType == null) return "";
         var key = OutfitUtility.MemberTypeKey(jobGiver.FactionID, memberType);
         RegisterKey(key);
-        var source = memberType.OutfitKeyType?.outfit;
+        var source = memberType.OutfitKeyType?.ResolveOutfitFor(owner);
         if (source != null) SeedOutfit(key, source);
         var activities = memberType.recreation?.activities;
         if (activities != null) foreach (var a in activities) if (a != null) RegisterActivity(jobGiver.FactionID, a);
@@ -189,7 +191,8 @@ public partial class Character_Wardrobe
     {
         var key = OutfitUtility.ActivityKey(factionID, activity);
         RegisterKey(key);
-        if (activity?.outfit != null) SeedOutfit(key, activity.outfit);
+        var source = activity?.ResolveOutfitFor(owner);
+        if (source != null) SeedOutfit(key, source);
         return key;
     }
 
@@ -299,7 +302,8 @@ public partial class Character_Wardrobe
             if (activeVisitOutfit != null) return activeVisitOutfit;
             if (string.IsNullOrEmpty(activeKey) || activeKey.StartsWith("@party:", System.StringComparison.Ordinal)
                 || activePlayerEdited == null) return ResolveOutfit(activeKey);
-            return activePlayerEdited.Value ? GetPlayerOutfit(activeKey) : GetAutomaticOutfit(activeKey);
+            return (activePlayerEdited.Value ? GetPlayerOutfit(activeKey) : GetAutomaticOutfit(activeKey))
+                ?? GetFilteredFallbackOutfit(activeKey);
         }
     }
 
@@ -312,7 +316,7 @@ public partial class Character_Wardrobe
             var party = WardrobeParty;
             return party != null && party.OutfitKey == key ? party.GetOutfit(owner) : null;
         }
-        return GetOutfit(key);
+        return GetOutfit(key) ?? GetFilteredFallbackOutfit(key);
     }
 
     /// <summary>
@@ -617,6 +621,7 @@ public partial class Character_Wardrobe
     {
         wantedValid = false;
         refusedVisit = null;
+        InvalidateRandomCache();
     }
 
     /// <summary>
@@ -735,12 +740,15 @@ public partial class Character_Wardrobe
         if (WardrobeParty == null)
         {
             PriorityHome(out bool isTemp);
-            var sleepOutfit = PersonalOutfit(isTemp ? OutfitUtility.Key_SleepTemp : OutfitUtility.Key_Sleep);
+            string sleepKey = isTemp ? OutfitUtility.Key_SleepTemp : OutfitUtility.Key_Sleep;
+            var sleepOutfit = PersonalOutfit(sleepKey);
+            if (sleepOutfit == null && !scr_System_CentralControl.current.isSafeMode)
+                sleepOutfit = GetFilteredFallbackOutfit(sleepKey);
             if (sleepOutfit != null)
             {
                 if (sleepOutfit.key != activeKey || activeOutdated || VariantsChanged(sleepOutfit)) ApplyOutfit(sleepOutfit);
-                return;
             }
+            return;
         }
         if (scr_System_CentralControl.current.isSafeMode) return;
         owner.Undress(BodyEquipLayer.Outer, Revealing.Erotic, true, false);
@@ -759,6 +767,7 @@ public partial class Character_Wardrobe
     {
         if (owner == null || owner.Body == null) return;
         var body = owner.Body;
+        string previousActiveKey = activeKey;
 
         foreach (var id in activePieces.Keys.ToList())
         {
@@ -784,6 +793,10 @@ public partial class Character_Wardrobe
             worn = visitStart.HasValue || !(target.variants?.Count > 0) ? target : target.Resolve(ContextTags(), out signature);
             if (target.key == OutfitUtility.Key_Default && worn.IsEmpty) worn = null;
         }
+
+        string newActiveKey = worn != null ? target.key : "";
+        if (!string.IsNullOrEmpty(previousActiveKey) && previousActiveKey != newActiveKey)
+            ClearRandomSelectionForPoolKey(previousActiveKey);
 
         if (worn != null)
         {

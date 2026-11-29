@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
@@ -717,7 +717,7 @@ public class MemoryManager
     /// <returns></returns>
     public Memory_Entry AddEntry(EvaluationPackage ep, int duration = -1, bool mergeWithAll = false, bool interrupted = false)
     {
-
+        if (ep == null || (ep.Package != null && ep.Package.isTemporaryAP)) return null;
 
         List<string> selfTags, targetTags;
         Memory_Attitude attitude;

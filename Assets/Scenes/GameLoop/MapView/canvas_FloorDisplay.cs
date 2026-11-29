@@ -1035,6 +1035,7 @@ public class canvas_RoomDisplay : scr_Menu, IPointerClickHandler
 
         return LocalizeDictionary.QueryThenParse("ui_map_roomTooltip")
             .Replace("$room$", room.DisplayName)
+            .Replace("$faction$", room.FactionOwner != null ? room.FactionOwner.FactionDisplayName : "-")
             .Replace("$items$", room.Inventory.PrintContent(" ", true))
             .Replace("$furnitures$", room.DisplayableFurnitureNames)
             .Replace("$names$", names.Count > 0 ? String.Join(" ", names) : "-")
@@ -1272,6 +1273,7 @@ public class canvas_RoomDisplay : scr_Menu, IPointerClickHandler
             if (scr_System_CampaignManager.current.CurrentRoom == room)
             {
                 this.text.Toggle(true, true);
+                this.tooltip = ttip.Replace("$time$", "0");
                 return true;
             }
             else if (scr_System_CampaignManager.current.Player.ScopeRef != -1)

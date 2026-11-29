@@ -10,6 +10,7 @@ public class scr_inputFieldLink : MonoBehaviour
     public TMP_Text self_placeholder;
     public TMP_Text self_text;
     public Image selfBG;
+    public string placeholderText = "";
 
 
     protected void Awake()
@@ -26,6 +27,13 @@ public class scr_inputFieldLink : MonoBehaviour
 
         color.selectedColor = setting.BackgroundColor_Opaque.Color;
         this.self_inputfield.selectionColor = setting.BackgroundColor_Opaque.Color;
+
+        if (!string.IsNullOrEmpty(placeholderText))
+        {
+            TMP_Text target = this.self_inputfield.placeholder as TMP_Text;
+            if (target == null) target = this.self_placeholder;
+            if (target != null) target.text = LocalizeDictionary.QueryThenParse(placeholderText);
+        }
     }
 
     public void Initialize(TextMeshProUGUI parent, string content="")

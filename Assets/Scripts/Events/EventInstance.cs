@@ -395,7 +395,7 @@ public class EventInstance
     {
         if (ExperienceObserver == null || silent || MessageCollect.PresentationSuppressed)
         {
-            collected.FlushCollectLogsCallback(perspective, snapshot);
+            FlushCollectedIfVisible(collected, perspective, snapshot);
             return;
         }
 
@@ -404,6 +404,22 @@ public class EventInstance
         if (description != null) collected.messages_exp.Add(description);
         var records = new List<I_Records>(collected.messages_exp);
         foreach (var record in records) ObserveExperience(record);
+        FlushCollectedIfVisible(collected, perspective, snapshot);
+    }
+
+    /// <summary>
+    /// The event's own log output follows its visibility (isVisible: silent / displayOverride / self seen by the player),
+    /// like its lines: an unseen event's collected logs are finalized and dropped instead of reaching the player's log.
+    /// Silent runs and suppressed presentation keep their own handling (FlushCollectLogsCallback).
+    /// </summary>
+    void FlushCollectedIfVisible(MessageCollect collected, Character_Trainable perspective, UISpec snapshot)
+    {
+        if (!silent && !MessageCollect.PresentationSuppressed && !isVisible)
+        {
+            collected.exp.Finalize(out _);
+            collected.Clear();
+            return;
+        }
         collected.FlushCollectLogsCallback(perspective, snapshot);
     }
 
@@ -458,7 +474,7 @@ public class EventInstance
         collected.Finalize(out var summary, false, false, true);
         if (summary == null) return;
         if (silent) SilentSink?.Capture(new List<I_Records> { summary });
-        else
+        else if (isVisible)
         {
             var perspective = Self;
             var snapshot = CurrentUISpec.Clone();

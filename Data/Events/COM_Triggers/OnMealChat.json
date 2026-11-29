@@ -1,5 +1,5 @@
 {
-    "_comment": "Mealtime chat (com_furniture_getmeal results_AP, requireSuccess, playerAsSelf - the player answers when at the table). Flow graph: OnMealChat_flow.svg. Diners who can act are paired 1:1 at random (PopRandomTarget x2) and each pair runs com_interaction_talk; an odd one out eats alone. Player options: [chat with X] = player pairs with X, the rest pair at random; [eat silently] = the player joins the random pairing, and a diner paired with them starts the conversation (doer = the diner); [finish quickly] = the player sits out. NPC-only tables skip the question. Kojo: Meal_Chat (listener reacts to the talker), Meal_Chat_Approach (the diner who starts talking to the player) - no reaction when missing.",
+    "_comment": "Mealtime chat (com_furniture_getmeal results_AP, requireSuccess, playerAsSelf - the player answers when at the table). Flow graph: OnMealChat_flow.svg. Diners who can act are paired 1:1 at random (PopRandomTarget x2) and each pair runs com_interaction_talk as an option AP (requester none: self-initiated; refused = final, no refuse event, no Meal_Chat reaction, the pair line only after a talk that happened); an odd one out eats alone. Player options: [chat with X] = player pairs with X, the rest pair at random; [eat silently] = the player joins the random pairing, and a diner paired with them starts the conversation (doer = the diner); [finish quickly] = the player sits out. NPC-only tables skip the question. Kojo: Meal_Chat (listener reacts to the talker), Meal_Chat_Approach (the diner who starts talking to the player) - no reaction when missing.",
     "Events": {
         "list": [
             {
@@ -167,7 +167,7 @@
                                 "Results": [
                                     { "Type": "FilterTargets", "arguments": ["pair_a", "pair_player", "player"] },
                                     { "Type": "FilterTargets", "arguments": ["pair_b", "npc", "nonPlayer"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "approach_line"] }
+                                    { "Type": "JumpToLabel", "arguments": ["", "approach"] }
                                 ]
                             },
                             {
@@ -175,12 +175,12 @@
                                 "Results": [
                                     { "Type": "FilterTargets", "arguments": ["pair_b", "pair_player", "player"] },
                                     { "Type": "FilterTargets", "arguments": ["pair_a", "npc", "nonPlayer"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "approach_line"] }
+                                    { "Type": "JumpToLabel", "arguments": ["", "approach"] }
                                 ]
                             },
                             {
                                 "option": "two npcs",
-                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "pair_line"] } ]
+                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "talk_pair"] } ]
                             }
                         ]
                     },
@@ -191,14 +191,39 @@
                         "options": [
                             {
                                 "option": "diner talks to the player",
-                                "Results": [
-                                    { "Type": "ExecuteAPOnSingleChara", "arguments": ["npc", "me", "com_interaction_talk", "1", "true", "false", "none", "withCheck"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "approach_kojo"] }
-                                ]
+                                "apPreviews": [ { "doer": "npc", "receiver": "me", "com": "com_interaction_talk", "ignoreStatCost": true, "requester": "none" } ],
+                                "apSuccessLabel": "approach_line",
+                                "apFailureLabel": "approach_failed"
                             },
                             {
-                                "option": "talk failed",
-                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "approach_kojo"] } ]
+                                "option": "approach not possible (blocked): eat on",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "pair_loop"] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "approach_done",
+                        "options": [
+                            {
+                                "option": "show the talk",
+                                "Results": [
+                                    { "Type": "FlushMessageAll", "arguments": ["dc", "ac", "before", "kojo", "exp", "kojo_after", "after"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "approach_kojo"] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "approach_failed",
+                        "options": [
+                            {
+                                "option": "refused: no reaction",
+                                "Results": [
+                                    { "Type": "FlushMessageAll", "arguments": ["ac", "before", "kojo", "exp", "kojo_after", "after"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "pair_loop"] }
+                                ]
                             }
                         ]
                     },
@@ -207,7 +232,7 @@
                         "label": "approach_line",
                         "UISpec": { "portraitRefKey": "npc", "selfTags": ["relaxed", "happy"] },
                         "line": "meal_chat_approach",
-                        "nextEntryLabel": "approach"
+                        "nextEntryLabel": "approach_done"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
@@ -240,14 +265,13 @@
                         "options": [
                             {
                                 "option": "run talk",
-                                "Results": [
-                                    { "Type": "ExecuteAPOnSingleChara", "arguments": ["pair_a", "pair_b", "com_interaction_talk", "1", "true", "false", "none", "kojoOnly"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "pair_kojo"] }
-                                ]
+                                "apPreviews": [ { "doer": "pair_a", "receiver": "pair_b", "com": "com_interaction_talk", "ignoreStatCost": true, "requester": "none" } ],
+                                "apSuccessLabel": "pair_line",
+                                "apFailureLabel": "pair_failed"
                             },
                             {
-                                "option": "talk failed",
-                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "pair_kojo"] } ]
+                                "option": "talk not possible (blocked): eat on",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "pair_loop"] } ]
                             }
                         ]
                     },
@@ -256,7 +280,23 @@
                         "label": "pair_line",
                         "UISpec": { "portraitRefKey": "pair_b", "selfTags": ["relaxed", "happy"] },
                         "line": "meal_chat_pair",
-                        "nextEntryLabel": "talk_pair"
+                        "Results": [
+                            { "Type": "FlushMessageAll", "arguments": ["ac", "before", "kojo", "kojo_after", "after"] }
+                        ],
+                        "nextEntryLabel": "pair_kojo"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "pair_failed",
+                        "options": [
+                            {
+                                "option": "refused: no reaction",
+                                "Results": [
+                                    { "Type": "FlushMessageAll", "arguments": ["ac", "before", "kojo", "kojo_after", "after"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "pair_loop"] }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",

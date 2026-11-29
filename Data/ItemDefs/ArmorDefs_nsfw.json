@@ -22,6 +22,7 @@
         {
             "id":"clothing_skin_bra",
             "promptTags":["bra"],
+            "Tags":["underwear"],
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Equippable",
@@ -37,11 +38,29 @@
         {
             "id":"clothing_skin_panty",
             "promptTags":["panties"],
+            "Tags":["underwear"],
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Equippable",
                     "comp_Equippable": {
                         "requireActorTags_any": ["humanrace", "humanoid", "android"],
+                        "intendedFor": { "appearance": ["Female"] },
+                        "equipSlot":["Lower"],
+                        "equipLayer":"Skin"
+                    }
+                }
+            ]
+        },
+        {
+            "id":"clothing_skin_briefs",
+            "promptTags":["briefs","male underwear"],
+            "Tags":["underwear"],
+            "itemComps_Template":[
+                {
+                    "compType":"ItemComponent_Equippable",
+                    "comp_Equippable": {
+                        "requireActorTags_any": ["humanrace", "humanoid", "android"],
+                        "intendedFor": { "appearance": ["Male"] },
                         "equipSlot":["Lower"],
                         "equipLayer":"Skin"
                     }
@@ -52,6 +71,7 @@
         {
             "id":"clothing_skin_panty_opencrotch",
             "promptTags":["panties","crotchless panties","exposed crotch"],
+            "Tags":["underwear"],
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Equippable",
@@ -148,6 +168,7 @@
         "clothing_skin_stocking_pantyhose":"连裤袜",
         "clothing_skin_bra":"胸罩",
         "clothing_skin_panty":"内裤",
+        "clothing_skin_briefs":"男士内裤",
         "clothing_skin_panty_opencrotch":"开裆裤",
         "clothing_skin_tights_opencrotch":"开裆连裤袜",
         "clothing_skin_thermaltights_opencrotch":"开裆保暖连裤袜"
@@ -161,6 +182,7 @@
     "clothing_skin_stocking_pantyhose":"Pantyhose",
     "clothing_skin_bra":"Bra",
     "clothing_skin_panty":"Panties",
+    "clothing_skin_briefs":"Briefs",
     "clothing_skin_panty_opencrotch":"Crotchless Panties"
 
             }

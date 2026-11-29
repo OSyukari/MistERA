@@ -12,14 +12,16 @@ public class scr_wardrobe_outfitvariant : MonoBehaviour
 
     public void InitializeData(OutfitVariant var)
     {
-        groupKey.SetText($"group: {var.group}");
+        groupKey.SetText(LocalizeDictionary.QueryThenParse("ui_wardrobe_variant_group").Replace("$group$", var.group));
 
-        var requireString = 
+        var requireString =
             $"{(var.requireTags_all.Count > 0 ? $" All({string.Join(" ", var.requireTags_all)})" : "")}" +
             $"{(var.requireTags_any.Count > 0 ? $" Any({string.Join("|", var.requireTags_any)})" : "")}" +
             $"{(var.excludeTags_any.Count > 0 ? $" Except({string.Join("|", var.excludeTags_any)})" : "")}";
 
-        requires.SetText(requireString.Length > 0 ? $"requires: {requireString}" : "no requirement");
+        requires.SetText(requireString.Length > 0
+            ? LocalizeDictionary.QueryThenParse("ui_wardrobe_variant_requires").Replace("$req$", requireString.Trim())
+            : LocalizeDictionary.QueryThenParse("ui_wardrobe_variant_noRequirement"));
 
         foreach (var i in var.pieces)
         {

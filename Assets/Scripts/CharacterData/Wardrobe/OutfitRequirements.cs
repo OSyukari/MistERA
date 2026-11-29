@@ -7,9 +7,12 @@ using System.Linq;
 public class OutfitRequirements
 {
     public List<string> anyTags = new List<string>();
+    public List<string> anyTags_perItem = new List<string>();
     public List<string> allTags = new List<string>();
     public List<string> excludeTags = new List<string>();
     public List<string> baseIDs = new List<string>();
+    /// <summary>Optional maximum clothing layer allowed (None = unlimited; Skin = only Skin layer; Inner = Skin + Inner).</summary>
+    public BodyEquipLayer maxEquipLayer = BodyEquipLayer.None;
     public Dictionary<BodyPartEquipSlot, Revealing> coverage = new Dictionary<BodyPartEquipSlot, Revealing>();
     /// <summary>Each applicable slot must be occupied/covered by a garment with any of these tags.</summary>
     public Dictionary<BodyPartEquipSlot, List<string>> slotTags = new Dictionary<BodyPartEquipSlot, List<string>>();
@@ -23,7 +26,8 @@ public class OutfitRequirements
     public List<DressCodeRule> conditionalRules = new List<DressCodeRule>();
 
     public bool HasDirectConstraints =>
-        (anyTags?.Count > 0) || (allTags?.Count > 0) || (excludeTags?.Count > 0) || (baseIDs?.Count > 0)
+        (anyTags?.Count > 0) || (anyTags_perItem?.Count > 0) || (allTags?.Count > 0) || (excludeTags?.Count > 0) || (baseIDs?.Count > 0)
+        || maxEquipLayer != BodyEquipLayer.None
         || (coverage?.Count > 0) || (slotTags?.Count > 0) || (personalitySlotTags?.Count > 0)
         || (alternatives?.Count > 0) || (allOf?.Count > 0);
 
@@ -50,6 +54,27 @@ public class OutfitRequirements
         return Combine(this, ruleReqs);
     }
 
+    static string LocalizeSlot(BodyPartEquipSlot slot)
+        => LocalizeDictionary.QueryThenParse("equip_slot_" + Utility.GetEnumString(typeof(BodyPartEquipSlot), slot));
+
+    /// <summary>True if item is allowed by maxEquipLayer, anyTags_perItem and excludeTags (non-clothing layers are always allowed).</summary>
+    public bool IsItemAllowed(Item_Instance item)
+    {
+        if (item == null) return true;
+        var comp = item.Comp_Equippable;
+        if (comp == null || (comp.equipLayer != BodyEquipLayer.Skin && comp.equipLayer != BodyEquipLayer.Inner && comp.equipLayer != BodyEquipLayer.Outer))
+            return true;
+        if (maxEquipLayer != BodyEquipLayer.None && comp.equipLayer > maxEquipLayer)
+            return false;
+        if (excludeTags != null && excludeTags.Count > 0 && excludeTags.Any(t => item.Tags.Contains(t)))
+            return false;
+        if (anyTags_perItem != null && anyTags_perItem.Count > 0 && !anyTags_perItem.Any(t => item.Tags.Contains(t)))
+            return false;
+        return true;
+    }
+
+    public bool HasItemTagFilters => (anyTags_perItem?.Count > 0) || (excludeTags?.Count > 0) || maxEquipLayer != BodyEquipLayer.None;
+
     public bool Check(OutfitEquipmentPreview equipment, out string reason,
         IReadOnlyDictionary<BodyPartEquipSlot, Revealing> personalityCoverage = null, bool explain = true)
     {
@@ -57,23 +82,54 @@ public class OutfitRequirements
             if (requirement != null && !requirement.Check(equipment, out reason, personalityCoverage, explain)) return false;
         reason = "";
         var items = equipment.Items;
+        if (maxEquipLayer != BodyEquipLayer.None)
+        {
+            foreach (var item in items)
+            {
+                var comp = item?.Comp_Equippable;
+                if (comp == null || (comp.equipLayer != BodyEquipLayer.Skin && comp.equipLayer != BodyEquipLayer.Inner && comp.equipLayer != BodyEquipLayer.Outer))
+                    continue;
+                if (comp.equipLayer > maxEquipLayer)
+                {
+                    if (explain)
+                        reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_layerNotAllowed")
+                            .Replace("$item$", item.DisplayName)
+                            .Replace("$layer$", maxEquipLayer.ToString());
+                    return false;
+                }
+            }
+        }
         if (anyTags?.Count > 0 && !items.Any(i => anyTags.Any(t => i.Tags.Contains(t))))
-        { if (explain) reason = "Requires clothing: " + string.Join(", ", anyTags); return false; }
+        { if (explain) reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_requiresClothing").Replace("$tags$", string.Join(", ", anyTags)); return false; }
+        if (anyTags_perItem?.Count > 0)
+        {
+            foreach (var item in items)
+            {
+                if (!IsItemAllowed(item))
+                {
+                    if (explain)
+                        reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_itemNotAllowed")
+                            .Replace("$item$", item.DisplayName)
+                            .Replace("$tags$", string.Join(", ", anyTags_perItem));
+                    return false;
+                }
+            }
+        }
         if (allTags != null) foreach (var tag in allTags)
-            if (!items.Any(i => i.Tags.Contains(tag))) { if (explain) reason = "Requires clothing: " + tag; return false; }
+            if (!items.Any(i => i.Tags.Contains(tag))) { if (explain) reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_requiresClothing").Replace("$tags$", tag); return false; }
         if (excludeTags != null) foreach (var tag in excludeTags)
-            if (items.Any(i => i.Tags.Contains(tag))) { if (explain) reason = "Clothing is not allowed: " + tag; return false; }
+            if (items.Any(i => i.Tags.Contains(tag))) { if (explain) reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_forbidsClothing").Replace("$tags$", tag); return false; }
         if (baseIDs?.Count > 0 && !items.Any(i => baseIDs.Contains(i.BaseID)))
-        { if (explain) reason = "Requires one of: " + string.Join(", ", baseIDs.Select(id => LocalizeDictionary.QueryThenParse(id))); return false; }
+        { if (explain) reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_requiresOneOf").Replace("$items$", string.Join(", ", baseIDs.Select(id => LocalizeDictionary.QueryThenParse(id)))); return false; }
         if (!equipment.CheckCoverage(coverage, out reason, explain)) return false;
         if (slotTags != null) foreach (var rule in slotTags)
             if (!equipment.CheckSlotTags(rule.Key, rule.Value))
-            { if (explain) reason = rule.Key + " requires clothing: " + string.Join(", ", rule.Value); return false; }
+            { if (explain) reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_slotRequiresClothing").Replace("$slot$", LocalizeSlot(rule.Key)).Replace("$tags$", string.Join(", ", rule.Value)); return false; }
         if (personalitySlotTags?.Count > 0 && personalityCoverage != null) foreach (var rule in personalityCoverage)
             if ((int)rule.Value > 0 && !equipment.CheckSlotTags(rule.Key, personalitySlotTags))
-            { if (explain) reason = rule.Key + " requires clothing: " + string.Join(", ", personalitySlotTags); return false; }
+            { if (explain) reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_slotRequiresClothing").Replace("$slot$", LocalizeSlot(rule.Key)).Replace("$tags$", string.Join(", ", personalitySlotTags)); return false; }
         if (alternatives?.Count > 0 && !alternatives.Any(a => a != null && a.Check(equipment, out _, personalityCoverage, explain: false)))
-        { if (explain) reason = "No dress code alternative is satisfied."; return false; }
+        { if (explain) reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_noAlternative"); return false; }
         reason = "";
         return true;
     }
@@ -141,6 +197,76 @@ public class DressCodeRule
 }
 
 /// <summary>
+/// Conditional supplied outfit rule on MemberType / RecreationActivity / RecreationOfferDef.
+/// Matches static actor/appearance/gender tags and verifies the character can actually wear every piece.
+/// </summary>
+[System.Serializable]
+public class ConditionalOutfit
+{
+    public string ID = "";
+    public int priority = 0;
+    public List<string> requireTags_all = new List<string>();
+    public List<string> requireTags_any = new List<string>();
+    public List<string> excludeTags_any = new List<string>();
+    public OutfitSet outfit = null;
+
+    public bool Matches(List<string> tags)
+    {
+        if (requireTags_any != null && requireTags_any.Count > 0 && (tags == null || !requireTags_any.Exists(tags.Contains))) return false;
+        if (requireTags_all != null && requireTags_all.Count > 0 && (tags == null || !requireTags_all.TrueForAll(tags.Contains))) return false;
+        if (excludeTags_any != null && tags != null && excludeTags_any.Exists(tags.Contains)) return false;
+        return true;
+    }
+
+    /// <summary>True if every piece in outfit exists and passes CanBeWornBy(c).</summary>
+    public static bool CanWearOutfit(Character_Trainable c, OutfitSet outfit)
+    {
+        if (outfit == null) return false;
+        if (outfit.pieces != null)
+        {
+            for (int i = 0; i < outfit.pieces.Count; i++)
+            {
+                var piece = outfit.pieces[i];
+                if (piece == null) continue;
+                var item = OutfitUtility.CreatePiece(piece, out _);
+                if (item == null) return false;
+                if (c != null && !item.Comp_Equippable.CanBeWornBy(c, out _, explain: false)) return false;
+            }
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// Selects the highest-priority matching conditional outfit whose pieces can all be worn by c
+    /// (later entry wins ties), falling back to fallback if wearable.
+    /// </summary>
+    public static OutfitSet SelectForCharacter(List<ConditionalOutfit> rules, OutfitSet fallback, Character_Trainable c)
+    {
+        if (rules != null && rules.Count > 0)
+        {
+            var tags = new List<string>();
+            if (c != null) OutfitUtility.GetDressCodeTags(c, tags);
+            var matched = new List<(ConditionalOutfit rule, int index)>();
+            for (int i = 0; i < rules.Count; i++)
+            {
+                var rule = rules[i];
+                if (rule?.outfit != null && rule.Matches(tags)) matched.Add((rule, i));
+            }
+            matched.Sort((a, b) =>
+            {
+                int cmp = b.rule.priority.CompareTo(a.rule.priority);
+                return cmp != 0 ? cmp : b.index.CompareTo(a.index);
+            });
+            for (int i = 0; i < matched.Count; i++)
+            {
+                if (CanWearOutfit(c, matched[i].rule.outfit)) return matched[i].rule.outfit;
+            }
+        }
+        return CanWearOutfit(c, fallback) ? fallback : null;
+    }
+}
+
+/// <summary>
 /// Detached slot projection. Never equips, clones a character, registers items, or fires live equipment callbacks.
 /// Edited outfits reject conflicting pieces rather than silently dropping one as the legacy data-outfit path does.
 /// </summary>
@@ -151,6 +277,7 @@ public class OutfitEquipmentPreview
         public readonly Dictionary<(BodyEquipLayer layer, BodyPartEquipSlot slot), Item_Instance> main = new Dictionary<(BodyEquipLayer, BodyPartEquipSlot), Item_Instance>();
         public readonly Dictionary<(BodyEquipLayer layer, BodyPartEquipSlot slot), Item_Instance> covers = new Dictionary<(BodyEquipLayer, BodyPartEquipSlot), Item_Instance>();
         public bool external;
+        public int externalIndex = -1;
         public Holder parent;
         public List<BodyPartEquipSlot> underSlots;
     }
@@ -216,9 +343,10 @@ public class OutfitEquipmentPreview
     {
         this.character = character;
         if (character?.Body == null) return;
+        int extIdx = 0;
         foreach (var part in character.Body.Body)
         {
-            var h = new Holder { external = true };
+            var h = new Holder { external = true, externalIndex = extIdx++ };
             foreach (var layer in part.equipLayers) foreach (var slot in part.availableSlots)
             {
                 part.TryGetEquip(out var item, layer, slot);
@@ -260,7 +388,7 @@ public class OutfitEquipmentPreview
     {
         reason = "";
         var comp = item?.Comp_Equippable;
-        if (comp == null || comp.equipSlot.Count == 0) { if (explain) reason = "Clothing has no equipment slots."; return false; }
+        if (comp == null || comp.equipSlot.Count == 0) { if (explain) reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_noSlots"); return false; }
         if (!comp.CanBeWornBy(character, out var restrictReason, explain))
         {
             if (explain) reason = item.DisplayName + ": " + restrictReason;
@@ -286,7 +414,8 @@ public class OutfitEquipmentPreview
         if (target == null)
         {
             if (explain)
-                reason = item.DisplayName + (hasMatchingSlots ? " conflicts with other clothing." : " does not fit this body.");
+                reason = LocalizeDictionary.QueryThenParse(hasMatchingSlots ? "ui_wardrobe_req_conflicts" : "ui_wardrobe_req_doesNotFit")
+                    .Replace("$item$", item.DisplayName);
             return false;
         }
         foreach (var slot in comp.equipSlot)
@@ -330,7 +459,7 @@ public class OutfitEquipmentPreview
         foreach (var slot in remaining)
         {
             if (!blockedCovers.Contains(slot)) continue;
-            if (explain) reason = item.DisplayName + " conflicts with other clothing.";
+            if (explain) reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_conflicts").Replace("$item$", item.DisplayName);
             return false;
         }
         return true;
@@ -362,9 +491,137 @@ public class OutfitEquipmentPreview
                 if (item.Comp_Equippable.equipLayer == layer && !equipped.ContainsKey(item)) PutOn(item, false, out _, explain: false);
         }
         if (outfitItems.Any(item => !equipped.ContainsKey(item)))
-        { reason = "Inventory clothing displaces an outfit piece. Replace that layer or remove the conflicting piece."; return false; }
+        { reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_displaced"); return false; }
         reason = "";
         return true;
+    }
+
+    public bool IsOutfitItem(Item_Instance item) => item != null && outfitItems.Contains(item);
+
+    public IReadOnlyList<Item_Instance> ProjectedOutfitItems => outfitItems;
+
+    public List<Item_Instance> GetInheritedItems()
+    {
+        var result = new List<Item_Instance>();
+        foreach (var item in equipped.Keys)
+        {
+            if (item == null || outfitItems.Contains(item)) continue;
+            var comp = item.Comp_Equippable;
+            if (comp == null) continue;
+            if (comp.equipLayer != BodyEquipLayer.Skin && comp.equipLayer != BodyEquipLayer.Inner && comp.equipLayer != BodyEquipLayer.Outer) continue;
+            result.Add(item);
+        }
+        return result;
+    }
+
+    public bool TryGetProjectedSlot(int externalPartIndex, BodyEquipLayer layer, BodyPartEquipSlot slot,
+        out Item_Instance item, out bool isCover, out bool isOutfitPiece)
+    {
+        item = null;
+        isCover = false;
+        isOutfitPiece = false;
+        for (int i = 0; i < holders.Count; i++)
+        {
+            var h = holders[i];
+            if (!h.external || h.externalIndex != externalPartIndex) continue;
+            var key = (layer, slot);
+            if (h.main.TryGetValue(key, out item) && item != null)
+            {
+                isCover = false;
+                isOutfitPiece = outfitItems.Contains(item);
+                return true;
+            }
+            if (h.covers.TryGetValue(key, out item) && item != null)
+            {
+                isCover = true;
+                isOutfitPiece = outfitItems.Contains(item);
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Non-mutating hover preview: computes which external (partIndex, layer, slot) cells would receive candidate
+    /// (addedSlots) and which existing items/cells would be displaced or conflict (replacedItems, conflictSlots).
+    /// </summary>
+    public void SimulateHoverAdd(Item_Instance candidate,
+        HashSet<(int partIndex, BodyEquipLayer layer, BodyPartEquipSlot slot)> addedSlots,
+        HashSet<(int partIndex, BodyEquipLayer layer, BodyPartEquipSlot slot)> conflictSlots,
+        HashSet<Item_Instance> replacedItems)
+    {
+        addedSlots.Clear();
+        conflictSlots.Clear();
+        replacedItems.Clear();
+        var comp = candidate?.Comp_Equippable;
+        if (comp == null || comp.equipSlot == null || comp.equipSlot.Count == 0) return;
+
+        Holder target = null;
+        foreach (var h in holders)
+        {
+            if (!h.external) continue;
+            bool fits = true;
+            foreach (var slot in comp.equipSlot)
+            {
+                if (!h.main.ContainsKey((comp.equipLayer, slot))) { fits = false; break; }
+            }
+            if (fits) { target = h; break; }
+        }
+        if (target == null) return;
+
+        foreach (var slot in comp.equipSlot)
+        {
+            var key = (comp.equipLayer, slot);
+            addedSlots.Add((target.externalIndex, comp.equipLayer, slot));
+            if (target.main.TryGetValue(key, out var old) && old != null) replacedItems.Add(old);
+        }
+
+        if (comp.coverSlot != null && comp.coverSlot.Count > 0)
+        {
+            var rem = new List<BodyPartEquipSlot>(comp.coverSlot);
+            foreach (var h in holders)
+            {
+                if (!h.external) continue;
+                for (int i = rem.Count - 1; i >= 0; i--)
+                {
+                    var key = (comp.equipLayer, rem[i]);
+                    if (!h.covers.ContainsKey(key)) continue;
+                    addedSlots.Add((h.externalIndex, comp.equipLayer, rem[i]));
+                    if (h.covers.TryGetValue(key, out var old) && old != null) replacedItems.Add(old);
+                    rem.RemoveAt(i);
+                }
+            }
+        }
+
+        if (replacedItems.Count > 0)
+        {
+            foreach (var h in holders)
+            {
+                if (!h.external) continue;
+                foreach (var kv in h.main)
+                    if (kv.Value != null && replacedItems.Contains(kv.Value))
+                        conflictSlots.Add((h.externalIndex, kv.Key.layer, kv.Key.slot));
+                foreach (var kv in h.covers)
+                    if (kv.Value != null && replacedItems.Contains(kv.Value))
+                        conflictSlots.Add((h.externalIndex, kv.Key.layer, kv.Key.slot));
+            }
+        }
+    }
+
+    public void SimulateHoverRemove(Item_Instance existing,
+        HashSet<(int partIndex, BodyEquipLayer layer, BodyPartEquipSlot slot)> removedSlots)
+    {
+        removedSlots.Clear();
+        if (existing == null) return;
+        foreach (var h in holders)
+        {
+            if (!h.external) continue;
+            foreach (var kv in h.main)
+                if (kv.Value == existing) removedSlots.Add((h.externalIndex, kv.Key.layer, kv.Key.slot));
+            foreach (var kv in h.covers)
+                if (kv.Value == existing) removedSlots.Add((h.externalIndex, kv.Key.layer, kv.Key.slot));
+        }
     }
 
     public bool CheckCoverage(IReadOnlyDictionary<BodyPartEquipSlot, Revealing> requirements, out string reason, bool explain = true)
@@ -377,7 +634,18 @@ public class OutfitEquipmentPreview
                 int score = h.parent == null ? Coverage(h, rule.Key) : h.underSlots.Where(s => h.parent.main.Keys.Any(k => k.slot == s))
                     .Select(s => Coverage(h.parent, s)).DefaultIfEmpty(0).Min();
                 if (score < (int)rule.Value)
-                { reason = explain ? rule.Key + " requires " + rule.Value + " coverage (current: " + score + ")." : ""; return false; }
+                {
+                    if (explain)
+                    {
+                        string slotName = LocalizeDictionary.QueryThenParse("equip_slot_" + Utility.GetEnumString(typeof(BodyPartEquipSlot), rule.Key));
+                        reason = LocalizeDictionary.QueryThenParse("ui_wardrobe_req_coverage")
+                            .Replace("$slot$", slotName)
+                            .Replace("$required$", rule.Value.ToString())
+                            .Replace("$current$", score.ToString());
+                    }
+                    else reason = "";
+                    return false;
+                }
             }
         }
         reason = "";

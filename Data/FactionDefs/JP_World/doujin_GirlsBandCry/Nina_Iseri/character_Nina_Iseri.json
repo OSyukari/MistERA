@@ -63,7 +63,15 @@
         "initialPersonalRelationship": "relationship_friend"
       }
     ],
-    "initialInventory": [],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_inner_shirt" },
+      { "ID": "clothing_jp_gu_pleated_miniskirt" },
+      { "ID": "clothing_jp_gu_cardigan" },
+      { "ID": "clothing_jp_aoy_casual_sneakers" }
+    ],
     "defaultHairstyle": {
       "hairstyleID": "hairstyle_twintails",
       "slotSelection": {

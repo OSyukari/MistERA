@@ -39,7 +39,7 @@
         "memberTypes": [{
             "ID": "membertype_band_performer", "socialStandingKey": "membertype_band_performer",
             "isMember": true, "isManager": false, "isDisplayableInFactionUI": true, "canBeTransferred": true,
-            "Tags": ["memberType_recreation", "jp_band_member"],
+            "Tags": ["jp_band_member"],
             "joinHandler": { "$type": "JoinHandler_Recreation, Assembly-CSharp", "optionTextKey": "jp_band_member_joinOption", "bindTargetKey": "worker" },
             "leaveHandler": { "$type": "LeaveHandler_Recreation, Assembly-CSharp", "optionTextKey": "recreation_leaveOption", "bindTargetKey": "worker" },
             "childMemberTypes": [
@@ -52,19 +52,19 @@
         }, {
             "ID": "membertype_band_manager", "socialStandingKey": "membertype_band_manager",
             "isMember": true, "isManager": true, "isDisplayableInFactionUI": true, "canBeTransferred": true,
-            "Tags": ["memberType_recreation"],
+            "Tags": [],
             "joinHandler": { "$type": "JoinHandler_Recreation, Assembly-CSharp", "optionTextKey": "jp_band_member_joinOption", "bindTargetKey": "worker" },
             "leaveHandler": { "$type": "LeaveHandler_Recreation, Assembly-CSharp", "optionTextKey": "recreation_leaveOption", "bindTargetKey": "worker" }
         }, {
             "ID": "membertype_band_support_staff", "socialStandingKey": "membertype_band_support_staff",
             "isMember": true, "isManager": false, "isDisplayableInFactionUI": true, "canBeTransferred": true,
-            "Tags": ["memberType_recreation"],
+            "Tags": [],
             "joinHandler": { "$type": "JoinHandler_Recreation, Assembly-CSharp", "optionTextKey": "jp_band_member_joinOption", "bindTargetKey": "worker" },
             "leaveHandler": { "$type": "LeaveHandler_Recreation, Assembly-CSharp", "optionTextKey": "recreation_leaveOption", "bindTargetKey": "worker" }
         }, {
             "ID": "membertype_jp_band_member", "socialStandingKey": "membertype_jp_band_member",
             "isMember": true, "isDisplayableInFactionUI": true, "canBeTransferred": true,
-            "Tags": ["memberType_recreation", "jp_band_member"],
+            "Tags": ["jp_band_member"],
             "joinHandler": { "$type": "JoinHandler_Recreation, Assembly-CSharp", "optionTextKey": "jp_band_member_joinOption", "bindTargetKey": "worker" },
             "leaveHandler": { "$type": "LeaveHandler_Recreation, Assembly-CSharp", "optionTextKey": "recreation_leaveOption", "bindTargetKey": "worker" }
         }]

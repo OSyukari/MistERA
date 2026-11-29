@@ -53,6 +53,10 @@ public class Result_Character
         public CharaResultType type = CharaResultType.none;
         public string value = "";
         public List<string> tags = new List<string>();
+        /// <summary>For type == undress: stop undressing at this layer (exclusive; None = strip all including Skin, Skin = strip Inner/Outer and keep Skin).</summary>
+        public BodyEquipLayer upToLayer = BodyEquipLayer.None;
+        /// <summary>For type == undress: equipped items carrying any of these tags are kept on.</summary>
+        public List<string> keepTags = new List<string>();
 
         public int statMod_ST = 0;
         public int statMod_EN = 0;

@@ -34,6 +34,7 @@
       "Height":175,
       "Weight":83,
       "initialInventory":[
+            { "ID": "clothing_skin_briefs" },
             { "ID":"clothing_inner_boots" },
             { "ID":"clothing_inner_shirt" },
             { "ID":"clothing_inner_pants" }

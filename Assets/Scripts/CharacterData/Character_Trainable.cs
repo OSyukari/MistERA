@@ -2266,6 +2266,27 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     [JsonProperty] private DateTime birthday;
     [JsonIgnore] public DateTime Birthday { get { return birthday; } set { birthday = value; } }
 
+    /// <summary>
+    /// This hour's booked visit at currentJobFaction has a coordinator waiting for this character
+    /// (Job_Activity.AwaitsParticipant - gathering, or launched with them still to arrive) that is not their current job:
+    /// the visit TryFindScheduledJobNode.TryActivityJob sends them to. Lets a back-to-back visit at the same venue
+    /// break the previous visit's last command instead of waiting it out past the gathering.
+    /// </summary>
+    bool ShouldLeaveForBookedActivity(I_IsJobGiver currentJobFaction, int currentHour, out Job_Activity awaiting)
+    {
+        awaiting = null;
+        if (currentJobFaction == null || FactionManager == null) return false;
+        var booking = FactionManager.GetEffectiveBooking(currentHour);
+        // same gate as TryFindScheduledJobNode's booked-visit branch: otherwise the tree would not go there
+        if (booking == null || (I_IsJobGiver)booking.Faction != currentJobFaction
+            || booking.workModule?.workCommands == null || booking.workModule.workCommands.Count == 0) return false;
+        var key = RecreationUtility.ActivityKeyFor(FactionManager, booking);
+        var job = key == null ? null : Job_Activity.FindFor(key);
+        if (job == null || CurrentJob == job || !job.AwaitsParticipant(this)) return false;
+        awaiting = job;
+        return true;
+    }
+
     public void TryGetJob(int currentHour, List<string> s)
     {
         I_IsJobGiver currentJobFaction = FactionManager.CurrentActiveParty != null ? FactionManager.CurrentActiveParty : FactionManager.CurrentlyActiveFaction;
@@ -2445,6 +2466,12 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                     tryFinishJob = false;
                     resetJob = true;
                     if (log) ss += $"| next hour's schedule at {nextFaction.FactionDisplayName} needs ~{travelMinutes}min world travel - interrupting current non-job action |";
+                }
+                else if (!currentIsJobAction && ShouldLeaveForBookedActivity(currentJobFaction, currentHour, out var awaitingActivity))
+                {
+                    tryFinishJob = false;
+                    resetJob = true;
+                    if (log) ss += $"| booked activity {awaitingActivity.DisplayName} is waiting ({awaitingActivity.Phase}) - interrupting current non-job action |";
                 }
             }
 
@@ -4038,14 +4065,14 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// will undress any item.revealing >= revealingfilter
     /// </summary>
     /// <param name="layer"></param>
-    public void Undress(BodyEquipLayer layer = BodyEquipLayer.None, Revealing RevealingFilter = Revealing.Erotic, bool unequipArmor = false, bool unequipLocked = false)
+    public void Undress(BodyEquipLayer layer = BodyEquipLayer.None, Revealing RevealingFilter = Revealing.Erotic, bool unequipArmor = false, bool unequipLocked = false, List<string> keepTags = null)
     {
         if (layer == BodyEquipLayer.None)
         {
             //Undress(BodyEquipLayer.Shell, RevealingFilter, unequipArmor, unequipLocked);
-            Undress(BodyEquipLayer.Outer, RevealingFilter, unequipArmor, unequipLocked);
-            Undress(BodyEquipLayer.Inner, RevealingFilter, unequipArmor, unequipLocked);
-            Undress(BodyEquipLayer.Skin, RevealingFilter, unequipArmor, unequipLocked);
+            Undress(BodyEquipLayer.Outer, RevealingFilter, unequipArmor, unequipLocked, keepTags);
+            Undress(BodyEquipLayer.Inner, RevealingFilter, unequipArmor, unequipLocked, keepTags);
+            Undress(BodyEquipLayer.Skin, RevealingFilter, unequipArmor, unequipLocked, keepTags);
         }
         else
         {
@@ -4053,7 +4080,17 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             {
                 foreach (BodyPartEquipSlot slot in instance.availableSlots)
                 {
-                    if (instance.TryGetEquip(out var item, layer, slot)) UnequipItem(item.RefID, (int)RevealingFilter, unequipArmor, unequipLocked);
+                    if (instance.TryGetEquip(out var item, layer, slot))
+                    {
+                        if (keepTags != null && keepTags.Count > 0 && item.Tags != null)
+                        {
+                            bool keep = false;
+                            for (int k = 0; k < keepTags.Count; k++)
+                                if (item.Tags.Contains(keepTags[k])) { keep = true; break; }
+                            if (keep) continue;
+                        }
+                        UnequipItem(item.RefID, (int)RevealingFilter, unequipArmor, unequipLocked);
+                    }
                 }
 
             }
@@ -4093,11 +4130,11 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         return false;
     }
 
-    public void UndressAll(BodyEquipLayer upToLayer, Revealing RevealingFilter = Revealing.Erotic, bool unequipArmor = false, bool unequipLocked = false)
+    public void UndressAll(BodyEquipLayer upToLayer, Revealing RevealingFilter = Revealing.Erotic, bool unequipArmor = false, bool unequipLocked = false, List<string> keepTags = null)
     {
         for (var layer = BodyEquipLayer.Outer; layer > upToLayer; layer --)
         {
-            Undress(layer, RevealingFilter, unequipArmor, unequipLocked);
+            Undress(layer, RevealingFilter, unequipArmor, unequipLocked, keepTags);
         }
     }
 

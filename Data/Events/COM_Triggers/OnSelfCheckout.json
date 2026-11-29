@@ -1,0 +1,63 @@
+{
+    "_doc": "Self-checkout machine completion event (com_furniture_self_checkout results_AP, requireSuccess, playerAsSelf). Asks whether to open the shop UI; NPCs always auto-cancel (npcDecides + isDefaultCancel only, no isDefaultAccept) and exit silently. Picking yes opens the retail trade menu against the furniture job's owning faction (StartRetailTradeCallback [self, jobOwner]).",
+    "Events": {
+        "list": [
+            {
+                "ID": "com_furniture_self_checkout_event",
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "question": "SelfCheckout_question",
+                        "npcDecides": true,
+                        "options": [
+                            {
+                                "option": "SelfCheckout_yes",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "trade_start" ] } ]
+                            },
+                            {
+                                "option": "SelfCheckout_no",
+                                "isDefaultCancel": true,
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "trade_abort" ] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "trade_start",
+                        "line": "SelfCheckout_farewell",
+                        "Results": [
+                            { "Type": "StartRetailTradeCallback", "arguments": [ "self", "jobOwner" ] },
+                            { "Type": "EventEnd" }
+                        ],
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "trade_abort",
+                        "line": "SelfCheckout_farewell",
+                        "Results": [
+                            { "Type": "EventEnd" }
+                        ],
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "SelfCheckout_question": "自助结账机的屏幕亮着，要看看商品并结账吗？",
+                "SelfCheckout_yes": "看看商品",
+                "SelfCheckout_no": "不用了",
+                "SelfCheckout_farewell": "「感谢您的光临。」"
+            },
+            "en-us": {
+                "SelfCheckout_question": "The self-checkout terminal is ready. Would you like to browse goods and check out?",
+                "SelfCheckout_yes": "Take a look",
+                "SelfCheckout_no": "Not now",
+                "SelfCheckout_farewell": "\"Thank you for shopping with us.\""
+            }
+        }
+    }
+}

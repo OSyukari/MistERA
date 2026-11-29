@@ -24,9 +24,13 @@
       "trait_MentalFortitude_low"
     ],
     "initialInventory": [
+      { "ID": "clothing_skin_briefs" },
       {
         "ID": "clothing_skin_socks"
-      }
+      },
+      { "ID": "clothing_jp_aoy_polo_shirt" },
+      { "ID": "clothing_jp_aoy_denim_jeans" },
+      { "ID": "clothing_jp_aoy_casual_sneakers" }
     ],
     "_comment_defaultHairstyle": "Neat short dark-brown hair (character card).",
     "defaultHairstyle": {

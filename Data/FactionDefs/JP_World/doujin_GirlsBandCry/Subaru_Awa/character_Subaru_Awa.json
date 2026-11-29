@@ -68,7 +68,14 @@
           "desired prompt":"girl, awa subaru, girls band cry, long hair, black hair, ribbon, ahoge, purple eyes, white sleeveless shirt, bare arms, black neck ribbon, buttons, long brown skirt, black socks, brown loafers",
           "inheritRulesets": [ "ruleset_character_tag" ]
       },
-    "initialInventory": [],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_jp_gu_lace_ankle_socks" },
+      { "ID": "clothing_jp_gu_chiffon_blouse" },
+      { "ID": "clothing_jp_gu_highwaist_skirt" },
+      { "ID": "clothing_jp_gu_ballet_flats" }
+    ],
     "defaultHairstyle": {
       "hairstyleID": "hairstyle_straight_long",
       "slotSelection": {

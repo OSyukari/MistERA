@@ -6,7 +6,7 @@
             "id":"clothing_jp_popo_lace_babydoll",
             "promptTags":["babydoll","negligee","sheer","lace-trimmed","see-through"],
             "displayName":"Super P○po Sheer Lace Babydoll",
-            "Tags":["nsfw","rarity_common"],
+            "Tags":["nsfw","rarity_common","sleepwear"],
             "value":5800,
             "itemComps_Template":[
                 {
@@ -33,7 +33,7 @@
             "id":"clothing_jp_popo_crotchless_panty",
             "promptTags":["panties","thong","crotchless panties","exposed crotch"],
             "displayName":"Super P○po Crotchless T-Back Panty",
-            "Tags":["nsfw","rarity_common"],
+            "Tags":["nsfw","rarity_common","underwear"],
             "value":1900,
             "itemComps_Template":[
                 {
@@ -171,7 +171,7 @@
             "id":"clothing_jp_popo_opencup_bra",
             "promptTags":["bra","open-cup bra","shelf bra","exposed nipples","underbust"],
             "displayName":"Super P○po Open-Cup Shelf Bra",
-            "Tags":["nsfw","rarity_common"],
+            "Tags":["nsfw","rarity_common","underwear"],
             "value":2600,
             "itemComps_Template":[
                 {

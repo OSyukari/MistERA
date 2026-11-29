@@ -30,10 +30,10 @@
     "_joinableMemberTypes": [
         "membertype_jp_mall_usher"
     ],
-    "_comment_fallbackWorkers": "Existing mall clerk kept at maxFallback 0 (placeholder for future concession sales - salesInventory is still empty, so it's deliberately not fallback-filled). Ticket minimum coverage 1 counts on-duty regular part-time staff; the preserved 10:00-01:00 fallback leaf fills gaps with cap 1, including after regular shifts end at 22:00. Usher configuration and disabled screenings are unchanged.",
+    "_comment_fallbackWorkers": "WIP store: all fallback workers disabled (maxFallback 0) and no self-checkout.",
     "fallbackWorkers": [
         { "memberTypeID": "membertype_jp_mall_clerk", "headcount": 1, "maxFallback": 0, "templateID": "jp_store_clerk" },
-        { "memberTypeID": "membertype_jp_mall_cinema_ticket_counter", "coversMemberTypes": ["membertype_jp_mall_cinema_ticket_parttime"], "headcount": 1, "maxFallback": 1, "templateID": "jp_store_clerk" }
+        { "memberTypeID": "membertype_jp_mall_cinema_ticket_counter", "coversMemberTypes": ["membertype_jp_mall_cinema_ticket_parttime"], "headcount": 1, "maxFallback": 0, "templateID": "jp_store_clerk" }
     ],
     "workHours": [],
     "workAssignment": []
@@ -226,17 +226,17 @@
                 "jp_mall_usher_station": "检票与引导岗",
                 "membertype_jp_mall_cinema_ticket": "影院售票员",
                 "membertype_jp_mall_cinema_ticket_parttime":"影院兼职售票员（双周轮班）",
-                "membertype_jp_mall_cinema_ticket_early_a":"售票员 早班10:00-16:00（双周A）",
-                "membertype_jp_mall_cinema_ticket_late_a":"售票员 晚班16:00-22:00（双周A）",
-                "membertype_jp_mall_cinema_ticket_early_b":"售票员 早班10:00-16:00（双周B）",
-                "membertype_jp_mall_cinema_ticket_late_b":"售票员 晚班16:00-22:00（双周B）",
+                "membertype_jp_mall_cinema_ticket_early_a":"售票员 早班A",
+                "membertype_jp_mall_cinema_ticket_late_a":"售票员 晚班A",
+                "membertype_jp_mall_cinema_ticket_early_b":"售票员 早班B",
+                "membertype_jp_mall_cinema_ticket_late_b":"售票员 晚班B",
                 "jp_mall_cinema_ticket_early":"售票员 早班10:00-16:00",
                 "jp_mall_cinema_ticket_late":"售票员 晚班16:00-22:00",
-                "jp_mall_cinema_ticket_counter": "售票员 10—01时",
+                "jp_mall_cinema_ticket_counter": "售票员",
                 "membertype_jp_mall_usher": "影院兼职引导员",
-                "jp_mall_usher_day": "引导员 日班10—17时",
-                "jp_mall_usher_evening": "引导员 晚班17—24时",
-                "jp_mall_usher_late": "引导员 周五、六深夜23—01时",
+                "jp_mall_usher_day": "引导员 日班",
+                "jp_mall_usher_evening": "引导员 晚班",
+                "jp_mall_usher_late": "引导员 深夜班",
                 "jp_mall_cinema_joinOption": "让$name$担任$memberType$",
                 "jp_mall_cinema_show_13": "电影放映 13时场",
                 "jp_mall_cinema_show_16": "电影放映 16时场",

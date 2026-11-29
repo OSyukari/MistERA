@@ -112,11 +112,13 @@ public partial class Job_Activity
     /// (or one of the activity's own bound commands) and c could join it - one holding the player first. The furniture's
     /// own join preference then joins c to it (Job_Furniture.UpdateActorPackage - RequestJoin for the player's).
     /// Looks in the gather / facility room, plus the covered venue rooms unless the facility confines dispatch to its
-    /// room. False when there is none.
+    /// room; restrictRoomList (optional - sandboxRoomIDs): only packages in these rooms. A room whose gender marker is
+    /// the opposite sex of c's is skipped unless the activity opts out (respectRoomGender). False when there is none.
     /// </summary>
-    bool DispatchToBoundPackage(Character_Trainable c, List<string> commands)
+    bool DispatchToBoundPackage(Character_Trainable c, List<string> commands, List<int> restrictRoomList = null)
     {
         if (c == null || phase != ActivityPhase.Launched) return false;
+        bool respectGender = VisitActivity?.respectRoomGender != false;
         Job_Furniture best = null;
         string bestCOM = null;
         bool bestHasPlayer = false;
@@ -126,7 +128,8 @@ public partial class Job_Activity
         for (int r = 0; r < roomCount && !bestHasPlayer; r++)
         {
             var room = r == 0 ? ParentRoom : scr_System_CampaignManager.current.Map.GetRoomByRef(coveredRoomRefs[r - 1]);
-            if (room == null) continue;
+            if (room == null || (restrictRoomList != null && !restrictRoomList.Contains(room.RefID))) continue;
+            if (respectGender && room.IsOppositeSex(c)) continue;
             var jobs = room.Jobs;
             for (int j = 0; j < jobs.Count && !bestHasPlayer; j++)
             {
@@ -199,7 +202,8 @@ public partial class Job_Activity
         var heuristic = FactionUtility.GetHeuristic(PathfindHeuristic.random);
         bool roomBound = fac.dispatchInRoom || !string.IsNullOrEmpty(VisitActivity?.executionRoomID);
         var restrict = roomBound ? new List<int>() { room.RefID } : null;
-        if (TryFindScheduledActivityNode.RunVisit(c, venue, false, hour, heuristic, TryFindScheduledActivityNode.VisitFilter, null, restrict)) return true;
+        var visitFilter = TryFindScheduledActivityNode.VisitFilterFor(VisitActivity);
+        if (TryFindScheduledActivityNode.RunVisit(c, venue, false, hour, heuristic, visitFilter, null, restrict)) return true;
 
         // none of the visit's own commands can be done right now (all units busy, too tired for another round...): stay in
         // the room anyway and sandbox there like a stroller at the riverside - any recreation command in it, else a rest
@@ -207,7 +211,7 @@ public partial class Job_Activity
         if (!roomBound) return false;
         foreach (var tag in new[] { "recreation", "rest" })
         {
-            var possible = venue.GetValidJobs_Heuristics(heuristic, 1, c, hour, TryFindScheduledActivityNode.VisitFilter, tagoverride: tag, restrictRoomList: restrict);
+            var possible = venue.GetValidJobs_Heuristics(heuristic, 1, c, hour, visitFilter, tagoverride: tag, restrictRoomList: restrict);
             if (possible == null || possible.Count == 0) continue;
             c.ChangeCurrentJob(possible[0], "", tag);
             return true;

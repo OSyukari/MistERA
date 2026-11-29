@@ -33,7 +33,7 @@
             "zh-cn": {
                 "jp_neon_pachinko": "霓虹柏青哥（施工中）",
                 "membertype_neon_pachinko": "柏青哥店员",
-                "neon_pachinko_clerk": "柏青哥前台 10-23",
+                "neon_pachinko_clerk": "前台",
                 "neon_pachinko_play": "玩柏青哥（限额娱乐）",
                 "neon_pachinko_machine": "柏青哥机台",
                 "neon_pachinko_begin": "$doer.firstname$在机台前坐下，调好手柄。",

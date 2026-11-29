@@ -1220,7 +1220,7 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
         int index = -1;
         bool logging = tooltip != null && !scr_UpdateHandler.current.Updating;
         //if (receiverRefIDs == null || receiverRefIDs.Count < 1) receiverRefIDs = doerRefIDs;
-        if (this.requirements.requireFaction != null && !requirements.requireFaction.Validate(sourceJob?.FactionOwner, out var tooltips, p != null && p.ignoreMealHour))
+        if (this.requirements.requireFaction != null && !requirements.requireFaction.Validate(sourceJob?.FactionOwner, out var tooltips, p != null && p.ignoreMealHour, sourceJob?.ParentRoom))
         {
             if (logging) tooltip.Add(tooltips);
             return -1;
@@ -1319,7 +1319,7 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
                 continue;
             }
 
-            if (this.requirements.requireFaction != null && !requirements.requireFaction.Validate(sourceJob?.FactionOwner, out var tooltips2, p != null && p.ignoreMealHour))
+            if (this.requirements.requireFaction != null && !requirements.requireFaction.Validate(sourceJob?.FactionOwner, out var tooltips2, p != null && p.ignoreMealHour, sourceJob?.ParentRoom))
             {
                 s2.Add($"{DisplayName(i)}: {tooltips2}");
                 continue;

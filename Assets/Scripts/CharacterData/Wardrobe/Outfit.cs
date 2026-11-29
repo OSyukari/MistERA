@@ -307,9 +307,15 @@ public static class OutfitUtility
     /// Resolving to nothing (IsEmpty) counts as the plain default clothes - no change trip for it.
     /// </summary>
     public const string Key_Default = "#default";
+    /// <summary> display-only key representing the clothing-layer equipment in the character's inventory </summary>
+    public const string Key_Inventory = "#inventory";
 
     /// <summary> every reserved key, in wardrobe UI order </summary>
     public static readonly string[] ReservedKeys = { Key_Default, Key_Home, Key_HomeTemp, Key_Sleep, Key_SleepTemp };
+
+    /// <summary> Keys that are never player-editable in the wardrobe UI (their edit button is hidden). </summary>
+    public static bool IsHardcodedNonEditableKey(string key)
+        => key == Key_Inventory || key == Key_HomeTemp || key == Key_SleepTemp;
 
     /// <summary>
     /// What key stands for, split into its parts: factionID for membertype / activity keys (else ""), id = the key type
@@ -326,6 +332,7 @@ public static class OutfitUtility
             id = key.Substring("@party:".Length);
             return OutfitKeyKind.Party;
         }
+        if (key == Key_Inventory) return OutfitKeyKind.Reserved;
         if (key.StartsWith("#")) return Array.IndexOf(ReservedKeys, key) >= 0 ? OutfitKeyKind.Reserved : OutfitKeyKind.None;
         int split = key.LastIndexOf('|');
         if (split > 0)
@@ -347,7 +354,17 @@ public static class OutfitUtility
     /// <summary> display name of a wardrobe key: "faction - type / activity" for faction keys, else the localized key </summary>
     public static string KeyDisplayName(string key)
     {
-        if (key != null && key.StartsWith(Character_Wardrobe.PoolPrefix, StringComparison.Ordinal)) return "Unclassified outfit";
+        if (key != null && key.StartsWith(Character_Wardrobe.PoolPrefix, StringComparison.Ordinal))
+            return LocalizeDictionary.QueryThenParse("ui_wardrobe_key_unclassified");
+        switch (key)
+        {
+            case Key_Inventory: return LocalizeDictionary.QueryThenParse("ui_wardrobe_key_inventory");
+            case Key_Default: return LocalizeDictionary.QueryThenParse("ui_wardrobe_key_default");
+            case Key_Home: return LocalizeDictionary.QueryThenParse("ui_wardrobe_key_home");
+            case Key_HomeTemp: return LocalizeDictionary.QueryThenParse("ui_wardrobe_key_home_temp");
+            case Key_Sleep: return LocalizeDictionary.QueryThenParse("ui_wardrobe_key_sleep");
+            case Key_SleepTemp: return LocalizeDictionary.QueryThenParse("ui_wardrobe_key_sleep_temp");
+        }
         var kind = ParseKey(key, out var factionID, out var id);
         if (kind == OutfitKeyKind.MemberType || kind == OutfitKeyKind.Activity)
             return $"{LocalizeDictionary.QueryThenParse(factionID)} - {LocalizeDictionary.QueryThenParse(id)}";

@@ -5,8 +5,8 @@ using Newtonsoft.Json;
 /// <summary>
 /// Entering / leaving a room divider (stall, private bathroom): com_furniture_divider_enter / _leave, ActionPackageClass
 /// "ActionPackage_DividerMove". Temporary like pathing - a transit step that doesn't complete the actor's job on the
-/// furniture (Job.actorJobComplete), isn't interrupted / joined. The move is applied on completion (ApplyMove, called
-/// by the dividerEnter / dividerLeave tag branch of ActionPackage.Execution). Docs/Furniture/Plan_FurnitureOccupancy.md §4
+/// furniture (Job.actorJobComplete), isn't interrupted / joined, and overrides Execution to apply the move directly
+/// without running base EP execution (memory, EXP, relationship / attitude hooks). Docs/Furniture/Plan_FurnitureOccupancy.md §4
 ///
 /// The player's move: the move itself is never refused (Request accepts - no 5% failure). The player's followers are
 /// its receivers; one who can't go (divider rules, elsewhere, can't move) stops following - named in the tooltip before,
@@ -292,8 +292,20 @@ public class ActionPackage_DividerMove : ActionPackage_Interaction
     }
 
     /// <summary>
-    /// Completion (the dividerEnter / dividerLeave branch of Execution): everyone moves together - the doer, and with the
-    /// player whoever of launchFollowers still can; the rest stop following (logged).
+    /// Transit step only: settles launch if skipped (LLM), then moves everyone together. Skips base EP execution
+    /// (memory, EXP, relationship / attitude hooks) just like ActionPackage_PathTo.
+    /// </summary>
+    protected override void Execution(MessageCollect m = null, List<Action> eventCollector = null)
+    {
+        if (m == null) m = this.job?.m;
+        if (!requested) Request();
+        executeSuccessful = true;
+        ApplyMove(m);
+    }
+
+    /// <summary>
+    /// Completion: everyone moves together - the doer, and with the player whoever of launchFollowers still can;
+    /// the rest stop following (logged).
     /// </summary>
     public void ApplyMove(MessageCollect m)
     {

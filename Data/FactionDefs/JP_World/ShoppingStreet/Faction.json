@@ -15,7 +15,7 @@
                 "floors": [
                     { "ID": "floor_jp_shopping_street", "nameOverwrite": "jp_shopping_street" }
                 ],
-                "mealHours": [],
+                "mealHours": [11, 12, 13, 18, 19, 20],
                 "salesInventory": [],
                 "workModules": [],
                 "managerBaseIDs": [""],
@@ -89,14 +89,26 @@
                         "roomImagePath": "BGAssets/Generated/shopping_mall_01.webp"
                     },
                     {
-                        "ID": "clothing_room",
-                        "displayName": "jp_mall_clothing_room",
+                        "ID": "womenswear_room",
+                        "displayName": "jp_mall_womenswear_room",
                         "offsetX": 689,
                         "offsetY": 495,
-                        "subfactionOwnerOverwrite": "jp_mall_clothing",
-                        "furnitureIDs":["furniture_marker_store_trade"],
+                        "subfactionOwnerOverwrite": "jp_mall_womenswear",
+                        "furnitureIDs":["furniture_marker_store_trade", "furniture_self_checkout"],
                         "connects": [
                             { "ID": "hallway_3", "cost": 1.0 }],
+                        "activityState":"DayOnly",
+                        "roomImagePath": "BGAssets/Generated/shopping_mall_01.webp"
+                    },
+                    {
+                        "ID": "menswear_room",
+                        "displayName": "jp_mall_menswear_room",
+                        "offsetX": 495,
+                        "offsetY": 455,
+                        "subfactionOwnerOverwrite": "jp_mall_menswear",
+                        "furnitureIDs":["furniture_marker_store_trade", "furniture_self_checkout"],
+                        "connects": [
+                            { "ID": "hallway_4", "cost": 1.0 }],
                         "activityState":"DayOnly",
                         "roomImagePath": "BGAssets/Generated/shopping_mall_01.webp"
                     },
@@ -124,7 +136,7 @@
                             { "ID": "hallway_1", "cost": 1.0 }
                         ],
                         "activityState":"DayOnly",
-                        "furnitureIDs":["furniture_marker_getmeal", "furniture_jp_mall_foodcourt_tables", "furniture_jp_mall_foodcourt_counter"],
+                        "furnitureIDs":["furniture_marker_getmeal", "furniture_jp_mall_foodcourt_tables", "furniture_jp_mall_foodcourt_counter", "furniture_self_checkout"],
                         "roomImagePath": "BGAssets/Generated/shopping_mall_01.webp"
                     },
                     {
@@ -135,7 +147,7 @@
                         "subfactionOwnerOverwrite": "jp_mall_electronics",
                         "connects": [
                             { "ID": "hallway_3", "cost": 1.0 }                     ],
-                        "furnitureIDs":["furniture_marker_store_trade"],
+                        "furnitureIDs":["furniture_marker_store_trade", "furniture_self_checkout"],
                         "activityState":"DayOnly",
                         "roomImagePath": "BGAssets/Generated/shopping_mall_01.webp"
                     },
@@ -147,7 +159,7 @@
                         "subfactionOwnerOverwrite": "jp_mall_furniture",
                         "connects": [
                             { "ID": "hallway_2", "cost": 1.0 }                     ],
-                        "furnitureIDs":["furniture_marker_store_trade"],
+                        "furnitureIDs":["furniture_marker_store_trade", "furniture_self_checkout"],
                         "activityState":"DayOnly",
                         "roomImagePath": "BGAssets/Generated/shopping_mall_01.webp"
                     },
@@ -183,7 +195,7 @@
                         "subfactionOwnerOverwrite": "jp_mall_sportswear",
                         "connects": [
                             { "ID": "hallway_1", "cost": 1.0 }                    ],
-                        "furnitureIDs":["furniture_marker_store_trade"],
+                        "furnitureIDs":["furniture_marker_store_trade", "furniture_self_checkout"],
                         "activityState":"DayOnly",
                         "roomImagePath": "BGAssets/Generated/shopping_mall_01.webp"
                     }
@@ -261,9 +273,8 @@
                 "recipe":[],
                 "furnitureSize":2,
                 "value":50000,
-                "Tags":[],
-                "givesJob": [ { "comID":["jp_mall_frontDesk"] },
-                                { "comTags":["furniture","retailTrade"] } ]
+                "Tags":["retailCounter"],
+                "givesJob": [ { "comID":["jp_mall_frontDesk"] } ]
             }
         ]
     },
@@ -366,10 +377,10 @@
                 "membertype_jp_mall_clerk":"商场店员",
                 "membertype_jp_mall_staff":"商场店面职员",
                 "membertype_jp_mall_clerk_parttime":"商场兼职店员（双周轮班）",
-                "membertype_jp_mall_clerk_early_a":"店员 早班10:00-16:00（双周A）",
-                "membertype_jp_mall_clerk_late_a":"店员 晚班16:00-22:00（双周A）",
-                "membertype_jp_mall_clerk_early_b":"店员 早班10:00-16:00（双周B）",
-                "membertype_jp_mall_clerk_late_b":"店员 晚班16:00-22:00（双周B）",
+                "membertype_jp_mall_clerk_early_a":"店员 早班A",
+                "membertype_jp_mall_clerk_late_a":"店员 晚班A",
+                "membertype_jp_mall_clerk_early_b":"店员 早班B",
+                "membertype_jp_mall_clerk_late_b":"店员 晚班B",
                 "jp_mall_clerk_early":"店员 早班10:00-16:00",
                 "jp_mall_clerk_late":"店员 晚班16:00-22:00",
                 "jp_mall_clerk":"店员 营业时间"
@@ -379,10 +390,10 @@
                 "membertype_jp_mall_staff":"Mall Shop Staff",
                 "membertype_jp_mall_clerk":"Mall Clerk (Fallback)",
                 "membertype_jp_mall_clerk_parttime":"Part-time Mall Clerk (14-day Rotation)",
-                "membertype_jp_mall_clerk_early_a":"Clerk, Early 10:00-16:00 (14-day A)",
-                "membertype_jp_mall_clerk_late_a":"Clerk, Late 16:00-22:00 (14-day A)",
-                "membertype_jp_mall_clerk_early_b":"Clerk, Early 10:00-16:00 (14-day B)",
-                "membertype_jp_mall_clerk_late_b":"Clerk, Late 16:00-22:00 (14-day B)",
+                "membertype_jp_mall_clerk_early_a":"Clerk, Early A",
+                "membertype_jp_mall_clerk_late_a":"Clerk, Late A",
+                "membertype_jp_mall_clerk_early_b":"Clerk, Early B",
+                "membertype_jp_mall_clerk_late_b":"Clerk, Late B",
                 "jp_mall_clerk_early":"Clerk, Early 10:00-16:00",
                 "jp_mall_clerk_late":"Clerk, Late 16:00-22:00",
                 "jp_mall_clerk":"Clerk, Opening Hours 10:00-22:00"

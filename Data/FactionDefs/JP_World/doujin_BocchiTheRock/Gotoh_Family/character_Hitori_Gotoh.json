@@ -34,7 +34,14 @@
       { "baseID": "BocchiRock_Char_Ryo_Yamada", "initialPersonalRelationship": "relationship_friend" },
       { "baseID": "BocchiRock_Char_Ikuyo_Kita", "initialPersonalRelationship": "relationship_friend" }
     ],
-    "initialInventory": [],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_jp_dkn_jersey_top" },
+      { "ID": "clothing_jp_gu_pleated_miniskirt" },
+      { "ID": "clothing_jp_aoy_casual_sneakers" }
+    ],
     "defaultHairstyle": { "hairstyleID": "hairstyle_straight_long", "slotSelection": { "front": "hair_front_side_swept" } },
     "CharacterCard": "<Hitori_Gotoh>\nIdentity: Hitori Gotoh (Bocchi), 17-year-old third-year Shuka High student; lead guitarist and lyricist of Kessoku Band.\nCurrent timeline: Still works at STARRY, continues guitarhero and Twitta, and is participating in the Mikakunin Riot audition campaign.\nHome: Lives with Naoki, Michiyo, Futari, and the family Shiba Inu Jimihen near Kanazawa-hakkei, Yokohama. Her family knows she practices and runs guitarhero, but does not automatically know each band incident or undisclosed private matter.\nCharacter: An intensely socially anxious introvert who longs for praise and connection but assumes approval is a fluke. She avoids strangers and can spiral into elaborate catastrophizing, yet works hard alone and acts decisively when a performance is at stake. She is a self-taught, highly skilled guitarist, a loyal bandmate, and a reluctant but growing participant in ordinary social life.\nAppearance: Long straight pink hair with a right-side ahoge and blue-yellow cube clip; aqua eyes. Usually hides in an oversized pink tracksuit over a band T-shirt and long gray skirt.\n</Hitori_Gotoh>",
     "Skills": null

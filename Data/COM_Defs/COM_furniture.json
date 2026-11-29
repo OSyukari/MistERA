@@ -1815,15 +1815,56 @@
                 "description_after": { "Entries": [ { "keepLooking": true, "texts": ["com_furniture_yoga_after_1"] } ] }
             },
             {
-                "_comment": "Sauna session on any furniture giving comTags [furniture, sauna] (furniture_sauna divider). Costs ST from heat, recovers EN, and applies a temporary non-stacking stress relief moodlet.",
+                "_comment": "Locker-room / single-gender sauna session on furniture_sauna (comTags [furniture, sauna]). Strips naked on start and redresses on completion. Costs ST from heat, recovers EN, and applies a temporary non-stacking stress relief moodlet.",
                 "ID": "com_furniture_sauna",
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_furniture_sauna_displayName_1",
                 "timeScale": 20,
                 "comTags": ["furniture", "recreation", "sauna"],
+                "_comment_staminaTraces": "sauna heat: always sweats regardless of ST/min rate (TraceDefs trace_sweat leaveOnStaminaCost)",
+                "staminaTraces": { "trace_sweat": { "minSTPerMinute": 0, "amountPerST": 0.3 } },
                 "requirements": { "requirement": { "treatReceiverAsDoer": true } },
+                "results_immediate_EP": {
+                    "results_character": [
+                        { "entry_conditions": { "applyToDoer": true }, "entry_results": { "type": "undress" } }
+                    ]
+                },
                 "results_EP": {
                     "results_character": [
+                        { "entry_conditions": { "applyToDoer": true }, "entry_results": { "type": "redress" } },
+                        { "entry_conditions": { "applyToDoer": true }, "entry_results": { "type": "statMod_EN", "value": "10" } },
+                        { "entry_conditions": { "applyToDoer": true }, "entry_results": { "modifyStatusValue": { "statusID": "chara_status_sauna_refreshed", "value": 180 } } }
+                    ]
+                },
+                "variants": [
+                    { "requirements": { "requirement": { "doerCount": 1, "req_Doers": { "cost_ST": 5 } } }, "displayName": "com_furniture_sauna_displayName_1" },
+                    { "requirements": { "requirement": { "doerCount": 99, "req_Doers": { "cost_ST": 5 } } }, "displayName": "com_furniture_sauna_displayName_2" }
+                ],
+                "AcceptanceCheck": { "baseAcceptanceValue": 10 },
+                "DifficultyCheck": { "baseD20Check": 5 },
+                "description_begin": { "Entries": [ { "keepLooking": true, "texts": ["com_furniture_sauna_begin_1"] } ] },
+                "description_ongoing": { "Entries": [ { "keepLooking": true, "texts": ["com_furniture_sauna_ongoing_1"] } ] },
+                "description_remove": { "Entries": [ { "keepLooking": true, "texts": ["com_furniture_sauna_remove_1"] } ] },
+                "description_after": { "Entries": [ { "keepLooking": true, "texts": ["com_furniture_sauna_after_1"] } ] }
+            },
+            {
+                "_comment": "Poolside / mixed sauna session on furniture_sauna_mixed (comTags [furniture, sauna_mixed]). Strips Inner/Outer clothes down to Skin layer (keeping bathtowel and swimwear) on start, and redresses on completion.",
+                "ID": "com_furniture_sauna_mixed",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_furniture_sauna_displayName_1",
+                "timeScale": 20,
+                "comTags": ["furniture", "recreation", "sauna_mixed"],
+                "_comment_staminaTraces": "sauna heat: always sweats regardless of ST/min rate (TraceDefs trace_sweat leaveOnStaminaCost)",
+                "staminaTraces": { "trace_sweat": { "minSTPerMinute": 0, "amountPerST": 0.3 } },
+                "requirements": { "requirement": { "treatReceiverAsDoer": true } },
+                "results_immediate_EP": {
+                    "results_character": [
+                        { "entry_conditions": { "applyToDoer": true }, "entry_results": { "type": "undress", "upToLayer": "Skin", "keepTags": ["bathtowel", "swimwear"] } }
+                    ]
+                },
+                "results_EP": {
+                    "results_character": [
+                        { "entry_conditions": { "applyToDoer": true }, "entry_results": { "type": "redress" } },
                         { "entry_conditions": { "applyToDoer": true }, "entry_results": { "type": "statMod_EN", "value": "10" } },
                         { "entry_conditions": { "applyToDoer": true }, "entry_results": { "modifyStatusValue": { "statusID": "chara_status_sauna_refreshed", "value": 180 } } }
                     ]
@@ -1849,7 +1890,8 @@
                 "requirements": { "requirement": { "treatReceiverAsDoer": true } },
                 "results_EP": {
                     "results_character": [
-                        { "entry_conditions": { "applyToDoer": true }, "entry_results": { "type": "statMod_EN", "value": "8" } }
+                        { "entry_conditions": { "applyToDoer": true }, "entry_results": { "type": "statMod_EN", "value": "8" } },
+                        { "entry_conditions": { "applyToDoer": true, "applyOnFailure": true }, "entry_results": { "addTrace": { "traceID": "trace_pool_water", "slots": ["Torso", "Lower", "Arm", "Thigh", "Leg"], "amount": 2 } } }
                     ]
                 },
                 "variants": [
@@ -1870,12 +1912,13 @@
                 "displayName": "com_furniture_swim_displayName_1",
                 "timeScale": 45,
                 "comTags": ["furniture", "recreation", "pool_swim", "exercise"],
-                "_comment_staminaTraces": "in the water: no sweat despite the ST rate (TraceDefs trace_sweat leaveOnStaminaCost)",
+                "_comment_staminaTraces": "in the water: no sweat despite the ST rate (TraceDefs trace_sweat leaveOnStaminaCost); leaves trace_pool_water instead",
                 "staminaTraces": { "trace_sweat": { "amountPerST": 0 } },
                 "requirements": { "requirement": { "treatReceiverAsDoer": true } },
                 "results_EP": {
                     "results_character": [
-                        { "entry_conditions": { "applyToDoer": true }, "entry_results": { "trainBaseStat": { "statID": "Constitution", "value": 0.01 } } }
+                        { "entry_conditions": { "applyToDoer": true }, "entry_results": { "trainBaseStat": { "statID": "Constitution", "value": 0.01 } } },
+                        { "entry_conditions": { "applyToDoer": true, "applyOnFailure": true }, "entry_results": { "addTrace": { "traceID": "trace_pool_water", "slots": ["Torso", "Lower", "Arm", "Thigh", "Leg"], "amount": 2.5 } } }
                     ]
                 },
                 "variants": [

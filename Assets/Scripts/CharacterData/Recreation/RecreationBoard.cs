@@ -54,6 +54,10 @@ public class RecreationOfferDef
     public string approvalEventID = "";
     /// <summary>See RecreationActivity.gatherRoomID - where Job_Activity gathers this offer's participants ("" = the venue's MainExit).</summary>
     public string gatherRoomID = "";
+    /// <summary>See RecreationActivity.sandboxRoomIDs - the venue rooms participants sandbox in (null / empty = anywhere).</summary>
+    public List<string> sandboxRoomIDs = null;
+    /// <summary>See RecreationActivity.respectRoomGender - participants avoid opposite-sex rooms (default true).</summary>
+    public bool respectRoomGender = true;
     /// <summary>See RecreationActivity.facility.</summary>
     public RecreationFacility facility = null;
     /// <summary>See RecreationActivity.eligibility (checked with requireActorTags / excludeActorTags - OfferAllows).</summary>
@@ -81,6 +85,7 @@ public class RecreationOfferDef
     public RecreationActivityMoodlet activityMoodlet = null;
     /// <summary>See RecreationActivity.outfit (e.g. a yukata for a fireworks festival).</summary>
     public OutfitSet outfit = null;
+    public List<ConditionalOutfit> conditionalOutfits = null;
     public OutfitRequirements wardrobeRequirements = null;
 
     /// <summary>Base character preference: flexible selection weight, or deterministic session ranking score.</summary>
@@ -171,6 +176,8 @@ public class RecreationOfferDef
                     entranceFee = entranceFee,
                     approvalEventID = approvalEventID,
                     gatherRoomID = gatherRoomID,
+                    sandboxRoomIDs = sandboxRoomIDs,
+                    respectRoomGender = respectRoomGender,
                     facility = facility,
                     eligibility = eligibility,
                     reserveFurnitureTag = reserveFurnitureTag,
@@ -185,6 +192,7 @@ public class RecreationOfferDef
                     provideAcceptanceBonus = provideAcceptanceBonus,
                     activityMoodlet = activityMoodlet,
                     outfit = outfit,
+                    conditionalOutfits = conditionalOutfits,
                     wardrobeRequirements = wardrobeRequirements,
                 };
             return _activity;

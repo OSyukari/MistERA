@@ -247,6 +247,21 @@ public partial class Job_Activity : Job, I_RequireSpecialTracker, I_PlayerJoinab
     /// <summary>With an outcome: c has not arrived yet and would be a late arrival (the pull walks them to the gather room).</summary>
     public bool AwaitsLateArrival(Character_Trainable c) { return c != null && HasOutcome && IsLateArrival(FindParticipant(c.RefID)); }
 
+    /// <summary>
+    /// The activity is waiting for c right now: gathering with c a participant not dropped (not Left), or launched with c
+    /// still to arrive late. A failed activity only turns latecomers away, so it waits for nobody.
+    /// </summary>
+    public bool AwaitsParticipant(Character_Trainable c)
+    {
+        if (c == null) return false;
+        if (phase == ActivityPhase.Gathering)
+        {
+            var rec = FindParticipant(c.RefID);
+            return rec != null && rec.state != ActivityParticipantState.Left;
+        }
+        return phase == ActivityPhase.Launched && AwaitsLateArrival(c);
+    }
+
     /// <summary>c took part in the launched activity (at the launch, or joining late).</summary>
     public bool TookPart(Character_Trainable c)
     {
@@ -1879,9 +1894,11 @@ public partial class Job_Activity : Job, I_RequireSpecialTracker, I_PlayerJoinab
         // someone of this activity (the player first) is already at one of its commands: join them there - unless c is
         // busy with one of the visit's commands already (RunVisit keeps them at it)
         var commands = booking.workModule?.workCommands ?? VisitActivity?.workModule?.workCommands;
-        if (!IsBusyWithVisitCommand(c, commands) && DispatchToBoundPackage(c, commands)) return true;
+        // sandboxRoomIDs: only the listed venue rooms (null = anywhere)
+        var sandboxRooms = RecreationUtility.SandboxRoomRefs(venue, VisitActivity);
+        if (!IsBusyWithVisitCommand(c, commands) && DispatchToBoundPackage(c, commands, sandboxRooms)) return true;
         return TryFindScheduledActivityNode.RunVisit(c, venue, false, scr_System_Time.current.getCurrentTime().Hour,
-            FactionUtility.GetHeuristic(PathfindHeuristic.random), TryFindScheduledActivityNode.VisitFilter, null);
+            FactionUtility.GetHeuristic(PathfindHeuristic.random), TryFindScheduledActivityNode.VisitFilterFor(VisitActivity), null, sandboxRooms);
     }
 
     /// <summary>

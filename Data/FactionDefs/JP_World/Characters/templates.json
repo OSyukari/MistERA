@@ -16,6 +16,12 @@
                 "setWeight": 66,
                 "heightVariation": 7,
                 "weightVariation": 8,
+                "inventoryOverride": [
+                    { "ID": "clothing_skin_briefs" },
+                    { "ID": "clothing_inner_shirt" },
+                    { "ID": "clothing_inner_pants" },
+                    { "ID": "clothing_inner_boots" }
+                ],
                 "experienceOverride": ["exp_jp_life_adult_m"]
             },
             {
@@ -30,6 +36,13 @@
                 "setWeight": 52,
                 "heightVariation": 6,
                 "weightVariation": 6,
+                "inventoryOverride": [
+                    { "ID": "clothing_skin_bra" },
+                    { "ID": "clothing_skin_panty" },
+                    { "ID": "clothing_inner_shirt" },
+                    { "ID": "clothing_inner_pants" },
+                    { "ID": "clothing_inner_boots" }
+                ],
                 "experienceOverride": ["exp_jp_life_adult_f"]
             },
             {
@@ -139,6 +152,12 @@
                 "setWeight": 60,
                 "heightVariation": 6,
                 "weightVariation": 6,
+                "inventoryOverride": [
+                    { "ID": "clothing_skin_briefs" },
+                    { "ID": "clothing_inner_shirt" },
+                    { "ID": "clothing_inner_pants" },
+                    { "ID": "clothing_inner_boots" }
+                ],
                 "experienceOverride": ["exp_jp_life_highschool_m"]
             },
             {
@@ -154,6 +173,13 @@
                 "setWeight": 49,
                 "heightVariation": 5,
                 "weightVariation": 5,
+                "inventoryOverride": [
+                    { "ID": "clothing_skin_bra" },
+                    { "ID": "clothing_skin_panty" },
+                    { "ID": "clothing_inner_shirt" },
+                    { "ID": "clothing_inner_pants" },
+                    { "ID": "clothing_inner_boots" }
+                ],
                 "experienceOverride": ["exp_jp_life_highschool_f"]
             },
             {
@@ -168,6 +194,12 @@
                 "setWeight": 64,
                 "heightVariation": 6,
                 "weightVariation": 7,
+                "inventoryOverride": [
+                    { "ID": "clothing_skin_briefs" },
+                    { "ID": "clothing_inner_shirt" },
+                    { "ID": "clothing_inner_pants" },
+                    { "ID": "clothing_inner_boots" }
+                ],
                 "experienceOverride": ["exp_jp_life_university_m"]
             },
             {
@@ -183,6 +215,13 @@
                 "setWeight": 51,
                 "heightVariation": 5,
                 "weightVariation": 5,
+                "inventoryOverride": [
+                    { "ID": "clothing_skin_bra" },
+                    { "ID": "clothing_skin_panty" },
+                    { "ID": "clothing_inner_shirt" },
+                    { "ID": "clothing_inner_pants" },
+                    { "ID": "clothing_inner_boots" }
+                ],
                 "experienceOverride": ["exp_jp_life_university_f"]
             }
         ]

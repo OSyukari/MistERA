@@ -550,6 +550,16 @@
             "givesJob": [ { "comTags":["furniture","sauna"] } ]
         },
         {
+            "ID":"furniture_sauna_mixed",
+            "displayName":"混浴桑拿房",
+            "recipe":[],
+            "furnitureSize":0,
+            "value":800000,
+            "Tags":["plumbing"],
+            "occupancy": { "isRoomDivider": true, "blocksVisibility": true, "allowSexJob": true },
+            "givesJob": [ { "comTags":["furniture","sauna_mixed"] } ]
+        },
+        {
             "ID":"furniture_lockers",
             "displayName":"储物柜",
             "recipe":[],
@@ -623,6 +633,15 @@
             "value":100000,
             "Tags":["electric"],
             "givesJob": [ { "comTags":["furniture","token_exchange"] } ]
+        },
+        {
+            "ID":"furniture_self_checkout",
+            "displayName":"furniture_self_checkout",
+            "recipe":[],
+            "furnitureSize":1,
+            "value":150000,
+            "Tags":["electric"],
+            "givesJob": [ { "comTags":["furniture","selfCheckout"] } ]
         }
     ]
     },
@@ -683,6 +702,7 @@
 "furniture_yoga_mat":"瑜伽垫",
 "furniture_shower_stall":"淋浴隔间",
 "furniture_sauna":"桑拿房",
+"furniture_sauna_mixed":"混浴桑拿房",
 "furniture_lockers":"储物柜",
 "furniture_bench":"长椅",
 "furniture_pool_shallow":"浅水区",
@@ -692,7 +712,8 @@
 "furniture_arcade_machine":"街机",
 "furniture_crane_machine":"抓娃娃机",
 "furniture_photo_booth":"大头贴机",
-"furniture_token_exchange_machine":"代币兑换机"
+"furniture_token_exchange_machine":"代币兑换机",
+"furniture_self_checkout":"自助结账机"
             },
             "en-us":
             {
@@ -743,6 +764,7 @@
   "furniture_yoga_mat": "Yoga Mat",
   "furniture_shower_stall": "Shower Stall",
   "furniture_sauna": "Sauna",
+  "furniture_sauna_mixed": "Mixed Sauna",
   "furniture_lockers": "Lockers",
   "furniture_bench": "Bench",
   "furniture_pool_shallow": "Shallow Pool",
@@ -752,7 +774,8 @@
   "furniture_arcade_machine": "Arcade Machine",
   "furniture_crane_machine": "Crane Machine",
   "furniture_photo_booth": "Photo Booth",
-  "furniture_token_exchange_machine": "Token Exchange Machine"
+  "furniture_token_exchange_machine": "Token Exchange Machine",
+  "furniture_self_checkout": "Self-Checkout Machine"
 
             }
         }

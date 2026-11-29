@@ -3139,11 +3139,6 @@ public abstract class ActionPackage
 
                 }*/
             }
-            else if (targetCOM.comTags.Contains(FurnitureOccupancyUtility.Tag_DividerEnter) || targetCOM.comTags.Contains(FurnitureOccupancyUtility.Tag_DividerLeave))
-            {
-                // into / out of a room divider (stall): the doer, and the player's followers with the player
-                if (this is ActionPackage_DividerMove move) move.ApplyMove(m);
-            }
             else if (targetCOM.comTags.Contains(FurnitureOccupancyUtility.Tag_Carry))
             {
                 // 携带: the doer (carrier) picks the receiver up (lifted out of the bed / sofa that kept them)
@@ -4095,8 +4090,10 @@ public abstract class ActionPackage
             mm.exp.AddRelevantChara(job.actorJobComplete);
             mm.exp.AddRelevantChara(job.actorRemove);
             this.job.m.Clear();
+            // collected either way (clears this package's log); shown only where the player sees it
+            bool showLog = isPlayerRelatedPackage || this.job.isVisibleToPlayer || isOwnRoomVisibleToPlayer;
 
-            failCallbacks.Add(() => scr_UpdateHandler.current.NotifyJobDescriptions(mm));// .m.Merge(mm, false));
+            if (showLog) failCallbacks.Add(() => scr_UpdateHandler.current.NotifyJobDescriptions(mm));// .m.Merge(mm, false));
             //failCallbacks.Add(() => scr_UpdateHandler.current.NotifyLogsSingleUpdate());
             // giving up on an upgrade: the update goes on with its parent act (same as the forced retry below)
             if (upgradeParentResumed && targetDoer == scr_System_CampaignManager.current.Player) failCallbacks.Add(() => scr_UpdateHandler.current.ToggleCallbackUpdate());
@@ -4106,8 +4103,8 @@ public abstract class ActionPackage
 
             //var checkResults = GetCheckResult(false);
             //eventStart.Add(() => scr_System_CampaignManager.current.AddLog(-1, checkResults, true));
-            eventStart.Add(() => scr_UpdateHandler.current.NotifyJobDescriptions(mm));
-            
+            if (showLog) eventStart.Add(() => scr_UpdateHandler.current.NotifyJobDescriptions(mm));
+
             //refuseInfo.Add(GetCheckResult(false));
             this.LoggedBegin = true;
 

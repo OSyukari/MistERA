@@ -215,7 +215,7 @@ public class MemberType
         if (_inheritanceApplied) return;
         _inheritanceApplied = true;
         // before inheritance fills it: did this type's own JSON define an outfit (OutfitKeyType)
-        _ownsOutfit = outfit != null;
+        _ownsOutfit = outfit != null || (conditionalOutfits != null && conditionalOutfits.Count > 0);
         if (Parent == null) return;
         Parent.ApplyInheritance();
 
@@ -247,8 +247,12 @@ public class MemberType
     /// has an outfit for the key). Its key is ignored - OutfitUtility.MemberTypeKey sets it. Inherited like any field.
     /// </summary>
     public OutfitSet outfit = null;
+    /// <summary>Optional conditional outfits matched by static actor/appearance/gender tags and filtered by wearability.</summary>
+    public List<ConditionalOutfit> conditionalOutfits = null;
     /// <summary>Requirements for player-selected uniforms. Inherited independently of the shared outfit key.</summary>
     public OutfitRequirements wardrobeRequirements = null;
+
+    public OutfitSet ResolveOutfitFor(Character_Trainable c) => ConditionalOutfit.SelectForCharacter(conditionalOutfits, outfit, c);
 
     [JsonIgnore] bool _ownsOutfit = false;
 

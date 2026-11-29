@@ -296,17 +296,53 @@ public class scr_Menu_CharaDetail : scr_Menu, IPointerClickHandler
 
     public void RegisterOutfit(scr_equip_wardrobe outfit)
     {
-        outfit.btn_Edit.Initialize(this, new initScript_Equip.ButtonValidator_CanEditOutfit(this, outfit.btn_Edit, outfit.key));
-        outfit.btn_Edit.optionID = AssertUniqueHash(outfit.GetHashCode());
+        if (outfit == null) return;
+        if (outfit.btn_Edit != null && outfit.btn_Edit.gameObject.activeSelf)
+        {
+            outfit.btn_Edit.Initialize(this, new initScript_Equip.ButtonValidator_CanEditOutfit(this, outfit.btn_Edit, outfit.key));
+            outfit.btn_Edit.optionID = AssertUniqueHash(outfit.btn_Edit.GetHashCode());
 
-        buttonsByID.Add(outfit.btn_Edit.optionID, outfit.btn_Edit);
-        validatorsByID.Add(outfit.btn_Edit.optionID, outfit.btn_Edit.Validator);
+            buttonsByID.Add(outfit.btn_Edit.optionID, outfit.btn_Edit);
+            validatorsByID.Add(outfit.btn_Edit.optionID, outfit.btn_Edit.Validator);
+        }
+        if (outfit.btn_Delete != null && outfit.btn_Delete.gameObject.activeSelf)
+        {
+            outfit.btn_Delete.Initialize(this, new initScript_Equip.ButtonValidator_DeleteOutfit(this, outfit.btn_Delete, outfit.key));
+            outfit.btn_Delete.optionID = AssertUniqueHash(outfit.btn_Delete.GetHashCode());
+
+            buttonsByID.Add(outfit.btn_Delete.optionID, outfit.btn_Delete);
+            validatorsByID.Add(outfit.btn_Delete.optionID, outfit.btn_Delete.Validator);
+        }
+        if (outfit.btn_UseRandom != null && outfit.btn_UseRandom.gameObject.activeSelf)
+        {
+            outfit.btn_UseRandom.Initialize(this, new initScript_Equip.ButtonValidator_ToggleUseRandom(this, outfit.btn_UseRandom, outfit.key));
+            outfit.btn_UseRandom.optionID = AssertUniqueHash(outfit.btn_UseRandom.GetHashCode());
+
+            buttonsByID.Add(outfit.btn_UseRandom.optionID, outfit.btn_UseRandom);
+            validatorsByID.Add(outfit.btn_UseRandom.optionID, outfit.btn_UseRandom.Validator);
+        }
     }
     public void UnregisterOutfit(scr_equip_wardrobe outfit)
     {
-        if (outfit?.btn_Edit == null) return;
-        int id = outfit.btn_Edit.optionID;
-        if (!buttonsByID.TryGetValue(id, out var button) || button != outfit.btn_Edit) return;
+        if (outfit == null) return;
+        UnregisterWardrobeButton(outfit.btn_Edit);
+        UnregisterWardrobeButton(outfit.btn_Delete);
+        UnregisterWardrobeButton(outfit.btn_UseRandom);
+    }
+    public void RegisterWardrobeButton(scr_SelectableText button, ButtonValidator validator)
+    {
+        if (button == null || validator == null) return;
+        UnregisterWardrobeButton(button);
+        button.Initialize(this, validator);
+        button.optionID = AssertUniqueHash(button.GetHashCode());
+        buttonsByID.Add(button.optionID, button);
+        validatorsByID.Add(button.optionID, button.Validator);
+    }
+    public void UnregisterWardrobeButton(scr_SelectableText button)
+    {
+        if (button == null) return;
+        int id = button.optionID;
+        if (!buttonsByID.TryGetValue(id, out var existing) || existing != button) return;
         buttonsByID.Remove(id);
         validatorsByID.Remove(id);
     }

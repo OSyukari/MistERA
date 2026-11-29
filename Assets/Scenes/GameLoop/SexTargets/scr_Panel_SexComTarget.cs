@@ -288,6 +288,7 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
             case SubPanel.Internals:
                 Utility.DestroyAllChildrenFrom(content_Internals);
                 Utility.DestroyAllChildrenFrom(content_Wombs, 1);
+                RefreshWombsTabLabel(c);
                 SideRectUtility.LoadCycleData(c, cycleRect, cycle_total, cycle_current, cycle_ovum, cycle_fertility);
                 SideRectUtility.LoadBodyInternalData(c, AddBodyDetail, AddWombDetail);
                 break;
@@ -295,6 +296,18 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
                 SideRectUtility.LoadScheduleData(c, Schedules);
                 break;
         }
+    }
+
+    // wombs tab label shows the current cycle stage; prefab replaceText is the "none" fallback
+    private void RefreshWombsTabLabel(Character_Trainable c)
+    {
+        if (scr_System_CentralControl.current.isSafeMode) return;
+        if (!buttonsByID.TryGetValue(ID_TabWombs, out var button)) return;
+        if (c.HasMenstrualCycle)
+            button.SetText(LocalizeDictionary.QueryThenParse("charaDetail_panel_bodyexp_cycle")
+                .Replace("$cycle$", c.ReproCycle.CycleName(c)));
+        else
+            button.SetText("charaDetail_panel_bodyexp_cycle_none");
     }
 
     private RectTransform InstantiateGear()

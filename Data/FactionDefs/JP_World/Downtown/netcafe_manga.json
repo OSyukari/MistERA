@@ -16,7 +16,7 @@
         "_recreationOffers": [{ "mainTypeTag": "reading", "secondaryTags": ["indoor", "manga", "browsing"], "ID": "recreation_offer_otaku_manga", "mode": "Flexible", "factionID": "jp_otaku_netcafe", "provideAcceptanceBonus": 5, "activityMoodlet": { "stress": 1 }, "minHours": 2, "maxHours": 2, "daysInAdvance": 1, "minDaysBetween": 1, "allowWalkIn": true, "trustRewardEligible": true, "gatherRoomID": "mangashop_floor", "launchEventID": "Otaku_Manga_Begin", "activityCommands": ["otaku_manga_browse"], "workModule": { "jobPostID": "otaku_manga_visit", "workCommands": ["otaku_manga_browse"], "activeHours": [10,11,12,13,14,15,16,17,18,19,20,21], "activeDays": [] }, "invite": { "visibility": "Private", "inviteChance": 0.5, "minParticipants": 1, "TargetValidators": [{ "refKeys": ["companion"], "baseScope": "SelfRelationships", "requireRelationshipTags": ["rel_positive"], "chara_conditions": [{ "parameters": ["excludeSelf"] }], "maxTargetCount": 1, "stopAtMaxTargetCount": true, "required": false, "maxParticipants": 1 }] } }]
     },
     "Furnitures": { "list": [
-        { "ID": "furniture_otaku_manga_counter", "displayName": "otaku_manga_counter", "recipe": [], "furnitureSize": 2, "value": 40000, "givesJob": [{ "comID": ["otaku_manga_duty"] }, { "comTags": ["furniture", "retailTrade"] }] },
+        { "ID": "furniture_otaku_manga_counter", "displayName": "otaku_manga_counter", "recipe": [], "furnitureSize": 2, "value": 40000, "Tags": ["retailCounter"], "givesJob": [{ "comID": ["otaku_manga_duty"] }] },
         { "ID": "furniture_otaku_manga_shelves", "displayName": "otaku_manga_shelves", "recipe": [], "furnitureSize": 0, "value": 50000, "givesJob": [{ "comID": ["otaku_manga_browse"] }] },
         { "ID": "furniture_otaku_r18_shelves", "displayName": "otaku_r18_shelves", "recipe": [], "furnitureSize": 0, "value": 30000, "givesJob": [{ "comID": ["otaku_manga_browse"] }] }
     ] },
@@ -32,9 +32,9 @@
     "Dictionary": { "Entries": { "zh-cn": {
         "membertype_otaku_manga_staff": "书店员工",
         "membertype_otaku_manga_parttime": "书店兼职",
-        "membertype_otaku_manga_day": "书店日班 10–16",
-        "membertype_otaku_manga_evening": "书店晚班 16–22",
-        "membertype_otaku_manga_npc": "值班书店员 10–22",
+        "membertype_otaku_manga_day": "书店日班",
+        "membertype_otaku_manga_evening": "书店晚班",
+        "membertype_otaku_manga_npc": "值班书店员",
         "otaku_manga_visit": "逛漫画书区",
         "otaku_manga_counter": "书店柜台",
         "otaku_manga_shelves": "漫画与全年龄同人书架",

@@ -1,0 +1,57 @@
+{
+    "MapPlans": {
+        "factionInit": [
+{
+    "ID": "jp_mall_menswear",
+    "z_rotation": 0.0,
+    "initializeFaction": "jp_mall_menswear",
+    "setPrivateRoomOwner": true,
+    "mainExit": {
+        "roomID": "menswear_room",
+        "exitCost": 5
+    },
+    "floors": [],
+    "mealHours": [],
+    "salesCurrency": "currency_JPY",
+    "_comment_salesInventory": "The Yofuku no Ao○ama line (Items/Clothing/Shop_AoyamaMens_mens.json): suits, dress shirts, casual menswear, underwear and accessories.",
+    "salesInventory": [
+        {
+            "matchByTags": [
+                "menswear",
+                "rarity_common"
+            ]
+        }
+    ],
+    "workModules": [],
+    "managerBaseIDs": [
+        ""
+    ],
+                "activeHoursStart":10,
+                "activeHoursEnd":21,
+    "_comment_assignableMemberTypes": "As store_furniture.json: regular part-time clerks use six-hour early/late shifts with complementary 14-day A/B schedules. The old all-day leaf is reserved for fallback generation; no recruiting UI is added.",
+    "assignableMemberTypes": [ "membertype_jp_mall_clerk_parttime" ],
+    "_comment_fallbackWorkers": "Fallback disabled (maxFallback 0): retail shopping is served by furniture_self_checkout; part-time shifts remain open for real NPCs or the player.",
+    "fallbackWorkers": [
+        { "memberTypeID": "membertype_jp_mall_clerk", "coversMemberTypes": ["membertype_jp_mall_clerk_parttime"], "headcount": 1, "maxFallback": 0, "templateID": "jp_store_clerk" }
+    ],
+    "workHours": [],
+    "workAssignment": [],
+    "_comment_floors": "intentionally empty - this faction's room lives on the shared JP_ShoppingStreet floor (floor_jp_shopping_street), assigned via that room's subfactionOwnerOverwrite. See Manageable.AddToFaction(Floor_Instance,...)."
+}
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "jp_mall_menswear": "男装店「%%shop_jp_aoy_name%%」",
+                "jp_mall_menswear_room": "男装店",
+                "jp_mall_menswear_room_tooltip": "西装、衬衫、休闲男装"
+            },
+            "en-us": {
+                "jp_mall_menswear": "Menswear Store %%shop_jp_aoy_name%%",
+                "jp_mall_menswear_room": "Menswear Store",
+                "jp_mall_menswear_room_tooltip": "Suits, dress shirts, casual menswear"
+            }
+        }
+    }
+}

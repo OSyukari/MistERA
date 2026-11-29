@@ -59,7 +59,14 @@
         "initialPersonalRelationship": "relationship_acquaintance"
       }
     ],
-    "initialInventory": [],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_jp_gu_floral_longdress" },
+      { "ID": "clothing_jp_gu_cardigan" },
+      { "ID": "clothing_inner_shoes" }
+    ],
     "defaultHairstyle": {
       "hairstyleID": "hairstyle_braid",
       "subCategoryID": "hairstyle_braid_single"

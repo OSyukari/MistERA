@@ -22,6 +22,7 @@ namespace MistEra.Updates
         private const string Repository = "https://api.github.com/repos/OSyukari/MistERA/releases";
         private const string OfficialPrefix = "https://github.com/OSyukari/MistERA/releases/download/";
         private const long JsonLimit = 32L * 1024 * 1024;
+        private const int MaxChangelogLength = 16000;
         /// <summary>Windows MAX_PATH (260 including the terminator): Unity's runtime cannot open longer paths.</summary>
         private const int MaxPath = 260;
         private static readonly StringComparer Paths = StringComparer.OrdinalIgnoreCase;
@@ -82,6 +83,11 @@ namespace MistEra.Updates
         public bool StagedModsRequireTitle => HasStagedMods && BatchRequiresTitle(stagedMods.SelectMany(r => r.packages).Select(r => r.package));
         public bool CanInstallStagedMods => BootReady && !recoveryFailed && !RestartRequired && HasStagedMods && (!StagedModsRequireTitle || SafeTitle());
         public string Status { get; private set; } = "Updates have not been checked.";
+        /// <summary>Localization key suffix (under "updates_") for Status, plus optional argument and second-sentence suffix.</summary>
+        public string StatusKey { get; private set; } = "status_not_checked";
+        public string StatusArg { get; private set; }
+        public string StatusSuffixKey { get; private set; }
+        public string StatusSuffixArg { get; private set; }
         public string Error { get; private set; } = "";
         /// <summary>Stage-local completion fraction; NaN when the current work cannot be measured.</summary>
         public float Progress { get => progress; private set => progress = value; }
@@ -90,6 +96,10 @@ namespace MistEra.Updates
         public long TotalBytes { get; private set; }
         public BuildInfo InstalledBuild { get; private set; }
         public GameRelease AvailableBuild { get; private set; }
+        /// <summary>Title and body of the newest non-draft, non-prerelease GitHub release (sanitized plain text, untrusted).</summary>
+        public string LatestChangelogTitle { get; private set; } = "";
+        public string LatestChangelogBody { get; private set; } = "";
+        public bool LatestChangelogTruncated { get; private set; }
         public ModCatalog Catalog { get; private set; }
         /// <summary>Localized package names/descriptions (catalog-text.json next to the catalog); null when not published.</summary>
         public ModCatalogText CatalogText { get; private set; }
@@ -668,8 +678,8 @@ namespace MistEra.Updates
                 // the panel shows only the message; Player.log keeps the operation, stage and stack trace for diagnosis
                 Debug.LogWarning("UpdateService: " + Operation + (Step != BuildStep.None ? " (" + Step + ")" : "") + " " +
                     (failure is OperationCanceledException ? "cancelled" : "failed") + " after status [" + Status + "]\n" + failure);
-                if (failure is OperationCanceledException) { Status = "Cancelled. No uncommitted files were activated."; Error = ""; }
-                else { Error = failure.Message; Status = "Update operation failed."; }
+                if (failure is OperationCanceledException) { SetStatus("status_cancelled", "Cancelled. No uncommitted files were activated."); Error = ""; }
+                else { Error = failure.Message; SetStatus("status_failed", "Update operation failed."); }
                 Progress = 0;
             }
             if (Operation == UpdateOperation.Check)
@@ -683,10 +693,19 @@ namespace MistEra.Updates
             Publish();
         }
 
-        private void SetStage(BuildStep step, string status, bool determinate = true)
+        private void SetStatus(string key, string english, string arg = null, string suffixKey = null, string suffixArg = null)
+        {
+            StatusKey = key;
+            StatusArg = arg;
+            StatusSuffixKey = suffixKey;
+            StatusSuffixArg = suffixArg;
+            Status = english;
+        }
+
+        private void SetStage(BuildStep step, string key, string status, bool determinate = true, string arg = null)
         {
             Step = step;
-            Status = status;
+            SetStatus(key, status, arg);
             Progress = determinate ? 0 : float.NaN;
         }
 
@@ -706,7 +725,7 @@ namespace MistEra.Updates
 
         private IEnumerator CheckRoutine()
         {
-            Status = "Checking official GitHub releases..."; Publish();
+            SetStatus("status_checking", "Checking official GitHub releases..."); Publish();
             var releases = new List<ApiRelease>();
             for (int page = 1; page <= 3; page++)
             {
@@ -778,12 +797,28 @@ namespace MistEra.Updates
                     }
                 }
             }
+            var latestStable = releases.Where(r => !r.prerelease).OrderByDescending(r => r.published_at, StringComparer.Ordinal).FirstOrDefault();
+            if (latestStable != null)
+            {
+                string rawTitle = !string.IsNullOrWhiteSpace(latestStable.name) ? latestStable.name : latestStable.tag_name;
+                LatestChangelogTitle = SanitizeChangelogText(rawTitle, 256, out _);
+                LatestChangelogBody = SanitizeChangelogText(latestStable.body, MaxChangelogLength, out bool truncated);
+                LatestChangelogTruncated = truncated;
+            }
+            else
+            {
+                LatestChangelogTitle = "";
+                LatestChangelogBody = "";
+                LatestChangelogTruncated = false;
+            }
             AvailableBuild = selected; Catalog = catalog; CatalogText = catalog != null ? catalogText : null;
             assetUrls.Clear(); foreach (var pair in urls) assetUrls.Add(pair.Key, pair.Value);
             Progress = 1;
             Checked = true; InventoryVersion++;
-            Status = selected != null ? "A newer game build is available." : InstalledBuild == null ? "No supported build identity found. Mod installation is unavailable." : "Official release check complete.";
-            if (catalog == null) Status += " No supported mod catalog was published.";
+            string statusKey = selected != null ? "status_build_available" : InstalledBuild == null ? "status_no_build_identity" : "status_check_complete";
+            string statusText = selected != null ? "A newer game build is available." : InstalledBuild == null ? "No supported build identity found. Mod installation is unavailable." : "Official release check complete.";
+            if (catalog == null) statusText += " No supported mod catalog was published.";
+            SetStatus(statusKey, statusText, suffixKey: catalog == null ? "status_no_catalog" : null);
             Publish();
         }
 
@@ -898,27 +933,27 @@ namespace MistEra.Updates
             string id = Guid.NewGuid().ToString("D");
             string transaction = Local(".updates/transactions/" + id);
             string archive = UpdateValidation.Resolve(transaction, "archive.7z");
-            Step = BuildStep.Downloading; Status = "Downloading game build..."; Publish();
+            Step = BuildStep.Downloading; SetStatus("status_downloading_build", "Downloading game build..."); Publish();
             yield return Download(url, archive, manifest.size, manifest.size);
             // The one integrity check: the archive hash against the release manifest. 7z checks each file's CRC while
             // extracting, so the extracted tree is only checked for completeness (sizes), never hashed again.
-            Step = BuildStep.Verifying; Status = "Verifying game build..."; Progress = 0; Publish();
+            Step = BuildStep.Verifying; SetStatus("status_verifying_build", "Verifying game build..."); Progress = 0; Publish();
             yield return Worker(token => VerifyArchive(archive, manifest.size, manifest.sha256, token, p => Progress = p));
-            SetStage(BuildStep.Inspecting, "Inspecting game archive...", false); Publish();
+            SetStage(BuildStep.Inspecting, "status_inspecting_build", "Inspecting game archive...", false); Publish();
             yield return Worker(token =>
             {
                 string tools = Local("UpdateTools");
                 DiskSpace(checked(SevenZip.Inspect(tools, archive, manifest.payloadRoot, token, ExpandedLimit(manifest.size)) * 3));
                 string extraction = UpdateValidation.Resolve(transaction, "extracted");
-                SetStage(BuildStep.Extracting, "Extracting game build...");
+                SetStage(BuildStep.Extracting, "status_extracting_build", "Extracting game build...");
                 SevenZip.Extract(tools, archive, extraction, manifest.payloadRoot, token, ExpandedLimit(manifest.size), percent => Progress = percent / 100f);
-                SetStage(BuildStep.Checking, "Checking extracted game files...");
+                SetStage(BuildStep.Checking, "status_checking_build", "Checking extracted game files...");
                 ValidateBuildTree(UpdateValidation.Resolve(extraction, manifest.payloadRoot), manifest, token, p => Progress = p);
                 token.ThrowIfCancellationRequested();
                 UpdateJson.Write(UpdateValidation.Resolve(transaction, "staged-build.json"), new StagedBuildRecord { approved = 1, transaction = id, manifest = manifest });
             });
             pendingBuild = new StagedBuildRecord { approved = 1, transaction = id, manifest = manifest };
-            Status = "Build staged. Restart to apply it with the updater helper."; Progress = 1; Publish();
+            SetStatus("status_build_staged", "Build staged. Restart to apply it with the updater helper."); Progress = 1; Publish();
         }
 
         public string DescribeInstall(string id)
@@ -981,7 +1016,7 @@ namespace MistEra.Updates
                 if (File.Exists(approval)) File.Delete(approval);
                 stagedMods.Remove(record);
             }
-            Status = "Staged mod approvals discarded. Installed files and receipts are unchanged.";
+            SetStatus("status_staged_discarded", "Staged mod approvals discarded. Installed files and receipts are unchanged.");
             Progress = 1; Publish();
             yield break;
         }
@@ -1007,16 +1042,17 @@ namespace MistEra.Updates
                 cancellation.Token.ThrowIfCancellationRequested();
                 Require(assetUrls.TryGetValue(PackageKey(package), out string url), "Package URL is unavailable; check releases again.");
                 string archive = UpdateValidation.Resolve(transaction, "downloads/" + index + "." + package.archiveFormat);
-                SetStage(BuildStep.Downloading, "Downloading " + (package.name ?? package.id) + "..."); Publish();
+                string pkgLabel = package.name ?? package.id;
+                SetStage(BuildStep.Downloading, "status_downloading_mod", "Downloading " + pkgLabel + "...", true, pkgLabel); Publish();
                 yield return Download(url, archive, package.size, package.size);
-                SetStage(BuildStep.Verifying, "Verifying " + package.id + "..."); Publish();
+                SetStage(BuildStep.Verifying, "status_verifying_mod", "Verifying " + package.id + "...", true, package.id); Publish();
                 yield return Worker(token =>
                 {
                     VerifyArchive(archive, package.size, package.sha256, token, p => Progress = p);
                     // 7z.exe from UpdateTools (shipped for game builds) extracts the package; every entry must be inside
                     // the package's roots or a parent folder of them
                     string tools = Local("UpdateTools");
-                    SetStage(BuildStep.Inspecting, "Inspecting " + package.id + "...", false);
+                    SetStage(BuildStep.Inspecting, "status_inspecting_mod", "Inspecting " + package.id + "...", false, package.id);
                     var entries = SevenZip.ListPackage(tools, archive, p => AllowedArchivePath(package, p), token, ExpandedLimit(package.size));
                     long expanded = 0;
                     var files = new List<SevenZip.Entry>(entries.Count);
@@ -1043,12 +1079,12 @@ namespace MistEra.Updates
                     DiskSpace(checked(expanded * 2));
                     // extracted straight into the batch (no separate unpack + copy); checked file by file before the batch is approved
                     Directory.CreateDirectory(mods);
-                    SetStage(BuildStep.Extracting, "Extracting " + package.id + "...");
+                    SetStage(BuildStep.Extracting, "status_extracting_mod", "Extracting " + package.id + "...", true, package.id);
                     SevenZip.ExtractPackageInto(tools, archive, mods, token, percent => Progress = percent / 100f);
                     // No per-file hashing: the archive hash matched the catalog and 7z checked every file's checksum while
                     // extracting. The record tracks path + size; shared About files carry the catalog's hash.
                     var receipt = new PackageReceipt { package = package };
-                    SetStage(BuildStep.Checking, "Checking extracted files for " + package.id + "...");
+                    SetStage(BuildStep.Checking, "status_checking_mod", "Checking extracted files for " + package.id + "...", true, package.id);
                     foreach (var file in files)
                     {
                         token.ThrowIfCancellationRequested();
@@ -1071,7 +1107,7 @@ namespace MistEra.Updates
             });
             stagedMods.Add(record);
             if (CanInstallStagedMods) yield return CommitStagedRoutine();
-            else { Status = "Mod batch staged. Return to the title screen to install, then restart."; Progress = 1; Publish(); }
+            else { SetStatus("status_mods_staged", "Mod batch staged. Return to the title screen to install, then restart."); Progress = 1; Publish(); }
         }
 
         private IEnumerator CommitStagedRoutine()
@@ -1088,7 +1124,7 @@ namespace MistEra.Updates
                 {
                     // the title must not start gameplay while active files are drained and replaced
                     gameplayHold = true;
-                    SetStage(BuildStep.Waiting, "Waiting for asset reads to finish...", false); Publish();
+                    SetStage(BuildStep.Waiting, "status_waiting_assets", "Waiting for asset reads to finish...", false); Publish();
                     float deadline = Time.realtimeSinceStartup + 30f;
                     while (true)
                     {
@@ -1104,7 +1140,7 @@ namespace MistEra.Updates
                 {
                     cancellation.Token.ThrowIfCancellationRequested();
                     ValidateStagedDependencies(record);
-                    SetStage(BuildStep.Checking, "Checking staged mod batch...", false); Publish();
+                    SetStage(BuildStep.Checking, "status_checking_staged_mods", "Checking staged mod batch...", false); Publish();
                     var previous = receipts.ToList();
                     if (requiresTitle)
                     {
@@ -1125,8 +1161,8 @@ namespace MistEra.Updates
                     InventoryVersion++;
                 }
                 if (pendingScope != ModUpdateScope.None) CompletedModUpdate = pendingScope;
-                Status = requiresTitle ? "Mods installed. Restart is required before gameplay." :
-                    "Mods installed for next boot. You can keep playing; current session content is unchanged.";
+                if (requiresTitle) SetStatus("status_mods_installed_restart", "Mods installed. Restart is required before gameplay.");
+                else SetStatus("status_mods_installed_next_boot", "Mods installed for next boot. You can keep playing; current session content is unchanged.");
                 Progress = 1; Publish();
             }
             // Never reopen IO over stale loaded content after an active commit was dispatched.
@@ -1195,7 +1231,7 @@ namespace MistEra.Updates
             ValidateRootOwnership(record.packages.Select(r => r.package).ToList(), installed);
             Require(RestartRequired || !BatchRequiresTitle(record.packages.Select(r => r.package)), "Cannot commit boot-active content without blocking gameplay.");
             // FileTransaction owns its own lock. Cancellation after this point must wait for durable commit/rollback.
-            SetStage(BuildStep.Installing, "Installing staged mod batch...");
+            SetStage(BuildStep.Installing, "status_installing_mods", "Installing staged mod batch...");
             FileTransaction.Install(root, payload, new FileInventory { files = next.Values.ToList() }, new FileInventory { files = old.Values.ToList() }, progress: p => Progress = p);
         }
 
@@ -1227,7 +1263,7 @@ namespace MistEra.Updates
                 if (requiresTitle)
                 {
                     gameplayHold = true;
-                    Status = "Waiting for asset reads to finish..."; Progress = 0; Publish();
+                    SetStatus("status_waiting_assets", "Waiting for asset reads to finish..."); Progress = 0; Publish();
                     float deadline = Time.realtimeSinceStartup + 30f;
                     while (true)
                     {
@@ -1242,7 +1278,7 @@ namespace MistEra.Updates
                     // latch before dispatch, as for active installs: loaded content must never read from a half-deleted folder
                     RestartRequired = true;
                 }
-                Status = "Deleting " + name + "..."; Publish();
+                SetStatus("status_deleting_mod", "Deleting " + name + "...", name); Publish();
                 string leftover = null;
                 yield return Worker(token =>
                 {
@@ -1253,8 +1289,13 @@ namespace MistEra.Updates
                 installedThisBoot.Remove(id);
                 removedThisBoot.Add(id);
                 InventoryVersion++;
-                Status = (requiresTitle ? "Deleted " + name + ". Restart is required before gameplay." : "Deleted " + name + ". The current session is unchanged.") +
-                    (leftover != null ? " Some files could not be removed: " + leftover : "");
+                SetStatus(
+                    requiresTitle ? "status_deleted_restart" : "status_deleted_unchanged",
+                    (requiresTitle ? "Deleted " + name + ". Restart is required before gameplay." : "Deleted " + name + ". The current session is unchanged.") +
+                    (leftover != null ? " Some files could not be removed: " + leftover : ""),
+                    name,
+                    leftover != null ? "status_delete_leftover" : null,
+                    leftover);
                 Progress = 1; Publish();
             }
             finally
@@ -1401,7 +1442,7 @@ namespace MistEra.Updates
         {
             // the game is about to quit; released by RunOperation if the relaunch fails
             gameplayHold = true;
-            SetStage(BuildStep.Waiting, "Restarting...", false); Publish();
+            SetStage(BuildStep.Waiting, "status_restarting", "Restarting...", false); Publish();
             yield return null;
             using var current = Process.GetCurrentProcess();
             long started = current.StartTime.ToUniversalTime().Ticks;
@@ -1466,14 +1507,14 @@ namespace MistEra.Updates
             string relative = ".updates/transactions/" + id;
             string transaction = Local(relative);
             Directory.CreateDirectory(transaction);
-            SetStage(BuildStep.PreparingRestart, "Inspecting updater helper...", false); Publish();
+            SetStage(BuildStep.PreparingRestart, "status_inspecting_helper", "Inspecting updater helper...", false); Publish();
             yield return Worker(token =>
             {
                 string source = Local("UpdateTools");
                 var inventory = UpdateFiles.Inventory(source);
                 Require(inventory.files.Any(f => f.path == "MistEra.Updater.exe"), "The packaged updater helper is missing.");
                 DiskSpace(inventory.files.Sum(f => f.size));
-                SetStage(BuildStep.PreparingRestart, "Preparing updater helper...");
+                SetStage(BuildStep.PreparingRestart, "status_preparing_helper", "Preparing updater helper...");
                 long total = inventory.files.Sum(f => Math.Max(1L, f.size)), done = 0;
                 foreach (var file in inventory.files)
                 {
@@ -1483,7 +1524,7 @@ namespace MistEra.Updates
                     Progress = (float)done / total;
                 }
                 // verified and extracted right after the download: only check the staged tree is still complete
-                SetStage(BuildStep.Checking, "Checking staged game files...");
+                SetStage(BuildStep.Checking, "status_checking_staged_build", "Checking staged game files...");
                 ValidateBuildTree(UpdateValidation.Resolve(transaction, "extracted/" + pendingBuild.manifest.payloadRoot), pendingBuild.manifest, token, p => Progress = p);
             });
             cancellation.Token.ThrowIfCancellationRequested();
@@ -1511,7 +1552,7 @@ namespace MistEra.Updates
             bool ready = false;
             try
             {
-                SetStage(BuildStep.Waiting, "Waiting for updater readiness...", false); Publish();
+                SetStage(BuildStep.Waiting, "status_waiting_helper", "Waiting for updater readiness...", false); Publish();
                 float deadline = Time.realtimeSinceStartup + 30f;
                 while (!ready)
                 {
@@ -1525,7 +1566,7 @@ namespace MistEra.Updates
                     }
                     else { Require(Time.realtimeSinceStartup < deadline, "Updater did not become ready within 30 seconds. The game remains open."); yield return null; }
                 }
-                handoffStarted = true; Status = "Updater ready. Restarting..."; Publish();
+                handoffStarted = true; SetStatus("status_helper_ready", "Updater ready. Restarting..."); Publish();
                 Application.Quit();
                 float quitDeadline = Time.realtimeSinceStartup + 5f;
                 while (Time.realtimeSinceStartup < quitDeadline) yield return null;
@@ -1831,7 +1872,7 @@ namespace MistEra.Updates
         private void Fail(string error)
         {
             Debug.LogWarning("UpdateService: " + error);
-            Error = error; Status = "Update operation unavailable."; Progress = 0; Publish();
+            Error = error; SetStatus("status_unavailable", "Update operation unavailable."); Progress = 0; Publish();
         }
         private void Publish()
         {
@@ -1840,10 +1881,31 @@ namespace MistEra.Updates
                 try { listener(); } catch (Exception ex) { Debug.LogException(ex); }
         }
 
+        /// <summary>Normalizes line endings, strips control characters (except \n and \t), and caps length for safe TMP rendering.</summary>
+        private static string SanitizeChangelogText(string raw, int maxLength, out bool truncated)
+        {
+            truncated = false;
+            if (string.IsNullOrWhiteSpace(raw)) return "";
+            var sb = new StringBuilder(Math.Min(raw.Length, maxLength));
+            for (int i = 0; i < raw.Length; i++)
+            {
+                char c = raw[i];
+                if (c == '\r')
+                {
+                    if (i + 1 < raw.Length && raw[i + 1] == '\n') i++;
+                    c = '\n';
+                }
+                if (char.IsControl(c) && c != '\n' && c != '\t') continue;
+                if (sb.Length >= maxLength) { truncated = true; break; }
+                sb.Append(c);
+            }
+            return sb.ToString().Trim();
+        }
+
         [Serializable]
         private sealed class ApiRelease
         {
-            public string tag_name, published_at;
+            public string tag_name, published_at, name, body;
             public bool draft, prerelease;
             public List<ApiAsset> assets;
         }

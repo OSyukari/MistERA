@@ -1264,7 +1264,10 @@
       },
       {
         "ID": "clothing_skin_socks"
-      }
+      },
+      { "ID": "clothing_jp_gu_chiffon_blouse" },
+      { "ID": "clothing_jp_gu_pleated_miniskirt" },
+      { "ID": "clothing_jp_gu_ballet_flats" }
     ],
     "_comment_defaultHairstyle": "Light-brown hair tied up in an updo (portrait; card mentions shoulder-length waves when worn down).",
     "defaultHairstyle": {

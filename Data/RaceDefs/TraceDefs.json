@@ -203,7 +203,7 @@
             {
                 "$type": "TraceDefinition_Temporary, Assembly-CSharp",
                 "id": "trace_sweat",
-                "_comment": "Sweat (code: TraceUtility.LeaveStaminaTraces from CharReqUtility.ApplyCost): a command round costing at least 0.5 ST per minute (cost_ST / timeScale: jogging, weights, swimming, farm work, training, sex; not desk work, cleaning, yoga, sauna) leaves 0.1 per ST on the payer's face / torso / lower body. Never sends anyone to the restroom (triggersRestroomTrip false) - a restroom wipe made for other reasons dries it; a face wash removes it from the face; a shower removes it. Evaporates into trace_sweat_dried, as big as all the sweat that landed. Counts toward the shower need like other washable traces.",
+                "_comment": "Sweat (code: TraceUtility.LeaveStaminaTraces from CharReqUtility.ApplyCost): a command round costing at least 0.5 ST per minute (cost_ST / timeScale: jogging, weights, farm work, training, sex; not desk work, cleaning, yoga; swimming overrides to 0, sauna overrides minSTPerMinute to 0) leaves 0.1 per ST on the payer's face / torso / lower body. Never sends anyone to the restroom (triggersRestroomTrip false) - a restroom wipe made for other reasons dries it; a face wash removes it from the face; a shower removes it. Evaporates into trace_sweat_dried, as big as all the sweat that landed. Counts toward the shower need like other washable traces.",
                 "dirtiness": 0, "dirtinessPerAmount": 1,
                 "tags": ["liquid", "sweat"],
                 "mergeMode": "Merge",
@@ -225,6 +225,31 @@
                 "tags": ["dried", "sweat"],
                 "mergeMode": "Merge",
                 "maxAmount": 10,
+                "matter": "Dried"
+            },
+            {
+                "$type": "TraceDefinition_Temporary, Assembly-CSharp",
+                "id": "trace_pool_water",
+                "_comment": "Chlorinated pool water left by com_furniture_swim and com_furniture_pool_play via addTrace. Never triggers restroom trips; evaporates or wipes into trace_pool_water_dried. Counts toward the shower need so swimmers shower after the activity ends.",
+                "dirtiness": 0, "dirtinessPerAmount": 1,
+                "tags": ["liquid", "pool_water"],
+                "mergeMode": "Merge",
+                "defaultAmount": 1,
+                "maxAmount": 6,
+                "matter": "Liquid",
+                "evaporationPerMinute": 0.03,
+                "driedTraceID": "trace_pool_water_dried",
+                "driedAmountRatio": 1,
+                "triggersRestroomTrip": false
+            },
+            {
+                "$type": "TraceDefinition_Temporary, Assembly-CSharp",
+                "id": "trace_pool_water_dried",
+                "_comment": "Dried chlorine residue from pool water: no timer, only a shower removes it.",
+                "dirtiness": 0, "dirtinessPerAmount": 1,
+                "tags": ["dried", "pool_water"],
+                "mergeMode": "Merge",
+                "maxAmount": 6,
                 "matter": "Dried"
             }
         ]
@@ -280,7 +305,12 @@
                 "trace_sweat": "汗水",
                 "trace_sweat_tooltip": "运动后渗出的汗水，擦过或晾干后会留下汗渍。",
                 "trace_sweat_dried": "汗渍",
-                "trace_sweat_dried_tooltip": "汗水干后留下的黏腻汗渍，只能洗澡洗掉。",                "trace_clean_removed": "$location$上的$trace$",
+                "trace_sweat_dried_tooltip": "汗水干后留下的黏腻汗渍，只能洗澡洗掉。",
+                "trace_pool_water": "泳池水",
+                "trace_pool_water_tooltip": "沾在身上的含氯泳池水，擦过或晾干后会留下氯渍。",
+                "trace_pool_water_dried": "氯渍",
+                "trace_pool_water_dried_tooltip": "泳池水干后留下的微涩氯气残留，只能洗澡洗掉。",
+                "trace_clean_removed": "$location$上的$trace$",
                 "trace_clean_dried": "$location$上的$trace$（擦过后干在了皮肤上）",
                 "trace_clean_separator": "、"
             }

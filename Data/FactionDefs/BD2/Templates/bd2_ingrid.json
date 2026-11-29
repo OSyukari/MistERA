@@ -56,7 +56,14 @@
       },
       "Height":145,
       "initialRelationship":[        ],
-      "initialInventory":[        ],
+      "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_inner_shirt" },
+      { "ID": "clothing_inner_pants" },
+      { "ID": "clothing_inner_boots" }
+    ],
       "Skills": null
     },
     "firstName": "Ingrid",

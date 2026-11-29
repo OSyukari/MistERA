@@ -29,6 +29,12 @@
         },
         {
             "matchByTags": [
+                "bathtowel",
+                "rarity_common"
+            ]
+        },
+        {
+            "matchByTags": [
                 "furniture_packed",
                 "sports_equipment",
                 "rarity_common"
@@ -43,9 +49,9 @@
                 "activeHoursEnd":21,
     "_comment_assignableMemberTypes": "As store_furniture.json: regular part-time clerks use six-hour early/late shifts with complementary 14-day A/B schedules. The old all-day leaf is reserved for fallback generation; no recruiting UI is added.",
     "assignableMemberTypes": [ "membertype_jp_mall_clerk_parttime" ],
-    "_comment_fallbackWorkers": "Minimum coverage 1, fallback cap 1; on-duty regular clerks count toward coverage.",
+    "_comment_fallbackWorkers": "Fallback disabled (maxFallback 0): retail shopping is served by furniture_self_checkout; part-time shifts remain open for real NPCs or the player.",
     "fallbackWorkers": [
-        { "memberTypeID": "membertype_jp_mall_clerk", "coversMemberTypes": ["membertype_jp_mall_clerk_parttime"], "headcount": 1, "maxFallback": 1, "templateID": "jp_store_clerk" }
+        { "memberTypeID": "membertype_jp_mall_clerk", "coversMemberTypes": ["membertype_jp_mall_clerk_parttime"], "headcount": 1, "maxFallback": 0, "templateID": "jp_store_clerk" }
     ],
     "workHours": [],
     "workAssignment": [],
@@ -56,13 +62,13 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_mall_sportswear": "%%shop_jp_dkn_name%%",
-                "jp_mall_sportswear_room": "运动用品店「%%shop_jp_dkn_name%%」",
+                "jp_mall_sportswear": "运动用品店「%%shop_jp_dkn_name%%」",
+                "jp_mall_sportswear_room": "运动用品店",
                 "jp_mall_sportswear_room_tooltip": "运动服、跑鞋、泳装"
             },
             "en-us": {
-                "jp_mall_sportswear": "%%shop_jp_dkn_name%%",
-                "jp_mall_sportswear_room": "Sportswear Store %%shop_jp_dkn_name%%",
+                "jp_mall_sportswear": "Sportswear Store %%shop_jp_dkn_name%%",
+                "jp_mall_sportswear_room": "Sportswear Store",
                 "jp_mall_sportswear_room_tooltip": "Sportswear, running shoes, swimwear"
             }
         }

@@ -1,5 +1,5 @@
 {
-    "_doc": "Generic 'Browse goods' dialogue option. Offered when the current target is on shift at a non-player faction that sells something (canRetailTrade: working MemberType with workCommands, active faction has salesInventory) AND is standing in a room whose furniture offers a retailTrade-tagged COM valid for them (roomHasValidCOM), i.e. at the sales counter. The seller asks first; the retail menu (same as com_special_retailTrade, kept as a debug fallback) only opens once the player picks yes, so it can never open ahead of the displayed dialogue.",
+    "_doc": "Generic 'Browse goods' dialogue option. Offered when the current target is on shift at a non-player faction that sells something (canRetailTrade: working MemberType with workCommands, active faction has salesInventory) AND is standing in a room with a retailCounter-tagged furniture (roomHasFurnitureTag), i.e. at the sales counter. The seller asks first; the retail menu only opens once the player picks yes, so it can never open ahead of the displayed dialogue.",
     "Events": {
         "list": [
             {
@@ -21,7 +21,7 @@
                             { "parameters": [ "excludePlayer" ] },
                             { "parameters": [ "isConscious" ] },
                             { "parameters": [ "canRetailTrade" ] },
-                            { "parameters": [ "roomHasValidCOM", "retailTrade" ] }
+                            { "parameters": [ "roomHasFurnitureTag", "retailCounter" ] }
                         ],
                         "minTargetCount": 1
                     }

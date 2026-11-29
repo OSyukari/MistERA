@@ -168,6 +168,18 @@ public class RecreationActivity
     /// <summary>Optional venue room binding for organization bookings; unlike a furniture search it cannot drift to another room.</summary>
     public string executionRoomID = "";
     /// <summary>
+    /// Venue room IDs a visit's participants sandbox in (RecreationUtility.SandboxRoomRefs - the workModule dispatch and
+    /// the plain sandbox only search furniture in them, joining a groupmate's package too); null / empty = anywhere at
+    /// the venue. Does not move the gather room and does not book the rooms.
+    /// </summary>
+    public List<string> sandboxRoomIDs = null;
+    /// <summary>
+    /// Participants never dispatch to furniture in a room whose gender marker is the opposite sex of theirs
+    /// (Room_Instance.IsOppositeSex): the workModule dispatch / plain sandbox (TryFindScheduledActivityNode.VisitFilterFor)
+    /// and joining a groupmate's package (Job_Activity.DispatchToBoundPackage). False = gender markers are ignored.
+    /// </summary>
+    public bool respectRoomGender = true;
+    /// <summary>
     /// Furniture the activity is bound to (RecreationFacility - found by the command it offers, never by room ID), or
     /// null. Its room becomes the gather room, chosen when the activity's job is created (late binding - the player may
     /// move furniture). Not used together with reserveFurnitureTag.
@@ -265,8 +277,13 @@ public class RecreationActivity
     /// visitor's wardrobe under OutfitUtility.ActivityKey (once per key; kept if the wardrobe already has one). Its key is ignored.
     /// </summary>
     public OutfitSet outfit = null;
+    /// <summary>Optional conditional outfits matched by static actor/appearance/gender tags and filtered by wearability.</summary>
+    public List<ConditionalOutfit> conditionalOutfits = null;
     /// <summary>Dress code for this activity, checked against assigned outfits and the unclassified pool.</summary>
     public OutfitRequirements wardrobeRequirements = null;
+
+    [JsonIgnore] public bool HasOutfitDefinition => outfit != null || (conditionalOutfits != null && conditionalOutfits.Count > 0);
+    public OutfitSet ResolveOutfitFor(Character_Trainable c) => ConditionalOutfit.SelectForCharacter(conditionalOutfits, outfit, c);
 
     /// <summary>This activity's override for FindJobNode.behaviorOverrideID, or null.</summary>
     public FindJobNode GetBehaviorOverride(string behaviorOverrideID)
@@ -317,6 +334,8 @@ public class RecreationActivity
         result.roomExclusive = execution.roomExclusive;
         result.gatherRoomID = string.IsNullOrEmpty(execution.gatherRoomID) ? roomID : execution.gatherRoomID;
         result.executionRoomID = roomID;
+        result.sandboxRoomIDs = execution.sandboxRoomIDs;
+        result.respectRoomGender = execution.respectRoomGender;
         result.facility = execution.facility;
         result.reserveFurnitureTag = execution.reserveFurnitureTag;
         result.reserveCapacity = execution.reserveCapacity;

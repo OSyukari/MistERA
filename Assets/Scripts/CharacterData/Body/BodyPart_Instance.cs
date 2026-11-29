@@ -394,9 +394,10 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
                 {
                     var returnVal = coversIndex[Tuple];
                     if (preserveProtected && !Owner.Body.CanReplaceOutfitEquipment(returnVal)) continue;
+                    Owner.UnequipItem(returnVal, -1, true);
+                    if (coversIndex[Tuple] != -1) continue;
                     coversIndex[Tuple] = item.RefID;
 
-                    Owner.UnequipItem(returnVal);
                     ClearEquipCache();
                     // replace equipped
                     equipped = true;
@@ -448,9 +449,15 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
                 else
                 {
                     var returnVal = contentsIndex[Tuple];
+                    Owner.UnequipItem(returnVal, -1, true);
+                    if (contentsIndex[Tuple] != -1)
+                    {
+                        if (equipped) unequip = true;
+                        equipped = false;
+                        continue;
+                    }
                     contentsIndex[Tuple] = item.RefID;
 
-                    Owner.UnequipItem(returnVal);
                     ClearEquipCache();
                     // replace equipped
                     equipped = true;

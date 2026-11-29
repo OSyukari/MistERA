@@ -71,14 +71,14 @@ public static class ResultCharaUtility
                 if (r.tags.Count > 0)
                 {
                     if (c.Body == null || c.Body.Body == null) break;
-                    c.Body.UndressAllBy(r.tags, BodyEquipLayer.None);
+                    c.Body.UndressAllBy(r.tags, r.upToLayer);
                     // undress by part
                     
                 }
                 else
                 {
-                    // undress all
-                    c.UndressAll(BodyEquipLayer.None);
+                    // undress all (above upToLayer, skipping items with keepTags)
+                    c.UndressAll(r.upToLayer, keepTags: r.keepTags);
                 }
                 break;
             default: break;

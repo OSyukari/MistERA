@@ -48,7 +48,7 @@
     { "id": "jp_pet_ball", "displayName": "jp_pet_ball", "tooltip": "jp_pet_ball_tip", "Tags": ["pet_supplies", "industrial"], "value": 500 }
   ] },
   "Furnitures": { "list": [
-    { "ID": "furniture_jp_petshop_counter", "displayName": "petshop_counter", "recipe": [], "furnitureSize": 4, "value": 30000, "givesJob": [{ "comID": ["jp_petcafe_serve"] }, { "comTags": ["furniture", "retailTrade"] }] },
+    { "ID": "furniture_jp_petshop_counter", "displayName": "petshop_counter", "recipe": [], "furnitureSize": 4, "value": 30000, "Tags": ["retailCounter"], "givesJob": [{ "comID": ["jp_petcafe_serve"] }] },
     { "ID": "furniture_jp_petcafe_care", "displayName": "jp_petcafe_care_station", "recipe": [], "furnitureSize": 2, "value": 10000, "givesJob": [{ "comID": ["jp_petcafe_care"] }] },
     { "ID": "furniture_jp_petcafe_cat", "displayName": "jp_petcafe_cat_seating", "recipe": [], "furnitureSize": 0, "value": 20000, "givesJob": [{ "comID": ["jp_petcafe_visit"] }] },
     { "ID": "furniture_jp_petcafe_dog", "displayName": "jp_petcafe_dog_seating", "recipe": [], "furnitureSize": 0, "value": 20000, "givesJob": [{ "comID": ["jp_petcafe_visit"] }] }
@@ -90,9 +90,9 @@
         "jp_petcafe_dog_seating": "狗狗活动室座位",
         "membertype_jp_petcafe_staff": "宠物咖啡馆员工",
         "membertype_jp_petcafe_parttime": "宠物咖啡馆兼职",
-        "membertype_jp_petcafe_morning": "宠物咖啡馆早班（10-15）",
-        "membertype_jp_petcafe_evening": "宠物咖啡馆晚班（15-20）",
-        "membertype_jp_petcafe_clerk_npc": "宠物店值班店员（10-20）",
+        "membertype_jp_petcafe_morning": "店员早班",
+        "membertype_jp_petcafe_evening": "店员晚班",
+        "membertype_jp_petcafe_clerk_npc": "值班店员",
         "jp_petcafe_joinOption": "让$name$担任$memberType$",
         "jp_pet_brush": "宠物梳",
         "jp_pet_brush_tip": "一把日常宠物梳。普通商品，暂无使用效果。",

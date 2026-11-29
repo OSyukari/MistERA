@@ -9,9 +9,9 @@
             "initializers":[{"initClass":"campaign_init_factionInventory","initArguments":["jp_mall_foodcourt","consumable_jp_mall_foodcourt_meal","","1"]}],
             "salesCurrency":"currency_JPY", "salesInventory":[{"matchByID":"consumable_jp_mall_foodcourt_meal"}],
             "assignableMemberTypes":["membertype_jp_mall_waiter_parttime"], "joinableMemberTypes":[],
-            "_comment_fallbackWorkers": "Regular waiters use six-hour early (10-16) / late (16-22) shifts and complementary 14-day A/B masks. The preserved all-day NPC leaf supplies gaps only: headcount 1 is minimum coverage, not a maximum on real staff, and maxFallback stays 1. Independent solo duty packages support multiple real waiters.",
+            "_comment_fallbackWorkers": "Fallback disabled (maxFallback 0): retail shopping is served by furniture_self_checkout; part-time waiter shifts remain open for real NPCs or the player.",
             "fallbackWorkers":[
-                {"memberTypeID":"membertype_jp_mall_waiter_npc","coversMemberTypes":["membertype_jp_mall_waiter_parttime"],"headcount":1,"maxFallback":1,"templateID":"jp_store_clerk"}
+                {"memberTypeID":"membertype_jp_mall_waiter_npc","coversMemberTypes":["membertype_jp_mall_waiter_parttime"],"headcount":1,"maxFallback":0,"templateID":"jp_store_clerk"}
             ],
                 "activeHoursStart":10,
                 "activeHoursEnd":21,
@@ -48,7 +48,7 @@
     },
     "Furnitures":{"list":[
         {"ID":"furniture_jp_mall_foodcourt_tables","displayName":"jp_mall_foodcourt_tables","recipe":[],"furnitureSize":0,"value":100000,"Tags":[],"givesJob":[{"comID":["com_furniture_getmeal"]}]},
-        {"ID":"furniture_jp_mall_foodcourt_counter","displayName":"jp_mall_foodcourt_counter","recipe":[],"furnitureSize":0,"value":50000,"Tags":[],"givesJob":[{"comID":["jp_mall_foodcourt_waiter_duty"]},{"comTags":["furniture","retailTrade"]}]}
+        {"ID":"furniture_jp_mall_foodcourt_counter","displayName":"jp_mall_foodcourt_counter","recipe":[],"furnitureSize":0,"value":50000,"Tags":["retailCounter"],"givesJob":[{"comID":["jp_mall_foodcourt_waiter_duty"]}]}
     ]},
     "COMs":{"list":[
         {
@@ -70,13 +70,13 @@
         "jp_mall_foodcourt_counter":"餐饮服务柜台",
         "membertype_jp_mall_waiter":"美食广场兼职服务员",
         "membertype_jp_mall_waiter_parttime":"美食广场常规兼职服务员（双周轮班）",
-        "membertype_jp_mall_waiter_early_a":"服务员 早班10:00-16:00（双周A）",
-        "membertype_jp_mall_waiter_late_a":"服务员 晚班16:00-22:00（双周A）",
-        "membertype_jp_mall_waiter_early_b":"服务员 早班10:00-16:00（双周B）",
-        "membertype_jp_mall_waiter_late_b":"服务员 晚班16:00-22:00（双周B）",
+        "membertype_jp_mall_waiter_early_a":"服务员 早班A",
+        "membertype_jp_mall_waiter_late_a":"服务员 晚班A",
+        "membertype_jp_mall_waiter_early_b":"服务员 早班B",
+        "membertype_jp_mall_waiter_late_b":"服务员 晚班B",
         "jp_mall_waiter_early":"服务员 早班10:00-16:00",
         "jp_mall_waiter_late":"服务员 晚班16:00-22:00",
-        "jp_mall_waiter_npc":"服务员 10—22时",
+        "jp_mall_waiter_npc":"服务员",
         "jp_mall_foodcourt_joinOption":"让$name$担任$memberType$",
         "jp_mall_foodcourt_eat_together":"一起外出吃饭（含套餐）",
         "jp_mall_foodcourt_activity_accept":"正在参加聚餐",

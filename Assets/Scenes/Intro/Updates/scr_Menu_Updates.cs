@@ -31,6 +31,7 @@ public class scr_Menu_Updates : scr_Menu
     UpdateService service;
     public scr_HoverableText text_status;
     public scr_HoverableText text_notice;           // optional: pending changes count, dependency cycle warning
+    public scr_HoverableText text_changelog;        // optional: latest non-draft, non-prerelease GitHub release notes
     public RectTransform list_official;             // optional: content container of the official mods list
     public RectTransform list_installed;            // optional: content container of the installed mods list
     public scr_ModRow prefab_modRow_official;
@@ -239,6 +240,7 @@ public class scr_Menu_Updates : scr_Menu
         int pending = ModManagerPrefs.PendingCount();
         DescribeRestart(pending);
         DescribeNotice(pending);
+        DescribeChangelog();
         if (catalogRowsChanged) SyncOfficialRows();
         for (int i = 0; i < officialRows.Count; i++) DescribeOfficial(officialRows[i]);
         for (int i = 0; i < installedRows.Count; i++) DescribeInstalled(installedRows[i]);
@@ -255,7 +257,7 @@ public class scr_Menu_Updates : scr_Menu
 
         if (text_status != null)
         {
-            string status = Plain(service.Status);
+            string status = StatusText();
             string percent = service.IsBusy ? Percent() : "";
             if (percent.Length > 0) status += (status.Length > 0 ? "  " : "") + percent;
             if (!string.IsNullOrEmpty(service.Error)) status += "\n" + Plain(service.Error);
@@ -408,6 +410,31 @@ public class scr_Menu_Updates : scr_Menu
         if (pending > 0) text.Append(Text("notice_pending").Replace("$n$", pending.ToString()));
         AppendCycles(text);
         text_notice.SetText(text.ToString());
+    }
+
+    void DescribeChangelog()
+    {
+        if (text_changelog == null) return;
+        if (!service.Checked)
+        {
+            text_changelog.SetText(Text("changelog_unchecked"));
+            return;
+        }
+        var text = new StringBuilder();
+        if (!string.IsNullOrEmpty(service.LatestChangelogTitle))
+            text.Append(Plain(service.LatestChangelogTitle));
+        if (!string.IsNullOrEmpty(service.LatestChangelogBody))
+        {
+            if (text.Length > 0) text.Append("\n\n");
+            text.Append(Plain(service.LatestChangelogBody));
+            if (service.LatestChangelogTruncated) text.Append('\n').Append(Text("changelog_truncated"));
+        }
+        else
+        {
+            if (text.Length > 0) text.Append("\n\n");
+            text.Append(Text("changelog_empty"));
+        }
+        text_changelog.SetText(text.ToString());
     }
 
     /// <summary>One warning line per dependency cycle found at boot (ModLoader.Cycles); also used by the intro entry.</summary>
@@ -711,13 +738,14 @@ public class scr_Menu_Updates : scr_Menu
         entry.name = name + (string.IsNullOrEmpty(version) ? "" : "  " + version) + "  " + Text(receipt != null ? "mod_tag_official" : "mod_tag_local");
         var details = new StringBuilder();
         if (!string.IsNullOrEmpty(description)) details.Append(description);
-        AppendLine(details, Text("mod_folder").Replace("$folder$", copy.folderName) + "  ModID: " + copy.id);
+        AppendLine(details, Text("mod_folder").Replace("$folder$", copy.folderName) + "  " + Text("mod_id").Replace("$id$", copy.id));
         if (copy.dependencies.Count > 0) AppendLine(details, Text("mod_dependencies") + " " + string.Join(", ", copy.dependencies));
         entry.nameTooltip = details.ToString();
 
         bool pending = ModManagerPrefs.IsPending(copy);
+        string blockedText = BlockedReasonText(copy);
         entry.state = !ModManagerPrefs.IsBootChosen(copy) ? Text("state_copy_inactive").Replace("$folder$", copy.chosenFolder)
-            : copy.blockedReason != null ? Text("state_blocked") + " " + copy.blockedReason
+            : blockedText != null ? Text("state_blocked") + " " + blockedText
             : Text(copy.enabled ? "state_loaded" : "state_disabled");
         if (pending) entry.state += "  " + Text("state_pending");
 
@@ -731,7 +759,7 @@ public class scr_Menu_Updates : scr_Menu
         if (pending) tip.Append(Text("mod_pending"));
         var cycle = FindCycle(copy.id);
         if (cycle != null) AppendLine(tip, Text("mod_cycle").Replace("$cycle$", CycleText(cycle)));
-        else if (copy.blockedReason != null) AppendLine(tip, Text("state_blocked") + " " + copy.blockedReason);
+        else if (blockedText != null) AppendLine(tip, Text("state_blocked") + " " + blockedText);
         if (loaded)
         {
             dependentsBuffer.Clear();
@@ -847,6 +875,33 @@ public class scr_Menu_Updates : scr_Menu
     }
 
     // ------------------------------------------------------------------ text helpers
+
+    string StatusText()
+    {
+        if (string.IsNullOrEmpty(service.StatusKey)) return Plain(service.Status);
+        string text = Text(service.StatusKey);
+        if (!string.IsNullOrEmpty(service.StatusArg)) text = text.Replace("$name$", Plain(service.StatusArg));
+        if (!string.IsNullOrEmpty(service.StatusSuffixKey))
+        {
+            string suffix = Text(service.StatusSuffixKey);
+            if (!string.IsNullOrEmpty(service.StatusSuffixArg)) suffix = suffix.Replace("$path$", Plain(service.StatusSuffixArg));
+            text += " " + suffix;
+        }
+        return text;
+    }
+
+    static string BlockedReasonText(ModInfo copy)
+    {
+        if (copy == null) return null;
+        switch (copy.blockedReasonKind)
+        {
+            case ModBlockReason.Cycle: return Text("blocked_cycle").Replace("$cycle$", copy.blockedReasonTarget ?? "");
+            case ModBlockReason.MissingDependency: return Text("blocked_missing").Replace("$dep$", copy.blockedReasonTarget ?? "");
+            case ModBlockReason.DisabledDependency: return Text("blocked_disabled").Replace("$dep$", copy.blockedReasonTarget ?? "");
+            case ModBlockReason.BlockedDependency: return Text("blocked_cannot_load").Replace("$dep$", copy.blockedReasonTarget ?? "");
+            default: return copy.blockedReason;
+        }
+    }
 
     /// <summary>Package name for lists; split asset packs without their own name share the group's, so show the id.</summary>
     static string PackageLabel(ModPackage package)

@@ -69,7 +69,14 @@
           "target prompts":"girl, rupa \\(girls band cry\\), girls band cry, short hair, green eyes, hair over one eye, eyes visible through hair, checkered collar shirt, grey jacket, sweater, coat, long sleeves rolled up, black shorts, ribbed socks, sandals",
           "inheritRulesets": [ "ruleset_character_tag" ]
       },
-    "initialInventory": [],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_jp_gu_chiffon_blouse" },
+      { "ID": "clothing_jp_aoy_denim_jeans" },
+      { "ID": "clothing_inner_boots" }
+    ],
     "defaultHairstyle": {
       "hairstyleID": "hairstyle_bob",
       "slotSelection": {

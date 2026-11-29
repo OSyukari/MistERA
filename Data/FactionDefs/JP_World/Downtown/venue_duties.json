@@ -1,7 +1,7 @@
 {
     "_comment": "District-local work stations. Counter duty handles tickets, stock and reception only; never a customer-targeting service COM. Deferred massage/hostess/dispatch workers have presence-only workModules.",
     "Furnitures": { "list": [
-        { "ID": "furniture_neon_counter", "displayName": "neon_counter", "recipe": [], "furnitureSize": 0, "value": 50000, "Tags": [], "givesJob": [{ "comID": ["jp_neon_counter_duty"] }, { "comTags": ["furniture", "retailTrade"] }] },
+        { "ID": "furniture_neon_counter", "displayName": "neon_counter", "recipe": [], "furnitureSize": 0, "value": 50000, "Tags": ["retailCounter"], "givesJob": [{ "comID": ["jp_neon_counter_duty"] }] },
         { "ID": "furniture_neon_housekeeping", "displayName": "neon_housekeeping", "recipe": [], "furnitureSize": 0, "value": 10000, "Tags": [], "givesJob": [{ "comID": ["jp_neon_housekeeping"] }] },
         { "ID": "furniture_neon_massage_table", "displayName": "neon_massage_table", "recipe": [], "furnitureSize": 1, "value": 70000, "Tags": ["booth_neon_massage"], "givesJob": [] },
         { "ID": "furniture_neon_soap_bath", "displayName": "neon_soap_bath", "recipe": [], "furnitureSize": 2, "value": 150000, "Tags": ["booth_neon_dispatch_bath"], "givesJob": [] },

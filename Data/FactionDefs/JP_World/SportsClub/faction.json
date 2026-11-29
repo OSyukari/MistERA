@@ -63,7 +63,7 @@
                     "rentFee": { "itemID": "currency_JPY", "itemCount": 1500000 },
                     "cadence": "Monthly"
                 },
-                "_comment_travel": "Approximate walking minutes per hop: lobby->locker rooms 1, lobby->training gym 1, gym->studio 1, locker rooms->pool 1 (changing first), pool->sauna/spa 1, pool->machine room 1. Worst case lobby->machine room = 3 min.",
+                "_comment_travel": "Approximate walking minutes per hop: lobby->locker rooms 1, lobby->training gym 1, gym->studio 1, locker rooms->pool 1, corridor->pool 1 (direct, so nobody walks through the other sex's locker room), pool->sauna/spa 1, pool->machine room 1. Worst case lobby->machine room = 3 min.",
                 "rooms": [
                     {
                         "ID": "sports_club_lobby",
@@ -147,9 +147,11 @@
                         "requireFactionMembership": true,
                         "connects": [
                             { "ID": "sports_club_locker_male", "cost": 1.0 },
-                            { "ID": "sports_club_locker_female", "cost": 1.0 }
+                            { "ID": "sports_club_locker_female", "cost": 1.0 },
+                            { "ID": "sports_club_corridor_1", "cost": 1.0 }
                         ],
-                        "furnitureIDs": ["furniture_pool_shallow", "furniture_pool_lane", "furniture_pool_lane", "furniture_pool_lane", "furniture_sauna", "furniture_bench"],
+                        "_comment_connects": "Direct corridor link: the shortest route to the pool never passes through a locker room (pathing is not gendered - without it corridor->pool tied via either locker room).",
+                        "furnitureIDs": ["furniture_pool_shallow", "furniture_pool_lane", "furniture_pool_lane", "furniture_pool_lane", "furniture_sauna_mixed", "furniture_bench"],
                         "_comment_roomImagePath": "PLACEHOLDER - no pool image in the BA set; tiled shower hall is the closest wet area",
                         "roomImagePath": "Media_UI_Scenario_Background/BG_ShowerRoom.jpg"
                     },
@@ -188,12 +190,41 @@
                         {
                             "ID": "gym",
                             "outfit": {
-                                "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
+                                "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
                                 "pieces": [
                                     { "baseID": "clothing_jp_dkn_racerback_tank" },
                                     { "baseID": "clothing_jp_dkn_running_shorts" }
                                 ]
                             },
+                            "conditionalOutfits": [
+                                {
+                                    "ID": "gym_female",
+                                    "priority": 20,
+                                    "requireTags_any": ["appearance_female", "appearance_ambiguous"],
+                                    "excludeTags_any": ["animal", "appearance_inhuman"],
+                                    "outfit": {
+                                        "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
+                                        "pieces": [
+                                            { "baseID": "clothing_jp_dkn_sports_bra" },
+                                            { "baseID": "clothing_jp_dkn_racerback_tank" },
+                                            { "baseID": "clothing_jp_dkn_yoga_leggings" }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "ID": "gym_male",
+                                    "priority": 10,
+                                    "requireTags_all": ["appearance_male"],
+                                    "excludeTags_any": ["animal", "appearance_inhuman"],
+                                    "outfit": {
+                                        "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
+                                        "pieces": [
+                                            { "baseID": "clothing_jp_dkn_jersey_top" },
+                                            { "baseID": "clothing_jp_dkn_running_shorts" }
+                                        ]
+                                    }
+                                }
+                            ],
                             "wardrobeRequirements": {
                                 "slotTags": { "Torso": ["sportswear"], "Lower": ["sportswear"] }
                             },
@@ -217,6 +248,45 @@
                         },
                         {
                             "ID": "yoga",
+                            "outfit": {
+                                "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
+                                "pieces": [
+                                    { "baseID": "clothing_jp_dkn_racerback_tank" },
+                                    { "baseID": "clothing_jp_dkn_running_shorts" }
+                                ]
+                            },
+                            "conditionalOutfits": [
+                                {
+                                    "ID": "yoga_female",
+                                    "priority": 20,
+                                    "requireTags_any": ["appearance_female", "appearance_ambiguous"],
+                                    "excludeTags_any": ["animal", "appearance_inhuman"],
+                                    "outfit": {
+                                        "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
+                                        "pieces": [
+                                            { "baseID": "clothing_jp_dkn_sports_bra" },
+                                            { "baseID": "clothing_jp_dkn_racerback_tank" },
+                                            { "baseID": "clothing_jp_dkn_yoga_leggings" }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "ID": "yoga_male",
+                                    "priority": 10,
+                                    "requireTags_all": ["appearance_male"],
+                                    "excludeTags_any": ["animal", "appearance_inhuman"],
+                                    "outfit": {
+                                        "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
+                                        "pieces": [
+                                            { "baseID": "clothing_jp_dkn_jersey_top" },
+                                            { "baseID": "clothing_jp_dkn_running_shorts" }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "wardrobeRequirements": {
+                                "slotTags": { "Torso": ["sportswear"], "Lower": ["sportswear"] }
+                            },
                             "trustRewardEligible": true, "provideAcceptanceBonus": 5, "activityMoodlet": { "stress": 1 },
                             "mainTypeTag": "exercise", "secondaryTags": ["indoor", "yoga", "flexibility"],
                             "typeID": "yoga_training", "allowMultipleInstances": true, "mergeWithSame": true,
@@ -241,6 +311,32 @@
                                     { "baseID": "clothing_jp_dkn_rash_guard" }
                                 ]
                             },
+                            "conditionalOutfits": [
+                                {
+                                    "ID": "swimming_female",
+                                    "priority": 20,
+                                    "requireTags_any": ["appearance_female", "appearance_ambiguous"],
+                                    "excludeTags_any": ["animal", "appearance_inhuman"],
+                                    "outfit": {
+                                        "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
+                                        "pieces": [
+                                            { "baseID": "clothing_jp_dkn_swimsuit_onepiece" }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "ID": "swimming_male",
+                                    "priority": 10,
+                                    "requireTags_all": ["appearance_male"],
+                                    "excludeTags_any": ["animal", "appearance_inhuman"],
+                                    "outfit": {
+                                        "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
+                                        "pieces": [
+                                            { "baseID": "clothing_jp_dkn_swim_trunks" }
+                                        ]
+                                    }
+                                }
+                            ],
                             "wardrobeRequirements": {
                                 "conditionalRules": [
                                     {
@@ -264,12 +360,14 @@
                             "trustRewardEligible": true, "provideAcceptanceBonus": 5, "activityMoodlet": { "stress": 1 },
                             "mainTypeTag": "exercise", "secondaryTags": ["indoor", "swimming", "cardio"],
                             "typeID": "swimming_training", "allowMultipleInstances": true, "mergeWithSame": true,
+                            "_comment_sandboxRoomIDs": "Swimmers' activity commands stay at the pool side (pool + both locker rooms). No takingBreak command: a swimmer too tired to swim / play has nothing to dispatch to and falls back to the normal behavior tree.",
+                            "sandboxRoomIDs": ["sports_club_pool", "sports_club_locker_male", "sports_club_locker_female"],
                             "conflictsWith": [], "replaceCommandTags": [],
-                            "replaceCommands": ["com_furniture_swim", "com_furniture_pool_play", "com_furniture_takingBreak"],
-                            "activityCommands": ["com_furniture_swim", "com_furniture_pool_play", "com_furniture_takingBreak"],
+                            "replaceCommands": ["com_furniture_swim", "com_furniture_pool_play"],
+                            "activityCommands": ["com_furniture_swim", "com_furniture_pool_play"],
                             "workModule": {
                                 "jobPostID": "jp_sports_center_activity_swimming",
-                                "workCommands": ["com_furniture_swim", "com_furniture_pool_play", "com_furniture_takingBreak"],
+                                "workCommands": ["com_furniture_swim", "com_furniture_pool_play"],
                                 "activeHours": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
                             },
                             "minHours": 2, "maxHours": 3,
@@ -279,14 +377,52 @@
                         },
                         {
                             "ID": "sauna",
+                            "outfit": {
+                                "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
+                                "pieces": [
+                                    { "baseID": "clothing_jp_dkn_bathtowel_wrap" }
+                                ]
+                            },
+                            "conditionalOutfits": [
+                                {
+                                    "ID": "sauna_female",
+                                    "priority": 20,
+                                    "requireTags_any": ["appearance_female", "appearance_ambiguous"],
+                                    "excludeTags_any": ["animal", "appearance_inhuman"],
+                                    "outfit": {
+                                        "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
+                                        "pieces": [
+                                            { "baseID": "clothing_jp_dkn_bathtowel_wrap" }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "ID": "sauna_male",
+                                    "priority": 10,
+                                    "requireTags_all": ["appearance_male"],
+                                    "excludeTags_any": ["animal", "appearance_inhuman"],
+                                    "outfit": {
+                                        "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
+                                        "pieces": [
+                                            { "baseID": "clothing_jp_dkn_bathtowel_waist" }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "wardrobeRequirements": {
+                                "alternatives": [
+                                    { "maxEquipLayer": "Skin" },
+                                    { "anyTags_perItem": ["bathtowel", "swimwear"] }
+                                ]
+                            },
                             "trustRewardEligible": true, "provideAcceptanceBonus": 5, "activityMoodlet": { "stress": 1 },
                             "mainTypeTag": "relaxation", "secondaryTags": ["indoor", "sauna", "wellness"],
                             "typeID": "sauna_visit", "allowMultipleInstances": true, "mergeWithSame": true,
                             "conflictsWith": [], "replaceCommandTags": [],
-                            "replaceCommands": ["com_furniture_sauna"], "activityCommands": ["com_furniture_sauna"],
+                            "replaceCommands": ["com_furniture_sauna", "com_furniture_sauna_mixed"], "activityCommands": ["com_furniture_sauna", "com_furniture_sauna_mixed"],
                             "workModule": {
                                 "jobPostID": "jp_sports_center_activity_sauna",
-                                "workCommands": ["com_furniture_sauna"],
+                                "workCommands": ["com_furniture_sauna", "com_furniture_sauna_mixed"],
                                 "activeHours": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
                             },
                             "minHours": 2, "maxHours": 2,

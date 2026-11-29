@@ -67,7 +67,15 @@
           "intended prompts":"girl, kawaragi momoka, girls band cry, collarbone, black sweater, long sleeves, black transparent pantyhose, long hair, black choker, blue denim shorts, pantyhose under shorts",
           "inheritRulesets": [ "ruleset_character_tag" ]
       },
-    "initialInventory": [],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_inner_shirt" },
+      { "ID": "clothing_jp_aoy_denim_jeans" },
+      { "ID": "clothing_jp_aoy_bomber_jacket" },
+      { "ID": "clothing_inner_boots" }
+    ],
     "defaultHairstyle": {
       "hairstyleID": "hairstyle_bob",
       "slotSelection": {

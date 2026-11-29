@@ -67,8 +67,9 @@ public static class Utility
     /// <summary>
     /// Draws c's status name/tooltip for faction into text - shared by initScript_Jobs (character detail
     /// panel) and initScript_ManageChara (management canvas), which used to each keep their own near-
-    /// identical copy. Always appends, whenever applicable: the active-days-per-week line (only when c's
-    /// MemberType at faction actually carries a workModule - see Manageable.GetWorkDaysPerWeekString -
+    /// identical copy. A work standing (c's MemberType carries a workModule) longer than WorkStandingMaxLength
+    /// prints the faction name alone, with the membertype name as the first tooltip line. Always appends,
+    /// whenever applicable: the shift description (BuildMemberTypeDescription; only for a workModule MemberType,
     /// so a plain home-faction membership with no schedule doesn't get a meaningless "every day" line),
     /// then "assigned by X" whenever faction's tracked (or defaulted-to-home) source differs from faction
     /// itself - see Character_Factions.GetWorkFactionSourceOrDefault/AddWorkFaction's sourceFaction param,
@@ -92,17 +93,24 @@ public static class Utility
 
         bool canWork = c.CanWorkFor(faction, out string haltReason);
 
+        var member = faction.GetMemberType(c);
+        bool isWork = member != null && member.workModule != null;
 
         string name = faction.GetCharaSocialStandingName(c);
+        // a work standing too long for one line prints only the faction name; the membertype moves to the tooltip
+        bool collapsed = isWork && name.Length > 0
+            && WeightedTextLength(faction.FactionDisplayName) + WeightedTextLength(member.SocialStandingLabel) > WorkStandingMaxLength;
+        if (collapsed) name = faction.FactionDisplayName;
         if (!shouldWork || !canWork) name = WrapTextColor(name, scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color);
         else if (dim) name = WrapTextColor(name, scr_System_CentralControl.current.DisplaySetting.TextColor_disabled.Color);
-         
+
         text.SetText(name, false, extraTooltip);
 
         string tooltip = faction.GetCharaSocialStandingTooltip(c);
+        if (collapsed) tooltip = string.IsNullOrWhiteSpace(tooltip) ? member.SocialStandingLabel : $"{member.SocialStandingLabel}\n{tooltip}";
 
-        var member = faction.GetMemberType(c);
-        if (member != null && member.workModule != null) tooltip += $"\n\n{faction.GetWorkDaysPerWeekString(c)}";
+        // shift detail (work content, hours, days, pay) comes from the workModule, not the membertype name
+        if (isWork) tooltip += $"\n\n{BuildMemberTypeDescription(member).TrimEnd()}";
 
         var source = c.FactionManager.GetWorkFactionSourceOrDefault(faction.ID);
         if (source != null && source != faction)
@@ -112,6 +120,62 @@ public static class Utility
         if (!shouldWork) tooltip += "\n" + WrapTextColor(strikeReason, scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color);
         if (!canWork) tooltip += "\n" + WrapTextColor(haltReason, scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color);
         text.SetExternalTooltip(tooltip);
+    }
+
+    /// <summary>
+    /// Weighted length of faction name + membertype name above which FillFactionRect prints a work standing as the
+    /// faction name alone (see WeightedTextLength).
+    /// </summary>
+    const float WorkStandingMaxLength = 12f;
+
+    /// <summary>Display length estimate: full-width characters count 1, ASCII 0.5.</summary>
+    static float WeightedTextLength(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return 0f;
+        float len = 0f;
+        for (int i = 0; i < s.Length; i++) len += s[i] < 128 ? 0.5f : 1f;
+        return len;
+    }
+
+    /// <summary>
+    /// A MemberType's shift as job post description text (commands, hours, payout, days); a type without a workModule
+    /// (e.g. a household role like family doctor) shows its tooltip and what it provides (providedActivities) instead.
+    /// </summary>
+    public static string BuildMemberTypeDescription(MemberType memberType)
+    {
+        if (memberType == null) return "error";
+        if (memberType.workModule == null)
+        {
+            string desc = LocalizeDictionary.QueryThenParse(memberType.ID + "_tooltip", "");
+            if (memberType.providedActivities != null && memberType.providedActivities.Count > 0)
+            {
+                var names = new List<string>();
+                foreach (var a in memberType.providedActivities)
+                    if (a != null) names.Add(LocalizeDictionary.QueryThenParse(a.workModule?.jobPostID ?? a.ID));
+                string provides = LocalizeDictionary.QueryThenParse("ui_assignMemberType_provides").Replace("$list$", String.Join(", ", names));
+                desc = string.IsNullOrEmpty(desc) ? provides : $"{desc}\n{provides}";
+            }
+            return desc;
+        }
+
+        var strs = new List<string>();
+        // reuse JobPostPreset's display formatting (workCommands/activeHours/PrintPayout)
+        var display = new Manageable.JobPostPreset(memberType.workModule);
+        foreach (var cid in display.workCommands)
+        {
+            var c_com = scr_System_Serializer.current.GetByNameOrID_COM(cid);
+            if (c_com != null) strs.Add(c_com.DisplayName());
+            else Debug.LogError($"CANNOT FIND WORK PRESET COMMAND {cid}");
+        }
+        return LocalizeDictionary.QueryThenParse("management_jobpost_description_desc")
+            .Replace("$description$", String.Join(",", strs))
+            .Replace("$hourCount$", display.activeHours.Count.ToString())
+            .Replace("$hourRange$", display.PrintHourRanges)
+            .Replace("$payout$", display.PrintPayout)
+            .Replace("$paymentCadence$", PaymentCadenceUtility.DisplayName(display.paymentCadence))
+            .Replace("$days$", display.PrintActiveDays)
+            .Replace("$dayCount$", display.ActiveDayCountText)
+            .Replace("$additionalDescription$", "");
     }
 
     /// <summary>

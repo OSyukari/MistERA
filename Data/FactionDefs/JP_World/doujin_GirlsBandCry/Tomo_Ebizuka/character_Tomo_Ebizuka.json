@@ -69,7 +69,15 @@
           "desired prompts":"girl, ebizuka tomo, girls band cry, petite, small breasts,short hair, red eyes, red hairband with bow, black bowtie, long  sleeves, shoulder cutout, black frilled dress, white collar, black thighhighs, black shoes, zettai ryouiki,  white belt, belt buckle, ",
           "inheritRulesets": [ "ruleset_character_tag" ]
       },
-    "initialInventory": [],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_inner_shirt" },
+      { "ID": "clothing_jp_gu_skinny_jeans" },
+      { "ID": "clothing_jp_gu_cardigan" },
+      { "ID": "clothing_jp_aoy_casual_sneakers" }
+    ],
     "defaultHairstyle": {
       "hairstyleID": "hairstyle_bob",
       "slotSelection": {
