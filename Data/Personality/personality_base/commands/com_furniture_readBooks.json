@@ -1,0 +1,323 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_readBooks_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER",
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "自己（单人） → 玩家 ｜ 拒绝",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Refuse_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_readBooks",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "自己（单人） → 自己",
+                            "responses": [
+                                "pb_com_furniture_readBooks_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "自己（单人） → 自己 ｜ 接受·判定成功",
+                                    "responses": [
+                                        "pb_com_furniture_readBooks_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "判定失败",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受·判定失败",
+                                    "responses": [
+                                        "pb_com_furniture_readBooks_4"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_readBooks_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "判定成功",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受·判定成功",
+                                    "responses": [
+                                        "pb_com_furniture_readBooks_6"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_readBooks_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_readBooks_7"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_readBooks_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Interrupt_1"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_readBooks_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "自己（单人） → 玩家 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Ongoing_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Ongoing_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_readBooks_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "_comment": "NPC → 玩家",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Begin_1"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_readBooks_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Joined_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Joined_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_readBooks_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Tryjoin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Tryjoin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_readBooks_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Join_Refused_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_readBooks_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "原参与者 NPC → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_furniture_readBooks_JoinFailed_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_readBooks_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "_comment": "原参与者 NPC → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_readBooks_Join_1"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_furniture_readBooks_Refuse_1": "(unimplemented)",
+                "pb_com_furniture_readBooks_Refuse_2": "(unimplemented)",
+                "pb_com_furniture_readBooks_1": "(unimplemented)",
+                "pb_com_furniture_readBooks_2": "(unimplemented)",
+                "pb_com_furniture_readBooks_3": "(unimplemented)",
+                "pb_com_furniture_readBooks_4": "(unimplemented)",
+                "pb_com_furniture_readBooks_5": "(unimplemented)",
+                "pb_com_furniture_readBooks_6": "(unimplemented)",
+                "pb_com_furniture_readBooks_7": "(unimplemented)",
+                "pb_com_furniture_readBooks_Interrupt_1": "(unimplemented)",
+                "pb_com_furniture_readBooks_Ongoing_1": "(unimplemented)",
+                "pb_com_furniture_readBooks_Ongoing_2": "(unimplemented)",
+                "pb_com_furniture_readBooks_Begin_1": "(unimplemented)",
+                "pb_com_furniture_readBooks_Joined_1": "(unimplemented)",
+                "pb_com_furniture_readBooks_Joined_2": "(unimplemented)",
+                "pb_com_furniture_readBooks_Tryjoin_1": "(unimplemented)",
+                "pb_com_furniture_readBooks_Tryjoin_2": "(unimplemented)",
+                "pb_com_furniture_readBooks_Join_Refused_1": "(unimplemented)",
+                "pb_com_furniture_readBooks_Join_Refused_2": "(unimplemented)",
+                "pb_com_furniture_readBooks_JoinFailed_1": "(unimplemented)",
+                "pb_com_furniture_readBooks_Join_1": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

@@ -1,6 +1,7 @@
 
 {
     "baseID": "creature_animal_horse_template_2",
+    "hideFromPortraitSelection": true,
     "Template":{
         "Appearance": "Male",
         "BodyType": "Default",

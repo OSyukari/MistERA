@@ -1,0 +1,752 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingBreak",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "responses": [
+                                        "pb_com_furniture_takingBreak_5"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_takingBreak_4"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy",
+                                "resting"
+                            ],
+                            "_comment": "2.5.3 成功（正面反馈）行动结束结果",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_6"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": true,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "pouting",
+                                "doubt"
+                            ],
+                            "_comment": "2.5.4 成功（负面反馈）行动结束结果",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_7"
+                            ]
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingBreak_Refuse",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "apology",
+                                        "shy"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.3.1 友好拒绝 NPC未执行行为时，他人邀请…",
+                                    "responses": [
+                                        "pb_com_furniture_takingBreak_Refuse_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "troubled",
+                                "angry",
+                                "disgust"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.3.2 不友好拒绝 NPC未执行行为时，他人邀请…",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Refuse_1",
+                                "pb_com_furniture_takingBreak_Refuse_2"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingBreak_Begin",
+                    "interruptSelfJob": false,
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "extraSelfPortraitTags": [
+                                "blush"
+                            ],
+                            "_comment": "2.3.4 被动接受（惊讶不反感）",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Begin_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful",
+                                        "pain"
+                                    ],
+                                    "_comment": "2.3.5 被动接受（屈服）",
+                                    "responses": [
+                                        "pb_com_furniture_takingBreak_Begin_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "blush",
+                                        "affectionate"
+                                    ],
+                                    "_comment": "2.3.3 主动接受",
+                                    "responses": [
+                                        "pb_com_furniture_takingBreak_Begin_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
+                            "_comment": "2.1.1 行动开始",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Begin_4"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingBreak_Tryjoin",
+                    "variants": [
+                        {
+                            "_comment": "2.3.6 NPC请求加入",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Tryjoin_1"
+                            ],
+                            "requirement": {
+                                "requireEPSuccess": false
+                            }
+                        }
+                    ],
+                    "template": "interaction"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingBreak_Joined",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Joined_1"
+                            ]
+                        },
+                        {
+                            "_comment": "2.3.7 NPC的请求被同意后，NPC的反应",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Joined_2"
+                            ],
+                            "requirement": {
+                                "requireEPSuccess": false
+                            }
+                        }
+                    ],
+                    "template": "interaction"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingBreak_Join_Refused",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Join_Refused_1"
+                            ]
+                        },
+                        {
+                            "_comment": "2.3.8 NPC的请求被拒绝后，NPC的反应",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Join_Refused_2"
+                            ],
+                            "requirement": {
+                                "requireEPSuccess": false
+                            }
+                        }
+                    ],
+                    "template": "interaction"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingBreak_Join",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfForced": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling",
+                                "tearful",
+                                "pain"
+                            ],
+                            "_comment": "2.4.5 被动接受（屈服） NPC正在执行行为时，他人请求加入…",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Join_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAttitudeGTE": "Like"
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "affectionate"
+                            ],
+                            "_comment": "2.4.3 主动接受 NPC正在执行行为时，他人请求加入…",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Join_2"
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "blush"
+                            ],
+                            "_comment": "2.4.4 被动接受（惊讶不反感） NPC正在执行行为时，他人请求加入…",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Join_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandJoin"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingBreak_JoinFailed",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "apology",
+                                        "shy"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.4.1 友好拒绝 NPC正在执行行为时，他人请求加入…",
+                                    "responses": [
+                                        "pb_com_furniture_takingBreak_JoinFailed_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "troubled",
+                                "angry",
+                                "disgust"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.4.2 不友好拒绝 NPC正在执行行为时，他人请求加入…",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_JoinFailed_1",
+                                "pb_com_furniture_takingBreak_JoinFailed_2"
+                            ]
+                        }
+                    ],
+                    "template": "commandJoinFailed"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingBreak_Ongoing",
+                    "variants": [
+                        {
+                            "_comment": "2.1.2 行动中途",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Ongoing_1"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingBreak_Interrupt",
+                    "variants": [
+                        {
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.2.3 态度：恐惧 有他人登场",
+                            "requirement": {
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Interrupt_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "_comment": "2.2.2 态度：恶意 有他人登场",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "disappointed"
+                            ],
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Interrupt_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAttitudeKey": "Goodwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "excited",
+                                "surprised"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.2.1 态度：好意 有他人登场",
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Interrupt_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAttitudeKey": "Desire"
+                            },
+                            "_comment": "2.2.4 态度：欲望 有他人登场",
+                            "extraSelfPortraitTags": [
+                                "shy"
+                            ],
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Interrupt_4"
+                            ]
+                        },
+                        {
+                            "_comment": "2.2.5 态度：普通 有他人登场",
+                            "extraSelfPortraitTags": [
+                                "focused"
+                            ],
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_furniture_takingBreak_Interrupt_5"
+                            ],
+                            "requirement": {
+                                "requireEPSuccess": false
+                            }
+                        }
+                    ],
+                    "template": "interaction"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingLongBreak",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "自己（单人） → 自己 ｜ 接受·判定成功",
+                                    "responses": [
+                                        "pb_com_furniture_takingLongBreak_2"
+                                    ]
+                                }
+                            ],
+                            "_comment": "自己（单人） → 自己 ｜ 接受·判定失败",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己 → 玩家 ｜ 接受·判定成功",
+                                    "responses": [
+                                        "pb_com_furniture_takingLongBreak_4"
+                                    ]
+                                }
+                            ],
+                            "_comment": "判定成功（通用）",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己 → 玩家 ｜ 接受·判定失败",
+                                    "responses": [
+                                        "pb_com_furniture_takingLongBreak_6"
+                                    ]
+                                }
+                            ],
+                            "_comment": "判定失败（通用）",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_7"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingLongBreak_Begin",
+                    "RedirectID": "com_furniture_takingBreak_Begin"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingLongBreak_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "自己 → 玩家 ｜ 拒绝",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Refuse_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingLongBreak_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Tryjoin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Tryjoin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingLongBreak_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Joined_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Joined_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingLongBreak_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Join_Refused_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingLongBreak_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "原参与者 NPC → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Join_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingLongBreak_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "原参与者 NPC → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_JoinFailed_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingLongBreak_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "自己 → 玩家 ｜ 进行中",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Ongoing_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Ongoing_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takingLongBreak_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "自己 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_takingLongBreak_Interrupt_1"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_furniture_takingBreak_4": "(unimplemented)",
+                "pb_com_furniture_takingBreak_5": "(unimplemented)",
+                "pb_com_furniture_takingBreak_6": "(unimplemented)",
+                "pb_com_furniture_takingBreak_7": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Refuse_1": "$self$摆了摆手。\n\"我现在正想自己待着休息会儿，先不了。\"",
+                "pb_com_furniture_takingBreak_Refuse_2": "$self$靠坐着没动，摇了摇头。\n\"累着呢，晚点再说吧。\"",
+                "pb_com_furniture_takingBreak_Refuse_3": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Begin_1": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Begin_2": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Begin_3": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Begin_4": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Tryjoin_1": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Joined_1": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Joined_2": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Join_Refused_1": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Join_Refused_2": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Join_1": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Join_2": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Join_3": "(unimplemented)",
+                "pb_com_furniture_takingBreak_JoinFailed_1": "$self$抬眼看了一眼，轻轻摇头。\n\"抱歉，现在不太想有人一块儿。\"",
+                "pb_com_furniture_takingBreak_JoinFailed_2": "$self$往旁边挪了挪。\n\"我还是自己歇着吧。\"",
+                "pb_com_furniture_takingBreak_JoinFailed_3": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Ongoing_1": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Interrupt_1": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Interrupt_2": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Interrupt_3": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Interrupt_4": "(unimplemented)",
+                "pb_com_furniture_takingBreak_Interrupt_5": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_1": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_2": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_3": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_4": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_5": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_6": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_7": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Refuse_1": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Refuse_2": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Tryjoin_1": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Tryjoin_2": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Joined_1": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Joined_2": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Join_Refused_1": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Join_Refused_2": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Join_1": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_JoinFailed_1": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Ongoing_1": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Ongoing_2": "(unimplemented)",
+                "pb_com_furniture_takingLongBreak_Interrupt_1": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

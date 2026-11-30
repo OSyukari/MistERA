@@ -6,7 +6,7 @@
             "id":"clothing_jp_dkn_sports_bra",
             "promptTags":["sports bra","athletic wear"],
             "displayName":"DECATHL○N Compression Sports Bra",
-            "Tags":["rarity_common","sportswear","underwear"],
+            "Tags":["rarity_common","sportswear","underwear","sprite_sports_bra"],
             "value":2800,
             "itemComps_Template":[
                 {
@@ -20,6 +20,30 @@
                             {
                                 "statID":"stats_derived_stamina_max",
                                 "modKey":"clothing_jp_dkn_sports_bra", "type":"addBase", "valueType":"number", "valueString":"3"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id":"clothing_jp_dkn_sports_panties",
+            "promptTags":["sports briefs","athletic panties","athletic wear"],
+            "displayName":"DECATHL○N Compression Sports Briefs",
+            "Tags":["rarity_common","sportswear","underwear","sprite_sports_panty"],
+            "value":1800,
+            "itemComps_Template":[
+                {
+                    "compType":"ItemComponent_Equippable",
+                    "comp_Equippable": {
+                        "requireActorTags_any": ["humanrace", "humanoid", "android"],
+                        "intendedFor": { "appearance": ["Female"] },
+                        "equipSlot":["Lower"],
+                        "equipLayer":"Skin",
+                        "stat_modifiers":[
+                            {
+                                "statID":"stats_derived_stamina_max",
+                                "modKey":"clothing_jp_dkn_sports_panties", "type":"addBase", "valueType":"number", "valueString":"2"
                             }
                         ]
                     }
@@ -397,6 +421,9 @@
         "clothing_jp_dkn_sports_bra":"运动内衣",
         "clothing_jp_dkn_sports_bra_tooltip":"「迪卡○」的高强度压缩运动内衣，弹力布料把双乳牢牢地兜住、压平、固定，连晃动的余地都不留。穿脱时得从头上硬拽——布料刮过乳头的那一下总会让人莫名一软。汗湿之后布料贴着皮肤，胸罩的形状透过薄薄的运动T恤清晰地印出来，反而是健身房里最诚实的风景。",
 
+        "clothing_jp_dkn_sports_panties":"运动内裤",
+        "clothing_jp_dkn_sports_panties_tooltip":"「迪卡○」的无缝压缩运动内裤，和运动内衣成套的高弹速干面料，宽腰边紧贴胯骨，怎么跨步深蹲都不会移位。贴合得不留一丝空隙，汗湿后紧紧裹住股间，反而把每一寸起伏都勾勒得一清二楚。",
+
         "clothing_jp_dkn_racerback_tank":"工字背心",
         "clothing_jp_dkn_racerback_tank_tooltip":"细肩带的工字运动背心，整片后背和两侧腋下都坦然敞开着。布料轻薄速干，汗水浸透后会软软地贴上躯干，把肋骨的起伏和腰线的收束一并出卖。弯腰做拉伸时宽大的领口垂下来，谁能忍住不看呢。",
 
@@ -464,6 +491,9 @@
 
         "clothing_jp_dkn_sports_bra":"Compression Sports Bra",
         "clothing_jp_dkn_sports_bra_tooltip":"DECATHL○N' high-impact compression bra: elastic weave gathers, flattens and locks the breasts in place, leaving not an inch of sway. It has to be tugged hard over the head — and the drag of fabric across the nipples on the way makes the knees mysteriously soft. Sweat-soaked, the material clings and prints the bra's shape through a thin workout tee: the most honest scenery in the gym.",
+
+        "clothing_jp_dkn_sports_panties":"Compression Sports Briefs",
+        "clothing_jp_dkn_sports_panties_tooltip":"DECATHL○N' seamless compression athletic briefs, cut from the same quick-dry stretch weave as the sports bra. A wide waistband grips the hips so nothing shifts through strides or deep squats — fitting so snugly without a gap that, once damp with sweat, it clings and traces every contour underneath.",
 
         "clothing_jp_dkn_racerback_tank":"Racerback Tank Top",
         "clothing_jp_dkn_racerback_tank_tooltip":"A racerback tank on slender straps, the whole back and both underarms frankly open. The quick-dry weave goes soft and clings when drenched in sweat, betraying the rise of every rib and the cinch of the waist. Bend into a stretch and the wide collar falls forward — who could possibly not look?",

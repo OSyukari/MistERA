@@ -1,0 +1,426 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_V_force_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_Begin_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_Begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_Begin_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_Begin_5"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_V_force_Begin_4"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 开始 com_sex_oral_V_force",
+                            "responses": [
+                                "pb_com_sex_oral_V_force_Begin_6"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_V_force",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_5"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "responses": [
+                                                "pb_com_sex_oral_V_force_6"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "responses": [
+                                                "pb_com_sex_oral_V_force_8"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_7"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_9"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_V_force_4"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 com_sex_oral_V_force 结果",
+                            "responses": [
+                                "pb_com_sex_oral_V_force_10"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 com_sex_oral_V_force 结果正面",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_11"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_V_force_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "responses": [
+                                "pb_com_sex_oral_V_force_Climax_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方兜底（受方无法行动时也成立）",
+                            "responses": [
+                                "pb_com_sex_oral_V_force_Climax_2"
+                            ]
+                        }
+                    ],
+                    "template": "commandClimax"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_V_force_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_sex_oral_V_force_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_Refuse_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_V_force_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_sex_oral_V_force_Refuse_4"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_V_force_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_force_Ongoing_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_V_force_Ongoing_1"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 com_sex_oral_V_force 进行中",
+                            "responses": [
+                                "pb_com_sex_oral_V_force_Ongoing_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_sex_oral_V_force_Begin_1": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Begin_2": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Begin_3": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Begin_4": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Begin_5": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Begin_6": "(unimplemented)",
+                "pb_com_sex_oral_V_force_1": "(unimplemented)",
+                "pb_com_sex_oral_V_force_2": "(unimplemented)",
+                "pb_com_sex_oral_V_force_3": "(unimplemented)",
+                "pb_com_sex_oral_V_force_4": "(unimplemented)",
+                "pb_com_sex_oral_V_force_5": "(unimplemented)",
+                "pb_com_sex_oral_V_force_6": "(unimplemented)",
+                "pb_com_sex_oral_V_force_7": "(unimplemented)",
+                "pb_com_sex_oral_V_force_8": "(unimplemented)",
+                "pb_com_sex_oral_V_force_9": "(unimplemented)",
+                "pb_com_sex_oral_V_force_10": "(unimplemented)",
+                "pb_com_sex_oral_V_force_11": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Climax_1": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Climax_2": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Refuse_1": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Refuse_2": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Refuse_3": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Refuse_4": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Ongoing_1": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Ongoing_2": "(unimplemented)",
+                "pb_com_sex_oral_V_force_Ongoing_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

@@ -126,8 +126,8 @@
     "_com_interaction_work": "ActionPackage_PathTo family: no evaluation package (Request returns isValid, Execution only moves), temporary - no kojo at all; Work's 'work as' launches the shift command instead.",
     "com_interaction_work": { "drop": ["kojo."] },
     "com_interaction_goto_schedule": { "drop": ["kojo."] },
-    "_com_useItem": "Template the per-item folders com_useItem_<item> are copied from (Index_COM.BuildItemFolders); children fall back to the folder's own ID, never to this key. Applies to every per-item folder too (TA_CommandCases.ApplyOverrides): a folder is never executed (COM_ItemFolder: clicking opens the child panel), so it has no kojo cases of its own - its children's units trace their chains through it.",
-    "com_useItem": { "drop": ["kojo."] },
+    "_com_useItem": "Template the per-item folders com_useItem_<item> are copied from (Index_COM.BuildItemFolders); children fall back to the folder's own ID, never to this key. Applies to every per-item folder too (TA_CommandCases.ApplyOverrides): a folder is never executed (COM_ItemFolder: clicking opens the child panel), so it has no kojo or narration cases of its own - its children's units trace their chains through it.",
+    "com_useItem": { "drop": ["kojo.", "narr."] },
     "_debugOnly": "Debug commands stay silent (user, 2026-11-26).",
     "debugOnly": { "drop": ["kojo."] }
   }

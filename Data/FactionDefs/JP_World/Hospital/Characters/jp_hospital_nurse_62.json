@@ -1,5 +1,6 @@
 {
     "baseID": "jp_hospital_nurse_62",
+    "hideFromPortraitSelection": true,
     "_comment": "Generic female nurse, single portrait.",
     "Portrait": {
         "portraitPriorityList": [

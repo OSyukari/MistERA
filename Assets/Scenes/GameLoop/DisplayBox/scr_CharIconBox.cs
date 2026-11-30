@@ -106,6 +106,11 @@ public class scr_CharIconBox : MonoBehaviour, IPointerEnterHandler, IPointerExit
     private void ReadCurrentChar(int i, bool foceUpdate)
     {
         RefreshObscured();
+        if (foceUpdate)
+        {
+            currentHandler = null;
+            currentIcon = "";
+        }
         if (!isCombatBox)
         {
             if (this.chara_refID == i) nameBox.color = scr_System_CentralControl.current.DisplaySetting.TextColor_toggle.Color;

@@ -1,7 +1,31 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
+public enum PortraitOverlayAnchor
+{
+    None,
+    Center,
+    TopLeft,
+    TopCenter,
+    TopRight,
+    MiddleLeft,
+    MiddleRight,
+    BottomLeft,
+    BottomCenter,
+    BottomRight
+}
+
+public struct PortraitOverlayDraw
+{
+    public Sprite Sprite;
+    public PortraitOverlayAnchor Anchor;
+    public float OffsetX;
+    public float OffsetY;
+    public float Scale;
+}
 
 public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -133,6 +157,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         {
             currentHandler = null;
             currentPortrait = "";
+            spriteClickToggle = false;
         }
         CheckCharaChange(id);
     }
@@ -329,6 +354,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         }
 
         picture.gameObject.SetActive(false);
+        ClearSpriteOverlays();
         if (spineRect != null) spineRect.gameObject.SetActive(false);
         if (landscape)
         {
@@ -359,6 +385,90 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         StopWebpPlayer(webpPlayer);
         StopWebpPlayer(webpPlayer_landscape);
         if (picture_landscape != null) picture_landscape.gameObject.SetActive(true);
+        ClearSpriteOverlays();
+    }
+
+    private readonly List<Image> _spriteOverlays = new List<Image>();
+
+    public void ClearSpriteOverlays()
+    {
+        for (int i = 0; i < _spriteOverlays.Count; i++)
+        {
+            if (_spriteOverlays[i] != null) _spriteOverlays[i].gameObject.SetActive(false);
+        }
+    }
+
+    public void SetSpriteOverlays(IList<PortraitOverlayDraw> overlays)
+    {
+        if (overlays == null || overlays.Count == 0 || picture == null || picture.transform.parent == null)
+        {
+            ClearSpriteOverlays();
+            return;
+        }
+
+        Transform parent = picture.transform.parent;
+        int baseSibling = picture.transform.GetSiblingIndex() + 1;
+
+        for (int i = 0; i < overlays.Count; i++)
+        {
+            var ov = overlays[i];
+            Image img = GetOrCreateSpriteOverlay(i, parent);
+            if (ov.Sprite == null)
+            {
+                img.gameObject.SetActive(false);
+                continue;
+            }
+
+            img.sprite = ov.Sprite;
+            img.SetNativeSize();
+            RectTransform rt = img.rectTransform;
+            Vector2 anchor = OverlayAnchorToVector2(ov.Anchor);
+            rt.anchorMin = anchor;
+            rt.anchorMax = anchor;
+            rt.pivot = anchor;
+            float scale = Mathf.Approximately(ov.Scale, 0f) ? 1f : ov.Scale;
+            rt.localScale = new Vector3(scale, scale, 1f);
+            rt.anchoredPosition = new Vector2(ov.OffsetX, ov.OffsetY);
+            rt.localPosition = new Vector3(rt.localPosition.x, rt.localPosition.y, 0f);
+            img.transform.SetSiblingIndex(Mathf.Min(baseSibling + i, parent.childCount - 1));
+            img.gameObject.SetActive(true);
+        }
+
+        for (int i = overlays.Count; i < _spriteOverlays.Count; i++)
+        {
+            if (_spriteOverlays[i] != null) _spriteOverlays[i].gameObject.SetActive(false);
+        }
+    }
+
+    private Image GetOrCreateSpriteOverlay(int index, Transform parent)
+    {
+        while (_spriteOverlays.Count <= index)
+        {
+            var go = new GameObject($"SpriteOverlay_{_spriteOverlays.Count}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var img = go.GetComponent<Image>();
+            img.raycastTarget = false;
+            go.SetActive(false);
+            _spriteOverlays.Add(img);
+        }
+        return _spriteOverlays[index];
+    }
+
+    private static Vector2 OverlayAnchorToVector2(PortraitOverlayAnchor anchor)
+    {
+        switch (anchor)
+        {
+            case PortraitOverlayAnchor.TopLeft:      return new Vector2(0f, 1f);
+            case PortraitOverlayAnchor.TopCenter:    return new Vector2(0.5f, 1f);
+            case PortraitOverlayAnchor.TopRight:     return new Vector2(1f, 1f);
+            case PortraitOverlayAnchor.MiddleLeft:   return new Vector2(0f, 0.5f);
+            case PortraitOverlayAnchor.MiddleRight:  return new Vector2(1f, 0.5f);
+            case PortraitOverlayAnchor.BottomLeft:   return new Vector2(0f, 0f);
+            case PortraitOverlayAnchor.BottomCenter: return new Vector2(0.5f, 0f);
+            case PortraitOverlayAnchor.BottomRight:  return new Vector2(1f, 0f);
+            case PortraitOverlayAnchor.Center:
+            default:                                 return new Vector2(0.5f, 0.5f);
+        }
     }
 
     protected static void StopWebpPlayer(scr_WebpPlayer player)
@@ -370,10 +480,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     private void CheckCharaChange(PortraitManager newPortrait, I_hasPortrait handler = null)
     {
-        //spineRect.gameObject.SetActive(false);
-        //picture.gameObject.SetActive(true);
-        //PreviousRef = portrait;
-        //bool skipUpdate = portrait == newPortrait && Input.GetMouseButton(1);
+        if (portrait != newPortrait || handler != null) spriteClickToggle = false;
         portrait = newPortrait;
         if (portrait != null)
         {
@@ -438,6 +545,8 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     public PortraitManager.CharaPortrait currentHandler = null;
     public string currentPortrait = "";
+    /// <summary>Transient click-toggle state for CharaPortrait_ImageSprite (emits "portrait_alt"); reset on portrait/character change, never saved.</summary>
+    [System.NonSerialized] public bool spriteClickToggle = false;
 
 
     void OnDestroy()

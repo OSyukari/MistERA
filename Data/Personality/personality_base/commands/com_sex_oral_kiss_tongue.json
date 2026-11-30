@@ -1,0 +1,386 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_kiss_tongue",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_5"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "responses": [
+                                                "pb_com_sex_oral_kiss_tongue_6"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_7"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "responses": [
+                                                "pb_com_sex_oral_kiss_tongue_8"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_9"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_kiss_tongue_4"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "responses": [
+                                "pb_com_sex_oral_kiss_tongue_10"
+                            ]
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_kiss_tongue_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_Begin_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_Begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_Begin_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_Begin_5"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_kiss_tongue_Begin_4"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "responses": [
+                                "pb_com_sex_oral_kiss_tongue_Begin_6"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_kiss_tongue_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_Ongoing_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_kiss_tongue_Ongoing_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "responses": [
+                                "pb_com_sex_oral_kiss_tongue_Ongoing_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_kiss_tongue_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "responses": [
+                                "pb_com_sex_oral_kiss_tongue_Climax_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "responses": [
+                                "pb_com_sex_oral_kiss_tongue_Climax_2"
+                            ]
+                        }
+                    ],
+                    "template": "commandClimax"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_kiss_tongue_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireRefusalContext": "ReceiverDeclined",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_com_sex_oral_kiss_tongue_Refuse_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_kiss_tongue_Refuse_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_com_sex_oral_kiss_tongue_Refuse_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_sex_oral_kiss_tongue_1": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_2": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_3": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_4": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_5": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_6": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_7": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_8": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_9": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_10": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Begin_1": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Begin_2": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Begin_3": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Begin_4": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Begin_5": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Begin_6": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_1": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_2": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_3": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Climax_1": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Climax_2": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Refuse_1": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Refuse_2": "(unimplemented)",
+                "pb_com_sex_oral_kiss_tongue_Refuse_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

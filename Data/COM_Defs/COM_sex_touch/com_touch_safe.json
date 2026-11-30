@@ -60,7 +60,31 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":11 }
+            "DifficultyCheck":{ "baseD20Check":11 },
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_hug_begin_1", "com_touch_hug_begin_2", "com_touch_hug_begin_3" ]
+                    }
+                ]
+            },
+            "description_ongoing":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_hug_ongoing_1", "com_touch_hug_ongoing_2", "com_touch_hug_ongoing_3" ]
+                    }
+                ]
+            },
+            "description_remove":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_hug_remove_1", "com_touch_hug_remove_2", "com_touch_hug_remove_3" ]
+                    }
+                ]
+            }
         },
         {
             "parentCOMID":"com_touch_safe_base",
@@ -99,7 +123,31 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":8 }
+            "DifficultyCheck":{ "baseD20Check":8 },
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_cheek_begin_1", "com_touch_cheek_begin_2", "com_touch_cheek_begin_3" ]
+                    }
+                ]
+            },
+            "description_ongoing":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_cheek_ongoing_1", "com_touch_cheek_ongoing_2", "com_touch_cheek_ongoing_3" ]
+                    }
+                ]
+            },
+            "description_remove":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_cheek_remove_1", "com_touch_cheek_remove_2", "com_touch_cheek_remove_3" ]
+                    }
+                ]
+            }
         },
         {
             "parentCOMID":"com_touch_safe_base",
@@ -138,7 +186,31 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":9 }
+            "DifficultyCheck":{ "baseD20Check":9 },
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_hair_begin_1", "com_touch_hair_begin_2", "com_touch_hair_begin_3" ]
+                    }
+                ]
+            },
+            "description_ongoing":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_hair_ongoing_1", "com_touch_hair_ongoing_2", "com_touch_hair_ongoing_3" ]
+                    }
+                ]
+            },
+            "description_remove":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_hair_remove_1", "com_touch_hair_remove_2", "com_touch_hair_remove_3" ]
+                    }
+                ]
+            }
         }
 
     ]
@@ -157,7 +229,37 @@
 
             "com_touch_hair_displayName": "抚摸头发",
             "com_touch_hair_displayName_1": "抚摸头发",
-            "com_touch_safe_base":"健全系触摸指令"
+            "com_touch_safe_base":"健全系触摸指令",
+
+            "com_touch_hug_begin_1": "$doer.firstname$伸出双臂抱住了$receiver.firstname$",
+            "com_touch_hug_begin_2": "$doer.firstname$上前一步，将$receiver.firstname$揽进怀里",
+            "com_touch_hug_begin_3": "$doer.firstname$环住$receiver.firstname$的身体，把人抱在怀中",
+            "com_touch_hug_ongoing_1": "$doer.firstname$依然抱着$receiver.firstname$没有松手",
+            "com_touch_hug_ongoing_2": "$doer.firstname$的双臂还环在$receiver.firstname$身侧",
+            "com_touch_hug_ongoing_3": "$doer.firstname$把$receiver.firstname$拥在怀里",
+            "com_touch_hug_remove_1": "$doer.firstname$松开双臂，放开了$receiver.firstname$",
+            "com_touch_hug_remove_2": "$doer.firstname$撤回环住$receiver.firstname$的手臂",
+            "com_touch_hug_remove_3": "$doer.firstname$结束了拥抱，稍微退开一步",
+
+            "com_touch_cheek_begin_1": "$doer.firstname$伸手轻捏起$receiver.firstname$的脸蛋",
+            "com_touch_cheek_begin_2": "$doer.firstname$用手指捏了捏$receiver.firstname$的脸颊",
+            "com_touch_cheek_begin_3": "$doer.firstname$抬手掐住$receiver.firstname$软软的脸蛋",
+            "com_touch_cheek_ongoing_1": "$doer.firstname$还在捏着$receiver.firstname$的脸蛋没有松手",
+            "com_touch_cheek_ongoing_2": "$doer.firstname$的手指还停在$receiver.firstname$的脸颊上",
+            "com_touch_cheek_ongoing_3": "$doer.firstname$轻轻揉捏着$receiver.firstname$的脸蛋",
+            "com_touch_cheek_remove_1": "$doer.firstname$把手从$receiver.firstname$的脸颊上撤了回来",
+            "com_touch_cheek_remove_2": "$doer.firstname$松开了捏着$receiver.firstname$脸蛋的手指",
+            "com_touch_cheek_remove_3": "$doer.firstname$放开了$receiver.firstname$的脸蛋",
+
+            "com_touch_hair_begin_1": "$doer.firstname$伸手抚摸起$receiver.firstname$的头发",
+            "com_touch_hair_begin_2": "$doer.firstname$用手掌轻抚$receiver.firstname$的发丝",
+            "com_touch_hair_begin_3": "$doer.firstname$开始轻轻梳理$receiver.firstname$的头发",
+            "com_touch_hair_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的头发没有停手",
+            "com_touch_hair_ongoing_2": "$doer.firstname$的手指还在$receiver.firstname$的发间轻划",
+            "com_touch_hair_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的头发",
+            "com_touch_hair_remove_1": "$doer.firstname$把手从$receiver.firstname$的头发上撤了回来",
+            "com_touch_hair_remove_2": "$doer.firstname$收回了停在$receiver.firstname$发间的手",
+            "com_touch_hair_remove_3": "$doer.firstname$放开了$receiver.firstname$的头发"
         },
         "en-us":
         {

@@ -1,170 +1,283 @@
 {
-    "COMs":
-    {
-        "list":
-        [
+    "COMs": {
+        "list": [
             {
-                "parentCOMID":"com_sex_service_base",
-                "ID":"com_sex_breast_oral_P",
-                "kojoParticipants":"PairDistinct",
-                "_comment_actOrgans":"Uses mouth AND breast: mouth is the primary doer organ (penetration, condoms, permission), the breast is used alongside; the doer side's stimulation is split between them.",
-                "doerActTags":["mouth"],
-                "doerExtraActTags":["breast"],
-                "_comment_traces":"Body traces: saliva on the penis, aroused receiver's precum into the mouth (and on the breast), milk on the penis, pubes on the doer's face (low chance).",
-                "traceKeywords":["wet","lick","oral"],
-                "ActionPackageClass":"ActionPackage_Sex",
-                "displayName":"com_sex_breast_oral_P_displayName_1",
-                "categoryTags":["com_category_service"],
-                "timeScale":3,
-                "comTags":["sex","service","penetration", "position_face", "position_inequal"],
-                "portraitTags":["blowjob", "boobjob"],
-                "requirements":{
-                    "requirement":{
-                        "req_Doers":{
-                            "BodyTags":["breast","mouth","arm"],
-                            "minRevealingScore":1,
+                "parentCOMID": "com_sex_service_base",
+                "ID": "com_sex_breast_oral_P",
+                "kojoParticipants": "PairDistinct",
+                "_comment_actOrgans": "Uses mouth AND breast: mouth is the primary doer organ (penetration, condoms, permission), the breast is used alongside; the doer side's stimulation is split between them.",
+                "doerActTags": [
+                    "mouth"
+                ],
+                "doerExtraActTags": [
+                    "breast"
+                ],
+                "_comment_traces": "Body traces: saliva on the penis, aroused receiver's precum into the mouth (and on the breast), milk on the penis, pubes on the doer's face (low chance).",
+                "traceKeywords": [
+                    "wet",
+                    "lick",
+                    "oral"
+                ],
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_sex_breast_oral_P_displayName_1",
+                "categoryTags": [
+                    "com_category_service"
+                ],
+                "timeScale": 3,
+                "comTags": [
+                    "sex",
+                    "service",
+                    "penetration",
+                    "position_face",
+                    "position_inequal"
+                ],
+                "portraitTags": [
+                    "blowjob",
+                    "boobjob"
+                ],
+                "requirements": {
+                    "requirement": {
+                        "req_Doers": {
+                            "BodyTags": [
+                                "breast",
+                                "mouth",
+                                "arm"
+                            ],
+                            "minRevealingScore": 1,
                             "cost_ST": 2
                         },
-                        "req_Receivers":{
-                            "BodyTags":["penis"],
-                            "minRevealingScore":1,
-                            "requireConscious":false,
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "penis"
+                            ],
+                            "minRevealingScore": 1,
+                            "requireConscious": false,
                             "requireAction": false
                         }
                     }
                 },
-                "_comment_actModifiers":"Docs/Interactions/Plan_CommandProgression.md: terms start at the act's permission gate (Goodwill 50, Trust 30, Desire 120 oral); cap = AC - 7 - residual 6.",
-                "AcceptanceCheck":{ "baseAcceptanceValue":26,
-                    "actModifiers":{
-                        "enabled":true, "totalMin":0, "totalMax":13,
-                        "terms":[
-                            {"source":"PartnerGoodwill", "appliesTo":"BothDeciders", "scale":0.05, "offset":-2.5, "min":0, "max":2},
-                            {"source":"PartnerTrust", "appliesTo":"BothDeciders", "scale":0.05, "offset":-1.5, "min":0, "max":3},
-                            {"source":"PartnerDesire", "appliesTo":"BothDeciders", "scale":0.04, "offset":-4.8, "min":0, "max":10}
+                "_comment_actModifiers": "Docs/Interactions/Plan_CommandProgression.md: terms start at the act's permission gate (Goodwill 50, Trust 30, Desire 120 oral); cap = AC - 7 - residual 6.",
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 26,
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 13,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -2.5,
+                                "min": 0,
+                                "max": 2
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1.5,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerDesire",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.04,
+                                "offset": -4.8,
+                                "min": 0,
+                                "max": 10
+                            }
                         ]
-                    } },
-                "DifficultyCheck":{ "baseD20Check":10 },
-                "variants":[
+                    }
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 10
+                },
+                "variants": [
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":1,
-                                "receiverCount":1
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
                             }
                         },
-                        "displayName":"com_sex_breast_oral_P_displayName_1"
+                        "displayName": "com_sex_breast_oral_P_displayName_1"
                     },
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":1,
-                                "receiverCount":99
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 99
                             }
                         },
-                        "displayName":"com_sex_breast_oral_P_displayName_2"
+                        "displayName": "com_sex_breast_oral_P_displayName_2"
                     },
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":99,
-                                "receiverCount":1
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 99,
+                                "receiverCount": 1
                             }
                         },
-                        "displayName":"com_sex_breast_oral_P_displayName_3"
+                        "displayName": "com_sex_breast_oral_P_displayName_3"
                     },
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":99,
-                                "receiverCount":99
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 99,
+                                "receiverCount": 99
                             }
                         },
-                        "displayName":"com_sex_breast_oral_P_displayName_4"
+                        "displayName": "com_sex_breast_oral_P_displayName_4"
                     }
                 ],
-                "description_ongoing":{
-                    "Entries":
-                    [
+                "description_ongoing": {
+                    "Entries": [
                         {
-                            "keepLooking":true,
-                            "texts": [ "com_sex_breast_oral_P_description_ongoing_1", "com_sex_breast_oral_P_description_ongoing_2", "com_sex_breast_oral_P_description_ongoing_3" ]
+                            "keepLooking": true,
+                            "texts": [
+                                "com_sex_breast_oral_P_description_ongoing_1",
+                                "com_sex_breast_oral_P_description_ongoing_2",
+                                "com_sex_breast_oral_P_description_ongoing_3"
+                            ]
                         }
                     ]
                 },
-                "description_remove":{
-                    "Entries":[
+                "description_remove": {
+                    "Entries": [
                         {
-                            "keepLooking":false,
-                            "conditions":[],
-                            "texts":[ "com_sex_breast_oral_P_description_remove_4", "com_sex_breast_oral_P_description_remove_5", "com_sex_breast_oral_P_description_remove_6" ]
-                        },
-                        {
-                            "_comment":"",
-                            "keepLooking":true,
-                            "texts":[ "com_sex_breast_oral_P_description_remove_1", "com_sex_breast_oral_P_description_remove_2", "com_sex_breast_oral_P_description_remove_3" ]
+                            "_comment": "",
+                            "keepLooking": true,
+                            "texts": [
+                                "com_sex_breast_oral_P_description_remove_1",
+                                "com_sex_breast_oral_P_description_remove_2",
+                                "com_sex_breast_oral_P_description_remove_3",
+                                "com_sex_breast_oral_P_description_remove_4",
+                                "com_sex_breast_oral_P_description_remove_5",
+                                "com_sex_breast_oral_P_description_remove_6"
+                            ]
                         }
                     ]
                 },
-                "description_after":
-                {
-                    "Entries":[
+                "description_after": {
+                    "Entries": [
                         {
-                            "keepLooking":true,
-                            "conditions":[{"validateChara":{"statID":"climaxed","operand":"eq","value":"true","target":"doer"}}],
-                            "texts":[ "com_sex_breast_oral_P_description_after_4", "com_sex_breast_oral_P_description_after_5", "com_sex_breast_oral_P_description_after_6" ]
+                            "keepLooking": true,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "climaxed",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "doer"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_breast_oral_P_description_after_4",
+                                "com_sex_breast_oral_P_description_after_5",
+                                "com_sex_breast_oral_P_description_after_6"
+                            ]
                         },
                         {
-                            "keepLooking":true,
-                            "conditions":[ { "validateChara":{"target":"receiver", "statID":"climaxed", "operand":"eq", "value":"true" } } ],
-                            "texts":[ "com_sex_breast_oral_P_description_after_1", "com_sex_breast_oral_P_description_after_2", "com_sex_breast_oral_P_description_after_3" ]
+                            "keepLooking": true,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "target": "receiver",
+                                        "statID": "climaxed",
+                                        "operand": "eq",
+                                        "value": "true"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_breast_oral_P_description_after_1",
+                                "com_sex_breast_oral_P_description_after_2",
+                                "com_sex_breast_oral_P_description_after_3"
+                            ]
                         }
                     ]
                 },
-                "description_begin":
-                {
-                    "Entries":[ 
+                "description_begin": {
+                    "Entries": [
                         {
-                            "keepLooking":false,
-                            "conditions":[{"validatePackage":{"existsMaster_NonActor":true}}],
-                            "texts":[ "com_sex_breast_oral_P_description_begin_4", "com_sex_breast_oral_P_description_begin_5", "com_sex_breast_oral_P_description_begin_6" ]
+                            "keepLooking": false,
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_breast_oral_P_description_begin_4",
+                                "com_sex_breast_oral_P_description_begin_5",
+                                "com_sex_breast_oral_P_description_begin_6"
+                            ]
                         },
                         {
-                            "keepLooking":false,
-                            "conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}],
-                            "texts":[ "com_sex_breast_oral_P_description_begin_7", "com_sex_breast_oral_P_description_begin_8", "com_sex_breast_oral_P_description_begin_9" ]
+                            "keepLooking": false,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_breast_oral_P_description_begin_7",
+                                "com_sex_breast_oral_P_description_begin_8",
+                                "com_sex_breast_oral_P_description_begin_9"
+                            ]
                         },
                         {
-                            "keepLooking":false,
-                            "conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}],
-                            "texts":[ "com_sex_breast_oral_P_description_begin_10", "com_sex_breast_oral_P_description_begin_11", "com_sex_breast_oral_P_description_begin_12" ]
+                            "keepLooking": false,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_breast_oral_P_description_begin_10",
+                                "com_sex_breast_oral_P_description_begin_11",
+                                "com_sex_breast_oral_P_description_begin_12"
+                            ]
                         },
                         {
-                            "keepLooking":true,
-                            "texts": ["com_sex_breast_oral_P_description_begin_1", "com_sex_breast_oral_P_description_begin_2", "com_sex_breast_oral_P_description_begin_3"]
+                            "keepLooking": true,
+                            "texts": [
+                                "com_sex_breast_oral_P_description_begin_1",
+                                "com_sex_breast_oral_P_description_begin_2",
+                                "com_sex_breast_oral_P_description_begin_3"
+                            ]
                         }
                     ]
-                    
                 }
             }
         ]
     },
-    "Dictionary":
-    {
-        "Entries":
-        {
-            "zh-cn":
-            {
-                "com_sex_breast_oral_P":"%%tooltip_sex_com_alternating_tooltip%%",
-
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_sex_breast_oral_P": "%%tooltip_sex_com_alternating_tooltip%%",
                 "com_sex_breast_oral_P_displayName_1": "口交乳交",
                 "com_sex_breast_oral_P_displayName_2": "交替口交乳交",
                 "com_sex_breast_oral_P_displayName_3": "轮流口交乳交",
                 "com_sex_breast_oral_P_displayName_4": "同时口交乳交",
-
-                "com_sex_breast_oral_P_description_begin_1":"$doer.firstname$用胸部夹住$receiver.firstname$的肉棒低头舔弄",
-                "com_sex_breast_oral_P_description_after_1":"$receiver.firstname$把精液射在$doer.firstname$的脸上",
-                "com_sex_breast_oral_P_description_remove_1":"$doer.firstname$的嘴从$receiver.firstname$的龟头上离开了",
-                "com_sex_breast_oral_P_description_ongoing_1":"$doer.firstname$还在用胸部夹着$receiver.firstname$的肉棒舔弄",
+                "com_sex_breast_oral_P_description_begin_1": "$doer.firstname$用胸部夹住$receiver.firstname$的肉棒低头舔弄",
+                "com_sex_breast_oral_P_description_after_1": "$receiver.firstname$把精液射在$doer.firstname$的脸上",
+                "com_sex_breast_oral_P_description_remove_1": "$doer.firstname$的嘴从$receiver.firstname$的龟头上离开了",
+                "com_sex_breast_oral_P_description_ongoing_1": "$doer.firstname$还在用胸部夹着$receiver.firstname$的肉棒舔弄",
                 "com_sex_breast_oral_P_description_remove_2": "$doer.firstname$放开了$receiver.firstname$的肉棒",
                 "com_sex_breast_oral_P_description_remove_3": "$doer.firstname$把胸部从$receiver.firstname$的肉棒上撤开",
                 "com_sex_breast_oral_P_description_begin_2": "$doer.firstname$把$receiver.firstname$的肉棒夹在两团奶子间舔起龟头",
@@ -173,36 +286,32 @@
                 "com_sex_breast_oral_P_description_after_3": "$receiver.firstname$的肉棒把精液射上$doer.firstname$的脸",
                 "com_sex_breast_oral_P_description_ongoing_2": "$doer.firstname$的舌头一直在$receiver.firstname$的龟头上打转",
                 "com_sex_breast_oral_P_description_ongoing_3": "$doer.firstname$还含着$receiver.firstname$的龟头没有松开",
-                "com_sex_breast_oral_P_description_begin_4":"$doer.firstname$依言用胸部夹住$receiver.firstname$的肉棒",
-                "com_sex_breast_oral_P_description_begin_5":"$doer.firstname$照着吩咐把$receiver.firstname$的肉棒夹进奶子里舔弄",
-                "com_sex_breast_oral_P_description_begin_6":"$doer.firstname$应着吩咐含住$receiver.firstname$的龟头",
-                "com_sex_breast_oral_P_description_begin_7":"$doer.firstname$用胸部夹住$receiver.firstname$毫无反应的肉棒",
-                "com_sex_breast_oral_P_description_begin_8":"$doer.firstname$把$receiver.firstname$昏睡中的肉棒夹进奶子里",
-                "com_sex_breast_oral_P_description_begin_9":"$doer.firstname$对着昏睡中的$receiver.firstname$舔起龟头",
-                "com_sex_breast_oral_P_description_begin_10":"$doer.firstname$在停住的时间里用胸部夹住$receiver.firstname$的肉棒",
-                "com_sex_breast_oral_P_description_begin_11":"$doer.firstname$在时间停住时舔上$receiver.firstname$的龟头",
-                "com_sex_breast_oral_P_description_begin_12":"$doer.firstname$对着定格不动的$receiver.firstname$含住龟头",
-                "com_sex_breast_oral_P_description_after_4":"$doer.firstname$的乳头在高潮里挺了起来",
-                "com_sex_breast_oral_P_description_after_5":"$doer.firstname$的胸部跟着高潮起伏起来",
-                "com_sex_breast_oral_P_description_after_6":"$doer.firstname$的奶子在高潮中一阵发颤",
-                "com_sex_breast_oral_P_description_remove_4":"$receiver.firstname$的肉棒上不再压着胸部",
-                "com_sex_breast_oral_P_description_remove_5":"$receiver.firstname$的肉棒从$doer.firstname$的奶子间露了出来",
-                "com_sex_breast_oral_P_description_remove_6":"$doer.firstname$的舌头从$receiver.firstname$的龟头上收回来了"
-
+                "com_sex_breast_oral_P_description_begin_4": "$doer.firstname$依言用胸部夹住$receiver.firstname$的肉棒",
+                "com_sex_breast_oral_P_description_begin_5": "$doer.firstname$照着吩咐把$receiver.firstname$的肉棒夹进奶子里舔弄",
+                "com_sex_breast_oral_P_description_begin_6": "$doer.firstname$应着吩咐含住$receiver.firstname$的龟头",
+                "com_sex_breast_oral_P_description_begin_7": "$doer.firstname$用胸部夹住$receiver.firstname$毫无反应的肉棒",
+                "com_sex_breast_oral_P_description_begin_8": "$doer.firstname$把$receiver.firstname$昏睡中的肉棒夹进奶子里",
+                "com_sex_breast_oral_P_description_begin_9": "$doer.firstname$对着昏睡中的$receiver.firstname$舔起龟头",
+                "com_sex_breast_oral_P_description_begin_10": "$doer.firstname$在停住的时间里用胸部夹住$receiver.firstname$的肉棒",
+                "com_sex_breast_oral_P_description_begin_11": "$doer.firstname$在时间停住时舔上$receiver.firstname$的龟头",
+                "com_sex_breast_oral_P_description_begin_12": "$doer.firstname$对着定格不动的$receiver.firstname$含住龟头",
+                "com_sex_breast_oral_P_description_after_4": "$doer.firstname$的乳头在高潮里挺了起来",
+                "com_sex_breast_oral_P_description_after_5": "$doer.firstname$的胸部跟着高潮起伏起来",
+                "com_sex_breast_oral_P_description_after_6": "$doer.firstname$的奶子在高潮中一阵发颤",
+                "com_sex_breast_oral_P_description_remove_4": "$receiver.firstname$的肉棒上不再压着胸部",
+                "com_sex_breast_oral_P_description_remove_5": "$receiver.firstname$的肉棒从$doer.firstname$的奶子间露了出来",
+                "com_sex_breast_oral_P_description_remove_6": "$doer.firstname$的舌头从$receiver.firstname$的龟头上收回来了"
             },
-            "en-us":
-            {
-                "com_sex_breast_oral_P":"%%tooltip_sex_com_alternating_tooltip%%",
-
+            "en-us": {
+                "com_sex_breast_oral_P": "%%tooltip_sex_com_alternating_tooltip%%",
                 "com_sex_breast_oral_P_displayName_1": "Paizuri Blowjob",
                 "com_sex_breast_oral_P_displayName_2": "Alt. Paizuri Blowjob",
                 "com_sex_breast_oral_P_displayName_3": "Alt. Paizuri Blowjob",
                 "com_sex_breast_oral_P_displayName_4": "Alt. Paizuri Blowjob",
-
-                "com_sex_breast_oral_P_description_begin_1":"$doer.firstname$ sandwiches $receiver.firstname$'s cock between her breasts, licking the glans with her head lowered",
-                "com_sex_breast_oral_P_description_after_1":"$receiver.firstname$ cummed all over $doer.firstname$'s face",
-                "com_sex_breast_oral_P_description_remove_1":"$doer.firstname$ released $receiver.firstname$'s cock",
-                "com_sex_breast_oral_P_description_ongoing_1":"$doer.firstname$ is giving $receiver.firstname$ a tit-fuck and blowjob"
+                "com_sex_breast_oral_P_description_begin_1": "$doer.firstname$ sandwiches $receiver.firstname$'s cock between her breasts, licking the glans with her head lowered",
+                "com_sex_breast_oral_P_description_after_1": "$receiver.firstname$ cummed all over $doer.firstname$'s face",
+                "com_sex_breast_oral_P_description_remove_1": "$doer.firstname$ released $receiver.firstname$'s cock",
+                "com_sex_breast_oral_P_description_ongoing_1": "$doer.firstname$ is giving $receiver.firstname$ a tit-fuck and blowjob"
             }
         }
     }

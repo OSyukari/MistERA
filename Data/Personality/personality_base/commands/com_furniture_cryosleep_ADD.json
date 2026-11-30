@@ -1,0 +1,483 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_cryosleep_ADD_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Join_1"
+                            ],
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Join_2"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "allowRecording": true
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_cryosleep_ADD_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Joined_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Joined_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_cryosleep_ADD",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "selfTags": [
+                                    "sleeping"
+                                ],
+                                "requireSelfAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_cryosleep_ADD_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ],
+                                "requireSelfAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_cryosleep_ADD_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_cryosleep_ADD_4"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_3"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_cryosleep_ADD_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "selfTags": [
+                                    "sleeping"
+                                ],
+                                "requireSelfAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_cryosleep_ADD_Begin_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ],
+                                "requireSelfAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_cryosleep_ADD_Begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [],
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Begin_3"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Begin_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_cryosleep_ADD_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "受方 → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_cryosleep_ADD_Ongoing_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Ongoing_1"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Ongoing_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_cryosleep_ADD_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ],
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
+                                    "responses": [
+                                        "pb_com_furniture_cryosleep_ADD_Refuse_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Refuse_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_cryosleep_ADD_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireSelfAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "受方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_JoinFailed_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_JoinFailed_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_cryosleep_ADD_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Interrupt_1"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Interrupt_2"
+                            ],
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_cryosleep_ADD_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Tryjoin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Tryjoin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_cryosleep_ADD_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Join_Refused_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_cryosleep_ADD_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_furniture_cryosleep_ADD_Join_1": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Join_2": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Joined_1": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Joined_2": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_1": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_2": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_3": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_4": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_5": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Begin_1": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Begin_2": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Begin_3": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Begin_4": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Ongoing_1": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Ongoing_2": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Ongoing_3": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Refuse_1": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Refuse_2": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Refuse_3": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Refuse_4": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_JoinFailed_1": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_JoinFailed_2": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Interrupt_1": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Interrupt_2": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Tryjoin_1": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Tryjoin_2": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Join_Refused_1": "(unimplemented)",
+                "pb_com_furniture_cryosleep_ADD_Join_Refused_2": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

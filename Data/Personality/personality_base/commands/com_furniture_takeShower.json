@@ -1,0 +1,1459 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takeShower_Refuse",
+                    "useEPPartnerAsTarget": true,
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER",
+                                        "requireEPSuccess": false
+                                    },
+                                    "useActiveTags": false,
+                                    "_comment": "自己（单人） → 玩家 ｜ 拒绝",
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Refuse_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_takeShower_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false
+                            },
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_furniture_takeShower_Refuse_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "variantID": 0,
+                                "requireEPSuccess": false,
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_furniture_takeShower_Refuse_4"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false
+                            },
+                            "useActiveTags": false,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireRelationshipTypes": [
+                                            "relationship_marriage"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Refuse_6"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Refuse_7"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireRelationshipTypes": [
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Refuse_8"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_takeShower_Refuse_5"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireRelationshipTypes": [
+                                            "relationship_marriage"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Refuse_10"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Refuse_11"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireTargetAction": false,
+                                        "requireRelationshipTypes": [
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Refuse_12"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_takeShower_Refuse_9"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takeShower_Begin",
+                    "useEPPartnerAsTarget": true,
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Begin_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_marriage"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Begin_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Begin_4"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Begin_5"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_takeShower_Begin_1"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "responses": [
+                                "pb_com_furniture_takeShower_Begin_6"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "variantID": 0
+                            },
+                            "responses": [
+                                "pb_com_furniture_takeShower_Begin_7"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_marriage"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Begin_9"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Begin_10"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireRelationshipTypes": [
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Begin_11"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_takeShower_Begin_8"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Self_Undress",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Self_Undress_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Assisted_Undress",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Undress_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Undress_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Undress_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Undress_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Self_BeginWash",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Self_BeginWash_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Assisted_BeginWash",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_BeginWash_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_BeginWash_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_BeginWash_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_BeginWash_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Assisted_HelperBegin",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperBegin_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperBegin_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperBegin_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperBegin_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Self_Expel",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Self_Expel_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Assisted_Expel",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Expel_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Expel_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Expel_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Expel_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Assisted_HelperExpel",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperExpel_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperExpel_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperExpel_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperExpel_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Self_Rinse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Self_Rinse_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Assisted_Rinse",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Rinse_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Rinse_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Rinse_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_Rinse_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Assisted_HelperRinse",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperRinse_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperRinse_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperRinse_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperRinse_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Self_End",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Self_End_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Assisted_End",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_End_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_End_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_End_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_End_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Assisted_HelperEnd",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperEnd_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperEnd_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperEnd_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Assisted_HelperEnd_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takeShower",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_takeShower_1"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "自己（单人） → 自己 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_takeShower_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_takeShower_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_5"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takeShower_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_takeShower_Interrupt_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_takeShower_Interrupt_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_takeShower_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "受方 → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Ongoing_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_furniture_takeShower_Ongoing_1"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "独自（对象是自己）",
+                            "responses": [
+                                "pb_com_furniture_takeShower_Ongoing_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_takeShower_Ongoing_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_takeShower_Ongoing_5"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Group_Begin",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Group_Begin_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Group_BathStart",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Group_BathStart_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Offer_Wash",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Offer_Wash_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Chat",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Chat_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Intimacy_Stage1",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage1_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Intimacy_Stage2",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage2_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Intimacy_Stage3",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Intimacy_Stage3_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Sex_After",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Sex_After_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Group_Bath",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Group_Bath_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "Shower_Group_End",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_Shower_Group_End_1"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_furniture_takeShower_Refuse_1": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_2": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_3": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_4": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_5": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_6": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_7": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_8": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_9": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_10": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_11": "(unimplemented)",
+                "pb_com_furniture_takeShower_Refuse_12": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_1": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_2": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_3": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_4": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_5": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_6": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_7": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_8": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_9": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_10": "(unimplemented)",
+                "pb_com_furniture_takeShower_Begin_11": "(unimplemented)",
+                "pb_Shower_Self_Undress_1": "(unimplemented)",
+                "pb_Shower_Assisted_Undress_1": "(unimplemented)",
+                "pb_Shower_Assisted_Undress_2": "(unimplemented)",
+                "pb_Shower_Assisted_Undress_3": "(unimplemented)",
+                "pb_Shower_Assisted_Undress_4": "(unimplemented)",
+                "pb_Shower_Self_BeginWash_1": "(unimplemented)",
+                "pb_Shower_Assisted_BeginWash_1": "(unimplemented)",
+                "pb_Shower_Assisted_BeginWash_2": "(unimplemented)",
+                "pb_Shower_Assisted_BeginWash_3": "(unimplemented)",
+                "pb_Shower_Assisted_BeginWash_4": "(unimplemented)",
+                "pb_Shower_Assisted_HelperBegin_1": "(unimplemented)",
+                "pb_Shower_Assisted_HelperBegin_2": "(unimplemented)",
+                "pb_Shower_Assisted_HelperBegin_3": "(unimplemented)",
+                "pb_Shower_Assisted_HelperBegin_4": "(unimplemented)",
+                "pb_Shower_Self_Expel_1": "(unimplemented)",
+                "pb_Shower_Assisted_Expel_1": "(unimplemented)",
+                "pb_Shower_Assisted_Expel_2": "(unimplemented)",
+                "pb_Shower_Assisted_Expel_3": "(unimplemented)",
+                "pb_Shower_Assisted_Expel_4": "(unimplemented)",
+                "pb_Shower_Assisted_HelperExpel_1": "(unimplemented)",
+                "pb_Shower_Assisted_HelperExpel_2": "(unimplemented)",
+                "pb_Shower_Assisted_HelperExpel_3": "(unimplemented)",
+                "pb_Shower_Assisted_HelperExpel_4": "(unimplemented)",
+                "pb_Shower_Self_Rinse_1": "(unimplemented)",
+                "pb_Shower_Assisted_Rinse_1": "(unimplemented)",
+                "pb_Shower_Assisted_Rinse_2": "(unimplemented)",
+                "pb_Shower_Assisted_Rinse_3": "(unimplemented)",
+                "pb_Shower_Assisted_Rinse_4": "(unimplemented)",
+                "pb_Shower_Assisted_HelperRinse_1": "(unimplemented)",
+                "pb_Shower_Assisted_HelperRinse_2": "(unimplemented)",
+                "pb_Shower_Assisted_HelperRinse_3": "(unimplemented)",
+                "pb_Shower_Assisted_HelperRinse_4": "(unimplemented)",
+                "pb_Shower_Self_End_1": "(unimplemented)",
+                "pb_Shower_Assisted_End_1": "(unimplemented)",
+                "pb_Shower_Assisted_End_2": "(unimplemented)",
+                "pb_Shower_Assisted_End_3": "(unimplemented)",
+                "pb_Shower_Assisted_End_4": "(unimplemented)",
+                "pb_Shower_Assisted_HelperEnd_1": "(unimplemented)",
+                "pb_Shower_Assisted_HelperEnd_2": "(unimplemented)",
+                "pb_Shower_Assisted_HelperEnd_3": "(unimplemented)",
+                "pb_Shower_Assisted_HelperEnd_4": "(unimplemented)",
+                "pb_com_furniture_takeShower_1": "(unimplemented)",
+                "pb_com_furniture_takeShower_2": "(unimplemented)",
+                "pb_com_furniture_takeShower_3": "(unimplemented)",
+                "pb_com_furniture_takeShower_4": "(unimplemented)",
+                "pb_com_furniture_takeShower_5": "(unimplemented)",
+                "pb_com_furniture_takeShower_Interrupt_1": "(unimplemented)",
+                "pb_com_furniture_takeShower_Interrupt_2": "(unimplemented)",
+                "pb_com_furniture_takeShower_Ongoing_1": "(unimplemented)",
+                "pb_com_furniture_takeShower_Ongoing_2": "(unimplemented)",
+                "pb_com_furniture_takeShower_Ongoing_3": "(unimplemented)",
+                "pb_com_furniture_takeShower_Ongoing_4": "(unimplemented)",
+                "pb_com_furniture_takeShower_Ongoing_5": "(unimplemented)",
+                "pb_Shower_Group_Begin_1": "(unimplemented)",
+                "pb_Shower_Group_BathStart_1": "(unimplemented)",
+                "pb_Shower_Offer_Wash_1": "(unimplemented)",
+                "pb_Shower_Chat_1": "(unimplemented)",
+                "pb_Shower_Intimacy_Stage1_1": "(unimplemented)",
+                "pb_Shower_Intimacy_Stage2_1": "(unimplemented)",
+                "pb_Shower_Intimacy_Stage3_1": "(unimplemented)",
+                "pb_Shower_Sex_After_1": "(unimplemented)",
+                "pb_Shower_Group_Bath_1": "(unimplemented)",
+                "pb_Shower_Group_End_1": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

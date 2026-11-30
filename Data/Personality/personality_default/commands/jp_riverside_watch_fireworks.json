@@ -1,0 +1,135 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_riverside_watch_fireworks",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 接受 ｜ 判定成功",
+                                    "responses": [
+                                        "jp_riverside_watch_fireworks_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
+                                    "responses": [
+                                        "jp_riverside_watch_fireworks_4"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_riverside_watch_fireworks_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Begin_1"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Begin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_riverside_watch_fireworks_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Ongoing_1"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Ongoing_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "jp_riverside_watch_fireworks_1": "(unimplemented)",
+                "jp_riverside_watch_fireworks_2": "(unimplemented)",
+                "jp_riverside_watch_fireworks_3": "(unimplemented)",
+                "jp_riverside_watch_fireworks_4": "(unimplemented)",
+                "jp_riverside_watch_fireworks_Begin_1": "(unimplemented)",
+                "jp_riverside_watch_fireworks_Begin_2": "(unimplemented)",
+                "jp_riverside_watch_fireworks_Ongoing_1": "(unimplemented)",
+                "jp_riverside_watch_fireworks_Ongoing_2": "(unimplemented)"
+            }
+        }
+    }
+}

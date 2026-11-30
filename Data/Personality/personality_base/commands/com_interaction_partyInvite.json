@@ -1,0 +1,305 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_partyInvite",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_1"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_partyInvite_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Begin_1"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Begin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_partyInvite_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Refuse_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_partyInvite_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Interrupt_1"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Interrupt_2"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_partyInvite_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Tryjoin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Tryjoin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_partyInvite_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Joined_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Joined_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_partyInvite_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Join_Refused_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_partyInvite_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Join_1"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_Join_2"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_partyInvite_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_JoinFailed_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "受方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_interaction_partyInvite_JoinFailed_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_interaction_partyInvite_1": "(unimplemented)",
+                "pb_com_interaction_partyInvite_2": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Begin_1": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Begin_2": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Refuse_1": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Refuse_2": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Refuse_3": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Interrupt_1": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Interrupt_2": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Tryjoin_1": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Tryjoin_2": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Joined_1": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Joined_2": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Join_Refused_1": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Join_Refused_2": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Join_1": "(unimplemented)",
+                "pb_com_interaction_partyInvite_Join_2": "(unimplemented)",
+                "pb_com_interaction_partyInvite_JoinFailed_1": "(unimplemented)",
+                "pb_com_interaction_partyInvite_JoinFailed_2": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

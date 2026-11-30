@@ -968,7 +968,8 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
             if (field == "begin")
             {
                 sb.Text("doc.narration.engineDefault", "text", ZH("ep_Description_start"));
-                AddFinding(new JObject { ["type"] = "noBegin", ["com"] = unitID });
+                if (!IsNonExecutableShell(com) && !NarrationDropped("begin"))
+                    AddFinding(new JObject { ["type"] = "noBegin", ["com"] = unitID });
             }
             else if (field == "ongoing") sb.Text("doc.narration.engineDefault", "text", ZH("ep_Description_ongoing"));
             else if (field == "remove") sb.Text("doc.narration.engineDefault", "text", ZH("ep_Description_abort"));
@@ -977,7 +978,7 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         }
         // a completion task may add an entry to this field (rendered once per field, at its first use) - not to `after`
         // when the command has none (user, 2026-11-18: the completion line is enough; no after, no after)
-        if (!countOnly && (any || field != "after")) sb.NewEntry(unitID, field);
+        if (!countOnly && (any || field != "after") && !IsNonExecutableShell(com) && !NarrationDropped(field)) sb.NewEntry(unitID, field);
     }
 
     /// <summary>

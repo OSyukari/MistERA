@@ -1,6 +1,7 @@
 
 {
     "baseID": "creature_animal_horse_template",
+    "hideFromPortraitSelection": true,
     "Portrait":{
         "portraitPriorityList":[
             {

@@ -1,0 +1,758 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_doggy_overpen_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 com_sex_P_doggy_overpen 高潮",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_Climax_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "climax"
+                                    ],
+                                    "_comment": "受方 com_sex_P_doggy_overpen 高潮 有允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Climax_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "doggy",
+                                "climax"
+                            ],
+                            "_comment": "受方 com_sex_P_doggy_overpen 高潮",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_Climax_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底（任何状态）",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_Climax_4"
+                            ]
+                        }
+                    ],
+                    "template": "commandClimax"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_doggy_overpen_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "_comment": "开始 时停中",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Begin_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "开始 睡眠中",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "开始 昏迷（非睡眠）",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Begin_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "开始 被束缚",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Begin_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "closed_eyes",
+                                        "blush",
+                                        "affectionate"
+                                    ],
+                                    "_comment": "开始 有允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Begin_6"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "blush"
+                                    ],
+                                    "_comment": "开始 未允许 好意",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Begin_7"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "doggy",
+                                "fear",
+                                "trembling",
+                                "tearful",
+                                "pain"
+                            ],
+                            "_comment": "受方 开始 com_sex_P_doggy_overpen",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_Begin_4"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_partner_V"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "doggy",
+                                        "surprised"
+                                    ],
+                                    "_comment": "对方初体验 开始",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Begin_9"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "doggy",
+                                "surprised"
+                            ],
+                            "_comment": "施方 开始 com_sex_P_doggy_overpen",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_Begin_8"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct",
+                    "templateExtras": [
+                        "firstexpPartnerV"
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_doggy_overpen",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "_comment": "时停中 受方",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "睡眠中 受方",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "昏迷（非睡眠） 受方",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER"
+                                            },
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "receiver",
+                                                        "doggy",
+                                                        "sleep",
+                                                        "smile",
+                                                        "blush",
+                                                        "lazy"
+                                                    ],
+                                                    "_comment": "玩家专用 刚睡醒 有允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_overpen_7"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requireSelfAttitudeGTE": "Like"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "receiver",
+                                                        "doggy",
+                                                        "sleep",
+                                                        "smile",
+                                                        "blush",
+                                                        "lazy"
+                                                    ],
+                                                    "_comment": "玩家专用 刚睡醒 未允许 好意",
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_overpen_8"
+                                                    ]
+                                                }
+                                            ],
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "doggy",
+                                                "scared",
+                                                "submissive"
+                                            ],
+                                            "_comment": "玩家专用 刚睡醒 无允许 敌意",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_overpen_6"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "刚睡醒 受方",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "_comment": "受方（被束缚） 判定成功",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_overpen_10"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "doggy",
+                                                "love",
+                                                "happy",
+                                                "relaxed"
+                                            ],
+                                            "_comment": "结果正面 有允许",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_overpen_11"
+                                            ]
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "blush",
+                                        "shy",
+                                        "surprised",
+                                        "happy",
+                                        "aroused"
+                                    ],
+                                    "_comment": "受方 结果正面",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_9"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "_comment": "受方（被束缚） 判定失败",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_overpen_13"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "doggy",
+                                                "pain",
+                                                "bored",
+                                                "doubt",
+                                                "disappointed"
+                                            ],
+                                            "_comment": "结果负面 有允许",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_overpen_14"
+                                            ]
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "angry",
+                                        "cry",
+                                        "glare",
+                                        "disgust",
+                                        "pouting",
+                                        "sad",
+                                        "troubled",
+                                        "silence"
+                                    ],
+                                    "_comment": "受方 结果负面",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_12"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 com_sex_P_doggy_overpen 结果",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_4"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 com_sex_P_doggy_overpen 结果正面",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_16"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_partner_V"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "doggy"
+                                    ],
+                                    "_comment": "对方初体验",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_17"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "doggy"
+                            ],
+                            "_comment": "施方 com_sex_P_doggy_overpen 结果",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_15"
+                            ],
+                            "requirement": {
+                                "requireTargetAction": false
+                            }
+                        }
+                    ],
+                    "template": "commandResult",
+                    "templateExtras": [
+                        "firstexpPartnerV"
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_doggy_overpen_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "disgust",
+                                "surprised",
+                                "serious"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "受方拒绝 com_sex_P_doggy_overpen",
+                            "variants": [
+                                {
+                                    "useActiveTags": false,
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ],
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "刚睡醒拒绝",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Refuse_3"
+                                    ]
+                                },
+                                {
+                                    "useActiveTags": false,
+                                    "requirement": {
+                                        "requirePermission": true,
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "sigh",
+                                        "smile",
+                                        "surprised",
+                                        "troubled",
+                                        "shy",
+                                        "tired"
+                                    ],
+                                    "_comment": "拒绝 有允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Refuse_4"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_Refuse_5"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_doggy_overpen_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "受方 → 玩家 ｜ 进行中",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_overpen_Ongoing_2"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 com_sex_P_doggy_overpen 进行中",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_Ongoing_1"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 com_sex_P_doggy_overpen 进行中",
+                            "responses": [
+                                "pb_com_sex_P_doggy_overpen_Ongoing_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_sex_P_doggy_overpen_Climax_1": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Climax_2": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Climax_3": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Climax_4": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Begin_1": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Begin_2": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Begin_3": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Begin_4": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Begin_5": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Begin_6": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Begin_7": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Begin_8": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Begin_9": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_1": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_2": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_3": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_4": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_5": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_6": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_7": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_8": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_9": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_10": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_11": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_12": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_13": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_14": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_15": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_16": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_17": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Refuse_1": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Refuse_2": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Refuse_3": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Refuse_4": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Refuse_5": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Ongoing_1": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Ongoing_2": "(unimplemented)",
+                "pb_com_sex_P_doggy_overpen_Ongoing_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

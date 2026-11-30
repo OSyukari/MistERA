@@ -598,6 +598,30 @@
                     "displayName":"com_touch_fingers_displayName_1"
                 }
             ],
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_fingers_begin_1", "com_touch_fingers_begin_2", "com_touch_fingers_begin_3" ]
+                    }
+                ]
+            },
+            "description_ongoing":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_fingers_ongoing_1", "com_touch_fingers_ongoing_2", "com_touch_fingers_ongoing_3" ]
+                    }
+                ]
+            },
+            "description_remove":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_fingers_remove_1", "com_touch_fingers_remove_2", "com_touch_fingers_remove_3" ]
+                    }
+                ]
+            },
             "_comment_actModifiers":"Docs/Interactions/Plan_CommandProgression.md: com_touch_back profile (Goodwill 30 -> 90, Trust 20 -> 80).",
             "AcceptanceCheck":{
                 "baseAcceptanceValue":16,
@@ -644,6 +668,30 @@
                     "displayName":"com_touch_foot_toes_displayName_1"
                 }
             ],
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_foot_toes_begin_1", "com_touch_foot_toes_begin_2", "com_touch_foot_toes_begin_3" ]
+                    }
+                ]
+            },
+            "description_ongoing":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_foot_toes_ongoing_1", "com_touch_foot_toes_ongoing_2", "com_touch_foot_toes_ongoing_3" ]
+                    }
+                ]
+            },
+            "description_remove":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_foot_toes_remove_1", "com_touch_foot_toes_remove_2", "com_touch_foot_toes_remove_3" ]
+                    }
+                ]
+            },
             "_comment_actModifiers":"Docs/Interactions/Plan_CommandProgression.md: com_touch_back profile (Goodwill 30 -> 90, Trust 20 -> 80).",
             "AcceptanceCheck":{
                 "baseAcceptanceValue":16,
@@ -689,6 +737,30 @@
                     "displayName":"com_touch_ears_displayName_1"
                 }
             ],
+            "description_begin":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_ears_begin_1", "com_touch_ears_begin_2", "com_touch_ears_begin_3" ]
+                    }
+                ]
+            },
+            "description_ongoing":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_ears_ongoing_1", "com_touch_ears_ongoing_2", "com_touch_ears_ongoing_3" ]
+                    }
+                ]
+            },
+            "description_remove":{
+                "Entries":[
+                    {
+                        "keepLooking":true,
+                        "texts":[ "com_touch_ears_remove_1", "com_touch_ears_remove_2", "com_touch_ears_remove_3" ]
+                    }
+                ]
+            },
             "_comment_actModifiers":"Docs/Interactions/Plan_CommandProgression.md: com_touch_back profile (Goodwill 30 -> 90, Trust 20 -> 80).",
             "AcceptanceCheck":{
                 "baseAcceptanceValue":17,
@@ -820,7 +892,37 @@
             "com_touch_shoulders_stroke_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的肩膀",
             "com_touch_shoulders_stroke_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的肩膀上撤了回来",
             "com_touch_shoulders_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的肩膀",
-            "com_touch_shoulders_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的肩膀"
+            "com_touch_shoulders_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的肩膀",
+
+            "com_touch_fingers_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的手指",
+            "com_touch_fingers_begin_2": "$doer.firstname$用指腹轻抚$receiver.firstname$的手指",
+            "com_touch_fingers_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的手指",
+            "com_touch_fingers_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的手指没有停手",
+            "com_touch_fingers_ongoing_2": "$doer.firstname$的指尖还停在$receiver.firstname$的手指上",
+            "com_touch_fingers_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的手指",
+            "com_touch_fingers_remove_1": "$doer.firstname$把手从$receiver.firstname$的手指上撤了回来",
+            "com_touch_fingers_remove_2": "$doer.firstname$松开了抚摸$receiver.firstname$手指的手",
+            "com_touch_fingers_remove_3": "$doer.firstname$放开了$receiver.firstname$的手指",
+
+            "com_touch_foot_toes_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的脚趾",
+            "com_touch_foot_toes_begin_2": "$doer.firstname$用手指轻抚$receiver.firstname$的脚趾",
+            "com_touch_foot_toes_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的脚趾",
+            "com_touch_foot_toes_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的脚趾没有停手",
+            "com_touch_foot_toes_ongoing_2": "$doer.firstname$的手指还停在$receiver.firstname$的脚趾上",
+            "com_touch_foot_toes_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的脚趾",
+            "com_touch_foot_toes_remove_1": "$doer.firstname$把手从$receiver.firstname$的脚趾上撤了回来",
+            "com_touch_foot_toes_remove_2": "$doer.firstname$移开了搭在$receiver.firstname$脚趾上的手",
+            "com_touch_foot_toes_remove_3": "$doer.firstname$放开了$receiver.firstname$的脚趾",
+
+            "com_touch_ears_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的耳朵",
+            "com_touch_ears_begin_2": "$doer.firstname$用指尖轻抚$receiver.firstname$的耳廓",
+            "com_touch_ears_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的耳朵",
+            "com_touch_ears_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的耳朵没有停手",
+            "com_touch_ears_ongoing_2": "$doer.firstname$的指尖还停在$receiver.firstname$的耳朵上",
+            "com_touch_ears_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的耳朵",
+            "com_touch_ears_remove_1": "$doer.firstname$把手从$receiver.firstname$的耳朵上撤了回来",
+            "com_touch_ears_remove_2": "$doer.firstname$移开了停在$receiver.firstname$耳畔的手",
+            "com_touch_ears_remove_3": "$doer.firstname$放开了$receiver.firstname$的耳朵"
         },
         "en-us":
         {

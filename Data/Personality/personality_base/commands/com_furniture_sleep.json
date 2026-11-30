@@ -1,0 +1,851 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep_Begin",
+                    "interruptSelfJob": false,
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "fear"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_sleep_Begin_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_sleep_Begin_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_sleep_Begin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_sleep_Begin_4"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep_together_Begin",
+                    "interruptSelfJob": false,
+                    "variants": [
+                        {
+                            "requireSelfNotMaster": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "fear"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_sleep_together_Begin_2"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_sleep_together_Begin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_sleep_together_Begin_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep_Refuse",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_furniture_sleep_Refuse_2"
+                                    ]
+                                }
+                            ],
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_furniture_sleep_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_furniture_sleep_Refuse_4"
+                                    ]
+                                }
+                            ],
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_furniture_sleep_Refuse_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_furniture_sleep_Refuse_6"
+                                    ]
+                                }
+                            ],
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_furniture_sleep_Refuse_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Neutral",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "apology",
+                                        "troubled"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_furniture_sleep_Refuse_8"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "troubled"
+                            ],
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_furniture_sleep_Refuse_7"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "OnSleepComplete_Solo",
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_Solo_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "OnSleepComplete_UndressSelf",
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_UndressSelf_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "OnSleepComplete_UndressTogether",
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_UndressTogether_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_UndressTogether_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_UndressTogether_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "OnSleepComplete_LieDownTogether",
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_LieDownTogether_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_LieDownTogether_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_LieDownTogether_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "OnSleepComplete_JoinSleeper",
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage",
+                                    "relationship_couple",
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_JoinSleeper_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_JoinSleeper_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "OnSleepComplete_GoodnightKiss",
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_GoodnightKiss_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_GoodnightKiss_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnSleepComplete_GoodnightKiss_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "自己（单人·时停中） → 自己 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_sleep_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER",
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "自己（时停中） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_sleep_3"
+                                    ]
+                                }
+                            ],
+                            "_comment": "自己（timestop）",
+                            "responses": [
+                                "pb_com_furniture_sleep_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "自己（单人·睡眠中） → 自己 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_sleep_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER",
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "自己（睡眠中） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_sleep_6"
+                                    ]
+                                }
+                            ],
+                            "_comment": "自己（sleeping）",
+                            "responses": [
+                                "pb_com_furniture_sleep_4"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "自己（单人·昏迷（非睡眠）） → 自己 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_sleep_8"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER",
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "自己（昏迷（非睡眠）） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_furniture_sleep_9"
+                                    ]
+                                }
+                            ],
+                            "_comment": "自己（unconscious）",
+                            "responses": [
+                                "pb_com_furniture_sleep_7"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "variants": [],
+                            "_comment": "自己（单人） → 自己 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_sleep_10"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "自己 → 玩家 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_sleep_11"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_sleep_12"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "自己 → 玩家 ｜ 进行中",
+                            "responses": [
+                                "pb_com_furniture_sleep_Ongoing_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_sleep_Ongoing_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "自己 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_sleep_Interrupt_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pb_com_furniture_sleep_Tryjoin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_sleep_Tryjoin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_com_furniture_sleep_Joined_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_sleep_Joined_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_com_furniture_sleep_Join_Refused_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "pb_com_furniture_sleep_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "原参与者 NPC → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_sleep_Join_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_sleep_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "原参与者 NPC → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_furniture_sleep_JoinFailed_1"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_furniture_sleep_Begin_1": "(unimplemented)",
+                "pb_com_furniture_sleep_Begin_2": "(unimplemented)",
+                "pb_com_furniture_sleep_Begin_3": "(unimplemented)",
+                "pb_com_furniture_sleep_Begin_4": "(unimplemented)",
+                "pb_com_furniture_sleep_together_Begin_1": "(unimplemented)",
+                "pb_com_furniture_sleep_together_Begin_2": "(unimplemented)",
+                "pb_com_furniture_sleep_together_Begin_3": "(unimplemented)",
+                "pb_com_furniture_sleep_Refuse_1": "(unimplemented)",
+                "pb_com_furniture_sleep_Refuse_2": "(unimplemented)",
+                "pb_com_furniture_sleep_Refuse_3": "(unimplemented)",
+                "pb_com_furniture_sleep_Refuse_4": "(unimplemented)",
+                "pb_com_furniture_sleep_Refuse_5": "(unimplemented)",
+                "pb_com_furniture_sleep_Refuse_6": "(unimplemented)",
+                "pb_com_furniture_sleep_Refuse_7": "(unimplemented)",
+                "pb_com_furniture_sleep_Refuse_8": "(unimplemented)",
+                "pb_OnSleepComplete_Solo_1": "(unimplemented)",
+                "pb_OnSleepComplete_UndressSelf_1": "(unimplemented)",
+                "pb_OnSleepComplete_UndressTogether_1": "(unimplemented)",
+                "pb_OnSleepComplete_UndressTogether_2": "(unimplemented)",
+                "pb_OnSleepComplete_UndressTogether_3": "(unimplemented)",
+                "pb_OnSleepComplete_LieDownTogether_1": "(unimplemented)",
+                "pb_OnSleepComplete_LieDownTogether_2": "(unimplemented)",
+                "pb_OnSleepComplete_LieDownTogether_3": "(unimplemented)",
+                "pb_OnSleepComplete_JoinSleeper_1": "(unimplemented)",
+                "pb_OnSleepComplete_JoinSleeper_2": "(unimplemented)",
+                "pb_OnSleepComplete_GoodnightKiss_1": "(unimplemented)",
+                "pb_OnSleepComplete_GoodnightKiss_2": "(unimplemented)",
+                "pb_OnSleepComplete_GoodnightKiss_3": "(unimplemented)",
+                "pb_com_furniture_sleep_1": "(unimplemented)",
+                "pb_com_furniture_sleep_2": "(unimplemented)",
+                "pb_com_furniture_sleep_3": "(unimplemented)",
+                "pb_com_furniture_sleep_4": "(unimplemented)",
+                "pb_com_furniture_sleep_5": "(unimplemented)",
+                "pb_com_furniture_sleep_6": "(unimplemented)",
+                "pb_com_furniture_sleep_7": "(unimplemented)",
+                "pb_com_furniture_sleep_8": "(unimplemented)",
+                "pb_com_furniture_sleep_9": "(unimplemented)",
+                "pb_com_furniture_sleep_10": "(unimplemented)",
+                "pb_com_furniture_sleep_11": "(unimplemented)",
+                "pb_com_furniture_sleep_12": "(unimplemented)",
+                "pb_com_furniture_sleep_Ongoing_1": "(unimplemented)",
+                "pb_com_furniture_sleep_Ongoing_2": "(unimplemented)",
+                "pb_com_furniture_sleep_Interrupt_1": "(unimplemented)",
+                "pb_com_furniture_sleep_Tryjoin_1": "(unimplemented)",
+                "pb_com_furniture_sleep_Tryjoin_2": "(unimplemented)",
+                "pb_com_furniture_sleep_Joined_1": "(unimplemented)",
+                "pb_com_furniture_sleep_Joined_2": "(unimplemented)",
+                "pb_com_furniture_sleep_Join_Refused_1": "(unimplemented)",
+                "pb_com_furniture_sleep_Join_Refused_2": "(unimplemented)",
+                "pb_com_furniture_sleep_Join_1": "(unimplemented)",
+                "pb_com_furniture_sleep_JoinFailed_1": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

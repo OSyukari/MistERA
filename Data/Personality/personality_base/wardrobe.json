@@ -818,24 +818,58 @@
             {
                 "ID": "personality_base",
                 "Entry": {
+                    "ID": "com_undress_all_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "RedirectID": "com_undress_skin_Refuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
                     "ID": "com_redress_Begin",
                     "template": "commandAct",
                     "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key",
                     "variants": [
                         {
+                            "requireSelfDoer": true,
                             "requirement": {
-                                "requirePermission": true
+                                "requireTargetAction": false
                             },
-                            "extraSelfPortraitTags": [
-                                "smile",
-                                "relaxed"
-                            ],
+                            "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_redress_Begin_A_1",
-                                "pb_com_redress_Begin_A_2"
+                                "pb_com_redress_Begin_doer_1"
                             ]
                         },
                         {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己）",
+                            "responses": [
+                                "pb_com_redress_Begin_self_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "受方 / 兜底（接受，任何状态）",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "smile",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_redress_Begin_A_1",
+                                        "pb_com_redress_Begin_A_2"
+                                    ]
+                                }
+                            ],
                             "extraSelfPortraitTags": [
                                 "surprised",
                                 "troubled"
@@ -859,20 +893,6 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "selfTags": [
-                                    "sleeping"
-                                ]
-                            },
-                            "extraSelfPortraitTags": [
-                                "sleeping"
-                            ],
-                            "responses": [
-                                "pb_com_redress_D_1"
-                            ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "selfTags": [
                                     "timestop"
                                 ]
                             },
@@ -888,18 +908,57 @@
                         },
                         {
                             "requirement": {
-                                "requirePermission": true
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
                             },
                             "extraSelfPortraitTags": [
-                                "smile",
-                                "relaxed"
+                                "sleeping"
                             ],
                             "responses": [
-                                "pb_com_redress_I_1",
-                                "pb_com_redress_I_2"
+                                "pb_com_redress_D_1"
                             ]
                         },
                         {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_redress_doer_1"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己）",
+                            "responses": [
+                                "pb_com_redress_self_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "受方 / 兜底（接受，任何状态）",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "smile",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_redress_I_1",
+                                        "pb_com_redress_I_2"
+                                    ]
+                                }
+                            ],
                             "extraSelfPortraitTags": [
                                 "neutral",
                                 "sigh"
@@ -907,6 +966,67 @@
                             "responses": [
                                 "pb_com_redress_K_1",
                                 "pb_com_redress_K_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_redress_Refuse",
+                    "template": "commandRefuse",
+                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_redress_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_redress_Refuse_3"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "pb_com_redress_Refuse_4"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "troubled",
+                                "angry"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "受方 / 兜底（拒绝）",
+                            "responses": [
+                                "pb_com_redress_Refuse_2"
                             ]
                         }
                     ]
@@ -929,6 +1049,13 @@
             {
                 "ID": "personality_base",
                 "Entry": {
+                    "ID": "com_redress_outer_Refuse",
+                    "RedirectID": "com_redress_Refuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
                     "ID": "com_redress_inner_Begin",
                     "RedirectID": "com_redress_Begin"
                 }
@@ -938,6 +1065,13 @@
                 "Entry": {
                     "ID": "com_redress_inner",
                     "RedirectID": "com_redress"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_redress_inner_Refuse",
+                    "RedirectID": "com_redress_Refuse"
                 }
             },
             {
@@ -957,6 +1091,13 @@
             {
                 "ID": "personality_base",
                 "Entry": {
+                    "ID": "com_redress_skin_Refuse",
+                    "RedirectID": "com_redress_Refuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
                     "ID": "com_redress_all_Begin",
                     "RedirectID": "com_redress_Begin"
                 }
@@ -966,6 +1107,13 @@
                 "Entry": {
                     "ID": "com_redress_all",
                     "RedirectID": "com_redress"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_redress_all_Refuse",
+                    "RedirectID": "com_redress_Refuse"
                 }
             }
         ]
@@ -1069,7 +1217,15 @@
                 "personality_base_com_undress_skin_Refuse_2": "(unimplemented)",
                 "personality_base_com_undress_skin_Refuse_3": "(unimplemented)",
                 "personality_base_com_undress_outer_Refuse_2": "(unimplemented)",
-                "personality_base_com_undress_outer_Refuse_3": "(unimplemented)"
+                "personality_base_com_undress_outer_Refuse_3": "(unimplemented)",
+                "pb_com_redress_Begin_doer_1": "(unimplemented)",
+                "pb_com_redress_Begin_self_1": "(unimplemented)",
+                "pb_com_redress_doer_1": "(unimplemented)",
+                "pb_com_redress_self_1": "(unimplemented)",
+                "pb_com_redress_Refuse_1": "(unimplemented)",
+                "pb_com_redress_Refuse_2": "(unimplemented)",
+                "pb_com_redress_Refuse_3": "(unimplemented)",
+                "pb_com_redress_Refuse_4": "(unimplemented)"
             },
             "en-us": {
                 "pb_com_undress_outer_Begin_A_1": "$self$ spreads his arms easily. \"Sure, it's a bit warm anyway.\"",

@@ -184,7 +184,7 @@ public partial class TA_CommandDocBuilder
         var facts = Facts();
         var flags = facts.Flags();
         var cases = new JArray();
-        if (!com.categoryKojo) NarrationCases(facts, flags, cases);
+        if (!com.categoryKojo && !IsNonExecutableShell(com)) NarrationCases(facts, flags, cases);
         KojoCases(facts, flags, cases);
         ApplyOverrides(cases);
         // a command that falls back to another command's kojo: its own is optional (TA_CommandDocBuilder.KojoFallback)
@@ -674,6 +674,15 @@ public partial class TA_CommandDocBuilder
     }
 
     /// <summary>
+    /// Folder / generator shells that never execute themselves (COM_ItemFolder templates and per-item folders, and
+    /// GenerateCOM parent wrappers whose executable commands live on their @item group / member units).
+    /// </summary>
+    static bool IsNonExecutableShell(COM c)
+    {
+        return c != null && (c is COM_ItemFolder || (c.GenerateCOM != null && c.GenerateCOM.targetCOMClass != null));
+    }
+
+    /// <summary>
     /// An override drops every kojo case (a drop prefix of "kojo."): the command has no kojo, so its scenes look up none
     /// either (no lookups, no findings) - scene lookups are written by hand, not from the case list.
     /// </summary>
@@ -690,6 +699,24 @@ public partial class TA_CommandDocBuilder
             }
             return false;
         }
+    }
+
+    /// <summary>An override drops narration for the given field (e.g. a drop prefix of "narr." or "narr.begin").</summary>
+    bool NarrationDropped(string field)
+    {
+        var all = TA_CaseTemplate.Overrides;
+        var keys = OverrideKeys();
+        var target = "narr." + field;
+        for (int k = 0; k < keys.Count; k++)
+        {
+            if (!(all[keys[k]]?["drop"] is JArray drop)) continue;
+            for (int i = 0; i < drop.Count; i++)
+            {
+                var p = (string)drop[i];
+                if (!string.IsNullOrEmpty(p) && target.StartsWith(p, StringComparison.Ordinal)) return true;
+            }
+        }
+        return false;
     }
 
     void ApplyOverrides(JArray cases)

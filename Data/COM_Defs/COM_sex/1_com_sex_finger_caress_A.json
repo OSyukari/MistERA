@@ -1,253 +1,395 @@
 {
-    "COMs":
-    {
-        "list":
-        [
+    "COMs": {
+        "list": [
             {
-                "parentCOMID":"com_sex_service_base",
-                "ID":"com_sex_finger_caress_A",
-                "kojoParticipants":"PairDistinct",
-                "ActionPackageClass":"ActionPackage_Sex",
-                "categoryTags":["com_category_a","com_category_service"],
-                "displayName":"com_sex_finger_caress_A_displayName_3",
-                "timeScale":3,
-                "comTags":["sex","service","permission_anal"],
-                "portraitTags_Receiver":["portrait_lower","spread_pussy"],
-                "requirements":{
-                    "requirement":{
-                        "req_Doers":{
-                            "BodyTags":["arm"],
-                            "requireSlots":["Hand"],
+                "parentCOMID": "com_sex_service_base",
+                "ID": "com_sex_finger_caress_A",
+                "kojoParticipants": "PairDistinct",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "categoryTags": [
+                    "com_category_a",
+                    "com_category_service"
+                ],
+                "displayName": "com_sex_finger_caress_A_displayName_3",
+                "timeScale": 3,
+                "comTags": [
+                    "sex",
+                    "service",
+                    "permission_anal"
+                ],
+                "portraitTags_Receiver": [
+                    "portrait_lower",
+                    "spread_pussy"
+                ],
+                "requirements": {
+                    "requirement": {
+                        "req_Doers": {
+                            "BodyTags": [
+                                "arm"
+                            ],
+                            "requireSlots": [
+                                "Hand"
+                            ],
                             "cost_ST": 1
                         },
-                        "req_Receivers":{
-                            "BodyTags":["anus"],
-                            "minRevealingScore":2,
-                            "requireConscious":false,
-                            "requireAction": false 
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "anus"
+                            ],
+                            "minRevealingScore": 2,
+                            "requireConscious": false,
+                            "requireAction": false
                         }
                     }
                 },
-                "_comment_actModifiers":"Docs/Interactions/Plan_CommandProgression.md: terms start at the act's permission gate (Goodwill 50, Trust 60, Desire 250); cap = AC - 7 - residual 2.",
-                "AcceptanceCheck":{
-                    "baseAcceptanceValue":25,
-                    "SkillBonus_Receiver":["skill_sensitivity_A"],
-                    "actModifiers":{
-                        "enabled":true, "totalMin":0, "totalMax":16,
-                        "terms":[
-                            {"source":"PartnerGoodwill", "appliesTo":"BothDeciders", "scale":0.05, "offset":-2.5, "min":0, "max":2},
-                            {"source":"PartnerTrust", "appliesTo":"BothDeciders", "scale":0.05, "offset":-3, "min":0, "max":3},
-                            {"source":"PartnerDesire", "appliesTo":"BothDeciders", "scale":0.04, "offset":-10, "min":0, "max":13}
+                "_comment_actModifiers": "Docs/Interactions/Plan_CommandProgression.md: terms start at the act's permission gate (Goodwill 50, Trust 60, Desire 250); cap = AC - 7 - residual 2.",
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 25,
+                    "SkillBonus_Receiver": [
+                        "skill_sensitivity_A"
+                    ],
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 16,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -2.5,
+                                "min": 0,
+                                "max": 2
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -3,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerDesire",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.04,
+                                "offset": -10,
+                                "min": 0,
+                                "max": 13
+                            }
                         ]
                     }
                 },
-                "DifficultyCheck":{ 
-                    "baseD20Check":10,
-                    "SkillBonus_Receiver":["skill_sensitivity_A"] 
+                "DifficultyCheck": {
+                    "baseD20Check": 10,
+                    "SkillBonus_Receiver": [
+                        "skill_sensitivity_A"
+                    ]
                 },
-                "variants":[
+                "variants": [
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":1,
-                                "receiverCount":0
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0
                             }
                         },
-                        "displayName":"com_sex_finger_caress_A_displayName_1",
-                        "description_remove":{
-                            "Entries":[
+                        "displayName": "com_sex_finger_caress_A_displayName_1",
+                        "description_remove": {
+                            "Entries": [
                                 {
-                                    "keepLooking":true,
-                                    "texts":[ "com_sex_finger_caress_A_solo_description_remove_1", "com_sex_finger_caress_A_solo_description_remove_2", "com_sex_finger_caress_A_solo_description_remove_3" ]
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_sex_finger_caress_A_solo_description_remove_1",
+                                        "com_sex_finger_caress_A_solo_description_remove_2",
+                                        "com_sex_finger_caress_A_solo_description_remove_3"
+                                    ]
                                 }
                             ]
                         },
                         "useBaseDescription": false,
-                        "description_begin":{
-                            "Entries":[
+                        "description_begin": {
+                            "Entries": [
                                 {
-                                    "keepLooking":true,
-                                    "texts": ["com_sex_finger_caress_A_solo_description_begin_1", "com_sex_finger_caress_A_solo_description_begin_2", "com_sex_finger_caress_A_solo_description_begin_3"]
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_sex_finger_caress_A_solo_description_begin_1",
+                                        "com_sex_finger_caress_A_solo_description_begin_2",
+                                        "com_sex_finger_caress_A_solo_description_begin_3"
+                                    ]
                                 }
                             ]
                         },
-                        "description_ongoing":{
-                            "Entries":[
+                        "description_ongoing": {
+                            "Entries": [
                                 {
-                                    "keepLooking":true,
-                                    "texts": ["com_sex_finger_caress_A_solo_description_ongoing_1", "com_sex_finger_caress_A_solo_description_ongoing_2", "com_sex_finger_caress_A_solo_description_ongoing_3"]
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_sex_finger_caress_A_solo_description_ongoing_1",
+                                        "com_sex_finger_caress_A_solo_description_ongoing_2",
+                                        "com_sex_finger_caress_A_solo_description_ongoing_3"
+                                    ]
                                 }
                             ]
                         },
-                        "description_after":{
-                            "Entries":[
+                        "description_after": {
+                            "Entries": [
                                 {
-                                    "keepLooking":true,
-                                    "conditions":[ { "validateChara":{"target":"doer", "statID":"climaxed", "operand":"eq", "value":"true" } } ],
-                                    "texts":[ "com_sex_finger_caress_A_solo_description_after_1", "com_sex_finger_caress_A_solo_description_after_2", "com_sex_finger_caress_A_solo_description_after_3" ]
+                                    "keepLooking": true,
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "target": "doer",
+                                                "statID": "climaxed",
+                                                "operand": "eq",
+                                                "value": "true"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_sex_finger_caress_A_solo_description_after_1",
+                                        "com_sex_finger_caress_A_solo_description_after_2",
+                                        "com_sex_finger_caress_A_solo_description_after_3"
+                                    ]
                                 }
                             ]
                         }
-                    },{
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":99,
-                                "receiverCount":0
+                    },
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 99,
+                                "receiverCount": 0
                             }
                         },
-                        "displayName":"com_sex_finger_caress_A_displayName_2",
-                        "description_remove":{
-                            "Entries":[
+                        "displayName": "com_sex_finger_caress_A_displayName_2",
+                        "description_remove": {
+                            "Entries": [
                                 {
-                                    "keepLooking":true,
-                                    "texts":[ "com_sex_finger_caress_A_solo_group_description_remove_1", "com_sex_finger_caress_A_solo_group_description_remove_2", "com_sex_finger_caress_A_solo_group_description_remove_3" ]
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_sex_finger_caress_A_solo_group_description_remove_1",
+                                        "com_sex_finger_caress_A_solo_group_description_remove_2",
+                                        "com_sex_finger_caress_A_solo_group_description_remove_3"
+                                    ]
                                 }
                             ]
                         },
                         "useBaseDescription": false,
-                        "description_begin":{
-                            "Entries":[
+                        "description_begin": {
+                            "Entries": [
                                 {
-                                    "keepLooking":true,
-                                    "texts": ["com_sex_finger_caress_A_solo_group_description_begin_1", "com_sex_finger_caress_A_solo_group_description_begin_2", "com_sex_finger_caress_A_solo_group_description_begin_3"]
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_sex_finger_caress_A_solo_group_description_begin_1",
+                                        "com_sex_finger_caress_A_solo_group_description_begin_2",
+                                        "com_sex_finger_caress_A_solo_group_description_begin_3"
+                                    ]
                                 }
                             ]
                         },
-                        "description_ongoing":{
-                            "Entries":[
+                        "description_ongoing": {
+                            "Entries": [
                                 {
-                                    "keepLooking":true,
-                                    "texts": ["com_sex_finger_caress_A_solo_group_description_ongoing_1", "com_sex_finger_caress_A_solo_group_description_ongoing_2", "com_sex_finger_caress_A_solo_group_description_ongoing_3"]
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_sex_finger_caress_A_solo_group_description_ongoing_1",
+                                        "com_sex_finger_caress_A_solo_group_description_ongoing_2",
+                                        "com_sex_finger_caress_A_solo_group_description_ongoing_3"
+                                    ]
                                 }
                             ]
                         },
-                        "description_after":{
-                            "Entries":[
+                        "description_after": {
+                            "Entries": [
                                 {
-                                    "keepLooking":true,
-                                    "conditions":[ { "validateChara":{"target":"doer", "statID":"climaxed", "operand":"eq", "value":"true" } } ],
-                                    "texts":[ "com_sex_finger_caress_A_solo_group_description_after_1", "com_sex_finger_caress_A_solo_group_description_after_2", "com_sex_finger_caress_A_solo_group_description_after_3" ]
+                                    "keepLooking": true,
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "target": "doer",
+                                                "statID": "climaxed",
+                                                "operand": "eq",
+                                                "value": "true"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_sex_finger_caress_A_solo_group_description_after_1",
+                                        "com_sex_finger_caress_A_solo_group_description_after_2",
+                                        "com_sex_finger_caress_A_solo_group_description_after_3"
+                                    ]
                                 }
                             ]
                         }
-                    },{
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":1,
-                                "receiverCount":1
-                            }
-                        },
-                        "displayName":"com_sex_finger_caress_A_displayName_3"
                     },
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":1,
-                                "receiverCount":99
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
                             }
                         },
-                        "displayName":"com_sex_finger_caress_A_displayName_4"
+                        "displayName": "com_sex_finger_caress_A_displayName_3"
                     },
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":99,
-                                "receiverCount":1
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 99
                             }
                         },
-                        "displayName":"com_sex_finger_caress_A_displayName_5"
+                        "displayName": "com_sex_finger_caress_A_displayName_4"
                     },
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":99,
-                                "receiverCount":99
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 99,
+                                "receiverCount": 1
                             }
                         },
-                        "displayName":"com_sex_finger_caress_A_displayName_6"
+                        "displayName": "com_sex_finger_caress_A_displayName_5"
+                    },
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 99,
+                                "receiverCount": 99
+                            }
+                        },
+                        "displayName": "com_sex_finger_caress_A_displayName_6"
                     }
                 ],
-                "description_ongoing":{
-                    "Entries":
-                    [
+                "description_ongoing": {
+                    "Entries": [
                         {
-                            "keepLooking":true,
-                            "texts": [ "com_sex_finger_caress_A_description_ongoing_1", "com_sex_finger_caress_A_description_ongoing_2", "com_sex_finger_caress_A_description_ongoing_3" ]
+                            "keepLooking": true,
+                            "texts": [
+                                "com_sex_finger_caress_A_description_ongoing_1",
+                                "com_sex_finger_caress_A_description_ongoing_2",
+                                "com_sex_finger_caress_A_description_ongoing_3"
+                            ]
                         }
                     ]
                 },
-                "description_remove":{
-                    "Entries":[
+                "description_remove": {
+                    "Entries": [
                         {
-                            "keepLooking":false,
-                            "conditions":[],
-                            "texts":["com_sex_finger_caress_A_description_remove_4", "com_sex_finger_caress_A_description_remove_5", "com_sex_finger_caress_A_description_remove_6"]
-                        },
-                        {
-                            "_comment":"",
-                            "keepLooking":true,
-                            "texts":[ "com_sex_finger_caress_A_description_remove_1", "com_sex_finger_caress_A_description_remove_2", "com_sex_finger_caress_A_description_remove_3" ]
+                            "_comment": "",
+                            "keepLooking": true,
+                            "texts": [
+                                "com_sex_finger_caress_A_description_remove_1",
+                                "com_sex_finger_caress_A_description_remove_2",
+                                "com_sex_finger_caress_A_description_remove_3",
+                                "com_sex_finger_caress_A_description_remove_4",
+                                "com_sex_finger_caress_A_description_remove_5",
+                                "com_sex_finger_caress_A_description_remove_6"
+                            ]
                         }
                     ]
                 },
-                "description_after":
-                {
-                    "Entries":[
+                "description_after": {
+                    "Entries": [
                         {
-                            "keepLooking":true,
-                            "conditions":[ { "validateChara":{"target":"receiver", "statID":"climaxed", "operand":"eq", "value":"true" } } ],
-                            "texts":[ "com_sex_finger_caress_A_description_after_1", "com_sex_finger_caress_A_description_after_2", "com_sex_finger_caress_A_description_after_3" ]
+                            "keepLooking": true,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "target": "receiver",
+                                        "statID": "climaxed",
+                                        "operand": "eq",
+                                        "value": "true"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_finger_caress_A_description_after_1",
+                                "com_sex_finger_caress_A_description_after_2",
+                                "com_sex_finger_caress_A_description_after_3"
+                            ]
                         }
                     ]
                 },
-                "description_begin":
-                {
-                    "Entries":[ 
+                "description_begin": {
+                    "Entries": [
                         {
-                            "keepLooking":false,
-                            "conditions":[{"validatePackage":{"existsMaster_NonActor":true}}],
-                            "texts":["com_sex_finger_caress_A_description_begin_4", "com_sex_finger_caress_A_description_begin_5", "com_sex_finger_caress_A_description_begin_6"]
+                            "keepLooking": false,
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_finger_caress_A_description_begin_4",
+                                "com_sex_finger_caress_A_description_begin_5",
+                                "com_sex_finger_caress_A_description_begin_6"
+                            ]
                         },
                         {
-                            "keepLooking":false,
-                            "conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}],
-                            "texts":["com_sex_finger_caress_A_description_begin_7", "com_sex_finger_caress_A_description_begin_8", "com_sex_finger_caress_A_description_begin_9"]
+                            "keepLooking": false,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_finger_caress_A_description_begin_7",
+                                "com_sex_finger_caress_A_description_begin_8",
+                                "com_sex_finger_caress_A_description_begin_9"
+                            ]
                         },
                         {
-                            "keepLooking":false,
-                            "conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}],
-                            "texts":["com_sex_finger_caress_A_description_begin_10", "com_sex_finger_caress_A_description_begin_11", "com_sex_finger_caress_A_description_begin_12"]
+                            "keepLooking": false,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_finger_caress_A_description_begin_10",
+                                "com_sex_finger_caress_A_description_begin_11",
+                                "com_sex_finger_caress_A_description_begin_12"
+                            ]
                         },
                         {
-                            "keepLooking":true,
-                            "texts": ["com_sex_finger_caress_A_description_begin_1", "com_sex_finger_caress_A_description_begin_2", "com_sex_finger_caress_A_description_begin_3"]
+                            "keepLooking": true,
+                            "texts": [
+                                "com_sex_finger_caress_A_description_begin_1",
+                                "com_sex_finger_caress_A_description_begin_2",
+                                "com_sex_finger_caress_A_description_begin_3"
+                            ]
                         }
                     ]
-                    
                 }
             }
         ]
     },
-    "Dictionary":
-    {
-        "Entries":
-        {
-            "zh-cn":
-            {
-                "com_sex_finger_caress_A":"%%tooltip_sex_com_alternating_tooltip%%",
-
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_sex_finger_caress_A": "%%tooltip_sex_com_alternating_tooltip%%",
                 "com_sex_finger_caress_A_displayName_1": "肛門自慰",
                 "com_sex_finger_caress_A_displayName_2": "一起肛門自慰",
                 "com_sex_finger_caress_A_displayName_3": "愛撫肛門",
                 "com_sex_finger_caress_A_displayName_4": "交替愛撫肛門",
                 "com_sex_finger_caress_A_displayName_5": "轮流愛撫肛門",
                 "com_sex_finger_caress_A_displayName_6": "同时愛撫肛門",
-
-                "com_sex_finger_caress_A_description_begin_1":"$doer.firstname$把手指按上$receiver.firstname$的肛门揉弄起来",
-                "com_sex_finger_caress_A_description_after_1":"$receiver.firstname$的肛门在高潮里一阵阵地收紧",
-                "com_sex_finger_caress_A_description_remove_1":"$doer.firstname$的手指从$receiver.firstname$的肛门上移开了",
-                "com_sex_finger_caress_A_description_ongoing_1":"$doer.firstname$还在揉弄$receiver.firstname$的肛门",
-
+                "com_sex_finger_caress_A_description_begin_1": "$doer.firstname$把手指按上$receiver.firstname$的肛门揉弄起来",
+                "com_sex_finger_caress_A_description_after_1": "$receiver.firstname$的肛门在高潮里一阵阵地收紧",
+                "com_sex_finger_caress_A_description_remove_1": "$doer.firstname$的手指从$receiver.firstname$的肛门上移开了",
+                "com_sex_finger_caress_A_description_ongoing_1": "$doer.firstname$还在揉弄$receiver.firstname$的肛门",
                 "com_sex_finger_caress_A_solo_description_begin_1": "$doer.firstname$把手指按在自己肛门上揉弄起来",
                 "com_sex_finger_caress_A_solo_description_ongoing_1": "$doer.firstname$还在揉弄自己的肛门",
                 "com_sex_finger_caress_A_solo_description_after_1": "$doer.firstname$的肛门在高潮里一阵阵地收紧",
@@ -274,42 +416,37 @@
                 "com_sex_finger_caress_A_description_remove_3": "$doer.firstname$松开了$receiver.firstname$的后穴",
                 "com_sex_finger_caress_A_solo_group_description_after_2": "$doer.firstname$的屁眼一阵阵地收缩着",
                 "com_sex_finger_caress_A_solo_group_description_after_3": "$doer.firstname$的后穴在高潮里颤动起来",
-                "com_sex_finger_caress_A_description_begin_4":"$doer.firstname$依言把手指按上了$receiver.firstname$的肛门",
-                "com_sex_finger_caress_A_description_begin_5":"$doer.firstname$照着吩咐把手按在$receiver.firstname$的屁眼上",
-                "com_sex_finger_caress_A_description_begin_6":"$doer.firstname$应着吩咐揉上$receiver.firstname$的后穴",
-                "com_sex_finger_caress_A_description_begin_7":"$doer.firstname$的手指按上$receiver.firstname$毫无反应的肛门",
-                "com_sex_finger_caress_A_description_begin_8":"$doer.firstname$对着昏睡中的$receiver.firstname$揉起屁眼",
-                "com_sex_finger_caress_A_description_begin_9":"$doer.firstname$把手按上$receiver.firstname$昏睡中的后穴揉弄",
-                "com_sex_finger_caress_A_description_begin_10":"$doer.firstname$在停住的时间里揉弄$receiver.firstname$的肛门",
-                "com_sex_finger_caress_A_description_begin_11":"$doer.firstname$在时间停住时按上$receiver.firstname$的屁眼",
-                "com_sex_finger_caress_A_description_begin_12":"$doer.firstname$对着定格不动的$receiver.firstname$揉起后穴",
-                "com_sex_finger_caress_A_description_remove_4":"$receiver.firstname$的肛门上不再有手指按压",
-                "com_sex_finger_caress_A_description_remove_5":"$receiver.firstname$的屁眼从$doer.firstname$的手下露了出来",
-                "com_sex_finger_caress_A_description_remove_6":"$doer.firstname$的手指从$receiver.firstname$的后穴上离开了",
-                "com_sex_finger_caress_A_solo_description_remove_1":"$doer.firstname$的手指从自己的肛门上移开了",
-                "com_sex_finger_caress_A_solo_description_remove_2":"$doer.firstname$把手从自己的屁眼上收了回来",
-                "com_sex_finger_caress_A_solo_description_remove_3":"$doer.firstname$松开了自己的后穴",
-                "com_sex_finger_caress_A_solo_group_description_remove_1":"$doer.firstname$的两只手从自己的肛门上移开了",
-                "com_sex_finger_caress_A_solo_group_description_remove_2":"$doer.firstname$把手从自己的屁眼收了回来",
-                "com_sex_finger_caress_A_solo_group_description_remove_3":"$doer.firstname$的指尖离开了各自的肛门"
-
+                "com_sex_finger_caress_A_description_begin_4": "$doer.firstname$依言把手指按上了$receiver.firstname$的肛门",
+                "com_sex_finger_caress_A_description_begin_5": "$doer.firstname$照着吩咐把手按在$receiver.firstname$的屁眼上",
+                "com_sex_finger_caress_A_description_begin_6": "$doer.firstname$应着吩咐揉上$receiver.firstname$的后穴",
+                "com_sex_finger_caress_A_description_begin_7": "$doer.firstname$的手指按上$receiver.firstname$毫无反应的肛门",
+                "com_sex_finger_caress_A_description_begin_8": "$doer.firstname$对着昏睡中的$receiver.firstname$揉起屁眼",
+                "com_sex_finger_caress_A_description_begin_9": "$doer.firstname$把手按上$receiver.firstname$昏睡中的后穴揉弄",
+                "com_sex_finger_caress_A_description_begin_10": "$doer.firstname$在停住的时间里揉弄$receiver.firstname$的肛门",
+                "com_sex_finger_caress_A_description_begin_11": "$doer.firstname$在时间停住时按上$receiver.firstname$的屁眼",
+                "com_sex_finger_caress_A_description_begin_12": "$doer.firstname$对着定格不动的$receiver.firstname$揉起后穴",
+                "com_sex_finger_caress_A_description_remove_4": "$receiver.firstname$的肛门上不再有手指按压",
+                "com_sex_finger_caress_A_description_remove_5": "$receiver.firstname$的屁眼从$doer.firstname$的手下露了出来",
+                "com_sex_finger_caress_A_description_remove_6": "$doer.firstname$的手指从$receiver.firstname$的后穴上离开了",
+                "com_sex_finger_caress_A_solo_description_remove_1": "$doer.firstname$的手指从自己的肛门上移开了",
+                "com_sex_finger_caress_A_solo_description_remove_2": "$doer.firstname$把手从自己的屁眼上收了回来",
+                "com_sex_finger_caress_A_solo_description_remove_3": "$doer.firstname$松开了自己的后穴",
+                "com_sex_finger_caress_A_solo_group_description_remove_1": "$doer.firstname$的两只手从自己的肛门上移开了",
+                "com_sex_finger_caress_A_solo_group_description_remove_2": "$doer.firstname$把手从自己的屁眼收了回来",
+                "com_sex_finger_caress_A_solo_group_description_remove_3": "$doer.firstname$的指尖离开了各自的肛门"
             },
-            "en-us":
-            {
-                "com_sex_finger_caress_A":"%%tooltip_sex_com_alternating_tooltip%%",
-
+            "en-us": {
+                "com_sex_finger_caress_A": "%%tooltip_sex_com_alternating_tooltip%%",
                 "com_sex_finger_caress_A_displayName_1": "Anal Masturbation",
                 "com_sex_finger_caress_A_displayName_2": "Alt. Anal Masturbation",
                 "com_sex_finger_caress_A_displayName_3": "Anal Caress",
                 "com_sex_finger_caress_A_displayName_4": "Alt. Anal Caress",
                 "com_sex_finger_caress_A_displayName_5": "Alt. Anal Caress",
                 "com_sex_finger_caress_A_displayName_6": "Alt. Anal Caress",
-
-                "com_sex_finger_caress_A_description_begin_1":"$doer.firstname$ places hands on $receiver.firstname$'s butt and starts rubbing",
-                "com_sex_finger_caress_A_description_after_1":"$receiver.firstname$'s buttocks tremble endlessly in orgasm",
-                "com_sex_finger_caress_A_description_remove_1":"$doer.firstname$ removes hands from $receiver.firstname$'s butt",
-                "com_sex_finger_caress_A_description_ongoing_1":"$doer.firstname$ is caressing $receiver.firstname$'s butt",
-
+                "com_sex_finger_caress_A_description_begin_1": "$doer.firstname$ places hands on $receiver.firstname$'s butt and starts rubbing",
+                "com_sex_finger_caress_A_description_after_1": "$receiver.firstname$'s buttocks tremble endlessly in orgasm",
+                "com_sex_finger_caress_A_description_remove_1": "$doer.firstname$ removes hands from $receiver.firstname$'s butt",
+                "com_sex_finger_caress_A_description_ongoing_1": "$doer.firstname$ is caressing $receiver.firstname$'s butt",
                 "com_sex_finger_caress_A_solo_description_begin_1": "$doer.firstname$'s hands reach for their own butt and start rubbing",
                 "com_sex_finger_caress_A_solo_description_ongoing_1": "$doer.firstname$ is caressing their own butt",
                 "com_sex_finger_caress_A_solo_description_after_1": "$doer.firstname$'s buttocks tremble endlessly in orgasm",

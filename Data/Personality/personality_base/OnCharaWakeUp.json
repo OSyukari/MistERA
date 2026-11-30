@@ -1,0 +1,459 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "OnCharaWakeUp_SoloRested",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_SoloRested_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "OnCharaWakeUp_SoloTired",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "selfReq": {
+                                    "requireConscious": false,
+                                    "requireAction": false,
+                                    "requireStatusValue": [
+                                        {
+                                            "statusID": "chara_status_sleep_deprived",
+                                            "checkExistOnly": true
+                                        }
+                                    ]
+                                }
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_SoloTired_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "OnCharaWakeUp_WakeTogetherGreeting",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "selfReq": {
+                                    "requireConscious": false,
+                                    "requireAction": false,
+                                    "requireStatusValue": [
+                                        {
+                                            "statusID": "chara_status_sleep_deprived",
+                                            "checkExistOnly": true
+                                        }
+                                    ]
+                                }
+                            },
+                            "variants": [
+                                {
+                                    "hideWhenNotFocused": false,
+                                    "displayType": "AlwaysDisplay",
+                                    "requirement": {
+                                        "requireSelfAction": false,
+                                        "requireTargetAction": false,
+                                        "requireEPSuccess": false,
+                                        "requireRelationshipTypes": [
+                                            "relationship_marriage"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_OnCharaWakeUp_WakeTogetherGreeting_1"
+                                    ]
+                                },
+                                {
+                                    "hideWhenNotFocused": false,
+                                    "displayType": "AlwaysDisplay",
+                                    "requirement": {
+                                        "requireSelfAction": false,
+                                        "requireTargetAction": false,
+                                        "requireEPSuccess": false,
+                                        "requireRelationshipTypes": [
+                                            "relationship_couple"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_OnCharaWakeUp_WakeTogetherGreeting_2"
+                                    ]
+                                },
+                                {
+                                    "hideWhenNotFocused": false,
+                                    "displayType": "AlwaysDisplay",
+                                    "requirement": {
+                                        "requireSelfAction": false,
+                                        "requireTargetAction": false,
+                                        "requireEPSuccess": false,
+                                        "requireRelationshipTypes": [
+                                            "relationship_fwb"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_OnCharaWakeUp_WakeTogetherGreeting_3"
+                                    ]
+                                },
+                                {
+                                    "hideWhenNotFocused": false,
+                                    "displayType": "AlwaysDisplay",
+                                    "requirement": {
+                                        "requireSelfAction": false,
+                                        "requireTargetAction": false,
+                                        "requireEPSuccess": false
+                                    },
+                                    "responses": [
+                                        "pb_OnCharaWakeUp_WakeTogetherGreeting_4"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_WakeTogetherGreeting_5"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_WakeTogetherGreeting_6"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_WakeTogetherGreeting_7"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_WakeTogetherGreeting_8"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "OnCharaWakeUp_BesideSleepingPartner",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_BesideSleepingPartner_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_BesideSleepingPartner_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_BesideSleepingPartner_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_BesideSleepingPartner_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "OnCharaWakeUp_RoomGreeting",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_RoomGreeting_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_RoomGreeting_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_RoomGreeting_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_RoomGreeting_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "ID": "OnCharaWakeUp_RoomReply",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_marriage"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_RoomReply_1"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_RoomReply_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_RoomReply_3"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_RoomReply_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "OnCharaWakeUp_SharedRoomGreeting",
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "responses": [
+                                "pb_OnCharaWakeUp_SharedRoomGreeting_1"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_OnCharaWakeUp_SoloRested_1": "(unimplemented)",
+                "pb_OnCharaWakeUp_SoloTired_1": "(unimplemented)",
+                "pb_OnCharaWakeUp_WakeTogetherGreeting_1": "(unimplemented)",
+                "pb_OnCharaWakeUp_WakeTogetherGreeting_2": "(unimplemented)",
+                "pb_OnCharaWakeUp_WakeTogetherGreeting_3": "(unimplemented)",
+                "pb_OnCharaWakeUp_WakeTogetherGreeting_4": "(unimplemented)",
+                "pb_OnCharaWakeUp_WakeTogetherGreeting_5": "(unimplemented)",
+                "pb_OnCharaWakeUp_WakeTogetherGreeting_6": "(unimplemented)",
+                "pb_OnCharaWakeUp_WakeTogetherGreeting_7": "(unimplemented)",
+                "pb_OnCharaWakeUp_WakeTogetherGreeting_8": "(unimplemented)",
+                "pb_OnCharaWakeUp_BesideSleepingPartner_1": "(unimplemented)",
+                "pb_OnCharaWakeUp_BesideSleepingPartner_2": "(unimplemented)",
+                "pb_OnCharaWakeUp_BesideSleepingPartner_3": "(unimplemented)",
+                "pb_OnCharaWakeUp_BesideSleepingPartner_4": "(unimplemented)",
+                "pb_OnCharaWakeUp_RoomGreeting_1": "(unimplemented)",
+                "pb_OnCharaWakeUp_RoomGreeting_2": "(unimplemented)",
+                "pb_OnCharaWakeUp_RoomGreeting_3": "(unimplemented)",
+                "pb_OnCharaWakeUp_RoomGreeting_4": "(unimplemented)",
+                "pb_OnCharaWakeUp_RoomReply_1": "(unimplemented)",
+                "pb_OnCharaWakeUp_RoomReply_2": "(unimplemented)",
+                "pb_OnCharaWakeUp_RoomReply_3": "(unimplemented)",
+                "pb_OnCharaWakeUp_RoomReply_4": "(unimplemented)",
+                "pb_OnCharaWakeUp_SharedRoomGreeting_1": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

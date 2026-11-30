@@ -1,0 +1,1299 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_P_balls_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty",
+                                "silence",
+                                "idle"
+                            ],
+                            "_comment": "时停中",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Climax_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "_comment": "睡眠中",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Climax_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "unconscious"
+                            ],
+                            "_comment": "昏迷（非睡眠）",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Climax_3"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 被舔睾丸 高潮",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Climax_4"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "climax"
+                                    ],
+                                    "_comment": "2.4.1 攻方 舔睾丸 高潮 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Climax_6"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "blowjob",
+                                "balls",
+                                "climax"
+                            ],
+                            "_comment": "2.4.2 攻方 舔睾丸 高潮 无允许 口上文",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Climax_5"
+                            ],
+                            "requirement": {
+                                "requireTargetAction": false
+                            }
+                        }
+                    ],
+                    "template": "commandClimax"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_P_balls_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "blowjob",
+                                "balls",
+                                "doll",
+                                "empty",
+                                "silence",
+                                "idle"
+                            ],
+                            "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Begin_1"
+                            ],
+                            "variants": [
+                                {
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "_comment": "初体验 开始舔睾丸 时停中",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Begin_2"
+                                    ],
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "blowjob",
+                                "balls",
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Begin_3"
+                            ],
+                            "variants": [
+                                {
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "初体验 开始舔睾丸 睡眠中",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Begin_4"
+                                    ],
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Begin_5"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Begin_7"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_partner_M"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "blowjob",
+                                        "balls",
+                                        "surprised"
+                                    ],
+                                    "_comment": "对方初体验 开始舔睾丸（被侍奉的一方）",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Begin_8"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Begin_6"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "2.2.2 开始舔睾丸 未允许 敌意 口上文",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Begin_9"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "closed_eyes",
+                                        "blush",
+                                        "affectionate"
+                                    ],
+                                    "_comment": "2.1.1 开始舔睾丸 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Begin_10"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "blush"
+                                    ],
+                                    "_comment": "2.2.1 开始舔睾丸 未允许 好意 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Begin_11"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "blowjob",
+                                                "balls",
+                                                "blush",
+                                                "shy",
+                                                "love"
+                                            ],
+                                            "_comment": "初体验 玩家专用 开始舔睾丸 有允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_Begin_13"
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_Begin_14"
+                                                    ],
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "blowjob",
+                                                        "balls",
+                                                        "blush",
+                                                        "shy",
+                                                        "love"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 开始舔睾丸 有允许"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "blowjob",
+                                                "balls",
+                                                "blush",
+                                                "shy"
+                                            ],
+                                            "_comment": "初体验 开始舔睾丸 有允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_Begin_15"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "blowjob",
+                                                "balls",
+                                                "blush",
+                                                "shy",
+                                                "trembling"
+                                            ],
+                                            "_comment": "初体验 开始舔睾丸 未允许 好意",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_Begin_16"
+                                            ]
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "fear",
+                                        "trembling",
+                                        "tearful"
+                                    ],
+                                    "_comment": "初体验 开始舔睾丸 未允许 敌意",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Begin_12"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "blowjob",
+                                "balls",
+                                "fear",
+                                "trembling",
+                                "tearful",
+                                "pain"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct",
+                    "templateExtras": [
+                        "firstexpM",
+                        "firstexpPartnerM"
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_P_balls",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "blowjob",
+                                "balls",
+                                "doll",
+                                "empty",
+                                "silence",
+                                "idle"
+                            ],
+                            "_comment": "2.3.1 时停中 舔睾丸 口上文",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "_comment": "初体验 时停中 舔睾丸",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "blowjob",
+                                "balls",
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "_comment": "2.3.2 睡眠中 舔睾丸 口上文",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "初体验 睡眠中 舔睾丸",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_4"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_5"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_8"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_partner_M"
+                                                ]
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "blowjob",
+                                                "balls",
+                                                "surprised"
+                                            ],
+                                            "_comment": "对方初体验 舔睾丸（被侍奉的一方）",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_9"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_7"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_11"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_10"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_12"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_partner_M"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "blowjob",
+                                        "balls",
+                                        "surprised"
+                                    ],
+                                    "_comment": "对方初体验 舔睾丸（被侍奉的一方）",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_13"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_6"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 com_sex_oral_P_balls 结果",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_14"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_player only version": {
+                                        "requirement": {
+                                            "targetBaseID": "PLAYER"
+                                        }
+                                    },
+                                    "_strong com variant": {
+                                        "requireCOMStrongVariant": true
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER",
+                                                "selfTags": [
+                                                    "justWokenUp"
+                                                ]
+                                            },
+                                            "_comment1": "玩家专用 刚睡醒时的 舔睾丸口上文",
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "blowjob",
+                                                        "balls",
+                                                        "sleep",
+                                                        "smile",
+                                                        "blush",
+                                                        "lazy"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 舔睾丸 有允许 口上文",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_17"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requireSelfAttitudeGTE": "Like"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "blowjob",
+                                                        "balls",
+                                                        "sleep",
+                                                        "smile",
+                                                        "blush",
+                                                        "lazy"
+                                                    ],
+                                                    "_comment": "2.2.7 玩家专用的 刚睡醒时的 舔睾丸 无允许 好意 口上文",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_18"
+                                                    ]
+                                                }
+                                            ],
+                                            "_comment": "2.2.8 玩家专用 刚睡醒时的 舔睾丸 无允许 敌意 口上文",
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "blowjob",
+                                                "balls",
+                                                "scared",
+                                                "submissive"
+                                            ],
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_16"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "blowjob",
+                                                "balls",
+                                                "love",
+                                                "happy",
+                                                "relaxed"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 舔睾丸 结果正面 有允许 口上文",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_19"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_M"
+                                                ]
+                                            },
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "targetBaseID": "PLAYER"
+                                                    },
+                                                    "variants": [
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": true
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "sex",
+                                                                "doer",
+                                                                "blowjob",
+                                                                "balls",
+                                                                "blush",
+                                                                "shy",
+                                                                "love"
+                                                            ],
+                                                            "_comment": "初体验 玩家专用 舔睾丸 有允许",
+                                                            "responses": [
+                                                                "pb_com_sex_oral_P_balls_22"
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "_comment": "玩家专用（无允许兜底）",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_21"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "blowjob",
+                                                        "balls",
+                                                        "blush",
+                                                        "shy"
+                                                    ],
+                                                    "_comment": "初体验 舔睾丸 有允许（还不熟练）",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_23"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requireSelfAttitudeGTE": "Like"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "blowjob",
+                                                        "balls",
+                                                        "blush",
+                                                        "shy",
+                                                        "trembling"
+                                                    ],
+                                                    "_comment": "初体验 舔睾丸 未允许 好意（还不熟练）",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_24"
+                                                    ]
+                                                }
+                                            ],
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "blowjob",
+                                                "balls",
+                                                "fear",
+                                                "trembling",
+                                                "tearful"
+                                            ],
+                                            "_comment": "初体验 舔睾丸 未允许 敌意",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_20"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "2.2.5 ($self$) 舔睾丸 结果正面 未允许 口上文",
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "blush",
+                                        "shy",
+                                        "surprised",
+                                        "happy",
+                                        "aroused"
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_15"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "_comment": "2.2.6 ($self$) 舔睾丸 结果负面 未允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_25"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "angry",
+                                        "cry",
+                                        "glare",
+                                        "disgust",
+                                        "pouting",
+                                        "sad",
+                                        "troubled",
+                                        "silence"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "blowjob",
+                                                "balls",
+                                                "pain",
+                                                "bored",
+                                                "doubt",
+                                                "disappointed"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 舔睾丸 结果负面 有允许 口上文",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_26"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_M"
+                                                ]
+                                            },
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "targetBaseID": "PLAYER"
+                                                    },
+                                                    "variants": [
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": true
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "sex",
+                                                                "doer",
+                                                                "blowjob",
+                                                                "balls",
+                                                                "blush",
+                                                                "shy",
+                                                                "love"
+                                                            ],
+                                                            "_comment": "初体验 玩家专用 舔睾丸 有允许",
+                                                            "responses": [
+                                                                "pb_com_sex_oral_P_balls_29"
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "_comment": "玩家专用（无允许兜底）",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_28"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "blowjob",
+                                                        "balls",
+                                                        "blush",
+                                                        "shy"
+                                                    ],
+                                                    "_comment": "初体验 舔睾丸 有允许（还不熟练）",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_30"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requireSelfAttitudeGTE": "Like"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "blowjob",
+                                                        "balls",
+                                                        "blush",
+                                                        "shy",
+                                                        "trembling"
+                                                    ],
+                                                    "_comment": "初体验 舔睾丸 未允许 好意（还不熟练）",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_P_balls_31"
+                                                    ]
+                                                }
+                                            ],
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "blowjob",
+                                                "balls",
+                                                "fear",
+                                                "trembling",
+                                                "tearful"
+                                            ],
+                                            "_comment": "初体验 舔睾丸 未允许 敌意",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_27"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER",
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment1": "玩家专用 刚睡醒时的 舔睾丸口上文",
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "blowjob",
+                                                "balls",
+                                                "sleep",
+                                                "smile",
+                                                "blush",
+                                                "lazy"
+                                            ],
+                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 舔睾丸 有允许 口上文",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_33"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "blowjob",
+                                                "balls",
+                                                "sleep",
+                                                "smile",
+                                                "blush",
+                                                "lazy"
+                                            ],
+                                            "_comment": "2.2.7 玩家专用的 刚睡醒时的 舔睾丸 无允许 好意 口上文",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_34"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "2.2.8 玩家专用 刚睡醒时的 舔睾丸 无允许 敌意 口上文",
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "balls",
+                                        "scared",
+                                        "submissive"
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_32"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "template": "commandResult",
+                    "templateExtras": [
+                        "firstexpPartnerM",
+                        "firstexpM"
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_P_balls_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "disgust",
+                                "serious"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ],
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sorry",
+                                        "disgusted",
+                                        "disappointed",
+                                        "surprised",
+                                        "scared",
+                                        "angry",
+                                        "confused"
+                                    ],
+                                    "useActiveTags": false,
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true,
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sorry",
+                                                "disgusted",
+                                                "disappointed",
+                                                "surprised",
+                                                "scared",
+                                                "angry",
+                                                "confused"
+                                            ],
+                                            "useActiveTags": false,
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 舔睾丸 口上文 有允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_P_balls_Refuse_4"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 舔睾丸 口上文 无允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Refuse_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true,
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "sigh",
+                                        "smile",
+                                        "surprised",
+                                        "troubled",
+                                        "shy",
+                                        "tired"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.1.2 指令失败拒绝 舔睾丸 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Refuse_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "sigh",
+                                        "smile",
+                                        "surprised",
+                                        "troubled",
+                                        "shy"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.2.3 指令失败拒绝 舔睾丸 无允许 善意 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Refuse_6"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Refuse_7"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_P_balls_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_balls_Ongoing_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Ongoing_1"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireSelfAction": false
+                            },
+                            "_comment": "施方 com_sex_oral_P_balls 进行中",
+                            "responses": [
+                                "pb_com_sex_oral_P_balls_Ongoing_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_sex_oral_P_balls_Climax_1": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Climax_2": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Climax_3": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Climax_4": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Climax_5": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Climax_6": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_1": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_2": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_3": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_4": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_5": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_6": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_7": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_8": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_9": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_10": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_11": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_12": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_13": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_14": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_15": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Begin_16": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_1": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_2": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_3": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_4": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_5": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_6": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_7": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_8": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_9": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_10": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_11": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_12": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_13": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_14": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_15": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_16": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_17": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_18": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_19": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_20": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_21": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_22": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_23": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_24": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_25": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_26": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_27": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_28": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_29": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_30": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_31": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_32": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_33": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_34": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Refuse_1": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Refuse_2": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Refuse_3": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Refuse_4": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Refuse_5": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Refuse_6": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Refuse_7": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Ongoing_1": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Ongoing_2": "(unimplemented)",
+                "pb_com_sex_oral_P_balls_Ongoing_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

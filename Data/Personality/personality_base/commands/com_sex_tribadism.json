@@ -1,0 +1,452 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_tribadism_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "受方 com_sex_tribadism 高潮",
+                            "responses": [
+                                "pb_com_sex_tribadism_Climax_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "施方兜底（受方无法行动时也成立）",
+                            "responses": [
+                                "pb_com_sex_tribadism_Climax_2"
+                            ]
+                        }
+                    ],
+                    "template": "commandClimax"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_tribadism_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "开始 时停中",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_Begin_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "开始 睡眠中",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_Begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "开始 昏迷（非睡眠）",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_Begin_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "开始 被束缚",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_Begin_5"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 开始 com_sex_tribadism",
+                            "responses": [
+                                "pb_com_sex_tribadism_Begin_4"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 开始 com_sex_tribadism",
+                            "responses": [
+                                "pb_com_sex_tribadism_Begin_6"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_tribadism",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "时停中 受方",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "睡眠中 受方",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "昏迷（非睡眠） 受方",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "刚睡醒 受方",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "_comment": "受方（被束缚） 判定成功",
+                                            "responses": [
+                                                "pb_com_sex_tribadism_7"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "受方 结果正面",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_6"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "_comment": "受方（被束缚） 判定失败",
+                                            "responses": [
+                                                "pb_com_sex_tribadism_9"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "受方 结果负面",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_8"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 com_sex_tribadism 结果",
+                            "responses": [
+                                "pb_com_sex_tribadism_4"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 com_sex_tribadism 结果",
+                            "responses": [
+                                "pb_com_sex_tribadism_10"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 com_sex_tribadism 结果正面",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_11"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_tribadism_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "受方 → 玩家 ｜ 进行中",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_Ongoing_2"
+                                    ]
+                                }
+                            ],
+                            "_comment": "受方 com_sex_tribadism 进行中",
+                            "responses": [
+                                "pb_com_sex_tribadism_Ongoing_1"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 com_sex_tribadism 进行中",
+                            "responses": [
+                                "pb_com_sex_tribadism_Ongoing_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_tribadism_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_sex_tribadism_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "_comment": "受方拒绝 com_sex_tribadism",
+                            "variants": [
+                                {
+                                    "useActiveTags": false,
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ],
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "刚睡醒拒绝",
+                                    "responses": [
+                                        "pb_com_sex_tribadism_Refuse_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_tribadism_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_sex_tribadism_Refuse_4"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_sex_tribadism_Climax_1": "(unimplemented)",
+                "pb_com_sex_tribadism_Climax_2": "(unimplemented)",
+                "pb_com_sex_tribadism_Begin_1": "(unimplemented)",
+                "pb_com_sex_tribadism_Begin_2": "(unimplemented)",
+                "pb_com_sex_tribadism_Begin_3": "(unimplemented)",
+                "pb_com_sex_tribadism_Begin_4": "(unimplemented)",
+                "pb_com_sex_tribadism_Begin_5": "(unimplemented)",
+                "pb_com_sex_tribadism_Begin_6": "(unimplemented)",
+                "pb_com_sex_tribadism_1": "(unimplemented)",
+                "pb_com_sex_tribadism_2": "(unimplemented)",
+                "pb_com_sex_tribadism_3": "(unimplemented)",
+                "pb_com_sex_tribadism_4": "(unimplemented)",
+                "pb_com_sex_tribadism_5": "(unimplemented)",
+                "pb_com_sex_tribadism_6": "(unimplemented)",
+                "pb_com_sex_tribadism_7": "(unimplemented)",
+                "pb_com_sex_tribadism_8": "(unimplemented)",
+                "pb_com_sex_tribadism_9": "(unimplemented)",
+                "pb_com_sex_tribadism_10": "(unimplemented)",
+                "pb_com_sex_tribadism_11": "(unimplemented)",
+                "pb_com_sex_tribadism_Ongoing_1": "(unimplemented)",
+                "pb_com_sex_tribadism_Ongoing_2": "(unimplemented)",
+                "pb_com_sex_tribadism_Ongoing_3": "(unimplemented)",
+                "pb_com_sex_tribadism_Refuse_1": "(unimplemented)",
+                "pb_com_sex_tribadism_Refuse_2": "(unimplemented)",
+                "pb_com_sex_tribadism_Refuse_3": "(unimplemented)",
+                "pb_com_sex_tribadism_Refuse_4": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

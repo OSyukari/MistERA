@@ -1,0 +1,1205 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_V_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty",
+                                "silence",
+                                "idle"
+                            ],
+                            "_comment": "时停中",
+                            "responses": [
+                                "pb_com_sex_oral_V_Climax_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "_comment": "睡眠中",
+                            "responses": [
+                                "pb_com_sex_oral_V_Climax_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "unconscious"
+                            ],
+                            "_comment": "昏迷（非睡眠）",
+                            "responses": [
+                                "pb_com_sex_oral_V_Climax_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "攻方 舔阴 高潮",
+                            "responses": [
+                                "pb_com_sex_oral_V_Climax_4"
+                            ],
+                            "requirement": {
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "cunnilingus",
+                                        "climax"
+                                    ],
+                                    "_comment": "2.4.1 受方 被舔阴 高潮 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Climax_6"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "cunnilingus",
+                                "climax"
+                            ],
+                            "_comment": "2.4.2 受方 被舔阴 高潮 无允许 口上文",
+                            "responses": [
+                                "pb_com_sex_oral_V_Climax_5"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        }
+                    ],
+                    "template": "commandClimax"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_V_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "cunnilingus",
+                                "doll",
+                                "empty",
+                                "silence",
+                                "idle"
+                            ],
+                            "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
+                            "responses": [
+                                "pb_com_sex_oral_V_Begin_1"
+                            ],
+                            "variants": [
+                                {
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cunnilingus",
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "_comment": "初体验 开始舔阴 时停中",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Begin_2"
+                                    ],
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "cunnilingus",
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
+                            "responses": [
+                                "pb_com_sex_oral_V_Begin_3"
+                            ],
+                            "variants": [
+                                {
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cunnilingus",
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "初体验 开始舔阴 睡眠中",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Begin_4"
+                                    ],
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Begin_5"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Begin_7"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "cunnilingus",
+                                        "closed_eyes",
+                                        "blush",
+                                        "affectionate"
+                                    ],
+                                    "_comment": "2.1.1 开始被舔阴 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Begin_8"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "cunnilingus",
+                                        "blush"
+                                    ],
+                                    "_comment": "2.2.1 开始被舔阴 未允许 好意 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Begin_9"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_partner_M"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "cunnilingus",
+                                        "surprised"
+                                    ],
+                                    "_comment": "对方初体验 开始舔阴（被侍奉的一方）",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Begin_10"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_V_Begin_6"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 开始 com_sex_oral_V",
+                            "responses": [
+                                "pb_com_sex_oral_V_Begin_11"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cunnilingus",
+                                                "blush",
+                                                "shy",
+                                                "love"
+                                            ],
+                                            "_comment": "初体验 玩家专用 开始舔阴 有允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_Begin_13"
+                                            ],
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "responses": [
+                                                        "pb_com_sex_oral_V_Begin_14"
+                                                    ],
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cunnilingus",
+                                                        "blush",
+                                                        "shy",
+                                                        "love"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 开始舔阴 有允许"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cunnilingus",
+                                                "blush",
+                                                "shy"
+                                            ],
+                                            "_comment": "初体验 开始舔阴 有允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_Begin_15"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cunnilingus",
+                                                "blush",
+                                                "shy",
+                                                "trembling"
+                                            ],
+                                            "_comment": "初体验 开始舔阴 未允许 好意",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_Begin_16"
+                                            ]
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cunnilingus",
+                                        "fear",
+                                        "trembling",
+                                        "tearful"
+                                    ],
+                                    "_comment": "初体验 开始舔阴 未允许 敌意",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Begin_12"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "template": "commandAct",
+                    "templateExtras": [
+                        "firstexpM",
+                        "firstexpPartnerM"
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_V",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "cunnilingus",
+                                "doll",
+                                "empty",
+                                "silence",
+                                "idle"
+                            ],
+                            "_comment": "2.3.1 时停中 被舔阴 口上文",
+                            "responses": [
+                                "pb_com_sex_oral_V_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cunnilingus",
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "_comment": "初体验 时停中 舔阴",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "cunnilingus",
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "_comment": "2.3.2 睡眠中 被舔阴 口上文",
+                            "responses": [
+                                "pb_com_sex_oral_V_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cunnilingus",
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "初体验 睡眠中 舔阴",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_4"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_5"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "responses": [
+                                                "pb_com_sex_oral_V_8"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER",
+                                                "selfTags": [
+                                                    "justWokenUp"
+                                                ]
+                                            },
+                                            "_comment1": "玩家专用 刚睡醒时的 舔阴口上文",
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "receiver",
+                                                        "cunnilingus",
+                                                        "sleep",
+                                                        "smile",
+                                                        "blush",
+                                                        "lazy"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 被舔阴 有允许 口上文",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_V_10"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requireSelfAttitudeGTE": "Like"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "receiver",
+                                                        "cunnilingus",
+                                                        "sleep",
+                                                        "smile",
+                                                        "blush",
+                                                        "lazy"
+                                                    ],
+                                                    "_comment": "2.2.7 玩家专用的 刚睡醒时的 被舔阴 无允许 好意 口上文",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_V_11"
+                                                    ]
+                                                }
+                                            ],
+                                            "_comment": "2.2.8 玩家专用 刚睡醒时的 被舔阴 无允许 敌意 口上文",
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "cunnilingus",
+                                                "scared",
+                                                "submissive"
+                                            ],
+                                            "responses": [
+                                                "pb_com_sex_oral_V_9"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "cunnilingus",
+                                                "love",
+                                                "happy",
+                                                "relaxed"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被舔阴 结果正面 有允许 口上文",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_12"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_partner_M"
+                                                ]
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "cunnilingus",
+                                                "surprised"
+                                            ],
+                                            "_comment": "对方初体验 舔阴（被侍奉的一方）",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_13"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_oral_V_7"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "responses": [
+                                                "pb_com_sex_oral_V_15"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "cunnilingus",
+                                                "pain",
+                                                "bored",
+                                                "doubt",
+                                                "disappointed"
+                                            ],
+                                            "_comment": "2.1.4 ($self$) 被舔阴 结果负面 有允许 口上文",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_16"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_partner_M"
+                                                ]
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "cunnilingus",
+                                                "surprised"
+                                            ],
+                                            "_comment": "对方初体验 舔阴（被侍奉的一方）",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_17"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_oral_V_14"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER",
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment1": "玩家专用 刚睡醒时的 舔阴口上文",
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "cunnilingus",
+                                                "sleep",
+                                                "smile",
+                                                "blush",
+                                                "lazy"
+                                            ],
+                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 被舔阴 有允许 口上文",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_19"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "cunnilingus",
+                                                "sleep",
+                                                "smile",
+                                                "blush",
+                                                "lazy"
+                                            ],
+                                            "_comment": "2.2.7 玩家专用的 刚睡醒时的 被舔阴 无允许 好意 口上文",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_20"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "2.2.8 玩家专用 刚睡醒时的 被舔阴 无允许 敌意 口上文",
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "cunnilingus",
+                                        "scared",
+                                        "submissive"
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_oral_V_18"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_21"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_V_6"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 com_sex_oral_V 结果",
+                            "responses": [
+                                "pb_com_sex_oral_V_22"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 com_sex_oral_V 结果正面",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_23"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_M"
+                                                ]
+                                            },
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "targetBaseID": "PLAYER"
+                                                    },
+                                                    "variants": [
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": true
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "sex",
+                                                                "doer",
+                                                                "cunnilingus",
+                                                                "blush",
+                                                                "shy",
+                                                                "love"
+                                                            ],
+                                                            "_comment": "初体验 玩家专用 舔阴 有允许",
+                                                            "responses": [
+                                                                "pb_com_sex_oral_V_26"
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "_comment": "玩家专用（无允许兜底）",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_V_25"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cunnilingus",
+                                                        "blush",
+                                                        "shy"
+                                                    ],
+                                                    "_comment": "初体验 舔阴 有允许（还不熟练）",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_V_27"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requireSelfAttitudeGTE": "Like"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cunnilingus",
+                                                        "blush",
+                                                        "shy",
+                                                        "trembling"
+                                                    ],
+                                                    "_comment": "初体验 舔阴 未允许 好意（还不熟练）",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_V_28"
+                                                    ]
+                                                }
+                                            ],
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cunnilingus",
+                                                "fear",
+                                                "trembling",
+                                                "tearful"
+                                            ],
+                                            "_comment": "初体验 舔阴 未允许 敌意",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_24"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_M"
+                                        ]
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER"
+                                            },
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cunnilingus",
+                                                        "blush",
+                                                        "shy",
+                                                        "love"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 舔阴 有允许",
+                                                    "responses": [
+                                                        "pb_com_sex_oral_V_31"
+                                                    ]
+                                                }
+                                            ],
+                                            "_comment": "玩家专用（无允许兜底）",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_30"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cunnilingus",
+                                                "blush",
+                                                "shy"
+                                            ],
+                                            "_comment": "初体验 舔阴 有允许（还不熟练）",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_32"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cunnilingus",
+                                                "blush",
+                                                "shy",
+                                                "trembling"
+                                            ],
+                                            "_comment": "初体验 舔阴 未允许 好意（还不熟练）",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_33"
+                                            ]
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cunnilingus",
+                                        "fear",
+                                        "trembling",
+                                        "tearful"
+                                    ],
+                                    "_comment": "初体验 舔阴 未允许 敌意",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_29"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "template": "commandResult",
+                    "templateExtras": [
+                        "firstexpM",
+                        "firstexpPartnerM"
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_V_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_sex_oral_V_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "disgust",
+                                "serious"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ],
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sorry",
+                                        "disgusted",
+                                        "disappointed",
+                                        "surprised",
+                                        "scared",
+                                        "angry",
+                                        "confused"
+                                    ],
+                                    "useActiveTags": false,
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true,
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sorry",
+                                                "disgusted",
+                                                "disappointed",
+                                                "surprised",
+                                                "scared",
+                                                "angry",
+                                                "confused"
+                                            ],
+                                            "useActiveTags": false,
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被舔阴 口上文 有允许",
+                                            "responses": [
+                                                "pb_com_sex_oral_V_Refuse_4"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被舔阴 口上文 无允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Refuse_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true,
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "sigh",
+                                        "smile",
+                                        "surprised",
+                                        "troubled",
+                                        "shy",
+                                        "tired"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.1.2 指令失败拒绝 被舔阴 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Refuse_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "sigh",
+                                        "smile",
+                                        "surprised",
+                                        "troubled",
+                                        "shy"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.2.3 指令失败拒绝 被舔阴 无允许 善意 口上文",
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Refuse_6"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_V_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_sex_oral_V_Refuse_7"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_V_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_V_Ongoing_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_V_Ongoing_1"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 com_sex_oral_V 进行中",
+                            "responses": [
+                                "pb_com_sex_oral_V_Ongoing_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_sex_oral_V_Climax_1": "(unimplemented)",
+                "pb_com_sex_oral_V_Climax_2": "(unimplemented)",
+                "pb_com_sex_oral_V_Climax_3": "(unimplemented)",
+                "pb_com_sex_oral_V_Climax_4": "(unimplemented)",
+                "pb_com_sex_oral_V_Climax_5": "(unimplemented)",
+                "pb_com_sex_oral_V_Climax_6": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_1": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_2": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_3": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_4": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_5": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_6": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_7": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_8": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_9": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_10": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_11": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_12": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_13": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_14": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_15": "(unimplemented)",
+                "pb_com_sex_oral_V_Begin_16": "(unimplemented)",
+                "pb_com_sex_oral_V_1": "(unimplemented)",
+                "pb_com_sex_oral_V_2": "(unimplemented)",
+                "pb_com_sex_oral_V_3": "(unimplemented)",
+                "pb_com_sex_oral_V_4": "(unimplemented)",
+                "pb_com_sex_oral_V_5": "(unimplemented)",
+                "pb_com_sex_oral_V_6": "(unimplemented)",
+                "pb_com_sex_oral_V_7": "(unimplemented)",
+                "pb_com_sex_oral_V_8": "(unimplemented)",
+                "pb_com_sex_oral_V_9": "(unimplemented)",
+                "pb_com_sex_oral_V_10": "(unimplemented)",
+                "pb_com_sex_oral_V_11": "(unimplemented)",
+                "pb_com_sex_oral_V_12": "(unimplemented)",
+                "pb_com_sex_oral_V_13": "(unimplemented)",
+                "pb_com_sex_oral_V_14": "(unimplemented)",
+                "pb_com_sex_oral_V_15": "(unimplemented)",
+                "pb_com_sex_oral_V_16": "(unimplemented)",
+                "pb_com_sex_oral_V_17": "(unimplemented)",
+                "pb_com_sex_oral_V_18": "(unimplemented)",
+                "pb_com_sex_oral_V_19": "(unimplemented)",
+                "pb_com_sex_oral_V_20": "(unimplemented)",
+                "pb_com_sex_oral_V_21": "(unimplemented)",
+                "pb_com_sex_oral_V_22": "(unimplemented)",
+                "pb_com_sex_oral_V_23": "(unimplemented)",
+                "pb_com_sex_oral_V_24": "(unimplemented)",
+                "pb_com_sex_oral_V_25": "(unimplemented)",
+                "pb_com_sex_oral_V_26": "(unimplemented)",
+                "pb_com_sex_oral_V_27": "(unimplemented)",
+                "pb_com_sex_oral_V_28": "(unimplemented)",
+                "pb_com_sex_oral_V_29": "(unimplemented)",
+                "pb_com_sex_oral_V_30": "(unimplemented)",
+                "pb_com_sex_oral_V_31": "(unimplemented)",
+                "pb_com_sex_oral_V_32": "(unimplemented)",
+                "pb_com_sex_oral_V_33": "(unimplemented)",
+                "pb_com_sex_oral_V_Refuse_1": "(unimplemented)",
+                "pb_com_sex_oral_V_Refuse_2": "(unimplemented)",
+                "pb_com_sex_oral_V_Refuse_3": "(unimplemented)",
+                "pb_com_sex_oral_V_Refuse_4": "(unimplemented)",
+                "pb_com_sex_oral_V_Refuse_5": "(unimplemented)",
+                "pb_com_sex_oral_V_Refuse_6": "(unimplemented)",
+                "pb_com_sex_oral_V_Refuse_7": "(unimplemented)",
+                "pb_com_sex_oral_V_Ongoing_1": "(unimplemented)",
+                "pb_com_sex_oral_V_Ongoing_2": "(unimplemented)",
+                "pb_com_sex_oral_V_Ongoing_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

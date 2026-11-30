@@ -1,0 +1,454 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_endOngoingSex",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfReq": {
+                                            "requireConscious": false,
+                                            "requireAction": false,
+                                            "requireInflatedBodyTags": [
+                                                "anus"
+                                            ]
+                                        }
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.1 追加 精液",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_2"
+                                    ],
+                                    "keepLooking": true
+                                },
+                                {
+                                    "requireSelfStatValue": [
+                                        {
+                                            "statID": "currentClimaxCount",
+                                            "operand": "gte",
+                                            "value": "3"
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.1.1 睡眠 满足",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "_comment": "2.1.2 睡眠中",
+                            "responses": [
+                                "pb_com_interaction_endOngoingSex_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfReq": {
+                                            "requireConscious": false,
+                                            "requireAction": false,
+                                            "requireInflatedBodyTags": [
+                                                "anus"
+                                            ]
+                                        }
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.2 追加 精液",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_5"
+                                    ],
+                                    "keepLooking": true
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver"
+                            ],
+                            "_comment": "2.2.1 时停中",
+                            "responses": [
+                                "pb_com_interaction_endOngoingSex_4"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "variants": [
+                                {
+                                    "requireSelfStatValue": [
+                                        {
+                                            "statID": "currentClimaxCount",
+                                            "operand": "gte",
+                                            "value": "3"
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.6.1 自慰 满足",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_7"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver"
+                            ],
+                            "_comment": "2.6.2 自慰 不满",
+                            "responses": [
+                                "pb_com_interaction_endOngoingSex_6"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfForced": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfReq": {
+                                            "requireConscious": false,
+                                            "requireAction": false,
+                                            "requireInflatedBodyTags": [
+                                                "anus"
+                                            ]
+                                        }
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.3 追加 精液",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_9"
+                                    ],
+                                    "keepLooking": true
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfStatValue": [
+                                            {
+                                                "statID": "currentClimaxCount",
+                                                "operand": "gte",
+                                                "value": "3"
+                                            }
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.3.1 无法拒绝 满足",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_10"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver"
+                            ],
+                            "_comment": "2.3.2 无法拒绝",
+                            "responses": [
+                                "pb_com_interaction_endOngoingSex_8"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requirePermission": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfReq": {
+                                            "requireConscious": false,
+                                            "requireAction": false,
+                                            "requireInflatedBodyTags": [
+                                                "anus"
+                                            ]
+                                        }
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.4 追加 精液",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_12"
+                                    ],
+                                    "keepLooking": true
+                                },
+                                {
+                                    "requirement": {
+                                        "selfReq": {
+                                            "requireConscious": false,
+                                            "requireAction": false,
+                                            "requireStatusValue": [
+                                                {
+                                                    "statusID": "chara_status_pain",
+                                                    "checkSeverityIndex": true,
+                                                    "operand": "gte",
+                                                    "value": 3
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.4.3 合意 疼痛",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_13"
+                                    ]
+                                },
+                                {
+                                    "requireSelfStatValue": [
+                                        {
+                                            "statID": "currentClimaxCount",
+                                            "operand": "gte",
+                                            "value": "3"
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.4.1 合意 满足",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_14"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver"
+                            ],
+                            "_comment": "2.4.2 合意 欲望",
+                            "responses": [
+                                "pb_com_interaction_endOngoingSex_11"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requirePermission": false,
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfReq": {
+                                            "requireConscious": false,
+                                            "requireAction": false,
+                                            "requireInflatedBodyTags": [
+                                                "anus"
+                                            ]
+                                        }
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5 追加 精液",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_16"
+                                    ],
+                                    "keepLooking": true
+                                },
+                                {
+                                    "requirement": {
+                                        "selfReq": {
+                                            "requireConscious": false,
+                                            "requireAction": false,
+                                            "requireStatusValue": [
+                                                {
+                                                    "statusID": "chara_status_pain",
+                                                    "checkSeverityIndex": true,
+                                                    "operand": "gte",
+                                                    "value": 3
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3 无合意 疼痛",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_17"
+                                    ]
+                                },
+                                {
+                                    "requireSelfStatValue": [
+                                        {
+                                            "statID": "currentClimaxCount",
+                                            "operand": "gte",
+                                            "value": "3"
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.1 无合意 满足",
+                                    "responses": [
+                                        "pb_com_interaction_endOngoingSex_18"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver"
+                            ],
+                            "_comment": "2.5.2 无合意 欲望",
+                            "responses": [
+                                "pb_com_interaction_endOngoingSex_15"
+                            ]
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_endOngoingSex_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_endOngoingSex_Begin_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_endOngoingSex_Begin_2"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_endOngoingSex_Begin_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_interaction_endOngoingSex_1": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_2": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_3": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_4": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_5": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_6": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_7": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_8": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_9": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_10": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_11": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_12": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_13": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_14": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_15": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_16": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_17": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_18": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_Begin_1": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_Begin_2": "(unimplemented)",
+                "pb_com_interaction_endOngoingSex_Begin_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

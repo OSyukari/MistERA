@@ -17,6 +17,10 @@ public abstract class Character_SerializableBase
     public List<string> raceTemplates = null;
     public bool playable = false;
     public PortraitManager Portrait = null;
+    /// <summary>
+    /// Not listed as an option in the change-portrait-set menu (scr_canvas_changeportrait). Characters can still reset to their own template.
+    /// </summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public bool hideFromPortraitSelection = false;
 
     public virtual void PurgeNonExistingData()
     {

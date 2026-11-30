@@ -1,5 +1,6 @@
 {
     "baseID": "jp_hospital_doctor_54",
+    "hideFromPortraitSelection": true,
     "_comment": "Generic female doctor, single portrait.",
     "Portrait": {
         "portraitPriorityList": [

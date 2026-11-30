@@ -47,10 +47,22 @@ public class ptDownTracker : MonoBehaviour, IScrollHandler//, IDragHandler
         if (targetRect.gameObject.activeInHierarchy) init = true;
         this.currentPortrait = p;
 
+        if (targetRect != null)
+        {
+            targetRect.anchoredPosition = Vector2.zero;
+            targetRect.localScale = Vector3.one;
+        }
+        if (p == null)
+        {
+            x = 0f;
+            y = 0f;
+            s = 1f;
+            return;
+        }
+
         x = p.portrait_offset_x;
         y = p.portrait_offset_y;
-        s = p.portrait_offset_size;
-        
+        s = Mathf.Approximately(p.portrait_offset_size, 0f) ? 1f : p.portrait_offset_size;
     }
 
     public float x, y, s;

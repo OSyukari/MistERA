@@ -1,0 +1,957 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_doggy_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty",
+                                "silence",
+                                "idle"
+                            ],
+                            "_comment": "时停中",
+                            "responses": [
+                                "pb_com_sex_P_doggy_Climax_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "_comment": "睡眠中",
+                            "responses": [
+                                "pb_com_sex_P_doggy_Climax_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "unconscious"
+                            ],
+                            "_comment": "昏迷（非睡眠）",
+                            "responses": [
+                                "pb_com_sex_P_doggy_Climax_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "攻方 后背位V 高潮",
+                            "responses": [
+                                "pb_com_sex_P_doggy_Climax_4"
+                            ],
+                            "requirement": {
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "climax"
+                                    ],
+                                    "_comment": "2.4.1 受方 被后背位V 高潮 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Climax_6"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "doggy",
+                                "climax"
+                            ],
+                            "_comment": "2.4.2 受方 被后背位V 高潮 无允许 口上文",
+                            "responses": [
+                                "pb_com_sex_P_doggy_Climax_5"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        }
+                    ],
+                    "template": "commandClimax"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_doggy_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "selfTags": [
+                                    "timestop"
+                                ],
+                                "requireSelfAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Begin_1"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）"
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": [
+                                    "sleeping"
+                                ],
+                                "requireSelfAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Begin_2"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）"
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "开始 昏迷（非睡眠）",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Begin_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "开始 被束缚",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Begin_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "closed_eyes",
+                                        "blush",
+                                        "affectionate"
+                                    ],
+                                    "_comment": "2.1.1 开始被后背位V 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Begin_6"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "blush"
+                                    ],
+                                    "_comment": "2.2.1 开始被后背位V 未允许 好意 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Begin_7"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "doggy",
+                                "fear",
+                                "trembling",
+                                "tearful",
+                                "pain"
+                            ],
+                            "_comment": "2.2.2 开始被后背位V 未允许 敌意 口上文",
+                            "responses": [
+                                "pb_com_sex_P_doggy_Begin_4"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_partner_V"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "doggy",
+                                        "surprised"
+                                    ],
+                                    "_comment": "对方初体验 开始后背位V（插入的一方）",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Begin_9"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_P_doggy_Begin_8"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct",
+                    "templateExtras": [
+                        "firstexpPartnerV"
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_doggy",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "_comment": "2.3.1 时停中 被后背位V 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.3.2 睡眠中 被后背位V 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方 昏迷（非睡眠）",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_sex_P_doggy_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 接受·判定成功",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_5"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_partner_V"
+                                                ]
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "doggy"
+                                            ],
+                                            "_comment": "对方初体验 后背位V（插入的一方）",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_6"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_partner_V"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "doggy"
+                                    ],
+                                    "_comment": "对方初体验 后背位V（插入的一方）",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_7"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_player only version": {
+                                        "requirement": {
+                                            "targetBaseID": "PLAYER"
+                                        }
+                                    },
+                                    "_strong com variant": {
+                                        "requireCOMStrongVariant": true
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "_comment": "受方（被束缚） 判定成功",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_10"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "justWokenUp"
+                                                ]
+                                            },
+                                            "_comment": "刚睡醒",
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "targetBaseID": "PLAYER"
+                                                    },
+                                                    "_comment1": "玩家专用 刚睡醒时的 后背位V口上文",
+                                                    "variants": [
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": true
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "sex",
+                                                                "receiver",
+                                                                "doggy",
+                                                                "sleep",
+                                                                "smile",
+                                                                "blush",
+                                                                "lazy"
+                                                            ],
+                                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 被后背位V 有允许 口上文",
+                                                            "responses": [
+                                                                "pb_com_sex_P_doggy_13"
+                                                            ]
+                                                        },
+                                                        {
+                                                            "requirement": {
+                                                                "requireSelfAttitudeGTE": "Like"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "sex",
+                                                                "receiver",
+                                                                "doggy",
+                                                                "sleep",
+                                                                "smile",
+                                                                "blush",
+                                                                "lazy"
+                                                            ],
+                                                            "_comment": "2.2.7 玩家专用的 刚睡醒时的 被后背位V 无允许 好意 口上文",
+                                                            "responses": [
+                                                                "pb_com_sex_P_doggy_14"
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "_comment": "2.2.8 玩家专用 刚睡醒时的 被后背位V 无允许 敌意 口上文",
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "receiver",
+                                                        "doggy",
+                                                        "scared",
+                                                        "submissive"
+                                                    ],
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_12"
+                                                    ]
+                                                }
+                                            ],
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_11"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "doggy",
+                                                "love",
+                                                "happy",
+                                                "relaxed"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 被后背位V 结果正面 有允许 口上文",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_15"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "2.2.5 ($self$) 被后背位V 结果正面 未允许 口上文",
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "blush",
+                                        "shy",
+                                        "surprised",
+                                        "happy",
+                                        "aroused"
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_9"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "_comment": "判定失败",
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requireEPSuccessLTE": "Failure"
+                                                    },
+                                                    "_comment": "受方（被束缚） 判定失败",
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_18"
+                                                    ]
+                                                }
+                                            ],
+                                            "_comment": "受方（被束缚）",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_17"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_16"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER"
+                                            },
+                                            "_comment1": "玩家专用 刚睡醒时的 后背位V口上文",
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "receiver",
+                                                        "doggy",
+                                                        "sleep",
+                                                        "smile",
+                                                        "blush",
+                                                        "lazy"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 被后背位V 有允许 口上文",
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_21"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requireSelfAttitudeGTE": "Like"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "receiver",
+                                                        "doggy",
+                                                        "sleep",
+                                                        "smile",
+                                                        "blush",
+                                                        "lazy"
+                                                    ],
+                                                    "_comment": "2.2.7 玩家专用的 刚睡醒时的 被后背位V 无允许 好意 口上文",
+                                                    "responses": [
+                                                        "pb_com_sex_P_doggy_22"
+                                                    ]
+                                                }
+                                            ],
+                                            "_comment": "2.2.8 玩家专用 刚睡醒时的 被后背位V 无允许 敌意 口上文",
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "doggy",
+                                                "scared",
+                                                "submissive"
+                                            ],
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_20"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "受方 刚睡醒",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_19"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doggy",
+                                        "pain",
+                                        "bored",
+                                        "doubt",
+                                        "disappointed"
+                                    ],
+                                    "_comment": "2.1.4 ($self$) 被后背位V 结果负面 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_23"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "doggy",
+                                "angry",
+                                "cry",
+                                "glare",
+                                "disgust",
+                                "pouting",
+                                "sad",
+                                "troubled",
+                                "silence"
+                            ],
+                            "_comment": "2.2.6 ($self$) 被后背位V 结果负面 未允许 口上文",
+                            "responses": [
+                                "pb_com_sex_P_doggy_8"
+                            ]
+                        }
+                    ],
+                    "template": "commandResult",
+                    "templateExtras": [
+                        "firstexpPartnerV"
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_doggy_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_sex_P_doggy_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "disgust",
+                                "serious"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.2.4 指令失败拒绝 被后背位V 无允许 敌意 口上文",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ],
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sorry",
+                                        "disgusted",
+                                        "disappointed",
+                                        "surprised",
+                                        "scared",
+                                        "angry",
+                                        "confused"
+                                    ],
+                                    "useActiveTags": false,
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true,
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sorry",
+                                                "disgusted",
+                                                "disappointed",
+                                                "surprised",
+                                                "scared",
+                                                "angry",
+                                                "confused"
+                                            ],
+                                            "useActiveTags": false,
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被后背位V 口上文 有允许",
+                                            "responses": [
+                                                "pb_com_sex_P_doggy_Refuse_4"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被后背位V 口上文 无允许",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Refuse_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true,
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "sigh",
+                                        "smile",
+                                        "surprised",
+                                        "troubled",
+                                        "shy",
+                                        "tired"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.1.2 指令失败拒绝 被后背位V 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Refuse_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "sigh",
+                                        "smile",
+                                        "surprised",
+                                        "troubled",
+                                        "shy"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.2.3 指令失败拒绝 被后背位V 无允许 善意 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Refuse_6"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_P_doggy_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_sex_P_doggy_Refuse_7"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_doggy_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 com_sex_P_doggy 进行中",
+                            "responses": [
+                                "pb_com_sex_P_doggy_Ongoing_1"
+                            ],
+                            "requirement": {
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "TODO Receiver 进行中",
+                            "responses": [
+                                "pb_com_sex_P_doggy_Ongoing_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "受方 → 玩家 ｜ 进行中",
+                                    "responses": [
+                                        "pb_com_sex_P_doggy_Ongoing_3"
+                                    ]
+                                }
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_sex_P_doggy_Climax_1": "(unimplemented)",
+                "pb_com_sex_P_doggy_Climax_2": "(unimplemented)",
+                "pb_com_sex_P_doggy_Climax_3": "(unimplemented)",
+                "pb_com_sex_P_doggy_Climax_4": "(unimplemented)",
+                "pb_com_sex_P_doggy_Climax_5": "(unimplemented)",
+                "pb_com_sex_P_doggy_Climax_6": "(unimplemented)",
+                "pb_com_sex_P_doggy_Begin_1": "(unimplemented)",
+                "pb_com_sex_P_doggy_Begin_2": "(unimplemented)",
+                "pb_com_sex_P_doggy_Begin_3": "(unimplemented)",
+                "pb_com_sex_P_doggy_Begin_4": "(unimplemented)",
+                "pb_com_sex_P_doggy_Begin_5": "(unimplemented)",
+                "pb_com_sex_P_doggy_Begin_6": "(unimplemented)",
+                "pb_com_sex_P_doggy_Begin_7": "(unimplemented)",
+                "pb_com_sex_P_doggy_Begin_8": "(unimplemented)",
+                "pb_com_sex_P_doggy_Begin_9": "(unimplemented)",
+                "pb_com_sex_P_doggy_1": "(unimplemented)",
+                "pb_com_sex_P_doggy_2": "(unimplemented)",
+                "pb_com_sex_P_doggy_3": "(unimplemented)",
+                "pb_com_sex_P_doggy_4": "(unimplemented)",
+                "pb_com_sex_P_doggy_5": "(unimplemented)",
+                "pb_com_sex_P_doggy_6": "(unimplemented)",
+                "pb_com_sex_P_doggy_7": "(unimplemented)",
+                "pb_com_sex_P_doggy_8": "(unimplemented)",
+                "pb_com_sex_P_doggy_9": "(unimplemented)",
+                "pb_com_sex_P_doggy_10": "(unimplemented)",
+                "pb_com_sex_P_doggy_11": "(unimplemented)",
+                "pb_com_sex_P_doggy_12": "(unimplemented)",
+                "pb_com_sex_P_doggy_13": "(unimplemented)",
+                "pb_com_sex_P_doggy_14": "(unimplemented)",
+                "pb_com_sex_P_doggy_15": "(unimplemented)",
+                "pb_com_sex_P_doggy_16": "(unimplemented)",
+                "pb_com_sex_P_doggy_17": "(unimplemented)",
+                "pb_com_sex_P_doggy_18": "(unimplemented)",
+                "pb_com_sex_P_doggy_19": "(unimplemented)",
+                "pb_com_sex_P_doggy_20": "(unimplemented)",
+                "pb_com_sex_P_doggy_21": "(unimplemented)",
+                "pb_com_sex_P_doggy_22": "(unimplemented)",
+                "pb_com_sex_P_doggy_23": "(unimplemented)",
+                "pb_com_sex_P_doggy_Refuse_1": "(unimplemented)",
+                "pb_com_sex_P_doggy_Refuse_2": "(unimplemented)",
+                "pb_com_sex_P_doggy_Refuse_3": "(unimplemented)",
+                "pb_com_sex_P_doggy_Refuse_4": "(unimplemented)",
+                "pb_com_sex_P_doggy_Refuse_5": "(unimplemented)",
+                "pb_com_sex_P_doggy_Refuse_6": "(unimplemented)",
+                "pb_com_sex_P_doggy_Refuse_7": "(unimplemented)",
+                "pb_com_sex_P_doggy_Ongoing_1": "(unimplemented)",
+                "pb_com_sex_P_doggy_Ongoing_2": "(unimplemented)",
+                "pb_com_sex_P_doggy_Ongoing_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

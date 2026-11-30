@@ -13,12 +13,14 @@
                             "requirement": {
                                 "requireEPSuccess": false
                             },
+                            "useActiveTags": false,
                             "variants": [
                                 {
                                     "requirement": {
                                         "targetBaseID": "PLAYER",
                                         "requireEPSuccess": false
                                     },
+                                    "useActiveTags": false,
                                     "_comment": "自己（单人） → 玩家 ｜ 拒绝",
                                     "responses": [
                                         "com_furniture_takeShower_Refuse_1",
@@ -33,25 +35,11 @@
                         },
                         {
                             "requireSelfOnly": true,
-                            "requireSelfDoer": true,
                             "requirement": {
-                                "variantID": 0,
                                 "requireEPSuccess": false,
-                                "requireSelfAction": false,
                                 "requireTargetAction": false
                             },
-                            "responses": [
-                                "kojo_shower_refuse_self"
-                            ]
-                        },
-                        {
-                            "requireSelfDoer": true,
-                            "requirement": {
-                                "variantID": 0,
-                                "requireEPSuccess": false,
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
+                            "useActiveTags": false,
                             "responses": [
                                 "kojo_shower_refuse_self",
                                 "kojo_shower_refuse_self_1",
@@ -61,21 +49,35 @@
                         {
                             "requireSelfDoer": true,
                             "requirement": {
-                                "variantID": 1,
+                                "variantID": 0,
                                 "requireEPSuccess": false,
                                 "requireSelfAction": false,
                                 "requireTargetAction": false
                             },
+                            "useActiveTags": false,
+                            "responses": [
+                                "kojo_shower_refuse_self",
+                                "kojo_shower_refuse_self_1",
+                                "kojo_shower_refuse_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false
+                            },
+                            "useActiveTags": false,
                             "variants": [
                                 {
                                     "requirement": {
                                         "requireEPSuccess": false,
-                                        "requireSelfAction": false,
                                         "requireTargetAction": false,
                                         "requireRelationshipTypes": [
                                             "relationship_marriage"
                                         ]
                                     },
+                                    "useActiveTags": false,
                                     "responses": [
                                         "kojo_shower_refuse_helper_marriage",
                                         "kojo_shower_refuse_helper_marriage_1",
@@ -85,12 +87,12 @@
                                 {
                                     "requirement": {
                                         "requireEPSuccess": false,
-                                        "requireSelfAction": false,
                                         "requireTargetAction": false,
                                         "requireRelationshipTypes": [
                                             "relationship_couple"
                                         ]
                                     },
+                                    "useActiveTags": false,
                                     "responses": [
                                         "kojo_shower_refuse_helper_couple",
                                         "kojo_shower_refuse_helper_couple_1",
@@ -100,12 +102,12 @@
                                 {
                                     "requirement": {
                                         "requireEPSuccess": false,
-                                        "requireSelfAction": false,
                                         "requireTargetAction": false,
                                         "requireRelationshipTypes": [
                                             "relationship_fwb"
                                         ]
                                     },
+                                    "useActiveTags": false,
                                     "responses": [
                                         "kojo_shower_refuse_helper_fwb",
                                         "kojo_shower_refuse_helper_fwb_1",
@@ -122,21 +124,21 @@
                         {
                             "requireSelfReceiver": true,
                             "requirement": {
-                                "variantID": 1,
                                 "requireEPSuccess": false,
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
+                                "requireTargetAction": false,
+                                "allowRecording": true
                             },
+                            "useActiveTags": false,
                             "variants": [
                                 {
                                     "requirement": {
                                         "requireEPSuccess": false,
-                                        "requireSelfAction": false,
                                         "requireTargetAction": false,
                                         "requireRelationshipTypes": [
                                             "relationship_marriage"
                                         ]
                                     },
+                                    "useActiveTags": false,
                                     "responses": [
                                         "kojo_shower_refuse_receiver_marriage",
                                         "kojo_shower_refuse_receiver_marriage_1",
@@ -146,12 +148,12 @@
                                 {
                                     "requirement": {
                                         "requireEPSuccess": false,
-                                        "requireSelfAction": false,
                                         "requireTargetAction": false,
                                         "requireRelationshipTypes": [
                                             "relationship_couple"
                                         ]
                                     },
+                                    "useActiveTags": false,
                                     "responses": [
                                         "kojo_shower_refuse_receiver_couple",
                                         "kojo_shower_refuse_receiver_couple_1",
@@ -161,12 +163,12 @@
                                 {
                                     "requirement": {
                                         "requireEPSuccess": false,
-                                        "requireSelfAction": false,
                                         "requireTargetAction": false,
                                         "requireRelationshipTypes": [
                                             "relationship_fwb"
                                         ]
                                     },
+                                    "useActiveTags": false,
                                     "responses": [
                                         "kojo_shower_refuse_receiver_fwb",
                                         "kojo_shower_refuse_receiver_fwb_1",
@@ -181,8 +183,7 @@
                             ]
                         }
                     ],
-                    "template": "none",
-                    "templateNote": "command being reworked (was kojoParticipants TBD)"
+                    "template": "commandRefuse"
                 }
             },
             {
@@ -193,9 +194,6 @@
                     "variants": [
                         {
                             "requireSelfReceiver": true,
-                            "requirement": {
-                                "variantID": 1
-                            },
                             "variants": [
                                 {
                                     "requirement": {
@@ -254,34 +252,11 @@
                             ]
                         },
                         {
-                            "requireSelfReceiver": true,
-                            "variants": [
-                                {
-                                    "requirement": {
-                                        "selfTags": [
-                                            "restrained"
-                                        ]
-                                    },
-                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
-                                    "responses": [
-                                        "com_furniture_takeShower_Begin_1",
-                                        "com_furniture_takeShower_Begin_2",
-                                        "com_furniture_takeShower_Begin_3"
-                                    ]
-                                }
-                            ],
-                            "responses": [
-                                "com_furniture_takeShower_Begin_Fallback_1"
-                            ]
-                        },
-                        {
                             "requireSelfOnly": true,
-                            "requireSelfDoer": true,
-                            "requirement": {
-                                "variantID": 0
-                            },
                             "responses": [
-                                "kojo_shower_accept_self"
+                                "kojo_shower_accept_self",
+                                "kojo_shower_accept_self_1",
+                                "kojo_shower_accept_self_2"
                             ]
                         },
                         {
@@ -298,7 +273,7 @@
                         {
                             "requireSelfDoer": true,
                             "requirement": {
-                                "variantID": 1
+                                "requireTargetAction": false
                             },
                             "variants": [
                                 {
@@ -345,8 +320,7 @@
                             ]
                         }
                     ],
-                    "template": "none",
-                    "templateNote": "command being reworked (was kojoParticipants TBD)"
+                    "template": "commandAct"
                 }
             },
             {
@@ -1581,7 +1555,7 @@
                 "com_furniture_takeShower_10": "$self$披着干毛巾推门出来，朝$target$说：\"我先洗完了，热水挺足的。\"",
                 "com_furniture_takeShower_11": "\"洗完好舒服，你也洗好了吗？\" $self$拿毛巾擦着脖颈上的水渍。",
                 "com_furniture_takeShower_12": "$self$把用完的洗漱用品归回架子上，偏头等$target$一起收拾。",
-                "com_furniture_takeShower_Refuse_Fallback_1": "$self$点了点头，没有多说什么。",
+                "com_furniture_takeShower_Refuse_Fallback_1": "$self$摇了摇头，拒绝了这个提议。",
                 "com_furniture_takeShower_Begin_Fallback_1": "$self$点了点头，没有多说什么。",
                 "com_furniture_takeShower_Ongoing_Fallback_1": "$self$点了点头，没有多说什么。",
                 "com_furniture_takeShower_Fallback_1": "$self$擦干身上的水珠换好干净衣服，神清气爽地走出浴室。",

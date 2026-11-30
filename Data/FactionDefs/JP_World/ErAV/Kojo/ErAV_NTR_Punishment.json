@@ -47,7 +47,60 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "ErAV_NTRPunishment_farewell",
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "_comment": "触发时机：事件erav_ntr_punishment_select中，玩家选定victim之后、离开叙述（departure）之前。说话者：男性NPC，听者：玩家。",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "responses": [
+                                "pb_ErAV_NTRPunishment_farewell_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "ErAV_NTRPunishment_return",
+                    "template": "none",
+                    "templateNote": "code-fetched kojo; dedicated template later",
+                    "_comment": "触发时机：事件erav_ntr_mia_release中，担保劳务期满、被桐生组送回时。说话者：男性NPC，听者：玩家。",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "responses": [
+                                "pb_ErAV_NTRPunishment_return_1"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_ErAV_NTRPunishment_farewell_1": "(unimplemented)",
+                "pb_ErAV_NTRPunishment_return_1": "(unimplemented)"
+            },
+            "en-us": {}
+        }
     }
 }

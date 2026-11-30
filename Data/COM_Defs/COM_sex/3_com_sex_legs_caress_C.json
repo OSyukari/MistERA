@@ -1,170 +1,283 @@
 {
-    "COMs":
-    {
-        "list":
-        [
+    "COMs": {
+        "list": [
             {
-                "parentCOMID":"com_sex_service_base",
-                "ID":"com_sex_legs_caress_C",
-                "kojoParticipants":"PairDistinct",
-                "_comment_traces":"Body traces: aroused receiver's love juice on the doer's leg.",
-                "traceKeywords":["wet"],
-                "ActionPackageClass":"ActionPackage_Sex",
-                "displayName":"com_sex_legs_caress_C_displayName_1",
-                "categoryTags":["com_category_c","com_category_service"],
-                "timeScale":3,
-                "comTags":["sex","service", "position_face", "position_equal"],
-                "portraitTags_Receiver":["portrait_lower","spread_pussy"],
-                "requirements":{
-                    "requirement":{
-                        "req_Doers":{
-                            "BodyTags":["leg","knee"],
-                            "requireSlots":["Thigh"],
-                            "minRevealingScore":1,
+                "parentCOMID": "com_sex_service_base",
+                "ID": "com_sex_legs_caress_C",
+                "kojoParticipants": "PairDistinct",
+                "_comment_traces": "Body traces: aroused receiver's love juice on the doer's leg.",
+                "traceKeywords": [
+                    "wet"
+                ],
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_sex_legs_caress_C_displayName_1",
+                "categoryTags": [
+                    "com_category_c",
+                    "com_category_service"
+                ],
+                "timeScale": 3,
+                "comTags": [
+                    "sex",
+                    "service",
+                    "position_face",
+                    "position_equal"
+                ],
+                "portraitTags_Receiver": [
+                    "portrait_lower",
+                    "spread_pussy"
+                ],
+                "requirements": {
+                    "requirement": {
+                        "req_Doers": {
+                            "BodyTags": [
+                                "leg",
+                                "knee"
+                            ],
+                            "requireSlots": [
+                                "Thigh"
+                            ],
+                            "minRevealingScore": 1,
                             "cost_ST": 1
                         },
-                        "req_Receivers":{
-                            "BodyTags":["clit","vagina"],
-                            "minRevealingScore":2,
-                            "requireConscious":false,
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "clit",
+                                "vagina"
+                            ],
+                            "minRevealingScore": 2,
+                            "requireConscious": false,
                             "requireAction": false
                         }
                     }
                 },
-                "_comment_actModifiers":"Docs/Interactions/Plan_CommandProgression.md: terms start at the act's permission gate (Goodwill 50, Trust 30, Desire 100); cap = AC - 7 - residual 4.",
-                "AcceptanceCheck":{ "baseAcceptanceValue":23,
-                    "SkillBonus_Receiver":["skill_sensitivity_C"],
-                    "actModifiers":{
-                        "enabled":true, "totalMin":0, "totalMax":12,
-                        "terms":[
-                            {"source":"PartnerGoodwill", "appliesTo":"BothDeciders", "scale":0.05, "offset":-2.5, "min":0, "max":2},
-                            {"source":"PartnerTrust", "appliesTo":"BothDeciders", "scale":0.05, "offset":-1.5, "min":0, "max":3},
-                            {"source":"PartnerDesire", "appliesTo":"BothDeciders", "scale":0.04, "offset":-4, "min":0, "max":9}
+                "_comment_actModifiers": "Docs/Interactions/Plan_CommandProgression.md: terms start at the act's permission gate (Goodwill 50, Trust 30, Desire 100); cap = AC - 7 - residual 4.",
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 23,
+                    "SkillBonus_Receiver": [
+                        "skill_sensitivity_C"
+                    ],
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 12,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -2.5,
+                                "min": 0,
+                                "max": 2
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1.5,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerDesire",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.04,
+                                "offset": -4,
+                                "min": 0,
+                                "max": 9
+                            }
                         ]
-                    } },
-                "DifficultyCheck":{ "baseD20Check":5,
-                    "SkillBonus_Receiver":["skill_sensitivity_C"] },
-                "variants":[
+                    }
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 5,
+                    "SkillBonus_Receiver": [
+                        "skill_sensitivity_C"
+                    ]
+                },
+                "variants": [
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":1,
-                                "receiverCount":1
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
                             }
                         },
-                        "displayName":"com_sex_legs_caress_C_displayName_1"
+                        "displayName": "com_sex_legs_caress_C_displayName_1"
                     },
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":1,
-                                "receiverCount":99
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 99
                             }
                         },
-                        "displayName":"com_sex_legs_caress_C_displayName_2"
+                        "displayName": "com_sex_legs_caress_C_displayName_2"
                     },
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":99,
-                                "receiverCount":1
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 99,
+                                "receiverCount": 1
                             }
                         },
-                        "displayName":"com_sex_legs_caress_C_displayName_3"
+                        "displayName": "com_sex_legs_caress_C_displayName_3"
                     },
                     {
-                        "requirements":{
-                            "requirement":{
-                                "doerCount":99,
-                                "receiverCount":99
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 99,
+                                "receiverCount": 99
                             }
                         },
-                        "displayName":"com_sex_legs_caress_C_displayName_4"
+                        "displayName": "com_sex_legs_caress_C_displayName_4"
                     }
                 ],
-                "description_ongoing":{
-                    "Entries":
-                    [
+                "description_ongoing": {
+                    "Entries": [
                         {
-                            "keepLooking":true,
-                            "texts": [ "com_sex_legs_caress_C_description_ongoing_1", "com_sex_legs_caress_C_description_ongoing_2", "com_sex_legs_caress_C_description_ongoing_3" ]
+                            "keepLooking": true,
+                            "texts": [
+                                "com_sex_legs_caress_C_description_ongoing_1",
+                                "com_sex_legs_caress_C_description_ongoing_2",
+                                "com_sex_legs_caress_C_description_ongoing_3"
+                            ]
                         }
                     ]
                 },
-                "description_remove":{
-                    "Entries":[
+                "description_remove": {
+                    "Entries": [
                         {
-                            "keepLooking":false,
-                            "conditions":[],
-                            "texts":[ "com_sex_legs_caress_C_description_remove_4", "com_sex_legs_caress_C_description_remove_5", "com_sex_legs_caress_C_description_remove_6" ]
-                        },
-                        {
-                            "_comment":"",
-                            "keepLooking":true,
-                            "texts":[ "com_sex_legs_caress_C_description_remove_1", "com_sex_legs_caress_C_description_remove_2", "com_sex_legs_caress_C_description_remove_3" ]
+                            "_comment": "",
+                            "keepLooking": true,
+                            "texts": [
+                                "com_sex_legs_caress_C_description_remove_1",
+                                "com_sex_legs_caress_C_description_remove_2",
+                                "com_sex_legs_caress_C_description_remove_3",
+                                "com_sex_legs_caress_C_description_remove_4",
+                                "com_sex_legs_caress_C_description_remove_5",
+                                "com_sex_legs_caress_C_description_remove_6"
+                            ]
                         }
                     ]
                 },
-                "description_after":
-                {
-                    "Entries":[
+                "description_after": {
+                    "Entries": [
                         {
-                            "keepLooking":true,
-                            "conditions":[{"validateChara":{"statID":"climaxed","operand":"eq","value":"true","target":"doer"}}],
-                            "texts":[ "com_sex_legs_caress_C_description_after_4", "com_sex_legs_caress_C_description_after_5", "com_sex_legs_caress_C_description_after_6" ]
+                            "keepLooking": true,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "climaxed",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "doer"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_legs_caress_C_description_after_4",
+                                "com_sex_legs_caress_C_description_after_5",
+                                "com_sex_legs_caress_C_description_after_6"
+                            ]
                         },
                         {
-                            "keepLooking":true,
-                            "conditions":[ { "validateChara":{"target":"receiver", "statID":"climaxed", "operand":"eq", "value":"true" } } ],
-                            "texts":[ "com_sex_legs_caress_C_description_after_1", "com_sex_legs_caress_C_description_after_2", "com_sex_legs_caress_C_description_after_3" ]
+                            "keepLooking": true,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "target": "receiver",
+                                        "statID": "climaxed",
+                                        "operand": "eq",
+                                        "value": "true"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_legs_caress_C_description_after_1",
+                                "com_sex_legs_caress_C_description_after_2",
+                                "com_sex_legs_caress_C_description_after_3"
+                            ]
                         }
                     ]
                 },
-                "description_begin":
-                {
-                    "Entries":[ 
+                "description_begin": {
+                    "Entries": [
                         {
-                            "keepLooking":false,
-                            "conditions":[{"validatePackage":{"existsMaster_NonActor":true}}],
-                            "texts":[ "com_sex_legs_caress_C_description_begin_4", "com_sex_legs_caress_C_description_begin_5", "com_sex_legs_caress_C_description_begin_6" ]
+                            "keepLooking": false,
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_legs_caress_C_description_begin_4",
+                                "com_sex_legs_caress_C_description_begin_5",
+                                "com_sex_legs_caress_C_description_begin_6"
+                            ]
                         },
                         {
-                            "keepLooking":false,
-                            "conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}],
-                            "texts":[ "com_sex_legs_caress_C_description_begin_7", "com_sex_legs_caress_C_description_begin_8", "com_sex_legs_caress_C_description_begin_9" ]
+                            "keepLooking": false,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_legs_caress_C_description_begin_7",
+                                "com_sex_legs_caress_C_description_begin_8",
+                                "com_sex_legs_caress_C_description_begin_9"
+                            ]
                         },
                         {
-                            "keepLooking":false,
-                            "conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}],
-                            "texts":[ "com_sex_legs_caress_C_description_begin_10", "com_sex_legs_caress_C_description_begin_11", "com_sex_legs_caress_C_description_begin_12" ]
+                            "keepLooking": false,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_legs_caress_C_description_begin_10",
+                                "com_sex_legs_caress_C_description_begin_11",
+                                "com_sex_legs_caress_C_description_begin_12"
+                            ]
                         },
                         {
-                            "keepLooking":true,
-                            "texts": ["com_sex_legs_caress_C_description_begin_1", "com_sex_legs_caress_C_description_begin_2", "com_sex_legs_caress_C_description_begin_3"]
+                            "keepLooking": true,
+                            "texts": [
+                                "com_sex_legs_caress_C_description_begin_1",
+                                "com_sex_legs_caress_C_description_begin_2",
+                                "com_sex_legs_caress_C_description_begin_3"
+                            ]
                         }
                     ]
-                    
                 }
             }
         ]
     },
-    "Dictionary":
-    {
-        "Entries":
-        {
-            "zh-cn":
-            {
-                "com_sex_legs_caress_C":"%%tooltip_sex_com_alternating_tooltip%%",
-
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_sex_legs_caress_C": "%%tooltip_sex_com_alternating_tooltip%%",
                 "com_sex_legs_caress_C_displayName_1": "脚玩弄股间",
                 "com_sex_legs_caress_C_displayName_2": "交替脚玩弄股间",
                 "com_sex_legs_caress_C_displayName_3": "轮流脚玩弄股间",
                 "com_sex_legs_caress_C_displayName_4": "同时脚玩弄股间",
-
-                "com_sex_legs_caress_C_description_begin_1":"$doer.firstname$用大腿压上$receiver.firstname$的股间来回按压",
-                "com_sex_legs_caress_C_description_after_1":"$receiver.firstname$在高潮里把双腿夹紧在$doer.firstname$的大腿上",
-                "com_sex_legs_caress_C_description_remove_1":"$doer.firstname$把腿从$receiver.firstname$的股间挪开",
-                "com_sex_legs_caress_C_description_ongoing_1":"$doer.firstname$还在用大腿揉按$receiver.firstname$的股间",
+                "com_sex_legs_caress_C_description_begin_1": "$doer.firstname$用大腿压上$receiver.firstname$的股间来回按压",
+                "com_sex_legs_caress_C_description_after_1": "$receiver.firstname$在高潮里把双腿夹紧在$doer.firstname$的大腿上",
+                "com_sex_legs_caress_C_description_remove_1": "$doer.firstname$把腿从$receiver.firstname$的股间挪开",
+                "com_sex_legs_caress_C_description_ongoing_1": "$doer.firstname$还在用大腿揉按$receiver.firstname$的股间",
                 "com_sex_legs_caress_C_description_remove_2": "$doer.firstname$收回了压着的大腿",
                 "com_sex_legs_caress_C_description_remove_3": "$doer.firstname$的大腿离开了$receiver.firstname$的股间",
                 "com_sex_legs_caress_C_description_ongoing_2": "$doer.firstname$的腿一直压在$receiver.firstname$的股间上",
@@ -173,37 +286,32 @@
                 "com_sex_legs_caress_C_description_begin_3": "$doer.firstname$把腿压在$receiver.firstname$的股间揉按着",
                 "com_sex_legs_caress_C_description_after_2": "$receiver.firstname$的股间随着高潮夹住了$doer.firstname$的腿",
                 "com_sex_legs_caress_C_description_after_3": "$receiver.firstname$的阴蒂抵着$doer.firstname$的大腿发颤",
-                "com_sex_legs_caress_C_description_begin_4":"$doer.firstname$依言把大腿压上了$receiver.firstname$的股间",
-                "com_sex_legs_caress_C_description_begin_5":"$doer.firstname$照着吩咐用腿按压$receiver.firstname$的阴蒂",
-                "com_sex_legs_caress_C_description_begin_6":"$doer.firstname$应着吩咐把腿压进$receiver.firstname$的股间",
-                "com_sex_legs_caress_C_description_begin_7":"$doer.firstname$的大腿压上$receiver.firstname$毫无反应的股间",
-                "com_sex_legs_caress_C_description_begin_8":"$doer.firstname$对着昏睡中的$receiver.firstname$用腿按压股间",
-                "com_sex_legs_caress_C_description_begin_9":"$doer.firstname$把大腿压在$receiver.firstname$昏睡中的阴蒂上",
-                "com_sex_legs_caress_C_description_begin_10":"$doer.firstname$在停住的时间里用大腿按压$receiver.firstname$的股间",
-                "com_sex_legs_caress_C_description_begin_11":"$doer.firstname$在时间停住时把腿压上$receiver.firstname$的阴蒂",
-                "com_sex_legs_caress_C_description_begin_12":"$doer.firstname$对着定格不动的$receiver.firstname$揉按股间",
-                "com_sex_legs_caress_C_description_after_4":"$doer.firstname$的大腿在高潮里绷紧",
-                "com_sex_legs_caress_C_description_after_5":"$doer.firstname$的腿随着高潮一阵发颤",
-                "com_sex_legs_caress_C_description_after_6":"$doer.firstname$压着的大腿在高潮中抖个不停",
-                "com_sex_legs_caress_C_description_remove_4":"$receiver.firstname$的股间上不再压着大腿",
-                "com_sex_legs_caress_C_description_remove_5":"$receiver.firstname$的双腿从$doer.firstname$的腿下松开",
-                "com_sex_legs_caress_C_description_remove_6":"$doer.firstname$的腿从$receiver.firstname$的阴蒂上撤开了"
-
+                "com_sex_legs_caress_C_description_begin_4": "$doer.firstname$依言把大腿压上了$receiver.firstname$的股间",
+                "com_sex_legs_caress_C_description_begin_5": "$doer.firstname$照着吩咐用腿按压$receiver.firstname$的阴蒂",
+                "com_sex_legs_caress_C_description_begin_6": "$doer.firstname$应着吩咐把腿压进$receiver.firstname$的股间",
+                "com_sex_legs_caress_C_description_begin_7": "$doer.firstname$的大腿压上$receiver.firstname$毫无反应的股间",
+                "com_sex_legs_caress_C_description_begin_8": "$doer.firstname$对着昏睡中的$receiver.firstname$用腿按压股间",
+                "com_sex_legs_caress_C_description_begin_9": "$doer.firstname$把大腿压在$receiver.firstname$昏睡中的阴蒂上",
+                "com_sex_legs_caress_C_description_begin_10": "$doer.firstname$在停住的时间里用大腿按压$receiver.firstname$的股间",
+                "com_sex_legs_caress_C_description_begin_11": "$doer.firstname$在时间停住时把腿压上$receiver.firstname$的阴蒂",
+                "com_sex_legs_caress_C_description_begin_12": "$doer.firstname$对着定格不动的$receiver.firstname$揉按股间",
+                "com_sex_legs_caress_C_description_after_4": "$doer.firstname$的大腿在高潮里绷紧",
+                "com_sex_legs_caress_C_description_after_5": "$doer.firstname$的腿随着高潮一阵发颤",
+                "com_sex_legs_caress_C_description_after_6": "$doer.firstname$压着的大腿在高潮中抖个不停",
+                "com_sex_legs_caress_C_description_remove_4": "$receiver.firstname$的股间上不再压着大腿",
+                "com_sex_legs_caress_C_description_remove_5": "$receiver.firstname$的双腿从$doer.firstname$的腿下松开",
+                "com_sex_legs_caress_C_description_remove_6": "$doer.firstname$的腿从$receiver.firstname$的阴蒂上撤开了"
             },
-            "en-us":
-            {
-                "com_sex_legs_caress_C":"%%tooltip_sex_com_alternating_tooltip%%",
-
+            "en-us": {
+                "com_sex_legs_caress_C": "%%tooltip_sex_com_alternating_tooltip%%",
                 "com_sex_legs_caress_C_displayName_1": "Teasing Crotch with Legs",
                 "com_sex_legs_caress_C_displayName_2": "Alt. Teasing Crotch with Legs",
                 "com_sex_legs_caress_C_displayName_3": "Alt. Teasing Crotch with Legs",
                 "com_sex_legs_caress_C_displayName_4": "Alt. Teasing Crotch with Legs",
-
-                "com_sex_legs_caress_C_description_begin_1":"$doer.firstname$'s thighs press against $receiver.firstname$'s crotch, rubbing from side to side.",
-                "com_sex_legs_caress_C_description_after_1":"Climaxing, $receiver.firstname$ tightly clamps their legs around $doer.firstname$'s thighs.",
-                "com_sex_legs_caress_C_description_remove_1":"$doer.firstname$ moves their legs away from $receiver.firstname$'s crotch.",
-                "com_sex_legs_caress_C_description_ongoing_1":"$doer.firstname$ is massaging $receiver.firstname$'s crotch with their thighs."
-
+                "com_sex_legs_caress_C_description_begin_1": "$doer.firstname$'s thighs press against $receiver.firstname$'s crotch, rubbing from side to side.",
+                "com_sex_legs_caress_C_description_after_1": "Climaxing, $receiver.firstname$ tightly clamps their legs around $doer.firstname$'s thighs.",
+                "com_sex_legs_caress_C_description_remove_1": "$doer.firstname$ moves their legs away from $receiver.firstname$'s crotch.",
+                "com_sex_legs_caress_C_description_ongoing_1": "$doer.firstname$ is massaging $receiver.firstname$'s crotch with their thighs."
             }
         }
     }

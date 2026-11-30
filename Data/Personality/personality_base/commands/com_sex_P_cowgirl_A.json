@@ -1,0 +1,1445 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_cowgirl_A_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty",
+                                "silence",
+                                "idle"
+                            ],
+                            "_comment": "时停中",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Climax_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "_comment": "睡眠中",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Climax_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "extraSelfPortraitTags": [
+                                "unconscious"
+                            ],
+                            "_comment": "昏迷（非睡眠）",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Climax_3"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 被骑乘位A 高潮",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Climax_4"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "climax"
+                                    ],
+                                    "_comment": "2.4.1 攻方 骑乘位A 高潮 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Climax_6"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "cowgirl",
+                                "anal",
+                                "climax"
+                            ],
+                            "_comment": "2.4.2 攻方 骑乘位A 高潮 无允许 口上文",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Climax_5"
+                            ],
+                            "requirement": {
+                                "requireTargetAction": false
+                            }
+                        }
+                    ],
+                    "template": "commandClimax"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_cowgirl_A_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "selfTags": [
+                                    "timestop"
+                                ],
+                                "requireSelfAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfDoer": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_A"
+                                                ],
+                                                "requireSelfAction": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "doll",
+                                                "empty"
+                                            ],
+                                            "_comment": "初体验 开始骑乘位A 时停中",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_Begin_2"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_1"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）"
+                                },
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "开始 受方 时停中",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": [
+                                    "sleeping"
+                                ],
+                                "requireSelfAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfDoer": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_A"
+                                                ],
+                                                "requireSelfAction": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "sleeping",
+                                                "pain"
+                                            ],
+                                            "_comment": "初体验 开始骑乘位A 睡眠中",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_Begin_5"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_4"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）"
+                                },
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "开始 受方 睡眠中",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_6"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "开始 昏迷（非睡眠）",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_7"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "开始 被束缚",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_9"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_partner_A"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "cowgirl",
+                                        "anal",
+                                        "surprised"
+                                    ],
+                                    "_comment": "对方初体验 开始骑乘位A（被骑的一方）",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_10"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Begin_8"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_A"
+                                        ]
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER"
+                                            },
+                                            "_comment": "初体验 玩家专用",
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cowgirl",
+                                                        "anal",
+                                                        "blush",
+                                                        "pain",
+                                                        "tearful",
+                                                        "love"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 开始骑乘位A 有允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_cowgirl_A_Begin_14"
+                                                    ]
+                                                }
+                                            ],
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_Begin_13"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "blush",
+                                                "pain",
+                                                "tearful"
+                                            ],
+                                            "_comment": "初体验 开始骑乘位A 有允许",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_Begin_15"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "blush",
+                                                "pain",
+                                                "tearful",
+                                                "shy"
+                                            ],
+                                            "_comment": "初体验 开始骑乘位A 未允许 好意",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_Begin_16"
+                                            ]
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "fear",
+                                        "pain",
+                                        "tearful",
+                                        "trembling"
+                                    ],
+                                    "_comment": "初体验 开始骑乘位A 未允许 敌意",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_12"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "closed_eyes",
+                                        "blush",
+                                        "affectionate"
+                                    ],
+                                    "_comment": "2.1.1 开始骑乘位A 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_17"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "blush"
+                                    ],
+                                    "_comment": "2.2.1 开始骑乘位A 未允许 好意 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_18"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "cowgirl",
+                                "anal",
+                                "fear",
+                                "trembling",
+                                "tearful",
+                                "pain"
+                            ],
+                            "_comment": "2.2.2 开始骑乘位A 未允许 敌意 口上文",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Begin_11"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct",
+                    "templateExtras": [
+                        "firstexpA",
+                        "firstexpPartnerA"
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_cowgirl_A",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfDoer": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "_comment": "2.3.1 时停中 骑乘位A 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_1"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_A"
+                                                ]
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "doll",
+                                                "empty"
+                                            ],
+                                            "_comment": "初体验 时停中 骑乘位A",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_2"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方 时停中",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfDoer": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.3.2 睡眠中 骑乘位A 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_4"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_A"
+                                                ]
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "sleeping",
+                                                "pain"
+                                            ],
+                                            "_comment": "初体验 睡眠中 骑乘位A",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_5"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_A"
+                                                ],
+                                                "requireSelfAction": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "sleeping",
+                                                "pain"
+                                            ],
+                                            "_comment": "初体验 睡眠中 骑乘位A",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_6"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方 睡眠中",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_7"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方 昏迷（非睡眠）",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_8"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "受方 判定成功",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_10"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "_comment": "受方（被束缚） 判定成功",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_11"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "_comment": "判定失败",
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requireEPSuccessLTE": "Failure"
+                                                    },
+                                                    "_comment": "受方（被束缚） 判定失败",
+                                                    "responses": [
+                                                        "pb_com_sex_P_cowgirl_A_14"
+                                                    ]
+                                                }
+                                            ],
+                                            "_comment": "受方（被束缚）",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_13"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_12"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方 刚睡醒",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_15"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_9"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER"
+                                            },
+                                            "_comment1": "玩家专用 刚睡醒时的 骑乘位A口上文",
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cowgirl",
+                                                        "anal",
+                                                        "sleep",
+                                                        "smile",
+                                                        "blush",
+                                                        "lazy"
+                                                    ],
+                                                    "_comment": "2.1.5  玩家专用的 刚睡醒时的 骑乘位A 有允许 口上文",
+                                                    "responses": [
+                                                        "pb_com_sex_P_cowgirl_A_19"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requireSelfAttitudeGTE": "Like"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cowgirl",
+                                                        "anal",
+                                                        "sleep",
+                                                        "smile",
+                                                        "blush",
+                                                        "lazy"
+                                                    ],
+                                                    "_comment": "2.2.7 玩家专用的 刚睡醒时的 骑乘位A 无允许 好意 口上文",
+                                                    "responses": [
+                                                        "pb_com_sex_P_cowgirl_A_20"
+                                                    ]
+                                                }
+                                            ],
+                                            "_comment": "2.2.8 玩家专用 刚睡醒时的 骑乘位A 无允许 敌意 口上文",
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "scared",
+                                                "submissive"
+                                            ],
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_18"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_17"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_player only version": {
+                                        "requirement": {
+                                            "targetBaseID": "PLAYER"
+                                        }
+                                    },
+                                    "_strong com variant": {
+                                        "requireCOMStrongVariant": true
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_A"
+                                                ]
+                                            },
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "targetBaseID": "PLAYER"
+                                                    },
+                                                    "variants": [
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": true
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "sex",
+                                                                "doer",
+                                                                "cowgirl",
+                                                                "anal",
+                                                                "blush",
+                                                                "pain",
+                                                                "love"
+                                                            ],
+                                                            "_comment": "初体验 玩家专用 骑乘位A 有允许",
+                                                            "responses": [
+                                                                "pb_com_sex_P_cowgirl_A_24"
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "_comment": "玩家专用（无允许兜底）",
+                                                    "responses": [
+                                                        "pb_com_sex_P_cowgirl_A_23"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cowgirl",
+                                                        "anal",
+                                                        "blush",
+                                                        "pain"
+                                                    ],
+                                                    "_comment": "初体验 骑乘位A 有允许（还在适应）",
+                                                    "responses": [
+                                                        "pb_com_sex_P_cowgirl_A_25"
+                                                    ]
+                                                },
+                                                {
+                                                    "requirement": {
+                                                        "requireSelfAttitudeGTE": "Like"
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cowgirl",
+                                                        "anal",
+                                                        "blush",
+                                                        "pain",
+                                                        "shy"
+                                                    ],
+                                                    "_comment": "初体验 骑乘位A 未允许 好意（还在适应）",
+                                                    "responses": [
+                                                        "pb_com_sex_P_cowgirl_A_26"
+                                                    ]
+                                                }
+                                            ],
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "pain",
+                                                "tearful",
+                                                "cry"
+                                            ],
+                                            "_comment": "初体验 骑乘位A 未允许 敌意",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_22"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "firstexp_partner_A"
+                                                ]
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "receiver",
+                                                "cowgirl",
+                                                "anal"
+                                            ],
+                                            "_comment": "对方初体验 骑乘位A（被骑的一方）",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_27"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "justWokenUp"
+                                                ]
+                                            },
+                                            "_comment": "刚睡醒",
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "targetBaseID": "PLAYER"
+                                                    },
+                                                    "_comment1": "玩家专用 刚睡醒时的 骑乘位A口上文",
+                                                    "variants": [
+                                                        {
+                                                            "requirement": {
+                                                                "requirePermission": true
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "sex",
+                                                                "doer",
+                                                                "cowgirl",
+                                                                "anal",
+                                                                "sleep",
+                                                                "smile",
+                                                                "blush",
+                                                                "lazy"
+                                                            ],
+                                                            "_comment": "2.1.5  玩家专用的 刚睡醒时的 骑乘位A 有允许 口上文",
+                                                            "responses": [
+                                                                "pb_com_sex_P_cowgirl_A_30"
+                                                            ]
+                                                        },
+                                                        {
+                                                            "requirement": {
+                                                                "requireSelfAttitudeGTE": "Like"
+                                                            },
+                                                            "extraSelfPortraitTags": [
+                                                                "sex",
+                                                                "doer",
+                                                                "cowgirl",
+                                                                "anal",
+                                                                "sleep",
+                                                                "smile",
+                                                                "blush",
+                                                                "lazy"
+                                                            ],
+                                                            "_comment": "2.2.7 玩家专用的 刚睡醒时的 骑乘位A 无允许 好意 口上文",
+                                                            "responses": [
+                                                                "pb_com_sex_P_cowgirl_A_31"
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "_comment": "2.2.8 玩家专用 刚睡醒时的 骑乘位A 无允许 敌意 口上文",
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cowgirl",
+                                                        "anal",
+                                                        "scared",
+                                                        "submissive"
+                                                    ],
+                                                    "responses": [
+                                                        "pb_com_sex_P_cowgirl_A_29"
+                                                    ]
+                                                }
+                                            ],
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_28"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "love",
+                                                "happy",
+                                                "relaxed"
+                                            ],
+                                            "_comment": "2.1.3 ($self$) 骑乘位A 结果正面 有允许 口上文",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_32"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "2.2.5 ($self$) 骑乘位A 结果正面 未允许 口上文",
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "blush",
+                                        "shy",
+                                        "surprised",
+                                        "happy",
+                                        "aroused"
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_21"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_A"
+                                        ]
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER"
+                                            },
+                                            "variants": [
+                                                {
+                                                    "requirement": {
+                                                        "requirePermission": true
+                                                    },
+                                                    "extraSelfPortraitTags": [
+                                                        "sex",
+                                                        "doer",
+                                                        "cowgirl",
+                                                        "anal",
+                                                        "blush",
+                                                        "pain",
+                                                        "love"
+                                                    ],
+                                                    "_comment": "初体验 玩家专用 骑乘位A 有允许",
+                                                    "responses": [
+                                                        "pb_com_sex_P_cowgirl_A_35"
+                                                    ]
+                                                }
+                                            ],
+                                            "_comment": "玩家专用（无允许兜底）",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_34"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "blush",
+                                                "pain"
+                                            ],
+                                            "_comment": "初体验 骑乘位A 有允许（还在适应）",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_36"
+                                            ]
+                                        },
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sex",
+                                                "doer",
+                                                "cowgirl",
+                                                "anal",
+                                                "blush",
+                                                "pain",
+                                                "shy"
+                                            ],
+                                            "_comment": "初体验 骑乘位A 未允许 好意（还在适应）",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_37"
+                                            ]
+                                        }
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "pain",
+                                        "tearful",
+                                        "cry"
+                                    ],
+                                    "_comment": "初体验 骑乘位A 未允许 敌意",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_33"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "firstexp_partner_A"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "cowgirl",
+                                        "anal"
+                                    ],
+                                    "_comment": "对方初体验 骑乘位A（被骑的一方）",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_38"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "cowgirl",
+                                        "anal",
+                                        "pain",
+                                        "bored",
+                                        "doubt",
+                                        "disappointed"
+                                    ],
+                                    "_comment": "2.1.4 ($self$) 骑乘位A 结果负面 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_39"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "cowgirl",
+                                "anal",
+                                "angry",
+                                "cry",
+                                "glare",
+                                "disgust",
+                                "pouting",
+                                "sad",
+                                "troubled",
+                                "silence"
+                            ],
+                            "_comment": "2.2.6 ($self$) 骑乘位A 结果负面 未允许 口上文",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_16"
+                            ]
+                        }
+                    ],
+                    "template": "commandResult",
+                    "templateExtras": [
+                        "firstexpA",
+                        "firstexpPartnerA"
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_cowgirl_A_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "useActiveTags": false,
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "disgust",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "useActiveTags": false,
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ],
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sorry",
+                                        "disgusted",
+                                        "disappointed",
+                                        "surprised",
+                                        "scared",
+                                        "angry",
+                                        "confused"
+                                    ],
+                                    "useActiveTags": false,
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requirePermission": true,
+                                                "requireEPSuccess": false
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "sorry",
+                                                "disgusted",
+                                                "disappointed",
+                                                "surprised",
+                                                "scared",
+                                                "angry",
+                                                "confused"
+                                            ],
+                                            "useActiveTags": false,
+                                            "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 骑乘位A 口上文 有允许",
+                                            "responses": [
+                                                "pb_com_sex_P_cowgirl_A_Refuse_5"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 骑乘位A 口上文 无允许",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Refuse_4"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true,
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "sigh",
+                                        "smile",
+                                        "surprised",
+                                        "troubled",
+                                        "shy",
+                                        "tired"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.1.2 指令失败拒绝 骑乘位A 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Refuse_6"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "troubled",
+                                        "sigh",
+                                        "smile",
+                                        "surprised",
+                                        "troubled",
+                                        "shy"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.2.3 指令失败拒绝 骑乘位A 无允许 善意 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Refuse_7"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "disgust",
+                                "surprised",
+                                "serious"
+                            ],
+                            "_comment": "2.2.4 指令失败拒绝 骑乘位A 无允许 敌意 口上文",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Refuse_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Refuse_8"
+                            ],
+                            "useActiveTags": false
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_P_cowgirl_A_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 com_sex_P_cowgirl_A 进行中",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Ongoing_1"
+                            ],
+                            "requirement": {
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "TODO Receiver 进行中",
+                            "responses": [
+                                "pb_com_sex_P_cowgirl_A_Ongoing_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "受方 → 玩家 ｜ 进行中",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Ongoing_3"
+                                    ]
+                                }
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_sex_P_cowgirl_A_Climax_1": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Climax_2": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Climax_3": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Climax_4": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Climax_5": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Climax_6": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_1": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_2": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_3": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_4": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_5": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_6": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_7": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_8": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_9": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_10": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_11": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_12": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_13": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_14": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_15": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_16": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_17": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_18": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_1": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_2": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_3": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_4": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_5": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_6": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_7": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_8": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_9": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_10": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_11": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_12": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_13": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_14": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_15": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_16": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_17": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_18": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_19": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_20": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_21": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_22": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_23": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_24": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_25": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_26": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_27": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_28": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_29": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_30": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_31": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_32": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_33": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_34": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_35": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_36": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_37": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_38": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_39": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Refuse_1": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Refuse_2": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Refuse_3": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Refuse_4": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Refuse_5": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Refuse_6": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Refuse_7": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Refuse_8": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Ongoing_1": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Ongoing_2": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Ongoing_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

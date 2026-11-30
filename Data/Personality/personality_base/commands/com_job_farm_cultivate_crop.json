@@ -1,0 +1,499 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_job_farm_cultivate_crop_Begin",
+                    "variants": [
+                        {
+                            "requireMaster": true,
+                            "requireSelfNotMaster": true,
+                            "extraSelfPortraitTags": [
+                                "blush"
+                            ],
+                            "_comment": "2.3.4 被动接受（惊讶不反感）",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Begin_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "trembling",
+                                        "tearful",
+                                        "pain"
+                                    ],
+                                    "_comment": "2.3.5 被动接受（屈服）",
+                                    "responses": [
+                                        "pb_com_job_farm_cultivate_crop_Begin_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "relaxed",
+                                        "leaning",
+                                        "confident",
+                                        "smug",
+                                        "excited",
+                                        "happy"
+                                    ],
+                                    "_comment": "2.3.3 主动接受",
+                                    "responses": [
+                                        "pb_com_job_farm_cultivate_crop_Begin_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "focused",
+                                "neutral",
+                                "serious",
+                                "thinking",
+                                "calm",
+                                "observation"
+                            ],
+                            "_comment": "2.1.1 行动开始",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Begin_4"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_job_farm_cultivate_crop_Tryjoin",
+                    "variants": [
+                        {
+                            "_comment": "2.3.6 NPC请求加入",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Tryjoin_1"
+                            ],
+                            "requirement": {
+                                "requireEPSuccess": false
+                            }
+                        }
+                    ],
+                    "template": "interaction"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_job_farm_cultivate_crop_Joined",
+                    "variants": [
+                        {
+                            "_comment": "2.3.7 NPC的请求被同意后，NPC的反应",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Joined_1"
+                            ],
+                            "requirement": {
+                                "requireEPSuccess": false
+                            }
+                        }
+                    ],
+                    "template": "interaction"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_job_farm_cultivate_crop_Join_Refused",
+                    "variants": [
+                        {
+                            "_comment": "2.3.8 NPC的请求被拒绝后，NPC的反应",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Join_Refused_1"
+                            ],
+                            "requirement": {
+                                "requireEPSuccess": false
+                            }
+                        }
+                    ],
+                    "template": "interaction"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_job_farm_cultivate_crop_Join",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfForced": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling",
+                                "tearful",
+                                "pain"
+                            ],
+                            "_comment": "2.4.5 被动接受（屈服） NPC正在执行行为时，他人请求加入…",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Join_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAttitudeGTE": "Like"
+                            },
+                            "extraSelfPortraitTags": [
+                                "blush",
+                                "affectionate"
+                            ],
+                            "_comment": "2.4.3 主动接受 NPC正在执行行为时，他人请求加入…",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Join_2"
+                            ]
+                        },
+                        {
+                            "extraSelfPortraitTags": [
+                                "blush"
+                            ],
+                            "_comment": "2.4.4 被动接受（惊讶不反感） NPC正在执行行为时，他人请求加入…",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Join_3"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandJoin"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_job_farm_cultivate_crop_JoinFailed",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireSelfAttitudeGTE": "Neutral"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "apology",
+                                        "shy"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.4.1 友好拒绝 NPC正在执行行为时，他人请求加入…",
+                                    "responses": [
+                                        "pb_com_job_farm_cultivate_crop_JoinFailed_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "troubled",
+                                "angry",
+                                "disgust"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.4.2 不友好拒绝 NPC正在执行行为时，他人请求加入…",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_JoinFailed_1",
+                                "pb_com_job_farm_cultivate_crop_JoinFailed_2"
+                            ]
+                        }
+                    ],
+                    "template": "commandJoinFailed"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_job_farm_cultivate_crop_Ongoing",
+                    "variants": [
+                        {
+                            "_comment": "2.1.2 行动中途",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Ongoing_1"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_job_farm_cultivate_crop_Interrupt",
+                    "variants": [
+                        {
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "trembling"
+                            ],
+                            "useActiveTags": false,
+                            "requirement": {
+                                "requireSelfAttitudeKey": "Fear"
+                            },
+                            "_comment": "2.2.3 态度：恐惧 有他人登场",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Interrupt_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAttitudeKey": "Badwill"
+                            },
+                            "_comment": "2.2.2 态度：恶意 有他人登场",
+                            "extraSelfPortraitTags": [
+                                "disgusted",
+                                "disappointed"
+                            ],
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Interrupt_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAttitudeKey": "Goodwill"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "excited",
+                                "surprised"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.2.1 态度：好意 有他人登场",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Interrupt_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAttitudeKey": "Desire"
+                            },
+                            "_comment": "2.2.4 态度：欲望 有他人登场",
+                            "extraSelfPortraitTags": [
+                                "shy"
+                            ],
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Interrupt_4"
+                            ]
+                        },
+                        {
+                            "_comment": "2.2.5 态度：普通 有他人登场",
+                            "extraSelfPortraitTags": [
+                                "focused"
+                            ],
+                            "useActiveTags": false,
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Interrupt_5"
+                            ],
+                            "requirement": {
+                                "requireEPSuccess": false
+                            }
+                        }
+                    ],
+                    "template": "interaction"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_job_farm_cultivate_crop",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "responses": [
+                                        "pb_com_job_farm_cultivate_crop_5"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_4"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "excited",
+                                        "surprised",
+                                        "intrigued",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.3 成功（正面反馈）行动结束结果",
+                                    "responses": [
+                                        "pb_com_job_farm_cultivate_crop_7"
+                                    ]
+                                }
+                            ],
+                            "_comment": "2.5.4 成功（负面反馈）行动结束结果",
+                            "extraSelfPortraitTags": [
+                                "frustrated",
+                                "pouting",
+                                "complaining",
+                                "glare",
+                                "teary",
+                                "doubt",
+                                "bored",
+                                "annoyed",
+                                "disappointed"
+                            ],
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_6"
+                            ]
+                        },
+                        {
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "excited",
+                                        "surprised",
+                                        "intrigued",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.5.1 失败但正面反馈",
+                                    "responses": [
+                                        "pb_com_job_farm_cultivate_crop_9"
+                                    ]
+                                }
+                            ],
+                            "_comment": "2.5.2 失败且负面反馈",
+                            "extraSelfPortraitTags": [
+                                "frustrated",
+                                "pouting",
+                                "complaining",
+                                "glare",
+                                "teary",
+                                "doubt",
+                                "bored",
+                                "annoyed",
+                                "disappointed"
+                            ],
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_8"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_job_farm_cultivate_crop_Refuse",
+                    "interruptSelfJob": true,
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like",
+                                        "requireEPSuccess": false
+                                    },
+                                    "_comment": "2.3.1 友好拒绝 NPC未执行行为时，他人邀请…",
+                                    "extraSelfPortraitTags": [
+                                        "apology",
+                                        "shy",
+                                        "gentle"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_job_farm_cultivate_crop_Refuse_3"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "apology",
+                                "awkward",
+                                "busy",
+                                "uninterested",
+                                "cold",
+                                "tired",
+                                "distant"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.3.2 不友好拒绝 NPC未执行行为时，他人邀请…",
+                            "responses": [
+                                "pb_com_job_farm_cultivate_crop_Refuse_1",
+                                "pb_com_job_farm_cultivate_crop_Refuse_2"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_job_farm_cultivate_crop_Begin_1": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Begin_2": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Begin_3": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Begin_4": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Tryjoin_1": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Joined_1": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Join_Refused_1": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Join_1": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Join_2": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Join_3": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_JoinFailed_1": "$self$直起腰看了一眼。\n\"这片田我自己照看就行，不用过来帮忙。\"",
+                "pb_com_job_farm_cultivate_crop_JoinFailed_2": "$self$摇了摇头。\n\"人多了反而容易踩坏苗，算了吧。\"",
+                "pb_com_job_farm_cultivate_crop_JoinFailed_3": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Ongoing_1": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Interrupt_1": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Interrupt_2": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Interrupt_3": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Interrupt_4": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Interrupt_5": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_4": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_5": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_6": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_7": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_8": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_9": "(unimplemented)",
+                "pb_com_job_farm_cultivate_crop_Refuse_1": "$self$摇摇头。\n\"现在不想去照料作物，换个时间吧。\"",
+                "pb_com_job_farm_cultivate_crop_Refuse_2": "$self$摆了摆手。\n\"地里的活先不了，我没那个力气。\"",
+                "pb_com_job_farm_cultivate_crop_Refuse_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

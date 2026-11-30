@@ -1,0 +1,547 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_instrument_practice_outdoor_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Interrupt_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Interrupt_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_instrument_practice_outdoor_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "pb_com_instrument_practice_outdoor_Begin_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Begin_1"
+                            ],
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "独自（对象是自己）",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Begin_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Begin_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_instrument_practice_outdoor",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受·判定失败",
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定失败",
+                                            "responses": [
+                                                "pb_com_instrument_practice_outdoor_3"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_instrument_practice_outdoor_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受·判定成功",
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定成功",
+                                            "responses": [
+                                                "pb_com_instrument_practice_outdoor_5"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_instrument_practice_outdoor_4"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_1"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "自己（单人） → 自己 ｜ 接受",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "_comment": "自己（单人） → 自己 ｜ 接受·判定失败",
+                                    "responses": [
+                                        "pb_com_instrument_practice_outdoor_7"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "自己（单人） → 自己 ｜ 接受·判定成功",
+                                    "responses": [
+                                        "pb_com_instrument_practice_outdoor_8"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_6"
+                            ],
+                            "requirement": {
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_9"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "判定成功",
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER"
+                                            },
+                                            "_comment": "自己（单人） → 玩家 ｜ 接受·判定成功",
+                                            "responses": [
+                                                "pb_com_instrument_practice_outdoor_11"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_instrument_practice_outdoor_10"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "_comment": "判定失败",
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "targetBaseID": "PLAYER"
+                                            },
+                                            "_comment": "自己（单人） → 玩家 ｜ 接受·判定失败",
+                                            "responses": [
+                                                "pb_com_instrument_practice_outdoor_13"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_instrument_practice_outdoor_12"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_instrument_practice_outdoor_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 拒绝",
+                                    "responses": [
+                                        "pb_com_instrument_practice_outdoor_Refuse_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Refuse_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Refuse_4"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Refuse_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_instrument_practice_outdoor_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Join_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Join_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_instrument_practice_outdoor_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "受方 → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_instrument_practice_outdoor_Ongoing_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Ongoing_1"
+                            ],
+                            "_comment": "受方 → NPC ｜ 接受",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "allowRecording": true
+                            }
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "allowRecording": true
+                            },
+                            "_comment": "独自（对象是自己）",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Ongoing_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Ongoing_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "pb_com_instrument_practice_outdoor_Ongoing_5"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_instrument_practice_outdoor_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_JoinFailed_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_JoinFailed_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_instrument_practice_outdoor_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Joined_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Joined_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_instrument_practice_outdoor_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Tryjoin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Tryjoin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_instrument_practice_outdoor_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Join_Refused_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_instrument_practice_outdoor_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_instrument_practice_outdoor_Interrupt_1": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Interrupt_2": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Begin_1": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Begin_2": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Begin_3": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Begin_4": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_1": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_2": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_3": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_4": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_5": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_6": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_7": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_8": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_9": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_10": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_11": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_12": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_13": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Refuse_1": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Refuse_2": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Refuse_3": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Refuse_4": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Refuse_5": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Join_1": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Join_2": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Ongoing_1": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Ongoing_2": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Ongoing_3": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Ongoing_4": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Ongoing_5": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_JoinFailed_1": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_JoinFailed_2": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Joined_1": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Joined_2": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Tryjoin_1": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Tryjoin_2": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Join_Refused_1": "(unimplemented)",
+                "pb_com_instrument_practice_outdoor_Join_Refused_2": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

@@ -427,6 +427,7 @@
 "charaPortrait_change_title":"修改$name$的立绘套组为……",
 "charaPortrait_change_confirm":"保存并退出",
 "charaPortrait_change_abort":"放弃变更并退出",
+"charaPortrait_change_reset":"重置为$original_template$的立绘",
 
 "comLogs_causes_previousLogs_positive": "<link=\"$linkTooltip$\">前回互动$amount$</link>",
 "comLogs_causes_previousLogs_negative": "<link=\"$linkTooltip$\">前回互动$amount$</link>",
@@ -2246,6 +2247,7 @@
 "charaPortrait_change_title": "Change $name$'s portrait set to...",
 "charaPortrait_change_confirm": "Save and Exit",
 "charaPortrait_change_abort": "Discard Changes and Exit",
+"charaPortrait_change_reset": "Reset to $original_template$'s portraits",
 
 "comLogs_causes_reduced_consciousness_tooltip": "Characters with reduced consciousness cannot determine whether to allow the target to execute this type of command",
 

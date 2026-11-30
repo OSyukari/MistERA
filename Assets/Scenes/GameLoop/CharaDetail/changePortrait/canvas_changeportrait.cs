@@ -9,6 +9,10 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
 
     public RectTransform portraitList;
     public scr_HoverableText title;
+    /// <summary>
+    /// [重置为 $original_template$ 的立绘]: selects the character's own base template (wired in prefab, optionID assigned at runtime)
+    /// </summary>
+    public scr_SelectableText btn_resetToOwnTemplate;
 
     int chara_refID = -1;
     Character_Trainable _chara;
@@ -42,8 +46,16 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
 
         title.SetText(LocalizeDictionary.QueryThenParse("charaPortrait_change_title").Replace("$name$", chara.FullName));
 
+        if (btn_resetToOwnTemplate != null)
+        {
+            var own = OwnTemplate;
+            btn_resetToOwnTemplate.SetText(LocalizeDictionary.QueryThenParse("charaPortrait_change_reset")
+                .Replace("$original_template$", own == null ? (chara == null ? "" : chara.BaseID) : own.FullName));
+        }
+
         foreach (var template in scr_System_Serializer.current.MasterList.Character_Bases.baseCharacters)
         {
+            if (template.hideFromPortraitSelection) continue;
             if (template.Portrait == null || template.Portrait.portraitPriorityList.Count < 1) continue;
             //if (template.full)
             int hash = AssertUniqueHash(template.GetHashCode());
@@ -82,6 +94,7 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
 
         foreach (scr_SelectableText button in GetComponentsInChildren<scr_SelectableText>(true))
         {
+            if (button == btn_resetToOwnTemplate) continue;
            // Debug.Log("Button " + button + " " + button.optionID);
             switch (button.optionID)
             {
@@ -98,6 +111,14 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
                 validatorsByID.Add(button.optionID, button.Validator);
             }
 
+        }
+        if (btn_resetToOwnTemplate != null)
+        {
+            int id = AssertUniqueHash(btn_resetToOwnTemplate.GetHashCode());
+            btn_resetToOwnTemplate.Initialize(this, new ButtonValidator_ResetToOwnTemplate(this));
+            btn_resetToOwnTemplate.optionID = id;
+            buttonsByID.Add(id, btn_resetToOwnTemplate);
+            validatorsByID.Add(id, btn_resetToOwnTemplate.Validator);
         }
         // build all presetList
         ValidateAll();
@@ -119,11 +140,15 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
             switch (optionID)
             {
                 case -9999: // confirm exit
-                    chara.PortraitManager.SetTemplate(CurrentTemplate);
+                    // own template clears the override instead of pinning it
+                    chara.PortraitManager.SetTemplate(CurrentTemplate == OwnTemplate ? null : CurrentTemplate);
+                    scr_System_CampaignManager.current.NotifyCurrentTargetEXReset();
+                    scr_System_CampaignManager.current.NotifyCurrentTargetReset();
                     onDestroyCallback?.Invoke();
                     scr_System_SceneManager.current.UnloadLastCanvasFromScene();
                     break;
                 case 9999: // abort exit
+                    scr_System_CampaignManager.current.NotifyCurrentTargetEXReset();
                     onDestroyCallback?.Invoke();
                     scr_System_SceneManager.current.UnloadLastCanvasFromScene();
                     break;
@@ -154,7 +179,7 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
 
         if (unload)
         {
-
+            scr_System_CampaignManager.current.NotifyCurrentTargetEXReset();
             scr_System_SceneManager.current.UnloadLastCanvasFromScene();
         }
     }
@@ -173,6 +198,8 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
             // update
             if (scr_System_CampaignManager.current.CurrentTargetEX_Box != null)
             {
+                scr_System_CampaignManager.current.CurrentTargetEX_Box.currentHandler = null;
+                scr_System_CampaignManager.current.CurrentTargetEX_Box.currentPortrait = "";
                 scr_System_CampaignManager.current.CurrentTargetEX_Box.InitializeWithArgument(_currentTemplate);
             }
             else
@@ -183,6 +210,54 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
     }
 
 
+
+    /// <summary>
+    /// The character's own base template (BaseID), ignoring any portraitBaseIDOverride
+    /// </summary>
+    public Character_SerializableBase OwnTemplate
+    {
+        get
+        {
+            if (chara == null) return null;
+            return scr_System_Serializer.current.MasterList.Character_Bases.GetByID(chara.BaseID);
+        }
+    }
+
+    public class ButtonValidator_ResetToOwnTemplate : ButtonValidator, I_ButtonClickable
+    {
+        new scr_canvas_changeportrait parent;
+        public ButtonValidator_ResetToOwnTemplate(scr_canvas_changeportrait parent) : base(parent)
+        {
+            this.parent = parent;
+        }
+
+        public override bool IsButtonValid()
+        {
+            var own = parent.OwnTemplate;
+            if (own == null)
+            {
+                tooltip = parent.chara == null ? "parent canvas chara is null" : $"cannot find Base Character with baseID {parent.chara.BaseID}";
+                return false;
+            }
+            else if (own.Portrait == null || own.Portrait.portraitPriorityList.Count < 1)
+            {
+                tooltip = $"Base Character {own.baseID} does not have Portrait manager";
+                return false;
+            }
+            else if (parent.CurrentTemplate == own)
+            {
+                tooltip = "";
+                return false;
+            }
+            tooltip = "";
+            return true;
+        }
+
+        public void OnClickButton()
+        {
+            parent.CurrentTemplate = parent.OwnTemplate;
+        }
+    }
 
     public class ButtonValidator_SelectPortrait : ButtonValidator, I_ButtonClickable
     {

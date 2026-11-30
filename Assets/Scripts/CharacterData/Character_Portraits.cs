@@ -333,6 +333,7 @@ public class PortraitManager
             case CharaPortrait_Image i: return i.icon_path;
             case CharaPortrait_Spine s: return s.icon_path;
             case CharaPortrait_LandscapeImage l: return l.icon_path;
+            case CharaPortrait_ImageSprite sp: return sp.icon_path;
             default: return "";
         }
     }
@@ -710,6 +711,19 @@ public class PortraitManager
                 s.AddRange(variant.tagsMatch);
                 // s2.AddRange(variant.tagsMatch);
             }
+            if (portrait is CharaPortrait_ImageSprite spriteHandler && spriteHandler.layers != null)
+            {
+                foreach (var layer in spriteHandler.layers)
+                {
+                    if (layer == null) continue;
+                    if (layer.tagsMatch != null) s.AddRange(layer.tagsMatch);
+                    if (layer.variants == null) continue;
+                    foreach (var v in layer.variants)
+                    {
+                        if (v != null && v.tagsMatch != null) s.AddRange(v.tagsMatch);
+                    }
+                }
+            }
         }
         Utility.DistinctInPlace(s);
         Utility.DistinctInPlace(s2);
@@ -784,6 +798,7 @@ public class PortraitManager
         forceRefresh = forceRefresh || handler != null;
         if (_cache_ActivityPortrait == null || forceRefresh)
         {
+            if (box != null) box.spriteClickToggle = false;
             if (handler != null)
             {
                 tags_active = handler.SelfPortraitTag;
@@ -950,7 +965,18 @@ public class PortraitManager
     {
         if (box != null && box.currentlyRunning == null)
         {
-             Debug.Log("clicked!");
+            Debug.Log("clicked!");
+            if (box.currentHandler is CharaPortrait_ImageSprite && _cache_ActivityPortrait == box.currentHandler && tags_active != null)
+            {
+                box.spriteClickToggle = !box.spriteClickToggle;
+                GetValidPortraitWithHandler(tags_active, tags_active_target, in _cache_ActivityPortrait, out var ppath, out _, box);
+                if (!string.IsNullOrEmpty(ppath) && ppath != _cache_ActivityPortrait_path)
+                {
+                    _cache_ActivityPortrait_path = ppath;
+                    box.Draw(_cache_ActivityPortrait.DrawPortrait(box, _cache_ActivityPortrait_path, true));
+                    return;
+                }
+            }
             DrawActivityPortrait(box, null, true, true);
            // _cache_ActivityPortrait.Click();
         }
@@ -1877,6 +1903,1123 @@ public class PortraitManager
                 portraitBox.currentPortrait = pathOverride;
                 portraitBox.NotifyEndDraw();
             }
+        }
+    }
+
+    /// <summary>
+    /// JSON-defined layered sprite portrait handler. Resolves ordered layers (base body, clothing, expression, effects, etc.)
+    /// against character state and portrait tags, then composites them on the GPU via PortraitSpriteCompositor into a cached Sprite.
+    /// Supports both full-canvas PNG stacks (e.g. RPG Maker busts) and atlas sprite sheets with pixel src/dst rects (e.g. EraTW EagloV).
+    /// </summary>
+    public class CharaPortrait_ImageSprite : CharaPortrait
+    {
+        public enum LayerMatchMode { first, all }
+        public enum SpriteFilterMode { bilinear, point }
+
+        /// <summary>
+        /// One drawable image piece (in the reusable sprites table or inline inside a layer variant).
+        /// All coordinates use top-left (0, 0) pixel origin.
+        /// </summary>
+        public class SpritePiece
+        {
+            /// <summary>Optional key into CharaPortrait_ImageSprite.sprites; inline fields override the referenced sprite.</summary>
+            public string sprite = "";
+            /// <summary>Image asset address (falls back to referenced sprite's image, then handler default_image).</summary>
+            public string image = "";
+            /// <summary>Source rect [x, y, w, h] in top-left pixels; null/empty = full texture.</summary>
+            public int[] src = null;
+            /// <summary>Destination [x, y] or [x, y, w, h] in top-left canvas pixels; null = [0, 0] at src size.</summary>
+            public int[] dst = null;
+            public bool flipX = false;
+            public bool flipY = false;
+            public float opacity = 1f;
+        }
+
+        public class SpriteLayerVariant
+        {
+            public bool Enable = true;
+            public List<string> tagsMatch = new List<string>();
+            public List<string> tagsExclude = new List<string>();
+            public CharaReq charaReq = null;
+            public List<PortraitValidators> Conditions = new List<PortraitValidators>();
+
+            /// <summary>When true, matching this variant intentionally draws nothing (stops fallback in "first" mode).</summary>
+            public bool none = false;
+
+            // Inline single-piece fields (convenience so simple configs don't need a nested pieces array)
+            public string sprite = "";
+            public string image = "";
+            public int[] src = null;
+            public int[] dst = null;
+            public bool flipX = false;
+            public bool flipY = false;
+            public float opacity = 1f;
+
+            /// <summary>Optional multi-piece output (drawn in order when this variant matches).</summary>
+            public List<SpritePiece> pieces = null;
+
+            public bool Validate(List<string> tags)
+            {
+                if (!Enable) return false;
+                if (tagsExclude != null && tags != null && tagsExclude.Any(tags.Contains)) return false;
+                if (tagsMatch == null || tagsMatch.Count < 1) return true;
+                return tags != null && Utility.ListContainsStrict(tags, tagsMatch);
+            }
+
+            public bool Validate(Character_Trainable c)
+            {
+                if (!Enable) return false;
+                if (charaReq != null)
+                {
+                    if (c == null) return false;
+                    List<string> tooltip = null;
+                    if (!CharaReqUtility.Validate(charaReq, ref tooltip, c, out bool _)) return false;
+                }
+                if (Conditions == null || Conditions.Count < 1) return true;
+                foreach (var cond in Conditions) if (c == null || !cond.Validate(c)) return false;
+                return true;
+            }
+        }
+
+        public class SpriteLayer
+        {
+            public string id = "";
+            public bool Enable = true;
+            [JsonConverter(typeof(StringEnumConverter))] public LayerMatchMode mode = LayerMatchMode.first;
+
+            /// <summary>
+            /// When None (default), this layer is composited onto the character canvas and follows portrait_offset_x/y/size.
+            /// When set to a box anchor (e.g. BottomLeft, BottomRight, TopRight, Center), this layer renders as an
+            /// independent UI overlay on the portrait box with its own scale and x/y offset.
+            /// </summary>
+            [JsonConverter(typeof(StringEnumConverter))] public PortraitOverlayAnchor overlay_anchor = PortraitOverlayAnchor.None;
+            public float overlay_offset_x = 0f;
+            public float overlay_offset_y = 0f;
+            public float overlay_scale = 1f;
+
+            // Optional layer-level gating (skips the whole layer if not matched)
+            public List<string> tagsMatch = new List<string>();
+            public List<string> tagsExclude = new List<string>();
+            public CharaReq charaReq = null;
+            public List<PortraitValidators> Conditions = new List<PortraitValidators>();
+
+            public List<SpriteLayerVariant> variants = new List<SpriteLayerVariant>();
+
+            public bool Validate(List<string> tags, Character_Trainable c)
+            {
+                if (!Enable) return false;
+                if (tagsExclude != null && tags != null && tagsExclude.Any(tags.Contains)) return false;
+                if (tagsMatch != null && tagsMatch.Count > 0 && (tags == null || !Utility.ListContainsStrict(tags, tagsMatch))) return false;
+                if (charaReq != null)
+                {
+                    if (c == null) return false;
+                    List<string> tooltip = null;
+                    if (!CharaReqUtility.Validate(charaReq, ref tooltip, c, out bool _)) return false;
+                }
+                if (Conditions != null && Conditions.Count > 0)
+                {
+                    foreach (var cond in Conditions) if (c == null || !cond.Validate(c)) return false;
+                }
+                return true;
+            }
+        }
+
+        /// <summary>Optional external JSON config container when config_path is used for large definitions.</summary>
+        public class ExternalSpriteConfig
+        {
+            public int canvas_width = 0;
+            public int canvas_height = 0;
+            public string default_image = "";
+            public string icon_path = "";
+            public int[] icon_crop = null;
+            [JsonConverter(typeof(StringEnumConverter))] public SpriteFilterMode? filter_mode = null;
+            public Dictionary<string, SpritePiece> sprites = null;
+            public List<SpriteLayer> layers = null;
+        }
+
+        /// <summary>Canvas width in pixels. 0 = auto-inferred from the first drawn layer piece.</summary>
+        public int canvas_width = 0;
+        /// <summary>Canvas height in pixels. 0 = auto-inferred from the first drawn layer piece.</summary>
+        public int canvas_height = 0;
+        /// <summary>Default atlas/image address used when a piece omits "image".</summary>
+        public string default_image = "";
+        /// <summary>Static icon fallback path when icon_crop is not set.</summary>
+        public string icon_path = "";
+        /// <summary>Optional [x, y, w, h] top-left crop rect on the assembled canvas for generating the character icon.</summary>
+        public int[] icon_crop = null;
+        /// <summary>Optional external JSON asset address (short path) to load sprites/layers from when the config is large.</summary>
+        public string config_path = "";
+        [JsonConverter(typeof(StringEnumConverter))] public ImageOrientation image_orientation = ImageOrientation.auto;
+        [JsonConverter(typeof(StringEnumConverter))] public SpriteFilterMode filter_mode = SpriteFilterMode.bilinear;
+
+        /// <summary>Optional reusable named sprite pieces (e.g. imported from an atlas sheet).</summary>
+        public Dictionary<string, SpritePiece> sprites = new Dictionary<string, SpritePiece>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>Ordered bottom-to-top layers assembled into the final portrait.</summary>
+        public List<SpriteLayer> layers = new List<SpriteLayer>();
+
+        [JsonIgnore] bool _externalLoaded = false;
+
+        // Runtime recipe cache mapping deterministic composite keys -> draw instructions
+        struct ResolvedPiece
+        {
+            public string Image;
+            public Rect Src;
+            public Rect Dst;
+            public bool FlipX;
+            public bool FlipY;
+            public float Opacity;
+        }
+
+        class ResolvedOverlay
+        {
+            public string SpriteKey;
+            public PortraitOverlayAnchor Anchor;
+            public float OffsetX;
+            public float OffsetY;
+            public float Scale;
+            public FilterMode FilterMode;
+            public List<ResolvedPiece> Pieces;
+        }
+
+        class CompositeRecipe
+        {
+            public string BaseKey;
+            public int CanvasWidth;
+            public int CanvasHeight;
+            public FilterMode FilterMode;
+            public List<ResolvedPiece> Pieces;
+            public List<ResolvedOverlay> Overlays;
+        }
+
+        const string CompositeKeyPrefix = "imgsprite:";
+        const string OverlayKeyPrefix = "imgsprite_ov:";
+        const string IconCropSuffix = "#icon";
+        const int MaxRecipeCacheEntries = 1024;
+        static readonly Dictionary<string, CompositeRecipe> _recipeCache = new Dictionary<string, CompositeRecipe>();
+
+        [JsonIgnore] string _lastCompositeKey = null;
+        [JsonIgnore] CompositeRecipe _lastRecipe = null;
+
+        public CharaPortrait_ImageSprite() { }
+
+        bool HasIconCrop => icon_crop != null && icon_crop.Length >= 4 && icon_crop[2] > 0 && icon_crop[3] > 0;
+        FilterMode UnityFilterMode => filter_mode == SpriteFilterMode.point ? FilterMode.Point : FilterMode.Bilinear;
+
+        public override void RebuildInternal()
+        {
+            EnsureExternalConfigLoaded();
+        }
+
+        void EnsureExternalConfigLoaded()
+        {
+            if (_externalLoaded || string.IsNullOrEmpty(config_path)) return;
+            _externalLoaded = true;
+
+            var serializer = scr_System_Serializer.current;
+            if (serializer == null) return;
+            string fullPath = serializer.GetFullPath(config_path);
+            if (string.IsNullOrEmpty(fullPath) || !System.IO.File.Exists(fullPath))
+            {
+                if (scr_System_CentralControl.current != null && scr_System_CentralControl.current.LogPrefs.DLog_Portraits)
+                    Debug.LogWarning($"CharaPortrait_ImageSprite: config_path [{config_path}] not found.");
+                return;
+            }
+            try
+            {
+                var ext = JsonConvert.DeserializeObject<ExternalSpriteConfig>(System.IO.File.ReadAllText(fullPath), UtilityEX.SerializerSettings);
+                if (ext == null) return;
+                if (canvas_width <= 0 && ext.canvas_width > 0) canvas_width = ext.canvas_width;
+                if (canvas_height <= 0 && ext.canvas_height > 0) canvas_height = ext.canvas_height;
+                if (string.IsNullOrEmpty(default_image) && !string.IsNullOrEmpty(ext.default_image)) default_image = ext.default_image;
+                if (string.IsNullOrEmpty(icon_path) && !string.IsNullOrEmpty(ext.icon_path)) icon_path = ext.icon_path;
+                if (!HasIconCrop && ext.icon_crop != null) icon_crop = ext.icon_crop;
+                if (ext.filter_mode.HasValue) filter_mode = ext.filter_mode.Value;
+                if (ext.sprites != null)
+                {
+                    if (sprites == null) sprites = new Dictionary<string, SpritePiece>(StringComparer.OrdinalIgnoreCase);
+                    foreach (var kv in ext.sprites)
+                    {
+                        if (!sprites.ContainsKey(kv.Key)) sprites[kv.Key] = kv.Value;
+                    }
+                }
+                if ((layers == null || layers.Count == 0) && ext.layers != null)
+                {
+                    layers = ext.layers;
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"CharaPortrait_ImageSprite: failed to load config_path [{config_path}]: {e}");
+            }
+        }
+
+        public override CharaPortrait Copy()
+        {
+            var newEntry = new CharaPortrait_ImageSprite();
+            newEntry.portrait_offset_size = this.portrait_offset_size;
+            newEntry.portrait_offset_x = this.portrait_offset_x;
+            newEntry.portrait_offset_y = this.portrait_offset_y;
+            newEntry.icon_offset_size = this.icon_offset_size;
+            newEntry.icon_offset_x = this.icon_offset_x;
+            newEntry.icon_offset_y = this.icon_offset_y;
+            newEntry.AllowXAxisFlip = this.AllowXAxisFlip;
+            newEntry.Disable = this.Disable;
+            newEntry.Variants = this.Variants;
+            newEntry.RequireSelfContextKeys = this.RequireSelfContextKeys;
+            newEntry.RequireTargetContextKeys = this.RequireTargetContextKeys;
+            newEntry.charaReq = this.charaReq;
+
+            newEntry.canvas_width = this.canvas_width;
+            newEntry.canvas_height = this.canvas_height;
+            newEntry.default_image = this.default_image;
+            newEntry.icon_path = this.icon_path;
+            newEntry.icon_crop = this.icon_crop;
+            newEntry.config_path = this.config_path;
+            newEntry.image_orientation = this.image_orientation;
+            newEntry.filter_mode = this.filter_mode;
+            newEntry.sprites = this.sprites;
+            newEntry.layers = this.layers;
+            newEntry._externalLoaded = this._externalLoaded;
+            return newEntry;
+        }
+
+        public override bool isValid()
+        {
+            if (Disable) return false;
+            EnsureExternalConfigLoaded();
+            return layers != null && layers.Count > 0;
+        }
+
+        public override bool isValidForBox(scr_CharPortraitBox box)
+        {
+            if (image_orientation == ImageOrientation.landscape) return box != null && box.picture_landscape_group != null;
+            return true;
+        }
+
+        bool TryResolvePiece(SpritePiece piece, out ResolvedPiece resolved)
+        {
+            resolved = default;
+            if (piece == null) return false;
+
+            SpritePiece basePiece = null;
+            if (!string.IsNullOrEmpty(piece.sprite) && sprites != null)
+            {
+                sprites.TryGetValue(piece.sprite, out basePiece);
+            }
+
+            string img = !string.IsNullOrEmpty(piece.image) ? piece.image
+                : (basePiece != null && !string.IsNullOrEmpty(basePiece.image) ? basePiece.image : default_image);
+            if (string.IsNullOrEmpty(img)) return false;
+
+            int[] srcArr = (piece.src != null && piece.src.Length >= 4) ? piece.src : basePiece?.src;
+            int[] dstArr = (piece.dst != null && piece.dst.Length >= 2) ? piece.dst : basePiece?.dst;
+
+            Rect srcRect = (srcArr != null && srcArr.Length >= 4)
+                ? new Rect(srcArr[0], srcArr[1], srcArr[2], srcArr[3])
+                : Rect.zero;
+
+            Rect dstRect;
+            if (dstArr != null && dstArr.Length >= 4)
+                dstRect = new Rect(dstArr[0], dstArr[1], dstArr[2], dstArr[3]);
+            else if (dstArr != null && dstArr.Length >= 2)
+                dstRect = new Rect(dstArr[0], dstArr[1], 0f, 0f);
+            else
+                dstRect = Rect.zero;
+
+            bool fx = piece.flipX || (basePiece != null && basePiece.flipX);
+            bool fy = piece.flipY || (basePiece != null && basePiece.flipY);
+            float op = piece.opacity * (basePiece != null ? basePiece.opacity : 1f);
+            if (op <= 0f) return false;
+
+            resolved = new ResolvedPiece
+            {
+                Image = img,
+                Src = srcRect,
+                Dst = dstRect,
+                FlipX = fx,
+                FlipY = fy,
+                Opacity = Mathf.Clamp01(op)
+            };
+            return true;
+        }
+
+        void AppendVariantPieces(SpriteLayerVariant v, List<ResolvedPiece> output)
+        {
+            if (v.none) return;
+            if (v.pieces != null && v.pieces.Count > 0)
+            {
+                for (int i = 0; i < v.pieces.Count; i++)
+                {
+                    if (TryResolvePiece(v.pieces[i], out var rp)) output.Add(rp);
+                }
+                return;
+            }
+            if (!string.IsNullOrEmpty(v.sprite) || !string.IsNullOrEmpty(v.image) || (v.src != null && v.src.Length >= 4))
+            {
+                var inline = new SpritePiece
+                {
+                    sprite = v.sprite,
+                    image = v.image,
+                    src = v.src,
+                    dst = v.dst,
+                    flipX = v.flipX,
+                    flipY = v.flipY,
+                    opacity = v.opacity
+                };
+                if (TryResolvePiece(inline, out var rp)) output.Add(rp);
+            }
+        }
+
+        static readonly List<string> _braCheckTags = new List<string> { "breast", "torso" };
+        static readonly List<string> _pantyCheckTags = new List<string> { "vagina", "lower" };
+
+        static bool HasExactLayerEquip(Character_Body body, List<string> partTags, BodyEquipLayer targetLayer)
+        {
+            if (body?.Body == null) return false;
+            foreach (var part in body.Body)
+            {
+                if (part == null) continue;
+                bool matched = false;
+                for (int i = 0; i < partTags.Count; i++)
+                {
+                    if (part.hasTag(partTags[i])) { matched = true; break; }
+                }
+                if (!matched) continue;
+                foreach (var slot in part.availableSlots)
+                {
+                    if (part.TryGetEquip(out _, targetLayer, slot) || part.TryGetCover(out _, targetLayer, slot))
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        static void AppendSpriteStateTags(Character_Trainable c, List<string> tags)
+        {
+            if (c == null) return;
+
+            var body = c.Body;
+            if (body != null)
+            {
+                // Clothing state (matches EagloV NUDITYCHECK: 服 / 内衣 / 胸罩 / 胖次 / 裸 + 半脱)
+                // GetRevealingScoreByTag(tag, layer) sums layers strictly above `layer`:
+                //   BodyEquipLayer.Skin -> Inner + Outer (shirts, skirts, dresses, coats)
+                //   BodyEquipLayer.None -> Skin + Inner + Outer (underwear + regular clothes + outerwear)
+                bool clothedTop = body.GetRevealingScoreByTag("torso", BodyEquipLayer.Skin) > 0;
+                bool clothedBottom = body.GetRevealingScoreByTag("lower", BodyEquipLayer.Skin) > 0;
+                bool anyTop = body.GetRevealingScoreByTag("breast", BodyEquipLayer.None) > 0 || body.GetRevealingScoreByTag("torso", BodyEquipLayer.None) > 0;
+                bool anyBottom = body.GetRevealingScoreByTag("vagina", BodyEquipLayer.None) > 0 || body.GetRevealingScoreByTag("lower", BodyEquipLayer.None) > 0;
+                bool hasBra = HasExactLayerEquip(body, _braCheckTags, BodyEquipLayer.Skin);
+                bool hasPanty = HasExactLayerEquip(body, _pantyCheckTags, BodyEquipLayer.Skin);
+
+                if (!anyTop) tags.Add("sprite_top_bare");
+                if (!anyBottom) tags.Add("sprite_bottom_bare");
+                if (hasBra) tags.Add("sprite_has_bra");
+                if (hasPanty) tags.Add("sprite_has_panty");
+                if (clothedTop != clothedBottom) tags.Add("sprite_half_dressed");
+
+                // Special outfit tags from equipped clothing items (ID / Tags)
+                var equippedRefs = body.EquippedItemRefs;
+                if (equippedRefs != null && equippedRefs.Count > 0)
+                {
+                    for (int i = 0; i < equippedRefs.Count; i++)
+                    {
+                        var item = body.ResolveEquip(equippedRefs[i]);
+                        if (item == null) continue;
+
+                        string baseId = item.BaseID ?? "";
+                        var itemTags = item.Tags;
+
+                        bool isBunny = baseId.IndexOf("bunny", StringComparison.OrdinalIgnoreCase) >= 0
+                            || (itemTags != null && (itemTags.Contains("bunny") || itemTags.Contains("reverse_bunny")));
+                        if (isBunny) tags.Add("bunny");
+
+                        bool isOpenShirt = baseId.IndexOf("open_shirt", StringComparison.OrdinalIgnoreCase) >= 0
+                            || (itemTags != null && (itemTags.Contains("open_shirt") || itemTags.Contains("front_open_shirt")));
+                        if (isOpenShirt) tags.Add("open_shirt");
+
+                        bool isHospitalPatient = baseId.IndexOf("hospital_patient", StringComparison.OrdinalIgnoreCase) >= 0
+                            || baseId.IndexOf("patient_gown", StringComparison.OrdinalIgnoreCase) >= 0
+                            || (itemTags != null && (itemTags.Contains("hospital_patient") || itemTags.Contains("patient_gown")));
+                        if (isHospitalPatient) tags.Add("hospital_patient");
+
+                        if (itemTags != null)
+                        {
+                            for (int ti = 0; ti < itemTags.Count; ti++)
+                            {
+                                string t = itemTags[ti];
+                                if (!string.IsNullOrEmpty(t) && t.StartsWith("sprite_", StringComparison.Ordinal))
+                                    tags.Add(t);
+                            }
+                        }
+                    }
+                }
+
+                if (clothedTop || clothedBottom)
+                {
+                    tags.Add("sprite_clothed");
+                }
+                else if (anyTop && anyBottom)
+                {
+                    tags.Add("sprite_underwear");
+                }
+                else if (anyTop)
+                {
+                    tags.Add("sprite_bra_only");
+                }
+                else if (anyBottom)
+                {
+                    tags.Add("sprite_panty_only");
+                }
+                else
+                {
+                    tags.Add("sprite_naked");
+                }
+
+                // Breast size tiers (绝壁 / 贫乳 / 普乳 / 巨乳 / 爆乳)
+                string sizeB = body.Size_B?.ID ?? "";
+                switch (sizeB)
+                {
+                    case "trait_Size_B_none":
+                    case "trait_Size_B_AAA":
+                        tags.Add("bust_flat");
+                        break;
+                    case "trait_Size_B_AA":
+                    case "trait_Size_B_A":
+                        tags.Add("bust_small");
+                        break;
+                    case "trait_Size_B_B":
+                    case "trait_Size_B_C":
+                        tags.Add("bust_medium");
+                        break;
+                    case "trait_Size_B_D":
+                    case "trait_Size_B_E":
+                        tags.Add("bust_large");
+                        break;
+                    case "trait_Size_B_F":
+                    case "trait_Size_B_G":
+                    case "trait_Size_B_H":
+                        tags.Add("bust_huge");
+                        break;
+                    default:
+                        tags.Add("bust_medium");
+                        break;
+                }
+
+                // Futanari / male parts
+                if (body.HasMaleParts) tags.Add("has_penis");
+
+                // Internal semen fill, belly inflation, toys, lubrication
+                float vFillPct = 0f;
+                float aFillPct = 0f;
+                bool bellyInflated = false;
+                bool stomachCum = false;
+                bool vToy = false;
+                bool aToy = false;
+                bool wet = false;
+
+                var internals = body.Internals;
+                if (internals != null)
+                {
+                    for (int i = 0; i < internals.Count; i++)
+                    {
+                        var organ = internals[i];
+                        if (organ == null) continue;
+
+                        bool isVagOrWomb = organ.hasTag("vagina") || organ.hasTag("womb");
+                        bool isAnal = organ.hasTag("anus") || organ.hasTag("guts");
+                        bool isStomach = organ.hasTag("stomach");
+
+                        if (isVagOrWomb)
+                        {
+                            if (organ.ContainsCum)
+                            {
+                                float pct = Mathf.Max(organ.ExpandedCapacityPercentageLiquid, organ.CumVolume > 0f ? 0.25f : 0f);
+                                if (pct > vFillPct) vFillPct = pct;
+                            }
+                            if (organ.isVisiblyExpanded) bellyInflated = true;
+                            if (organ.hasTag("vagina") && organ.EffectiveLubrication >= 2f) wet = true;
+                            if (HasInsertedToy(organ)) vToy = true;
+                        }
+                        else if (isAnal)
+                        {
+                            if (organ.ContainsCum)
+                            {
+                                float pct = Mathf.Max(organ.ExpandedCapacityPercentageLiquid, organ.CumVolume > 0f ? 0.3f : 0f);
+                                if (pct > aFillPct) aFillPct = pct;
+                            }
+                            if (organ.isVisiblyExpanded) bellyInflated = true;
+                            if (HasInsertedToy(organ)) aToy = true;
+                        }
+                        else if (isStomach)
+                        {
+                            if (organ.ContainsCum) stomachCum = true;
+                            if (organ.isVisiblyExpanded) bellyInflated = true;
+                        }
+                    }
+                }
+
+                if (vFillPct >= 0.20f) tags.Add("v_cum_20");
+                if (vFillPct >= 0.40f) tags.Add("v_cum_40");
+                if (vFillPct >= 0.60f) tags.Add("v_cum_60");
+                if (vFillPct >= 0.95f) tags.Add("v_cum_100");
+                if (aFillPct >= 0.30f) tags.Add("a_cum_30");
+                if (aFillPct >= 0.80f) tags.Add("a_cum_80");
+                if (vFillPct >= 0.50f || aFillPct >= 0.50f) bellyInflated = true;
+                if (bellyInflated) tags.Add("belly_inflated");
+                if (stomachCum) tags.Add("stomach_cum");
+                if (vToy) tags.Add("v_toy");
+                if (aToy) tags.Add("a_toy");
+                if (wet) tags.Add("wet");
+            }
+
+            // ── Future / Stubbed sprite state tags ──────────────────────────────
+            // Wire these up when the corresponding mechanics/clothing items exist:
+            // - "v_toy" / "a_toy": rotor (跳蛋) / vibrator (振动棒) inserted in vagina/anus (currently checks item tags "toy"/"vibrator"/"dildo"/"plug")
+            // - "urination": active urination act/status (放尿 / 湿穴放尿 / 溢精放尿)
+            // - "bunny" / "sheer_shirt" / "naked_shirt": special outfit tags (Eirin 兔女郎 / 半透衫 / 裸衬衫)
+            // - "bandaid" / "sports_underwear" / "swimsuit": special underwear tags (創口貼 / 运动 / 连体内衣)
+            // - "zun": Satori's special ZUN-face expression (EagloV表情_zun颜_49)
+            // - "deep": deep uterus penetration (突入子宫)
+
+            // Pregnancy & fertilization stages (mirrors Womb.ovumImage / OvumState)
+            bool hasPregLate = c.isVisiblyPregnant;
+            bool hasPregEarly = false;
+            bool hasFertilized = false;
+            if (c.wombs != null)
+            {
+                for (int i = 0; i < c.wombs.Count; i++)
+                {
+                    var w = c.wombs[i];
+                    if (w == null) continue;
+                    if (w.eggs != null)
+                    {
+                        for (int ei = 0; ei < w.eggs.Count; ei++)
+                        {
+                            var egg = w.eggs[ei];
+                            if (egg == null || egg.State == OvumState.Aborted) continue;
+                            if (egg.State >= OvumState.Second_trimester) hasPregLate = true;
+                            else if (egg.State >= OvumState.Implanted) hasPregEarly = true;
+                            else if (egg.State == OvumState.Fertilized) hasFertilized = true;
+                        }
+                    }
+                    if (w.FertilizedEggs > 0) hasFertilized = true;
+                }
+            }
+            if (hasPregLate)
+            {
+                tags.Add("preg_late");
+                tags.Add("belly_inflated");
+            }
+            else if (hasPregEarly)
+            {
+                tags.Add("preg_early");
+            }
+            else if (hasFertilized)
+            {
+                tags.Add("preg_fertilized");
+            }
+
+            // Status-driven emotion / arousal / alcohol / climax / pain
+            var stats = c.Stats;
+            if (stats != null)
+            {
+                var mood = stats.Mood;
+                if (mood != null)
+                {
+                    if (mood.Severity <= -3.0f) { tags.Add("furious"); tags.Add("bad_mood"); }
+                    else if (mood.Severity <= -1.0f) { tags.Add("bad_mood"); }
+                    else if (mood.Severity >= 2.0f) { tags.Add("good_mood"); }
+                }
+
+                var alcohol = stats.FindStatusByExactID("chara_status_alcohol");
+                if (alcohol != null)
+                {
+                    // Chara_Status.json: index 0 = 0, index 1 = Sober (<=19), index 2 = Slightly Drunk (<=39), index 3 = Drunk (<=59)
+                    if (alcohol.SeverityIndex >= 3) { tags.Add("drunk_heavy"); tags.Add("drunk"); }
+                    else if (alcohol.SeverityIndex >= 2) { tags.Add("drunk"); }
+                }
+
+                var lust = stats.Lust;
+                if (lust != null)
+                {
+                    // Chara_Status_Sex.json: <=0.9 satisfied, <=1.9 low, <=2.9 high, >2.9 very high
+                    if (lust.Severity >= 3.0f) { tags.Add("estrus"); tags.Add("aroused_high"); tags.Add("aroused"); }
+                    else if (lust.Severity >= 2.0f) { tags.Add("aroused_high"); tags.Add("aroused"); }
+                    else if (lust.Severity >= 1.0f) { tags.Add("aroused"); }
+                }
+
+                var aphrodisiac = stats.FindStatusByExactID("chara_status_aphrodisiac");
+                if (aphrodisiac != null && aphrodisiac.Severity > 0f)
+                {
+                    tags.Add("estrus");
+                    tags.Add("aroused_high");
+                    tags.Add("aroused");
+                }
+
+                var climaxing = stats.Climaxing;
+                var afterClimax = stats.AfterClimax;
+                bool isClimax = (climaxing != null && climaxing.Severity > 0f) || (afterClimax != null && afterClimax.Severity > 0f);
+                if (isClimax)
+                {
+                    tags.Add("climax");
+                    if (stats.ConsecutiveClimaxCount >= 3 || (climaxing != null && climaxing.SeverityIndex >= 2))
+                        tags.Add("climax_strong");
+                }
+
+                var pain = stats.FindStatusEXByExactID("chara_status_pain");
+                if (pain != null && pain.SeverityIndex >= 4)
+                {
+                    tags.Add("pain");
+                }
+            }
+        }
+
+        static bool HasInsertedToy(BodyInternal_Instance organ)
+        {
+            var contents = organ.Contains;
+            if (contents == null || contents.Count == 0) return false;
+            for (int i = 0; i < contents.Count; i++)
+            {
+                var item = contents[i];
+                if (item == null || item is Item_Instance_Cum) continue;
+                var itemTags = item.Tags;
+                if (itemTags == null) continue;
+                if (itemTags.Contains("toy") || itemTags.Contains("vibrator") || itemTags.Contains("dildo") || itemTags.Contains("plug")) return true;
+            }
+            return false;
+        }
+
+        string ResolveCompositeKey(List<string> tags, bool clickToggled = false)
+        {
+            EnsureExternalConfigLoaded();
+            if (layers == null || layers.Count == 0) return "";
+
+            var character = Owner?.Owner;
+            List<string> evalTags = tags != null ? new List<string>(tags) : new List<string>();
+            if (clickToggled) evalTags.Add("portrait_alt");
+            if (character != null)
+            {
+                AppendSpriteStateTags(character, evalTags);
+                Utility.DistinctInPlace(evalTags);
+            }
+            var resolved = new List<ResolvedPiece>(layers.Count);
+            List<ResolvedOverlay> overlays = null;
+
+            for (int l = 0; l < layers.Count; l++)
+            {
+                var layer = layers[l];
+                if (layer == null || layer.variants == null || layer.variants.Count == 0) continue;
+                if (!layer.Validate(evalTags, character)) continue;
+
+                bool isOverlay = layer.overlay_anchor != PortraitOverlayAnchor.None;
+                List<ResolvedPiece> targetList = isOverlay ? new List<ResolvedPiece>(2) : resolved;
+
+                for (int vi = 0; vi < layer.variants.Count; vi++)
+                {
+                    var variant = layer.variants[vi];
+                    if (variant == null) continue;
+                    if (!variant.Validate(evalTags) || !variant.Validate(character)) continue;
+
+                    AppendVariantPieces(variant, targetList);
+                    if (layer.mode == LayerMatchMode.first) break;
+                }
+
+                if (isOverlay && targetList.Count > 0)
+                {
+                    if (overlays == null) overlays = new List<ResolvedOverlay>(4);
+                    var ovSb = new StringBuilder(targetList.Count * 48);
+                    ovSb.Append((int)filter_mode);
+                    AppendPiecesHashInput(ovSb, targetList);
+                    overlays.Add(new ResolvedOverlay
+                    {
+                        SpriteKey = OverlayKeyPrefix + ComputeFnv1a64Hex(ovSb.ToString()),
+                        Anchor = layer.overlay_anchor,
+                        OffsetX = layer.overlay_offset_x,
+                        OffsetY = layer.overlay_offset_y,
+                        Scale = layer.overlay_scale,
+                        FilterMode = UnityFilterMode,
+                        Pieces = targetList
+                    });
+                }
+            }
+
+            if (resolved.Count == 0 && (overlays == null || overlays.Count == 0)) return "";
+
+            // Base character composite key (excludes independent overlays so base texture & icon crop are reused cleanly)
+            var baseSb = new StringBuilder(resolved.Count * 48);
+            baseSb.Append(canvas_width).Append('x').Append(canvas_height).Append(':').Append((int)filter_mode);
+            AppendPiecesHashInput(baseSb, resolved);
+            string baseKey = CompositeKeyPrefix + ComputeFnv1a64Hex(baseSb.ToString());
+
+            string key = baseKey;
+            if (overlays != null && overlays.Count > 0)
+            {
+                var fullSb = new StringBuilder(baseKey.Length + overlays.Count * 48);
+                fullSb.Append(baseKey);
+                for (int i = 0; i < overlays.Count; i++)
+                {
+                    var ov = overlays[i];
+                    fullSb.Append('#').Append(ov.SpriteKey)
+                          .Append('@').Append((int)ov.Anchor)
+                          .Append(',').Append(Mathf.RoundToInt(ov.OffsetX * 100f))
+                          .Append(',').Append(Mathf.RoundToInt(ov.OffsetY * 100f))
+                          .Append(',').Append(Mathf.RoundToInt(ov.Scale * 1000f));
+                }
+                key = CompositeKeyPrefix + ComputeFnv1a64Hex(fullSb.ToString());
+            }
+
+            if (!_recipeCache.TryGetValue(key, out var recipe))
+            {
+                if (_recipeCache.Count >= MaxRecipeCacheEntries) _recipeCache.Clear();
+                recipe = new CompositeRecipe
+                {
+                    BaseKey = baseKey,
+                    CanvasWidth = canvas_width,
+                    CanvasHeight = canvas_height,
+                    FilterMode = UnityFilterMode,
+                    Pieces = resolved,
+                    Overlays = overlays
+                };
+                _recipeCache[key] = recipe;
+            }
+            if (baseKey != key && !_recipeCache.ContainsKey(baseKey))
+            {
+                _recipeCache[baseKey] = new CompositeRecipe
+                {
+                    BaseKey = baseKey,
+                    CanvasWidth = canvas_width,
+                    CanvasHeight = canvas_height,
+                    FilterMode = UnityFilterMode,
+                    Pieces = resolved,
+                    Overlays = null
+                };
+            }
+            _lastCompositeKey = key;
+            _lastRecipe = recipe;
+            return key;
+        }
+
+        static void AppendPiecesHashInput(StringBuilder sb, List<ResolvedPiece> pieces)
+        {
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                var p = pieces[i];
+                sb.Append('|').Append(p.Image)
+                  .Append('@').Append((int)p.Src.x).Append(',').Append((int)p.Src.y).Append(',').Append((int)p.Src.width).Append(',').Append((int)p.Src.height)
+                  .Append('>').Append((int)p.Dst.x).Append(',').Append((int)p.Dst.y).Append(',').Append((int)p.Dst.width).Append(',').Append((int)p.Dst.height)
+                  .Append(',').Append(p.FlipX ? '1' : '0').Append(p.FlipY ? '1' : '0')
+                  .Append(',').Append(Mathf.RoundToInt(p.Opacity * 1000f));
+            }
+        }
+
+        static string ComputeFnv1a64Hex(string input)
+        {
+            ulong hash = 14695981039346656037UL;
+            for (int i = 0; i < input.Length; i++)
+            {
+                hash ^= input[i];
+                hash *= 1099511628211UL;
+            }
+            return hash.ToString("x16");
+        }
+
+        internal override string PortraitPath(List<string> tags)
+        {
+            return ResolveCompositeKey(tags, false);
+        }
+
+        internal override string PortraitPath(List<string> tags, scr_CharPortraitBox box)
+        {
+            return ResolveCompositeKey(tags, box != null && box.spriteClickToggle);
+        }
+
+        internal override string IconPath(List<string> tags)
+        {
+            if (HasIconCrop || string.IsNullOrEmpty(icon_path))
+            {
+                string compositeKey = ResolveCompositeKey(tags, false);
+                if (!string.IsNullOrEmpty(compositeKey))
+                {
+                    string baseKey = (_recipeCache.TryGetValue(compositeKey, out var r) && !string.IsNullOrEmpty(r.BaseKey))
+                        ? r.BaseKey
+                        : compositeKey;
+                    return HasIconCrop ? (baseKey + IconCropSuffix) : baseKey;
+                }
+            }
+            return icon_path;
+        }
+
+        CompositeRecipe GetRecipe(string compositeKey)
+        {
+            if (_recipeCache.TryGetValue(compositeKey, out var recipe)) return recipe;
+            if (compositeKey == _lastCompositeKey && _lastRecipe != null) return _lastRecipe;
+            return null;
+        }
+
+        IEnumerator EnsureCompositeSpriteCoroutine(string compositeKey, Action<Sprite> onDone)
+        {
+            var recipe = GetRecipe(compositeKey);
+            string baseKey = (recipe != null && !string.IsNullOrEmpty(recipe.BaseKey)) ? recipe.BaseKey : compositeKey;
+
+            var cc = scr_System_CentralControl.current;
+            if (cc.GetSprite(baseKey, out var cached))
+            {
+                onDone?.Invoke(cached);
+                yield break;
+            }
+            if (recipe == null || recipe.Pieces == null || recipe.Pieces.Count == 0)
+            {
+                onDone?.Invoke(SpriteAsset.transparent);
+                yield break;
+            }
+
+            yield return EnsurePiecesSpriteCoroutine(baseKey, recipe.CanvasWidth, recipe.CanvasHeight, false, recipe.FilterMode, recipe.Pieces, onDone);
+        }
+
+        IEnumerator EnsurePiecesSpriteCoroutine(string cacheKey, int canvasW, int canvasH, bool tightFit, FilterMode filterMode, List<ResolvedPiece> pieces, Action<Sprite> onDone)
+        {
+            var cc = scr_System_CentralControl.current;
+            if (cc.GetSprite(cacheKey, out var cached))
+            {
+                onDone?.Invoke(cached);
+                yield break;
+            }
+            if (pieces == null || pieces.Count == 0)
+            {
+                onDone?.Invoke(SpriteAsset.transparent);
+                yield break;
+            }
+
+            // Load every unique source image once (reusing CentralControl's sprite/texture cache)
+            var loadedTextures = new Dictionary<string, Texture2D>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                string imgPath = pieces[i].Image;
+                if (string.IsNullOrEmpty(imgPath) || loadedTextures.ContainsKey(imgPath)) continue;
+
+                if (cc.GetSprite(imgPath, out var srcSprite) && srcSprite != null && srcSprite.texture != null)
+                {
+                    loadedTextures[imgPath] = srcSprite.texture;
+                }
+                else
+                {
+                    Texture2D loaded = null;
+                    yield return AssetsLoader.LoadTextureCoroutine(imgPath, tex => loaded = tex);
+                    if (loaded != null)
+                    {
+                        var made = cc.MakeSprite(imgPath, loaded);
+                        loadedTextures[imgPath] = made != null ? made.texture : loaded;
+                    }
+                    else
+                    {
+                        loadedTextures[imgPath] = null;
+                    }
+                }
+            }
+
+            var commands = new List<PortraitSpriteCompositor.DrawCommand>(pieces.Count);
+            int w = canvasW;
+            int h = canvasH;
+
+            if (tightFit)
+            {
+                // Pack overlay pieces tightly to their own bounding box (0,0 origin) so SetNativeSize matches actual overlay dimensions
+                float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
+                bool single = pieces.Count == 1;
+                for (int i = 0; i < pieces.Count; i++)
+                {
+                    var p = pieces[i];
+                    if (!loadedTextures.TryGetValue(p.Image, out var tex) || tex == null) continue;
+                    float pw = p.Dst.width > 0f ? p.Dst.width : (p.Src.width > 0f ? p.Src.width : tex.width);
+                    float ph = p.Dst.height > 0f ? p.Dst.height : (p.Src.height > 0f ? p.Src.height : tex.height);
+                    float px = single ? 0f : p.Dst.x;
+                    float py = single ? 0f : p.Dst.y;
+                    if (px < minX) minX = px;
+                    if (py < minY) minY = py;
+                    if (px + pw > maxX) maxX = px + pw;
+                    if (py + ph > maxY) maxY = py + ph;
+                }
+                if (minX == float.MaxValue)
+                {
+                    onDone?.Invoke(SpriteAsset.transparent);
+                    yield break;
+                }
+                w = Mathf.Max(1, Mathf.RoundToInt(maxX - minX));
+                h = Mathf.Max(1, Mathf.RoundToInt(maxY - minY));
+
+                for (int i = 0; i < pieces.Count; i++)
+                {
+                    var p = pieces[i];
+                    if (!loadedTextures.TryGetValue(p.Image, out var tex) || tex == null) continue;
+                    float pw = p.Dst.width > 0f ? p.Dst.width : (p.Src.width > 0f ? p.Src.width : tex.width);
+                    float ph = p.Dst.height > 0f ? p.Dst.height : (p.Src.height > 0f ? p.Src.height : tex.height);
+                    float px = single ? 0f : (p.Dst.x - minX);
+                    float py = single ? 0f : (p.Dst.y - minY);
+                    commands.Add(new PortraitSpriteCompositor.DrawCommand
+                    {
+                        Texture = tex,
+                        SrcPixels = p.Src,
+                        DstPixels = new Rect(px, py, pw, ph),
+                        FlipX = p.FlipX,
+                        FlipY = p.FlipY,
+                        Opacity = p.Opacity
+                    });
+                }
+            }
+            else
+            {
+                for (int i = 0; i < pieces.Count; i++)
+                {
+                    var p = pieces[i];
+                    if (!loadedTextures.TryGetValue(p.Image, out var tex) || tex == null) continue;
+
+                    if (w <= 0) w = p.Src.width > 0f ? Mathf.RoundToInt(p.Src.width) : tex.width;
+                    if (h <= 0) h = p.Src.height > 0f ? Mathf.RoundToInt(p.Src.height) : tex.height;
+
+                    commands.Add(new PortraitSpriteCompositor.DrawCommand
+                    {
+                        Texture = tex,
+                        SrcPixels = p.Src,
+                        DstPixels = p.Dst,
+                        FlipX = p.FlipX,
+                        FlipY = p.FlipY,
+                        Opacity = p.Opacity
+                    });
+                }
+            }
+
+            Texture2D compositeTex = PortraitSpriteCompositor.Composite(w, h, commands, filterMode);
+            Sprite compositeSprite = compositeTex != null ? cc.MakeSprite(cacheKey, compositeTex) : SpriteAsset.transparent;
+            onDone?.Invoke(compositeSprite);
+        }
+
+        public override IEnumerator DrawPortrait(scr_CharPortraitBox portraitBox, string pathOverride, bool lowPriority = false)
+        {
+            if (string.IsNullOrEmpty(pathOverride))
+            {
+                yield return base.DrawPortrait(portraitBox, pathOverride, lowPriority);
+                yield break;
+            }
+
+            Sprite sprite = null;
+            yield return EnsureCompositeSpriteCoroutine(pathOverride, s => sprite = s);
+
+            var recipe = GetRecipe(pathOverride);
+            List<PortraitOverlayDraw> overlayDraws = null;
+            if (recipe != null && recipe.Overlays != null && recipe.Overlays.Count > 0)
+            {
+                overlayDraws = new List<PortraitOverlayDraw>(recipe.Overlays.Count);
+                for (int i = 0; i < recipe.Overlays.Count; i++)
+                {
+                    var ov = recipe.Overlays[i];
+                    Sprite ovSprite = null;
+                    yield return EnsurePiecesSpriteCoroutine(ov.SpriteKey, 0, 0, true, ov.FilterMode, ov.Pieces, s => ovSprite = s);
+                    if (ovSprite != null && ovSprite != SpriteAsset.transparent)
+                    {
+                        overlayDraws.Add(new PortraitOverlayDraw
+                        {
+                            Sprite = ovSprite,
+                            Anchor = ov.Anchor,
+                            OffsetX = ov.OffsetX,
+                            OffsetY = ov.OffsetY,
+                            Scale = ov.Scale
+                        });
+                    }
+                }
+            }
+
+            if (UseLandscape(portraitBox, sprite))
+            {
+                portraitBox.HideWebp();
+                portraitBox.picture_landscape.sprite = sprite;
+                if (portraitBox.spineRect != null) portraitBox.spineRect.gameObject.SetActive(false);
+                portraitBox.picture.gameObject.SetActive(false);
+                portraitBox.picture_landscape_group.alpha = 1;
+                portraitBox.currentPortrait = pathOverride;
+            }
+            else
+            {
+                portraitBox.HideWebp();
+                portraitBox.picture.sprite = sprite;
+                portraitBox.picture.gameObject.SetActive(true);
+                if (portraitBox.picture_landscape_group != null) portraitBox.picture_landscape_group.alpha = 0;
+                if (portraitBox.spineRect != null) portraitBox.spineRect.gameObject.SetActive(false);
+                portraitBox.currentPortrait = pathOverride;
+                portraitBox.UpdateAnchor(this);
+                portraitBox.SetSpriteOverlays(overlayDraws);
+            }
+            portraitBox.NotifyEndDraw();
+        }
+
+        public override IEnumerator DrawIcon(scr_CharIconBox iconBox, string pathOverride)
+        {
+            if (string.IsNullOrEmpty(pathOverride))
+            {
+                yield return base.DrawIcon(iconBox, pathOverride);
+                yield break;
+            }
+
+            var cc = scr_System_CentralControl.current;
+            Sprite sprite = null;
+
+            if (cc.GetSprite(pathOverride, out var cached))
+            {
+                sprite = cached;
+            }
+            else if (pathOverride.EndsWith(IconCropSuffix, StringComparison.Ordinal) && pathOverride.StartsWith(CompositeKeyPrefix, StringComparison.Ordinal))
+            {
+                string baseKey = pathOverride.Substring(0, pathOverride.Length - IconCropSuffix.Length);
+                Sprite baseSprite = null;
+                yield return EnsureCompositeSpriteCoroutine(baseKey, s => baseSprite = s);
+
+                if (baseSprite != null && baseSprite.texture != null && HasIconCrop)
+                {
+                    var cropRect = new Rect(icon_crop[0], icon_crop[1], icon_crop[2], icon_crop[3]);
+                    var croppedTex = PortraitSpriteCompositor.CropTexture(baseSprite.texture, cropRect, UnityFilterMode);
+                    sprite = croppedTex != null ? cc.MakeSprite(pathOverride, croppedTex) : baseSprite;
+                }
+                else
+                {
+                    sprite = baseSprite ?? SpriteAsset.transparent;
+                }
+            }
+            else if (pathOverride.StartsWith(CompositeKeyPrefix, StringComparison.Ordinal))
+            {
+                yield return EnsureCompositeSpriteCoroutine(pathOverride, s => sprite = s);
+            }
+            else
+            {
+                Texture2D loaded = null;
+                yield return AssetsLoader.LoadTextureCoroutine(pathOverride, tex => loaded = tex);
+                sprite = cc.MakeSprite(pathOverride, loaded);
+            }
+
+            iconBox.picture.sprite = sprite ?? SpriteAsset.transparent;
+            iconBox.picture.SetNativeSize();
+            iconBox.picture.rectTransform.anchoredPosition = new Vector2(icon_offset_x, icon_offset_y);
+            iconBox.picture.rectTransform.localScale = new Vector3(icon_offset_size, icon_offset_size, icon_offset_size);
+        }
+
+        protected bool UseLandscape(scr_CharPortraitBox portraitBox, Sprite sprite)
+        {
+            if (!CharaPortrait_Image.BoxAcceptsLandscape(portraitBox)) return false;
+            switch (image_orientation)
+            {
+                case ImageOrientation.landscape: return true;
+                case ImageOrientation.portrait: return false;
+                default: return sprite != null && sprite.rect.width > sprite.rect.height;
+            }
+        }
+
+        public override void SetPortraitOffsets(float offsetX, float offsetY, float offsetSize)
+        {
+            if (image_orientation == ImageOrientation.landscape) return;
+            if (isGenerated) return;
+            Owner?.MarkCustomized();
+            this.portrait_offset_x = offsetX;
+            this.portrait_offset_y = offsetY;
+            this.portrait_offset_size = offsetSize;
         }
     }
 }

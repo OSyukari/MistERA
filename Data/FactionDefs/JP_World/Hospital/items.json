@@ -34,6 +34,7 @@
         {
             "id":"clothing_jp_hospital_surgical_gown",
             "displayName":"Surgical Gown",
+            "Tags":["hospital_patient"],
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Equippable",

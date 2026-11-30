@@ -1,5 +1,6 @@
 {
     "baseID": "creature_animal_dog_large_template_1",
+    "hideFromPortraitSelection": true,
     "Template":{
         "Appearance": "Male",
         "BodyType": "Default",

@@ -1,5 +1,6 @@
 {
     "baseID": "jp_store_clerk_44",
+    "hideFromPortraitSelection": true,
     "_comment": "Generic female store clerk, single portrait.",
     "Portrait": {
         "portraitPriorityList": [

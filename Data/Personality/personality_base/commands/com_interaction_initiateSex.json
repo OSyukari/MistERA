@@ -1,0 +1,374 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_initiateSex",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "sleeping",
+                                        "relaxed",
+                                        "unaware"
+                                    ],
+                                    "_comment": "2.1.1 睡眠中 口上文",
+                                    "responses": [
+                                        "pb_com_interaction_initiateSex_1"
+                                    ],
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle",
+                                        "still",
+                                        "relaxed"
+                                    ],
+                                    "_comment": "2.1.2 时停中 口上文",
+                                    "responses": [
+                                        "pb_com_interaction_initiateSex_2"
+                                    ],
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "2.2.1 独自一人 口上文",
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "blush",
+                                "shy",
+                                "surprised",
+                                "happy",
+                                "aroused",
+                                "closed_eyes",
+                                "masturbate"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_initiateSex_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "邀请结果 施方 已接受",
+                            "responses": [
+                                "pb_com_interaction_initiateSex_4"
+                            ],
+                            "requirement": {
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_player only version": {
+                                "requirement": {
+                                    "targetBaseID": "PLAYER"
+                                }
+                            },
+                            "_strong com variant": {
+                                "requireCOMStrongVariant": true
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "love",
+                                        "happy",
+                                        "relaxed",
+                                        "blush",
+                                        "affectionate",
+                                        "aroused",
+                                        "smile"
+                                    ],
+                                    "_comment": "2.3.1 结果正面 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_interaction_initiateSex_6"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfForced": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "scared",
+                                        "fear",
+                                        "forced",
+                                        "trembling",
+                                        "cry",
+                                        "sad",
+                                        "pain"
+                                    ],
+                                    "_comment": "2.4.2 结果正面 未允许 屈服 口上文",
+                                    "responses": [
+                                        "pb_com_interaction_initiateSex_7"
+                                    ]
+                                }
+                            ],
+                            "_comment": "2.4.1 结果正面 未允许 口上文",
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "blush",
+                                "shy",
+                                "surprised",
+                                "happy",
+                                "aroused",
+                                "awkward"
+                            ],
+                            "responses": [
+                                "pb_com_interaction_initiateSex_5"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "allowRecording": true
+                            }
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_initiateSex_Refuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_interaction_initiateSex_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "angry",
+                                "disgusted",
+                                "surprised",
+                                "serious",
+                                "glare"
+                            ],
+                            "useActiveTags": false,
+                            "_comment": "2.4.4 指令失败拒绝 无允许 敌意 口上文",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sorry",
+                                        "tired",
+                                        "shy",
+                                        "awkward",
+                                        "sigh",
+                                        "smile",
+                                        "happy",
+                                        "relaxed"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.3.2 指令失败拒绝 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_interaction_initiateSex_Refuse_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "surprised",
+                                        "shy",
+                                        "blush",
+                                        "sigh",
+                                        "smile",
+                                        "happy"
+                                    ],
+                                    "useActiveTags": false,
+                                    "_comment": "2.4.3 指令失败拒绝 无允许 善意 口上文",
+                                    "responses": [
+                                        "pb_com_interaction_initiateSex_Refuse_4"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_interaction_initiateSex_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_interaction_initiateSex_Refuse_5"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_initiateSex_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_initiateSex_Begin_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_initiateSex_Begin_2"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_initiateSex_Begin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_interaction_initiateSex_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_initiateSex_Ongoing_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_initiateSex_Ongoing_2"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_interaction_initiateSex_Ongoing_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_interaction_initiateSex_1": "(unimplemented)",
+                "pb_com_interaction_initiateSex_2": "(unimplemented)",
+                "pb_com_interaction_initiateSex_3": "(unimplemented)",
+                "pb_com_interaction_initiateSex_4": "(unimplemented)",
+                "pb_com_interaction_initiateSex_5": "(unimplemented)",
+                "pb_com_interaction_initiateSex_6": "(unimplemented)",
+                "pb_com_interaction_initiateSex_7": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Refuse_1": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Refuse_2": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Refuse_3": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Refuse_4": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Refuse_5": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Begin_1": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Begin_2": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Begin_3": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Ongoing_1": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Ongoing_2": "(unimplemented)",
+                "pb_com_interaction_initiateSex_Ongoing_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

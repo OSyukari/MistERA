@@ -1,0 +1,475 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_P_lick",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "receiver",
+                                "blowjob"
+                            ],
+                            "_comment": "受方 被舔肉棒",
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "responses": [
+                                                "pb_com_sex_oral_P_lick_6"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_5"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessLTE": "Failure"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "selfTags": [
+                                                    "restrained"
+                                                ]
+                                            },
+                                            "responses": [
+                                                "pb_com_sex_oral_P_lick_8"
+                                            ]
+                                        }
+                                    ],
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_7"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_9"
+                                    ]
+                                }
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "sex",
+                                "doer",
+                                "blowjob",
+                                "disgusted"
+                            ],
+                            "_comment": "攻方 舔肉棒 无允许",
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_10"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "攻方 舔肉棒 结果正面",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_11"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "targetTags": [
+                                            "condom_filled"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "blush"
+                                    ],
+                                    "_comment": "攻方 舔戴着装满精液的避孕套的肉棒",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_12"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true,
+                                        "requireSelfAction": false,
+                                        "requireTargetAction": false
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "doer",
+                                        "blowjob",
+                                        "blush"
+                                    ],
+                                    "_comment": "攻方 舔肉棒 有允许",
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_13"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "template": "commandResult"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_P_lick_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_Refuse_1"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_Refuse_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_Refuse_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_Refuse_4"
+                            ]
+                        }
+                    ],
+                    "template": "commandRefuse"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_P_lick_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_Climax_1"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方兜底（受方无法行动时也成立）",
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_Climax_2"
+                            ]
+                        }
+                    ],
+                    "template": "commandClimax"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_P_lick_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_Begin_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_Begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_Begin_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_Begin_5"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_Begin_4"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 开始 com_sex_oral_P_lick",
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_Begin_6"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_sex_oral_P_lick_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "responses": [
+                                        "pb_com_sex_oral_P_lick_Ongoing_2"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_Ongoing_1"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 com_sex_oral_P_lick 进行中",
+                            "responses": [
+                                "pb_com_sex_oral_P_lick_Ongoing_3"
+                            ]
+                        }
+                    ],
+                    "template": "commandAct"
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_sex_oral_P_lick_1": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_2": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_3": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_4": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_5": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_6": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_7": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_8": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_9": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_10": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_11": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_12": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_13": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Refuse_1": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Refuse_2": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Refuse_3": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Refuse_4": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Climax_1": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Climax_2": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Begin_1": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Begin_2": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Begin_3": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Begin_4": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Begin_5": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Begin_6": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Ongoing_1": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Ongoing_2": "(unimplemented)",
+                "pb_com_sex_oral_P_lick_Ongoing_3": "(unimplemented)"
+            },
+            "en-us": {}
+        }
+    }
+}

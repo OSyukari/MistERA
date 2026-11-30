@@ -126,7 +126,9 @@ public abstract partial class TA_DocBuilderBase
     /// 49: template entry lookups with listener newcomer (_Interrupt / _Join / _JoinFailed) know the listener acts: the
     ///     doer's default requireTargetAction is about the newcomer, not a receiver that may be unaware (template role-split
     ///     coverage likewise). commandJoin / JoinFailed / Interrupt require a receiver fallback when the receiver can be unaware.
-    public const int ExtractorVersion = 49;
+    /// 50: non-executable shells (COM_ItemFolder and GenerateCOM parent wrappers) and commands whose cases.json overrides drop
+    ///     narr.begin no longer emit noBegin findings or narration cases / new-entry slots.
+    public const int ExtractorVersion = 50;
 
     /// <summary>Personalities whose kojo layers are extracted (any order; [0] first in docs).</summary>
     public List<string> personalities = new List<string>();
