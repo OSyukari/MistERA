@@ -22,6 +22,8 @@ public partial class TA_CommandDocBuilder
         /// do either (COM.kojoParticipants via TA_KojoParticipants.DocShapes, Plan_KojoTemplates.md §7.12).
         /// </summary>
         public bool pair, solo, ongoing, partnerEnding, sex, d20, joinable, strong, group, itemExec;
+        /// <summary>comTag touch (touch / massage acts).</summary>
+        public bool touch;
         /// <summary>Several doers in one package (the player acting alongside an NPC): see CoDoers.</summary>
         public bool coDoers;
         /// <summary>
@@ -42,6 +44,7 @@ public partial class TA_CommandDocBuilder
             if (ongoing) f.Add("ongoing");
             if (partnerEnding) f.Add("partnerEnding");
             if (sex) f.Add("sex");
+            if (sex || touch) f.Add("sexOrTouch");
             if (d20) f.Add("d20");
             if (joinable) f.Add("joinable");
             if (strong) f.Add("strong");
@@ -62,6 +65,7 @@ public partial class TA_CommandDocBuilder
             // LogMessage_After requires Success (not merely Accept) and skips COM_Sex.
             partnerEnding = pair && !(com is COM_Sex) && com.HasAutoDC,
             sex = com.comTags.Contains("sex"),
+            touch = com.comTags.Contains("touch"),
             d20 = com.HasAutoDC,
             joinable = com.allowJoining,
             itemExec = com is COM_EquipSingleUseItem,
@@ -185,7 +189,7 @@ public partial class TA_CommandDocBuilder
         var flags = facts.Flags();
         var cases = new JArray();
         if (!com.categoryKojo && !IsNonExecutableShell(com)) NarrationCases(facts, flags, cases);
-        KojoCases(facts, flags, cases);
+        if (!IsGeneratorWrapper) KojoCases(facts, flags, cases);
         ApplyOverrides(cases);
         // a command that falls back to another command's kojo: its own is optional (TA_CommandDocBuilder.KojoFallback)
         if (FallbackOptional)
@@ -342,6 +346,8 @@ public partial class TA_CommandDocBuilder
     {
         CollectOwner(com, field, variantOnly, into);
         if (into.Count < 1 && com.TextSource != null) CollectOwner(com.TextSource, field, variantOnly, into);
+        // an upgrade with no text of its own prints its parent's (COM.UsesUpgradeParentText)
+        if (into.Count < 1 && com.IsUpgrade && com.UpgradeParent != null) CollectOwner(com.UpgradeParent, field, variantOnly, into);
     }
 
     void CollectOwner(COM owner, string field, bool variantOnly, List<NarrEntry> into)
@@ -683,13 +689,21 @@ public partial class TA_CommandDocBuilder
     }
 
     /// <summary>
-    /// An override drops every kojo case (a drop prefix of "kojo."): the command has no kojo, so its scenes look up none
-    /// either (no lookups, no findings) - scene lookups are written by hand, not from the case list.
+    /// A GenerateCOM parent wrapper's own unit (not its `@item` group): it never executes, and its kojo key is the group's
+    /// shared key (generatorGroup kojoKey), looked up, cased and counted on the group unit only.
+    /// </summary>
+    bool IsGeneratorWrapper { get { return unitID == com.ID && com.GenerateCOM != null && com.GenerateCOM.targetCOMClass != null; } }
+
+    /// <summary>
+    /// An override drops every kojo case (a drop prefix of "kojo."), or the unit is a generator wrapper: the command has no
+    /// kojo here, so its scenes look up none either (no lookups, no findings) - scene lookups are written by hand, not
+    /// from the case list.
     /// </summary>
     bool KojoDropped
     {
         get
         {
+            if (IsGeneratorWrapper) return true;
             var all = TA_CaseTemplate.Overrides;
             var keys = OverrideKeys();
             for (int k = 0; k < keys.Count; k++)
@@ -721,18 +735,24 @@ public partial class TA_CommandDocBuilder
 
     void ApplyOverrides(JArray cases)
     {
+        // the command's profile first (e.g. short acts: onComplete optional), then its own overrides, which may undo it
+        ApplyRules(KojoProfile(), cases);
         var all = TA_CaseTemplate.Overrides;
         var keys = OverrideKeys();
         for (int k = 0; k < keys.Count; k++)
+            if (all[keys[k]] is JObject o) ApplyRules(o, cases);
+    }
+
+    /// <summary>One rule set's { drop, optional, require } case id prefixes (an override or a profile).</summary>
+    static void ApplyRules(JObject o, JArray cases)
+    {
+        if (o == null) return;
+        for (int i = cases.Count - 1; i >= 0; i--)
         {
-            if (!(all[keys[k]] is JObject o)) continue;
-            for (int i = cases.Count - 1; i >= 0; i--)
-            {
-                var id = (string)cases[i]["id"];
-                if (Prefixed(o["drop"] as JArray, id)) { cases.RemoveAt(i); continue; }
-                if (Prefixed(o["optional"] as JArray, id)) cases[i]["required"] = false;
-                if (Prefixed(o["require"] as JArray, id)) cases[i]["required"] = true;
-            }
+            var id = (string)cases[i]["id"];
+            if (Prefixed(o["drop"] as JArray, id)) { cases.RemoveAt(i); continue; }
+            if (Prefixed(o["optional"] as JArray, id)) cases[i]["required"] = false;
+            if (Prefixed(o["require"] as JArray, id)) cases[i]["required"] = true;
         }
     }
 

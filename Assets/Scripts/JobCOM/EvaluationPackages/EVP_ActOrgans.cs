@@ -189,8 +189,29 @@ public partial class EvaluationPackage
     BodyInternal_Instance PickActOrgan(bool doerSide)
     {
         var candidates = ActOrganCandidates(doerSide);
+        // an act allowed by an equipped item instead of its prerequisite act (nipple ring, a _noSex copy): use that organ
+        var alternativeTags = ParentlessAlternativeTags(doerSide);
+        if (alternativeTags != null)
+        {
+            var equipped = candidates.FindAll(x => x.WearsEquipTag(alternativeTags));
+            if (equipped.Count > 0) return Utility.GetRandomElement(equipped);
+        }
         var protectedOrgans = ProtectedFreeOrgans(candidates);
         return Utility.GetRandomElement(protectedOrgans.Count > 0 ? protectedOrgans : candidates);
+    }
+
+    /// <summary>
+    /// That side's equip tags of RequireExisting's alternative when this act runs without a prerequisite act (no
+    /// upgrade parent suspended for it - e.g. the _noSex copy of an upgrade); null otherwise.
+    /// </summary>
+    List<string> ParentlessAlternativeTags(bool doerSide)
+    {
+        if (targetCOM == null || p == null || p.upgradeResumeAct != null) return null;
+        var own = targetCOM.VariantAt(p.COMVariantID)?.requirements.requireExisting;
+        var tags = own == null ? null : doerSide ? own.orEquipTags_doer : own.orEquipTags_receiver;
+        if (tags == null || tags.Count < 1)
+            tags = doerSide ? targetCOM.requirements.requireExisting.orEquipTags_doer : targetCOM.requirements.requireExisting.orEquipTags_receiver;
+        return tags != null && tags.Count > 0 ? tags : null;
     }
 
     /// <summary>

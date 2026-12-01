@@ -864,7 +864,7 @@ public class Character_Body
         if (id == -1) return false;
         foreach (BodyPart_Instance part in Body)
         {
-            if (part.EquippedRefIDs.Contains(id) || part.GetInternalByEquipRef(id) != null) return true;
+            if (part.IsEquipped(id) || part.GetInternalByEquipRef(id) != null) return true;
         }
         return false;
     }
@@ -906,7 +906,8 @@ public class Character_Body
     }
 
     internal static bool CanReplaceOutfitEquipment(Item_Instance item)
-        => item == null || (item.RefID >= 0 && Character_Trainable.CanUnequip(item.Comp_Equippable));
+        => item == null || (item.RefID >= 0 && Character_Trainable.CanUnequip(item.Comp_Equippable)
+            && string.IsNullOrEmpty(item.Comp_Equippable.UnequipEventID));
 
     internal bool CanFitOutfitMainSlots(Item_Instance item, Dictionary<string, int> slots)
     {
@@ -920,7 +921,8 @@ public class Character_Body
         return true;
     }
 
-    public bool EquipItem(int itemRefID, int count = 1, bool forceEquip = false, bool preserveProtected = false)
+    public bool EquipItem(int itemRefID, int count = 1, bool forceEquip = false, bool preserveProtected = false,
+        BodyInternal_Instance target = null)
     {
         Item_Instance item = ResolveEquip(itemRefID);
         if (item == null) return false;
@@ -932,7 +934,22 @@ public class Character_Body
         
         //Debug.Log($"Equipping {item.DisplayName} on {Owner.FirstName} with slots [{String.Join("|", comp.equipSlot)}]");
         bool equipped = false;
-        foreach (BodyPart_Instance part in Body)
+        if (target != null)
+        {
+            if (!Internals.Contains(target) || !target.PreviewEquip(item, out bool replaces) || replaces) return false;
+            equipped = target.EquipItem(item);
+            // the part path clears these after its organs; the direct organ path has to do it itself
+            if (equipped)
+            {
+                foreach (BodyPart_Instance part in Body)
+                {
+                    if (!part.internals.Contains(target)) continue;
+                    part.ClearEquipCache();
+                    break;
+                }
+            }
+        }
+        else foreach (BodyPart_Instance part in Body)
         {
             if (part.EquipItem(item, forceEquip, preserveProtected))
             {

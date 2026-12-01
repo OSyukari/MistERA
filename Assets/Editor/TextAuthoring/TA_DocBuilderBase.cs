@@ -128,7 +128,15 @@ public abstract partial class TA_DocBuilderBase
     ///     coverage likewise). commandJoin / JoinFailed / Interrupt require a receiver fallback when the receiver can be unaware.
     /// 50: non-executable shells (COM_ItemFolder and GenerateCOM parent wrappers) and commands whose cases.json overrides drop
     ///     narr.begin no longer emit noBegin findings or narration cases / new-entry slots.
-    public const int ExtractorVersion = 50;
+    /// 51: kojo `cov` gains `stub` (every reached / fitting leaf is template placeholder lines, IsStubLeaf): a gap, not
+    ///     own / inherited coverage.
+    /// 52: generator wrappers (GenerateCOM parent) look up / case no kojo (their @item group owns the shared key); command
+    ///     units carry `role` shell (item folder, generator wrapper) / mirror (item member without itemOverrides).
+    /// 53: command profiles take drop / optional / require case rules (cases.json profiles; sexTouch / shortAct make
+    ///     narr.onComplete optional), applied before the command's own overrides.
+    /// 54: fact sexOrTouch (comTag sex / touch); narr.climax required for every sex / touch command, even without after
+    ///     text; an upgrade without its own narration is covered by its parent's (COM.UsesUpgradeParentText).
+    public const int ExtractorVersion = 54;
 
     /// <summary>Personalities whose kojo layers are extracted (any order; [0] first in docs).</summary>
     public List<string> personalities = new List<string>();
@@ -469,6 +477,7 @@ public abstract partial class TA_DocBuilderBase
         var inherited = new JArray();
         var noBranch = new JArray();
         var missing = new JArray();
+        var stub = new JArray();
         var all = scr_System_Serializer.current.MasterList.Character_Personalities.list;
         bool keepMode = countOnly;
         countOnly = true;
@@ -479,14 +488,39 @@ public abstract partial class TA_DocBuilderBase
             resolvedViaSource = null;
             var found = resolve(p, out var provider, out var entryID);
             if (found == null) { missing.Add(p.ID); continue; }
+            stubShown = 0;
             int shown = KojoSiblings(found.variants, new List<ResponseEntry.Variant>(), new List<string>(), provider, entryID, p.ID, provider != p.ID, ctx);
             if (shown == 0) noBranch.Add(p.ID);
+            else if (stubShown == shown) stub.Add(p.ID);
             else if (provider != p.ID) inherited.Add(p.ID);
             else own.Add(p.ID);
         }
         countOnly = keepMode;
         resolvedViaSource = null;
-        return new JObject { ["own"] = own, ["inherited"] = inherited, ["noBranch"] = noBranch, ["missing"] = missing };
+        return new JObject { ["own"] = own, ["inherited"] = inherited, ["noBranch"] = noBranch, ["missing"] = missing, ["stub"] = stub };
+    }
+
+    /// <summary>Leaves counted by KojoSiblings in count-only mode that are stubs (IsStubLeaf); reset by the caller.</summary>
+    int stubShown;
+
+    /// <summary>Text a template skeleton's placeholder lines start with (Templates/kojo/*.json `placeholder`).</summary>
+    public const string StubPrefix = "(unimplemented";
+
+    /// <summary>
+    /// A kojo leaf whose every line is a template placeholder (`(unimplemented …)`): a stub, not coverage. A leaf with a
+    /// selfEventCall or results does something and isn't a stub.
+    /// </summary>
+    public static bool IsStubLeaf(ResponseEntry.Variant v)
+    {
+        if (v == null || v.responses == null || !string.IsNullOrEmpty(v.selfEventCall) || (v.results != null && v.results.Count > 0)) return false;
+        int lines = 0;
+        for (int i = 0; i < v.responses.Count; i++)
+        {
+            if (string.IsNullOrEmpty(v.responses[i])) continue;
+            lines++;
+            if (!ZH(v.responses[i]).TrimStart().StartsWith(StubPrefix, StringComparison.Ordinal)) return false;
+        }
+        return lines > 0;
     }
 
     /// <summary>
@@ -584,7 +618,11 @@ public abstract partial class TA_DocBuilderBase
         bool leaf = (v.responses != null && v.responses.Count > 0) || v.variants == null || v.variants.Count == 0;
         bool sideEffectOnly = (v.responses == null || v.responses.Count == 0) &&
             (!string.IsNullOrEmpty(v.selfEventCall) || (v.results != null && v.results.Count > 0));
-        if (leaf && countOnly) shown++;
+        if (leaf && countOnly)
+        {
+            shown++;
+            if (IsStubLeaf(v)) stubShown++;
+        }
         else if (leaf && sideEffectOnly)
         {
             shown++;

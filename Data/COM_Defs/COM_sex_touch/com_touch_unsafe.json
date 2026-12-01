@@ -62,6 +62,8 @@
                     "displayName":"com_touch_butt_displayName_1",
                     "description_begin":{
                         "Entries":[
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_butt_begin_1", "com_touch_butt_begin_2", "com_touch_butt_begin_3"]},
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_butt_begin_4", "com_touch_butt_begin_5", "com_touch_butt_begin_6"]},
                             {
                                 "keepLooking":true,
                                 "texts":[ "com_touch_butt_knead_begin_1", "com_touch_butt_knead_begin_2", "com_touch_butt_knead_begin_3" ]
@@ -94,6 +96,8 @@
                     "displayName":"com_touch_butt_displayName_2",
                     "description_begin":{
                         "Entries":[
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_butt_begin_1", "com_touch_butt_begin_2", "com_touch_butt_begin_3"]},
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_butt_begin_4", "com_touch_butt_begin_5", "com_touch_butt_begin_6"]},
                             {
                                 "keepLooking":true,
                                 "texts":[ "com_touch_butt_stroke_begin_1", "com_touch_butt_stroke_begin_2", "com_touch_butt_stroke_begin_3" ]
@@ -130,7 +134,8 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":15 }
+            "DifficultyCheck":{ "baseD20Check":15 },
+            "description_after": { "Entries": [ {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_butt_after_1", "com_touch_butt_after_2", "com_touch_butt_after_3"]}, {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "doer"}}], "texts": ["com_touch_butt_after_4", "com_touch_butt_after_5", "com_touch_butt_after_6"]} ] }
         },
         {
             "parentCOMID":"com_touch_unsafe_base",
@@ -174,6 +179,8 @@
                     "displayName":"com_touch_abdomen_displayName_1",
                     "description_begin":{
                         "Entries":[
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_abdomen_begin_1", "com_touch_abdomen_begin_2", "com_touch_abdomen_begin_3"]},
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_abdomen_begin_4", "com_touch_abdomen_begin_5", "com_touch_abdomen_begin_6"]},
                             {
                                 "keepLooking":true,
                                 "texts":[ "com_touch_abdomen_knead_begin_1", "com_touch_abdomen_knead_begin_2", "com_touch_abdomen_knead_begin_3" ]
@@ -207,6 +214,8 @@
                     "displayName":"com_touch_abdomen_displayName_2",
                     "description_begin":{
                         "Entries":[
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_abdomen_begin_1", "com_touch_abdomen_begin_2", "com_touch_abdomen_begin_3"]},
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_abdomen_begin_4", "com_touch_abdomen_begin_5", "com_touch_abdomen_begin_6"]},
                             {
                                 "keepLooking":true,
                                 "texts":[ "com_touch_abdomen_stroke_begin_1", "com_touch_abdomen_stroke_begin_2", "com_touch_abdomen_stroke_begin_3" ]
@@ -242,7 +251,8 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":11 }
+            "DifficultyCheck":{ "baseD20Check":11 },
+            "description_after": { "Entries": [ {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_abdomen_after_1", "com_touch_abdomen_after_2", "com_touch_abdomen_after_3"]}, {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "doer"}}], "texts": ["com_touch_abdomen_after_4", "com_touch_abdomen_after_5", "com_touch_abdomen_after_6"]} ] }
         },
         {
             "parentCOMID":"com_touch_unsafe_base",
@@ -282,6 +292,8 @@
                     "displayName":"com_touch_thigh_displayName_1",
                     "description_begin":{
                         "Entries":[
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_thigh_begin_1", "com_touch_thigh_begin_2", "com_touch_thigh_begin_3"]},
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_thigh_begin_4", "com_touch_thigh_begin_5", "com_touch_thigh_begin_6"]},
                             {
                                 "keepLooking":true,
                                 "texts":[ "com_touch_thigh_knead_begin_1", "com_touch_thigh_knead_begin_2", "com_touch_thigh_knead_begin_3" ]
@@ -315,6 +327,8 @@
                     "displayName":"com_touch_thigh_displayName_2",
                     "description_begin":{
                         "Entries":[
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_thigh_begin_1", "com_touch_thigh_begin_2", "com_touch_thigh_begin_3"]},
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_thigh_begin_4", "com_touch_thigh_begin_5", "com_touch_thigh_begin_6"]},
                             {
                                 "keepLooking":true,
                                 "texts":[ "com_touch_thigh_stroke_begin_1", "com_touch_thigh_stroke_begin_2", "com_touch_thigh_stroke_begin_3" ]
@@ -351,7 +365,8 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":14 }
+            "DifficultyCheck":{ "baseD20Check":14 },
+            "description_after": { "Entries": [ {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_thigh_after_1", "com_touch_thigh_after_2", "com_touch_thigh_after_3"]}, {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "doer"}}], "texts": ["com_touch_thigh_after_4", "com_touch_thigh_after_5", "com_touch_thigh_after_6"]} ] }
         },
         {
             "parentCOMID":"com_touch_unsafe_base",
@@ -391,6 +406,8 @@
                     "displayName":"com_touch_back_displayName_1",
                     "description_begin":{
                         "Entries":[
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_back_begin_1", "com_touch_back_begin_2", "com_touch_back_begin_3"]},
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_back_begin_4", "com_touch_back_begin_5", "com_touch_back_begin_6"]},
                             {
                                 "keepLooking":true,
                                 "texts":[ "com_touch_back_knead_begin_1", "com_touch_back_knead_begin_2", "com_touch_back_knead_begin_3" ]
@@ -423,6 +440,8 @@
                     "displayName":"com_touch_back_displayName_2",
                     "description_begin":{
                         "Entries":[
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_back_begin_1", "com_touch_back_begin_2", "com_touch_back_begin_3"]},
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_back_begin_4", "com_touch_back_begin_5", "com_touch_back_begin_6"]},
                             {
                                 "keepLooking":true,
                                 "texts":[ "com_touch_back_stroke_begin_1", "com_touch_back_stroke_begin_2", "com_touch_back_stroke_begin_3" ]
@@ -458,7 +477,8 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":12 }
+            "DifficultyCheck":{ "baseD20Check":12 },
+            "description_after": { "Entries": [ {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_back_after_1", "com_touch_back_after_2", "com_touch_back_after_3"]}, {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "doer"}}], "texts": ["com_touch_back_after_4", "com_touch_back_after_5", "com_touch_back_after_6"]} ] }
         },
         {
             "parentCOMID":"com_touch_safe_base",
@@ -497,6 +517,8 @@
                     "displayName":"com_touch_shoulders_displayName_1",
                     "description_begin":{
                         "Entries":[
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_shoulders_begin_1", "com_touch_shoulders_begin_2", "com_touch_shoulders_begin_3"]},
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_shoulders_begin_4", "com_touch_shoulders_begin_5", "com_touch_shoulders_begin_6"]},
                             {
                                 "keepLooking":true,
                                 "texts":[ "com_touch_shoulders_knead_begin_1", "com_touch_shoulders_knead_begin_2", "com_touch_shoulders_knead_begin_3" ]
@@ -529,6 +551,8 @@
                     "displayName":"com_touch_shoulders_displayName_2",
                     "description_begin":{
                         "Entries":[
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_shoulders_begin_1", "com_touch_shoulders_begin_2", "com_touch_shoulders_begin_3"]},
+                            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_shoulders_begin_4", "com_touch_shoulders_begin_5", "com_touch_shoulders_begin_6"]},
                             {
                                 "keepLooking":true,
                                 "texts":[ "com_touch_shoulders_stroke_begin_1", "com_touch_shoulders_stroke_begin_2", "com_touch_shoulders_stroke_begin_3" ]
@@ -564,7 +588,8 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":11 }
+            "DifficultyCheck":{ "baseD20Check":11 },
+            "description_after": { "Entries": [ {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_shoulders_after_1", "com_touch_shoulders_after_2", "com_touch_shoulders_after_3"]}, {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "doer"}}], "texts": ["com_touch_shoulders_after_4", "com_touch_shoulders_after_5", "com_touch_shoulders_after_6"]} ] }
         },
         {
             "parentCOMID":"com_touch_unsafe_base",
@@ -600,6 +625,8 @@
             ],
             "description_begin":{
                 "Entries":[
+                    {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_fingers_begin_4", "com_touch_fingers_begin_5", "com_touch_fingers_begin_6"]},
+                    {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_fingers_begin_7", "com_touch_fingers_begin_8", "com_touch_fingers_begin_9"]},
                     {
                         "keepLooking":true,
                         "texts":[ "com_touch_fingers_begin_1", "com_touch_fingers_begin_2", "com_touch_fingers_begin_3" ]
@@ -633,7 +660,8 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":12 }
+            "DifficultyCheck":{ "baseD20Check":12 },
+            "description_after": { "Entries": [ {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_fingers_after_1", "com_touch_fingers_after_2", "com_touch_fingers_after_3"]}, {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "doer"}}], "texts": ["com_touch_fingers_after_4", "com_touch_fingers_after_5", "com_touch_fingers_after_6"]} ] }
         },
         {
             "parentCOMID":"com_touch_unsafe_base",
@@ -670,6 +698,8 @@
             ],
             "description_begin":{
                 "Entries":[
+                    {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_foot_toes_begin_4", "com_touch_foot_toes_begin_5", "com_touch_foot_toes_begin_6"]},
+                    {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_foot_toes_begin_7", "com_touch_foot_toes_begin_8", "com_touch_foot_toes_begin_9"]},
                     {
                         "keepLooking":true,
                         "texts":[ "com_touch_foot_toes_begin_1", "com_touch_foot_toes_begin_2", "com_touch_foot_toes_begin_3" ]
@@ -703,7 +733,8 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":12 }
+            "DifficultyCheck":{ "baseD20Check":12 },
+            "description_after": { "Entries": [ {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_foot_toes_after_1", "com_touch_foot_toes_after_2", "com_touch_foot_toes_after_3"]}, {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "doer"}}], "texts": ["com_touch_foot_toes_after_4", "com_touch_foot_toes_after_5", "com_touch_foot_toes_after_6"]} ] }
         },
         {
             "parentCOMID":"com_touch_unsafe_base",
@@ -739,6 +770,8 @@
             ],
             "description_begin":{
                 "Entries":[
+                    {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_ears_begin_4", "com_touch_ears_begin_5", "com_touch_ears_begin_6"]},
+                    {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_ears_begin_7", "com_touch_ears_begin_8", "com_touch_ears_begin_9"]},
                     {
                         "keepLooking":true,
                         "texts":[ "com_touch_ears_begin_1", "com_touch_ears_begin_2", "com_touch_ears_begin_3" ]
@@ -772,7 +805,8 @@
                     ]
                 }
             },
-            "DifficultyCheck":{ "baseD20Check":13 }
+            "DifficultyCheck":{ "baseD20Check":13 },
+            "description_after": { "Entries": [ {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_ears_after_1", "com_touch_ears_after_2", "com_touch_ears_after_3"]}, {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "doer"}}], "texts": ["com_touch_ears_after_4", "com_touch_ears_after_5", "com_touch_ears_after_6"]} ] }
         }
 
     ]
@@ -802,104 +836,104 @@
             "com_touch_butt_knead_begin_1": "$doer.firstname$揉捏起$receiver.firstname$的屁股",
             "com_touch_butt_knead_begin_2": "$doer.firstname$用手掌揉捏$receiver.firstname$的屁股",
             "com_touch_butt_knead_begin_3": "$doer.firstname$开始揉捏$receiver.firstname$的屁股",
-            "com_touch_butt_knead_ongoing_1": "$doer.firstname$还在揉捏$receiver.firstname$的屁股没有停手",
-            "com_touch_butt_knead_ongoing_2": "$doer.firstname$的手指还捏在$receiver.firstname$的屁股上",
-            "com_touch_butt_knead_ongoing_3": "$doer.firstname$揉捏着$receiver.firstname$的屁股",
-            "com_touch_butt_knead_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的屁股上撤了回来",
-            "com_touch_butt_knead_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的屁股",
-            "com_touch_butt_knead_remove_3": "$doer.firstname$放开了$receiver.firstname$的屁股",
+            "com_touch_butt_knead_ongoing_1": "$doer.firstname$还在揉捏$receiver.firstname$的屁股没有停手。",
+            "com_touch_butt_knead_ongoing_2": "$doer.firstname$的手指还捏在$receiver.firstname$的屁股上。",
+            "com_touch_butt_knead_ongoing_3": "$doer.firstname$还在揉捏着$receiver.firstname$的屁股。",
+            "com_touch_butt_knead_remove_1": "$doer.firstname$把手从$receiver.firstname$的屁股上撤了回来。",
+            "com_touch_butt_knead_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的屁股。",
+            "com_touch_butt_knead_remove_3": "$doer.firstname$放开了$receiver.firstname$的屁股。",
             "com_touch_butt_stroke_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的屁股",
             "com_touch_butt_stroke_begin_2": "$doer.firstname$用手掌轻抚$receiver.firstname$的屁股",
             "com_touch_butt_stroke_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的屁股",
-            "com_touch_butt_stroke_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的屁股没有停手",
-            "com_touch_butt_stroke_ongoing_2": "$doer.firstname$的手掌还停在$receiver.firstname$的屁股上",
-            "com_touch_butt_stroke_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的屁股",
-            "com_touch_butt_stroke_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的屁股上撤了回来",
-            "com_touch_butt_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的屁股",
-            "com_touch_butt_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的屁股",
+            "com_touch_butt_stroke_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的屁股没有停手。",
+            "com_touch_butt_stroke_ongoing_2": "$doer.firstname$的手掌还停在$receiver.firstname$的屁股上。",
+            "com_touch_butt_stroke_ongoing_3": "$doer.firstname$还在轻抚着$receiver.firstname$的屁股。",
+            "com_touch_butt_stroke_remove_1": "$doer.firstname$把手从$receiver.firstname$的屁股上撤了回来。",
+            "com_touch_butt_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的屁股。",
+            "com_touch_butt_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的屁股。",
 
             "com_touch_abdomen_knead_begin_1": "$doer.firstname$揉捏起$receiver.firstname$的腹部",
             "com_touch_abdomen_knead_begin_2": "$doer.firstname$用手掌揉捏$receiver.firstname$的肚子",
             "com_touch_abdomen_knead_begin_3": "$doer.firstname$开始揉捏$receiver.firstname$的腹部",
-            "com_touch_abdomen_knead_ongoing_1": "$doer.firstname$还在揉捏$receiver.firstname$的腹部没有停手",
-            "com_touch_abdomen_knead_ongoing_2": "$doer.firstname$的手掌还按在$receiver.firstname$的肚子上",
-            "com_touch_abdomen_knead_ongoing_3": "$doer.firstname$揉捏着$receiver.firstname$的腹部",
-            "com_touch_abdomen_knead_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的腹部撤了回来",
-            "com_touch_abdomen_knead_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的肚子",
-            "com_touch_abdomen_knead_remove_3": "$doer.firstname$放开了$receiver.firstname$的腹部",
+            "com_touch_abdomen_knead_ongoing_1": "$doer.firstname$还在揉捏$receiver.firstname$的腹部没有停手。",
+            "com_touch_abdomen_knead_ongoing_2": "$doer.firstname$的手掌还按在$receiver.firstname$的肚子上。",
+            "com_touch_abdomen_knead_ongoing_3": "$doer.firstname$还在揉捏着$receiver.firstname$的腹部。",
+            "com_touch_abdomen_knead_remove_1": "$doer.firstname$把手从$receiver.firstname$的腹部撤了回来。",
+            "com_touch_abdomen_knead_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的肚子。",
+            "com_touch_abdomen_knead_remove_3": "$doer.firstname$放开了$receiver.firstname$的腹部。",
             "com_touch_abdomen_stroke_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的腹部",
             "com_touch_abdomen_stroke_begin_2": "$doer.firstname$用手掌轻抚$receiver.firstname$的肚子",
             "com_touch_abdomen_stroke_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的腹部",
-            "com_touch_abdomen_stroke_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的腹部没有停手",
-            "com_touch_abdomen_stroke_ongoing_2": "$doer.firstname$的手掌还停在$receiver.firstname$的肚子上",
-            "com_touch_abdomen_stroke_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的腹部",
-            "com_touch_abdomen_stroke_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的腹部撤了回来",
-            "com_touch_abdomen_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的肚子",
-            "com_touch_abdomen_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的腹部",
+            "com_touch_abdomen_stroke_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的腹部没有停手。",
+            "com_touch_abdomen_stroke_ongoing_2": "$doer.firstname$的手掌还停在$receiver.firstname$的肚子上。",
+            "com_touch_abdomen_stroke_ongoing_3": "$doer.firstname$还在轻抚着$receiver.firstname$的腹部。",
+            "com_touch_abdomen_stroke_remove_1": "$doer.firstname$把手从$receiver.firstname$的腹部撤了回来。",
+            "com_touch_abdomen_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的肚子。",
+            "com_touch_abdomen_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的腹部。",
 
             "com_touch_thigh_knead_begin_1": "$doer.firstname$揉捏起$receiver.firstname$的大腿",
             "com_touch_thigh_knead_begin_2": "$doer.firstname$用手掌揉捏$receiver.firstname$的大腿",
             "com_touch_thigh_knead_begin_3": "$doer.firstname$开始揉捏$receiver.firstname$的大腿",
-            "com_touch_thigh_knead_ongoing_1": "$doer.firstname$还在揉捏$receiver.firstname$的大腿没有停手",
-            "com_touch_thigh_knead_ongoing_2": "$doer.firstname$的手掌还压着$receiver.firstname$的大腿",
-            "com_touch_thigh_knead_ongoing_3": "$doer.firstname$揉捏着$receiver.firstname$的大腿",
-            "com_touch_thigh_knead_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的大腿上撤了回来",
-            "com_touch_thigh_knead_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的大腿",
-            "com_touch_thigh_knead_remove_3": "$doer.firstname$放开了$receiver.firstname$的大腿",
+            "com_touch_thigh_knead_ongoing_1": "$doer.firstname$还在揉捏$receiver.firstname$的大腿没有停手。",
+            "com_touch_thigh_knead_ongoing_2": "$doer.firstname$的手掌还压着$receiver.firstname$的大腿。",
+            "com_touch_thigh_knead_ongoing_3": "$doer.firstname$还在揉捏着$receiver.firstname$的大腿。",
+            "com_touch_thigh_knead_remove_1": "$doer.firstname$把手从$receiver.firstname$的大腿上撤了回来。",
+            "com_touch_thigh_knead_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的大腿。",
+            "com_touch_thigh_knead_remove_3": "$doer.firstname$放开了$receiver.firstname$的大腿。",
             "com_touch_thigh_stroke_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的大腿",
             "com_touch_thigh_stroke_begin_2": "$doer.firstname$用手掌轻抚$receiver.firstname$的大腿",
             "com_touch_thigh_stroke_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的大腿",
-            "com_touch_thigh_stroke_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的大腿没有停手",
-            "com_touch_thigh_stroke_ongoing_2": "$doer.firstname$的手掌还停在$receiver.firstname$的大腿上",
-            "com_touch_thigh_stroke_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的大腿",
-            "com_touch_thigh_stroke_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的大腿上撤了回来",
-            "com_touch_thigh_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的大腿",
-            "com_touch_thigh_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的大腿",
+            "com_touch_thigh_stroke_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的大腿没有停手。",
+            "com_touch_thigh_stroke_ongoing_2": "$doer.firstname$的手掌还停在$receiver.firstname$的大腿上。",
+            "com_touch_thigh_stroke_ongoing_3": "$doer.firstname$还在轻抚着$receiver.firstname$的大腿。",
+            "com_touch_thigh_stroke_remove_1": "$doer.firstname$把手从$receiver.firstname$的大腿上撤了回来。",
+            "com_touch_thigh_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的大腿。",
+            "com_touch_thigh_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的大腿。",
 
             "com_touch_back_knead_begin_1": "$doer.firstname$揉捏起$receiver.firstname$的腰部",
             "com_touch_back_knead_begin_2": "$doer.firstname$用手掌揉捏$receiver.firstname$的后腰",
             "com_touch_back_knead_begin_3": "$doer.firstname$开始揉捏$receiver.firstname$的腰部",
-            "com_touch_back_knead_ongoing_1": "$doer.firstname$还在揉捏$receiver.firstname$的腰部没有停手",
-            "com_touch_back_knead_ongoing_2": "$doer.firstname$的手掌还按在$receiver.firstname$的后腰上",
-            "com_touch_back_knead_ongoing_3": "$doer.firstname$揉捏着$receiver.firstname$的腰部",
-            "com_touch_back_knead_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的腰部撤了回来",
-            "com_touch_back_knead_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的后腰",
-            "com_touch_back_knead_remove_3": "$doer.firstname$放开了$receiver.firstname$的腰部",
+            "com_touch_back_knead_ongoing_1": "$doer.firstname$还在揉捏$receiver.firstname$的腰部没有停手。",
+            "com_touch_back_knead_ongoing_2": "$doer.firstname$的手掌还按在$receiver.firstname$的后腰上。",
+            "com_touch_back_knead_ongoing_3": "$doer.firstname$还在揉捏着$receiver.firstname$的腰部。",
+            "com_touch_back_knead_remove_1": "$doer.firstname$把手从$receiver.firstname$的腰部撤了回来。",
+            "com_touch_back_knead_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的后腰。",
+            "com_touch_back_knead_remove_3": "$doer.firstname$放开了$receiver.firstname$的腰部。",
             "com_touch_back_stroke_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的背部",
             "com_touch_back_stroke_begin_2": "$doer.firstname$用手掌轻抚$receiver.firstname$的后背",
             "com_touch_back_stroke_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的背部",
-            "com_touch_back_stroke_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的背部没有停手",
-            "com_touch_back_stroke_ongoing_2": "$doer.firstname$的手掌还停在$receiver.firstname$的后背上",
-            "com_touch_back_stroke_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的背部",
-            "com_touch_back_stroke_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的背部撤了回来",
-            "com_touch_back_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的后背",
-            "com_touch_back_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的背部",
+            "com_touch_back_stroke_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的背部没有停手。",
+            "com_touch_back_stroke_ongoing_2": "$doer.firstname$的手掌还停在$receiver.firstname$的后背上。",
+            "com_touch_back_stroke_ongoing_3": "$doer.firstname$还在轻抚着$receiver.firstname$的背部。",
+            "com_touch_back_stroke_remove_1": "$doer.firstname$把手从$receiver.firstname$的背部撤了回来。",
+            "com_touch_back_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的后背。",
+            "com_touch_back_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的背部。",
 
             "com_touch_shoulders_knead_begin_1": "$doer.firstname$揉捏起$receiver.firstname$的肩膀",
             "com_touch_shoulders_knead_begin_2": "$doer.firstname$用手掌揉捏$receiver.firstname$的肩头",
             "com_touch_shoulders_knead_begin_3": "$doer.firstname$开始揉捏$receiver.firstname$的肩膀",
-            "com_touch_shoulders_knead_ongoing_1": "$doer.firstname$还在揉捏$receiver.firstname$的肩膀没有停手",
-            "com_touch_shoulders_knead_ongoing_2": "$doer.firstname$的手掌还捏在$receiver.firstname$的肩膀上",
-            "com_touch_shoulders_knead_ongoing_3": "$doer.firstname$揉捏着$receiver.firstname$的肩膀",
-            "com_touch_shoulders_knead_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的肩膀上撤了回来",
-            "com_touch_shoulders_knead_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的肩膀",
-            "com_touch_shoulders_knead_remove_3": "$doer.firstname$放开了$receiver.firstname$的肩膀",
+            "com_touch_shoulders_knead_ongoing_1": "$doer.firstname$还在揉捏$receiver.firstname$的肩膀没有停手。",
+            "com_touch_shoulders_knead_ongoing_2": "$doer.firstname$的手掌还捏在$receiver.firstname$的肩膀上。",
+            "com_touch_shoulders_knead_ongoing_3": "$doer.firstname$还在揉捏着$receiver.firstname$的肩膀。",
+            "com_touch_shoulders_knead_remove_1": "$doer.firstname$把手从$receiver.firstname$的肩膀上撤了回来。",
+            "com_touch_shoulders_knead_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的肩膀。",
+            "com_touch_shoulders_knead_remove_3": "$doer.firstname$放开了$receiver.firstname$的肩膀。",
             "com_touch_shoulders_stroke_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的肩膀",
             "com_touch_shoulders_stroke_begin_2": "$doer.firstname$用手掌轻抚$receiver.firstname$的肩头",
             "com_touch_shoulders_stroke_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的肩膀",
-            "com_touch_shoulders_stroke_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的肩膀没有停手",
-            "com_touch_shoulders_stroke_ongoing_2": "$doer.firstname$的手掌还停在$receiver.firstname$的肩膀上",
-            "com_touch_shoulders_stroke_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的肩膀",
-            "com_touch_shoulders_stroke_remove_1": "$doer.firstname$立刻把手从$receiver.firstname$的肩膀上撤了回来",
-            "com_touch_shoulders_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的肩膀",
-            "com_touch_shoulders_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的肩膀",
+            "com_touch_shoulders_stroke_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的肩膀没有停手。",
+            "com_touch_shoulders_stroke_ongoing_2": "$doer.firstname$的手掌还停在$receiver.firstname$的肩膀上。",
+            "com_touch_shoulders_stroke_ongoing_3": "$doer.firstname$还在轻抚着$receiver.firstname$的肩膀。",
+            "com_touch_shoulders_stroke_remove_1": "$doer.firstname$把手从$receiver.firstname$的肩膀上撤了回来。",
+            "com_touch_shoulders_stroke_remove_2": "$doer.firstname$把手掌移开了$receiver.firstname$的肩膀。",
+            "com_touch_shoulders_stroke_remove_3": "$doer.firstname$放开了$receiver.firstname$的肩膀。",
 
             "com_touch_fingers_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的手指",
             "com_touch_fingers_begin_2": "$doer.firstname$用指腹轻抚$receiver.firstname$的手指",
             "com_touch_fingers_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的手指",
-            "com_touch_fingers_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的手指没有停手",
-            "com_touch_fingers_ongoing_2": "$doer.firstname$的指尖还停在$receiver.firstname$的手指上",
-            "com_touch_fingers_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的手指",
+            "com_touch_fingers_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的手指没有停手。",
+            "com_touch_fingers_ongoing_2": "$doer.firstname$的指尖还停在$receiver.firstname$的手指上。",
+            "com_touch_fingers_ongoing_3": "$doer.firstname$还在轻抚着$receiver.firstname$的手指。",
             "com_touch_fingers_remove_1": "$doer.firstname$把手从$receiver.firstname$的手指上撤了回来",
             "com_touch_fingers_remove_2": "$doer.firstname$松开了抚摸$receiver.firstname$手指的手",
             "com_touch_fingers_remove_3": "$doer.firstname$放开了$receiver.firstname$的手指",
@@ -907,9 +941,9 @@
             "com_touch_foot_toes_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的脚趾",
             "com_touch_foot_toes_begin_2": "$doer.firstname$用手指轻抚$receiver.firstname$的脚趾",
             "com_touch_foot_toes_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的脚趾",
-            "com_touch_foot_toes_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的脚趾没有停手",
-            "com_touch_foot_toes_ongoing_2": "$doer.firstname$的手指还停在$receiver.firstname$的脚趾上",
-            "com_touch_foot_toes_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的脚趾",
+            "com_touch_foot_toes_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的脚趾没有停手。",
+            "com_touch_foot_toes_ongoing_2": "$doer.firstname$的手指还停在$receiver.firstname$的脚趾上。",
+            "com_touch_foot_toes_ongoing_3": "$doer.firstname$还在轻抚着$receiver.firstname$的脚趾。",
             "com_touch_foot_toes_remove_1": "$doer.firstname$把手从$receiver.firstname$的脚趾上撤了回来",
             "com_touch_foot_toes_remove_2": "$doer.firstname$移开了搭在$receiver.firstname$脚趾上的手",
             "com_touch_foot_toes_remove_3": "$doer.firstname$放开了$receiver.firstname$的脚趾",
@@ -917,12 +951,108 @@
             "com_touch_ears_begin_1": "$doer.firstname$抚摸起$receiver.firstname$的耳朵",
             "com_touch_ears_begin_2": "$doer.firstname$用指尖轻抚$receiver.firstname$的耳廓",
             "com_touch_ears_begin_3": "$doer.firstname$开始抚摸$receiver.firstname$的耳朵",
-            "com_touch_ears_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的耳朵没有停手",
-            "com_touch_ears_ongoing_2": "$doer.firstname$的指尖还停在$receiver.firstname$的耳朵上",
-            "com_touch_ears_ongoing_3": "$doer.firstname$轻抚着$receiver.firstname$的耳朵",
+            "com_touch_ears_ongoing_1": "$doer.firstname$还在抚摸$receiver.firstname$的耳朵没有停手。",
+            "com_touch_ears_ongoing_2": "$doer.firstname$的指尖还停在$receiver.firstname$的耳朵上。",
+            "com_touch_ears_ongoing_3": "$doer.firstname$还在轻抚着$receiver.firstname$的耳朵。",
             "com_touch_ears_remove_1": "$doer.firstname$把手从$receiver.firstname$的耳朵上撤了回来",
             "com_touch_ears_remove_2": "$doer.firstname$移开了停在$receiver.firstname$耳畔的手",
-            "com_touch_ears_remove_3": "$doer.firstname$放开了$receiver.firstname$的耳朵"
+            "com_touch_ears_remove_3": "$doer.firstname$放开了$receiver.firstname$的耳朵",
+            "com_touch_foot_toes_after_1": "$receiver.firstname$被$doer.firstname$摸着脚趾时浑身绷紧发抖。",
+            "com_touch_foot_toes_after_2": "$receiver.firstname$的脚趾在$doer.firstname$手里骤然蜷紧，整个人剧烈发颤。",
+            "com_touch_foot_toes_after_3": "$receiver.firstname$被$doer.firstname$轻抚脚趾时整个身体都在发抖。",
+            "com_touch_foot_toes_after_4": "$doer.firstname$抚摸着$receiver.firstname$的脚趾时浑身绷紧发抖。",
+            "com_touch_foot_toes_after_5": "$doer.firstname$握着$receiver.firstname$的脚趾时整个人剧烈发颤。",
+            "com_touch_foot_toes_after_6": "$doer.firstname$摸着$receiver.firstname$的脚趾时整个身体都在发抖。",
+            "com_touch_shoulders_begin_1": "$doer.firstname$伸手按上了昏睡中的$receiver.firstname$的肩膀。",
+            "com_touch_shoulders_begin_2": "$doer.firstname$用手掌抚摸起失去意识的$receiver.firstname$的肩头。",
+            "com_touch_shoulders_begin_3": "$doer.firstname$开始揉按起昏迷中的$receiver.firstname$的肩膀。",
+            "com_touch_shoulders_begin_4": "$doer.firstname$在停住的时间里按上了$receiver.firstname$的肩膀。",
+            "com_touch_shoulders_begin_5": "$doer.firstname$在停住的时间里轻抚起$receiver.firstname$的肩头。",
+            "com_touch_shoulders_begin_6": "$doer.firstname$在停住的时间里揉按着$receiver.firstname$的肩膀。",
+            "com_touch_shoulders_after_1": "$receiver.firstname$被$doer.firstname$按着肩膀时浑身绷紧发抖。",
+            "com_touch_shoulders_after_2": "$receiver.firstname$在$doer.firstname$的手下整个人剧烈发颤。",
+            "com_touch_shoulders_after_3": "$receiver.firstname$被$doer.firstname$抚摸肩头时整个身体都在发抖。",
+            "com_touch_shoulders_after_4": "$doer.firstname$搭着$receiver.firstname$的肩膀时浑身绷紧发抖。",
+            "com_touch_shoulders_after_5": "$doer.firstname$在按抚$receiver.firstname$的肩头时整个人剧烈发颤。",
+            "com_touch_shoulders_after_6": "$doer.firstname$扶着$receiver.firstname$的肩膀时整个身体都在发抖。",
+            "com_touch_ears_begin_4": "$doer.firstname$伸手抚摸起昏睡中的$receiver.firstname$的耳朵。",
+            "com_touch_ears_begin_5": "$doer.firstname$用指尖轻抚失去意识的$receiver.firstname$的耳廓。",
+            "com_touch_ears_begin_6": "$doer.firstname$轻捏起昏迷中的$receiver.firstname$的耳垂揉弄。",
+            "com_touch_ears_begin_7": "$doer.firstname$在停住的时间里抚摸起$receiver.firstname$的耳朵。",
+            "com_touch_ears_begin_8": "$doer.firstname$在停住的时间里用指尖轻抚$receiver.firstname$的耳廓。",
+            "com_touch_ears_begin_9": "$doer.firstname$在停住的时间里捏起$receiver.firstname$的耳垂摩挲。",
+            "com_touch_abdomen_after_1": "$receiver.firstname$被$doer.firstname$摸着腹部时浑身绷紧发抖。",
+            "com_touch_abdomen_after_2": "$receiver.firstname$的小腹在$doer.firstname$掌下骤然抽紧发颤。",
+            "com_touch_abdomen_after_3": "$receiver.firstname$被$doer.firstname$按着肚子时整个人抖个不停。",
+            "com_touch_abdomen_after_4": "$doer.firstname$按着$receiver.firstname$的腹部时浑身绷紧发抖。",
+            "com_touch_abdomen_after_5": "$doer.firstname$在抚摸$receiver.firstname$的肚子时整个人剧烈发颤。",
+            "com_touch_abdomen_after_6": "$doer.firstname$揉着$receiver.firstname$的腹部时整个身体都在发抖。",
+            "com_touch_butt_begin_1": "$doer.firstname$伸手按上了昏睡中的$receiver.firstname$的屁股。",
+            "com_touch_butt_begin_2": "$doer.firstname$用手掌揉捏起失去意识的$receiver.firstname$的臀肉。",
+            "com_touch_butt_begin_3": "$doer.firstname$开始抚摸起昏迷中的$receiver.firstname$的屁股。",
+            "com_touch_butt_begin_4": "$doer.firstname$在停住的时间里按上了$receiver.firstname$的屁股。",
+            "com_touch_butt_begin_5": "$doer.firstname$在停住的时间里揉捏起$receiver.firstname$的臀肉。",
+            "com_touch_butt_begin_6": "$doer.firstname$在停住的时间里抚摸起$receiver.firstname$的屁股。",
+            "com_touch_fingers_begin_4": "$doer.firstname$伸手抚摸起昏睡中的$receiver.firstname$的手指。",
+            "com_touch_fingers_begin_5": "$doer.firstname$用指腹轻抚失去意识的$receiver.firstname$的指节。",
+            "com_touch_fingers_begin_6": "$doer.firstname$握住昏迷中的$receiver.firstname$的手指轻揉起来。",
+            "com_touch_fingers_begin_7": "$doer.firstname$在停住的时间里抚摸起$receiver.firstname$的手指。",
+            "com_touch_fingers_begin_8": "$doer.firstname$在停住的时间里用指腹轻抚$receiver.firstname$的指节。",
+            "com_touch_fingers_begin_9": "$doer.firstname$在停住的时间里握起$receiver.firstname$的手指摩挲。",
+            "com_touch_fingers_after_1": "$receiver.firstname$被$doer.firstname$抚摸手指时浑身绷紧发抖。",
+            "com_touch_fingers_after_2": "$receiver.firstname$在$doer.firstname$的轻抚下整个人剧烈发颤。",
+            "com_touch_fingers_after_3": "$receiver.firstname$被$doer.firstname$握着手指时整个身体都在发抖。",
+            "com_touch_fingers_after_4": "$doer.firstname$抚摸着$receiver.firstname$的手指时浑身绷紧发抖。",
+            "com_touch_fingers_after_5": "$doer.firstname$握着$receiver.firstname$的手指时整个人剧烈发颤。",
+            "com_touch_fingers_after_6": "$doer.firstname$摸着$receiver.firstname$的手指时整个身体都在发抖。",
+            "com_touch_back_after_1": "$receiver.firstname$被$doer.firstname$摸着后背时浑身绷紧发抖。",
+            "com_touch_back_after_2": "$receiver.firstname$在$doer.firstname$掌下骤然弓起背脊发颤。",
+            "com_touch_back_after_3": "$receiver.firstname$被$doer.firstname$按着腰背时整个人抖个不停。",
+            "com_touch_back_after_4": "$doer.firstname$按着$receiver.firstname$的后背时浑身绷紧发抖。",
+            "com_touch_back_after_5": "$doer.firstname$在抚摸$receiver.firstname$的腰背时整个人剧烈发颤。",
+            "com_touch_back_after_6": "$doer.firstname$揉着$receiver.firstname$的后腰时整个身体都在发抖。",
+            "com_touch_back_begin_1": "$doer.firstname$伸手按上了昏睡中的$receiver.firstname$的后背。",
+            "com_touch_back_begin_2": "$doer.firstname$用手掌抚摸起失去意识的$receiver.firstname$的腰背。",
+            "com_touch_back_begin_3": "$doer.firstname$开始揉按起昏迷中的$receiver.firstname$的后腰。",
+            "com_touch_back_begin_4": "$doer.firstname$在停住的时间里按上了$receiver.firstname$的后背。",
+            "com_touch_back_begin_5": "$doer.firstname$在停住的时间里轻抚起$receiver.firstname$的腰背。",
+            "com_touch_back_begin_6": "$doer.firstname$在停住的时间里揉按着$receiver.firstname$的后腰。",
+            "com_touch_thigh_begin_1": "$doer.firstname$伸手按上了昏睡中的$receiver.firstname$的大腿。",
+            "com_touch_thigh_begin_2": "$doer.firstname$用手掌抚摸起失去意识的$receiver.firstname$的大腿。",
+            "com_touch_thigh_begin_3": "$doer.firstname$开始揉按起昏迷中的$receiver.firstname$的大腿。",
+            "com_touch_thigh_begin_4": "$doer.firstname$在停住的时间里按上了$receiver.firstname$的大腿。",
+            "com_touch_thigh_begin_5": "$doer.firstname$在停住的时间里轻抚起$receiver.firstname$的大腿。",
+            "com_touch_thigh_begin_6": "$doer.firstname$在停住的时间里揉按着$receiver.firstname$的大腿。",
+            "com_touch_abdomen_begin_1": "$doer.firstname$伸手按上了昏睡中的$receiver.firstname$的腹部。",
+            "com_touch_abdomen_begin_2": "$doer.firstname$用手掌抚摸起失去意识的$receiver.firstname$的肚子。",
+            "com_touch_abdomen_begin_3": "$doer.firstname$开始揉按起昏迷中的$receiver.firstname$的腹部。",
+            "com_touch_abdomen_begin_4": "$doer.firstname$在停住的时间里按上了$receiver.firstname$的腹部。",
+            "com_touch_abdomen_begin_5": "$doer.firstname$在停住的时间里轻抚起$receiver.firstname$的肚子。",
+            "com_touch_abdomen_begin_6": "$doer.firstname$在停住的时间里揉按着$receiver.firstname$的腹部。",
+            "com_touch_thigh_after_1": "$receiver.firstname$被$doer.firstname$摸着大腿时浑身绷紧发抖。",
+            "com_touch_thigh_after_2": "$receiver.firstname$的双腿在$doer.firstname$掌下骤然绷紧发颤。",
+            "com_touch_thigh_after_3": "$receiver.firstname$被$doer.firstname$揉着大腿时整个人抖个不停。",
+            "com_touch_thigh_after_4": "$doer.firstname$按着$receiver.firstname$的大腿时浑身绷紧发抖。",
+            "com_touch_thigh_after_5": "$doer.firstname$在抚摸$receiver.firstname$的大腿时整个人剧烈发颤。",
+            "com_touch_thigh_after_6": "$doer.firstname$揉着$receiver.firstname$的大腿时整个身体都在发抖。",
+            "com_touch_butt_after_1": "$receiver.firstname$被$doer.firstname$揉着屁股时浑身绷紧发抖。",
+            "com_touch_butt_after_2": "$receiver.firstname$的臀肉在$doer.firstname$掌下骤然绷紧发颤。",
+            "com_touch_butt_after_3": "$receiver.firstname$被$doer.firstname$摸着屁股时整个人抖个不停。",
+            "com_touch_butt_after_4": "$doer.firstname$抓着$receiver.firstname$的屁股时浑身绷紧发抖。",
+            "com_touch_butt_after_5": "$doer.firstname$在揉捏$receiver.firstname$的臀肉时整个人剧烈发颤。",
+            "com_touch_butt_after_6": "$doer.firstname$按着$receiver.firstname$的屁股时整个身体都在发抖。",
+            "com_touch_ears_after_1": "$receiver.firstname$被$doer.firstname$摸着耳朵时浑身绷紧发抖。",
+            "com_touch_ears_after_2": "$receiver.firstname$在$doer.firstname$的轻抚下整个人剧烈发颤。",
+            "com_touch_ears_after_3": "$receiver.firstname$被$doer.firstname$触碰耳廓时整个身体都在发抖。",
+            "com_touch_ears_after_4": "$doer.firstname$抚摸着$receiver.firstname$的耳朵时浑身绷紧发抖。",
+            "com_touch_ears_after_5": "$doer.firstname$在轻抚$receiver.firstname$的耳廓时整个人剧烈发颤。",
+            "com_touch_ears_after_6": "$doer.firstname$摸着$receiver.firstname$的耳朵时整个身体都在发抖。",
+            "com_touch_foot_toes_begin_4": "$doer.firstname$伸手抚摸起昏睡中的$receiver.firstname$的脚趾。",
+            "com_touch_foot_toes_begin_5": "$doer.firstname$用手指轻抚失去意识的$receiver.firstname$的脚趾。",
+            "com_touch_foot_toes_begin_6": "$doer.firstname$握住昏迷中的$receiver.firstname$的脚趾揉捏起来。",
+            "com_touch_foot_toes_begin_7": "$doer.firstname$在停住的时间里抚摸起$receiver.firstname$的脚趾。",
+            "com_touch_foot_toes_begin_8": "$doer.firstname$在停住的时间里用手指轻抚$receiver.firstname$的脚趾。",
+            "com_touch_foot_toes_begin_9": "$doer.firstname$在停住的时间里握起$receiver.firstname$的脚趾摩挲。"
         },
         "en-us":
         {

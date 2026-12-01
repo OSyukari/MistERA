@@ -8,10 +8,18 @@ public class ItemComponentTemplate_Equippable : I_ItemComponentTemplate_Comp
     public List<BodyPartEquipSlot> coverSlot = new List<BodyPartEquipSlot>();
     public BodyEquipLayer equipLayer = BodyEquipLayer.None;
     public Revealing revealing = Revealing.NonRevealing;
+    public bool coversNipple = false;
     public bool lockable = false;
+    public string equipEventID = "";
+    public string unequipEventID = "";
     public int equipCount = 1;
     public List<string> equipTags = new List<string>();
     public List<Stat_Modifier> stat_modifiers = new List<Stat_Modifier>();
+    /// <summary>
+    /// Scoped to the organ the item is worn on, never character stats: BodyInternal_Instance rebuilds them from its worn
+    /// items (OrganStats). Number values only; addMult / setMult / addBase.
+    /// </summary>
+    public List<Stat_Modifier> organ_stat_modifiers = new List<Stat_Modifier>();
 
     public List<string> promptTags = new List<string>();
 
@@ -35,6 +43,9 @@ public class ItemComponentTemplate_Equippable : I_ItemComponentTemplate_Comp
     public bool singleUse = false;
     /// <summary>singleUse only: item base ID dropped on the floor when taken off ("" = nothing).</summary>
     public string usedItemID = "";
+    /// <summary>usedItemID only: dictionary key of the dropped item's extraTooltip ($item$ = this item, $part$ = the
+    /// wearer's body part it was worn on, e.g. "Alice's breasts"). "" = no note.</summary>
+    public string usedItemNote = "";
 
     [System.Serializable]
     public class PartialUndress
@@ -112,8 +123,36 @@ public class ItemComponent_Equippable : ItemComponent_Base
                 if (!string.IsNullOrEmpty(intendedText)) _tooltip += "\n" + intendedText;
                 string restrictionText = BuildRestrictionTooltip();
                 if (!string.IsNullOrEmpty(restrictionText)) _tooltip += "\n" + restrictionText;
+                var organMods = OrganStatModifiers;
+                if (organMods != null && organMods.Count > 0)
+                {
+                    var parts = new List<string>(organMods.Count);
+                    foreach (var mod in organMods)
+                    {
+                        string text = FormatOrganStatModifier(mod);
+                        if (text.Length > 0) parts.Add(text);
+                    }
+                    if (parts.Count > 0)
+                        _tooltip += "\n" + LocalizeDictionary.QueryThenParse("ItemComponent_Equippable_tooltip_organMods")
+                            .Replace("$mods$", String.Join(", ", parts));
+                }
             }
             return _tooltip;
+        }
+    }
+
+    /// <summary>One organ_stat_modifiers entry as "Pleasure +20%" / "Pain ×1.5" / "Pain +3"; "" if unsupported.</summary>
+    internal static string FormatOrganStatModifier(Stat_Modifier mod)
+    {
+        if (mod == null || string.IsNullOrEmpty(mod.statID) || mod.valueType != Stat_Modifier_Type.number) return "";
+        string name = LocalizeDictionary.QueryThenParse(mod.statID);
+        float v = mod.ValueFloat;
+        switch (mod.type)
+        {
+            case Stat_Modifier.StatMod_Type.addMult: return $"{name} {(v * 100f).ToString("+0.#;-0.#")}%";
+            case Stat_Modifier.StatMod_Type.setMult: return $"{name} ×{v.ToString("0.##")}";
+            case Stat_Modifier.StatMod_Type.addBase: return $"{name} {v.ToString("+0.##;-0.##")}";
+            default: return "";
         }
     }
 
@@ -196,13 +235,19 @@ public class ItemComponent_Equippable : ItemComponent_Base
     [JsonIgnore] public List<BodyPartEquipSlot> coverSlot { get { return CompTemplate.comp_Equippable.coverSlot; } }
     [JsonIgnore] public BodyEquipLayer equipLayer { get { return CompTemplate.comp_Equippable.equipLayer; } }
     [JsonIgnore] public Revealing revealing { get { return CompTemplate.comp_Equippable.revealing; } }
+    [JsonIgnore] public bool CoversNipple => CompTemplate.comp_Equippable.coversNipple;
     [JsonIgnore] public int equipCount { get { return CompTemplate.comp_Equippable.equipCount; } }
     [JsonIgnore] public List<string> equipTags { get { return CompTemplate.comp_Equippable.equipTags; } }
     [JsonIgnore] public List<Stat_Modifier> statModifiers { get { return CompTemplate.comp_Equippable.stat_modifiers; } }
+    [JsonIgnore] public List<Stat_Modifier> OrganStatModifiers => CompTemplate.comp_Equippable.organ_stat_modifiers;
 
-    [JsonIgnore] public bool lockable { get { return CompTemplate.comp_Equippable.lockable; } }
+    [JsonIgnore] public string EquipEventID => CompTemplate.comp_Equippable.equipEventID;
+    [JsonIgnore] public string UnequipEventID => !string.IsNullOrEmpty(CompTemplate.comp_Equippable.unequipEventID)
+        ? CompTemplate.comp_Equippable.unequipEventID
+        : CompTemplate.comp_Equippable.lockable ? EquipmentEventUtility.LegacyUnequipEventID : "";
     [JsonIgnore] public bool singleUse { get { return CompTemplate.comp_Equippable.singleUse; } }
     [JsonIgnore] public string usedItemID { get { return CompTemplate.comp_Equippable.usedItemID; } }
+    [JsonIgnore] public string UsedItemNote => CompTemplate.comp_Equippable.usedItemNote;
 
     [JsonIgnore] public List<string> promptTags { get { return CompTemplate.comp_Equippable.promptTags; } }
     [JsonIgnore] public List<string> requireBodyTags { get { return CompTemplate.comp_Equippable.requireBodyTags; } }

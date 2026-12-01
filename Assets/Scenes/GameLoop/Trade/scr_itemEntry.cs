@@ -21,8 +21,13 @@ public class scr_itemEntry : MonoBehaviour
         {
             if (equippedTo != null)
             {
-                equippedTo.UnequipItem(innerInstance.RefID, -1, true, true);
-                toInv.AddItem(innerInstance);
+                var owner = equippedTo;
+                var item = innerInstance;
+                if (item.RefID < 0 || !owner.Inventory.Contains(item)
+                    || EquipmentEventUtility.IsWornWithUnequipEvent(owner, item)) return;
+                if (!owner.RequestUnequipItem(item.RefID, unequipArmor: true) || !owner.Inventory.Contains(item)) return;
+                owner.Inventory.Remove(item);
+                if (!toInv.AddItem(item)) owner.Inventory.AddItem(item);
             }
             else if (fromInv != null)
             {
@@ -78,7 +83,11 @@ public class scr_itemEntry : MonoBehaviour
     {
         get
         {
-            return this.innerInstance != null && this.transferCount < innerInstance.InnerCount;
+            if (this.innerInstance == null || this.transferCount >= innerInstance.InnerCount) return false;
+            // a worn item whose removal is decided by an event (piercings) can't be traded: losing it from the
+            // inventory would strip it without that event
+            var wearer = equippedTo ?? (fromInv as CharacterInventory)?.FactionOwner;
+            return !EquipmentEventUtility.IsWornWithUnequipEvent(wearer, innerInstance);
         }
     }
     public int Transfer

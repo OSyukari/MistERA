@@ -252,7 +252,7 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
 
     public BodyInternal_Instance GetInternalByEquipRef(int equipRef)
     {
-        foreach (BodyInternal_Instance i in internals) if (i.EquippedRefIDs.Contains(equipRef)) return i;
+        foreach (BodyInternal_Instance i in internals) if (i.IsEquipped(equipRef)) return i;
         return null;
     }
     public BodyInternal_Instance GetRandInternalWithTagsLoose(List<string> tags)
@@ -358,6 +358,11 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
     //List<Item_Instance> equippedItems;
     [JsonProperty] Dictionary<string, int> coversIndex = new Dictionary<string, int>();
     [JsonProperty] Dictionary<string, int> contentsIndex = new Dictionary<string, int>();
+
+    internal bool IsEquipped(int id) => id != -1 && contentsIndex != null && contentsIndex.ContainsValue(id);
+
+    internal int GetLowerSkinEquipment()
+        => contentsIndex != null && contentsIndex.TryGetValue("Skin||Lower", out int id) ? id : -1;
 
 
     /// <summary>
@@ -540,7 +545,7 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
         return id >= 0 ? scr_System_CampaignManager.current.FindItemInstanceByID(id) : null;
     }
 
-    protected void ClearEquipCache()
+    protected internal void ClearEquipCache()
     {
         _equippedItems = null;
         _equippedRefIDs = null;
@@ -578,13 +583,9 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
             }
         }
 
-        if (returnVal)
-        {
-            ClearEquipCache();
-            return returnVal;
-        }
-
+        // an organ item can also cover this part (crotch pasty: Clitoris + cover Lower) - clear the organ slots too
         foreach (BodyInternal_Instance i in this.internals) returnVal = i.UnequipItem(itemRefID) || returnVal;
+        if (returnVal) ClearEquipCache();
         return returnVal;
     }
 

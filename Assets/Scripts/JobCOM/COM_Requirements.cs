@@ -289,12 +289,95 @@ public class COM_Requirements
 
         public bool OverPenetration = false;
         public string requireCOMID = "";
+        /// <summary>
+        /// Alternative to the prerequisite act ("A or B"): instead, every actor of that side wears an item with one of
+        /// these equip tags (ItemComponent_Equippable.equipTags) on an organ the act would use (its act body tags). The
+        /// receiver side of a self act is the doer. An upgrade (COM.upgradeFrom) passing this way runs without its parent.
+        /// </summary>
+        public List<string> orEquipTags_doer = new List<string>();
+        public List<string> orEquipTags_receiver = new List<string>();
         public bool isValid
         {
             get { return comTags.Count > 0 || doerBodyTags.Count > 0 || receiverBodyTags.Count > 0 || OverPenetration || requireCOMID != ""; }
         }
+        [Newtonsoft.Json.JsonIgnore] public bool HasEquipAlternative
+            => (orEquipTags_doer != null && orEquipTags_doer.Count > 0) || (orEquipTags_receiver != null && orEquipTags_receiver.Count > 0);
 
+        static List<string> PickOrTags(COM com, COM.COM_Variant variant, bool doerSide)
+        {
+            var own = variant?.requirements.requireExisting;
+            var list = own == null ? null : doerSide ? own.orEquipTags_doer : own.orEquipTags_receiver;
+            if (list != null && list.Count > 0) return list;
+            var shared = com.requirements.requireExisting;
+            return doerSide ? shared.orEquipTags_doer : shared.orEquipTags_receiver;
+        }
+
+        /// <summary>B of "A or B": the equip-tag alternative holds for these actors. False when none is configured.</summary>
+        public bool AlternativeHolds(List<Character_Trainable> doers, List<Character_Trainable> receivers, COM com, COM.COM_Variant variant = null)
+        {
+            if (com == null) return false;
+            var doerTags = PickOrTags(com, variant, true);
+            var receiverTags = PickOrTags(com, variant, false);
+            bool hasDoer = doerTags != null && doerTags.Count > 0, hasReceiver = receiverTags != null && receiverTags.Count > 0;
+            if (!hasDoer && !hasReceiver) return false;
+            if (hasDoer)
+            {
+                if (doers == null || doers.Count < 1) return false;
+                for (int i = 0; i < doers.Count; i++)
+                    if (!WearsOnActOrgan(doers[i], com.GetDoerActTags(), null, doerTags)) return false;
+            }
+            if (hasReceiver)
+            {
+                var side = receivers != null && receivers.Count > 0 ? receivers : doers;
+                if (side == null || side.Count < 1) return false;
+                for (int i = 0; i < side.Count; i++)
+                    if (!WearsOnActOrgan(side[i], com.GetReceiverActTags(false), com.GetReceiverActTags(true), receiverTags)) return false;
+            }
+            return true;
+        }
+
+        /// <summary>AlternativeHolds for a lone actor (both sides).</summary>
+        public bool AlternativeHolds(Character_Trainable actor, COM com, COM.COM_Variant variant = null)
+        {
+            if (com == null || actor == null) return false;
+            var doerTags = PickOrTags(com, variant, true);
+            var receiverTags = PickOrTags(com, variant, false);
+            bool hasDoer = doerTags != null && doerTags.Count > 0, hasReceiver = receiverTags != null && receiverTags.Count > 0;
+            if (!hasDoer && !hasReceiver) return false;
+            if (hasDoer && !WearsOnActOrgan(actor, com.GetDoerActTags(), null, doerTags)) return false;
+            if (hasReceiver && !WearsOnActOrgan(actor, com.GetReceiverActTags(false), com.GetReceiverActTags(true), receiverTags)) return false;
+            return true;
+        }
+
+        /// <summary>One of the actor's organs with the act's body tags (normal or strong set) wears an item with equipTags.</summary>
+        internal static bool WearsOnActOrgan(Character_Trainable actor, List<string> actTags, List<string> strongActTags, List<string> equipTags)
+        {
+            if (actor?.Body == null) return false;
+            var organs = actor.Body.Internals;
+            for (int i = 0; i < organs.Count; i++)
+            {
+                var organ = organs[i];
+                bool used = (actTags != null && organ.hasAnyTag(actTags)) || (strongActTags != null && organ.hasAnyTag(strongActTags));
+                if (used && organ.WearsEquipTag(equipTags)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>The prerequisite act exists (A), or the equip-tag alternative holds (B).</summary>
         public bool ValidateCondition(List<string> tooltip, List<Character_Trainable> doerRefIDs, List<Character_Trainable> receiverRefIDs, COM com, COM.COM_Variant variant = null)
+        {
+            if (AlternativeHolds(doerRefIDs, receiverRefIDs, com, variant)) return true;
+            return ValidatePrerequisiteAct(tooltip, doerRefIDs, receiverRefIDs, com, variant);
+        }
+
+        /// <summary>The prerequisite act exists (A), or the equip-tag alternative holds (B).</summary>
+        public bool ValidateCondition(List<string> tooltip, Character_Trainable doerRefIDs, COM com, COM.COM_Variant variant = null)
+        {
+            if (AlternativeHolds(doerRefIDs, com, variant)) return true;
+            return ValidatePrerequisiteAct(tooltip, doerRefIDs, com, variant);
+        }
+
+        bool ValidatePrerequisiteAct(List<string> tooltip, List<Character_Trainable> doerRefIDs, List<Character_Trainable> receiverRefIDs, COM com, COM.COM_Variant variant = null)
         {
             bool logging = tooltip != null && !scr_UpdateHandler.current.Updating;
             int actorRef = doerRefIDs.Count > 0 ? doerRefIDs[0].RefID : (receiverRefIDs.Count > 0 ? receiverRefIDs[0].RefID : -1);
@@ -415,7 +498,7 @@ public class COM_Requirements
 
         }
 
-        public bool ValidateCondition(List<string> tooltip, Character_Trainable doerRefIDs, COM com, COM.COM_Variant variant = null)
+        bool ValidatePrerequisiteAct(List<string> tooltip, Character_Trainable doerRefIDs, COM com, COM.COM_Variant variant = null)
         {
             bool logging = tooltip != null && !scr_UpdateHandler.current.Updating;
 

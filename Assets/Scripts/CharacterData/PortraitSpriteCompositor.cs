@@ -60,54 +60,7 @@ public static class PortraitSpriteCompositor
 
         try
         {
-            // Pass 0: render each layer in z-order into rtPremul (premultiplied SrcOver)
-            RenderTexture.active = rtPremul;
-            GL.Clear(true, true, Color.clear);
-
-            GL.PushMatrix();
-            GL.LoadPixelMatrix(0, canvasWidth, canvasHeight, 0);
-
-            for (int i = 0; i < commands.Count; i++)
-            {
-                var cmd = commands[i];
-                if (cmd.Texture == null || cmd.Opacity <= 0f) continue;
-
-                float texW = cmd.Texture.width;
-                float texH = cmd.Texture.height;
-                if (texW <= 0f || texH <= 0f) continue;
-
-                float sx = cmd.SrcPixels.x;
-                float sy = cmd.SrcPixels.y;
-                float sw = cmd.SrcPixels.width > 0f ? cmd.SrcPixels.width : texW;
-                float sh = cmd.SrcPixels.height > 0f ? cmd.SrcPixels.height : texH;
-
-                float dx = cmd.DstPixels.x;
-                float dy = cmd.DstPixels.y;
-                float dw = cmd.DstPixels.width > 0f ? cmd.DstPixels.width : sw;
-                float dh = cmd.DstPixels.height > 0f ? cmd.DstPixels.height : sh;
-
-                // Convert top-left source pixels to Unity's bottom-left UVs
-                float u0 = sx / texW;
-                float u1 = (sx + sw) / texW;
-                float vTop = 1f - (sy / texH);
-                float vBottom = 1f - ((sy + sh) / texH);
-
-                if (cmd.FlipX) { float tmp = u0; u0 = u1; u1 = tmp; }
-                if (cmd.FlipY) { float tmp = vTop; vTop = vBottom; vBottom = tmp; }
-
-                mat.mainTexture = cmd.Texture;
-                mat.SetFloat("_Alpha", Mathf.Clamp01(cmd.Opacity));
-                mat.SetPass(0);
-
-                GL.Begin(GL.QUADS);
-                GL.TexCoord2(u0, vTop);    GL.Vertex3(dx,      dy,      0f);
-                GL.TexCoord2(u1, vTop);    GL.Vertex3(dx + dw, dy,      0f);
-                GL.TexCoord2(u1, vBottom); GL.Vertex3(dx + dw, dy + dh, 0f);
-                GL.TexCoord2(u0, vBottom); GL.Vertex3(dx,      dy + dh, 0f);
-                GL.End();
-            }
-
-            GL.PopMatrix();
+            DrawPremultiplied(rtPremul, canvasWidth, canvasHeight, commands, mat);
 
             // Pass 1: unpremultiply into rtFinal
             bool canCopyTexture = (SystemInfo.copyTextureSupport & CopyTextureSupport.RTToTexture) != 0;
@@ -140,6 +93,84 @@ public static class PortraitSpriteCompositor
             RenderTexture.ReleaseTemporary(rtPremul);
             RenderTexture.ReleaseTemporary(rtFinal);
         }
+    }
+
+    /// <summary>
+    /// Composites the draw commands into an existing straight-alpha RenderTexture (its size is the canvas). Used by animated composites,
+    /// which redraw every time a layer advances and show the RenderTexture directly (no Texture2D transfer). False if the shader is missing.
+    /// </summary>
+    public static bool CompositeInto(RenderTexture target, IList<DrawCommand> commands)
+    {
+        if (target == null || commands == null) return false;
+        var mat = CompositeMaterial;
+        if (mat == null) return false;
+
+        var rtPremul = RenderTexture.GetTemporary(target.width, target.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Default);
+        var prevActive = RenderTexture.active;
+        try
+        {
+            DrawPremultiplied(rtPremul, target.width, target.height, commands, mat);
+            mat.SetFloat("_FlipY", 0f);
+            Graphics.Blit(rtPremul, target, mat, 1);
+            return true;
+        }
+        finally
+        {
+            RenderTexture.active = prevActive;
+            RenderTexture.ReleaseTemporary(rtPremul);
+        }
+    }
+
+    /// <summary>Pass 0: renders each layer in z-order into rtPremul (premultiplied SrcOver).</summary>
+    static void DrawPremultiplied(RenderTexture rtPremul, int canvasWidth, int canvasHeight, IList<DrawCommand> commands, Material mat)
+    {
+        RenderTexture.active = rtPremul;
+        GL.Clear(true, true, Color.clear);
+
+        GL.PushMatrix();
+        GL.LoadPixelMatrix(0, canvasWidth, canvasHeight, 0);
+
+        for (int i = 0; i < commands.Count; i++)
+        {
+            var cmd = commands[i];
+            if (cmd.Texture == null || cmd.Opacity <= 0f) continue;
+
+            float texW = cmd.Texture.width;
+            float texH = cmd.Texture.height;
+            if (texW <= 0f || texH <= 0f) continue;
+
+            float sx = cmd.SrcPixels.x;
+            float sy = cmd.SrcPixels.y;
+            float sw = cmd.SrcPixels.width > 0f ? cmd.SrcPixels.width : texW;
+            float sh = cmd.SrcPixels.height > 0f ? cmd.SrcPixels.height : texH;
+
+            float dx = cmd.DstPixels.x;
+            float dy = cmd.DstPixels.y;
+            float dw = cmd.DstPixels.width > 0f ? cmd.DstPixels.width : sw;
+            float dh = cmd.DstPixels.height > 0f ? cmd.DstPixels.height : sh;
+
+            // Convert top-left source pixels to Unity's bottom-left UVs
+            float u0 = sx / texW;
+            float u1 = (sx + sw) / texW;
+            float vTop = 1f - (sy / texH);
+            float vBottom = 1f - ((sy + sh) / texH);
+
+            if (cmd.FlipX) { float tmp = u0; u0 = u1; u1 = tmp; }
+            if (cmd.FlipY) { float tmp = vTop; vTop = vBottom; vBottom = tmp; }
+
+            mat.mainTexture = cmd.Texture;
+            mat.SetFloat("_Alpha", Mathf.Clamp01(cmd.Opacity));
+            mat.SetPass(0);
+
+            GL.Begin(GL.QUADS);
+            GL.TexCoord2(u0, vTop);    GL.Vertex3(dx,      dy,      0f);
+            GL.TexCoord2(u1, vTop);    GL.Vertex3(dx + dw, dy,      0f);
+            GL.TexCoord2(u1, vBottom); GL.Vertex3(dx + dw, dy + dh, 0f);
+            GL.TexCoord2(u0, vBottom); GL.Vertex3(dx,      dy + dh, 0f);
+            GL.End();
+        }
+
+        GL.PopMatrix();
     }
 
     /// <summary>

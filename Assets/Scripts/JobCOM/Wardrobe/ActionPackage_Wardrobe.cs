@@ -149,6 +149,12 @@ public class ActionPackage_Wardrobe : ActionPackage_Interaction
                 reason = "ui_wardrobe_tooltip_notWorn";
                 return false;
             }
+            var equipment = item.Comp_Equippable;
+            if (EquipmentEventUtility.IsCoolingDown(chara, com.isRedress ? equipment.EquipEventID : equipment.UnequipEventID))
+            {
+                reason = "ui_eventDiag_cooldown";
+                return false;
+            }
             return true;
         }
 
@@ -182,7 +188,14 @@ public class ActionPackage_Wardrobe : ActionPackage_Interaction
         if (equipRef != -1)
         {
             if (com.isRedress) chara.Reequip(chara.Body.ResolveEquip(equipRef));
-            else chara.UnequipItem(equipRef, -1, true, true);
+            else
+            {
+                var initiator = DoerRefs.Count > 0
+                    ? scr_System_CampaignManager.current.FindInstanceByID(DoerRefs[0])
+                    : null;
+                chara.RequestUnequipItem(equipRef, unequipArmor: true,
+                    takenOffBySelf: initiator == null || initiator == chara, initiator: initiator);
+            }
         }
         else if (com.isRedress) chara.Redress(com.allLayers ? BodyEquipLayer.None : com.layer);
         else

@@ -2467,6 +2467,9 @@ public partial class EvaluationPackage : I_ResultStorage
             }
         }
 
+        // the organ's own worn-item modifiers (nipple ring...), before pain sensitivity / attitude scale them
+        body.ApplyScopedStimulation(ref pleasure, ref pain);
+
         pain = Math.Clamp(pain, 0, 99);
         expansion = Math.Clamp(expansion, 0, 99);
 

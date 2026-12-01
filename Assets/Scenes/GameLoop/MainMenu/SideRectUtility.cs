@@ -146,6 +146,15 @@ public static class SideRectUtility
         }
     }
 
+    /// <summary>The button AddButton just appended to box (its last child) gets tooltip on hover.</summary>
+    static bool SetLastTooltip(RectTransform box, string tooltip)
+    {
+        if (box.childCount < 1) return true;
+        var hover = box.GetChild(box.childCount - 1).GetComponent<scr_HoverableText>();
+        if (hover != null) hover.SetExternalTooltip(tooltip);
+        return true;
+    }
+
     public static void LoadEquipmentData(
         Character_Trainable chara, 
         scr_HoverableText description,
@@ -154,6 +163,9 @@ public static class SideRectUtility
         Func<RectTransform, string, bool,bool> AddText,
         Func<RectTransform, string, bool, bool> AddButton)
     {
+        // every equipment button shows its item's tooltip on hover
+        bool AddItem(RectTransform box, Item_Instance item, bool dim) => AddButton.Invoke(box, item.DisplayName, dim) && SetLastTooltip(box, item.Tooltip);
+
         bool safeMode = scr_System_CentralControl.current.isSafeMode;
 
         // appearance prose + exposed organs (all in x-ray / debug), Docs/Body/Plan_CharacterDescription.md
@@ -192,18 +204,18 @@ public static class SideRectUtility
                     if (score > 1
                         && !scr_System_CampaignManager.current.XrayMode
                         && !scr_System_CampaignManager.current.DebugMode) AddText.Invoke(box, "(" + score + ")", false);
-                    else if (b.TryGetEquip(out skin, BodyEquipLayer.Skin, slot)) AddButton.Invoke( box, skin.DisplayName,false);
-                    else if (b.TryGetCover(out skin, BodyEquipLayer.Skin, slot)) AddButton.Invoke(box, skin.DisplayName, true);
+                    else if (b.TryGetEquip(out skin, BodyEquipLayer.Skin, slot)) AddItem(box, skin, false);
+                    else if (b.TryGetCover(out skin, BodyEquipLayer.Skin, slot)) AddItem(box, skin, true);
                     else AddText.Invoke(box, " - ", false);
 
                 }
 
-                if (b.TryGetEquip(out inner, BodyEquipLayer.Inner, slot)) AddButton.Invoke(box, inner.DisplayName,false);
-                else if (b.TryGetCover(out inner, BodyEquipLayer.Inner, slot)) AddButton.Invoke(box, inner.DisplayName, true);
+                if (b.TryGetEquip(out inner, BodyEquipLayer.Inner, slot)) AddItem(box, inner, false);
+                else if (b.TryGetCover(out inner, BodyEquipLayer.Inner, slot)) AddItem(box, inner, true);
                 else AddText.Invoke(box, " - ", false);
 
-                if (b.TryGetEquip(out outer, BodyEquipLayer.Outer, slot)) AddButton.Invoke(box, outer.DisplayName, false);
-                else if (b.TryGetCover(out outer, BodyEquipLayer.Outer, slot)) AddButton.Invoke(box, outer.DisplayName, true);
+                if (b.TryGetEquip(out outer, BodyEquipLayer.Outer, slot)) AddItem(box, outer, false);
+                else if (b.TryGetCover(out outer, BodyEquipLayer.Outer, slot)) AddItem(box, outer, true);
                 else AddText.Invoke(box, " - ", false);
 
 
@@ -239,7 +251,7 @@ public static class SideRectUtility
                             if (ins.TryGetEquip(out var equipped, BodyEquipLayer.Skin, slot))
                             {
                                 hasEquip = true;
-                                AddButton.Invoke(box, equipped.DisplayName, false);
+                                AddItem(box, equipped, false);
                             }
                             else
                             {
@@ -253,7 +265,7 @@ public static class SideRectUtility
                             if (ins.TryGetEquip(out var equipped, BodyEquipLayer.Inner, slot))
                             {
                                 hasEquip = true;
-                                AddButton.Invoke(box, equipped.DisplayName, false);
+                                AddItem(box, equipped, false);
                             }
                             else
                             {

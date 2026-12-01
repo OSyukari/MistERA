@@ -238,6 +238,8 @@ public static class TA_Store
         row.Remove("changedSlots");
         row.Remove("missing");
         row["kojo"] = KojoFlag(s.shared["ops"] as JArray, s.shared["cases"] as JArray);
+        // shell / mirror (TA_CommandDocBuilder.Build): the viewer dims the row and leaves it out of gap chips and selection
+        if (s.shared["role"] != null) row["role"] = s.shared["role"]; else row.Remove("role");
         SaveSnapshot(s);
         return log;
     }
@@ -245,7 +247,7 @@ public static class TA_Store
     /// <summary>
     /// The unit's "kojo unimplemented" flag from the kojo positions' implementation counts (kp `cov`, every personality):
     /// positions = all kojo positions; unimplemented = positions where at least one personality shows no kojo (no entry
-    /// on its chain, or no branch for the context); none = positions where no personality has kojo.
+    /// on its chain, no branch for the context, or only placeholder stubs); none = positions where no personality has kojo.
     /// </summary>
     static JObject KojoFlag(JArray ops, JArray cases)
     {
@@ -259,7 +261,7 @@ public static class TA_Store
         {
             if (!(ops[i] is JObject op) || op["kp"] == null || !(op["cov"] is JObject cov)) continue;
             positions++;
-            int gaps = ((cov["missing"] as JArray)?.Count ?? 0) + ((cov["noBranch"] as JArray)?.Count ?? 0);
+            int gaps = ((cov["missing"] as JArray)?.Count ?? 0) + ((cov["noBranch"] as JArray)?.Count ?? 0) + ((cov["stub"] as JArray)?.Count ?? 0);
             int has = ((cov["own"] as JArray)?.Count ?? 0) + ((cov["inherited"] as JArray)?.Count ?? 0);
             if (gaps > 0) unimplemented++;
             if (has == 0) none++;

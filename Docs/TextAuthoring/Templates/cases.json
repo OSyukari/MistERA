@@ -16,7 +16,7 @@
     "timestop":    { "reachableIf": { "requireAction": false }, "condition": { "statID": "isTimestopped", "operand": "eq", "value": "true" }, "label": "时停中" }
   },
 
-  "_comment_narration": "Narration cases (completion task). field = description_<field>. when: command facts that must hold (pair, solo, ongoing, sex, d20, joinable, strong, group, itemExec). onlyIfPresent: the case exists only for a command that already has text in the field. perSide: one case per side that can climax, with condition (target filled in). states: also one optional case per reachable narration state of the receiver (pair) / doer (solo). package: a validatePackage condition (who ordered the act) the covering entry's path must have; entries with any master condition never cover a generic case. abort: description_remove, printed when the act is replaced or stopped (not while the doer is time-stopped), engine default ep_Description_abort. required: false = optional.",
+  "_comment_narration": "Narration cases (completion task). field = description_<field>. when: command facts that must hold (pair, solo, ongoing, sex, sexOrTouch, d20, joinable, strong, group, itemExec). onlyIfPresent: the case exists only for a command that already has text in the field. perSide: one case per side that can climax, with condition (target filled in). states: also one optional case per reachable narration state of the receiver (pair) / doer (solo). package: a validatePackage condition (who ordered the act) the covering entry's path must have; entries with any master condition never cover a generic case. abort: description_remove, printed when the act is replaced or stopped (not while the doer is time-stopped), engine default ep_Description_abort. required: false = optional.",
   "narration": [
     { "id": "begin",      "field": "begin",      "required": true, "states": true, "label": "开始旁白（接受后）" },
     { "id": "ongoing",    "field": "ongoing",    "required": true, "when": ["ongoing"], "label": "进行中旁白" },
@@ -24,7 +24,7 @@
     { "id": "after",      "field": "after",      "required": true, "onlyIfPresent": true, "label": "结束旁白（成功后）", "_comment": "user 2026-11-18: a command without after narration doesn't get one (no case, no new-entry slot); one that has it is reviewed" },
     { "id": "abort",      "field": "remove",     "required": false, "label": "中止旁白（被替换或停止）" },
     { "id": "ordered",    "field": "begin",      "required": false, "package": { "existsMaster_NonActor": true }, "when": ["orderable"], "label": "第三方下令时的开始旁白" },
-    { "id": "climax",     "field": "after",      "required": true, "onlyIfPresent": true, "when": ["sex"], "perSide": true, "condition": { "statID": "climaxed", "operand": "eq", "value": "true" }, "label": "高潮后旁白" },
+    { "id": "climax",     "field": "after",      "required": true, "when": ["sexOrTouch"], "perSide": true, "condition": { "statID": "climaxed", "operand": "eq", "value": "true" }, "label": "高潮后旁白", "_comment": "user 2026-11-30: every sex and touch command (comTag sex / touch) must have after narration with a climax entry per side, even without after text yet" },
     { "id": "group",      "field": "begin",      "required": false, "when": ["group"], "label": "多人版开始旁白" },
     { "id": "strong",     "field": "begin",      "required": false, "when": ["strong"], "label": "强力版开始旁白" },
     { "id": "execSuccess", "field": "execution_success", "required": true, "when": ["itemExec"], "variantOnly": true, "label": "使用成功" },
@@ -91,10 +91,12 @@
     { "match": { "ordered": true, "speaker": "self" }, "who": { "doer": "NPC（玩家下令）" } }
   ],
 
-  "_comment_profiles": "Command authoring profiles share the phase definitions above. A command uses its binding, then its category parent's binding, then standard. omit excludes phases from both cases and scenes. category marks phases owned by the category unit when there is one. assign includes all eligible roles in that phase, with dedicated text at the assigned key.",
+  "_comment_profiles": "Command authoring profiles share the phase definitions above. A command uses its binding, then its category parent's binding, then standard. omit excludes phases from both cases and scenes. category marks phases owned by the category unit when there is one. assign includes all eligible roles in that phase, with dedicated text at the assigned key. drop / optional / require: case id prefixes, as in overrides, applied before the command's own overrides (which can undo them). Short acts (3 minutes or less: touch, sex) make the onlooker's onComplete narration optional so it doesn't spam the log (user, 2026-11-30); bind a short non-sex command to shortAct.",
   "profiles": {
     "standard": { "assign": ["seen", "join", "joinReact", "joinFailedReact"] },
-    "sexTouch": { "omit": ["join", "joinReact", "joinFailedReact"], "assign": ["seen"] }
+    "shortAct": { "assign": ["seen", "join", "joinReact", "joinFailedReact"], "optional": ["narr.onComplete"] },
+    "_sexTouch": "narr.after optional: sex / service after narration is climax-only by design (narr.climax.* stay required; user, 2026-11-30).",
+    "sexTouch": { "omit": ["join", "joinReact", "joinFailedReact"], "assign": ["seen"], "optional": ["narr.onComplete", "narr.after"] }
   },
   "commandProfiles": {
     "com_interaction_initiateSex": "sexTouch",

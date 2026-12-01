@@ -1,0 +1,286 @@
+{
+    "Items": {
+        "list": [
+            {
+                "id": "body_equipment_piercing_tool",
+                "Tags": [
+                    "industrial",
+                    "rarity_common",
+                    "body_equipment_piercing_tool",
+                    "nsfw"
+                ],
+                "value": 100
+            },
+            {
+                "id": "body_equipment_bandage",
+                "Tags": [
+                    "industrial",
+                    "rarity_common",
+                    "body_equipment_bandage",
+                    "nsfw"
+                ],
+                "value": 10
+            },
+            {
+                "id": "body_equipment_nipple_ring",
+                "Tags": [
+                    "hidden",
+                    "do_not_sell",
+                    "piercing",
+                    "wardrobe_only",
+                    "piercing_ring",
+                    "nsfw"
+                ],
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": [
+                                "Nipples"
+                            ],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "equipTags": ["nipple_ring"],
+                            "organ_stat_modifiers": [
+                                { "statID": "organ_pleasure", "modKey": "finalMod", "type": "addMult", "valueType": "number", "valueString": "0.2" },
+                                { "statID": "organ_pain", "modKey": "finalMod", "type": "addMult", "valueType": "number", "valueString": "0.2" }
+                            ],
+                            "equipEventID": "Equipment_FitPiercing",
+                            "unequipEventID": "Equipment_RemovePiercing"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_nipple_stud",
+                "Tags": [
+                    "hidden",
+                    "do_not_sell",
+                    "piercing",
+                    "wardrobe_only",
+                    "piercing_stud",
+                    "nsfw"
+                ],
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": [
+                                "Nipples"
+                            ],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "organ_stat_modifiers": [
+                                { "statID": "organ_pleasure", "modKey": "finalMod", "type": "addMult", "valueType": "number", "valueString": "0.1" }
+                            ],
+                            "equipEventID": "Equipment_FitPiercing",
+                            "unequipEventID": "Equipment_RemovePiercing"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_clit_ring",
+                "Tags": [
+                    "hidden",
+                    "do_not_sell",
+                    "piercing",
+                    "wardrobe_only",
+                    "piercing_ring",
+                    "nsfw"
+                ],
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": [
+                                "Clitoris"
+                            ],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "organ_stat_modifiers": [
+                                { "statID": "organ_pleasure", "modKey": "finalMod", "type": "addMult", "valueType": "number", "valueString": "0.2" },
+                                { "statID": "organ_pain", "modKey": "finalMod", "type": "addMult", "valueType": "number", "valueString": "0.2" }
+                            ],
+                            "equipEventID": "Equipment_FitPiercing",
+                            "unequipEventID": "Equipment_RemovePiercing"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_clit_stud",
+                "Tags": [
+                    "hidden",
+                    "do_not_sell",
+                    "piercing",
+                    "wardrobe_only",
+                    "piercing_stud",
+                    "nsfw"
+                ],
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": [
+                                "Clitoris"
+                            ],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "organ_stat_modifiers": [
+                                { "statID": "organ_pleasure", "modKey": "finalMod", "type": "addMult", "valueType": "number", "valueString": "0.1" }
+                            ],
+                            "equipEventID": "Equipment_FitPiercing",
+                            "unequipEventID": "Equipment_RemovePiercing"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_bandage_nipple",
+                "Tags": [
+                    "hidden",
+                    "do_not_sell",
+                    "body_equipment_pasty",
+                    "nsfw"
+                ],
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": [
+                                "Nipples"
+                            ],
+                            "equipLayer": "Skin",
+                            "revealing": "NonRevealing",
+                            "coversNipple": true,
+                            "equipEventID": "Equipment_FitPasty",
+                            "unequipEventID": "Equipment_RemovePasty",
+                            "singleUse": true,
+                            "usedItemID": "body_equipment_bandage_used",
+                            "usedItemNote": "body_equipment_bandage_used_note"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_bandage_clit",
+                "Tags": ["hidden", "do_not_sell", "body_equipment_pasty", "nsfw"],
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": ["Clitoris"],
+                            "coverSlot": ["Lower"],
+                            "equipLayer": "Skin",
+                            "revealing": "NonRevealing",
+                            "equipEventID": "Equipment_FitPasty",
+                            "unequipEventID": "Equipment_RemovePasty",
+                            "singleUse": true,
+                            "usedItemID": "body_equipment_bandage_used",
+                            "usedItemNote": "body_equipment_bandage_used_note"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_bandage_lower",
+                "Tags": [
+                    "hidden",
+                    "do_not_sell",
+                    "body_equipment_pasty",
+                    "nsfw"
+                ],
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": [
+                                "Lower"
+                            ],
+                            "equipLayer": "Skin",
+                            "revealing": "NonRevealing",
+                            "forbidBodyTags": ["clit"],
+                            "equipEventID": "Equipment_FitPasty",
+                            "unequipEventID": "Equipment_RemovePasty",
+                            "singleUse": true,
+                            "usedItemID": "body_equipment_bandage_used",
+                            "usedItemNote": "body_equipment_bandage_used_note"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_bandage_used",
+                "Tags": ["trash", "body_equipment_bandage_used", "nsfw"],
+                "cleanlinessMod": -1
+            },
+            {
+                "id": "equipment_discarded",
+                "_comment": "Trash wrapper for equipment discarded from a wardrobe (EquipmentEventUtility.DiscardToFloor): holds the item, dropped on the room floor; cleaning destroys it with its contents.",
+                "Tags": ["trash", "equipment_discarded"],
+                "cleanlinessMod": -1,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Contents",
+                        "comp_Contents": {}
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "body_equipment_piercing_tool": "穿环工具",
+                "body_equipment_bandage": "创可贴",
+                "body_equipment_nipple_ring": "乳头环",
+                "body_equipment_nipple_stud": "乳头钉",
+                "body_equipment_clit_ring": "阴蒂环",
+                "body_equipment_clit_stud": "阴蒂钉",
+                "body_equipment_bandage_nipple": "乳头贴",
+                "body_equipment_bandage_clit": "胯部贴",
+                "body_equipment_bandage_lower": "胯部贴",
+                "body_equipment_piercing_tool_tooltip": "用来给乳头或阴蒂穿环的工具，可重复使用。",
+                "body_equipment_bandage_tooltip": "可以贴在乳头或胯部遮挡。",
+                "body_equipment_nipple_ring_tooltip": "穿在乳头上的环。",
+                "body_equipment_nipple_stud_tooltip": "穿在乳头上的钉。",
+                "body_equipment_clit_ring_tooltip": "穿在阴蒂上的环。",
+                "body_equipment_clit_stud_tooltip": "穿在阴蒂上的钉。",
+                "body_equipment_bandage_nipple_tooltip": "贴在乳头上的创可贴。",
+                "body_equipment_bandage_clit_tooltip": "贴在胯部的创可贴。",
+                "body_equipment_bandage_lower_tooltip": "贴在胯部的创可贴。",
+                "body_equipment_bandage_used": "用过的创可贴",
+                "body_equipment_bandage_used_tooltip": "已经用过的创可贴。",
+                "body_equipment_bandage_used_note": "曾作为$item$贴在$part$上。",
+                "equipment_discarded": "丢弃的饰品",
+                "equipment_discarded_tooltip": "被取下后丢弃的饰品。"
+            },
+            "en-us": {
+                "body_equipment_piercing_tool": "Piercing Tool",
+                "body_equipment_bandage": "Bandage",
+                "body_equipment_nipple_ring": "Nipple Ring",
+                "body_equipment_nipple_stud": "Nipple Stud",
+                "body_equipment_clit_ring": "Clitoral Ring",
+                "body_equipment_clit_stud": "Clitoral Stud",
+                "body_equipment_bandage_nipple": "Nipple Pasty",
+                "body_equipment_bandage_clit": "Crotch Pasty",
+                "body_equipment_bandage_lower": "Crotch Pasty",
+                "body_equipment_piercing_tool_tooltip": "A reusable tool for piercing a nipple or clitoris.",
+                "body_equipment_bandage_tooltip": "Can be stuck over a nipple or the crotch.",
+                "body_equipment_nipple_ring_tooltip": "A ring through the nipple.",
+                "body_equipment_nipple_stud_tooltip": "A stud through the nipple.",
+                "body_equipment_clit_ring_tooltip": "A ring through the clitoris.",
+                "body_equipment_clit_stud_tooltip": "A stud through the clitoris.",
+                "body_equipment_bandage_nipple_tooltip": "A bandage stuck over a nipple.",
+                "body_equipment_bandage_clit_tooltip": "A bandage stuck over the crotch.",
+                "body_equipment_bandage_lower_tooltip": "A bandage stuck over the crotch.",
+                "body_equipment_bandage_used": "Used Bandage",
+                "body_equipment_bandage_used_tooltip": "A used bandage.",
+                "body_equipment_bandage_used_note": "Worn as a $item$ on $part$.",
+                "equipment_discarded": "Discarded Accessory",
+                "equipment_discarded_tooltip": "An accessory that was taken off and thrown away."
+            }
+        }
+    }
+}

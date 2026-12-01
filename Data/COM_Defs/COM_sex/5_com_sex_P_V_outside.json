@@ -97,6 +97,21 @@
                         }
                     ]
                 },
+                "description_after":
+                {
+                    "Entries":[
+                        {
+                            "keepLooking":true,
+                            "conditions":[{"validateChara":{"statID":"climaxed","operand":"eq","value":"true","target":"doer"}}],
+                            "texts":[ "com_sex_P_V_outside_description_after_4", "com_sex_P_V_outside_description_after_5", "com_sex_P_V_outside_description_after_6" ]
+                        },
+                        {
+                            "keepLooking":true,
+                            "conditions":[{"validateChara":{"statID":"climaxed","operand":"eq","value":"true","target":"receiver"}}],
+                            "texts":[ "com_sex_P_V_outside_description_after_1", "com_sex_P_V_outside_description_after_2", "com_sex_P_V_outside_description_after_3" ]
+                        }
+                    ]
+                },
                 "description_begin":
                 {
                     "Entries":[ 
@@ -155,7 +170,13 @@
                 "com_sex_P_V_outside_description_begin_9":"$doer.firstname$把龟头顶在昏睡的$receiver.firstname$的股间",
                 "com_sex_P_V_outside_description_begin_10":"$doer.firstname$在停住的时间里把肉棒夹进$receiver.firstname$的腿间",
                 "com_sex_P_V_outside_description_begin_11":"$doer.firstname$的肉棒在停住的时间里贴着$receiver.firstname$的腿缝蹭",
-                "com_sex_P_V_outside_description_begin_12":"$doer.firstname$在停住的时间里把龟头顶上$receiver.firstname$的股间"
+                "com_sex_P_V_outside_description_begin_12":"$doer.firstname$在停住的时间里把龟头顶上$receiver.firstname$的股间",
+                "com_sex_P_V_outside_description_after_1":"(unimplemented)",
+                "com_sex_P_V_outside_description_after_2":"(unimplemented)",
+                "com_sex_P_V_outside_description_after_3":"(unimplemented)",
+                "com_sex_P_V_outside_description_after_4":"(unimplemented)",
+                "com_sex_P_V_outside_description_after_5":"(unimplemented)",
+                "com_sex_P_V_outside_description_after_6":"(unimplemented)"
 
             },
             "en-us":

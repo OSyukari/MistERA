@@ -3174,7 +3174,15 @@ public abstract class ActionPackage
 
         }
 
-        if (targetCOM is COM_UseItemCOM && (targetCOM as COM_UseItemCOM).InnerItem != null)
+        if (targetCOM is COM_UseBodyEquipment bodyEquipment && bodyEquipment.InnerItem != null)
+        {
+            var source = targetCOM.requirements.requireInventory?.ResolveFaction(job, doer, receiver, Master)?.Inventory;
+            foreach (var pair in ListEP)
+                if (pair.Response >= Memory_Response.Accept)
+                    bodyEquipment.Apply(source, pair.Doer, bodyEquipment.selfOnly ? pair.Doer : pair.Receiver);
+            PackageRepeat = false;
+        }
+        else if (targetCOM is COM_UseItemCOM && (targetCOM as COM_UseItemCOM).InnerItem != null)
         {
             var item = (targetCOM as COM_UseItemCOM).InnerItem;
             // requireInventory (job.GetValidInventoryFactions()) may have validated this item as

@@ -376,6 +376,8 @@
                 "ID": "com_sex_finger_caress_B_force",
                 "kojoParticipants": "PairDistinct",
                 "upgradeFrom": "com_sex_finger_caress_B",
+                "generateFromUpgrade": true,
+                "_comment_ringAlternative": "Plans/BodyEquipmentAndDevices.md Phase 2-1. requirements.requireExisting.orEquipTags_receiver: every variant needs the ongoing caress OR a ring on the receiver's breast (nipple_ring equip tag). In a sex scene it stays an upgrade, offered only with the caress ongoing. generateFromUpgrade: the service folder's _noSex generator also copies it - com_sex_finger_caress_B_force_noSex is a standalone command (no upgradeFrom, HideWhenInvalid) that only the ring can make valid, used on the ringed breast. Player only for now.",
                 "_comment_upgrade": "Upgrade of com_sex_finger_caress_B (was its setForce variants): nipple play, one round in place of the ongoing caress, which then resumes. Own acceptance roll every round. AC/DC copied from the caress for tuning; setForce keeps the strong-act rules. Command-level texts: the caress's (COM.UsesUpgradeParentText); the self variants keep their own nipple texts. Kojo: the caress's lines unless its own are added.",
                 "_comment_traces": "Body traces (Data/RaceDefs/TraceDefs.json): strong (rough) groping may leave grab marks on the breast.",
                 "traceKeywords_strong": [
@@ -429,6 +431,9 @@
                             "requireConscious": false,
                             "requireAction": false
                         }
+                    },
+                    "requireExisting": {
+                        "orEquipTags_receiver": ["nipple_ring"]
                     }
                 },
                 "AcceptanceCheck": {

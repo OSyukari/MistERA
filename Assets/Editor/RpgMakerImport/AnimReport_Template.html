@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPG Maker animations</title>
+<!--
+  Template of <output>/_rpgmaker_anim.html (Tools/RPG Maker Animation Import, Docs/Assets/Plan_RpgMakerAnimConvert.md).
+  RpgmAnimReport.cs only replaces the REPORT_DATA slot below with the scan as JSON (shape documented on RpgmAnimReport.BuildJson);
+  everything else lives here and can be edited without recompiling (re-scan to rewrite the page).
+-->
+<style>
+:root {
+  --bg: #f6f6f4; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #deded8; --accent: #3a6fd8;
+  --pp: #8a3fd1; --loop: #1f7a55; --once: #8a6a00; --disk: #6b6b66; --bad: #d33a3a; --row: #f0f0ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --panel: #1f1f1e; --text: #e6e6e1; --muted: #9a9a93; --line: #34342f; --accent: #7aa2f7;
+    --pp: #b88af5; --loop: #4cc38a; --once: #e0b84a; --disk: #9a9a93; --bad: #f07070; --row: #262624; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 16px 20px 8px; }
+h1 { margin: 0 0 6px; font-size: 20px; }
+h2 { font-size: 15px; margin: 18px 0 6px; }
+.muted { color: var(--muted); }
+.grid { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 6px 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.count { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+.count b { font-size: 18px; display: block; }
+main { padding: 0 20px 40px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 1; }
+input, select, button { font: inherit; padding: 4px 6px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 4px; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+input[type=search] { min-width: 260px; }
+table { border-collapse: collapse; width: 100%; background: var(--panel); border: 1px solid var(--line); }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { position: sticky; top: 44px; background: var(--panel); font-weight: 600; }
+tr.seq { cursor: pointer; }
+tr.seq:hover { background: var(--row); }
+tr.detail > td { background: var(--row); padding: 8px 12px 12px; }
+.tag { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 12px; border: 1px solid currentColor; margin-right: 4px; }
+.pp { color: var(--pp); } .loop { color: var(--loop); } .once { color: var(--once); } .disk { color: var(--disk); } .bad { color: var(--bad); }
+code { font: 12px/1.4 ui-monospace, Consolas, monospace; word-break: break-all; }
+details { margin: 6px 0; } summary { cursor: pointer; }
+ul { margin: 4px 0; padding-left: 20px; }
+.modes td, .modes th { font-size: 13px; position: static; }
+.checker { background-color: #fff; background-image: conic-gradient(#ddd 25%, #fff 0 50%, #ddd 0 75%, #fff 0); background-size: 16px 16px; }
+@media (prefers-color-scheme: dark) {
+  .checker { background-color: #2a2a28; background-image: conic-gradient(#333 25%, #2a2a28 0 50%, #333 0 75%, #2a2a28 0); }
+}
+td.sel, th.sel { width: 92px; text-align: center; padding: 4px; white-space: nowrap; }
+.pick-btn { font-size: 11px; padding: 2px 5px; margin: 0 1px; border-radius: 3px; }
+.pick-btn.on-webp { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pick-btn.on-png { background: var(--loop); color: #fff; border-color: var(--loop); }
+td.pv { width: 96px; padding: 2px 4px; }
+img.thumb { display: block; width: 88px; height: 55px; object-fit: contain; border-radius: 3px; }
+img.thumb.still { outline: 1px dashed var(--muted); outline-offset: -1px; }
+#hover { position: fixed; display: none; z-index: 10; pointer-events: none; padding: 4px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--panel); box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+#hover img { display: block; max-width: min(70vw, 1024px); max-height: 80vh; }
+#hover div { font-size: 12px; color: var(--muted); padding: 2px 2px 0; }
+</style>
+</head>
+<body>
+<script>window.REPORT = /*__REPORT_DATA__*/null;</script>
+<header>
+  <h1>RPG Maker animations</h1>
+  <div id="game"></div>
+  <div class="counts" id="counts"></div>
+</header>
+<main>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search picture name / location">
+    <select id="kind">
+      <option value="">All sequences</option>
+      <option value="built">Built (.webp exists)</option>
+      <option value="unbuilt">Not built yet</option>
+      <option value="pp">Default ping-pong</option>
+      <option value="haspp">Has a ping-pong use (Ping-pong only)</option>
+      <option value="loop">Default forward loop</option>
+      <option value="once">Default play once</option>
+      <option value="disk">Disk-only (no event reference)</option>
+      <option value="multi">Played several ways</option>
+      <option value="bad">Not buildable</option>
+    </select>
+    <select id="source">
+      <option value="">Any source</option>
+      <option value="PictureAnimation">PictureAnimation</option>
+      <option value="Flipbook">Flipbook</option>
+      <option value="LoopAnimation">LL_LoopAnimation</option>
+      <option value="MenuPictureSprite">MenuPictureSprite (VX Ace)</option>
+      <option value="DiskOnly">Disk-only</option>
+      <option value="Still">Standalone still</option>
+    </select>
+    <span class="muted" id="shown"></span>
+    <span style="flex:1"></span>
+    <button id="markWebp" title="Flag all currently shown buildable animations as WebP">Shown → WebP</button>
+    <button id="markPng" title="Flag all currently shown buildable items as normal PNG images">Shown → PNG</button>
+    <button id="clearShown" title="Clear flags on currently shown rows">Clear shown</button>
+    <button id="copySel" class="primary" disabled title="Copy WebP/PNG extraction plan, then click 'Paste from report' in Unity">Copy plan (0)</button>
+    <button id="clearSel" style="display:none">Clear all</button>
+  </div>
+  <table>
+    <thead><tr><th class="sel">Extract</th><th>Preview</th><th>Sequence</th><th>Default</th><th>Cells / steps</th><th>Timing</th><th>Ways</th><th>Output</th><th>Status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <h2>Issues</h2>
+  <div id="issues"></div>
+</main>
+<div id="hover" class="checker"><img alt=""><div></div></div>
+<script>
+(function () {
+  const R = window.REPORT;
+  if (!R) { document.body.textContent = "No report data."; return; }
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const g = R.game, c = R.counts;
+
+  $("game").innerHTML = `<div class="grid">
+    <span class="muted">Game</span><span>${esc(g.folder)}</span>
+    <span class="muted">Engine</span><span>${esc(g.engine || "-")}${g.error ? ` <span class="bad">${esc(g.error)}</span>` : ""}</span>
+    <span class="muted">Root</span><span>${esc(g.root)}</span>
+    <span class="muted">Pictures</span><span>${g.pictures}${g.loopImages ? ` + ${g.loopImages} ll_loopanimation` : ""} (${g.encrypted} encrypted) · key: ${esc(g.keySource || "-")}</span>
+    <span class="muted">PictureAnimation</span><span>${g.plugin ? esc(g.plugin) + " · return to first cell: " + (g.returnToFirstCell ? "yes" : "no") : "not enabled"}</span>
+    <span class="muted">LL_LoopAnimation</span><span>${g.loopPlugin ? `${esc(g.loopPlugin)} · ${g.loopEntries} list entries · ${c.loopDefs} animations · ${c.loopUses} plays` : "not enabled"}</span>
+    <span class="muted">Scanned</span><span>${esc(R.generated)} · ${c.lists} event lists · ${c.paUses} PictureAnimation uses · ${c.flipbookUses} flipbook uses</span>
+  </div>`;
+
+  const tile = (n, label, cls) => `<div class="count ${cls || ""}"><b>${n}</b>${label}</div>`;
+  const built = R.sequences.filter(s => s.preview).length;
+  $("counts").innerHTML = tile(built, "built") + tile(c.buildable, "buildable") + tile(c.pingpong, "default ping-pong", "pp") + tile(c.forwardLoop, "default forward loop", "loop")
+    + tile(c.once, "default play once", "once") + tile(c.diskOnly, "disk-only", "disk") + tile(c.pingpongBuildable, "Ping-pong only builds", "pp")
+    + tile(c.multiMode, "played several ways") + tile(c.notBuildable, "not buildable", "bad");
+
+  const kindOf = m => m.pingpong ? "pp" : (m.loop ? "loop" : "once");
+  const kindTag = m => `<span class="tag ${kindOf(m)}">${m.pingpong ? "ping-pong" : (m.loop ? "loop" : "once")}${m.pingpong && !m.loop ? " once" : ""}</span>`;
+  const ms = m => `${m.ticks} tick${m.ticks === "1" ? "" : "s"} · ${(m.ms / 1000).toFixed(2)} s`;
+
+  function matches(s, q, kind, source) {
+    const d = s.modes[0];
+    if (source && !s.modes.some(m => m.source === source)) return false;
+    switch (kind) {
+      case "pp": if (!(s.buildable && !s.diskOnly && d.pingpong)) return false; break;
+      case "haspp": if (!(s.buildable && !s.diskOnly && s.modes.some(m => m.pingpong))) return false; break;
+      case "loop": if (!(s.buildable && !s.diskOnly && !d.pingpong && d.loop)) return false; break;
+      case "once": if (!(s.buildable && !s.diskOnly && !d.pingpong && !d.loop)) return false; break;
+      case "disk": if (!s.diskOnly) return false; break;
+      case "multi": if (s.modes.length < 2) return false; break;
+      case "bad": if (s.buildable) return false; break;
+      case "built": if (!s.preview) return false; break;
+      case "unbuilt": if (s.preview || !s.buildable) return false; break;
+    }
+    if (!q) return true;
+    if (s.key.toLowerCase().includes(q) || s.output.toLowerCase().includes(q)) return true;
+    return s.modes.some(m => m.locations.some(l => l.toLowerCase().includes(q)));
+  }
+
+  function detail(s) {
+    let h = "";
+    if (s.problems.length) h += `<div class="bad">${s.problems.map(esc).join("<br>")}</div>`;
+    h += `<div class="muted">Frame size ${esc(s.size || "?")} · output <code>${esc(s.output)}</code></div>`;
+    h += `<table class="modes"><thead><tr><th>Uses</th><th>Way</th><th>Source</th><th>Cells / steps</th><th>Timing</th><th>Order</th><th>Where</th></tr></thead><tbody>`;
+    for (const m of s.modes) {
+      const picks = (m.isDefault ? `<span class="tag">Extract all</span>` : "") + (m.isPingPong ? `<span class="tag pp">Ping-pong only</span>` : "");
+      h += `<tr><td>${m.count}</td><td>${kindTag(m)}${picks}${m.strip ? `<span class="tag">${m.strip} strip</span>` : ""}${m.fade ? `<span class="tag once">crossfade ${m.fade} (not reproduced)</span>` : ""}</td>
+        <td>${esc(m.source)}</td><td>${m.cells} / ${m.steps}</td><td>${ms(m)}</td><td><code>${esc(m.order)}</code></td>
+        <td>${m.locations.map(esc).join("<br>")}</td></tr>`;
+    }
+    return h + "</tbody></table>";
+  }
+
+  const open = new Set();
+  const flags = new Map(); // key -> "webp" | "png"
+  let shownItems = [];
+
+  function countFlags() {
+    let w = 0, p = 0;
+    for (const v of flags.values()) { if (v === "webp") w++; else if (v === "png") p++; }
+    return { w, p, total: w + p };
+  }
+
+  function updateSelectionBar() {
+    const { w, p, total } = countFlags();
+    $("copySel").disabled = total === 0;
+    const parts = [];
+    if (w) parts.push(`${w} webp`);
+    if (p) parts.push(`${p} png`);
+    $("copySel").textContent = total ? `Copy plan (${parts.join(", ")})` : "Copy plan (0)";
+    $("clearSel").style.display = total > 0 ? "" : "none";
+  }
+
+  function render() {
+    const q = $("q").value.trim().toLowerCase(), kind = $("kind").value, source = $("source").value;
+    const out = [];
+    shownItems = [];
+    let n = 0;
+    for (const s of R.sequences) {
+      if (!matches(s, q, kind, source)) continue;
+      n++;
+      const d = s.modes[0];
+      const isStill = d.source === "Still";
+      if (s.buildable) shownItems.push({ key: s.key, isStill });
+      const status = !s.buildable ? `<span class="bad">not buildable</span>` : esc(s.status);
+      const imgSrc = s.thumb || s.preview || "";
+      const thumb = imgSrc ? `<img class="thumb checker${s.preview ? "" : " still"}" loading="lazy" src="${esc(imgSrc)}" alt="">` : "";
+      const f = flags.get(s.key) || "";
+      const pick = s.buildable
+        ? `${isStill ? "" : `<button type="button" class="pick-btn${f === "webp" ? " on-webp" : ""}" data-key="${esc(s.key)}" data-mode="webp">WebP</button>`}<button type="button" class="pick-btn${f === "png" ? " on-png" : ""}" data-key="${esc(s.key)}" data-mode="png">PNG</button>`
+        : "";
+      out.push(`<tr class="seq" data-key="${esc(s.key)}"><td class="sel">${pick}</td><td class="pv">${thumb}</td><td><code>${esc(s.key)}</code></td>
+        <td>${s.diskOnly ? `<span class="tag disk">${isStill ? "still" : "disk-only"}</span>` : ""}${isStill ? "" : kindTag(d)}</td>
+        <td>${d.cells} / ${d.steps}</td><td>${isStill ? "-" : ms(d)}</td><td>${s.modes.length}</td><td><code>${esc(s.output)}</code></td><td>${status}</td></tr>`);
+      if (open.has(s.key)) out.push(`<tr class="detail"><td colspan="9">${detail(s)}</td></tr>`);
+    }
+    $("rows").innerHTML = out.join("");
+    $("shown").textContent = `${n} of ${R.sequences.length}`;
+    updateSelectionBar();
+  }
+
+  $("rows").addEventListener("click", e => {
+    const btn = e.target.closest("button.pick-btn");
+    if (btn) {
+      const k = btn.dataset.key, mode = btn.dataset.mode;
+      if (flags.get(k) === mode) flags.delete(k);
+      else flags.set(k, mode);
+      render();
+      return;
+    }
+    if (e.target.closest("td.sel")) return;
+    const tr = e.target.closest("tr.seq");
+    if (!tr) return;
+    const k = tr.dataset.key;
+    open.has(k) ? open.delete(k) : open.add(k);
+    render();
+  });
+  $("markWebp").addEventListener("click", () => {
+    for (const item of shownItems) if (!item.isStill) flags.set(item.key, "webp");
+    render();
+  });
+  $("markPng").addEventListener("click", () => {
+    for (const item of shownItems) flags.set(item.key, "png");
+    render();
+  });
+  $("clearShown").addEventListener("click", () => {
+    for (const item of shownItems) flags.delete(item.key);
+    render();
+  });
+  $("clearSel").addEventListener("click", () => { flags.clear(); render(); });
+  $("copySel").addEventListener("click", () => {
+    const lines = [];
+    for (const [k, mode] of flags.entries()) lines.push(`${mode}:${k}`);
+    const text = lines.join("\n");
+    const { total } = countFlags();
+    const done = () => {
+      const btn = $("copySel");
+      btn.textContent = `Copied ${total} — paste in Unity`;
+      setTimeout(updateSelectionBar, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+  function fallbackCopy(text, done) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    done();
+  }
+  for (const id of ["q", "kind", "source"]) $(id).addEventListener("input", render);
+
+  // large preview follows the mouse over a thumbnail, kept inside the window
+  const hover = $("hover"), hoverImg = hover.querySelector("img"), hoverLabel = hover.querySelector("div");
+  function placeHover(e) {
+    const pad = 16, w = hover.offsetWidth, h = hover.offsetHeight;
+    let x = e.clientX + pad, y = e.clientY + pad;
+    if (x + w > innerWidth - 8) x = Math.max(8, e.clientX - pad - w);
+    if (y + h > innerHeight - 8) y = Math.max(8, innerHeight - 8 - h);
+    hover.style.left = x + "px";
+    hover.style.top = y + "px";
+  }
+  $("rows").addEventListener("mouseover", e => {
+    const img = e.target.closest("img.thumb");
+    if (!img) return;
+    const key = img.closest("tr").dataset.key;
+    const s = R.sequences.find(x => x.key === key);
+    hoverImg.onload = () => placeHover(e);
+    hoverImg.src = (s && s.preview) ? s.preview : img.src;
+    hoverLabel.textContent = `${s ? s.output : ""}${s && s.size ? " · " + s.size : ""}${s && !s.preview ? " · frame 1 (not built)" : ""}`;
+    hover.style.display = "block";
+    placeHover(e);
+  });
+  $("rows").addEventListener("mousemove", e => { if (hover.style.display === "block") placeHover(e); });
+  $("rows").addEventListener("mouseout", e => {
+    if (e.target.closest("img.thumb")) {
+      hover.style.display = "none";
+      hoverImg.removeAttribute("src");
+    }
+  });
+
+  const list = (title, items, hint) => `<details${items.length ? "" : ""}><summary>${esc(title)} (${items.length})</summary>
+    ${hint ? `<div class="muted">${esc(hint)}</div>` : ""}<ul>${items.map(i => `<li><code>${esc(i)}</code></li>`).join("")}</ul></details>`;
+  $("issues").innerHTML =
+    list("Unresolved commands", R.unresolved, "PictureAnimation starts without a PA_INIT'd picture in the same event (often set up in a called common event) or with non-numeric arguments; LL_LoopAnimation plays of ids missing from the plugin's list.")
+    + list("Runtime-built picture names", R.runtimeNames, "Names computed by script; their frames still appear as disk-only sequences.")
+    + list("Notes", R.notes.concat(c.initOverwritten ? [`${c.initOverwritten} PA_INIT replaced before any Show Picture`] : [])
+        .concat(c.diskSkipped ? [`${c.diskSkipped} numbered picture groups skipped (not contiguous from 0 or 1)`] : []));
+
+  render();
+})();
+</script>
+</body>
+</html>

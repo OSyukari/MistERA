@@ -1,0 +1,421 @@
+{
+    "Events": {
+        "list": [
+            {
+                "ID": "Equipment_FitPiercing",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 60,
+                "_comment": "equipmentCommit leaves one outcome callback: equipmentCommitted, equipmentFailed or equipmentStale (request superseded / target gone). Only a real failure puts the wearer on this event's cooldown.",
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": ["equipmentCommit"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "outcome"] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outcome",
+                        "options": [
+                            {
+                                "option": "fitting failed",
+                                "Results": [
+                                    { "Type": "ExistCallbackID", "arguments": ["equipmentFailed"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "failed"] }
+                                ]
+                            },
+                            {
+                                "option": "fitted or stale",
+                                "Results": [{ "Type": "EventEnd" }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "failed",
+                        "options": [
+                            {
+                                "option": "failure cooldown",
+                                "Results": [
+                                    { "Type": "AddCooldown", "arguments": ["Equipment_FitPiercing", "self", ""] },
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_RemovePiercing",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 0,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "player initiator",
+                                "target_chara_conditions": {
+                                    "equipmentInitiator": [{ "parameters": ["isPlayer"] }]
+                                },
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "playerChoice"] }]
+                            },
+                            {
+                                "option": "wearer decides",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "confirmWearer"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "playerChoice",
+                        "_comment": "equipmentDiscard exists only for an item owned in the wearer's inventory (not an outfit piece): only then can it be removed from the wardrobe.",
+                        "options": [
+                            {
+                                "option": "owned item",
+                                "Results": [
+                                    { "Type": "ExistCallbackID", "arguments": ["equipmentDiscard"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "confirmPlayerOwned"] }
+                                ]
+                            },
+                            {
+                                "option": "outfit piece",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "confirmPlayer"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "confirmPlayerOwned",
+                        "question": "Equipment_PiercingRemovalQuestion",
+                        "npcDecides": false,
+                        "options": [
+                            {
+                                "option": "Equipment_PiercingKeep",
+                                "isDefaultCancel": true,
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepPiercing"] }]
+                            },
+                            {
+                                "option": "Equipment_PiercingRemove",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removePiercing"] }]
+                            },
+                            {
+                                "option": "Equipment_PiercingDiscard",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "discardPiercing"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "confirmPlayer",
+                        "question": "Equipment_PiercingRemovalQuestion",
+                        "npcDecides": false,
+                        "options": [
+                            {
+                                "option": "Equipment_PiercingKeep",
+                                "isDefaultCancel": true,
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepPiercing"] }]
+                            },
+                            {
+                                "option": "Equipment_PiercingRemove",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removePiercing"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "confirmWearer",
+                        "question": "Equipment_PiercingRemovalQuestion",
+                        "npcDecides": true,
+                        "options": [
+                            {
+                                "option": "Equipment_PiercingRemove",
+                                "isDefaultAccept": true,
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removePiercing"] }]
+                            },
+                            {
+                                "option": "Equipment_PiercingKeep",
+                                "isDefaultCancel": true,
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepPiercing"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "removePiercing",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": ["equipmentCommit"] },
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "discardPiercing",
+                        "options": [
+                            {
+                                "option": "equipment discard",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": ["equipmentDiscard"] },
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "keepPiercing",
+                        "options": [
+                            {
+                                "option": "cool down removal",
+                                "Results": [
+                                    { "Type": "AddCooldown", "arguments": ["Equipment_RemovePiercing", "self", "", "60"] },
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_FitPasty",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 60,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": ["equipmentCommit"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "outcome"] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outcome",
+                        "options": [
+                            {
+                                "option": "fitting failed",
+                                "Results": [
+                                    { "Type": "ExistCallbackID", "arguments": ["equipmentFailed"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "failed"] }
+                                ]
+                            },
+                            {
+                                "option": "fitted or stale",
+                                "Results": [{ "Type": "EventEnd" }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "failed",
+                        "options": [
+                            {
+                                "option": "failure cooldown",
+                                "Results": [
+                                    { "Type": "AddCooldown", "arguments": ["Equipment_FitPasty", "self", ""] },
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_RemovePasty",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 0,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_BodyTarget",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": true,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "question": "Equipment_BodyTarget",
+                        "npcDecides": false,
+                        "loadOptionsKey": "equipmentOptions",
+                        "loadOptionsResults": [
+                            {
+                                "Type": "EventEnd"
+                            }
+                        ],
+                        "options": [
+                            {
+                                "option": "Equipment_Cancel",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_PiercingShape",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": true,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "question": "Equipment_PiercingShape",
+                        "npcDecides": false,
+                        "loadOptionsKey": "equipmentOptions",
+                        "loadOptionsResults": [
+                            {
+                                "Type": "EventEnd"
+                            }
+                        ],
+                        "options": [
+                            {
+                                "option": "Equipment_Cancel",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "Equipment_BodyTarget": "选择要处理的部位",
+                "Equipment_PiercingShape": "选择穿饰的样式",
+                "Equipment_ShapeNoSlot": "这个部位戴不了这种样式。",
+                "Equipment_PiercingRemovalQuestion": "要取下$item$吗？",
+                "Equipment_PiercingRemove": "取下",
+                "Equipment_PiercingRemove_tooltip": "取下后仍归原主所有，之后可以再戴上。",
+                "Equipment_PiercingDiscard": "从衣柜中移除",
+                "Equipment_PiercingDiscard_tooltip": "取下并丢弃：不再属于其衣柜，会被丢在地上。",
+                "Equipment_PiercingKeep": "不取下",
+                "Equipment_PiercingKeep_tooltip": "保持佩戴，一小时内不会再次请求取下。",
+                "Equipment_Cancel": "取消"
+            },
+            "en-us": {
+                "Equipment_BodyTarget": "Choose the body part",
+                "Equipment_PiercingShape": "Choose a piercing shape",
+                "Equipment_ShapeNoSlot": "This body part can't take this shape.",
+                "Equipment_PiercingRemovalQuestion": "Remove $item$?",
+                "Equipment_PiercingRemove": "Take it off",
+                "Equipment_PiercingRemove_tooltip": "Taken off, it stays with its owner and can be put back on later.",
+                "Equipment_PiercingDiscard": "Remove from wardrobe",
+                "Equipment_PiercingDiscard_tooltip": "Taken off and thrown away: it leaves their wardrobe and is dropped on the floor.",
+                "Equipment_PiercingKeep": "Don't unequip",
+                "Equipment_PiercingKeep_tooltip": "Stays on; no removal is requested again for an hour.",
+                "Equipment_Cancel": "Cancel"
+            }
+        }
+    }
+}

@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folder Images → WebP Classifier</title>
+<!--
+  Interactive thumbnail gallery for Mode 2 (Folder 2nd-pass WebP assembly).
+  RpgmAnimReport.WriteFolderReport replaces /*__REPORT_DATA__*/null with JSON:
+  { generated, sourceFolder, outputFolder, images: [{ rel, url, dir, name }],
+    savedSets: [{ name, prefix, output, preview, built }] }
+-->
+<style>
+:root {
+  --bg: #f5f5f2; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #dcdcd5;
+  --accent: #3a6fd8; --ok: #1f7a55; --bad: #d33a3a; --card: #fafaf8; --warn: #9a6700;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151514; --panel: #1f1f1e; --text: #e6e6e1; --muted: #9a9a93; --line: #34342f;
+    --accent: #7aa2f7; --ok: #4cc38a; --bad: #f07070; --card: #252523; --warn: #e0b84a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 14px 20px 8px; border-bottom: 1px solid var(--line); background: var(--panel); }
+h1 { margin: 0 0 4px; font-size: 18px; }
+h2 { margin: 14px 0 8px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.muted { color: var(--muted); }
+.meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; }
+main { padding: 10px 20px 48px; }
+.bar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 5;
+  border-bottom: 1px solid var(--line); margin-bottom: 10px;
+}
+input, select, button {
+  font: inherit; padding: 5px 8px; background: var(--panel); color: var(--text);
+  border: 1px solid var(--line); border-radius: 4px;
+}
+input[type=search] { min-width: 240px; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.danger { color: var(--bad); border-color: var(--bad); }
+label.chk { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; }
+.unsynced { color: var(--warn); font-size: 12px; font-weight: 600; }
+
+.checker {
+  background-color: #fff;
+  background-image: conic-gradient(#ddd 25%, #fff 0 50%, #ddd 0 75%, #fff 0);
+  background-size: 14px 14px;
+}
+@media (prefers-color-scheme: dark) {
+  .checker {
+    background-color: #2a2a28;
+    background-image: conic-gradient(#343430 25%, #2a2a28 0 50%, #343430 0 75%, #2a2a28 0);
+  }
+}
+
+/* Classified WebP Sets */
+.sets-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px; margin-bottom: 16px;
+}
+.set-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.set-card.built { border-color: var(--ok); }
+.set-thumb-wrap { position: relative; width: 100%; height: 140px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.set-thumb-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.set-badge {
+  position: absolute; top: 5px; right: 5px; font-size: 11px; padding: 1px 6px;
+  border-radius: 4px; background: rgba(0,0,0,.68); color: #fff;
+}
+.set-badge.ok { background: var(--ok); }
+.set-badge.bad { background: var(--bad); }
+.set-body { padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.set-name { font-weight: 600; word-break: break-all; }
+.set-prefix { font: 11px/1.3 ui-monospace, Consolas, monospace; color: var(--muted); word-break: break-all; }
+.set-actions { display: flex; gap: 6px; margin-top: 4px; }
+.set-actions button { font-size: 11px; padding: 2px 7px; }
+
+/* All Images Thumbnail Grid */
+.img-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+}
+.img-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+  transition: border-color .1s, transform .08s;
+}
+.img-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.img-card.classified { opacity: .62; border-style: dashed; }
+.img-box { width: 100%; height: 116px; display: flex; align-items: center; justify-content: center; position: relative; }
+.img-box img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.img-tag {
+  position: absolute; bottom: 3px; left: 3px; font-size: 10px; padding: 1px 5px;
+  border-radius: 3px; background: var(--accent); color: #fff; max-width: calc(100% - 6px);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.img-name {
+  padding: 5px 6px; font: 11px/1.3 ui-monospace, Consolas, monospace;
+  word-break: break-all; text-align: center; border-top: 1px solid var(--line);
+}
+.img-dir { font-size: 10px; color: var(--muted); display: block; }
+
+.pager { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+
+/* Modal / Panel */
+.backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 20;
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.backdrop.open { display: flex; }
+.modal {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  width: min(860px, 96vw); max-height: 92vh; overflow: auto;
+  box-shadow: 0 12px 40px rgba(0,0,0,.4); padding: 16px 18px;
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.modal-head h3 { margin: 0; font-size: 16px; }
+.modal-top { display: grid; grid-template-columns: 280px 1fr; gap: 14px; align-items: start; }
+@media (max-width: 720px) { .modal-top { grid-template-columns: 1fr; } }
+.preview-box {
+  width: 100%; height: 240px; border: 1px solid var(--line); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+.preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.preview-cap {
+  position: absolute; bottom: 4px; left: 6px; right: 6px; font-size: 11px;
+  background: rgba(0,0,0,.65); color: #fff; padding: 2px 6px; border-radius: 3px;
+  text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.form-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.form-row label { font-size: 12px; font-weight: 600; }
+.form-row input { width: 100%; font-family: ui-monospace, Consolas, monospace; }
+.match-strip {
+  display: flex; gap: 6px; overflow-x: auto; padding: 6px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; min-height: 86px;
+}
+.match-item { flex: 0 0 82px; text-align: center; }
+.match-item img { width: 80px; height: 58px; object-fit: contain; display: block; border-radius: 3px; }
+.match-item span { display: block; font: 10px/1.2 ui-monospace, Consolas, monospace; word-break: break-all; margin-top: 2px; }
+.modal-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.modal-foot .spacer { flex: 1; }
+</style>
+</head>
+<body>
+<script>window.REPORT = /*__REPORT_DATA__*/null;</script>
+<header>
+  <h1>Folder Images → WebP Classifier</h1>
+  <div class="meta" id="meta"></div>
+</header>
+<main>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Filter by filename or folder...">
+    <select id="dirFilter"><option value="">All folders</option></select>
+    <label class="chk"><input type="checkbox" id="hideClassified" checked> Hide images in WebP sets</label>
+    <label class="chk"><input type="checkbox" id="pauseAnim"> Pause 0.25s previews</label>
+    <span style="flex:1"></span>
+    <span id="unsyncedBadge" class="unsynced" style="display:none">Unsynced edits</span>
+    <button id="copySets" class="primary" title="Copy all WebP sets, then click 'Sync from report' in Unity to persist _webp_sets.json and assemble">Copy sets to Unity (0)</button>
+  </div>
+
+  <h2>Classified WebP Sets <span class="muted" id="setsSummary"></span></h2>
+  <div id="setsGrid" class="sets-grid"></div>
+  <div id="noSets" class="muted" style="margin-bottom:14px; display:none;">No WebP sets yet. Click any image below to mark it as WebP.</div>
+
+  <h2>Images <span class="muted" id="imgSummary"></span></h2>
+  <div class="pager" id="pagerTop"></div>
+  <div id="imgGrid" class="img-grid"></div>
+  <div class="pager" id="pagerBot"></div>
+</main>
+
+<div id="backdrop" class="backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">Mark as WebP</h3>
+      <button id="closeModal" type="button">✕</button>
+    </div>
+    <div class="modal-top">
+      <div class="preview-box checker">
+        <img id="modalPreview" alt="">
+        <div class="preview-cap" id="modalPreviewCap"></div>
+      </div>
+      <div>
+        <div class="form-row">
+          <label for="prefixInput">Match Regex <span class="muted">(case-insensitive; include '/' to match relative path, else filename)</span></label>
+          <input id="prefixInput" type="text" spellcheck="false">
+        </div>
+        <div class="form-row">
+          <label for="nameInput">Set / Output Name</label>
+          <input id="nameInput" type="text" spellcheck="false">
+        </div>
+        <div class="form-row" style="flex-direction:row; align-items:center; gap:14px; flex-wrap:wrap;">
+          <label class="chk"><input id="pingPongInput" type="checkbox"> Ping-pong</label>
+          <label style="display:inline-flex; align-items:center; gap:6px;">
+            FPS
+            <input id="fpsInput" type="number" min="1" max="60" step="1" value="4" style="width:68px;">
+          </label>
+          <span class="muted" style="display:inline-flex; gap:4px; flex-wrap:wrap;">
+            <button type="button" data-fps="4" style="font-size:11px;padding:2px 6px;">4</button>
+            <button type="button" data-fps="8" style="font-size:11px;padding:2px 6px;">8</button>
+            <button type="button" data-fps="12" style="font-size:11px;padding:2px 6px;">12</button>
+            <button type="button" data-fps="15" style="font-size:11px;padding:2px 6px;">15</button>
+            <button type="button" data-fps="20" style="font-size:11px;padding:2px 6px;">20</button>
+            <button type="button" data-fps="30" style="font-size:11px;padding:2px 6px;">30</button>
+          </span>
+        </div>
+        <div id="matchCount" class="muted"></div>
+      </div>
+    </div>
+    <div id="matchStrip" class="match-strip"></div>
+    <div class="modal-foot">
+      <button id="deleteSetBtn" class="danger" type="button" style="display:none">Delete classification</button>
+      <span class="spacer"></span>
+      <button id="cancelModal" type="button">Cancel</button>
+      <button id="confirmSetBtn" class="primary" type="button">Confirm (Mark as WebP)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const R = window.REPORT;
+  if (!R) { document.body.textContent = "No report data."; return; }
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const IMAGES = R.images || [];
+  const PAGE_SIZE = 240;
+  const STORAGE_KEY = "MistEra.FolderWebpSets:" + (R.sourceFolder || "");
+
+  // Load persisted sets: start with disk _webp_sets.json, then apply any newer browser edits from localStorage
+  const diskSets = (R.savedSets || []).map(s => ({
+    name: s.name || s.prefix,
+    prefix: s.prefix || "",
+    pingPong: !!s.pingPong,
+    fps: Number(s.fps) > 0 ? Number(s.fps) : 4,
+    frames: Array.isArray(s.frames) ? s.frames : null,
+    delaysMs: Array.isArray(s.delaysMs) ? s.delaysMs : null,
+    source: s.source || "",
+    note: s.note || "",
+    output: s.output || "",
+    preview: s.preview || "",
+    built: !!s.built
+  }));
+  const diskByKey = new Map(diskSets.map(s => [s.name.toLowerCase(), s]));
+  const sigOf = arr => JSON.stringify(arr.map(s => [
+    s.name, s.prefix, !!s.pingPong, Number(s.fps) || 4,
+    s.frames ? s.frames.length : -1, s.delaysMs ? s.delaysMs.join(",") : "", s.source || ""
+  ]));
+
+  let sets = diskSets.map(s => ({ ...s }));
+  let dirty = false;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved && Array.isArray(saved.sets)) {
+        const diskSig = sigOf(diskSets);
+        if (saved.baseDiskSig === diskSig) {
+          sets = saved.sets.map(s => {
+            const d = diskByKey.get((s.name || s.prefix || "").toLowerCase());
+            return {
+              name: s.name || s.prefix,
+              prefix: s.prefix || "",
+              pingPong: !!s.pingPong,
+              fps: Number(s.fps) > 0 ? Number(s.fps) : 4,
+              frames: Array.isArray(s.frames) ? s.frames : null,
+              delaysMs: Array.isArray(s.delaysMs) ? s.delaysMs : null,
+              source: s.source || "",
+              note: s.note || "",
+              output: d ? d.output : "",
+              preview: d ? d.preview : "",
+              built: d ? d.built : false
+            };
+          });
+          dirty = sigOf(sets) !== diskSig;
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      }
+    }
+  } catch (_) {}
+
+  function saveLocal() {
+    const diskSig = sigOf(diskSets);
+    dirty = sigOf(sets) !== diskSig;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        baseDiskSig: diskSig,
+        sets: sets.map(s => ({
+          name: s.name, prefix: s.prefix, pingPong: !!s.pingPong, fps: Number(s.fps) || 4,
+          frames: s.frames || null, delaysMs: s.delaysMs || null, source: s.source || "", note: s.note || ""
+        }))
+      }));
+    } catch (_) {}
+    updateSyncBar();
+  }
+
+  function updateSyncBar() {
+    $("copySets").textContent = `Copy sets to Unity (${sets.length})`;
+    $("unsyncedBadge").style.display = dirty ? "" : "none";
+  }
+
+  // Populate folder dropdown
+  const dirs = Array.from(new Set(IMAGES.map(i => i.dir))).sort();
+  for (const d of dirs) {
+    const opt = document.createElement("option");
+    opt.value = d;
+    opt.textContent = d || "(root)";
+    $("dirFilter").appendChild(opt);
+  }
+
+  function compileRegex(pattern) {
+    const p = (pattern || "").trim();
+    if (!p) return { rx: null, hasSlash: false, error: "" };
+    try {
+      return { rx: new RegExp(p, "i"), hasSlash: p.includes("/"), error: "" };
+    } catch (e) {
+      return { rx: null, hasSlash: false, error: e.message || "Invalid regex" };
+    }
+  }
+
+  function matchImagesForPattern(pattern) {
+    const c = compileRegex(pattern);
+    if (!c.rx) return { matched: [], error: c.error };
+    const matched = [];
+    for (const img of IMAGES) {
+      const target = c.hasSlash ? img.rel.slice(0, -4) : img.name;
+      if (c.rx.test(target)) matched.push(img);
+    }
+    return { matched, error: "" };
+  }
+
+  const imgByRel = new Map(), imgByNoExt = new Map(), imgByName = new Map();
+  for (const img of IMAGES) {
+    imgByRel.set(img.rel.toLowerCase(), img);
+    imgByNoExt.set(img.rel.slice(0, -4).toLowerCase(), img);
+    if (!imgByName.has(img.name.toLowerCase())) imgByName.set(img.name.toLowerCase(), img);
+  }
+  function findImage(ref) {
+    const k = String(ref || "").trim().replace(/\\/g, "/").toLowerCase();
+    return imgByRel.get(k) || imgByNoExt.get(k) || imgByName.get(k.endsWith(".png") ? k.slice(0, -4) : k) || null;
+  }
+
+  // Compute ownership map: explicit timelines resolve first; regex sets match longest-pattern-first (matching C# ResolveWebpSets)
+  function computeAssignments() {
+    const bySet = sets.map(() => []);
+    const ownerOfRel = new Map();
+    const compiled = [];
+    for (let idx = 0; idx < sets.length; idx++) {
+      const s = sets[idx];
+      if (Array.isArray(s.frames) && (s.source || (Array.isArray(s.delaysMs) && s.delaysMs.length > 0))) {
+        for (const f of s.frames) {
+          const img = findImage(f);
+          if (img) {
+            bySet[idx].push(img);
+            if (!ownerOfRel.has(img.rel)) ownerOfRel.set(img.rel, s);
+          }
+        }
+        continue;
+      }
+      const c = compileRegex(s.prefix);
+      if (c.rx) compiled.push({ s, idx, rx: c.rx, hasSlash: c.hasSlash });
+    }
+    compiled.sort((a, b) => b.s.prefix.length - a.s.prefix.length);
+
+    for (const img of IMAGES) {
+      if (ownerOfRel.has(img.rel)) continue;
+      const noExt = img.rel.slice(0, -4);
+      for (const c of compiled) {
+        const target = c.hasSlash ? noExt : img.name;
+        if (c.rx.test(target)) {
+          bySet[c.idx].push(img);
+          ownerOfRel.set(img.rel, c.s);
+          break;
+        }
+      }
+    }
+    return { bySet, ownerOfRel };
+  }
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function suggestPrefix(img) {
+    const noExt = img.rel.slice(0, -4);
+    // Trailing digits -> ^<escaped>\d+$
+    let m = noExt.match(/^(.*?)(\d{1,6})$/);
+    if (m && m[1].length > 0) return "^" + escapeRegex(m[1]) + "\\d+$";
+    // Trailing single letter after a digit (e.g. A14-Ani1a) -> ^<escaped>[a-z]$
+    m = noExt.match(/^(.*\d)([A-Za-z])$/);
+    if (m && m[1].length > 0) return "^" + escapeRegex(m[1]) + "[a-z]$";
+    return "^" + escapeRegex(noExt);
+  }
+
+  function suggestName(pattern) {
+    let clean = (pattern || "").trim();
+    clean = clean.replace(/^\^+|\$+$/g, "");
+    clean = clean.replace(/(\\d\+?|\\d\{\d+(?:,\d*)?\}|\[[^\]]+\][+*?]?|\.\*|\.\+)+$/g, "");
+    clean = clean.replace(/\\(.)/g, "$1");
+    clean = clean.replace(/[<>:"|?*]/g, "_").replace(/[_\-\s.]+$/, "");
+    return clean || "animation";
+  }
+
+  let page = 0;
+  let animTick = 0;
+  let currentAssignments = { bySet: [], ownerOfRel: new Map() };
+  let hoveredSetIdx = -1;
+
+  function renderMeta() {
+    const builtN = sets.filter(s => s.built).length;
+    $("meta").innerHTML =
+      `<span><b>Folder:</b> ${esc(R.sourceFolder)}</span>` +
+      `<span><b>Images:</b> ${IMAGES.length}</span>` +
+      `<span><b>WebP Sets:</b> ${sets.length} (${builtN} built)</span>` +
+      `<span><b>Scanned:</b> ${esc(R.generated)}</span>`;
+  }
+
+  function renderSets() {
+    const { bySet } = currentAssignments;
+    $("setsSummary").textContent = `(${sets.length})`;
+    $("noSets").style.display = sets.length === 0 ? "" : "none";
+    const out = [];
+    for (let i = 0; i < sets.length; i++) {
+      const s = sets[i];
+      const frames = bySet[i] || [];
+      const firstUrl = frames.length ? frames[animTick % frames.length].url : "";
+      const badge = s.built ? `<span class="set-badge ok">built · ${frames.length}f</span>`
+        : frames.length < 2 ? `<span class="set-badge bad">${frames.length}f</span>`
+        : `<span class="set-badge">${frames.length}f</span>`;
+      out.push(`<div class="set-card${s.built ? " built" : ""}" data-idx="${i}">
+        <div class="set-thumb-wrap checker" data-idx="${i}">
+          ${firstUrl ? `<img data-set-img="${i}" src="${esc(firstUrl)}" alt="">` : `<span class="muted">No matching PNGs</span>`}
+          ${badge}
+        </div>
+        <div class="set-body">
+          <div class="set-name">${esc(s.name)}</div>
+          <div class="set-prefix">regex: ${esc(s.prefix)}</div>
+          <div class="set-prefix">${s.delaysMs && s.delaysMs.length ? `verified (${s.delaysMs.length} steps)` : `${s.pingPong ? "ping-pong" : "forward"} · ${esc(s.fps)} fps`}${s.note ? ` · ${esc(s.note)}` : ""}</div>
+          <div class="set-actions">
+            <button type="button" data-edit="${i}">Edit</button>
+            <button type="button" class="danger" data-del="${i}">Delete</button>
+          </div>
+        </div>
+      </div>`);
+    }
+    $("setsGrid").innerHTML = out.join("");
+  }
+
+  function renderImages() {
+    const { ownerOfRel } = currentAssignments;
+    const q = $("q").value.trim().toLowerCase();
+    const dir = $("dirFilter").value;
+    const hideCls = $("hideClassified").checked;
+
+    const filtered = [];
+    for (const img of IMAGES) {
+      if (dir !== "" && img.dir !== dir) continue;
+      if (hideCls && ownerOfRel.has(img.rel)) continue;
+      if (q && !img.rel.toLowerCase().includes(q)) continue;
+      filtered.push(img);
+    }
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (page >= totalPages) page = totalPages - 1;
+    const start = page * PAGE_SIZE;
+    const slice = filtered.slice(start, start + PAGE_SIZE);
+
+    $("imgSummary").textContent = `(showing ${slice.length} of ${filtered.length} filtered · ${IMAGES.length} total)`;
+    const pagerHtml = totalPages > 1
+      ? `<button type="button" data-page="${page - 1}"${page <= 0 ? " disabled" : ""}>← Prev</button>
+         <span class="muted">Page ${page + 1} / ${totalPages}</span>
+         <button type="button" data-page="${page + 1}"${page >= totalPages - 1 ? " disabled" : ""}>Next →</button>`
+      : "";
+    $("pagerTop").innerHTML = pagerHtml;
+    $("pagerBot").innerHTML = pagerHtml;
+
+    const out = [];
+    for (const img of slice) {
+      const owner = ownerOfRel.get(img.rel);
+      out.push(`<div class="img-card${owner ? " classified" : ""}" data-rel="${esc(img.rel)}">
+        <div class="img-box checker">
+          <img loading="lazy" src="${esc(img.url)}" alt="">
+          ${owner ? `<span class="img-tag">WebP: ${esc(owner.name)}</span>` : ""}
+        </div>
+        <div class="img-name">${img.dir ? `<span class="img-dir">${esc(img.dir)}/</span>` : ""}${esc(img.name)}</div>
+      </div>`);
+    }
+    $("imgGrid").innerHTML = out.join("");
+  }
+
+  function renderAll() {
+    currentAssignments = computeAssignments();
+    renderMeta();
+    renderSets();
+    renderImages();
+    updateSyncBar();
+  }
+
+  function stepFrameIndex(frameCount, step, pingPong) {
+    if (frameCount <= 1) return 0;
+    if (!pingPong || frameCount === 2) return step % frameCount;
+    const cycle = frameCount * 2 - 2;
+    const pos = step % cycle;
+    return pos < frameCount ? pos : (cycle - pos);
+  }
+
+  // Per-set FPS + ping-pong preview clock (also drives modal preview)
+  let modalMatches = [];
+  let modalOpen = false;
+  const setClock = new Map(); // idx -> { lastMs, step }
+  let modalLastMs = 0, modalStep = 0;
+
+  function tickPreviews(now) {
+    if (!$("pauseAnim").checked) {
+      const { bySet } = currentAssignments;
+      for (let i = 0; i < sets.length; i++) {
+        if (i === hoveredSetIdx && sets[i].built && sets[i].preview) continue;
+        const frames = bySet[i];
+        if (!frames || frames.length < 2) continue;
+        const explicitDelays = sets[i].delaysMs && sets[i].delaysMs.length === frames.length ? sets[i].delaysMs : null;
+        let st = setClock.get(i);
+        if (!st) { st = { lastMs: now, step: 0 }; setClock.set(i, st); }
+        const curStepIdx = explicitDelays ? (st.step % frames.length) : stepFrameIndex(frames.length, st.step, sets[i].pingPong);
+        const interval = explicitDelays ? Math.max(16, Number(explicitDelays[curStepIdx]) || 83) : (1000 / Math.max(1, Math.min(60, Number(sets[i].fps) || 4)));
+        if (now - st.lastMs >= interval) {
+          st.step++;
+          st.lastMs = now;
+          const nextIdx = explicitDelays ? (st.step % frames.length) : stepFrameIndex(frames.length, st.step, sets[i].pingPong);
+          const el = document.querySelector(`img[data-set-img="${i}"]`);
+          if (el) el.src = frames[nextIdx].url;
+        }
+      }
+      if (modalOpen && modalMatches.length > 0) {
+        const fps = Math.max(1, Math.min(60, Number($("fpsInput").value) || 4));
+        const interval = 1000 / fps;
+        if (now - modalLastMs >= interval) {
+          modalStep += Math.max(1, Math.floor((now - modalLastMs) / interval));
+          modalLastMs = now;
+          const idx = stepFrameIndex(modalMatches.length, modalStep, $("pingPongInput").checked);
+          const f = modalMatches[idx];
+          $("modalPreview").src = f.url;
+          $("modalPreviewCap").textContent = `${idx + 1}/${modalMatches.length} · ${f.rel}`;
+        }
+      }
+    }
+    requestAnimationFrame(tickPreviews);
+  }
+  requestAnimationFrame(tickPreviews);
+
+  // Hover built set card -> play real assembled .webp
+  $("setsGrid").addEventListener("mouseover", e => {
+    const wrap = e.target.closest(".set-thumb-wrap");
+    if (!wrap) return;
+    const idx = Number(wrap.dataset.idx);
+    if (sets[idx] && sets[idx].built && sets[idx].preview) {
+      hoveredSetIdx = idx;
+      const el = wrap.querySelector("img");
+      if (el) el.src = sets[idx].preview;
+    }
+  });
+  $("setsGrid").addEventListener("mouseout", e => {
+    const wrap = e.target.closest(".set-thumb-wrap");
+    if (!wrap) return;
+    const idx = Number(wrap.dataset.idx);
+    if (hoveredSetIdx === idx) {
+      hoveredSetIdx = -1;
+      const frames = currentAssignments.bySet[idx];
+      const el = wrap.querySelector("img");
+      if (el && frames && frames.length) el.src = frames[animTick % frames.length].url;
+    }
+  });
+
+  // Modal state
+  let editingIndex = -1;
+  let nameManuallyEdited = false;
+
+  function openModalForImage(img) {
+    const existingOwner = currentAssignments.ownerOfRel.get(img.rel);
+    if (existingOwner) {
+      const idx = sets.indexOf(existingOwner);
+      if (idx >= 0) { openModalForEdit(idx); return; }
+    }
+    editingIndex = -1;
+    nameManuallyEdited = false;
+    const pref = suggestPrefix(img);
+    $("modalTitle").textContent = "Mark as WebP";
+    $("prefixInput").value = pref;
+    $("nameInput").value = suggestName(pref);
+    $("pingPongInput").checked = false;
+    $("fpsInput").value = "4";
+    $("deleteSetBtn").style.display = "none";
+    $("modalPreview").src = img.url;
+    $("modalPreviewCap").textContent = img.rel;
+    modalStep = 0; modalLastMs = performance.now();
+    modalOpen = true;
+    $("backdrop").classList.add("open");
+    refreshModalMatches();
+    $("prefixInput").focus();
+    $("prefixInput").select();
+  }
+
+  function openModalForEdit(idx) {
+    const s = sets[idx];
+    if (!s) return;
+    editingIndex = idx;
+    nameManuallyEdited = true;
+    $("modalTitle").textContent = `Edit WebP Set: ${s.name}`;
+    $("prefixInput").value = s.prefix;
+    $("nameInput").value = s.name;
+    $("pingPongInput").checked = !!s.pingPong;
+    $("fpsInput").value = String(Number(s.fps) > 0 ? s.fps : 4);
+    $("deleteSetBtn").style.display = "";
+    modalStep = 0; modalLastMs = performance.now();
+    modalOpen = true;
+    $("backdrop").classList.add("open");
+    refreshModalMatches();
+    $("prefixInput").focus();
+  }
+
+  function closeModal() {
+    modalOpen = false;
+    $("backdrop").classList.remove("open");
+  }
+
+  function refreshModalMatches() {
+    const pref = $("prefixInput").value.trim();
+    const res = matchImagesForPattern(pref);
+    modalMatches = res.matched;
+    const n = modalMatches.length;
+    if (res.error) {
+      $("matchCount").innerHTML = `<b style="color:var(--bad)">Invalid regex: ${esc(res.error)}</b>`;
+      $("confirmSetBtn").disabled = true;
+      $("matchStrip").innerHTML = "";
+      return;
+    }
+    $("matchCount").innerHTML = n >= 2
+      ? `<b style="color:var(--ok)">Matches ${n} images</b> (0.25s preview active)`
+      : `<b style="color:var(--bad)">Matches ${n} image${n === 1 ? "" : "s"}</b> (need at least 2)`;
+    $("confirmSetBtn").disabled = !pref || n < 2;
+    if (n > 0) {
+      $("modalPreview").src = modalMatches[0].url;
+      $("modalPreviewCap").textContent = `1/${n} · ${modalMatches[0].rel}`;
+    }
+    const maxStrip = 120;
+    const strip = modalMatches.slice(0, maxStrip).map(m =>
+      `<div class="match-item"><img class="checker" loading="lazy" src="${esc(m.url)}" alt=""><span>${esc(m.name)}</span></div>`
+    ).join("");
+    $("matchStrip").innerHTML = strip + (n > maxStrip ? `<div class="muted" style="align-self:center;padding:8px;">+ ${n - maxStrip} more</div>` : "");
+  }
+
+  $("prefixInput").addEventListener("input", () => {
+    if (!nameManuallyEdited) $("nameInput").value = suggestName($("prefixInput").value);
+    refreshModalMatches();
+  });
+  $("nameInput").addEventListener("input", () => { nameManuallyEdited = true; });
+  document.querySelectorAll("button[data-fps]").forEach(btn => {
+    btn.addEventListener("click", () => { $("fpsInput").value = btn.dataset.fps; });
+  });
+  $("closeModal").addEventListener("click", closeModal);
+  $("cancelModal").addEventListener("click", closeModal);
+  $("backdrop").addEventListener("click", e => { if (e.target === $("backdrop")) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && modalOpen) closeModal(); });
+
+  $("confirmSetBtn").addEventListener("click", () => {
+    const prefix = $("prefixInput").value.trim();
+    const name = $("nameInput").value.trim().replace(/\\/g, "/") || suggestName(prefix);
+    const pingPong = $("pingPongInput").checked;
+    const fps = Math.max(1, Math.min(60, Number($("fpsInput").value) || 4));
+    if (!prefix) return;
+    if (editingIndex >= 0) {
+      sets[editingIndex].prefix = prefix;
+      sets[editingIndex].name = name;
+      sets[editingIndex].pingPong = pingPong;
+      sets[editingIndex].fps = fps;
+      // Editing regex/fps/pingPong switches back to regex mode
+      sets[editingIndex].frames = null;
+      sets[editingIndex].delaysMs = null;
+      sets[editingIndex].source = "";
+    } else {
+      const dup = sets.findIndex(s => s.prefix.toLowerCase() === prefix.toLowerCase());
+      if (dup >= 0) {
+        sets[dup].name = name;
+        sets[dup].pingPong = pingPong;
+        sets[dup].fps = fps;
+        sets[dup].frames = null;
+        sets[dup].delaysMs = null;
+        sets[dup].source = "";
+      } else {
+        sets.push({ name, prefix, pingPong, fps, frames: null, delaysMs: null, source: "", note: "", output: "", preview: "", built: false });
+      }
+    }
+    saveLocal();
+    closeModal();
+    renderAll();
+  });
+
+  $("deleteSetBtn").addEventListener("click", () => {
+    if (editingIndex >= 0) {
+      sets.splice(editingIndex, 1);
+      saveLocal();
+      closeModal();
+      renderAll();
+    }
+  });
+
+  $("setsGrid").addEventListener("click", e => {
+    const del = e.target.closest("button[data-del]");
+    if (del) {
+      sets.splice(Number(del.dataset.del), 1);
+      saveLocal();
+      renderAll();
+      return;
+    }
+    const edit = e.target.closest("button[data-edit]");
+    if (edit) { openModalForEdit(Number(edit.dataset.edit)); return; }
+    const wrap = e.target.closest(".set-thumb-wrap");
+    if (wrap) openModalForEdit(Number(wrap.dataset.idx));
+  });
+
+  $("imgGrid").addEventListener("click", e => {
+    const card = e.target.closest(".img-card");
+    if (!card) return;
+    const img = IMAGES.find(x => x.rel === card.dataset.rel);
+    if (img) openModalForImage(img);
+  });
+
+  for (const id of ["q", "dirFilter", "hideClassified"]) {
+    $(id).addEventListener("input", () => { page = 0; renderImages(); });
+  }
+  for (const id of ["pagerTop", "pagerBot"]) {
+    $(id).addEventListener("click", e => {
+      const btn = e.target.closest("button[data-page]");
+      if (!btn || btn.disabled) return;
+      page = Number(btn.dataset.page);
+      renderImages();
+      window.scrollTo({ top: $("imgGrid").offsetTop - 70, behavior: "smooth" });
+    });
+  }
+
+  $("copySets").addEventListener("click", () => {
+    const payload = JSON.stringify({
+      webpSets: sets.map(s => {
+        const o = {
+          name: s.name,
+          prefix: s.prefix,
+          pingPong: !!s.pingPong,
+          fps: Number(s.fps) > 0 ? Number(s.fps) : 4
+        };
+        if (s.frames && (s.source || (s.delaysMs && s.delaysMs.length))) {
+          o.frames = s.frames;
+          if (s.delaysMs) o.delaysMs = s.delaysMs;
+          if (s.source) o.source = s.source;
+        }
+        if (s.note) o.note = s.note;
+        return o;
+      })
+    }, null, 2);
+    const done = () => {
+      $("copySets").textContent = `Copied ${sets.length} sets — click 'Sync from report' in Unity`;
+      setTimeout(updateSyncBar, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(done).catch(() => fallbackCopy(payload, done));
+    } else {
+      fallbackCopy(payload, done);
+    }
+  });
+  function fallbackCopy(text, done) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    done();
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

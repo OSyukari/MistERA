@@ -131,7 +131,8 @@
                         "requireActorTags_any": ["humanrace", "humanoid", "android"],
                         "equipSlot":["Nipples"],
                         "equipLayer":"Skin",
-                        "revealing":"Erotic"
+                        "revealing":"Erotic",
+                        "unequipEventID":"Equipment_RemovePiercing"
                     }
                 }
             ]
@@ -147,7 +148,8 @@
                         "intendedFor": { "appearance": ["Female"] },
                         "equipSlot":["Clitoris"],
                         "equipLayer":"Skin",
-                        "revealing":"Erotic"
+                        "revealing":"Erotic",
+                        "unequipEventID":"Equipment_RemovePiercing"
                     }
                 }
             ]

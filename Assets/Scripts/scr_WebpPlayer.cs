@@ -10,6 +10,8 @@ using MistEra.Webp;
 /// Deliberately bypasses the texture cache: it holds only the compressed file, libwebp's one composited canvas and one
 /// texture. The next frame is decoded on a worker thread while the current one is shown; the main thread only uploads.
 /// Disabling the object frees everything; enabling it again reloads the last requested path.
+/// Composite mode (PlayComposite): plays a layered portrait whose animated layers are .webp files (WebpCompositeSession), shown as a
+/// RenderTexture on the same RawImage.
 /// </summary>
 [RequireComponent(typeof(RawImage))]
 public class scr_WebpPlayer : MonoBehaviour
@@ -32,12 +34,17 @@ public class scr_WebpPlayer : MonoBehaviour
     /// <summary>Raised on the main thread when the first frame of a newly requested path is shown.</summary>
     public event Action<scr_WebpPlayer> OnLoaded;
 
+    /// <summary>The .webp path, or the composite key in composite mode.</summary>
     public string CurrentPath { get; private set; } = "";
-    public bool IsShowing => _shownAny;
+    /// <summary>The requested animation is on screen (in composite mode: the current composite, not the one it replaces).</summary>
+    public bool IsShowing => _compositeRecipe != null ? _compositeShown : _shownAny;
     /// <summary>Loading or waiting for the first frame. False once shown, failed, or stopped.</summary>
-    public bool IsBusy => _loading != null || (_session != null && !_shownAny && !_finished);
-    public int Width => _session != null ? _session.Width : 0;
-    public int Height => _session != null ? _session.Height : 0;
+    public bool IsBusy => _compositeRecipe != null
+        ? _composite != null && !_compositeShown
+        : _loading != null || (_session != null && !_shownAny && !_finished);
+    public int Width => _composite != null ? _composite.Width : (_session != null ? _session.Width : 0);
+    public int Height => _composite != null ? _composite.Height : (_session != null ? _session.Height : 0);
+    /// <summary>Single .webp mode only (composite mode shows a RenderTexture).</summary>
     public Texture2D Texture => _texture;
 
     private WebpAnimSession _session;
@@ -49,6 +56,12 @@ public class scr_WebpPlayer : MonoBehaviour
     private bool _isFilePath;   // CurrentPath is an absolute file path (PlayFile), not an asset path
     private bool _shownAny;     // first frame presented
     private bool _finished;     // non-looping playback reached the end (or failed)
+
+    // composite mode (PlayComposite): layered portrait with animated .webp layers
+    private AnimatedCompositeRecipe _compositeRecipe;   // kept to rebuild on enable
+    private WebpCompositeSession _composite;
+    private WebpCompositeSession _compositeOutgoing;    // previous composite, still on screen until _composite is ready
+    private bool _compositeShown;                       // _composite is the one on screen
 
     // loop-local timeline in ms; libwebp timestamps are frame end times
     private float _clock;
@@ -88,16 +101,60 @@ public class scr_WebpPlayer : MonoBehaviour
         if (path == CurrentPath && isFilePath == _isFilePath && (_session != null || _loading != null)) return;
 
         Release();
+        _compositeRecipe = null;
         CurrentPath = path;
         _isFilePath = isFilePath;
         _wantPlay = true;
         if (isActiveAndEnabled) BeginLoad();
     }
 
+    /// <summary>
+    /// Plays a layered composite with animated .webp layers (CharaPortrait_ImageSprite). Same key while playing does nothing. A new key
+    /// keeps the previous composite on screen until the new one has its first frames, and its layers playing the same file keep running.
+    /// </summary>
+    public void PlayComposite(AnimatedCompositeRecipe recipe)
+    {
+        if (recipe == null || recipe.CanvasWidth <= 0 || recipe.CanvasHeight <= 0)
+        {
+            Stop();
+            return;
+        }
+        if (_compositeRecipe != null && recipe.Key == CurrentPath && _composite != null) return;
+
+        if (_compositeRecipe == null) Release();   // single .webp → composite
+        _compositeRecipe = recipe;
+        CurrentPath = recipe.Key;
+        _isFilePath = false;
+        _wantPlay = true;
+        _finished = false;
+        if (isActiveAndEnabled) StartComposite();
+    }
+
+    private void StartComposite()
+    {
+        var previous = _composite;
+        _composite = new WebpCompositeSession(_compositeRecipe, previous, ResolveFullPath);
+        if (previous != null)
+        {
+            if (_compositeShown)
+            {
+                // the previous composite stays on screen (frozen) until the new one is ready
+                _compositeOutgoing?.Dispose();
+                _compositeOutgoing = previous;
+            }
+            else
+            {
+                previous.Dispose();
+            }
+        }
+        _compositeShown = false;
+    }
+
     /// <summary>Stops playback, hides the image and frees the decoder and texture.</summary>
     public void Stop()
     {
         Release();
+        _compositeRecipe = null;
         CurrentPath = "";
         _isFilePath = false;
         _wantPlay = false;
@@ -105,7 +162,15 @@ public class scr_WebpPlayer : MonoBehaviour
 
     private void OnEnable()
     {
-        if (_wantPlay && _session == null && _loading == null) BeginLoad();
+        if (!_wantPlay) return;
+        if (_compositeRecipe != null)
+        {
+            if (_composite == null) StartComposite();
+        }
+        else if (_session == null && _loading == null)
+        {
+            BeginLoad();
+        }
     }
 
     private void OnDisable()
@@ -132,6 +197,12 @@ public class scr_WebpPlayer : MonoBehaviour
 
     private void Update()
     {
+        if (_composite != null)
+        {
+            UpdateComposite();
+            return;
+        }
+
         if (_loading != null)
         {
             if (!_loading.IsCompleted) return;
@@ -162,6 +233,38 @@ public class scr_WebpPlayer : MonoBehaviour
             return;
         }
         Present(decoded.Result.frame);
+    }
+
+    private void UpdateComposite()
+    {
+        float delta = paused ? 0f : (useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime) * 1000f * speed;
+        _composite.Tick(delta);
+
+        if (_composite.Failed)
+        {
+            Debug.LogError($"scr_WebpPlayer composite [{CurrentPath}] failed: {_composite.Error}");
+            _composite.Dispose();
+            _composite = null;
+            _finished = true;
+            return;
+        }
+        if (!_composite.Ready) return;
+
+        _composite.Render();
+        if (_compositeShown) return;
+
+        _compositeShown = true;
+        _shownAny = true;
+        target.texture = _composite.Texture;
+        target.uvRect = new Rect(0, 0, 1, 1);   // the RenderTexture is already upright
+        target.enabled = true;
+        if (fitter != null) fitter.aspectRatio = (float)_composite.Width / _composite.Height;
+        if (_compositeOutgoing != null)
+        {
+            _compositeOutgoing.Dispose();
+            _compositeOutgoing = null;
+        }
+        OnLoaded?.Invoke(this);
     }
 
     private void StartSession(WebpAnimSession session)
@@ -221,9 +324,19 @@ public class scr_WebpPlayer : MonoBehaviour
         else ScheduleDecode();
     }
 
-    /// <summary>Frees decoder and texture but keeps CurrentPath / _wantPlay (used by OnDisable).</summary>
+    /// <summary>Frees decoders and textures but keeps CurrentPath / _wantPlay and the composite recipe (used by OnDisable).</summary>
     private void Release()
     {
+        if (_composite != null || _compositeOutgoing != null)
+        {
+            if (target != null) target.texture = null;
+            _composite?.Dispose();
+            _compositeOutgoing?.Dispose();
+            _composite = null;
+            _compositeOutgoing = null;
+        }
+        _compositeShown = false;
+
         if (_loading != null)
         {
             var loading = _loading;
@@ -254,7 +367,7 @@ public class scr_WebpPlayer : MonoBehaviour
     }
 
     /// <summary>Same lookup + renamed-path fallback as AssetsLoader.LoadTextureCoroutine. Null when not found.</summary>
-    private static string ResolveFullPath(string path)
+    internal static string ResolveFullPath(string path)
     {
         var serializer = scr_System_Serializer.current;
         string full = serializer.GetFullPath(path);

@@ -13,6 +13,8 @@ public class OutfitPiece
 {
     public string baseID = "";
     public string nameOverwrite = "";
+    public string organID = "";
+    public int organIndex;
 
     public OutfitPiece() { }
     public OutfitPiece(string baseID, string nameOverwrite = "")
@@ -36,7 +38,19 @@ public class OutfitPiece
         }
     }
 
-    public OutfitPiece Clone() { return new OutfitPiece(baseID, nameOverwrite); }
+    public OutfitPiece Clone() => new OutfitPiece(baseID, nameOverwrite) { organID = organID, organIndex = organIndex };
+
+    internal bool Matches(OutfitPiece other) => other != null && baseID == other.baseID
+        && nameOverwrite == other.nameOverwrite && organID == other.organID && organIndex == other.organIndex;
+
+    internal BodyInternal_Instance GetOrgan(Character_Body body)
+    {
+        if (string.IsNullOrEmpty(organID)) return null;
+        int remaining = organIndex;
+        foreach (var organ in body.Internals)
+            if (organ.baseID == organID && remaining-- == 0) return organ;
+        return null;
+    }
 
     /// <summary> copy an item's identity into a piece; null if the item can't be an outfit piece (see OutfitUtility.CanBePiece) </summary>
     public static OutfitPiece FromItem(Item_Instance item)
@@ -507,7 +521,7 @@ public static class OutfitUtility
 
     /// <summary>
     /// An outfit of what c wears right now (body part slots, every layer): overrides every layer, worn anywhere, kept on
-    /// for rest and sleep. Locked items are left out - they stay on as they are (ApplyOutfit never takes them off, so a
+    /// for rest and sleep. Equipment events run when the captured outfit is applied. A
     /// copy would only be blocked by the original); so are organ items and items that can't be pieces. Key not set.
     /// </summary>
     public static OutfitSet SnapshotWorn(Character_Trainable c)
@@ -532,7 +546,7 @@ public static class OutfitUtility
                 {
                     if (!part.TryGetEquip(out var item, layer, slot) || !seen.Add(item.RefID)) continue;
                     var comp = item.Comp_Equippable;
-                    if (comp == null || comp.lockable) continue;
+                    if (comp == null) continue;
                     var piece = new OutfitPiece(item.BaseID, item.nameOverwrite);
                     if (CanBePiece(piece, out _)) outfit.pieces.Add(piece);
                 }

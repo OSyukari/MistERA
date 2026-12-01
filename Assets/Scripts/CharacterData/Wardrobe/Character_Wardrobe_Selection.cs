@@ -179,6 +179,15 @@ public partial class Character_Wardrobe
             var piece = OutfitPiece.FromItem(item);
             if (piece != null) result.Add(piece);
         }
+        if (scr_System_CentralControl.current?.isSafeMode != true)
+        {
+            foreach (var item in Masterlist_Items.Instance.Index.List)
+            {
+                if (!item.Tags.Contains("wardrobe_only") || result.Any(p => p.baseID == item.ID)) continue;
+                var piece = new OutfitPiece(item.ID);
+                if (OutfitUtility.CanBePiece(piece, out _)) result.Add(piece);
+            }
+        }
         return result.OrderBy(p => p.DisplayName).ToList();
     }
 

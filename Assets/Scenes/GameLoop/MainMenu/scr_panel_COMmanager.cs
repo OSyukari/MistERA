@@ -3839,6 +3839,11 @@ public class scr_panel_COMmanager : scr_Menu
                 returnVal = ValidateWardrobePackage(package, out tooltip);
             }
 
+            // the item's own tooltip first (slots, effects), then the action's text
+            string itemTooltip = item.Tooltip;
+            if (!string.IsNullOrEmpty(itemTooltip))
+                tooltip = string.IsNullOrEmpty(tooltip) ? itemTooltip : itemTooltip + "\n\n" + tooltip;
+
             return returnVal;
         }
 

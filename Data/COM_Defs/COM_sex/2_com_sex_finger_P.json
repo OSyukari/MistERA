@@ -132,6 +132,28 @@
                                     ]
                                 }
                             ]
+                        },
+                        "description_after": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "target": "doer",
+                                                "statID": "climaxed",
+                                                "operand": "eq",
+                                                "value": "true"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_sex_finger_P_solo_description_after_1",
+                                        "com_sex_finger_P_solo_description_after_2",
+                                        "com_sex_finger_P_solo_description_after_3"
+                                    ]
+                                }
+                            ]
                         }
                     },
                     {
@@ -175,6 +197,28 @@
                                         "com_sex_finger_P_solo_group_description_ongoing_1",
                                         "com_sex_finger_P_solo_group_description_ongoing_2",
                                         "com_sex_finger_P_solo_group_description_ongoing_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_after": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "target": "doer",
+                                                "statID": "climaxed",
+                                                "operand": "eq",
+                                                "value": "true"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_sex_finger_P_solo_group_description_after_1",
+                                        "com_sex_finger_P_solo_group_description_after_2",
+                                        "com_sex_finger_P_solo_group_description_after_3"
                                     ]
                                 }
                             ]
@@ -241,6 +285,28 @@
                                 "com_sex_finger_P_description_remove_4",
                                 "com_sex_finger_P_description_remove_5",
                                 "com_sex_finger_P_description_remove_6"
+                            ]
+                        }
+                    ]
+                },
+                "description_after": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "target": "receiver",
+                                        "statID": "climaxed",
+                                        "operand": "eq",
+                                        "value": "true"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_sex_finger_P_description_after_1",
+                                "com_sex_finger_P_description_after_2",
+                                "com_sex_finger_P_description_after_3"
                             ]
                         }
                     ]
@@ -359,7 +425,16 @@
                 "com_sex_finger_P_solo_description_remove_3": "$doer.firstname$放开了自己的肉棒",
                 "com_sex_finger_P_solo_group_description_remove_1": "$doer.firstname$的手从自己的肉棒上松开了",
                 "com_sex_finger_P_solo_group_description_remove_2": "$doer.firstname$把手从自己的屌上收了回来",
-                "com_sex_finger_P_solo_group_description_remove_3": "$doer.firstname$不再套弄自己的肉棒"
+                "com_sex_finger_P_solo_group_description_remove_3": "$doer.firstname$不再套弄自己的肉棒",
+                "com_sex_finger_P_description_after_1": "(unimplemented)",
+                "com_sex_finger_P_description_after_2": "(unimplemented)",
+                "com_sex_finger_P_description_after_3": "(unimplemented)",
+                "com_sex_finger_P_solo_description_after_1": "(unimplemented)",
+                "com_sex_finger_P_solo_description_after_2": "(unimplemented)",
+                "com_sex_finger_P_solo_description_after_3": "(unimplemented)",
+                "com_sex_finger_P_solo_group_description_after_1": "(unimplemented)",
+                "com_sex_finger_P_solo_group_description_after_2": "(unimplemented)",
+                "com_sex_finger_P_solo_group_description_after_3": "(unimplemented)"
             },
             "en-us": {
                 "com_sex_finger_P": "%%tooltip_sex_com_alternating_tooltip%%",

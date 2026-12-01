@@ -90,6 +90,99 @@ public partial class Character_Wardrobe
     [JsonProperty] List<BodyEquipLayer> activeOverrideLayers = null;
 
     [JsonIgnore] Dictionary<int, Item_Instance> virtualItems = new Dictionary<int, Item_Instance>();
+    [JsonProperty] Dictionary<int, bool> equipmentEventPieces;
+    [JsonIgnore] HashSet<int> pendingEquipmentEvents;
+
+    internal bool ManagesEquipmentEvent(int id) => equipmentEventPieces?.ContainsKey(id) == true;
+
+    bool HasConflictingRemoval(int id, ItemComponent_Equippable equip)
+    {
+        if (equipmentEventPieces == null || equip == null) return false;
+        var incoming = activePieces[id];
+        foreach (var change in equipmentEventPieces)
+        {
+            if (change.Value || !virtualItems.TryGetValue(change.Key, out var item)) continue;
+            var outgoing = item.Comp_Equippable;
+            if (outgoing == null || outgoing.equipLayer != equip.equipLayer
+                || !owner.Body.IsEquipped(change.Key)) continue;
+            var oldPiece = activePieces[change.Key];
+            if (!string.IsNullOrEmpty(incoming.organID) && !string.IsNullOrEmpty(oldPiece.organID)
+                && (incoming.organID != oldPiece.organID || incoming.organIndex != oldPiece.organIndex)) continue;
+            foreach (var slot in equip.equipSlot)
+                if (outgoing.equipSlot.Contains(slot)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// The piece could be worn by the owner at all: its organ selector resolves, the wearer qualifies and the body has
+    /// the slot (occupied or not). False = no retry can succeed; the piece is dropped like an ordinary one.
+    /// </summary>
+    bool CanEverWear(int id, Item_Instance item)
+    {
+        var comp = item?.Comp_Equippable;
+        if (comp == null || !activePieces.TryGetValue(id, out var piece)) return false;
+        if (!comp.CanBeWornBy(owner, out _, explain: false)) return false;
+        if (!string.IsNullOrEmpty(piece.organID))
+        {
+            var organ = piece.GetOrgan(owner.Body);
+            return organ != null && organ.PreviewEquip(item, out _);
+        }
+        foreach (var part in owner.Body.Body)
+            if (part.PreviewEquip(item, out _)) return true;
+        return false;
+    }
+
+    bool HasReadyEquipmentChange()
+    {
+        if (equipmentEventPieces == null) return false;
+        foreach (var change in equipmentEventPieces)
+        {
+            if (pendingEquipmentEvents?.Contains(change.Key) == true) continue;
+            if (!virtualItems.TryGetValue(change.Key, out var item)) continue;
+            var comp = item.Comp_Equippable;
+            if (change.Value && comp != null && IsLayerStowed(comp.equipLayer)) continue;
+            if (change.Value && !owner.Body.IsEquipped(change.Key) && !CanEverWear(change.Key, item)) continue;
+            if (comp == null || EquipmentEventUtility.IsCoolingDown(owner,
+                change.Value ? comp.EquipEventID : comp.UnequipEventID)) continue;
+            if (owner.Body.IsEquipped(change.Key) != change.Value
+                && (!change.Value || !HasConflictingRemoval(change.Key, comp))) return true;
+        }
+        return false;
+    }
+
+    void RequestEquipmentChange(int id, bool equip)
+    {
+        var item = GetVirtualItem(id);
+        var comp = item?.Comp_Equippable;
+        if (comp == null || EquipmentEventUtility.IsCoolingDown(owner, equip ? comp.EquipEventID : comp.UnequipEventID)
+            || (equip && HasConflictingRemoval(id, comp))) return;
+        pendingEquipmentEvents ??= new HashSet<int>();
+        if (!pendingEquipmentEvents.Add(id)) return;
+        var piece = activePieces[id];
+        var target = equip ? piece.GetOrgan(owner.Body) : null;
+        bool StillWanted() => equipmentEventPieces.TryGetValue(id, out bool desired) && desired == equip
+            && (!equip || target != null || string.IsNullOrEmpty(piece.organID));
+        void Complete(bool _)
+        {
+            pendingEquipmentEvents.Remove(id);
+            if (equipmentEventPieces.TryGetValue(id, out bool desired)
+                && !desired && !owner.Body.IsEquipped(id))
+            {
+                equipmentEventPieces.Remove(id);
+                activePieces.Remove(id);
+                virtualItems.Remove(id);
+                owner.ClearRedressCache();
+                owner.Redress();
+            }
+        }
+
+        string eventID = equip ? comp.EquipEventID : comp.UnequipEventID;
+        bool accepted = equip
+            ? owner.RequestEquipItem(id, true, target: target, stillWanted: StillWanted, finished: Complete)
+            : owner.RequestUnequipItem(id, unequipArmor: true, stillWanted: StillWanted, finished: Complete);
+        if (string.IsNullOrEmpty(eventID) || !accepted) Complete(accepted);
+    }
 
     public Character_Wardrobe() { }
 
@@ -100,6 +193,15 @@ public partial class Character_Wardrobe
         if (knownKeys == null) knownKeys = new List<string>();
         if (outfits == null) outfits = new List<OutfitSet>();
         if (activePieces == null) activePieces = new Dictionary<int, OutfitPiece>();
+        if (equipmentEventPieces != null)
+        {
+            // every event piece is an active piece; a save that lost one (edited / older build) would throw on lookup
+            List<int> orphaned = null;
+            foreach (var id in equipmentEventPieces.Keys)
+                if (!activePieces.ContainsKey(id)) (orphaned ??= new List<int>()).Add(id);
+            if (orphaned != null) foreach (var id in orphaned) equipmentEventPieces.Remove(id);
+            foreach (var id in equipmentEventPieces.Keys) GetVirtualItem(id);
+        }
         if (seededKeys == null) seededKeys = new List<string>();
         if (playerOutfits == null) playerOutfits = new List<OutfitSet>();
         if (randomOutfitKeys == null) randomOutfitKeys = new HashSet<string>();
@@ -569,9 +671,11 @@ public partial class Character_Wardrobe
             RefreshWanted();
             // the right outfit, but the worn clothes drifted from it (e.g. changed by hand), or the season / holiday
             // calls for other variants: put it on again - where it may be put on
-            if (wantedKeepCurrent) return wantedCanPutOnHere && (IsActiveOutfitDisturbed() || wantedSignature != (activeVariantSignature ?? ""));
+            if (wantedKeepCurrent) return wantedCanPutOnHere && (HasReadyEquipmentChange()
+                || IsActiveOutfitDisturbed() || wantedSignature != (activeVariantSignature ?? ""));
             if (wantedEffectiveKey != activeKey) return true;
-            return activeOutdated || (wantedEffectiveKey.Length != 0 && !MatchesActive(wantedOutfit, wantedVisitStart, wantedVisitFaction));
+            return activeOutdated || HasReadyEquipmentChange()
+                || (wantedEffectiveKey.Length != 0 && !MatchesActive(wantedOutfit, wantedVisitStart, wantedVisitFaction));
         }
     }
 
@@ -582,9 +686,17 @@ public partial class Character_Wardrobe
         // also called by results / events right after a context change, before the next job search notes it
         InvalidateWanted();
         RefreshWanted();
-        if (wantedKeepCurrent && (!wantedCanPutOnHere || (!IsActiveOutfitDisturbed() && wantedSignature == (activeVariantSignature ?? ""))))
+        if (wantedKeepCurrent && (!wantedCanPutOnHere || (!HasReadyEquipmentChange()
+            && !IsActiveOutfitDisturbed() && wantedSignature == (activeVariantSignature ?? ""))))
         {
             owner.Redress();
+            return;
+        }
+        if (wantedEffectiveKey == activeKey && !activeOutdated && HasReadyEquipmentChange()
+            && !IsActiveOutfitDisturbed() && (wantedEffectiveKey.Length == 0
+                || MatchesActive(wantedOutfit, wantedVisitStart, wantedVisitFaction)))
+        {
+            ApplyEquipmentChanges();
             return;
         }
         ApplyOutfit(wantedOutfit, wantedVisitStart, wantedVisitFaction);
@@ -680,8 +792,7 @@ public partial class Character_Wardrobe
     /// <summary>
     /// The active outfit is worn, but not as it should be: one of its pieces is kept off by another item in its slot
     /// (Redress only fills empty slots, so it can't fix that), or own clothes are worn again on a layer the outfit
-    /// overrides. Only what ApplyOutfit itself removes counts (locked items are left alone there, so they are ignored
-    /// here too) - otherwise the change would repeat forever. A piece the body has no slot for doesn't count either.
+    /// overrides. Event-handled outfit pieces have their own reconciliation and retry checks.
     /// </summary>
     bool IsActiveOutfitDisturbed()
     {
@@ -691,9 +802,11 @@ public partial class Character_Wardrobe
 
         foreach (var id in activePieces.Keys)
         {
+            if (ManagesEquipmentEvent(id)) continue;
             if (body.IsEquipped(id)) continue;
             var piece = GetVirtualItem(id);
-            if (piece != null && body.IsBlockedByOtherItem(piece, preserveProtected: HasActiveVisitOutfit)) return true;
+            if (piece != null && !HasConflictingRemoval(id, piece.Comp_Equippable)
+                && body.IsBlockedByOtherItem(piece, preserveProtected: HasActiveVisitOutfit)) return true;
         }
 
         foreach (var layer in OutfitUtility.AllLayers)
@@ -706,7 +819,7 @@ public partial class Character_Wardrobe
                 {
                     if (!part.TryGetEquip(out var worn, layer, slot) || worn.RefID <= -2) continue;
                     var comp = worn.Comp_Equippable;
-                    if (comp != null && !comp.lockable) return true;
+                    if (comp != null && !EquipmentEventUtility.IsCoolingDown(owner, comp.UnequipEventID)) return true;
                 }
             }
         }
@@ -758,7 +871,7 @@ public partial class Character_Wardrobe
     /// <summary>
     /// Change into target (null = default clothes): take the current outfit's pieces off, resolve target for today's
     /// context tags (variants - OutfitSet.Resolve), take off the worn items of every layer it overrides (armor too,
-    /// locked items stay), wear its pieces, then Redress fills the remaining empty slots from the inventory - for null
+    /// equipment events can defer changes), wear its pieces, then Redress fills empty slots from the inventory - for null
     /// that is the whole default outfit. A #default resolving to nothing counts as null.
     /// </summary>
     public void ApplyOutfit(OutfitSet target) => ApplyOutfit(target, null, null);
@@ -768,13 +881,28 @@ public partial class Character_Wardrobe
         if (owner == null || owner.Body == null) return;
         var body = owner.Body;
         string previousActiveKey = activeKey;
+        OutfitSet worn = null;
+        string signature = "";
+        if (target != null)
+        {
+            worn = visitStart.HasValue || !(target.variants?.Count > 0) ? target : target.Resolve(ContextTags(), out signature);
+            if (target.key == OutfitUtility.Key_Default && worn.IsEmpty) worn = null;
+        }
 
         foreach (var id in activePieces.Keys.ToList())
         {
-            if (body.IsEquipped(id)) owner.UnequipItem(id, -1, true, true);
+            var comp = GetVirtualItem(id)?.Comp_Equippable;
+            if (ManagesEquipmentEvent(id) || (comp != null
+                && (!string.IsNullOrEmpty(comp.EquipEventID) || !string.IsNullOrEmpty(comp.UnequipEventID))))
+            {
+                equipmentEventPieces ??= new Dictionary<int, bool>();
+                equipmentEventPieces[id] = false;
+                continue;
+            }
+            if (body.IsEquipped(id)) owner.UnequipItem(id, -1, true);
+            activePieces.Remove(id);
+            virtualItems.Remove(id);
         }
-        activePieces.Clear();
-        virtualItems.Clear();
         activeKey = "";
         activePlayerEdited = null;
         activeVisitOutfit = null;
@@ -783,16 +911,8 @@ public partial class Character_Wardrobe
         activeOutdated = false;
         activeVariantSignature = "";
         activeOverrideLayers = null;
-        // the old pieces are gone; the default clothes taken off below stay noted, so a later revert puts exactly them back
+        // Keep removal history for equipment still owned by the wardrobe or inventory.
         owner.PruneTakenOff();
-
-        OutfitSet worn = null;
-        string signature = "";
-        if (target != null)
-        {
-            worn = visitStart.HasValue || !(target.variants?.Count > 0) ? target : target.Resolve(ContextTags(), out signature);
-            if (target.key == OutfitUtility.Key_Default && worn.IsEmpty) worn = null;
-        }
 
         string newActiveKey = worn != null ? target.key : "";
         if (!string.IsNullOrEmpty(previousActiveKey) && previousActiveKey != newActiveKey)
@@ -805,7 +925,7 @@ public partial class Character_Wardrobe
             {
                 if (!worn.Overrides(layer)) continue;
                 activeOverrideLayers.Add(layer);
-                owner.Undress(layer, Revealing.Erotic, true, false);
+                owner.Undress(layer, Revealing.Erotic, true, false, skipWardrobeEventPieces: true);
             }
 
             activeKey = target.key;
@@ -820,14 +940,37 @@ public partial class Character_Wardrobe
                 {
                     var piece = worn.pieces[i];
                     if (piece == null) continue;
+                    int existingID = -1;
+                    if (equipmentEventPieces != null)
+                    {
+                        foreach (var existing in equipmentEventPieces)
+                        {
+                            if (existing.Value || !activePieces[existing.Key].Matches(piece)) continue;
+                            existingID = existing.Key;
+                            break;
+                        }
+                    }
+                    if (existingID != -1)
+                    {
+                        equipmentEventPieces[existingID] = true;
+                        continue;
+                    }
                     int id = -2 - i;
+                    while (activePieces.ContainsKey(id)) id--;
                     activePieces[id] = piece.Clone();
-                    if (GetVirtualItem(id) == null)
+                    var item = GetVirtualItem(id);
+                    if (item == null)
                     {
                         activePieces.Remove(id);
                         continue;
                     }
-                    owner.EquipItem(id, true);
+                    var comp = item.Comp_Equippable;
+                    if (!string.IsNullOrEmpty(comp.EquipEventID) || !string.IsNullOrEmpty(comp.UnequipEventID))
+                    {
+                        equipmentEventPieces ??= new Dictionary<int, bool>();
+                        equipmentEventPieces[id] = true;
+                    }
+                    else if (!HasConflictingRemoval(id, comp)) owner.EquipItem(id, true);
                 }
             }
 
@@ -835,12 +978,15 @@ public partial class Character_Wardrobe
             // Legacy outfits still drop pieces that didn't stay on.
             foreach (var id in activePieces.Keys.ToList())
             {
-                if (visitStart.HasValue || body.IsEquipped(id)) continue;
+                if (ManagesEquipmentEvent(id) || visitStart.HasValue || body.IsEquipped(id)
+                    || HasConflictingRemoval(id, GetVirtualItem(id)?.Comp_Equippable)) continue;
                 Debug.LogWarning($"Character_Wardrobe {owner.FirstName}: outfit [{activeKey}] piece [{activePieces[id].baseID}] could not stay on, dropped (another piece of the outfit uses its slot?)");
                 activePieces.Remove(id);
                 virtualItems.Remove(id);
             }
         }
+
+        ApplyEquipmentChanges();
 
         // active pieces / override layers changed - not all of it goes through an equip
         owner.ClearRedressCache();
@@ -848,5 +994,41 @@ public partial class Character_Wardrobe
         InvalidateWanted();
         owner.Redress();
         owner.PortraitManager.ClearHandlerCache();
+    }
+
+    void ApplyEquipmentChanges()
+    {
+        var body = owner.Body;
+        if (equipmentEventPieces != null)
+        {
+            foreach (var change in equipmentEventPieces.ToArray())
+            {
+                if (change.Value) continue;
+                if (body.IsEquipped(change.Key)) RequestEquipmentChange(change.Key, false);
+                else if (pendingEquipmentEvents?.Contains(change.Key) != true)
+                {
+                    equipmentEventPieces.Remove(change.Key);
+                    activePieces.Remove(change.Key);
+                    virtualItems.Remove(change.Key);
+                }
+            }
+            foreach (var change in equipmentEventPieces.ToArray())
+            {
+                if (!change.Value || body.IsEquipped(change.Key)) continue;
+                var item = GetVirtualItem(change.Key);
+                if (pendingEquipmentEvents?.Contains(change.Key) != true && !CanEverWear(change.Key, item))
+                {
+                    // like an ordinary piece that can't stay on: retrying could never fit it
+                    Debug.LogWarning($"Character_Wardrobe {owner.FirstName}: outfit [{activeKey}] piece [{(activePieces.TryGetValue(change.Key, out var dropped) ? dropped.baseID : change.Key.ToString())}] can't be worn, dropped (missing organ or slot, or wearer requirements)");
+                    equipmentEventPieces.Remove(change.Key);
+                    activePieces.Remove(change.Key);
+                    virtualItems.Remove(change.Key);
+                    continue;
+                }
+                var comp = item?.Comp_Equippable;
+                if (comp != null && !IsLayerStowed(comp.equipLayer)) RequestEquipmentChange(change.Key, true);
+            }
+        }
+
     }
 }

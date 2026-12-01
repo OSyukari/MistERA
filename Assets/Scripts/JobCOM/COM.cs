@@ -86,6 +86,16 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
             return _upgradeParent;
         }
     }
+    /// <summary>
+    /// Upgrade only: the folder's generators (GenerateForChildren, e.g. _noSex) still make copies of it despite
+    /// skipUpgrades. A copy is a standalone command - no upgradeFrom, hidden while invalid - reachable through
+    /// RequireExisting's equip-tag alternative (e.g. nipple ring), since its prerequisite act can't exist there.
+    /// </summary>
+    public bool generateFromUpgrade = false;
+
+    /// <summary>The variant at index, or null.</summary>
+    public COM_Variant VariantAt(int index) => index >= 0 && index < variants.Count ? variants[index] : null;
+
     public void NotifyUpgrade(COM upgrade)
     {
         if (upgrade == null || upgrades.Contains(upgrade)) return;
@@ -1125,7 +1135,8 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
             //s.Clear();
             if (!requirements.requireExisting.ValidateCondition(null, doerRefIDs, this, var)) continue;
             if (!ValidateCondition(null, doerRefIDs, this, out hardlock, var, jobFaction, p)) continue;
-            if (excludeRequireExisting && var.requirements.requireExisting.isValid) continue;
+            if (excludeRequireExisting && var.requirements.requireExisting.isValid
+                && !requirements.requireExisting.AlternativeHolds(doerRefIDs, this, var)) continue;
             //if( !comTags.Contains("sex") && !comTags.Contains("touch")) Debug.Log("validate com " + displayName + " return true valid variant id "+ variants.IndexOf(var));
             index = Math.Max(index, variants.IndexOf(var));
             if (index > -1)
@@ -1342,7 +1353,8 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
                 continue;
             }
             s.Clear();
-            if (excludeRequireExisting && var.requirements.requireExisting.isValid)
+            if (excludeRequireExisting && var.requirements.requireExisting.isValid
+                && !requirements.requireExisting.AlternativeHolds(doerRefIDs, receiverRefIDs, this, var))
             {
                 s2.Add($"{DisplayName(i)}: excludeRequireExisting");
                 continue;

@@ -5,6 +5,17 @@
   "Portrait": {
     "portraitPriorityList": [
       {
+        "$type": "PortraitManager+CharaPortrait_ImageSprite, Assembly-CSharp",
+        "config_path": "BBQDSK_Geisterjager/tsukasa.spriteconfig",
+        "portrait_offset_x": 32.30813,
+        "portrait_offset_y": -3.524994,
+        "portrait_offset_size": 1.25,
+        "icon_offset_x": 13.9,
+        "icon_offset_y": -144,
+        "icon_offset_size": 0.7,
+        "image_orientation": "portrait"
+      },
+      {
         "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
         "portrait_path": "doujin_geisterjager/YJS.png",
         "icon_path": "doujin_geisterjager/YJS.png",

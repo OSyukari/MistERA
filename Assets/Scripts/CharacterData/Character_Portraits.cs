@@ -798,7 +798,7 @@ public class PortraitManager
         forceRefresh = forceRefresh || handler != null;
         if (_cache_ActivityPortrait == null || forceRefresh)
         {
-            if (box != null) box.spriteClickToggle = false;
+            if (box != null) box.spriteClickVariant = 0;
             if (handler != null)
             {
                 tags_active = handler.SelfPortraitTag;
@@ -966,9 +966,10 @@ public class PortraitManager
         if (box != null && box.currentlyRunning == null)
         {
             Debug.Log("clicked!");
-            if (box.currentHandler is CharaPortrait_ImageSprite && _cache_ActivityPortrait == box.currentHandler && tags_active != null)
+            if (box.currentHandler is CharaPortrait_ImageSprite spriteHandler && _cache_ActivityPortrait == spriteHandler && tags_active != null)
             {
-                box.spriteClickToggle = !box.spriteClickToggle;
+                int variantCount = Mathf.Max(2, spriteHandler.click_variant_count);
+                box.spriteClickVariant = (box.spriteClickVariant + 1) % variantCount;
                 GetValidPortraitWithHandler(tags_active, tags_active_target, in _cache_ActivityPortrait, out var ppath, out _, box);
                 if (!string.IsNullOrEmpty(ppath) && ppath != _cache_ActivityPortrait_path)
                 {
@@ -976,6 +977,7 @@ public class PortraitManager
                     box.Draw(_cache_ActivityPortrait.DrawPortrait(box, _cache_ActivityPortrait_path, true));
                     return;
                 }
+                if (!string.IsNullOrEmpty(ppath) && variantCount > 2) return;
             }
             DrawActivityPortrait(box, null, true, true);
            // _cache_ActivityPortrait.Click();
@@ -1933,6 +1935,10 @@ public class PortraitManager
             public bool flipX = false;
             public bool flipY = false;
             public float opacity = 1f;
+            /// <summary>Animated .webp image only: playback speed multiplier (null = referenced sprite's, else 1).</summary>
+            public float? speed = null;
+            /// <summary>Animated .webp image only: true = loop forever, false = play once (null = referenced sprite's, else true).</summary>
+            public bool? loop = null;
         }
 
         public class SpriteLayerVariant
@@ -1954,6 +1960,8 @@ public class PortraitManager
             public bool flipX = false;
             public bool flipY = false;
             public float opacity = 1f;
+            public float? speed = null;
+            public bool? loop = null;
 
             /// <summary>Optional multi-piece output (drawn in order when this variant matches).</summary>
             public List<SpritePiece> pieces = null;
@@ -2029,6 +2037,7 @@ public class PortraitManager
         {
             public int canvas_width = 0;
             public int canvas_height = 0;
+            public int click_variant_count = 0;
             public string default_image = "";
             public string icon_path = "";
             public int[] icon_crop = null;
@@ -2041,6 +2050,8 @@ public class PortraitManager
         public int canvas_width = 0;
         /// <summary>Canvas height in pixels. 0 = auto-inferred from the first drawn layer piece.</summary>
         public int canvas_height = 0;
+        /// <summary>Number of click states including the default. Zero preserves the two-state toggle.</summary>
+        public int click_variant_count = 0;
         /// <summary>Default atlas/image address used when a piece omits "image".</summary>
         public string default_image = "";
         /// <summary>Static icon fallback path when icon_crop is not set.</summary>
@@ -2068,6 +2079,8 @@ public class PortraitManager
             public bool FlipX;
             public bool FlipY;
             public float Opacity;
+            public float Speed;
+            public bool? Loop;
         }
 
         class ResolvedOverlay
@@ -2089,9 +2102,12 @@ public class PortraitManager
             public FilterMode FilterMode;
             public List<ResolvedPiece> Pieces;
             public List<ResolvedOverlay> Overlays;
+            /// <summary>A piece is an animated .webp: drawn through the box's webp slot as an animated composite when it has one.</summary>
+            public bool Animated;
         }
 
         const string CompositeKeyPrefix = "imgsprite:";
+        const string StaticRunKeyPrefix = "imgsprite_run:";
         const string OverlayKeyPrefix = "imgsprite_ov:";
         const string IconCropSuffix = "#icon";
         const int MaxRecipeCacheEntries = 1024;
@@ -2130,6 +2146,7 @@ public class PortraitManager
                 if (ext == null) return;
                 if (canvas_width <= 0 && ext.canvas_width > 0) canvas_width = ext.canvas_width;
                 if (canvas_height <= 0 && ext.canvas_height > 0) canvas_height = ext.canvas_height;
+                if (click_variant_count <= 0) click_variant_count = ext.click_variant_count;
                 if (string.IsNullOrEmpty(default_image) && !string.IsNullOrEmpty(ext.default_image)) default_image = ext.default_image;
                 if (string.IsNullOrEmpty(icon_path) && !string.IsNullOrEmpty(ext.icon_path)) icon_path = ext.icon_path;
                 if (!HasIconCrop && ext.icon_crop != null) icon_crop = ext.icon_crop;
@@ -2171,6 +2188,7 @@ public class PortraitManager
 
             newEntry.canvas_width = this.canvas_width;
             newEntry.canvas_height = this.canvas_height;
+            newEntry.click_variant_count = this.click_variant_count;
             newEntry.default_image = this.default_image;
             newEntry.icon_path = this.icon_path;
             newEntry.icon_crop = this.icon_crop;
@@ -2238,7 +2256,9 @@ public class PortraitManager
                 Dst = dstRect,
                 FlipX = fx,
                 FlipY = fy,
-                Opacity = Mathf.Clamp01(op)
+                Opacity = Mathf.Clamp01(op),
+                Speed = Mathf.Max(0f, piece.speed ?? basePiece?.speed ?? 1f),
+                Loop = piece.loop ?? basePiece?.loop
             };
             return true;
         }
@@ -2264,7 +2284,9 @@ public class PortraitManager
                     dst = v.dst,
                     flipX = v.flipX,
                     flipY = v.flipY,
-                    opacity = v.opacity
+                    opacity = v.opacity,
+                    speed = v.speed,
+                    loop = v.loop
                 };
                 if (TryResolvePiece(inline, out var rp)) output.Add(rp);
             }
@@ -2590,14 +2612,15 @@ public class PortraitManager
             return false;
         }
 
-        string ResolveCompositeKey(List<string> tags, bool clickToggled = false)
+        string ResolveCompositeKey(List<string> tags, int clickVariant = 0)
         {
             EnsureExternalConfigLoaded();
             if (layers == null || layers.Count == 0) return "";
 
             var character = Owner?.Owner;
             List<string> evalTags = tags != null ? new List<string>(tags) : new List<string>();
-            if (clickToggled) evalTags.Add("portrait_alt");
+            if (clickVariant > 0) evalTags.Add("portrait_alt");
+            if (clickVariant > 1) evalTags.Add("portrait_alt_" + clickVariant);
             if (character != null)
             {
                 AppendSpriteStateTags(character, evalTags);
@@ -2679,7 +2702,8 @@ public class PortraitManager
                     CanvasHeight = canvas_height,
                     FilterMode = UnityFilterMode,
                     Pieces = resolved,
-                    Overlays = overlays
+                    Overlays = overlays,
+                    Animated = HasAnimatedPiece(resolved)
                 };
                 _recipeCache[key] = recipe;
             }
@@ -2692,7 +2716,8 @@ public class PortraitManager
                     CanvasHeight = canvas_height,
                     FilterMode = UnityFilterMode,
                     Pieces = resolved,
-                    Overlays = null
+                    Overlays = null,
+                    Animated = recipe.Animated
                 };
             }
             _lastCompositeKey = key;
@@ -2710,7 +2735,19 @@ public class PortraitManager
                   .Append('>').Append((int)p.Dst.x).Append(',').Append((int)p.Dst.y).Append(',').Append((int)p.Dst.width).Append(',').Append((int)p.Dst.height)
                   .Append(',').Append(p.FlipX ? '1' : '0').Append(p.FlipY ? '1' : '0')
                   .Append(',').Append(Mathf.RoundToInt(p.Opacity * 1000f));
+                // playback settings only when set, so keys of existing configs stay the same
+                if (!Mathf.Approximately(p.Speed, 1f)) sb.Append(",s").Append(Mathf.RoundToInt(p.Speed * 1000f));
+                if (p.Loop.HasValue) sb.Append(p.Loop.Value ? ",L" : ",O");
             }
+        }
+
+        static bool HasAnimatedPiece(List<ResolvedPiece> pieces)
+        {
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                if (PortraitImageInfo.IsAnimatedWebp(pieces[i].Image)) return true;
+            }
+            return false;
         }
 
         static string ComputeFnv1a64Hex(string input)
@@ -2726,19 +2763,19 @@ public class PortraitManager
 
         internal override string PortraitPath(List<string> tags)
         {
-            return ResolveCompositeKey(tags, false);
+            return ResolveCompositeKey(tags);
         }
 
         internal override string PortraitPath(List<string> tags, scr_CharPortraitBox box)
         {
-            return ResolveCompositeKey(tags, box != null && box.spriteClickToggle);
+            return ResolveCompositeKey(tags, box?.spriteClickVariant ?? 0);
         }
 
         internal override string IconPath(List<string> tags)
         {
             if (HasIconCrop || string.IsNullOrEmpty(icon_path))
             {
-                string compositeKey = ResolveCompositeKey(tags, false);
+                string compositeKey = ResolveCompositeKey(tags);
                 if (!string.IsNullOrEmpty(compositeKey))
                 {
                     string baseKey = (_recipeCache.TryGetValue(compositeKey, out var r) && !string.IsNullOrEmpty(r.BaseKey))
@@ -2894,6 +2931,53 @@ public class PortraitManager
             onDone?.Invoke(compositeSprite);
         }
 
+        /// <summary>
+        /// Splits the recipe into layers for scr_WebpPlayer.PlayComposite: each animated .webp piece is its own layer, consecutive static
+        /// pieces between them are composited once into a canvas-size sprite (cached under StaticRunKeyPrefix) and drawn as one layer.
+        /// </summary>
+        IEnumerator BuildAnimatedRecipeCoroutine(string compositeKey, CompositeRecipe recipe, int canvasW, int canvasH, Action<AnimatedCompositeRecipe> onDone)
+        {
+            var anim = new AnimatedCompositeRecipe { Key = compositeKey, CanvasWidth = canvasW, CanvasHeight = canvasH, FilterMode = recipe.FilterMode };
+            var run = new List<ResolvedPiece>();
+            for (int i = 0; i <= recipe.Pieces.Count; i++)
+            {
+                bool end = i == recipe.Pieces.Count;
+                if (!end && !PortraitImageInfo.IsAnimatedWebp(recipe.Pieces[i].Image))
+                {
+                    run.Add(recipe.Pieces[i]);
+                    continue;
+                }
+
+                if (run.Count > 0)
+                {
+                    var sb = new StringBuilder(run.Count * 48);
+                    sb.Append(canvasW).Append('x').Append(canvasH).Append(':').Append((int)recipe.FilterMode);
+                    AppendPiecesHashInput(sb, run);
+                    Sprite runSprite = null;
+                    yield return EnsurePiecesSpriteCoroutine(StaticRunKeyPrefix + ComputeFnv1a64Hex(sb.ToString()), canvasW, canvasH, false, recipe.FilterMode,
+                        new List<ResolvedPiece>(run), s => runSprite = s);
+                    if (runSprite != null && runSprite != SpriteAsset.transparent && runSprite.texture != null)
+                        anim.Layers.Add(new AnimatedCompositeLayer { StaticTexture = runSprite.texture });
+                    run.Clear();
+                }
+                if (end) break;
+
+                var p = recipe.Pieces[i];
+                anim.Layers.Add(new AnimatedCompositeLayer
+                {
+                    WebpPath = p.Image,
+                    Src = p.Src,
+                    Dst = p.Dst,
+                    FlipX = p.FlipX,
+                    FlipY = p.FlipY,
+                    Opacity = p.Opacity,
+                    Speed = p.Speed,
+                    Loop = p.Loop
+                });
+            }
+            onDone?.Invoke(anim);
+        }
+
         public override IEnumerator DrawPortrait(scr_CharPortraitBox portraitBox, string pathOverride, bool lowPriority = false)
         {
             if (string.IsNullOrEmpty(pathOverride))
@@ -2925,6 +3009,33 @@ public class PortraitManager
                             OffsetY = ov.OffsetY,
                             Scale = ov.Scale
                         });
+                    }
+                }
+            }
+
+            // animated .webp layers: the stack plays in the box's webp slot (the still composite above gives the canvas size and orientation);
+            // no slot for it, or a layer that fails to load, falls through to the still draw of the first frames
+            if (recipe != null && recipe.Animated && sprite != null && sprite != SpriteAsset.transparent)
+            {
+                bool landscape = UseLandscape(portraitBox, sprite);
+                if (portraitBox.CanPlayAnimatedComposite(landscape))
+                {
+                    AnimatedCompositeRecipe anim = null;
+                    yield return BuildAnimatedRecipeCoroutine(pathOverride, recipe, Mathf.RoundToInt(sprite.rect.width), Mathf.RoundToInt(sprite.rect.height), a => anim = a);
+                    if (anim != null)
+                    {
+                        yield return portraitBox.DrawAnimatedComposite(anim, landscape);
+                        if (portraitBox.IsShowingWebp(pathOverride))
+                        {
+                            portraitBox.currentPortrait = pathOverride;
+                            if (!landscape)
+                            {
+                                portraitBox.UpdateAnchor(this);
+                                portraitBox.SetSpriteOverlays(overlayDraws);
+                            }
+                            portraitBox.NotifyEndDraw();
+                            yield break;
+                        }
                     }
                 }
             }

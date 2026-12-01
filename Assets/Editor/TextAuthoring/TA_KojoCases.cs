@@ -128,6 +128,8 @@ public abstract partial class TA_DocBuilderBase
         specificTarget.AddRange(c.phaseTargetTags);
 
         var own = new JArray(); var inherited = new JArray(); var noBranch = new JArray(); var missing = new JArray();
+        // every fitting leaf is template placeholder lines (IsStubLeaf): a gap, not own / inherited
+        var stub = new JArray();
         // where a personality without a branch for the case would get one (its resolved entry)
         var branchIn = new JObject();
         var authoring = new JObject();
@@ -185,6 +187,9 @@ public abstract partial class TA_DocBuilderBase
             for (int l = 0; l < leaves.Count; l++)
                 if (Specific(leaves[l], specificSelf, specificTarget, c)) fit.Add(leaves[l]);
             if (fit.Count == 0) { noBranch.Add(p.ID); branchIn[p.ID] = entryID; if (dedicated) requiredFor.Add(p.ID); continue; }
+            bool allStubs = true;
+            for (int l = 0; l < fit.Count && allStubs; l++) allStubs = IsStubLeaf(fit[l][fit[l].Count - 1]);
+            if (allStubs) { stub.Add(p.ID); branchIn[p.ID] = entryID; if (dedicated) requiredFor.Add(p.ID); continue; }
             if ((viaSource != null || provider != p.ID) && (dedicated || TA_CaseTemplate.RequiresCustom(p.ID, c.id)))
             {
                 custom.Add(p.ID);
@@ -209,7 +214,7 @@ public abstract partial class TA_DocBuilderBase
             ["outcome"] = c.outcome, ["required"] = c.required,
             ["text"] = CaseText(c, sDef, lDef),
             ["needs"] = Needs(sDef, lDef, c),
-            ["cov"] = new JObject { ["own"] = own, ["inherited"] = inherited, ["noBranch"] = noBranch, ["missing"] = missing },
+            ["cov"] = new JObject { ["own"] = own, ["inherited"] = inherited, ["noBranch"] = noBranch, ["missing"] = missing, ["stub"] = stub },
             ["authoring"] = authoring
         };
         if (tpl != null)

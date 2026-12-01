@@ -24,15 +24,17 @@
                         "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0 } },
                         "displayName": "checkup_examination_displayName",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries": [ { "keepLooking": true, "texts": [ "checkup_examination_prep_begin_1" ] } ] },
-                        "description_ongoing": { "Entries": [ { "texts": [ "checkup_examination_prep_ongoing_1" ] } ], "keepLooking": false }
+                        "description_begin": { "Entries": [ { "keepLooking": true, "texts": [ "checkup_examination_prep_begin_1", "checkup_examination_prep_begin_2", "checkup_examination_prep_begin_3" ] } ] },
+                        "description_ongoing": { "Entries": [ { "texts": [ "checkup_examination_prep_ongoing_1", "checkup_examination_prep_ongoing_2", "checkup_examination_prep_ongoing_3" ] } ], "keepLooking": false },
+                        "description_remove": { "Entries": [ {"conditions": [], "texts": ["checkup_examination_remove_1", "checkup_examination_remove_2", "checkup_examination_remove_3"]} ] }
                     },
                     {
                         "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
                         "displayName": "checkup_examination_displayName",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries": [ { "keepLooking": true, "texts": [ "checkup_examination_begin_1" ] } ] },
-                        "description_ongoing": { "Entries": [ { "texts": [ "checkup_examination_ongoing_1" ] } ], "keepLooking": false }
+                        "description_begin": { "Entries": [ {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["checkup_examination_begin_4", "checkup_examination_begin_5", "checkup_examination_begin_6"]}, {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["checkup_examination_begin_7", "checkup_examination_begin_8", "checkup_examination_begin_9"]}, { "keepLooking": true, "texts": [ "checkup_examination_begin_1", "checkup_examination_begin_2", "checkup_examination_begin_3" ] } ] },
+                        "description_ongoing": { "Entries": [ { "texts": [ "checkup_examination_ongoing_1", "checkup_examination_ongoing_2", "checkup_examination_ongoing_3" ] } ], "keepLooking": false },
+                        "description_remove": { "Entries": [ {"conditions": [], "texts": ["checkup_examination_remove_1", "checkup_examination_remove_2", "checkup_examination_remove_3"]} ] }
                     }
                 ],
                 "AcceptanceCheck": { "baseAcceptanceValue": 0 },
@@ -47,10 +49,27 @@
             "zh-cn":
             {
                 "checkup_examination_displayName": "体检",
-                "checkup_examination_prep_begin_1": "$doer.firstname$准备好了检查床，等着开始体检",
-                "checkup_examination_prep_ongoing_1": "$doer.firstname$在检查床旁准备体检",
-                "checkup_examination_begin_1": "$doer.firstname$让$receiver.firstname$在检查床上躺好，开始了体检",
-                "checkup_examination_ongoing_1": "$doer.firstname$正在为$receiver.firstname$做体检"
+                "checkup_examination_prep_begin_1": "$doer.firstname$已经把检查床整理好准备开始体检。",
+                "checkup_examination_prep_ongoing_1": "$doer.firstname$还在检查床旁做着体检前的准备。",
+                "checkup_examination_begin_1": "$doer.firstname$让$receiver.firstname$躺上检查床开始进行体检。",
+                "checkup_examination_ongoing_1": "$doer.firstname$正在检查床边为$receiver.firstname$做着体检。",
+                "checkup_examination_prep_ongoing_2": "$doer.firstname$仍在检查床边收拾并等着开始体检。",
+                "checkup_examination_prep_ongoing_3": "$doer.firstname$守在检查床旁继续准备着体检。",
+                "checkup_examination_ongoing_2": "$doer.firstname$还在检查床旁继续给$receiver.firstname$进行体检。",
+                "checkup_examination_ongoing_3": "$doer.firstname$仍在检查床边替$receiver.firstname$做着身体检查。",
+                "checkup_examination_begin_2": "$doer.firstname$示意$receiver.firstname$在检查床上躺平并开始体检。",
+                "checkup_examination_begin_3": "$doer.firstname$引导$receiver.firstname$躺到检查床上开始做体检。",
+                "checkup_examination_prep_begin_2": "$doer.firstname$在检查床边做好了开始体检的准备。",
+                "checkup_examination_prep_begin_3": "$doer.firstname$守在整理好的检查床边等着开始体检。",
+                "checkup_examination_remove_1": "$doer.firstname$停下了在检查床边进行的体检。",
+                "checkup_examination_remove_2": "$doer.firstname$中止了检查床边的体检流程。",
+                "checkup_examination_remove_3": "$doer.firstname$在检查床边停下了手头的体检。",
+                "checkup_examination_begin_4": "$doer.firstname$把昏睡中的$receiver.firstname$放到检查床上开始体检。",
+                "checkup_examination_begin_5": "$doer.firstname$将失去意识的$receiver.firstname$安置在检查床上进行体检。",
+                "checkup_examination_begin_6": "$doer.firstname$把昏迷的$receiver.firstname$摆平在检查床上开始做体检。",
+                "checkup_examination_begin_7": "$doer.firstname$在停住的时间里把$receiver.firstname$放上检查床开始体检。",
+                "checkup_examination_begin_8": "$doer.firstname$在停住的时间里将$receiver.firstname$摆在检查床上进行体检。",
+                "checkup_examination_begin_9": "$doer.firstname$在停住的时间里对检查床上的$receiver.firstname$开始做体检。"
             }
         }
     }

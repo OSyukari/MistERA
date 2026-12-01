@@ -103,8 +103,9 @@ public static class SingleUseEquipUtility
     /// semen) -> its filledItemID with the contents moved over (DiscardFilled), else usedItemID on the room floor.
     /// wornOrgan: the organ it was worn on; takenOffBySelf: the wearer took it off (not a partner).
     /// </summary>
+    /// <param name="wornOn">the body part it was worn on (DescribeWornOn), for comp.UsedItemNote</param>
     public static void ConsumeTakenOff(Character_Trainable wearer, Item_Instance item, ItemComponent_Equippable comp,
-        BodyInternal_Instance wornOrgan = null, bool takenOffBySelf = true)
+        BodyInternal_Instance wornOrgan = null, bool takenOffBySelf = true, string wornOn = "")
     {
         if (wearer == null || item == null) return;
         wearer.Inventory.Remove(item);
@@ -124,12 +125,34 @@ public static class SingleUseEquipUtility
             }
             else Debug.LogWarning($"SingleUseEquipUtility: [{contents.FilledItemID}] has no ItemComponent_Contents, contents of [{item.DisplayName}] discarded");
         }
-        else if (comp != null && !string.IsNullOrEmpty(comp.usedItemID)) used = WorldManager.Instantiate(comp.usedItemID);
+        else if (comp != null && !string.IsNullOrEmpty(comp.usedItemID))
+        {
+            used = WorldManager.Instantiate(comp.usedItemID);
+            // what it was and whose body part it was on, frozen into this instance
+            if (used != null && !string.IsNullOrEmpty(comp.UsedItemNote) && wornOn.Length > 0)
+                used.extraTooltip = LocalizeDictionary.QueryThenParse(comp.UsedItemNote)
+                    .Replace("$item$", item.DisplayName).Replace("$part$", wornOn);
+        }
 
         scr_System_CampaignManager.current.Unregister(item);
         if (used == null) return;
         if (filled) DiscardFilled(wearer, used, wornOrgan, takenOffBySelf);
         else DropOnFloor(wearer, used);
+    }
+
+    /// <summary>The wearer's body part (organ or outer part) a worn item sits on, as "Alice's breasts"; "" if not worn.</summary>
+    public static string DescribeWornOn(Character_Trainable wearer, int itemRefID, BodyInternal_Instance wornOrgan = null)
+    {
+        if (wearer?.Body == null) return "";
+        if (wornOrgan == null) wornOrgan = wearer.Body.GetInternalByEquipRef(itemRefID);
+        if (wornOrgan != null) return wornOrgan.DisplayNameFull;
+        foreach (var part in wearer.Body.Body)
+        {
+            if (!part.IsEquipped(itemRefID)) continue;
+            return LocalizeDictionary.QueryThenParse("bodyPart_Fulldisplayname")
+                .Replace("$name$", wearer.FirstName).Replace("$part$", part.DisplayName);
+        }
+        return "";
     }
 
     /// <summary>Event that lets a player wearer choose where a filled condom goes (Data/Events/OnCondomDiscard_sex.json).</summary>

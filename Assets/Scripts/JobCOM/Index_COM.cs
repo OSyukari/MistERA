@@ -146,11 +146,19 @@ public class Index_COM : I_IndexHasID, I_SerializationCallbackReceiver, I_NeedLa
             var def = defs[d];
             if (def == null || string.IsNullOrEmpty(def.idSuffix)) continue;
             if (self && !def.includeSelf) continue;
-            if (def.skipUpgrades && source.IsUpgrade) continue;
+            if (def.skipUpgrades && source.IsUpgrade && !source.generateFromUpgrade) continue;
 
             var generated = Generate(source, JsonConvert.SerializeObject(source, UtilityEX.SerializerSettings), source.GetType(), def.useOwnText, def.useOwnKojo);
             generated.ID = source.ID + def.idSuffix;
             if (!self && def.includeSelf) generated.AppendParentID(def.idSuffix);
+            if (source.IsUpgrade)
+            {
+                // a copy of an upgrade (COM.generateFromUpgrade) stands alone: no parent act to replace, only offered
+                // while valid (RequireExisting's equip-tag alternative)
+                generated.upgradeFrom = "";
+                generated.generateFromUpgrade = false;
+                generated.HideWhenInvalid = true;
+            }
             Transform(def.transform, generated);
             into.Add(generated);
         }

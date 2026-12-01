@@ -142,6 +142,10 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
             if (unitID != com.ID) snap.shared["generatorGroup"] = GroupMetadata();
             // the viewer's "dedicated kojo" toggle (Store/custom.json: flag under a personality or "*")
             if (kojoFallback != null) snap.shared["kojoFallback"] = new JObject { ["command"] = kojoFallback.ID, ["flag"] = DedicatedFlag };
+            // units nothing of their own prints from (store row `role`): shell = never executes (item folder, generator
+            // wrapper); mirror = item member without itemOverrides (its text is the group's)
+            if (unitID == com.ID && IsNonExecutableShell(com)) snap.shared["role"] = "shell";
+            else if (isMember && !HasItemOverride(com)) snap.shared["role"] = "mirror";
         }
         return snap;
     }
@@ -303,6 +307,8 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
             sb.Text("doc.command.itemMember", "group", com.generatorKey, "item", com.generatorItemID, "id", com.ID,
                 "kojo", keys.Count > 0 ? keys[keys.Count - 1] : com.ID);
         }
+        // its kojo lives on the @item group unit (Index_COM: generatorKey = ID + "@item")
+        else if (IsGeneratorWrapper) sb.Text("doc.command.generatorWrapper", "group", com.ID + "@item", "kojo", com.ID);
         var aliases = Aliases(com, false);
         if (aliases.Count > 0) sb.Text("doc.command.aliases", "ids", string.Join("、", aliases));
         // generated per furniture: the writer only needs the placeholder
@@ -795,6 +801,8 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
     /// </summary>
     void KojoOverrides(bool solo)
     {
+        // a generator wrapper never executes; its group unit lists the overrides
+        if (IsGeneratorWrapper) return;
         var found = new List<KojoOverride>();
         var ml = scr_System_Serializer.current.MasterList;
         var personalities = ml.Character_Personalities.list;

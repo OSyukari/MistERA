@@ -5,6 +5,17 @@
   "Portrait": {
     "portraitPriorityList": [
       {
+        "$type": "PortraitManager+CharaPortrait_ImageSprite, Assembly-CSharp",
+        "config_path": "BBQDSK_Geisterjager/lawrence.spriteconfig",
+        "portrait_offset_x": 3.934357,
+        "portrait_offset_y": -23.44837,
+        "portrait_offset_size": 1.25,
+        "icon_offset_x": 0,
+        "icon_offset_y": -145.8,
+        "icon_offset_size": 0.7,
+        "image_orientation": "portrait"
+      },
+      {
         "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
         "portrait_path": "doujin_geisterjager/forbidCopy/LLS.png",
         "icon_path": "doujin_geisterjager/forbidCopy/LLS.png",

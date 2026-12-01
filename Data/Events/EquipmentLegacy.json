@@ -1,0 +1,44 @@
+{
+    "Events": {
+        "list": [
+            {
+                "ID": "Equipment_LegacyUnequip",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 0,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

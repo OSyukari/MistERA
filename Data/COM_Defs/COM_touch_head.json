@@ -31,13 +31,19 @@
     "description_begin":
     {
         "Entries":[ 
+            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_head_begin_4", "com_touch_head_begin_5", "com_touch_head_begin_6"]},
+            {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_head_begin_7", "com_touch_head_begin_8", "com_touch_head_begin_9"]},
+            {"keepLooking": false, "conditions": [{"validatePackage": {"existsMaster_NonActor": true}}], "texts": ["com_touch_head_begin_10", "com_touch_head_begin_11", "com_touch_head_begin_12"]},
             {
                 "keepLooking":true,
                 "texts": ["com_touch_head_begin_1", "com_touch_head_begin_2", "com_touch_head_begin_3"]
             }
         ]
         
-    }
+    },
+    "description_ongoing": { "Entries": [ {"conditions": [], "texts": ["com_touch_head_ongoing_1", "com_touch_head_ongoing_2", "com_touch_head_ongoing_3"]} ] },
+    "description_remove": { "Entries": [ {"conditions": [], "texts": ["com_touch_head_remove_1", "com_touch_head_remove_2", "com_touch_head_remove_3"]} ] },
+    "description_after": { "Entries": [ {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_touch_head_after_1", "com_touch_head_after_2", "com_touch_head_after_3"]}, {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "doer"}}], "texts": ["com_touch_head_after_4", "com_touch_head_after_5", "com_touch_head_after_6"]} ] }
 }
     ]
     },
@@ -49,9 +55,30 @@
             {
                 "com_touch_head_displayName": "摸头",
                 "com_touch_head_displayName_1": "摸头",
-                "com_touch_head_begin_1":"$doer.firstname$伸出手，轻轻地拍了拍$receiver.firstname$的头以示鼓励。",
-                "com_touch_head_begin_2":"$doer.firstname$脸上带着微笑，亲昵地抬手揉了揉$receiver.firstname$的头发",
-                "com_touch_head_begin_3":"$doer.firstname$忍不住抬手轻轻地摸了摸$receiver.firstname$的头。"
+                "com_touch_head_begin_1":"$doer.firstname$抬手轻轻拍了拍$receiver.firstname$的头。",
+                "com_touch_head_begin_2":"$doer.firstname$伸手揉了揉$receiver.firstname$的头发。",
+                "com_touch_head_begin_3":"$doer.firstname$抬起手在$receiver.firstname$的头顶轻轻摸了摸。",
+                "com_touch_head_after_1": "$receiver.firstname$在$doer.firstname$的抚摸下浑身绷紧发抖。",
+                "com_touch_head_after_2": "$receiver.firstname$被$doer.firstname$摸着头时整个人剧烈发颤。",
+                "com_touch_head_after_3": "$receiver.firstname$在$doer.firstname$的手下整个身体都在发抖。",
+                "com_touch_head_after_4": "$doer.firstname$摸着$receiver.firstname$的头时浑身绷紧发抖。",
+                "com_touch_head_after_5": "$doer.firstname$在抚摸$receiver.firstname$的头时整个人剧烈发颤。",
+                "com_touch_head_after_6": "$doer.firstname$摸着$receiver.firstname$的头时整个身体都在发抖。",
+                "com_touch_head_begin_4": "$doer.firstname$把手伸到昏睡中的$receiver.firstname$头上轻轻拍了拍。",
+                "com_touch_head_begin_5": "$doer.firstname$抬手摸了摸昏睡中的$receiver.firstname$的头。",
+                "com_touch_head_begin_6": "$doer.firstname$伸手轻轻揉了揉昏迷的$receiver.firstname$的头发。",
+                "com_touch_head_begin_7": "$doer.firstname$在停住的时间里拍了拍$receiver.firstname$的头。",
+                "com_touch_head_begin_8": "$doer.firstname$在停住的时间里揉了揉$receiver.firstname$的头发。",
+                "com_touch_head_begin_9": "$doer.firstname$在停住的时间里把手放上了$receiver.firstname$的头顶。",
+                "com_touch_head_begin_10": "$doer.firstname$依言抬手拍了拍$receiver.firstname$的头。",
+                "com_touch_head_begin_11": "$doer.firstname$照着吩咐揉了揉$receiver.firstname$的头发。",
+                "com_touch_head_begin_12": "$doer.firstname$应下吩咐把手放上了$receiver.firstname$的头顶。",
+                "com_touch_head_remove_1": "$doer.firstname$把手从$receiver.firstname$的头上收了回来。",
+                "com_touch_head_remove_2": "$doer.firstname$停下了揉着$receiver.firstname$头发的手。",
+                "com_touch_head_remove_3": "$doer.firstname$从$receiver.firstname$的头顶收回了手。",
+                "com_touch_head_ongoing_1": "$doer.firstname$还在揉着$receiver.firstname$的头发。",
+                "com_touch_head_ongoing_2": "$doer.firstname$的手还在$receiver.firstname$的头上轻轻拍着。",
+                "com_touch_head_ongoing_3": "$doer.firstname$还在摸着$receiver.firstname$的头没有停手。"
                 
             },
             "en-us":

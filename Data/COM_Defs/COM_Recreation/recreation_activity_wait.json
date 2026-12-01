@@ -20,10 +20,10 @@
                 ],
                 "AcceptanceCheck": { "baseAcceptanceValue": 10 },
                 "DifficultyCheck":{ "baseD20Check":0 },
-                "description_begin":{ "Entries":[ { "keepLooking":true, "texts":["recreation_activity_wait_begin"] } ] },
-                "description_ongoing":{ "Entries":[ { "keepLooking":true, "texts":["recreation_activity_wait_ongoing"] } ] },
-                "description_remove":{ "Entries":[ { "keepLooking":true, "texts":["recreation_activity_wait_remove"] } ] },
-                "description_after":{ "Entries":[ { "keepLooking":true, "texts":["recreation_activity_wait_after"] } ] }
+                "description_begin":{ "Entries":[ { "keepLooking":true, "texts":["recreation_activity_wait_begin", "recreation_activity_wait_begin_1", "recreation_activity_wait_begin_2"] } ] },
+                "description_ongoing":{ "Entries":[ { "keepLooking":true, "texts":["recreation_activity_wait_ongoing", "recreation_activity_wait_ongoing_1", "recreation_activity_wait_ongoing_2"] } ] },
+                "description_remove":{ "Entries":[ { "keepLooking":true, "texts":["recreation_activity_wait_remove", "recreation_activity_wait_remove_1", "recreation_activity_wait_remove_2"] } ] },
+                "description_after":{ "Entries":[ { "keepLooking":true, "texts":["recreation_activity_wait_after", "recreation_activity_wait_after_1", "recreation_activity_wait_after_2"] } ] }
             }
         ]
     },
@@ -34,11 +34,19 @@
             "zh-cn":
             {
                 "recreation_activity_wait_displayName": "等待活动开始",
-                "recreation_activity_wait_begin": "$doer.firstname$加入活动，等待开始",
-                "recreation_activity_wait_ongoing": "$doer.firstname$正在等待活动开始",
-                "recreation_activity_wait_remove": "$doer.firstname$不再等待活动",
-                "recreation_activity_wait_after": "$doer.firstname$结束了等候",
-                "recreation_activity_join_tooltip": "参加的活动：$activity$\n$detail$"
+                "recreation_activity_wait_begin": "$doer.firstname$加入了这场活动并等着活动开始。",
+                "recreation_activity_wait_ongoing": "$doer.firstname$还在现场等着活动正式开始。",
+                "recreation_activity_wait_remove": "$doer.firstname$停下了在现场等待活动的举动。",
+                "recreation_activity_wait_after": "$doer.firstname$结束了在现场的这段等候。",
+                "recreation_activity_join_tooltip": "参加的活动：$activity$\n$detail$",
+                "recreation_activity_wait_after_1": "$doer.firstname$等到了活动开始的这一刻。",
+                "recreation_activity_wait_after_2": "$doer.firstname$在现场的等待告一段落。",
+                "recreation_activity_wait_begin_1": "$doer.firstname$在原地候着等待活动正式开始。",
+                "recreation_activity_wait_begin_2": "$doer.firstname$留在了活动现场等着活动开场。",
+                "recreation_activity_wait_remove_1": "$doer.firstname$中止了对这场活动开始的等候。",
+                "recreation_activity_wait_remove_2": "$doer.firstname$放弃了在原地继续等候活动开场。",
+                "recreation_activity_wait_ongoing_1": "$doer.firstname$仍在原地候着等待活动开场。",
+                "recreation_activity_wait_ongoing_2": "$doer.firstname$继续留在现场等待活动开始。"
             }
         }
     }

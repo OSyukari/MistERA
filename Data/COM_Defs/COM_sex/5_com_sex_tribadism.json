@@ -113,7 +113,8 @@
                 },
                 "description_remove": {
                     "Entries": [{"texts": ["com_sex_tribadism_remove", "com_sex_tribadism_remove_1", "com_sex_tribadism_remove_2"]}]
-                }
+                },
+                "description_after": { "Entries": [ {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_sex_tribadism_after_1", "com_sex_tribadism_after_2", "com_sex_tribadism_after_3"]}, {"keepLooking": true, "conditions": [{"validateChara": {"statID": "climaxed", "operand": "eq", "value": "true", "target": "doer"}}], "texts": ["com_sex_tribadism_after_4", "com_sex_tribadism_after_5", "com_sex_tribadism_after_6"]} ] }
             }
         ]
     },
@@ -139,7 +140,13 @@
                 "com_sex_tribadism_begin_8": "$doer.firstname$在停住的时间里把小穴压上$receiver.firstname$的阴唇磨开",
                 "com_sex_tribadism_begin_9": "$doer.firstname$依言把小穴压上$receiver.firstname$的小穴磨起来",
                 "com_sex_tribadism_begin_10": "$doer.firstname$照着吩咐用阴蒂顶磨$receiver.firstname$的阴蒂",
-                "com_sex_tribadism_begin_11": "$doer.firstname$应下吩咐把胯间的小穴挤进$receiver.firstname$的腿间磨上去"
+                "com_sex_tribadism_begin_11": "$doer.firstname$应下吩咐把胯间的小穴挤进$receiver.firstname$的腿间磨上去",
+                "com_sex_tribadism_after_1": "$receiver.firstname$的小穴在$doer.firstname$的小穴下猛地抽紧发抖。",
+                "com_sex_tribadism_after_2": "$receiver.firstname$的阴蒂贴着$doer.firstname$的阴蒂一阵剧烈发颤。",
+                "com_sex_tribadism_after_3": "$receiver.firstname$的阴唇在$doer.firstname$的挤压下绷紧痉挛起来。",
+                "com_sex_tribadism_after_4": "$doer.firstname$的小穴抵着$receiver.firstname$的小穴猛地抽紧发抖。",
+                "com_sex_tribadism_after_5": "$doer.firstname$的阴蒂紧压在$receiver.firstname$的阴蒂上剧烈发颤。",
+                "com_sex_tribadism_after_6": "$doer.firstname$的阴唇死死压住$receiver.firstname$的阴唇一阵痉挛。"
             },
             "en-us": {
                 "com_sex_tribadism": "Mutual external genital contact stimulates both actors' clitorises. Requires an accessible clitoris on both actors; one pair only, without penetration.",

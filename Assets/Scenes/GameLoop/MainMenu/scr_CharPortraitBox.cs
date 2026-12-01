@@ -157,7 +157,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         {
             currentHandler = null;
             currentPortrait = "";
-            spriteClickToggle = false;
+            spriteClickVariant = 0;
         }
         CheckCharaChange(id);
     }
@@ -282,14 +282,15 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         return Mathf.Approximately(p.portrait_offset_x, 0) && Mathf.Approximately(p.portrait_offset_y, 0) && Mathf.Approximately(p.portrait_offset_size, 0);
     }
 
-    /// <summary>Same layout rules as the picture slot (fitter for default offsets, else native size + offsets), on the webp slot.</summary>
+    /// <summary>Same layout rules as the picture slot (fitter for image portraits with default offsets, else native size + offsets), on the webp slot.</summary>
     protected void UpdateWebpAnchor(PortraitManager.CharaPortrait p)
     {
         // size unknown while the player reloads (eg. box re-enabled): keep the current layout, it is still valid
         if (webpPlayer.Height <= 0) return;
         var rect = WebpRect;
         var fitter = webpPlayer.fitter;
-        if (fitter != null && HasDefaultOffsets(p))
+        // like UsePictureFitter: layered sprite portraits (animated composites) always use native size + offsets
+        if (fitter != null && p is PortraitManager.CharaPortrait_Image && HasDefaultOffsets(p))
         {
             rect.localScale = Vector3.one;
             fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
@@ -343,6 +344,30 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         var player = landscape ? webpPlayer_landscape : webpPlayer;
         player.gameObject.SetActive(true);
         player.Play(path);
+        yield return ShowWebpSlot(player, landscape);
+    }
+
+    /// <summary>This box has a webp player for that slot (animated layered portraits play there).</summary>
+    public bool CanPlayAnimatedComposite(bool landscape)
+    {
+        var player = landscape ? webpPlayer_landscape : webpPlayer;
+        return player != null && (!landscape || picture_landscape_group != null);
+    }
+
+    /// <summary>
+    /// Plays a layered portrait with animated .webp layers (CharaPortrait_ImageSprite) in the portrait or landscape webp slot.
+    /// Same contract as DrawAnimatedWebp; IsShowingWebp(recipe.Key) is true on success.
+    /// </summary>
+    public IEnumerator DrawAnimatedComposite(AnimatedCompositeRecipe recipe, bool landscape)
+    {
+        var player = landscape ? webpPlayer_landscape : webpPlayer;
+        player.gameObject.SetActive(true);
+        player.PlayComposite(recipe);
+        yield return ShowWebpSlot(player, landscape);
+    }
+
+    IEnumerator ShowWebpSlot(scr_WebpPlayer player, bool landscape)
+    {
         while (player.IsBusy) yield return null;
 
         if (!player.IsShowing)
@@ -480,7 +505,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     private void CheckCharaChange(PortraitManager newPortrait, I_hasPortrait handler = null)
     {
-        if (portrait != newPortrait || handler != null) spriteClickToggle = false;
+        if (portrait != newPortrait || handler != null) spriteClickVariant = 0;
         portrait = newPortrait;
         if (portrait != null)
         {
@@ -545,8 +570,8 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     public PortraitManager.CharaPortrait currentHandler = null;
     public string currentPortrait = "";
-    /// <summary>Transient click-toggle state for CharaPortrait_ImageSprite (emits "portrait_alt"); reset on portrait/character change, never saved.</summary>
-    [System.NonSerialized] public bool spriteClickToggle = false;
+    /// <summary>Transient click variant for CharaPortrait_ImageSprite. Zero is the default portrait.</summary>
+    [System.NonSerialized] public int spriteClickVariant;
 
 
     void OnDestroy()

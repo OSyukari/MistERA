@@ -115,10 +115,32 @@ public class scr_Panel_BodyDetail : MonoBehaviour
 
         //this.mostExp.gameObject.SetActive(false);
 
-        if (instance.womb != null)
+        // items worn on this organ (piercings...): listed here, each item's tooltip and the organ's combined effects on hover
+        var descLines = new List<string>();
+        var descTooltip = new List<string>();
+        var worn = new List<Item_Instance>();
+        instance.GetWornItems(worn);
+        if (worn.Count > 0)
+        {
+            var names = new List<string>(worn.Count);
+            foreach (var item in worn)
+            {
+                names.Add(item.DisplayName);
+                descTooltip.Add($"{item.DisplayName}\n{item.Tooltip}");
+            }
+            descLines.Add(LocalizeDictionary.QueryThenParse("bodyInternal_tooltip_equipped").Replace("$items$", String.Join(", ", names)));
+            var effects = new List<string>();
+            instance.DescribeOrganStats(effects);
+            if (effects.Count > 0)
+                descTooltip.Add(LocalizeDictionary.QueryThenParse("bodyInternal_tooltip_organMods").Replace("$mods$", String.Join(", ", effects)));
+        }
+        if (instance.womb != null) descLines.Add(instance.womb.debugTooltip);
+
+        if (descLines.Count > 0)
         {
             description.gameObject.SetActive(true);
-            description.SetText(instance.womb.debugTooltip);
+            description.SetText(String.Join("\n", descLines));
+            description.SetExternalTooltip(String.Join("\n\n", descTooltip));
         }
         else
         {

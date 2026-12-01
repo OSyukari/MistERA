@@ -1,0 +1,528 @@
+{
+    "COMs": {
+        "list": [
+            {
+                "ID": "com_bodyEquipment_fit_nipple_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_nipple_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_piercing_tool",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_nipple_self",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_nipple_self",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": true,
+                        "targetSlot": "Nipples",
+                        "fittedItemIDs": [
+                            "body_equipment_nipple_ring",
+                            "body_equipment_nipple_stud"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "nipple"
+                                    ],
+                                    "requireSlots": [
+                                        "Nipples"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_nipple_self"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_nipple_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_nipple_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_piercing_tool",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_nipple_onTarget",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_nipple_onTarget",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": false,
+                        "targetSlot": "Nipples",
+                        "fittedItemIDs": [
+                            "body_equipment_nipple_ring",
+                            "body_equipment_nipple_stud"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "nipple"
+                                    ],
+                                    "requireSlots": [
+                                        "Nipples"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1,
+                                        "treatDoerAsReceiver": false
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_nipple_onTarget"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_clit_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_clit_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_piercing_tool",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_clit_self",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_clit_self",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": true,
+                        "targetSlot": "Clitoris",
+                        "fittedItemIDs": [
+                            "body_equipment_clit_ring",
+                            "body_equipment_clit_stud"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "clit"
+                                    ],
+                                    "requireSlots": [
+                                        "Clitoris"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_clit_self"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_clit_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_clit_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_piercing_tool",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_clit_onTarget",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_clit_onTarget",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": false,
+                        "targetSlot": "Clitoris",
+                        "fittedItemIDs": [
+                            "body_equipment_clit_ring",
+                            "body_equipment_clit_stud"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "clit"
+                                    ],
+                                    "requireSlots": [
+                                        "Clitoris"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1,
+                                        "treatDoerAsReceiver": false
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_clit_onTarget"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_nipcover_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_nipcover_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_bandage",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_nipcover_self",
+                        "consumeInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_nipcover_self",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": true,
+                        "targetSlot": "Nipples",
+                        "fittedItemIDs": [
+                            "body_equipment_bandage_nipple"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "nipple"
+                                    ],
+                                    "requireSlots": [
+                                        "Nipples"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_nipcover_self"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_nipcover_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_nipcover_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_bandage",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_nipcover_onTarget",
+                        "consumeInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_nipcover_onTarget",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": false,
+                        "targetSlot": "Nipples",
+                        "fittedItemIDs": [
+                            "body_equipment_bandage_nipple"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "nipple"
+                                    ],
+                                    "requireSlots": [
+                                        "Nipples"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1,
+                                        "treatDoerAsReceiver": false
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_nipcover_onTarget"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_lower_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_lower_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_bandage",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_lower_self",
+                        "consumeInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_lower_self",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": true,
+                        "targetSlot": "Clitoris",
+                        "fallbackFittedItemID": "body_equipment_bandage_lower",
+                        "fittedItemIDs": [
+                            "body_equipment_bandage_clit"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "lower"
+                                    ],
+                                    "requireSlots": [
+                                        "Lower"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_lower_self"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_lower_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_lower_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_bandage",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_lower_onTarget",
+                        "consumeInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_lower_onTarget",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": false,
+                        "targetSlot": "Clitoris",
+                        "fallbackFittedItemID": "body_equipment_bandage_lower",
+                        "fittedItemIDs": [
+                            "body_equipment_bandage_clit"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "lower"
+                                    ],
+                                    "requireSlots": [
+                                        "Lower"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1,
+                                        "treatDoerAsReceiver": false
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_lower_onTarget"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_bodyEquipment_fit_nipple_self": "安装乳头穿饰（自己）",
+                "com_bodyEquipment_fit_nipple_onTarget": "安装乳头穿饰",
+                "com_bodyEquipment_fit_clit_self": "安装阴蒂穿饰（自己）",
+                "com_bodyEquipment_fit_clit_onTarget": "安装阴蒂穿饰",
+                "com_bodyEquipment_fit_nipcover_self": "安装乳头贴（自己）",
+                "com_bodyEquipment_fit_nipcover_onTarget": "安装乳头贴",
+                "com_bodyEquipment_fit_lower_self": "安装胯部贴（自己）",
+                "com_bodyEquipment_fit_lower_onTarget": "安装胯部贴"
+            },
+            "en-us": {
+                "com_bodyEquipment_fit_nipple_self": "Fit nipple piercing (self)",
+                "com_bodyEquipment_fit_nipple_onTarget": "Fit nipple piercing",
+                "com_bodyEquipment_fit_clit_self": "Fit clitoral piercing (self)",
+                "com_bodyEquipment_fit_clit_onTarget": "Fit clitoral piercing",
+                "com_bodyEquipment_fit_nipcover_self": "Fit nipple pasty (self)",
+                "com_bodyEquipment_fit_nipcover_onTarget": "Fit nipple pasty",
+                "com_bodyEquipment_fit_lower_self": "Fit crotch pasty (self)",
+                "com_bodyEquipment_fit_lower_onTarget": "Fit crotch pasty"
+            }
+        }
+    }
+}

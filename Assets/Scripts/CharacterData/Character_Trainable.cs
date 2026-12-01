@@ -1327,14 +1327,29 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     {
         var log = new System.Text.StringBuilder($"regenBody [{RefID} {FullName}]");
 
-        // 1. equipment off, kept where it is owned. Body.UnequipItem directly: the character-level unequip skips locked /
-        // armored items and consumes single-use ones
+        // 1. Detach existing equipment for body restoration. Keep its instance and exact organ placement.
         var equipped = new List<int>();
+        var oldAttachments = new Dictionary<int, (string organID, int ordinal)>();
+        var oldAttachmentOrgans = Body.Internals;
         foreach (var id in Body.EquippedItemRefs)
         {
             if (id != -1 && !equipped.Contains(id)) equipped.Add(id);
         }
-        foreach (var id in equipped) Body.UnequipItem(id);
+        foreach (var id in equipped)
+        {
+            var organ = Body.GetInternalByEquipRef(id);
+            if (organ != null)
+            {
+                int ordinal = 0;
+                foreach (var other in oldAttachmentOrgans)
+                {
+                    if (other == organ) break;
+                    if (other.baseID == organ.baseID) ordinal++;
+                }
+                oldAttachments[id] = (organ.baseID, ordinal);
+            }
+            Body.UnequipItem(id);
+        }
 
         // 2. + 3. old organs: contents discarded (cum, ingested items, foetus items)
         var oldOrganNames = new List<string>();
@@ -1393,7 +1408,20 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         {
             var item = Body.ResolveEquip(id);
             if (item == null) continue;
-            if (!EquipItem(id)) notEquipped.Add($"{id} {item.DisplayName}");
+            BodyInternal_Instance target = null;
+            bool hadOrgan = oldAttachments.TryGetValue(id, out var attachment);
+            if (hadOrgan)
+            {
+                int ordinal = attachment.ordinal;
+                foreach (var organ in Body.Internals)
+                {
+                    if (organ.baseID != attachment.organID || ordinal-- != 0) continue;
+                    target = organ;
+                    break;
+                }
+            }
+            if ((target == null && hadOrgan) || !CommitEquipItem(id, target: target))
+                notEquipped.Add($"{id} {item.DisplayName}");
         }
 
         // 8. refresh
@@ -3056,6 +3084,27 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// (negative ids) come from the wardrobe.
     /// </summary>
     public bool EquipItem(int itemRefID, bool forceEquip = false)
+        => RequestEquipItem(itemRefID, forceEquip);
+
+    internal bool RequestEquipItem(int itemRefID, bool forceEquip, bool preserveProtected = false,
+        BodyInternal_Instance target = null, Func<bool> stillWanted = null, Action<bool> finished = null)
+    {
+        var item = Body.ResolveEquip(itemRefID);
+        var comp = item?.Comp_Equippable;
+        if (comp == null) return false;
+        if (string.IsNullOrEmpty(comp.EquipEventID))
+            return (stillWanted == null || stillWanted()) && CommitEquipItem(itemRefID, forceEquip, preserveProtected, target);
+        if (Body.IsEquipped(itemRefID) || EquipmentEventUtility.IsCoolingDown(this, comp.EquipEventID)) return false;
+        return EquipmentEventUtility.Request(this, comp.EquipEventID, true, item.DisplayName,
+            () => Body.ResolveEquip(itemRefID) == item && (itemRefID < 0 || Inventory.Contains(item))
+                && !Body.IsEquipped(itemRefID) && (stillWanted == null || stillWanted())
+                && (target == null || Body.Internals.Contains(target)),
+            () => CommitEquipItem(itemRefID, forceEquip, preserveProtected: true, target: target), finished,
+            itemRefID: itemRefID);
+    }
+
+    internal bool CommitEquipItem(int itemRefID, bool forceEquip = false, bool preserveProtected = false,
+        BodyInternal_Instance target = null)
     {
         Item_Instance item = Body.ResolveEquip(itemRefID);
 
@@ -3065,7 +3114,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             if (comp != null)
             {
                 //Stats.RefreshAllStats(true);
-                if ( Body.EquipItem(itemRefID, comp.equipCount, forceEquip))
+                if (Body.EquipItem(itemRefID, comp.equipCount, forceEquip, preserveProtected, target))
                 {
                     NotePutOn(itemRefID);
                     Skills.RefreshAvailableSkillChecks();
@@ -4026,19 +4075,44 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// <param name="takenOffBySelf">singleUse items: the wearer takes it off (not someone else) - a player wearer may then
     /// choose where a filled condom goes (SingleUseEquipUtility.ConsumeTakenOff)</param>
     public void UnequipItem(int itemRefID, int RevealingFilter = -1, bool unequipArmor = false, bool unequipLocked = false, bool takenOffBySelf = true)
+        => RequestUnequipItem(itemRefID, RevealingFilter, unequipArmor, takenOffBySelf);
+
+    internal bool RequestUnequipItem(int itemRefID, int revealingFilter = -1, bool unequipArmor = false,
+        bool takenOffBySelf = true, Func<bool> stillWanted = null, Action<bool> finished = null,
+        Character_Trainable initiator = null)
+    {
+        var item = Body.ResolveEquip(itemRefID);
+        var comp = item?.Comp_Equippable;
+        if (comp == null || string.IsNullOrEmpty(comp.UnequipEventID))
+            return (stillWanted == null || stillWanted())
+                && CommitUnequipItem(itemRefID, revealingFilter, unequipArmor, takenOffBySelf);
+        if (!CanUnequip(comp, revealingFilter, unequipArmor)
+            || !Body.IsEquipped(itemRefID) || EquipmentEventUtility.IsCoolingDown(this, comp.UnequipEventID)) return false;
+        return EquipmentEventUtility.Request(this, comp.UnequipEventID, false, item.DisplayName,
+            () => Body.ResolveEquip(itemRefID) == item && Body.IsEquipped(itemRefID)
+                && (stillWanted == null || stillWanted()),
+            () => CommitUnequipItem(itemRefID, revealingFilter, unequipArmor, takenOffBySelf), finished, initiator,
+            itemRefID,
+            // an owned item (not an outfit piece) can also be discarded from the wardrobe by the event
+            itemRefID >= 0 && Inventory.Contains(item) ? () => EquipmentEventUtility.DiscardToFloor(this, item) : (Action)null);
+    }
+
+    bool CommitUnequipItem(int itemRefID, int RevealingFilter, bool unequipArmor, bool takenOffBySelf)
     {
         var instance = Body.ResolveEquip(itemRefID);
         var comp = instance?.Comp_Equippable;
         if (comp == null)
         {
             // dangling slot (item destroyed elsewhere): just clear it
-            Body.UnequipItem(itemRefID);
-            return;
+            return Body.UnequipItem(itemRefID);
         }
-        if (CanUnequip(comp, RevealingFilter, unequipArmor, unequipLocked))
+        if (CanUnequip(comp, RevealingFilter, unequipArmor))
         {
             // the organ it was worn on, read before it comes off (a filled condom's discard options)
             var wornOrgan = comp.singleUse ? Body.GetInternalByEquipRef(itemRefID) : null;
+            // where it was worn, for the used item's note - read before it comes off
+            string wornOn = comp.singleUse && !string.IsNullOrEmpty(comp.UsedItemNote)
+                ? SingleUseEquipUtility.DescribeWornOn(this, itemRefID, wornOrgan) : "";
             // the item stays where it is owned (inventory / wardrobe); Redress puts it back on
             if (Body.UnequipItem(itemRefID))
             {
@@ -4047,16 +4121,18 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 Skills.RefreshAvailableSkillChecks();
                 this.PortraitManager.ClearHandlerCache();
                 // one-time use (condom): used up when it comes off - destroyed, its used variant left on the floor
-                if (comp.singleUse) SingleUseEquipUtility.ConsumeTakenOff(this, instance, comp, wornOrgan, takenOffBySelf);
+                if (comp.singleUse && itemRefID >= 0) SingleUseEquipUtility.ConsumeTakenOff(this, instance, comp, wornOrgan, takenOffBySelf, wornOn);
+                return true;
             }
         }
+        return false;
     }
 
     internal static bool CanUnequip(ItemComponent_Equippable comp, int revealingFilter = -1,
-        bool unequipArmor = false, bool unequipLocked = false)
+        bool unequipArmor = false)
     {
         return comp != null && ((int)comp.revealing >= revealingFilter || comp.equipLayer == BodyEquipLayer.Outer)
-            && (comp.revealing < Revealing.Armored || unequipArmor) && (!comp.lockable || unequipLocked);
+            && (comp.revealing < Revealing.Armored || unequipArmor);
     }
 
 
@@ -4065,14 +4141,15 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// will undress any item.revealing >= revealingfilter
     /// </summary>
     /// <param name="layer"></param>
-    public void Undress(BodyEquipLayer layer = BodyEquipLayer.None, Revealing RevealingFilter = Revealing.Erotic, bool unequipArmor = false, bool unequipLocked = false, List<string> keepTags = null)
+    public void Undress(BodyEquipLayer layer = BodyEquipLayer.None, Revealing RevealingFilter = Revealing.Erotic,
+        bool unequipArmor = false, bool unequipLocked = false, List<string> keepTags = null, bool skipWardrobeEventPieces = false)
     {
         if (layer == BodyEquipLayer.None)
         {
             //Undress(BodyEquipLayer.Shell, RevealingFilter, unequipArmor, unequipLocked);
-            Undress(BodyEquipLayer.Outer, RevealingFilter, unequipArmor, unequipLocked, keepTags);
-            Undress(BodyEquipLayer.Inner, RevealingFilter, unequipArmor, unequipLocked, keepTags);
-            Undress(BodyEquipLayer.Skin, RevealingFilter, unequipArmor, unequipLocked, keepTags);
+            Undress(BodyEquipLayer.Outer, RevealingFilter, unequipArmor, unequipLocked, keepTags, skipWardrobeEventPieces);
+            Undress(BodyEquipLayer.Inner, RevealingFilter, unequipArmor, unequipLocked, keepTags, skipWardrobeEventPieces);
+            Undress(BodyEquipLayer.Skin, RevealingFilter, unequipArmor, unequipLocked, keepTags, skipWardrobeEventPieces);
         }
         else
         {
@@ -4082,6 +4159,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 {
                     if (instance.TryGetEquip(out var item, layer, slot))
                     {
+                        if (skipWardrobeEventPieces && Wardrobe?.ManagesEquipmentEvent(item.RefID) == true) continue;
                         if (keepTags != null && keepTags.Count > 0 && item.Tags != null)
                         {
                             bool keep = false;
@@ -4314,6 +4392,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     {
         var comp = item?.Comp_Equippable;
         if (comp == null || (layer != BodyEquipLayer.None && comp.equipLayer != layer)) return false;
+        if (isOutfitPiece && projectedOutfit == null && Wardrobe?.ManagesEquipmentEvent(item.RefID) == true) return false;
         if (projectedOutfit != null) return !projectedOutfit.Overrides(comp.equipLayer);
         if (!isOutfitPiece && Wardrobe != null && Wardrobe.OverridesLayer(comp.equipLayer)) return false;
         // a resting party puts some layers away until the rest is over (OutfitSet.restKeepLayers)
@@ -4360,19 +4439,14 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     public void Reequip(Item_Instance item, BodyEquipLayer layerFilter = BodyEquipLayer.None, bool preserveProtected = false)
     {
         if (item == null) return;
+        if (Wardrobe?.ManagesEquipmentEvent(item.RefID) == true) return;
         bool owned = Inventory.Contains(item) || (Wardrobe != null && Wardrobe.IsActivePiece(item.RefID));
         if (!owned) return;
 
         ItemComponent_Equippable comp = item.Comp_Equippable;
         if (comp != null && (layerFilter == BodyEquipLayer.None || comp.equipLayer == layerFilter))
         {
-            if (Body.EquipItem(item.RefID, comp.equipCount, true, preserveProtected))
-            {
-                NotePutOn(item.RefID);
-                Skills.RefreshAvailableSkillChecks();
-                if (comp.statModifiers.Count > 0) this.Stats.RefreshAllStats(true);
-                this.PortraitManager.ClearHandlerCache();
-            }
+            RequestEquipItem(item.RefID, true, preserveProtected);
         }
     }
 

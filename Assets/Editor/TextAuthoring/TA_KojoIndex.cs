@@ -127,18 +127,19 @@ public class TA_KojoIndex : TA_DocBuilderBase
                 var shared = Read(Path.Combine(dir, unit + ".json"));
                 var pids = TA_Store.Personalities((JObject)p.Value);
                 var unitCases = new JArray();
+                var caseKeys = new HashSet<string>();
                 if (shared?["cases"] is JArray cases)
                     for (int i = 0; i < cases.Count; i++)
                     {
                         if (!(cases[i] is JObject c) || (string)c["layer"] != "kojo") continue;
                         var key = (string)c["key"];
-                        if (!string.IsNullOrEmpty(key)) keys.Add(key);
+                        if (!string.IsNullOrEmpty(key)) { keys.Add(key); caseKeys.Add(key); }
                         if (c["branchIn"] is JObject bi) foreach (var b in bi.Properties()) if (b.Value.Type == JTokenType.String) keys.Add((string)b.Value);
                         // what the Kojo tab's case search shows and counts (kojoCaseRows)
                         unitCases.Add(new JObject
                         {
                             ["id"] = c["id"], ["phase"] = c["phase"], ["label"] = c["label"], ["text"] = c["text"], ["key"] = c["key"],
-                            ["needs"] = c["needs"], ["required"] = c["required"], ["cov"] = c["cov"]
+                            ["needs"] = c["needs"], ["required"] = c["required"], ["cov"] = c["cov"], ["requiredFor"] = c["requiredFor"]
                         });
                     }
                 if (unitCases.Count > 0) kojoCases.Add(new JObject { ["unit"] = unit, ["pids"] = new JArray(pids.ToArray()), ["cases"] = unitCases });
@@ -151,6 +152,15 @@ public class TA_KojoIndex : TA_DocBuilderBase
                         CountPeople(people, unit, cov["noBranch"] as JArray, 0);
                         CountPeople(people, unit, cov["inherited"] as JArray, 1);
                         CountPeople(people, unit, cov["own"] as JArray, 2);
+                        CountPeople(people, unit, cov["stub"] as JArray, 3);
+                        // gaps at positions without a case (the unit's cases count the rest; TA_Store.KojoFlag)
+                        var opKey = (string)op["key"];
+                        if (opKey != null && caseKeys.Count > 0 && !caseKeys.Contains(opKey))
+                        {
+                            CountPeople(people, unit, cov["missing"] as JArray, 4);
+                            CountPeople(people, unit, cov["noBranch"] as JArray, 4);
+                            CountPeople(people, unit, cov["stub"] as JArray, 4);
+                        }
                     }
                 for (int k = 0; k < pids.Count; k++)
                 {
@@ -197,7 +207,10 @@ public class TA_KojoIndex : TA_DocBuilderBase
         people["_unknown"] = unknown;
     }
 
-    /// <summary>One kojo position counted for each listed personality in a unit: field 0 blank, 1 inherited, 2 own.</summary>
+    /// <summary>
+    /// One kojo position counted for each listed personality in a unit: field 0 blank, 1 inherited, 2 own, 3 stub,
+    /// 4 gap (blank or stub) at a position without a case, in a unit that has cases.
+    /// </summary>
     static void CountPeople(JObject people, string unit, JArray pids, int field)
     {
         for (int i = 0; pids != null && i < pids.Count; i++)
@@ -205,7 +218,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
             var pid = (string)pids[i];
             if (string.IsNullOrEmpty(pid)) continue;
             if (!(people[pid] is JObject units)) { units = new JObject(); people[pid] = units; }
-            if (!(units[unit] is JArray c)) { c = new JArray(0, 0, 0); units[unit] = c; }
+            if (!(units[unit] is JArray c)) { c = new JArray(0, 0, 0, 0, 0); units[unit] = c; }
             c[field] = (int)c[field] + 1;
         }
     }

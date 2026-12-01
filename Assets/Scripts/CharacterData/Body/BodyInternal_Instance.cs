@@ -191,9 +191,11 @@ public class BodyInternal_Instance : I_TraceHolder
                     var comp = equip == -1 ? null : Owner?.Body?.ResolveEquip(equip)?.Comp_Equippable;
                     // items worn on the organ that cover nothing (condom, piercings) are not undressed - like other
                     // non-covering clothing; a condom comes off through its own command
-                    if (comp != null && comp.revealing >= revealingScoreFilter && comp.coverSlot.Count > 0)
+                    if (comp != null && comp.revealing >= revealingScoreFilter
+                        && (comp.coverSlot.Count > 0 || comp.CoversNipple))
                     {
-                        UnequipItem(equip);
+                        if (string.IsNullOrEmpty(comp.UnequipEventID)) UnequipItem(equip);
+                        else Owner.UnequipItem(equip, (int)revealingScoreFilter);
                     }
                 }
             }
@@ -714,6 +716,13 @@ public class BodyInternal_Instance : I_TraceHolder
         this.ownerRefID = c.Owner.RefID;
 
         this.Parent = c;
+        // Test saves from before nipple pasties shared the piercing slot.
+        if (contentsIndex != null && contentsIndex.TryGetValue("Skin||NippleCover", out int oldPasty))
+        {
+            contentsIndex.Remove("Skin||NippleCover");
+            if (oldPasty != -1 && GetSkinEquipment("Skin||Nipples") == -1)
+                contentsIndex["Skin||Nipples"] = oldPasty;
+        }
         if (HasTraces) TraceUtility.FixSlots(this);
         // save migration: a replaced command ID would drop the unaware-experience text
         COM_LegacyIDs.Migrate(ref unawareComID);
@@ -1901,7 +1910,14 @@ public class BodyInternal_Instance : I_TraceHolder
     {
         if (Parent == null) return 0;
         var slots = Base.coverSlots != null && Base.coverSlots.Count > 0 ? Base.coverSlots : Parent.availableSlots;
-        return Parent.GetRevealingScore(layer, slots);
+        int score = Parent.GetRevealingScore(layer, slots);
+        if (layer == BodyEquipLayer.None && contentsIndex != null
+            && contentsIndex.TryGetValue("Skin||Nipples", out int coverID) && coverID != -1)
+        {
+            var cover = Owner.Body.ResolveEquip(coverID)?.Comp_Equippable;
+            if (cover?.CoversNipple == true) score += (int)cover.revealing;
+        }
+        return score;
     }
 
     /// <param name="movedTags">if given, the item tags of every item the target actually took are added to it (no duplicates)</param>
@@ -1945,6 +1961,127 @@ public class BodyInternal_Instance : I_TraceHolder
     //List<Item_Instance> equippedItems;
     [JsonProperty] Dictionary<string, int> contentsIndex = new Dictionary<string, int>();
 
+    internal bool IsEquipped(int id) => id != -1 && contentsIndex != null && contentsIndex.ContainsValue(id);
+
+    // ---- organ-scoped stats (ItemComponentTemplate_Equippable.organ_stat_modifiers) ---- //
+
+    /// <summary>Scales the pleasure of every stimulation of this organ (EvaluationPackage.Stimulate).</summary>
+    internal const string OrganStat_Pleasure = "organ_pleasure";
+    /// <summary>Scales the pain of every stimulation of this organ (EvaluationPackage.Stimulate).</summary>
+    internal const string OrganStat_Pain = "organ_pain";
+
+    struct OrganStatEntry
+    {
+        public bool hasSetMult;
+        public double setMult, addMult, addBase;
+    }
+
+    /// <summary>Built from the items worn on this organ, never saved; rebuilt when a slot changes or after load.</summary>
+    [JsonIgnore] Dictionary<string, OrganStatEntry> _organStats;
+    [JsonIgnore] bool _organStatsDirty = true;
+
+    void RebuildOrganStats()
+    {
+        _organStatsDirty = false;
+        _organStats?.Clear();
+        if (contentsIndex == null || Owner?.Body == null) return;
+        List<int> seen = null;
+        foreach (var pair in contentsIndex)
+        {
+            if (pair.Value == -1) continue;
+            var mods = Owner.Body.ResolveEquip(pair.Value)?.Comp_Equippable?.OrganStatModifiers;
+            if (mods == null || mods.Count == 0) continue;
+            // an item in two slots of this organ counts once
+            seen ??= new List<int>();
+            if (seen.Contains(pair.Value)) continue;
+            seen.Add(pair.Value);
+            foreach (var mod in mods)
+            {
+                if (mod == null || string.IsNullOrEmpty(mod.statID)) continue;
+                if (mod.valueType != Stat_Modifier_Type.number)
+                {
+                    Debug.LogError($"organ_stat_modifiers [{mod.statID}] on item {pair.Value}: only number values are supported");
+                    continue;
+                }
+                _organStats ??= new Dictionary<string, OrganStatEntry>();
+                _organStats.TryGetValue(mod.statID, out var entry);
+                switch (mod.type)
+                {
+                    case Stat_Modifier.StatMod_Type.addMult: entry.addMult += mod.ValueFloat; break;
+                    case Stat_Modifier.StatMod_Type.addBase: entry.addBase += mod.ValueFloat; break;
+                    case Stat_Modifier.StatMod_Type.setMult: entry.hasSetMult = true; entry.setMult = mod.ValueFloat; break;
+                    default:
+                        Debug.LogError($"organ_stat_modifiers [{mod.statID}]: type {mod.type} not supported (addMult / setMult / addBase)");
+                        continue;
+                }
+                _organStats[mod.statID] = entry;
+            }
+        }
+    }
+
+    /// <summary>value with this organ's scoped modifiers of statID: value * (setMult or 1, + addMult) + addBase - no allocation.</summary>
+    internal double OrganStat(string statID, double value)
+    {
+        if (_organStatsDirty) RebuildOrganStats();
+        if (_organStats == null || !_organStats.TryGetValue(statID, out var entry)) return value;
+        return value * ((entry.hasSetMult ? entry.setMult : 1.0) + entry.addMult) + entry.addBase;
+    }
+
+    /// <summary>The items worn on this organ, each once (UI).</summary>
+    internal void GetWornItems(List<Item_Instance> into)
+    {
+        if (contentsIndex == null || Owner?.Body == null) return;
+        foreach (var pair in contentsIndex)
+        {
+            if (pair.Value == -1) continue;
+            var item = Owner.Body.ResolveEquip(pair.Value);
+            if (item != null && !into.Contains(item)) into.Add(item);
+        }
+    }
+
+    /// <summary>This organ's combined scoped modifiers as text, one per stat ("Pleasure +20%", "Pain +3") (UI).</summary>
+    internal void DescribeOrganStats(List<string> into)
+    {
+        if (_organStatsDirty) RebuildOrganStats();
+        if (_organStats == null) return;
+        foreach (var pair in _organStats)
+        {
+            var entry = pair.Value;
+            string name = LocalizeDictionary.QueryThenParse(pair.Key);
+            double mult = (entry.hasSetMult ? entry.setMult : 1.0) + entry.addMult;
+            var parts = new List<string>(2);
+            if (Math.Abs(mult - 1.0) > 0.0001) parts.Add($"{((mult - 1.0) * 100.0).ToString("+0.#;-0.#")}%");
+            if (Math.Abs(entry.addBase) > 0.0001) parts.Add(entry.addBase.ToString("+0.##;-0.##"));
+            if (parts.Count > 0) into.Add($"{name} {String.Join(" ", parts)}");
+        }
+    }
+
+    /// <summary>One stimulation of this organ: its worn items' pleasure / pain modifiers (EvaluationPackage.Stimulate).</summary>
+    internal void ApplyScopedStimulation(ref double pleasure, ref double pain)
+    {
+        pleasure = OrganStat(OrganStat_Pleasure, pleasure);
+        pain = OrganStat(OrganStat_Pain, pain);
+    }
+
+    /// <summary>An item worn on this organ has any of these equip tags (ItemComponent_Equippable.equipTags) - no allocation.</summary>
+    internal bool WearsEquipTag(List<string> tags)
+    {
+        if (tags == null || tags.Count < 1 || contentsIndex == null || Owner?.Body == null) return false;
+        foreach (var pair in contentsIndex)
+        {
+            if (pair.Value == -1) continue;
+            var comp = Owner.Body.ResolveEquip(pair.Value)?.Comp_Equippable;
+            if (comp == null) continue;
+            var equipTags = comp.equipTags;
+            for (int i = 0; i < tags.Count; i++)
+                if (equipTags.Contains(tags[i])) return true;
+        }
+        return false;
+    }
+
+    internal int GetSkinEquipment(string slotKey)
+        => contentsIndex != null && contentsIndex.TryGetValue(slotKey, out int id) ? id : -1;
+
     /// <summary>
     /// Return -1 fail, return 0 success return 1+ swapped gear
     /// </summary>
@@ -1975,9 +2112,9 @@ public class BodyInternal_Instance : I_TraceHolder
                 {
                     var returnVal = contentsIndex[Tuple];
                     if (preserveProtected && !Owner.Body.CanReplaceOutfitEquipment(returnVal)) continue;
-                    contentsIndex[Tuple] = item.RefID;
-
                     Owner.UnequipItem(returnVal);
+                    if (contentsIndex[Tuple] != -1) continue;
+                    contentsIndex[Tuple] = item.RefID;
                     // replace equipped
                     equipped = true;
                     slots.Remove(slot);
@@ -1985,6 +2122,7 @@ public class BodyInternal_Instance : I_TraceHolder
             }
             /// CODE END
         }
+        if (equipped) _organStatsDirty = true;
         return equipped;
     }
 
@@ -2065,9 +2203,14 @@ public class BodyInternal_Instance : I_TraceHolder
                 else
                 {
                     var returnVal = contentsIndex[Tuple];
-                    contentsIndex[Tuple] = item.RefID;
-
                     Owner.UnequipItem(returnVal);
+                    if (contentsIndex[Tuple] != -1)
+                    {
+                        if (equipped) unequip = true;
+                        equipped = false;
+                        continue;
+                    }
+                    contentsIndex[Tuple] = item.RefID;
                     // replace equipped
                     equipped = true;
                 }
@@ -2086,6 +2229,7 @@ public class BodyInternal_Instance : I_TraceHolder
             equipped = false;
         }
 
+        _organStatsDirty = true;
         return equipped;
     }
 
@@ -2103,12 +2247,15 @@ public class BodyInternal_Instance : I_TraceHolder
             else
             {
                 returnval = contentsIndex[Tuple];
-                contentsIndex[Tuple] = itemRefID;
-
-                Owner.UnequipItem(returnval);
+                if (returnval != itemRefID)
+                {
+                    Owner.UnequipItem(returnval);
+                    if (contentsIndex[Tuple] == -1) contentsIndex[Tuple] = itemRefID;
+                }
             }
             // organ slots feed the body's EquippedItemRefs cache
             Owner?.Body?.ClearEquipCaches();
+            _organStatsDirty = true;
         }
         return returnval;
     }
@@ -2137,6 +2284,7 @@ public class BodyInternal_Instance : I_TraceHolder
             contentsIndex[i] = -1;
         }
 
+        if (returnVal) _organStatsDirty = true;
         return returnVal;
         /// CODE END
     }

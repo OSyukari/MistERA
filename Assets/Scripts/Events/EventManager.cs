@@ -161,6 +161,17 @@ public class EventManager
         return cd.hasCooldown(ev);
     }
 
+    internal bool HasCooldownForSelf(string eventID, int selfRef)
+    {
+        if (!eventCooldowns.TryGetValue(eventID, out var cooldown)) return false;
+        for (int i = 0; i < cooldown.cooldowns.Count; i++)
+        {
+            var entry = cooldown.cooldowns[i];
+            if (entry.selfRef == selfRef && entry.cooldownTime > 0) return true;
+        }
+        return false;
+    }
+
     public void TickCooldown()
     {
         foreach(var evcd in eventCooldowns)
