@@ -680,6 +680,9 @@ public class TA_Renderer
                     "blocker", (string)f["blocker"], "comment", comment == "" ? "" : TA_Text.F("doc.suggest.commentSuffix", "comment", comment));
             case "silentEventFailure":
                 return TA_Text.F("doc.suggest.silentEventFailure", "pid", (string)f["pid"], "key", (string)f["key"], "consumer", (string)f["consumer"], "state", (string)f["state"]);
+            case "eventAPNoFallback":
+                return TA_Text.F("doc.suggest.eventAPNoFallback." + ((string)f["rule"] ?? "branchNoFallback"),
+                    "event", (string)f["event"], "entry", (string)f["entry"], "option", (string)f["option"], "com", (string)f["com"]);
             case "unreachableNarration":
                 return TA_Text.F("doc.suggest.unreachableNarration", "com", (string)f["com"], "owner", (string)f["owner"], "field", (string)f["field"],
                     "blocker", (string)f["blocker"], "count", f["count"]?.ToString() ?? "", "entries", (string)f["entries"]);
@@ -771,7 +774,8 @@ public class TA_Renderer
             case "roleShared": return "rolePerspective";
             case "unreachableKojo":
             case "unreachableNarration": return "unreachable";
-            case "silentEventFailure": return "silentEventFailure";
+            case "silentEventFailure":
+            case "eventAPNoFallback": return "silentEventFailure";
             case "lint": return "unreachable";
             case "kojoShadowed":
             case "kojoSilentParent": return "unreachable";

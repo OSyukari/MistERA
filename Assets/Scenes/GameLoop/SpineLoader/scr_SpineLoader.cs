@@ -168,6 +168,12 @@ public class scr_SpineLoader : MonoBehaviour
     SpineLoaderTiny_41 loader41 = new SpineLoaderTiny_41();
     SpineLoaderTiny_42 loader42 = new SpineLoaderTiny_42();
 
+    public void HideAllAnimators()
+    {
+        // An interrupted version switch can leave a renderer other than tiny visible.
+        HideAnimator(null);
+    }
+
     protected void HideAnimator(string version)
     {
         if (loader40.GameObject != null) loader40.GameObject.SetActive(version == "4.0");

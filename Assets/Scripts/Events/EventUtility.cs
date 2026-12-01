@@ -1650,11 +1650,17 @@ public static class EventUtility
 #endif
         bool executed = false;
         // in order: an AP option that cannot be selected (not performable, or a sure refusal under deterministic rolls)
-        // counts as invalid, so the branch falls through to the next option
+        // counts as invalid, so the branch falls through to the next option. Branch APs are hardcoded procedures, so
+        // ST/EN cost is optional (ignored in Validate, deducted when possible in ApplyCost).
         foreach (var p in block.options)
         {
-            var isvalid = CanSelectOption(owner, p);
-            var executedd = isvalid && Execute(owner, p);
+            var isvalid = CanSelectOption(owner, p, optionalStatCost: true);
+            if (!isvalid && p.RunsAP && isValid(p, owner))
+            {
+                string blockReason = PreviewBlockReason(owner, p, optionalStatCost: true);
+                LogBranchAPFailure(owner, p, blockReason);
+            }
+            var executedd = isvalid && Execute(owner, p, sendNotify: false, optionalStatCost: true);
             if (executedd)
             {
                 if (scr_System_CentralControl.current.LogPrefs.DLog_Events) Debug.Log($"Execute Branch {p.option} isvalid and executed");
@@ -2081,7 +2087,7 @@ public static class EventUtility
     /// ignored), not yet validated. Null when an actor / COM / job is missing or the receiver fails receiver_conditions
     /// (the act will not run).
     /// </summary>
-    static ActionPackage BuildPreviewPackage(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview)
+    static ActionPackage BuildPreviewPackage(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview, bool optionalStatCost = false)
     {
         if (preview == null) return null;
         var doer = ResolvePreviewActor(owner, op, preview.doer);
@@ -2101,6 +2107,7 @@ public static class EventUtility
         if (ap != null)
         {
             ap.IgnoreStatCost = !op.RunsAP || preview.ignoreStatCost;
+            ap.OptionalStatCost = optionalStatCost && !ap.IgnoreStatCost;
             ap.SkipPermissions = OptionAPPermissions(op, preview) == PermissionModeSkip;
         }
         return ap;
@@ -2132,7 +2139,21 @@ public static class EventUtility
     ///   would run below it is refused. Force-accepted acts never block.
     /// Previews whose actors / receiver_conditions rule them out (BuildPreviewPackage null) are not counted.
     /// </summary>
-    static string PreviewBlockReason(EventInstance owner, Event.EventEntry.Options op)
+    static string DoerStaminaBlockReason(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview)
+    {
+        if (preview == null || preview.minDoerStaminaPercent <= 0f) return "";
+        var doer = ResolvePreviewActor(owner, op, preview.doer);
+        if (doer?.Stats?.Stamina == null) return "";
+        float pct = doer.Stats.Stamina.ValuePercentile;
+        if (pct + 1e-4f >= preview.minDoerStaminaPercent) return "";
+        return LocalizeDictionary.QueryThenParse("ui_ap_CharaReqUtility_missingCost")
+            .Replace("$name$", doer.FirstName)
+            .Replace("$stat$", doer.Stats.Stamina.DisplayName)
+            .Replace("$requirement$", $"{Mathf.RoundToInt(preview.minDoerStaminaPercent * 100f)}%")
+            .Replace("$amount$", $"{Mathf.RoundToInt(pct * 100f)}%");
+    }
+
+    static string PreviewBlockReason(EventInstance owner, Event.EventEntry.Options op, bool optionalStatCost = false)
     {
         if (op == null) return "";
         if (op.apPreviews == null || op.apPreviews.Count == 0)
@@ -2150,15 +2171,17 @@ public static class EventUtility
             if (preview == null) continue;
             if (preview.orPrevious && previousShownValid) continue;
             previousShownValid = false;
-            var ap = BuildPreviewPackage(owner, op, preview);
+            var ap = BuildPreviewPackage(owner, op, preview, optionalStatCost);
             if (ap == null) continue;
             built++;
-            if (!ap.Validate())
+            string staminaReason = (!optionalStatCost && !ap.IgnoreStatCost) ? DoerStaminaBlockReason(owner, op, preview) : "";
+            if (!ap.Validate() || staminaReason.Length > 0)
             {
                 if (firstInvalidReasons == null)
                 {
                     firstInvalidReasons = new List<string>() { $"[{ap.DisplayName}]" };
                     foreach (var line in ap.tooltip) if (!string.IsNullOrEmpty(line)) firstInvalidReasons.Add(line);
+                    if (staminaReason.Length > 0) firstInvalidReasons.Add(staminaReason);
                 }
                 continue;
             }
@@ -2170,7 +2193,7 @@ public static class EventUtility
                 continue;
             }
 
-            int rate = PreviewCheckRate(owner, op, preview, ap);
+            int rate = PreviewCheckRate(owner, op, preview, ap, optionalStatCost);
             if (rate < 100 && rate < campaign.DeterministicThreshold)
             {
                 refused = true;
@@ -2196,9 +2219,9 @@ public static class EventUtility
     /// player's own side, which is never refused. In "request" mode, when every missing permission would be granted
     /// (PermissionService.AcceptsRequest), the act is judged with them held: re-evaluated with permissions skipped.
     /// </summary>
-    static int PreviewCheckRate(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview, ActionPackage ap)
+    static int PreviewCheckRate(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview, ActionPackage ap, bool optionalStatCost = false)
     {
-        var rated = op.RunsAP ? RateOptionAP(owner, op, preview, ap) : ap;
+        var rated = op.RunsAP ? RateOptionAP(owner, op, preview, ap, optionalStatCost) : ap;
         string permissions = OptionAPPermissions(op, preview);
         if (!op.RunsAP && permissions == PermissionModeRequest)
         {
@@ -2215,7 +2238,7 @@ public static class EventUtility
             }
             if (anyMissing && allAccepted)
             {
-                var granted = BuildPreviewPackage(owner, op, preview);
+                var granted = BuildPreviewPackage(owner, op, preview, optionalStatCost);
                 if (granted != null)
                 {
                     granted.SkipPermissions = true;
@@ -2233,11 +2256,11 @@ public static class EventUtility
         return rate;
     }
 
-    static ActionPackage RateOptionAP(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview, ActionPackage ap)
+    static ActionPackage RateOptionAP(EventInstance owner, Event.EventEntry.Options op, EventAPPreview preview, ActionPackage ap, bool optionalStatCost = false)
     {
         string permissions = OptionAPPermissions(op, preview);
         if (permissions != PermissionModeRequest && permissions != PermissionModeGrant) return ap;
-        var rated = BuildPreviewPackage(owner, op, preview);
+        var rated = BuildPreviewPackage(owner, op, preview, optionalStatCost);
         if (rated == null) return ap;
         rated.PreviewPermissionGrants = permissions == PermissionModeGrant ? PermissionGrantSource.Event : PermissionGrantSource.Request;
         return rated.Validate() ? rated : ap;
@@ -2323,12 +2346,12 @@ public static class EventUtility
         return list[0];
     }
 
-    public static bool Execute(EventInstance owner, Event.EventEntry.Options ops, bool sendNotify = false)
+    public static bool Execute(EventInstance owner, Event.EventEntry.Options ops, bool sendNotify = false, bool optionalStatCost = false)
     {
         bool success = false;
         try
         {
-            success = ExecuteOption(owner, ops, sendNotify);
+            success = ExecuteOption(owner, ops, sendNotify, optionalStatCost);
             return success;
         }
         catch
@@ -2343,12 +2366,55 @@ public static class EventUtility
         }
     }
 
-    public static bool CanSelectOption(EventInstance owner, Event.EventEntry.Options op) =>
-        isValid(op, owner) && (!op.RunsAP || PreviewBlockReason(owner, op).Length == 0);
+    public static bool CanSelectOption(EventInstance owner, Event.EventEntry.Options op, bool optionalStatCost = false) =>
+        isValid(op, owner) && (!op.RunsAP || PreviewBlockReason(owner, op, optionalStatCost).Length == 0);
 
-    static bool ExecuteOption(EventInstance owner, Event.EventEntry.Options ops, bool sendNotify)
+    static void LogBranchAPFailure(EventInstance owner, Event.EventEntry.Options op, string reason)
     {
-        if (ops.RunsAP && sendNotify && !CanSelectOption(owner, ops)) return false;
+        var preview = op?.apPreviews?.FirstOrDefault(p => p != null);
+        string comName = preview?.com ?? "<unknown>";
+        if (preview != null && !string.IsNullOrEmpty(preview.com))
+        {
+            var com = scr_System_Serializer.current?.MasterList?.COMs?.GetByID(preview.com);
+            if (com != null) comName = com.DisplayName();
+        }
+        var doer = preview != null ? ResolvePreviewActor(owner, op, preview.doer) : null;
+        var receiver = preview != null ? ResolvePreviewActor(owner, op, preview.receiver) : null;
+        string doerName = doer?.FirstName ?? (string.IsNullOrEmpty(preview?.doer) ? "<unknown>" : preview.doer);
+        bool isSolo = preview == null || string.IsNullOrEmpty(preview.receiver) || preview.receiver == "none";
+        string receiverName = receiver?.FirstName ?? preview?.receiver ?? "";
+        string actors = isSolo ? doerName : $"{doerName} -> {receiverName}";
+        string cleanReason = string.IsNullOrWhiteSpace(reason) ? "" : reason.Replace("\r", "").Replace("\n", " | ").Trim();
+        string line = string.IsNullOrEmpty(cleanReason)
+            ? $"Command {comName} ({actors}) failed to execute."
+            : $"Command {comName} ({actors}) failed to execute: {cleanReason}";
+
+        Debug.LogWarning($"[Event {owner.CurrentEventID} / {owner.CurrentEntryLabel ?? "<none>"}] {line}");
+        if (owner.EntryResultsSilentActive) return;
+
+        var desc = new DescriptionCollector(line, owner.RelevantActors);
+        desc.message_excludeRelated = line;
+        owner.message.AddMessage_After(desc, owner.Self?.CurrentRoom);
+        if (owner.silent)
+        {
+            owner.SilentSink?.Capture(owner.message);
+        }
+        else
+        {
+            owner.FlushAPExperienceBatch();
+            owner.message.FinalizeEXP(owner.RelevantActors, out var expDesc);
+            if (expDesc != null)
+            {
+                if (owner.Self?.CurrentRoom != null) owner.Self.CurrentRoom.NotifyDescCollect(expDesc, MessageCollect_Type.exp);
+                owner.message.messages_exp.Add(expDesc);
+            }
+            owner.FlushCollectLogsWithExperience(owner.message, owner.Self, owner.CurrentUISpec.Clone());
+        }
+    }
+
+    static bool ExecuteOption(EventInstance owner, Event.EventEntry.Options ops, bool sendNotify, bool optionalStatCost = false)
+    {
+        if (ops.RunsAP && sendNotify && !CanSelectOption(owner, ops, optionalStatCost)) return false;
         if (ops.boundTarget != null && !string.IsNullOrEmpty(ops.bindTargetKey))
             owner.Targets[ops.bindTargetKey] = new List<Character_Trainable>() { ops.boundTarget };
 
@@ -2381,7 +2447,8 @@ public static class EventUtility
         // The AP outcome schedules the next entry. A question or branch can be active with no next entry queued.
         if (ops.RunsAP && continue_notify && owner.Active)
         {
-            bool performed = ExecuteOptionAP(owner, ops);
+            bool performed = ExecuteOptionAP(owner, ops, optionalStatCost, out string failureReason);
+            if (!performed && optionalStatCost) LogBranchAPFailure(owner, ops, failureReason);
             var label = performed ? ops.apSuccessLabel : ops.apFailureLabel;
             if (string.IsNullOrEmpty(label)) continue_notify = false;
             else owner.LoadNext(label: label);
@@ -2403,13 +2470,15 @@ public static class EventUtility
         //scr_UpdateHandler.current.NotifyEventStatus(EventStatus.running, false, true);
     }
 
-    static bool ExecuteOptionAP(EventInstance owner, Event.EventEntry.Options option)
+    static bool ExecuteOptionAP(EventInstance owner, Event.EventEntry.Options option, bool optionalStatCost, out string failureReason)
     {
+        failureReason = "";
         if (option.apPreviews == null) return false;
         foreach (var config in option.apPreviews)
         {
-            var ap = BuildPreviewPackage(owner, option, config);
+            var ap = BuildPreviewPackage(owner, option, config, optionalStatCost);
             if (ap == null || !ap.Validate()) continue;
+            if (!optionalStatCost && !ap.IgnoreStatCost && DoerStaminaBlockReason(owner, option, config).Length > 0) continue;
             bool untilClimax = !string.IsNullOrEmpty(config.requiredClimax);
             var exec = new Event.EventEntry.Executor
             {
@@ -2421,8 +2490,12 @@ public static class EventUtility
             exec.arguments.Add(config.ignoreStatCost.ToString());
             exec.arguments.Add(config.forceAccept.ToString());
             exec.arguments.Add(OptionAPPermissions(option, config));
-            return ExecuteAPOnSingleChara(owner, exec, resolveInEvent: true, requesterRefOverride: PreviewRequesterRef(owner, option, config));
+            string captured = "";
+            bool ok = ExecuteAPOnSingleChara(owner, exec, resolveInEvent: true, requesterRefOverride: PreviewRequesterRef(owner, option, config), optionalStatCost: optionalStatCost, onFailure: r => captured = r);
+            failureReason = captured;
+            return ok;
         }
+        failureReason = "no valid preview package";
         return false;
     }
 
@@ -2648,7 +2721,7 @@ public static class EventUtility
     }
 
     /// <param name="requesterRefOverride">option APs: the requester EventAPPreview.requester resolved to (else event self / -1)</param>
-    static bool ExecuteAPOnSingleChara(EventInstance owner, Event.EventEntry.Executor exec, bool resolveInEvent = false, int? requesterRefOverride = null)
+    static bool ExecuteAPOnSingleChara(EventInstance owner, Event.EventEntry.Executor exec, bool resolveInEvent = false, int? requesterRefOverride = null, bool optionalStatCost = false, Action<string> onFailure = null)
     {
         bool untilClimax = exec.Type == Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax;
         List<Character_Trainable> doers = null, receivers = null;
@@ -2708,6 +2781,7 @@ public static class EventUtility
                 + $"source=[{owner.EntryResultsSource ?? "direct"}], executor={exec.Type}, COM={(exec.arguments != null && exec.arguments.Count > 2 ? exec.arguments[2] : "<missing>")}, "
                 + $"args=[{(exec.arguments == null ? "null" : string.Join(", ", exec.arguments))}], doers=[{Refs(doers, 0)}], receivers=[{Refs(receivers, 1)}], "
                 + $"required=[{Refs(required)}], completedActors=[{Refs(completed)}], attemptedIteration={attempted}, completedIterations={completedIterations}, injected={injected}, limit={maxIteration}, ignoreStatCost={ignoreStatCost}, forceAccept={forceAccept}, permissions={permissionMode}; reason={reason}{state}");
+            onFailure?.Invoke(reason);
             return false;
         }
 
@@ -2829,6 +2903,10 @@ public static class EventUtility
                 if (ap == null) return Fail("package null", untilClimax);
                 if (untilClimax && !(ap is ActionPackage_Sex)) return Fail($"package wrong type: {ap.GetType().Name}; expected ActionPackage_Sex", true);
                 ap.IgnoreStatCost = ignoreStatCost;
+                // Direct procedural executors (resolveInEvent == false), branch option APs (optionalStatCost == true),
+                // and follow-up iterations (iteration > 0) treat ST/EN as optional: skip Validate affordability check,
+                // still deduct whatever ST/EN is available in ApplyCost.
+                ap.OptionalStatCost = !ignoreStatCost && (!resolveInEvent || optionalStatCost || iteration > 0);
                 ap.ForceAccept = forceAccept || (resolveInEvent && iteration > 0);
                 // set before Validate: every evaluation of this package (validation, ForceExecute1, execution) skips the rules
                 ap.SkipPermissions = permissionMode == PermissionModeSkip;
@@ -2862,7 +2940,7 @@ public static class EventUtility
                         if (iteration == 0) mergeMask |= MessageCollectSections.Checks | MessageCollectSections.Before | MessageCollectSections.Kojo;
                         collector.MergeSections(roundCollector, mergeMask, clear: true);
                     }
-                    if (!injectedOk) return false;
+                    if (!injectedOk) { onFailure?.Invoke("package injection failed"); return false; }
                     // the result kojo and optional DC check of the latest accepted round are attached before the single selective flush
                     lastKojo = new List<KojoCollector>(ap.ResultKojo);
                     if ((showCheck || resolveInEvent) && !string.IsNullOrEmpty(ap.CheckResultText))
@@ -2872,7 +2950,10 @@ public static class EventUtility
                         lastCheck.tooltip = ap.CheckResultTooltip;
                     }
                     if (firstEventRound && (!ap.requestAccepted || !ap.executeSuccessful))
+                    {
+                        onFailure?.Invoke(!ap.requestAccepted ? "request refused" : "execution failed");
                         return false;
+                    }
 
                     // An internal check may already have granted the climax. Compare occurrences, not the
                     // return value of a second check (which also reports lingering blockage as true).
@@ -2882,6 +2963,7 @@ public static class EventUtility
                 {
                     ap.SourceEvent = null;
                     ap.IgnoreStatCost = false;
+                    ap.OptionalStatCost = false;
                     ap.ForceAccept = false;
                     ap.SkipPermissions = false;
                     ap.RequestPermissions = false;

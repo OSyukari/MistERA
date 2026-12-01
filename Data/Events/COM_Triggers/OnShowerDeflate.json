@@ -3312,7 +3312,8 @@
                                     {
                                         "doer": "doer",
                                         "receiver": "picked",
-                                        "com": "com_sex_finger_P"
+                                        "com": "com_sex_finger_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "target_chara_conditions": {
@@ -3352,7 +3353,8 @@
                                     {
                                         "doer": "picked",
                                         "receiver": "doer",
-                                        "com": "com_sex_finger_P"
+                                        "com": "com_sex_finger_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "target_chara_conditions": {
@@ -3392,7 +3394,8 @@
                                     {
                                         "doer": "doer",
                                         "receiver": "picked",
-                                        "com": "com_sex_oral_P"
+                                        "com": "com_sex_oral_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "target_chara_conditions": {
@@ -3432,7 +3435,8 @@
                                     {
                                         "doer": "picked",
                                         "receiver": "doer",
-                                        "com": "com_sex_oral_P"
+                                        "com": "com_sex_oral_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "target_chara_conditions": {
@@ -3472,7 +3476,8 @@
                                     {
                                         "doer": "doer",
                                         "receiver": "picked",
-                                        "com": "com_sex_breast_oral_P"
+                                        "com": "com_sex_breast_oral_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "target_chara_conditions": {
@@ -3512,7 +3517,8 @@
                                     {
                                         "doer": "picked",
                                         "receiver": "doer",
-                                        "com": "com_sex_breast_oral_P"
+                                        "com": "com_sex_breast_oral_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "target_chara_conditions": {
@@ -3552,7 +3558,8 @@
                                     {
                                         "doer": "doer",
                                         "receiver": "picked",
-                                        "com": "com_sex_P_doggy"
+                                        "com": "com_sex_P_doggy",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "target_chara_conditions": {
@@ -3592,7 +3599,8 @@
                                     {
                                         "doer": "picked",
                                         "receiver": "doer",
-                                        "com": "com_sex_P_doggy"
+                                        "com": "com_sex_P_doggy",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "target_chara_conditions": {
@@ -3632,7 +3640,8 @@
                                     {
                                         "doer": "doer",
                                         "receiver": "picked",
-                                        "com": "com_sex_P_doggy_A"
+                                        "com": "com_sex_P_doggy_A",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "target_chara_conditions": {
@@ -3672,7 +3681,8 @@
                                     {
                                         "doer": "picked",
                                         "receiver": "doer",
-                                        "com": "com_sex_P_doggy_A"
+                                        "com": "com_sex_P_doggy_A",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "target_chara_conditions": {
@@ -3789,7 +3799,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_handjob_s2",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_handjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_handjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -3835,7 +3857,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_handjob_s3",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_handjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_handjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -3883,7 +3917,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_handjob_climax",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_handjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_handjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4066,7 +4112,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_blowjob_s2",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_blowjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_blowjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4112,7 +4170,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_blowjob_s3",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_blowjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_blowjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4160,7 +4230,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_blowjob_climax",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_blowjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_blowjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4343,7 +4425,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_paizuri_s2",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_paizuri_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_paizuri_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4389,7 +4483,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_paizuri_s3",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_paizuri_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_paizuri_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4437,7 +4543,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_paizuri_climax",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_paizuri_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_paizuri_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4620,7 +4738,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_doggy_s2",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_doggy_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_doggy_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4666,7 +4796,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_doggy_s3",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_doggy_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_doggy_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4714,7 +4856,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_doggy_climax",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_doggy_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_doggy_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4897,7 +5051,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_doggy_anal_s2",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_doggy_anal_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_doggy_anal_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4943,7 +5109,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_doggy_anal_s3",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_doggy_anal_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_doggy_anal_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -4991,7 +5169,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "sex_doggy_anal_climax",
-                                "apFailureLabel": "shower_sex_failed"
+                                "apFailureLabel": "sex_doggy_anal_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sex_doggy_anal_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -7846,7 +8036,8 @@
                                     {
                                         "doer": "doer",
                                         "receiver": "current_passive",
-                                        "com": "com_sex_finger_P"
+                                        "com": "com_sex_finger_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "apSuccessLabel": "psex_handjob_s1",
@@ -7886,7 +8077,8 @@
                                     {
                                         "doer": "current_passive",
                                         "receiver": "doer",
-                                        "com": "com_sex_finger_P"
+                                        "com": "com_sex_finger_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "apSuccessLabel": "psex_handjob_s1",
@@ -7926,7 +8118,8 @@
                                     {
                                         "doer": "doer",
                                         "receiver": "current_passive",
-                                        "com": "com_sex_oral_P"
+                                        "com": "com_sex_oral_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "apSuccessLabel": "psex_blowjob_s1",
@@ -7966,7 +8159,8 @@
                                     {
                                         "doer": "current_passive",
                                         "receiver": "doer",
-                                        "com": "com_sex_oral_P"
+                                        "com": "com_sex_oral_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "apSuccessLabel": "psex_blowjob_s1",
@@ -8006,7 +8200,8 @@
                                     {
                                         "doer": "doer",
                                         "receiver": "current_passive",
-                                        "com": "com_sex_breast_oral_P"
+                                        "com": "com_sex_breast_oral_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "apSuccessLabel": "psex_paizuri_s1",
@@ -8046,7 +8241,8 @@
                                     {
                                         "doer": "current_passive",
                                         "receiver": "doer",
-                                        "com": "com_sex_breast_oral_P"
+                                        "com": "com_sex_breast_oral_P",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "apSuccessLabel": "psex_paizuri_s1",
@@ -8086,7 +8282,8 @@
                                     {
                                         "doer": "doer",
                                         "receiver": "current_passive",
-                                        "com": "com_sex_P_doggy"
+                                        "com": "com_sex_P_doggy",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "apSuccessLabel": "psex_doggy_s1",
@@ -8126,7 +8323,8 @@
                                     {
                                         "doer": "current_passive",
                                         "receiver": "doer",
-                                        "com": "com_sex_P_doggy"
+                                        "com": "com_sex_P_doggy",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "apSuccessLabel": "psex_doggy_s1",
@@ -8166,7 +8364,8 @@
                                     {
                                         "doer": "doer",
                                         "receiver": "current_passive",
-                                        "com": "com_sex_P_doggy_A"
+                                        "com": "com_sex_P_doggy_A",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "apSuccessLabel": "psex_doggy_anal_s1",
@@ -8206,7 +8405,8 @@
                                     {
                                         "doer": "current_passive",
                                         "receiver": "doer",
-                                        "com": "com_sex_P_doggy_A"
+                                        "com": "com_sex_P_doggy_A",
+                                        "minDoerStaminaPercent": 0.5
                                     }
                                 ],
                                 "apSuccessLabel": "psex_doggy_anal_s1",
@@ -8297,7 +8497,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_handjob_s2",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_handjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_handjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -8344,7 +8556,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_handjob_s3",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_handjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_handjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -8393,7 +8617,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_handjob_climax",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_handjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_handjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -8531,7 +8767,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_blowjob_s2",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_blowjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_blowjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -8578,7 +8826,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_blowjob_s3",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_blowjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_blowjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -8627,7 +8887,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_blowjob_climax",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_blowjob_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_blowjob_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -8765,7 +9037,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_paizuri_s2",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_paizuri_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_paizuri_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -8812,7 +9096,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_paizuri_s3",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_paizuri_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_paizuri_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -8861,7 +9157,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_paizuri_climax",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_paizuri_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_paizuri_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -8999,7 +9307,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_doggy_s2",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_doggy_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_doggy_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -9046,7 +9366,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_doggy_s3",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_doggy_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_doggy_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -9095,7 +9427,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_doggy_climax",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_doggy_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_doggy_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -9233,7 +9577,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_doggy_anal_s2",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_doggy_anal_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_doggy_anal_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -9280,7 +9636,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_doggy_anal_s3",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_doggy_anal_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_doggy_anal_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -9329,7 +9697,19 @@
                                     }
                                 ],
                                 "apSuccessLabel": "psex_doggy_anal_climax",
-                                "apFailureLabel": "passive_sex_failed"
+                                "apFailureLabel": "psex_doggy_anal_after"
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "psex_doggy_anal_after"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },

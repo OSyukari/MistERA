@@ -270,6 +270,8 @@ public class EventAPPreview
     public bool forceAccept = false;
     /// <summary>Executable options use ordinary AP costs unless this override is set.</summary>
     public bool ignoreStatCost = false;
+    /// <summary>Optional minimum doer stamina fraction (0..1, e.g. 0.5 = 50%). Checked when validating/selecting this option AP.</summary>
+    public float minDoerStaminaPercent = 0f;
     public int repeat = 1;
     public string requiredClimax = "";
     /// <summary>"grant" grants missing permissions, "skip" elides the checks and "request" asks normally.

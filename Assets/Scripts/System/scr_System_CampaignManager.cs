@@ -3571,7 +3571,7 @@ public class scr_System_CampaignManager : MonoBehaviour
             i.promptTags = p.promptTags;
             i.promptTags_overrideBase = p.promptTags_baseOverride;
             i.promptTags_slots = p.promptTags_slots;
-            if (i.Comp_Equippable != null) c.EquipItem(i.RefID, false);
+            if (p.equipOnSpawn && i.Comp_Equippable != null) c.EquipItem(i.RefID, false);
             c.Inventory.AddItem(i);
         }
         foreach (presetInventory p in c.Template.overrideInventory)
@@ -3582,7 +3582,7 @@ public class scr_System_CampaignManager : MonoBehaviour
             i.promptTags = p.promptTags;
             i.promptTags_overrideBase = p.promptTags_baseOverride;
             i.promptTags_slots = p.promptTags_slots;
-            if (i.Comp_Equippable != null) c.EquipItem(i.RefID, false);
+            if (p.equipOnSpawn && i.Comp_Equippable != null) c.EquipItem(i.RefID, false);
             c.Inventory.AddItem(i);
         }
 

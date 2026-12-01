@@ -265,6 +265,8 @@ public class PortraitManager
         _cache_NeutralPortrait = null;
         _cache_CombatPortrait = null;
         _cache_ActivityPortrait = null;
+        _cache_CombatIcon = null;
+        _cache_ActivityIcon = null;
     }
 
     /// <summary>
@@ -332,7 +334,6 @@ public class PortraitManager
         {
             case CharaPortrait_Image i: return i.icon_path;
             case CharaPortrait_Spine s: return s.icon_path;
-            case CharaPortrait_LandscapeImage l: return l.icon_path;
             case CharaPortrait_ImageSprite sp: return sp.icon_path;
             default: return "";
         }
@@ -482,9 +483,10 @@ public class PortraitManager
 
     }
 
-    IEnumerator DrawHandlerIcon(CharaPortrait handler, scr_CharIconBox box, string path)
+    static bool IsLandscapeOnly(CharaPortrait handler)
     {
-        yield return (handler.isGenerated ? NeutralHandler ?? handler : handler).DrawIcon(box, path);
+        return (handler is CharaPortrait_Image image && image.image_orientation == ImageOrientation.landscape)
+            || (handler is CharaPortrait_ImageSprite sprite && sprite.image_orientation == ImageOrientation.landscape);
     }
 
     public void Prepend(CharaPortrait cm)
@@ -516,7 +518,8 @@ public class PortraitManager
     }
 
     /// <param name="anyBox">PeekHandler: no box filter, images of any orientation count</param>
-    protected void GetValidPortraitInner(List<string> keywords, List<string> keywords_target, out CharaPortrait handler, out string portrait, out string icon, scr_CharPortraitBox box = null, bool anyBox = false)
+    /// <param name="forIcon">Exclude landscape-only handlers and return the handler that actually draws the icon.</param>
+    protected void GetValidPortraitInner(List<string> keywords, List<string> keywords_target, out CharaPortrait handler, out string portrait, out string icon, scr_CharPortraitBox box = null, bool anyBox = false, bool forIcon = false)
     {
         keywords = GlobalPortraitTemplate.WithStateKeys(keywords);
         handler = null;
@@ -533,6 +536,7 @@ public class PortraitManager
             {
                 if (stoppedSet != null && i.globalSet == stoppedSet) continue;
                 if (!i.isValid()) continue;
+                if (forIcon && IsLandscapeOnly(i)) continue;
                 if (!anyBox && !i.isValidForBox(box)) continue;
                 if ((keywords == null || keywords.Count < 1) && i.RequireSelfContextKeys.Count > 0) continue;
                 if ((keywords_target == null || keywords_target.Count < 1) && i.RequireTargetContextKeys.Count > 0) continue;
@@ -567,22 +571,33 @@ public class PortraitManager
                     if (stopped && i.globalSet != null) { stoppedSet = i.globalSet; continue; }
                 }
                 else portrait = i.PortraitPath(keywords, box);
-                icon = i.isGenerated ? IconPathOf(NeutralHandler) : i.IconPath(keywords);
-                if (string.IsNullOrEmpty(icon)) icon = portrait;
+                var iconSource = i.isGenerated ? NeutralHandler : i;
+                // Generated handlers borrow their icon from the original handler. If that handler is
+                // landscape-only, continue the normal priority search for a usable icon instead.
+                if (forIcon && IsLandscapeOnly(iconSource)) continue;
+                icon = i.isGenerated ? IconPathOf(iconSource) : i.IconPath(keywords);
+                if (string.IsNullOrEmpty(icon))
+                {
+                    icon = portrait;
+                    if (forIcon && i.isGenerated) iconSource = i;
+                }
 
                 if (portrait == "" || icon == "") continue;
 
-                handler = i;
+                handler = forIcon ? iconSource : i;
                 break;
             }
             if (handler == null)
             {   // fallback: the last valid original handler (generated handlers are never the fallback)
                 for (int n = portraitPriorityList.Count - 1; n >= 0; n--)
                 {
-                    if (portraitPriorityList[n] == null || !portraitPriorityList[n].isValid()) continue;
-                    handler = portraitPriorityList[n];
-                    portrait = handler.PortraitPath(keywords, box);
-                    icon = handler.IconPath(keywords) != "" ? handler.IconPath(keywords) : portrait;
+                    var candidate = portraitPriorityList[n];
+                    if (candidate == null || !candidate.isValid() || (forIcon && IsLandscapeOnly(candidate))) continue;
+                    portrait = candidate.PortraitPath(keywords, box);
+                    icon = candidate.IconPath(keywords);
+                    if (string.IsNullOrEmpty(icon)) icon = portrait;
+                    if (forIcon && string.IsNullOrEmpty(icon)) continue;
+                    handler = candidate;
                     break;
                 }
             }
@@ -620,6 +635,8 @@ public class PortraitManager
         _cache_NeutralPortrait = null;
         _cache_CombatPortrait = null;
         _cache_ActivityPortrait = null;
+        _cache_CombatIcon = null;
+        _cache_ActivityIcon = null;
         //tags_active.Clear();
         if (scr_System_CentralControl.current.LogPrefs.DLog_Portraits && Owner != null && Owner.CurrentRoom == scr_System_CampaignManager.current.CurrentRoom) Debug.Log($"ClearHandlerCache on {Owner.FirstName}");
     }
@@ -732,13 +749,14 @@ public class PortraitManager
 
     [JsonIgnore] public CharaPortrait _cache_CombatPortrait = null;
     protected string _cache_CombatPortrait_path = "";
-    protected string _cache_CombatPortrait_icon = "";
+    CharaPortrait _cache_CombatIcon;
+    string _cache_CombatIcon_path = "";
     public void DrawCombatPortrait(I_StatsManager stats, scr_CharPortraitBox box, bool forceRefresh = false)
     {
         RefreshGeneratedAssetVersion();
         if (_cache_CombatPortrait == null || forceRefresh)
         {
-            GetValidPortrait(new List<string>() { "combat" }, null, out _cache_CombatPortrait, out _cache_CombatPortrait_path, out _cache_CombatPortrait_icon, box);
+            GetValidPortrait(new List<string>() { "combat" }, null, out _cache_CombatPortrait, out _cache_CombatPortrait_path, out _, box);
             tags_combat = new List<string>() { "combat" };
         }
         if (box.currentHandler != _cache_CombatPortrait || box.currentPortrait != _cache_CombatPortrait_path)
@@ -757,26 +775,32 @@ public class PortraitManager
     public void DrawCombatIcon(I_StatsManager stats, scr_CharIconBox box, bool forceRefresh = false)
     {
         RefreshGeneratedAssetVersion();
-        if (_cache_CombatPortrait == null || forceRefresh)
+        if (_cache_CombatIcon == null || forceRefresh)
         {
-            GetValidPortrait(new List<string>() { "combat" }, null, out _cache_CombatPortrait, out _cache_CombatPortrait_path, out _cache_CombatPortrait_icon);
             tags_combat = new List<string>() { "combat" };
+            GetValidPortraitInner(tags_combat, null, out _cache_CombatIcon, out _, out _cache_CombatIcon_path, forIcon: true);
         }
-        if (box.currentHandler != _cache_CombatPortrait || box.currentIcon != _cache_CombatPortrait_icon)
+        DrawCachedIcon(box, _cache_CombatIcon, _cache_CombatIcon_path);
+    }
+
+    void DrawCachedIcon(scr_CharIconBox box, CharaPortrait handler, string path)
+    {
+        if (box.currentHandler != handler || box.currentIcon != path)
         {
-            box.currentHandler = _cache_CombatPortrait;
-            box.currentIcon = _cache_CombatPortrait_icon;
-            box.Draw(DrawHandlerIcon(_cache_CombatPortrait, box, _cache_CombatPortrait_icon));
+            box.currentHandler = handler;
+            box.currentIcon = path;
+            box.Draw(handler.DrawIcon(box, path));
         }
-        else if (_cache_CombatPortrait_icon != "" && !scr_System_CentralControl.current.GetSprite(_cache_CombatPortrait_icon, out _))
+        else if (path != "" && !scr_System_CentralControl.current.GetSprite(path, out _))
         {
             // same icon as before, but its cached sprite lapsed while still on screen - reload it
-            box.Draw(DrawHandlerIcon(_cache_CombatPortrait, box, _cache_CombatPortrait_icon));
+            box.Draw(handler.DrawIcon(box, path));
         }
     }
     protected CharaPortrait _cache_ActivityPortrait = null;
     protected string _cache_ActivityPortrait_path = "";
-    protected string _cache_ActivityPortrait_icon = "";
+    CharaPortrait _cache_ActivityIcon;
+    string _cache_ActivityIcon_path = "";
     /// <summary>
     /// Draws the "current activity" portrait shown in the CurrentTarget box. Tag source depends on the call path:
     /// <br/>- handler != null (a dialogue/message line just fired, eg. from Log_TrySetChara): forces a refresh and adopts
@@ -788,8 +812,8 @@ public class PortraitManager
     /// <br/>- handler == null and tags_active is empty (nothing cached yet, eg. first draw or cache was cleared):
     ///   collect fresh from Owner's currently active job/interaction - self tags via GetOwnerActionTagsByPriority,
     ///   partner tags via GetOwnerActionTargetTagsByPriority.
-    /// <br/>Note: tags_active/tags_active_target and the _cache_ActivityPortrait* fields are shared with drawActivityIcon
-    /// (same Owner, same "current activity"), so either code path can populate or invalidate them for the other.
+    /// <br/>An activity portrait refresh invalidates the icon selection so it can use the same context, but
+    /// the icon and portrait select their handlers independently.
     /// </summary>
     protected void DrawActivityPortrait(scr_CharPortraitBox box, I_hasPortrait handler = null, bool forceRefresh = false, bool lowPriority = false)
     {
@@ -811,7 +835,8 @@ public class PortraitManager
             }
             // else: reuse the already-cached tags_active/tags_active_target pair as-is
 
-            GetValidPortrait(tags_active, tags_active_target, out _cache_ActivityPortrait, out _cache_ActivityPortrait_path, out _cache_ActivityPortrait_icon, box);
+            GetValidPortrait(tags_active, tags_active_target, out _cache_ActivityPortrait, out _cache_ActivityPortrait_path, out _, box);
+            _cache_ActivityIcon = null;
         }
         if (box.currentHandler != _cache_ActivityPortrait || box.currentPortrait != _cache_ActivityPortrait_path)
         {
@@ -928,38 +953,19 @@ public class PortraitManager
 
     [JsonIgnore] public List<string> tags_neutral = new List<string>(), tags_neutral_target = new List<string>(), tags_active = new List<string>(), tags_active_target = new List<string>(), tags_combat = new List<string>(), tags_combat_target = new List<string>();
     /// <summary>
-    /// Draws the character icon (world map / room list, no dialogue involvement - there is no "handler" input here).
-    /// Unlike DrawActivityPortrait, this always collects fresh self/target tags from Owner's currently active job
-    /// whenever _cache_ActivityPortrait is null - it never reuses a stale tags_active from a previous call, since an
-    /// icon box has no message-driven tags to prefer over the live job state. Note _cache_ActivityPortrait and
-    /// tags_active/tags_active_target are shared with DrawActivityPortrait: whichever draw call runs first after a
-    /// cache invalidation repopulates these fields for both.
+    /// Draws the character icon (world map / room list), using the current portrait context if available,
+    /// otherwise collecting live activity tags without overwriting the portrait context.
     /// </summary>
     protected void drawActivityIcon(scr_CharIconBox box)
     {
         RefreshGeneratedAssetVersion();
-        //Debug.Log($"{Owner.CallName} drawActivityIcon");
-        if (_cache_ActivityPortrait == null)
+        if (_cache_ActivityIcon == null)
         {
-            var tags = GetOwnerActionTagsByPriority();
-            var targetTags = GetOwnerActionTargetTagsByPriority();
-            GetValidPortrait(tags, targetTags, out _cache_ActivityPortrait, out _cache_ActivityPortrait_path, out _cache_ActivityPortrait_icon);
-            tags_active = tags;
-            tags_active_target = targetTags;
+            var tags = _cache_ActivityPortrait != null ? tags_active : GetOwnerActionTagsByPriority();
+            var targetTags = _cache_ActivityPortrait != null ? tags_active_target : GetOwnerActionTargetTagsByPriority();
+            GetValidPortraitInner(tags, targetTags, out _cache_ActivityIcon, out _, out _cache_ActivityIcon_path, forIcon: true);
         }
-        if (box.currentHandler != _cache_ActivityPortrait || box.currentIcon != _cache_ActivityPortrait_icon)
-        {
-            if (scr_System_CentralControl.current.LogPrefs.DLog_Portraits) Debug.Log($"{Owner?.CallName} drawActivityIcon Tags [{String.Join(" ", tags_active)}] with path {_cache_ActivityPortrait_icon}");
-            box.currentHandler = _cache_ActivityPortrait;
-            box.currentIcon = _cache_ActivityPortrait_icon;
-            box.Draw(DrawHandlerIcon(_cache_ActivityPortrait, box, _cache_ActivityPortrait_icon));
-        }
-        else if (_cache_ActivityPortrait_icon != "" && !scr_System_CentralControl.current.GetSprite(_cache_ActivityPortrait_icon, out _))
-        {
-            // same icon as before, but its cached sprite lapsed while still on screen - reload it
-            box.Draw(DrawHandlerIcon(_cache_ActivityPortrait, box, _cache_ActivityPortrait_icon));
-        }
-
+        DrawCachedIcon(box, _cache_ActivityIcon, _cache_ActivityIcon_path);
     }
     public void ActivityClick(scr_CharPortraitBox box = null)
     {
@@ -1226,9 +1232,8 @@ public class PortraitManager
             Debug.Log($"null drawportrait [{pathOverride}]");
             portraitBox.HideWebp();
             portraitBox.picture.gameObject.SetActive(true);
-            if (portraitBox.spineRect != null) portraitBox.spineRect.gameObject.SetActive(false);
+            portraitBox.HideSpine();
             if (portraitBox.picture_landscape_group != null) portraitBox.picture_landscape_group.alpha = 0;
-            //portraitBox.spineLoader.gameObject.SetActive(false);
             portraitBox.picture.sprite = SpriteAsset.transparent;
             portraitBox.currentPortrait = pathOverride;
             portraitBox.NotifyEndDraw();
@@ -1321,7 +1326,7 @@ public class PortraitManager
         public override bool isValid() { return !Disable; }
 
         /// <summary>
-        /// Forced landscape needs a landscape slot (same as CharaPortrait_LandscapeImage).
+        /// Forced landscape needs a landscape slot.
         /// Auto can't know the orientation before the image is picked, so it stays valid and falls back to portrait at draw time.
         /// </summary>
         public override bool isValidForBox(scr_CharPortraitBox box)
@@ -1477,7 +1482,7 @@ public class PortraitManager
                     // landscape images are fixed: no UpdateAnchor, offsets are not applied
                     portraitBox.HideWebp();
                     portraitBox.picture_landscape.sprite = sprite;
-                    if (portraitBox.spineRect != null) portraitBox.spineRect.gameObject.SetActive(false);
+                    portraitBox.HideSpine();
                     portraitBox.picture.gameObject.SetActive(false);
                     portraitBox.picture_landscape_group.alpha = 1;
                     portraitBox.currentPortrait = pathOverride;
@@ -1488,7 +1493,7 @@ public class PortraitManager
                     portraitBox.picture.sprite = sprite;
                     portraitBox.picture.gameObject.SetActive(true);
                     if (portraitBox.picture_landscape_group != null) portraitBox.picture_landscape_group.alpha = 0;
-                    if (portraitBox.spineRect != null) portraitBox.spineRect.gameObject.SetActive(false);
+                    portraitBox.HideSpine();
 
                     portraitBox.currentPortrait = pathOverride;
 
@@ -1787,127 +1792,6 @@ public class PortraitManager
         }
     }
 
-    public class CharaPortrait_LandscapeImage : CharaPortrait
-    {
-        public string portrait_path = "";
-        public List<string> random_portrait_path = new List<string>();
-        public string random_portrait_folder = "";
-        public string icon_path = "";
-
-        public override void RebuildInternal()
-        {
-            if (this.random_portrait_folder != "")
-            {
-                this.random_portrait_path = scr_System_Serializer.current.GetAllImageFilesInFolder(this.random_portrait_folder);
-            }
-            if (this.Variants != null) foreach (var i in this.Variants) i.RebuildImagePaths();
-        }
-
-        public override CharaPortrait Copy()
-        {
-            var newEntry = new CharaPortrait_LandscapeImage();
-            newEntry.portrait_path = this.portrait_path;
-            newEntry.random_portrait_folder = this.random_portrait_folder;
-            newEntry.random_portrait_path = this.random_portrait_path;
-            newEntry.icon_offset_size = this.icon_offset_size;
-            newEntry.icon_offset_x = this.icon_offset_x;
-            newEntry.icon_offset_y = this.icon_offset_y;
-            newEntry.AllowXAxisFlip = this.AllowXAxisFlip;
-            newEntry.Disable = this.Disable;
-            newEntry.Variants = this.Variants;
-            newEntry.RequireSelfContextKeys = this.RequireSelfContextKeys;
-            newEntry.RequireTargetContextKeys = this.RequireTargetContextKeys;
-            newEntry.icon_path = this.icon_path;
-            newEntry.charaReq = this.charaReq;
-            return newEntry;
-        }
-
-        public override bool isValid() { return !Disable; }
-
-        public override bool isValidForBox(scr_CharPortraitBox box)
-        {
-            return box != null && box.picture_landscape_group != null;
-        }
-
-        internal override string PortraitPath(List<string> tags)
-        {
-            if (this.Variants != null)
-            {
-                foreach (var i in this.Variants) if (i.ImagePaths.Count > 0 && i.Validate(tags) && i.Validate(Owner == null ? null : Owner.Owner)) return Utility.GetRandomElement(i.ImagePaths);
-            }
-            if (this.random_portrait_path.Count > 0) return Utility.GetRandomElement(this.random_portrait_path);
-            else return portrait_path;
-        }
-
-        internal override string IconPath(List<string> tags)
-        {
-            return icon_path;
-        }
-        public override IEnumerator DrawIcon(scr_CharIconBox iconBox, string pathOverride)
-        {
-
-            if (pathOverride == "") yield return base.DrawIcon(iconBox, pathOverride);  // no fallback, draw transparent
-            else
-            {
-                if (scr_System_CentralControl.current.GetSprite(pathOverride, out var sprite))
-                {
-                    iconBox.picture.sprite = sprite;
-                }
-                else
-                {
-                    Texture2D loaded = null;
-                    yield return AssetsLoader.LoadTextureCoroutine(pathOverride, texture => loaded = texture);
-                    iconBox.picture.sprite = scr_System_CentralControl.current.MakeSprite(pathOverride, loaded);
-                }
-
-                iconBox.picture.SetNativeSize();
-                iconBox.picture.rectTransform.anchoredPosition = new Vector2(icon_offset_x, icon_offset_y);
-                iconBox.picture.rectTransform.localScale = new Vector3(icon_offset_size, icon_offset_size, icon_offset_size);
-            }
-        }
-
-        public override IEnumerator DrawPortrait(scr_CharPortraitBox portraitBox, string pathOverride, bool lowPriority = false)
-        {
-            if (pathOverride == "")
-            {
-                yield return base.DrawPortrait(portraitBox, pathOverride);
-            }
-            else
-            {
-                // animated webp in the landscape webp slot; no player or a failed load falls through to a still draw of its first frame
-                if (portraitBox.CanPlayAnimatedWebp(pathOverride, true))
-                {
-                    yield return portraitBox.DrawAnimatedWebp(pathOverride, true);
-                    if (portraitBox.IsShowingWebp(pathOverride))
-                    {
-                        portraitBox.currentPortrait = pathOverride;
-                        portraitBox.NotifyEndDraw();
-                        yield break;
-                    }
-                }
-
-                if (scr_System_CentralControl.current.GetSprite(pathOverride, out var sprite))
-                {
-                    portraitBox.picture_landscape.sprite = sprite;
-                }
-                else
-                {
-                    Texture2D loaded = null;
-                    yield return AssetsLoader.LoadTextureCoroutine(pathOverride, texture => loaded = texture);
-                    portraitBox.picture_landscape.sprite = scr_System_CentralControl.current.MakeSprite(pathOverride, loaded);
-                }
-
-                //portraitBox.picture_landscape.SetNativeSize();
-                portraitBox.HideWebp();
-                if (portraitBox.spineRect != null) portraitBox.spineRect.gameObject.SetActive(false);
-                portraitBox.picture.gameObject.SetActive(false);
-                if (portraitBox.picture_landscape_group != null) portraitBox.picture_landscape_group.alpha = 1;
-                portraitBox.currentPortrait = pathOverride;
-                portraitBox.NotifyEndDraw();
-            }
-        }
-    }
-
     /// <summary>
     /// JSON-defined layered sprite portrait handler. Resolves ordered layers (base body, clothing, expression, effects, etc.)
     /// against character state and portrait tags, then composites them on the GPU via PortraitSpriteCompositor into a cached Sprite.
@@ -1948,6 +1832,8 @@ public class PortraitManager
             public List<string> tagsExclude = new List<string>();
             public CharaReq charaReq = null;
             public List<PortraitValidators> Conditions = new List<PortraitValidators>();
+            /// <summary>Exclusive HP threshold on a 0-100 scale; omitted variants do not check HP.</summary>
+            public float? hpBelowPercent = null;
 
             /// <summary>When true, matching this variant intentionally draws nothing (stops fallback in "first" mode).</summary>
             public bool none = false;
@@ -1977,6 +1863,11 @@ public class PortraitManager
             public bool Validate(Character_Trainable c)
             {
                 if (!Enable) return false;
+                if (hpBelowPercent.HasValue)
+                {
+                    var hp = c?.Stats?.HP;
+                    if (hp == null || hp.ValuePercentile >= hpBelowPercent.Value / 100f) return false;
+                }
                 if (charaReq != null)
                 {
                     if (c == null) return false;
@@ -2041,6 +1932,7 @@ public class PortraitManager
             public string default_image = "";
             public string icon_path = "";
             public int[] icon_crop = null;
+            [JsonConverter(typeof(StringEnumConverter))] public ImageOrientation? image_orientation = null;
             [JsonConverter(typeof(StringEnumConverter))] public SpriteFilterMode? filter_mode = null;
             public Dictionary<string, SpritePiece> sprites = null;
             public List<SpriteLayer> layers = null;
@@ -2060,7 +1952,15 @@ public class PortraitManager
         public int[] icon_crop = null;
         /// <summary>Optional external JSON asset address (short path) to load sprites/layers from when the config is large.</summary>
         public string config_path = "";
-        [JsonConverter(typeof(StringEnumConverter))] public ImageOrientation image_orientation = ImageOrientation.auto;
+        // Preserve the difference between an omitted override and an explicit "auto" when saving or copying.
+        [JsonProperty("image_orientation", NullValueHandling = NullValueHandling.Ignore)]
+        [JsonConverter(typeof(StringEnumConverter))] ImageOrientation? _imageOrientationOverride;
+        [JsonIgnore] ImageOrientation? _externalImageOrientation;
+        [JsonIgnore] public ImageOrientation image_orientation
+        {
+            get => _imageOrientationOverride ?? _externalImageOrientation ?? ImageOrientation.auto;
+            set => _imageOrientationOverride = value;
+        }
         [JsonConverter(typeof(StringEnumConverter))] public SpriteFilterMode filter_mode = SpriteFilterMode.bilinear;
 
         /// <summary>Optional reusable named sprite pieces (e.g. imported from an atlas sheet).</summary>
@@ -2150,6 +2050,7 @@ public class PortraitManager
                 if (string.IsNullOrEmpty(default_image) && !string.IsNullOrEmpty(ext.default_image)) default_image = ext.default_image;
                 if (string.IsNullOrEmpty(icon_path) && !string.IsNullOrEmpty(ext.icon_path)) icon_path = ext.icon_path;
                 if (!HasIconCrop && ext.icon_crop != null) icon_crop = ext.icon_crop;
+                _externalImageOrientation = ext.image_orientation;
                 if (ext.filter_mode.HasValue) filter_mode = ext.filter_mode.Value;
                 if (ext.sprites != null)
                 {
@@ -2193,7 +2094,8 @@ public class PortraitManager
             newEntry.icon_path = this.icon_path;
             newEntry.icon_crop = this.icon_crop;
             newEntry.config_path = this.config_path;
-            newEntry.image_orientation = this.image_orientation;
+            newEntry._imageOrientationOverride = this._imageOrientationOverride;
+            newEntry._externalImageOrientation = this._externalImageOrientation;
             newEntry.filter_mode = this.filter_mode;
             newEntry.sprites = this.sprites;
             newEntry.layers = this.layers;
@@ -2210,8 +2112,7 @@ public class PortraitManager
 
         public override bool isValidForBox(scr_CharPortraitBox box)
         {
-            if (image_orientation == ImageOrientation.landscape) return box != null && box.picture_landscape_group != null;
-            return true;
+            return image_orientation != ImageOrientation.landscape || CharaPortrait_Image.BoxAcceptsLandscape(box);
         }
 
         bool TryResolvePiece(SpritePiece piece, out ResolvedPiece resolved)
@@ -3044,7 +2945,7 @@ public class PortraitManager
             {
                 portraitBox.HideWebp();
                 portraitBox.picture_landscape.sprite = sprite;
-                if (portraitBox.spineRect != null) portraitBox.spineRect.gameObject.SetActive(false);
+                portraitBox.HideSpine();
                 portraitBox.picture.gameObject.SetActive(false);
                 portraitBox.picture_landscape_group.alpha = 1;
                 portraitBox.currentPortrait = pathOverride;
@@ -3055,7 +2956,7 @@ public class PortraitManager
                 portraitBox.picture.sprite = sprite;
                 portraitBox.picture.gameObject.SetActive(true);
                 if (portraitBox.picture_landscape_group != null) portraitBox.picture_landscape_group.alpha = 0;
-                if (portraitBox.spineRect != null) portraitBox.spineRect.gameObject.SetActive(false);
+                portraitBox.HideSpine();
                 portraitBox.currentPortrait = pathOverride;
                 portraitBox.UpdateAnchor(this);
                 portraitBox.SetSpriteOverlays(overlayDraws);

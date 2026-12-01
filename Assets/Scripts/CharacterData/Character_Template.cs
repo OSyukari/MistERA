@@ -123,6 +123,7 @@ public class presetInventory
 {
     public string ID = "";
     public string nameOverwrite = "";
+    public bool equipOnSpawn = true;
     public List<string> promptTags = null;
     /// <summary> replaces the base item's promptTags and promptTags_slots </summary>
     public List<string> promptTags_baseOverride = null;

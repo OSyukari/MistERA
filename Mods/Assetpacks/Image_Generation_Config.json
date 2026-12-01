@@ -612,7 +612,7 @@
                 "fellatio_goodnight":       { "tagsMatch": ["fellatio_goodnight"], "assetPrefix": [], "assetPrefix_perform": ["fellatio_goodnight"] },
                 "fellatio_goodmorning":     { "tagsMatch": ["fellatio_goodmorning"], "assetPrefix": [], "assetPrefix_perform": ["fellatio_goodmorning"] },
                 "sixty_nine":               { "tagsMatch": ["sixty_nine"], "assetPrefix": [], "assetPrefix_perform": ["sixty_nine"] },
-                "blowjob":                  { "tagsMatch": ["blowjob"], "tagsExclude": [], "assetPrefix": ["oral", "irrumatio"], "assetPrefix_perform": ["oral"] },
+                "blowjob":                  { "tagsMatch": ["blowjob"], "tagsExclude": ["irrumatio"], "assetPrefix": ["oral", "irrumatio"], "assetPrefix_perform": ["oral"] },
                 "hairjob":                  { "tagsMatch": ["hairjob"], "assetPrefix": [], "assetPrefix_perform": ["hairjob"] },
                 "paizuri":                  { "tagsMatch": ["boobjob"], "assetPrefix": [], "assetPrefix_perform": ["paizuri"] },
                 "footjob":                  { "tagsMatch": ["footjob"], "assetPrefix": [], "assetPrefix_perform": ["footjob"] },

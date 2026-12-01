@@ -136,7 +136,9 @@ public abstract partial class TA_DocBuilderBase
     ///     narr.onComplete optional), applied before the command's own overrides.
     /// 54: fact sexOrTouch (comTag sex / touch); narr.climax required for every sex / touch command, even without after
     ///     text; an upgrade without its own narration is covered by its parent's (COM.UsesUpgradeParentText).
-    public const int ExtractorVersion = 54;
+    /// 55: eventAPNoFallback lint on events (unguarded EventEntry_Branch APs without fallback option or apFailureLabel,
+    ///     and Question options with missing apFailureLabel or raw ExecuteAPOnSingleChara/TillClimax in Results).
+    public const int ExtractorVersion = 55;
 
     /// <summary>Personalities whose kojo layers are extracted (any order; [0] first in docs).</summary>
     public List<string> personalities = new List<string>();

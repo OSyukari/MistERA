@@ -24,6 +24,7 @@
             {
                 "id": "body_equipment_nipple_ring",
                 "Tags": [
+                    "sprite_nipple_piercing",
                     "hidden",
                     "do_not_sell",
                     "piercing",
@@ -54,6 +55,7 @@
             {
                 "id": "body_equipment_nipple_stud",
                 "Tags": [
+                    "sprite_nipple_piercing",
                     "hidden",
                     "do_not_sell",
                     "piercing",

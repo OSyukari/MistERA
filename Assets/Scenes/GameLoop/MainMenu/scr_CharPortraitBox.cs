@@ -380,7 +380,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
         picture.gameObject.SetActive(false);
         ClearSpriteOverlays();
-        if (spineRect != null) spineRect.gameObject.SetActive(false);
+        HideSpine();
         if (landscape)
         {
             StopWebpPlayer(webpPlayer);
@@ -397,6 +397,11 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
             if (picture_landscape_group != null) picture_landscape_group.alpha = 0;
             _showingWebp = true;
         }
+    }
+
+    public void HideSpine()
+    {
+        if (spineLoader != null) spineLoader.HideAllAnimators();
     }
 
     /// <summary>
@@ -636,7 +641,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         {
             Debug.Log("updateImage null portrait disabling");
             picture.gameObject.SetActive(false);
-            if(spineRect != null) spineRect.gameObject.SetActive(false);
+            HideSpine();
             HideWebp();
             return;
         }

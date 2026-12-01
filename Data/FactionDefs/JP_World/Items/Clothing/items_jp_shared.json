@@ -1,0 +1,214 @@
+{
+  "Items": {
+    "list": [
+      {
+        "id": "clothing_jp_skin_bra_white",
+        "Tags": ["underwear", "sprite_jp_bra_white"],
+        "promptTags": ["white bra"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso"],
+              "equipLayer": "Skin"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_panty_white",
+        "Tags": ["underwear", "sprite_jp_panty_white"],
+        "promptTags": ["white panties"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Lower"],
+              "equipLayer": "Skin"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_bra_black",
+        "Tags": ["underwear", "sprite_jp_bra_black"],
+        "promptTags": ["black bra"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso"],
+              "equipLayer": "Skin"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_panty_black",
+        "Tags": ["underwear", "sprite_jp_panty_black"],
+        "promptTags": ["black panties"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Lower"],
+              "equipLayer": "Skin"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_bra_fuchsia",
+        "Tags": ["underwear", "sprite_jp_bra_fuchsia"],
+        "promptTags": ["fuchsia triangle bra"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso"],
+              "equipLayer": "Skin"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_thong_fuchsia",
+        "Tags": ["underwear", "sprite_jp_thong_fuchsia"],
+        "promptTags": ["fuchsia thong"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Lower"],
+              "equipLayer": "Skin"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_bra_indigo",
+        "Tags": ["underwear", "sprite_jp_bra_indigo"],
+        "promptTags": ["indigo bra"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso"],
+              "equipLayer": "Skin"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_thong_indigo",
+        "Tags": ["underwear", "sprite_jp_thong_indigo"],
+        "promptTags": ["indigo thong"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Lower"],
+              "equipLayer": "Skin"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_sheer_leotard_white",
+        "Tags": ["underwear", "sprite_jp_sheer_leotard_white"],
+        "promptTags": ["sheer white leotard"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso", "Lower"],
+              "equipLayer": "Skin",
+              "revealing": "SeeThrough"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_leotard_black",
+        "Tags": ["underwear", "sprite_jp_leotard_black"],
+        "promptTags": ["black leotard"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso", "Lower"],
+              "equipLayer": "Skin"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_inner_maid_uniform",
+        "Tags": ["sprite_jp_maid_uniform"],
+        "promptTags": ["maid uniform"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso"],
+              "equipLayer": "Inner",
+              "coverSlot": ["Lower"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "Dictionary": {
+    "Entries": {
+      "en-us": {
+        "clothing_jp_skin_bra_white": "White Bra",
+        "clothing_jp_skin_panty_white": "White Panties",
+        "clothing_jp_skin_bra_black": "Black Bra",
+        "clothing_jp_skin_panty_black": "Black Panties",
+        "clothing_jp_skin_bra_fuchsia": "Fuchsia Triangle Bra",
+        "clothing_jp_skin_thong_fuchsia": "Fuchsia Thong",
+        "clothing_jp_skin_bra_indigo": "Indigo Bra",
+        "clothing_jp_skin_thong_indigo": "Indigo Thong",
+        "clothing_jp_skin_sheer_leotard_white": "Sheer White Leotard",
+        "clothing_jp_skin_leotard_black": "Black Leotard",
+        "clothing_jp_inner_maid_uniform": "Maid Uniform"
+      },
+      "zh-cn": {
+        "clothing_jp_skin_bra_white": "白色文胸",
+        "clothing_jp_skin_panty_white": "白色内裤",
+        "clothing_jp_skin_bra_black": "黑色文胸",
+        "clothing_jp_skin_panty_black": "黑色内裤",
+        "clothing_jp_skin_bra_fuchsia": "紫红色三角杯文胸",
+        "clothing_jp_skin_thong_fuchsia": "紫红色丁字裤",
+        "clothing_jp_skin_bra_indigo": "靛蓝色文胸",
+        "clothing_jp_skin_thong_indigo": "靛蓝色丁字裤",
+        "clothing_jp_skin_sheer_leotard_white": "白色透视连体衣",
+        "clothing_jp_skin_leotard_black": "黑色连体衣",
+        "clothing_jp_inner_maid_uniform": "女仆制服"
+      }
+    }
+  }
+}

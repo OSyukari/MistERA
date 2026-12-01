@@ -14,7 +14,8 @@ public static class CharaReqUtility
     {
         bool logging = _tooltip != null && !scr_UpdateHandler.current.Updating;
         hardlock = false;
-        if (p?.IgnoreStatCost != true && q.cost_EN != 0 && (c.Stats.Energy.Value - q.cost_EN) < 0)
+        bool skipStatCostCheck = p?.IgnoreStatCost == true || p?.OptionalStatCost == true;
+        if (!skipStatCostCheck && q.cost_EN != 0 && (c.Stats.Energy.Value - q.cost_EN) < 0)
         {
             if (logging) _tooltip.Add(LocalizeDictionary.QueryThenParse("ui_ap_CharaReqUtility_missingCost")
                                         .Replace("$name$", c.FirstName)
@@ -24,7 +25,7 @@ public static class CharaReqUtility
             return false;
         }
 
-        if (p?.IgnoreStatCost != true && q.cost_ST != 0 && (c.Stats.Stamina.Value - q.cost_ST) < 0)
+        if (!skipStatCostCheck && q.cost_ST != 0 && (c.Stats.Stamina.Value - q.cost_ST) < 0)
         {
             if (logging) _tooltip.Add(LocalizeDictionary.QueryThenParse("ui_ap_CharaReqUtility_missingCost")
                                         .Replace("$name$", c.FirstName)
@@ -437,20 +438,29 @@ public static class CharaReqUtility
     {
         // Only standard AP stat costs (including interaction energy); never undo mechanical aftermath.
         if (c == null || m?.Package?.IgnoreStatCost == true) return;
+        bool optionalStatCost = m?.Package?.OptionalStatCost == true;
 
         //Debug.Log("ApplyCOST for com " + m.targetCOM.DisplayName(m.VariantID) + " on chara " + c.FirstName);
         if (q != null && q.cost_EN != 0f)
         {
-            //Debug.LogError($"EN COST DEDUCTION {q.cost_EN} FROM {m.Package.DisplayName} on {c.FirstName}");
-            if (msg != null) msg.exp.AddStats(c.RefID, "stats_derived_extended_energy", -q.cost_EN);
-            c.Stats.Energy.ModValue(-q.cost_EN);
+            float enCost = optionalStatCost && q.cost_EN > 0f ? Math.Min(c.Stats.Energy.Value, q.cost_EN) : q.cost_EN;
+            if (enCost != 0f)
+            {
+                //Debug.LogError($"EN COST DEDUCTION {q.cost_EN} FROM {m.Package.DisplayName} on {c.FirstName}");
+                if (msg != null) msg.exp.AddStats(c.RefID, "stats_derived_extended_energy", -enCost);
+                c.Stats.Energy.ModValue(-enCost);
+            }
         }
         if (q != null && q.cost_ST != 0f)
         {
-            if (msg != null) msg.exp.AddStats(c.RefID, "stats_derived_extended_stamina", -q.cost_ST);
-            c.Stats.Stamina.ModValue(-q.cost_ST);
-            // sweat: stamina spent fast enough for this round's length leaves traces (TraceDefinition.leaveOnStaminaCost)
-            if (com != null && q.cost_ST > 0) TraceUtility.LeaveStaminaTraces(c, q.cost_ST, com);
+            float stCost = optionalStatCost && q.cost_ST > 0f ? Math.Min(c.Stats.Stamina.Value, q.cost_ST) : q.cost_ST;
+            if (stCost != 0f)
+            {
+                if (msg != null) msg.exp.AddStats(c.RefID, "stats_derived_extended_stamina", -stCost);
+                c.Stats.Stamina.ModValue(-stCost);
+                // sweat: stamina spent fast enough for this round's length leaves traces (TraceDefinition.leaveOnStaminaCost)
+                if (com != null && stCost > 0f) TraceUtility.LeaveStaminaTraces(c, stCost, com);
+            }
         }
 
         var tags = (isDoer ? m.ReceiverTargetTag : m.DoerTargetTag);
@@ -482,10 +492,14 @@ public static class CharaReqUtility
 
             if (cost != 0)
             {
-                // Debug.Log($"interaction cost {cost} for {String.Join("|", tags)}");
-                //Debug.LogError($"interaction EN COST DEDUCTION {cost} FROM {m.Package.DisplayName} on {c.FirstName}");
-                if (msg != null) msg.exp.AddStats(c.RefID, "stats_derived_extended_energy", cost);
-                c.Stats.Energy.ModValue(cost);
+                if (optionalStatCost && cost < 0) cost = -(int)Math.Min(c.Stats.Energy.Value, -cost);
+                if (cost != 0)
+                {
+                    // Debug.Log($"interaction cost {cost} for {String.Join("|", tags)}");
+                    //Debug.LogError($"interaction EN COST DEDUCTION {cost} FROM {m.Package.DisplayName} on {c.FirstName}");
+                    if (msg != null) msg.exp.AddStats(c.RefID, "stats_derived_extended_energy", cost);
+                    c.Stats.Energy.ModValue(cost);
+                }
             }
         }
     }

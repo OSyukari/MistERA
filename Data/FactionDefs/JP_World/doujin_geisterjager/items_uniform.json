@@ -1,0 +1,33 @@
+{
+  "Items": {
+    "list": [
+      {
+        "id": "clothing_bbqdsk_kana_uniform",
+        "Tags": ["sprite_bbqdsk_uniform"],
+        "promptTags": ["exorcist uniform"],
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso"],
+              "equipLayer": "Inner",
+              "coverSlot": ["Lower"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "Dictionary": {
+    "Entries": {
+      "en-us": {
+        "clothing_bbqdsk_kana_uniform": "Geisterjager Uniform (Female)"
+      },
+      "zh-cn": {
+        "clothing_bbqdsk_kana_uniform": "除灵猎人制服（女式）"
+      }
+    }
+  }
+}

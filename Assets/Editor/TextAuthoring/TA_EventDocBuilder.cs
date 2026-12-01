@@ -61,6 +61,7 @@ public class TA_EventDocBuilder : TA_DocBuilderBase
         BeginDoc(UnitName(ev.ID), ev.ID, "event");
         // kojo fill only concerns events that speak through kojo; the renderer skips the others in that mode
         Flags["queriesKojo"] = QueriesKojo();
+        if (!countOnly) LintEventAPs();
         bool flow = paths.Count >= MaxPaths;
         WriteHeader(flow);
         if (flow) WriteFlowView();
@@ -296,6 +297,138 @@ public class TA_EventDocBuilder : TA_DocBuilderBase
             if (t == Event.EventEntry.ExecutionType.GetKojoEntry || t == Event.EventEntry.ExecutionType.GetKojoEntryFromAppendStrings) return true;
         }
         return false;
+    }
+
+    static bool RunsAPExecutor(List<Event.EventEntry.Executor> list)
+    {
+        if (list == null) return false;
+        for (int i = 0; i < list.Count; i++)
+        {
+            var t = list[i]?.Type;
+            if (t == Event.EventEntry.ExecutionType.ExecuteAPOnSingleChara
+                || t == Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax) return true;
+        }
+        return false;
+    }
+
+    static string APCommandSummary(Event.EventEntry.Options opt)
+    {
+        var names = new List<string>();
+        if (opt.apPreviews != null)
+            for (int i = 0; i < opt.apPreviews.Count; i++)
+                if (!string.IsNullOrEmpty(opt.apPreviews[i]?.com)) names.Add(opt.apPreviews[i].com);
+        if (opt.Results != null)
+            for (int i = 0; i < opt.Results.Count; i++)
+            {
+                var r = opt.Results[i];
+                if (r == null) continue;
+                if (r.Type == Event.EventEntry.ExecutionType.ExecuteAPOnSingleChara
+                    || r.Type == Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax)
+                {
+                    var com = r.arguments != null && r.arguments.Count > 2 ? r.arguments[2] : r.Type.ToString();
+                    names.Add(com);
+                }
+            }
+        return names.Count > 0 ? string.Join(", ", names) : "<unknown>";
+    }
+
+    /// <summary>
+    /// Structural lint for event AP executions that can silently reset the event (EventUtility.Execute(EventEntry_Branch)
+    /// / ExecuteOption):
+    /// - Branch option running an AP (RunsAP or ExecuteAPOnSingleChara / TillClimax in Results) without a later non-AP
+    ///   fallback option (pre-check or executor failure falls off the branch -> EventStatus.reset).
+    /// - Branch or Question option with RunsAP (apSuccessLabel set) but empty apFailureLabel (mid-run AP failure -> reset).
+    /// - Question option running ExecuteAPOnSingleChara / TillClimax in Results (failed executor -> continue_notify false -> reset).
+    /// Note: ST/EN affordability is automatically optional in EventUtility for all non-question-menu APs, so this check
+    /// catches missing fallback routing for any other runtime failure (e.g. unconsciousness, body/clothing/state checks).
+    /// </summary>
+    void LintEventAPs()
+    {
+        if (ev?.events == null) return;
+        for (int i = 0; i < ev.events.Count; i++)
+        {
+            var e = ev.events[i];
+            if (e == null) continue;
+            var entryLabel = !string.IsNullOrEmpty(e.label) ? e.label : $"entry[{i}]";
+
+            if (e is Event.EventEntry.EventEntry_Branch b && b.options != null)
+            {
+                for (int o = 0; o < b.options.Count; o++)
+                {
+                    var opt = b.options[o];
+                    if (opt == null) continue;
+                    bool runsAP = opt.RunsAP;
+                    bool runsExec = RunsAPExecutor(opt.Results);
+                    if (!runsAP && !runsExec) continue;
+
+                    var optLabel = !string.IsNullOrEmpty(opt.option) ? opt.option : $"opt[{o}]";
+                    var com = APCommandSummary(opt);
+
+                    bool hasLaterFallback = false;
+                    for (int o2 = o + 1; o2 < b.options.Count; o2++)
+                    {
+                        var next = b.options[o2];
+                        if (next != null && !next.RunsAP && !RunsAPExecutor(next.Results)) { hasLaterFallback = true; break; }
+                    }
+                    if (!hasLaterFallback)
+                        AddFinding(new JObject
+                        {
+                            ["type"] = "eventAPNoFallback",
+                            ["rule"] = "branchNoFallback",
+                            ["event"] = ev.ID,
+                            ["entry"] = entryLabel,
+                            ["option"] = optLabel,
+                            ["com"] = com,
+                            ["targetKey"] = $"event|{ev.ID}|{entryLabel}|opt[{o}]|branchNoFallback"
+                        });
+
+                    if (runsAP && string.IsNullOrEmpty(opt.apFailureLabel))
+                        AddFinding(new JObject
+                        {
+                            ["type"] = "eventAPNoFallback",
+                            ["rule"] = "missingFailureLabel",
+                            ["event"] = ev.ID,
+                            ["entry"] = entryLabel,
+                            ["option"] = optLabel,
+                            ["com"] = com,
+                            ["targetKey"] = $"event|{ev.ID}|{entryLabel}|opt[{o}]|missingFailureLabel"
+                        });
+                }
+            }
+            else if (e is Event.EventEntry.EventEntry_Question q && q.options != null)
+            {
+                for (int o = 0; o < q.options.Count; o++)
+                {
+                    var opt = q.options[o];
+                    if (opt == null) continue;
+                    var optLabel = !string.IsNullOrEmpty(opt.option) ? opt.option : $"opt[{o}]";
+
+                    if (opt.RunsAP && string.IsNullOrEmpty(opt.apFailureLabel))
+                        AddFinding(new JObject
+                        {
+                            ["type"] = "eventAPNoFallback",
+                            ["rule"] = "missingFailureLabel",
+                            ["event"] = ev.ID,
+                            ["entry"] = entryLabel,
+                            ["option"] = optLabel,
+                            ["com"] = APCommandSummary(opt),
+                            ["targetKey"] = $"event|{ev.ID}|{entryLabel}|opt[{o}]|missingFailureLabel"
+                        });
+
+                    if (RunsAPExecutor(opt.Results))
+                        AddFinding(new JObject
+                        {
+                            ["type"] = "eventAPNoFallback",
+                            ["rule"] = "questionAPExecutor",
+                            ["event"] = ev.ID,
+                            ["entry"] = entryLabel,
+                            ["option"] = optLabel,
+                            ["com"] = APCommandSummary(opt),
+                            ["targetKey"] = $"event|{ev.ID}|{entryLabel}|opt[{o}]|questionAPExecutor"
+                        });
+                }
+            }
+        }
     }
 
     static bool HasKojoPlaceholder(string keyOrText)

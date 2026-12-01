@@ -47,6 +47,9 @@ public abstract class ActionPackage
 
     // Explicit event package only; never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool IgnoreStatCost = false;
+    // Explicit event package only; never inherited by child/copied APs or persisted.
+    // Ignores ST/EN affordability in Validate(), while still deducting whatever ST/EN is available in ApplyCost().
+    [JsonIgnore] internal bool OptionalStatCost = false;
     // Explicit event package only (ExecuteAPOnSingleChara forceAccept): ForceExecute1 accepts every EP instead of rolling.
     // The execution-time pair DC still rolls. Never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool ForceAccept = false;
@@ -4584,6 +4587,7 @@ public abstract class ActionPackage
         if (copy != null && copy != this)
         {
             copy.IgnoreStatCost = false;
+            copy.OptionalStatCost = false;
             copy.ForceAccept = false;
             copy.SkipPermissions = false;
             copy.RequestPermissions = false;
