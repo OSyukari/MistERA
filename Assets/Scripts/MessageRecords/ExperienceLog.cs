@@ -34,6 +34,9 @@ public class ExperienceLog
             foreach (var entry in actor.Value) destination.AddExperience(actor.Key, entry.Key, entry.Value);
         foreach (var actor in StatLog)
             foreach (var entry in actor.Value) destination.AddStats(actor.Key, entry.Key, entry.Value);
+        foreach (var source in RelationLog)
+            foreach (var target in source.Value)
+                foreach (var entry in target.Value) destination.AddRelations(source.Key, target.Key, entry.Key, (float)entry.Value);
     }
 
     /// <summary>Moves presentation deltas only; grants have already happened at their original call sites.</summary>
@@ -47,8 +50,12 @@ public class ExperienceLog
             foreach (var entry in actor.Value) destination.AddExperience(actor.Key, entry.Key, entry.Value);
         foreach (var actor in StatLog)
             foreach (var entry in actor.Value) destination.AddStats(actor.Key, entry.Key, entry.Value);
+        foreach (var source in RelationLog)
+            foreach (var target in source.Value)
+                foreach (var entry in target.Value) destination.AddRelations(source.Key, target.Key, entry.Key, (float)entry.Value);
         ExpLog.Clear();
         StatLog.Clear();
+        RelationLog.Clear();
     }
 
     public void Finalize(out DescriptionCollector desc, bool printMessage = true, bool printClimax = true, bool printStats = true)
@@ -77,6 +84,9 @@ public class ExperienceLog
         {
             var stats = PrintContent_Stats();
             if (stats.Length > 0) desc.message += $"{(desc.message.Length > 0 ? "\n" : "")}{stats}";
+            var npcRelTooltip = PrintContent_NpcRelationsTooltip();
+            if (npcRelTooltip.Length > 0)
+                desc.tooltip = string.IsNullOrEmpty(desc.tooltip) ? npcRelTooltip : $"{desc.tooltip}\n{npcRelTooltip}";
         }
 
         desc.message_excludeRelated = desc.message;
@@ -102,7 +112,7 @@ public class ExperienceLog
     protected SortedDictionary<int, bool> RightAlign = new SortedDictionary<int, bool>();
     protected SortedDictionary<int, Dictionary<string, double>> StatLog = new SortedDictionary<int, Dictionary<string, double>>();
     protected SortedDictionary<int, Dictionary<string, float>> ExpLog = new SortedDictionary<int, Dictionary<string, float>>();
-    //protected SortedDictionary<int, Dictionary<int, int>> RelationLog = new SortedDictionary<int, Dictionary<int, int>>();
+    protected SortedDictionary<int, SortedDictionary<int, Dictionary<RelationshipScoreType, double>>> RelationLog = new SortedDictionary<int, SortedDictionary<int, Dictionary<RelationshipScoreType, double>>>();
     protected SortedDictionary<int, List<string>> MessageLog = new SortedDictionary<int, List<string>>();
     protected SortedDictionary<int, string> climaxMessage = new SortedDictionary<int, string>();
 
@@ -121,6 +131,9 @@ public class ExperienceLog
             foreach (var entry in actor.Value) AddExperience(actor.Key, entry.Key, entry.Value);
         foreach (var actor in source.StatLog)
             foreach (var entry in actor.Value) AddStats(actor.Key, entry.Key, entry.Value);
+        foreach (var actor in source.RelationLog)
+            foreach (var target in actor.Value)
+                foreach (var entry in target.Value) AddRelations(actor.Key, target.Key, entry.Key, (float)entry.Value);
         foreach (var actor in source.MessageLog)
             foreach (var message in actor.Value) AddMessage(actor.Key, message);
         foreach (var actor in source.climaxMessage) AppendClimaxMSG(actor.Key, actor.Value);
@@ -173,25 +186,29 @@ public class ExperienceLog
     }
 
     /// <summary>
-    /// Only logs relation increase from NPC toward PC
+    /// Logs relation change from an NPC toward any target character (PC or NPC), keyed by target so each
+    /// relationship change is displayed with its target name.
     /// </summary>
-    /// <param name="charaRef"></param>
-    /// <param name="relID"></param>
-    /// <param name="count"></param>
     public void AddRelations(int sourceCharaRef, int targetCharaRef, RelationshipScoreType relID, float count)
     {
         AddChara(sourceCharaRef);
         AddChara(targetCharaRef);
-        //Debug.Log("EVP Explog, adding relations");
-        // Debug.LogError("AddRelations between ["+sourceCharaRef+"] and ["+targetCharaRef+"]");
+        if (sourceCharaRef == targetCharaRef) return;
         int playerRef = scr_System_CampaignManager.current.Player.RefID;
         if (sourceCharaRef == playerRef) return;
-        if (targetCharaRef != playerRef) return;
 
-        if (!this.StatLog.ContainsKey(sourceCharaRef)) StatLog.Add(sourceCharaRef, new Dictionary<string, double>());
-        var relIDStr = $"relationship_{relID.ToString().ToLower()}";
-        if (StatLog[sourceCharaRef].ContainsKey(relIDStr)) StatLog[sourceCharaRef][relIDStr] += count;
-        else StatLog[sourceCharaRef].Add(relIDStr, count);
+        if (!this.RelationLog.TryGetValue(sourceCharaRef, out var byTarget))
+        {
+            byTarget = new SortedDictionary<int, Dictionary<RelationshipScoreType, double>>();
+            this.RelationLog.Add(sourceCharaRef, byTarget);
+        }
+        if (!byTarget.TryGetValue(targetCharaRef, out var scores))
+        {
+            scores = new Dictionary<RelationshipScoreType, double>();
+            byTarget.Add(targetCharaRef, scores);
+        }
+        if (scores.ContainsKey(relID)) scores[relID] += count;
+        else scores.Add(relID, count);
     }
 
     public void AddMessage(int charaRef, string message)
@@ -295,10 +312,8 @@ public class ExperienceLog
 
         //if(clearedBeforePrint) Debug.LogError("EVP Explog cleared before print ? ");
 
-        //foreach (KeyValuePair<int, Dictionary<int, int>> kvp in RelationLog) kvp.Value.Clear();
-        //RelationLog.Clear();
+        RelationLog.Clear();
         climaxMessage.Clear();
-        //foreach (KeyValuePair<int, Dictionary<string, int>> kvp in StatLog) kvp.Value.Clear();
         StatLog.Clear();
 
         MessageLog.Clear();
@@ -311,9 +326,11 @@ public class ExperienceLog
     {
 
         // Debug.Log("EVP Explog, print");
+        int playerRef = scr_System_CampaignManager.current.Player.RefID;
         List<string> lines = new List<string>();
         List<int> keys = new List<int>();
         keys.AddRange(StatLog.Keys);
+        keys.AddRange(RelationLog.Keys);
         keys.AddRange(ExpLog.Keys);
         Utility.DistinctInPlace(keys);
 
@@ -333,6 +350,16 @@ public class ExperienceLog
                     }
                 }
             }
+            if (RelationLog.TryGetValue(key, out var relByTarget) && relByTarget.TryGetValue(playerRef, out var playerScores))
+            {
+                foreach (var scoreKvp in playerScores)
+                {
+                    if (scoreKvp.Value == 0) continue;
+                    hasvalue = true;
+                    var relIDStr = $"relationship_{scoreKvp.Key.ToString().ToLower()}";
+                    s += LocalizeDictionary.QueryThenParse(relIDStr) + scoreKvp.Value.ToString("+0.##;-0.##") + " ";
+                }
+            }
             if (ExpLog.TryGetValue(key, out var kvp_refID2) && kvp_refID2.Values.Count > 0)
             {
                 foreach (var kvp in kvp_refID2)
@@ -350,6 +377,40 @@ public class ExperienceLog
         }
         if (lines.Count < 1) return "";
         return $"{String.Join('\n', lines.ToArray())}";
+    }
+
+    public string PrintContent_NpcRelationsTooltip()
+    {
+        if (RelationLog.Count == 0) return "";
+        int playerRef = scr_System_CampaignManager.current.Player.RefID;
+        List<string> lines = new List<string>();
+        foreach (var sourceKvp in RelationLog)
+        {
+            var sourceChara = scr_System_CampaignManager.current.FindInstanceByID(sourceKvp.Key);
+            string sourceName = sourceChara != null ? sourceChara.FirstName : $"#{sourceKvp.Key}";
+            string s = sourceName + ": ";
+            bool hasValue = false;
+            foreach (var targetKvp in sourceKvp.Value)
+            {
+                if (targetKvp.Key == playerRef) continue;
+                var targetChara = scr_System_CampaignManager.current.FindInstanceByID(targetKvp.Key);
+                string targetName = targetChara != null ? targetChara.FirstName : $"#{targetKvp.Key}";
+                string targetEntry = "";
+                foreach (var scoreKvp in targetKvp.Value)
+                {
+                    if (scoreKvp.Value == 0) continue;
+                    var relIDStr = $"relationship_{scoreKvp.Key.ToString().ToLower()}";
+                    targetEntry += LocalizeDictionary.QueryThenParse(relIDStr) + scoreKvp.Value.ToString("+0.##;-0.##") + " ";
+                }
+                if (targetEntry.Length > 0)
+                {
+                    hasValue = true;
+                    s += $"{targetName} {targetEntry}";
+                }
+            }
+            if (hasValue) lines.Add(s.TrimEnd());
+        }
+        return String.Join("\n", lines);
     }
     /*
     public string PrintContent_Relations()

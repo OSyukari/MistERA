@@ -136,13 +136,23 @@ public class CharaTemplateGenerator : I_CharaGen
     {
         var str = JsonConvert.SerializeObject(original_template, UtilityEX.SerializerSettings);
         var template = JsonConvert.DeserializeObject<Character_Trainable>(str, UtilityEX.SerializerSettings);
+        // The character's Template is not serialized. Clone it separately so generators neither
+        // edit the shared base nor lose overrides from a child generator.
+        var source = original_template.Template;
+        var seed = (CharaTemplate)JsonConvert.DeserializeObject(
+            JsonConvert.SerializeObject(source, UtilityEX.SerializerSettings), source.GetType(), UtilityEX.SerializerSettings);
+        seed.refID = source.refID;
+        template.Template = seed;
 
         // template.BaseID = ID;
         if (title != "") template.Title = title;
+        if (excludeStartingItemIDs.Count > 0)
+            template.Template.initialInventory.RemoveAll(item => excludeStartingItemIDs.Contains(item.ID));
         template.Template.overrideInventory = inventoryOverride;
         // Appearance left unset keeps whatever gender the picked base/child generator already has,
         // so a generator can mix male and female children without overwriting them.
         if (Appearance.HasValue) template.Template.SetGender(Appearance.Value);
+        ApplyTraitOverrides(template, seed);
         // like Appearance: the outermost generator that sets it wins (the personality is read at Initialize)
         if (!string.IsNullOrEmpty(personalityIDOverride)) template.Template.personalityID = personalityIDOverride;
         if (useNameGen)
@@ -176,6 +186,37 @@ public class CharaTemplateGenerator : I_CharaGen
         return template;
     }
 
+    void ApplyTraitOverrides(Character_Trainable character, CharaTemplate seed)
+    {
+        if (traitOverrides == null || traitOverrides.Count == 0) return;
+
+        var raceKeywords = new List<string>();
+        Trait_Requirement.GetRaceKeywords(character, raceKeywords);
+        var trainable = seed as CharaTrainableTemplate;
+        foreach (var id in traitOverrides)
+        {
+            var trait = BodyTraitUtility.Resolve(id);
+            var group = trait?.Parent;
+            if (group == null || !trait.IsValidFor(raceKeywords, seed.Appearance)) continue;
+            if (group.Type == Trait_Type.Body_Sex && trainable == null) continue;
+
+            bool exclusive = BodyTraitUtility.IsExclusiveGroup(group);
+            Predicate<string> conflicts = existing => existing == trait.ID ||
+                (exclusive && BodyTraitUtility.Resolve(existing)?.Parent?.ID == group.ID);
+            // Body seeds may also be authored in the wrong list, so check all three lists.
+            seed.traits?.RemoveAll(conflicts);
+            seed.traits_body?.RemoveAll(conflicts);
+            trainable?.traits_body_sex?.RemoveAll(conflicts);
+
+            switch (group.Type)
+            {
+                case Trait_Type.Body: (seed.traits_body ??= new List<string>()).Add(trait.ID); break;
+                case Trait_Type.Body_Sex: (trainable.traits_body_sex ??= new List<string>()).Add(trait.ID); break;
+                default: (seed.traits ??= new List<string>()).Add(trait.ID); break;
+            }
+        }
+    }
+
 
     List<I_CharaGen> childTemplates = null;
 
@@ -188,6 +229,9 @@ public class CharaTemplateGenerator : I_CharaGen
     /// <summary>Personality for generated characters (e.g. the gendered voice when a gender-neutral base is shared); empty
     /// keeps the base/child's own.</summary>
     public string personalityIDOverride = "";
+    /// <summary>Trait IDs applied in order after Appearance. The last valid ID in each exclusive group wins.</summary>
+    public List<string> traitOverrides = new List<string>();
+    public List<string> excludeStartingItemIDs = new List<string>();
     public List<presetInventory> inventoryOverride = new List<presetInventory>();
     public List<string> basicExperienceOverride = new List<string>();
     public List<string> experienceOverride = new List<string>();

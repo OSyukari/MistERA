@@ -3731,6 +3731,20 @@ public static class EventUtility
                 }
                 return delivered;
             }
+            case Event.EventEntry.ExecutionType.TickLabor:
+            {
+                if (exec.arguments.Count < 1) return false;
+                if (!TryResolveExecTargets(owner, exec.arguments[0], out var laborTargets))
+                {
+                    Debug.LogError($"TickLabor missing target scopeKey {exec.arguments[0]}");
+                    return false;
+                }
+                foreach (var c in laborTargets)
+                {
+                    c?.TickLabor();
+                }
+                return true;
+            }
             case Event.EventEntry.ExecutionType.StartEventChain:
             case Event.EventEntry.ExecutionType.SetChainNext:
             {
@@ -4725,9 +4739,12 @@ public static class EventUtility
                     foreach (var message in owner.message.messages_exp)
                     {
                         owner.ObserveExperience(message);
-                        scr_UpdateHandler.current.AddEventCallback(() => {
-                            scr_System_CampaignManager.current.AddLog(message, logOwner.Self, true, null, snap);
-                        });
+                        if (owner.isVisible)
+                        {
+                            scr_UpdateHandler.current.AddEventCallback(() => {
+                                scr_System_CampaignManager.current.AddLog(message, logOwner.Self, true, null, snap);
+                            });
+                        }
                     }
                     owner.message.messages_exp.Clear();
                 }

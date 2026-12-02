@@ -543,6 +543,7 @@ public class Character_Body
     {
         _cached_bodyTraits = null;
         _cached_bodyTraitsByGroup = null;
+        Owner?.InvalidateActorTags();
     }
 
     /// <summary>
@@ -877,10 +878,11 @@ public class Character_Body
     {
         if (item == null || item.Comp_Equippable == null) return false;
         if (!item.Comp_Equippable.CanBeWornBy(Owner, out _, explain: false)) return false;
-        foreach (BodyPart_Instance part in Body)
-        {
-            if (part.PreviewEquip(item, out bool replaces)) return !replaces;
-        }
+        if (PreviewEquipMain(item, out bool resolvable, out bool replaces))
+            return !replaces;
+        if (!resolvable)
+            foreach (BodyPart_Instance part in Body)
+                if (part.PreviewEquip(item, out bool partReplaces)) return !partReplaces;
         return false;
     }
 
@@ -892,10 +894,23 @@ public class Character_Body
     {
         if (item == null || item.Comp_Equippable == null) return false;
         if (!item.Comp_Equippable.CanBeWornBy(Owner, out _, explain: false)) return false;
-        foreach (BodyPart_Instance part in Body)
-        {
-            if (part.PreviewEquip(item, out bool replaces, preserveProtected)) return replaces;
-        }
+        if (PreviewEquipMain(item, out bool resolvable, out bool replaces, preserveProtected))
+            return replaces;
+        if (!resolvable)
+            foreach (BodyPart_Instance part in Body)
+                if (part.PreviewEquip(item, out bool partReplaces, preserveProtected)) return partReplaces;
+        return false;
+    }
+
+    /// <summary>EquipItem has a main slot to put this item on (body part or organ), displacement allowed.</summary>
+    public bool WouldFit(Item_Instance item)
+    {
+        if (item == null || item.Comp_Equippable == null) return false;
+        if (PreviewEquipMain(item, out bool resolvable, out _))
+            return true;
+        if (!resolvable)
+            foreach (BodyPart_Instance part in Body)
+                if (part.PreviewEquip(item, out _)) return true;
         return false;
     }
 
@@ -919,6 +934,117 @@ public class Character_Body
             if (!slots.TryGetValue(key, out int id) || (id != item.RefID && !CanReplaceOutfitEquipment(id))) return false;
         }
         return true;
+    }
+
+    /// <summary>
+    /// Every equipSlot key of the item with the body parts carrying it, first part first (left-first, like the legacy
+    /// per-part loop for Hand / Thigh pairs). keys[i] is claimed on candidates[i]; duplicate slots resolve once.
+    /// False when a key lives on no body part (organ items - Mouth, Nipples... - take the legacy organ path instead).
+    /// </summary>
+    bool TryResolveMainSlots(Item_Instance item, out List<string> keys, out List<List<BodyPart_Instance>> candidates)
+    {
+        keys = null;
+        candidates = null;
+        var comp = item.Comp_Equippable;
+        if (comp == null || comp.equipSlot == null || comp.equipSlot.Count == 0) return false;
+        var seen = new HashSet<string>();
+        keys = new List<string>(comp.equipSlot.Count);
+        candidates = new List<List<BodyPart_Instance>>(comp.equipSlot.Count);
+        foreach (var slot in comp.equipSlot)
+        {
+            string key = comp.equipLayer.ToString() + "||" + slot.ToString();
+            if (!seen.Add(key)) continue;
+            var carriers = new List<BodyPart_Instance>();
+            foreach (BodyPart_Instance part in Body)
+                if (part.HasMainKey(key)) carriers.Add(part);
+            if (carriers.Count == 0) return false;
+            keys.Add(key);
+            candidates.Add(carriers);
+        }
+        return keys.Count > 0;
+    }
+
+    /// <summary>
+    /// Mirrors EquipMainSlots without changing anything: every main slot is free, already the item's, or holds an item
+    /// that could come off. resolvable = the slots live on body parts (false = organ item, use the legacy part preview);
+    /// replaces = at least one slot would displace another item.
+    /// </summary>
+    bool PreviewEquipMain(Item_Instance item, out bool resolvable, out bool replaces, bool preserveProtected = false)
+    {
+        replaces = false;
+        resolvable = TryResolveMainSlots(item, out var keys, out var candidates);
+        if (!resolvable) return false;
+        bool fits = false;
+        for (int i = 0; i < keys.Count; i++)
+        {
+            bool keyFits = false;
+            for (int c = 0; c < candidates[i].Count; c++)
+            {
+                int occupant = candidates[i][c].GetMainRef(keys[i]);
+                if (occupant == -1 || occupant == item.RefID) { keyFits = true; break; }
+                if (preserveProtected && !CanReplaceOutfitEquipment(occupant)) continue;
+                keyFits = true;
+                replaces = true;
+                break;
+            }
+            if (!keyFits) return false;
+            fits = true;
+        }
+        return fits;
+    }
+
+    /// <summary>
+    /// Equips the item into its main slots on the resolved body parts (a leotard spans Torso on the chest and Lower
+    /// on the pelvis). Multi-slot items are all-or-nothing: a slot that can't be claimed rolls the whole item back off.
+    /// Displaced items are unequipped first (event-locked ones can refuse and keep their slot).
+    /// </summary>
+    bool EquipMainSlots(Item_Instance item, List<string> keys, List<List<BodyPart_Instance>> candidates, bool preserveProtected)
+    {
+        // no-mutation pass: every key needs a slot that is free, ours, or allowed to come off
+        for (int i = 0; i < keys.Count; i++)
+            if (!HasViableMainSlot(item, keys[i], candidates[i], preserveProtected)) return false;
+
+        bool equipped = false;
+        for (int i = 0; i < keys.Count; i++)
+        {
+            for (int c = 0; c < candidates[i].Count; c++)
+            {
+                BodyPart_Instance part = candidates[i][c];
+                int occupant = part.GetMainRef(keys[i]);
+                if (occupant == item.RefID) { equipped = true; break; }
+                if (occupant != -1)
+                {
+                    if (preserveProtected && !CanReplaceOutfitEquipment(occupant)) continue;
+                    Owner.UnequipItem(occupant, -1, true);
+                    occupant = part.GetMainRef(keys[i]);
+                    if (occupant != -1) continue;
+                }
+                part.SetMainRef(keys[i], item.RefID);
+                equipped = true;
+                break;
+            }
+        }
+        if (!equipped) return false;
+        // all-or-nothing: an item that only got some of its slots is rolled back whole
+        for (int i = 0; i < keys.Count; i++)
+            if (!candidates[i].Exists(part => part.GetMainRef(keys[i]) == item.RefID))
+            {
+                UnequipItem(item.RefID);
+                return false;
+            }
+        return true;
+    }
+
+    /// <summary>A main slot that is free, the item's own, or held by an item allowed to come off.</summary>
+    bool HasViableMainSlot(Item_Instance item, string key, List<BodyPart_Instance> candidates, bool preserveProtected)
+    {
+        for (int c = 0; c < candidates.Count; c++)
+        {
+            int occupant = candidates[c].GetMainRef(key);
+            if (occupant == -1 || occupant == item.RefID) return true;
+            if (!preserveProtected || CanReplaceOutfitEquipment(occupant)) return true;
+        }
+        return false;
     }
 
     public bool EquipItem(int itemRefID, int count = 1, bool forceEquip = false, bool preserveProtected = false,
@@ -949,6 +1075,10 @@ public class Character_Body
                 }
             }
         }
+        else if (TryResolveMainSlots(item, out var keys, out var candidates))
+            // main slots span body parts (leotard: Torso + Lower): all-or-nothing transaction, no per-part fallback
+            // (the per-part loop would equip only the one slot each part carries)
+            equipped = EquipMainSlots(item, keys, candidates, preserveProtected);
         else foreach (BodyPart_Instance part in Body)
         {
             if (part.EquipItem(item, forceEquip, preserveProtected))

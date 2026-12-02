@@ -623,7 +623,11 @@ public partial class EvaluationPackage : I_ResultStorage
     /// <param name="isThreat"></param>
     protected Modifiers CalculateWillingness(bool isDoer, Character_Trainable self, Character_Trainable target, bool isThreat)
     {
-        isThreat = isThreat || ( Receiver == self && Package.isForced);
+        bool forcedSelf = Package != null && Package.isForced
+            && (Package.forcedByDoerRefusal
+                ? (isDoer && Doer == self && target == p.Master)
+                : (!isDoer && Receiver == self));
+        isThreat = isThreat || forcedSelf;
 
         Character_Relationship rel = self.Relationships.FindRelationshipWith(target);
         // Permission sources and expiry are live; never share an initialized parent modifier between evaluations.
@@ -1303,7 +1307,13 @@ public partial class EvaluationPackage : I_ResultStorage
 
         string ss = "";
 
-        if (hasReceiver) ss += full ? checkResults_receiver : checkResults_receiver_short;
+        if (hasReceiver)
+        {
+            bool showDoer = p != null && p.Master != null && p.Master != Doer && Doer != null && Doer.RefID != 0;
+            string doerText = showDoer ? (full ? checkResults_doer : checkResults_doer_short) : "";
+            string receiverText = full ? checkResults_receiver : checkResults_receiver_short;
+            ss = !string.IsNullOrEmpty(doerText) ? $"{doerText}\n{receiverText}" : receiverText;
+        }
         else ss += full ? checkResults_doer : checkResults_doer_short;
         
         return ss;
@@ -1617,7 +1627,7 @@ public partial class EvaluationPackage : I_ResultStorage
                 }
             }
         }
-        if (Receiver != null && Receiver.RefID != 0)
+        if (Receiver != null && Receiver.RefID != 0 && !(response == Memory_Response.Refuse && refusalCausedByDoer))
         {
             var refusalContext = response == Memory_Response.Refuse && !RefusalCausedByDoer && Receiver != Doer
                 ? ResponseEntry.RefusalContext.ReceiverDeclined : ResponseEntry.RefusalContext.None;

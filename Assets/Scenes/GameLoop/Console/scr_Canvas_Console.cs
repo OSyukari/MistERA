@@ -150,7 +150,8 @@ public class scr_Canvas_Console : scr_Menu, IPointerClickHandler
         "forceConscious",
         "advanceTime",
         "setCalendar",
-        "regenBody"
+        "regenBody",
+        "restoreENST"
     };
 
     string[] devConsoleCommands = new string[]

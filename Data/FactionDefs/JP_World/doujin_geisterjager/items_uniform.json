@@ -11,9 +11,8 @@
             "comp_Equippable": {
               "requireActorTags_any": ["humanrace", "humanoid", "android"],
               "intendedFor": { "appearance": ["Female"] },
-              "equipSlot": ["Torso"],
-              "equipLayer": "Inner",
-              "coverSlot": ["Lower"]
+              "equipSlot": ["Torso", "Lower"],
+              "equipLayer": "Inner"
             }
           }
         ]

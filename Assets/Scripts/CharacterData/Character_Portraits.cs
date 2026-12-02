@@ -2106,6 +2106,7 @@ public class PortraitManager
         public override bool isValid()
         {
             if (Disable) return false;
+
             EnsureExternalConfigLoaded();
             return layers != null && layers.Count > 0;
         }
@@ -2193,26 +2194,18 @@ public class PortraitManager
             }
         }
 
-        static readonly List<string> _braCheckTags = new List<string> { "breast", "torso" };
-        static readonly List<string> _pantyCheckTags = new List<string> { "vagina", "lower" };
-
-        static bool HasExactLayerEquip(Character_Body body, List<string> partTags, BodyEquipLayer targetLayer)
+        static bool HasClothingInSlot(Character_Body body, BodyEquipLayer layer, BodyPartEquipSlot slot, string itemTag = null)
         {
             if (body?.Body == null) return false;
             foreach (var part in body.Body)
             {
-                if (part == null) continue;
-                bool matched = false;
-                for (int i = 0; i < partTags.Count; i++)
-                {
-                    if (part.hasTag(partTags[i])) { matched = true; break; }
-                }
-                if (!matched) continue;
-                foreach (var slot in part.availableSlots)
-                {
-                    if (part.TryGetEquip(out _, targetLayer, slot) || part.TryGetCover(out _, targetLayer, slot))
-                        return true;
-                }
+                if (part == null || !part.availableSlots.Contains(slot)) continue;
+                if (part.TryGetEquip(out var equipped, layer, slot) &&
+                    (itemTag == null || equipped.Tags.Contains(itemTag)))
+                    return true;
+                if (part.TryGetCover(out var covering, layer, slot) &&
+                    (itemTag == null || covering.Tags.Contains(itemTag)))
+                    return true;
             }
             return false;
         }
@@ -2232,13 +2225,23 @@ public class PortraitManager
                 bool clothedBottom = body.GetRevealingScoreByTag("lower", BodyEquipLayer.Skin) > 0;
                 bool anyTop = body.GetRevealingScoreByTag("breast", BodyEquipLayer.None) > 0 || body.GetRevealingScoreByTag("torso", BodyEquipLayer.None) > 0;
                 bool anyBottom = body.GetRevealingScoreByTag("vagina", BodyEquipLayer.None) > 0 || body.GetRevealingScoreByTag("lower", BodyEquipLayer.None) > 0;
-                bool hasBra = HasExactLayerEquip(body, _braCheckTags, BodyEquipLayer.Skin);
-                bool hasPanty = HasExactLayerEquip(body, _pantyCheckTags, BodyEquipLayer.Skin);
+                bool hasBra = HasClothingInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Torso);
+                bool hasPanty = HasClothingInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Lower);
 
                 if (!anyTop) tags.Add("sprite_top_bare");
-                if (!anyBottom) tags.Add("sprite_bottom_bare");
+                if (!anyBottom)
+                {
+                    tags.Add("sprite_bottom_bare");
+                    var hairTags = body.GetBodyTrait(BodyTraitUtility.Group_PubicHair)?.tags;
+                    if (hairTags != null && (hairTags.Contains(BodyTraitUtility.Tag_PubesSparse) || hairTags.Contains(BodyTraitUtility.Tag_PubesDense)))
+                        tags.Add("sprite_pubes_present");
+                }
                 if (hasBra) tags.Add("sprite_has_bra");
                 if (hasPanty) tags.Add("sprite_has_panty");
+                if (hasBra && HasClothingInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Torso, "erotic"))
+                    tags.Add("skin_erotic_top");
+                if (hasPanty && HasClothingInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Lower, "erotic"))
+                    tags.Add("skin_erotic_bottom");
                 if (clothedTop != clothedBottom) tags.Add("sprite_half_dressed");
 
                 // Special outfit tags from equipped clothing items (ID / Tags)
@@ -2268,15 +2271,24 @@ public class PortraitManager
 
                         if (itemTags != null)
                         {
+                            if (item.Comp_Equippable?.equipLayer == BodyEquipLayer.Inner && itemTags.Contains("erotic"))
+                                tags.Add("inner_erotic");
+
                             for (int ti = 0; ti < itemTags.Count; ti++)
                             {
                                 string t = itemTags[ti];
-                                if (!string.IsNullOrEmpty(t) && t.StartsWith("sprite_", StringComparison.Ordinal))
+                                if (t == "school_uniform" || t == "leather_shoes" || t == "glasses" || t == "gas_mask" ||
+                                    t?.StartsWith("sprite_", StringComparison.Ordinal) == true)
                                     tags.Add(t);
                             }
                         }
                     }
                 }
+
+                if (!tags.Contains("inner_erotic") &&
+                    (HasClothingInSlot(body, BodyEquipLayer.Inner, BodyPartEquipSlot.Torso) ||
+                     HasClothingInSlot(body, BodyEquipLayer.Inner, BodyPartEquipSlot.Lower)))
+                    tags.Add("inner_casual");
 
                 if (clothedTop || clothedBottom)
                 {
@@ -2299,34 +2311,19 @@ public class PortraitManager
                     tags.Add("sprite_naked");
                 }
 
-                // Breast size tiers (绝壁 / 贫乳 / 普乳 / 巨乳 / 爆乳)
-                string sizeB = body.Size_B?.ID ?? "";
-                switch (sizeB)
+                // Tattoos expose their region tags. Fresh and dried surface traces share the "cum" definition tag.
+                foreach (var (_, t) in body.GetTraces())
                 {
-                    case "trait_Size_B_none":
-                    case "trait_Size_B_AAA":
-                        tags.Add("bust_flat");
-                        break;
-                    case "trait_Size_B_AA":
-                    case "trait_Size_B_A":
-                        tags.Add("bust_small");
-                        break;
-                    case "trait_Size_B_B":
-                    case "trait_Size_B_C":
-                        tags.Add("bust_medium");
-                        break;
-                    case "trait_Size_B_D":
-                    case "trait_Size_B_E":
-                        tags.Add("bust_large");
-                        break;
-                    case "trait_Size_B_F":
-                    case "trait_Size_B_G":
-                    case "trait_Size_B_H":
-                        tags.Add("bust_huge");
-                        break;
-                    default:
-                        tags.Add("bust_medium");
-                        break;
+                    var traceTags = t.Base?.tags;
+                    if (traceTags == null) continue;
+                    if (traceTags.Contains("cum") && !tags.Contains("trace_cum"))
+                        tags.Add("trace_cum");
+                    for (int ti = 0; ti < traceTags.Count; ti++)
+                    {
+                        string tt = traceTags[ti];
+                        if (!string.IsNullOrEmpty(tt) && tt.StartsWith(TraceUtility.TattooTag, StringComparison.Ordinal) && !tags.Contains(tt))
+                            tags.Add(tt);
+                    }
                 }
 
                 // Futanari / male parts
@@ -2336,6 +2333,7 @@ public class PortraitManager
                 float vFillPct = 0f;
                 float aFillPct = 0f;
                 bool bellyInflated = false;
+                bool lowerBellyExpanded = false;
                 bool stomachCum = false;
                 bool vToy = false;
                 bool aToy = false;
@@ -2349,9 +2347,18 @@ public class PortraitManager
                         var organ = internals[i];
                         if (organ == null) continue;
 
-                        bool isVagOrWomb = organ.hasTag("vagina") || organ.hasTag("womb");
-                        bool isAnal = organ.hasTag("anus") || organ.hasTag("guts");
+                        bool isWomb = organ.hasTag("womb");
+                        bool isGuts = organ.hasTag("guts");
+                        bool isVagOrWomb = isWomb || organ.hasTag("vagina");
+                        bool isAnal = isGuts || organ.hasTag("anus");
                         bool isStomach = organ.hasTag("stomach");
+
+                        if ((isVagOrWomb || isAnal || isStomach) && organ.isVisiblyExpanded)
+                        {
+                            bellyInflated = true;
+                            if ((isWomb || isGuts) && organ.Parent?.Base?.tags?.Contains("lower") == true)
+                                lowerBellyExpanded = true;
+                        }
 
                         if (isVagOrWomb)
                         {
@@ -2360,7 +2367,6 @@ public class PortraitManager
                                 float pct = Mathf.Max(organ.ExpandedCapacityPercentageLiquid, organ.CumVolume > 0f ? 0.25f : 0f);
                                 if (pct > vFillPct) vFillPct = pct;
                             }
-                            if (organ.isVisiblyExpanded) bellyInflated = true;
                             if (organ.hasTag("vagina") && organ.EffectiveLubrication >= 2f) wet = true;
                             if (HasInsertedToy(organ)) vToy = true;
                         }
@@ -2371,13 +2377,11 @@ public class PortraitManager
                                 float pct = Mathf.Max(organ.ExpandedCapacityPercentageLiquid, organ.CumVolume > 0f ? 0.3f : 0f);
                                 if (pct > aFillPct) aFillPct = pct;
                             }
-                            if (organ.isVisiblyExpanded) bellyInflated = true;
                             if (HasInsertedToy(organ)) aToy = true;
                         }
-                        else if (isStomach)
+                        else if (isStomach && organ.ContainsCum)
                         {
-                            if (organ.ContainsCum) stomachCum = true;
-                            if (organ.isVisiblyExpanded) bellyInflated = true;
+                            stomachCum = true;
                         }
                     }
                 }
@@ -2390,6 +2394,7 @@ public class PortraitManager
                 if (aFillPct >= 0.80f) tags.Add("a_cum_80");
                 if (vFillPct >= 0.50f || aFillPct >= 0.50f) bellyInflated = true;
                 if (bellyInflated) tags.Add("belly_inflated");
+                if (lowerBellyExpanded) tags.Add("lower_belly_expanded");
                 if (stomachCum) tags.Add("stomach_cum");
                 if (vToy) tags.Add("v_toy");
                 if (aToy) tags.Add("a_toy");
@@ -2515,8 +2520,7 @@ public class PortraitManager
 
         string ResolveCompositeKey(List<string> tags, int clickVariant = 0)
         {
-            EnsureExternalConfigLoaded();
-            if (layers == null || layers.Count == 0) return "";
+            if (!isValid()) return "";
 
             var character = Owner?.Owner;
             List<string> evalTags = tags != null ? new List<string>(tags) : new List<string>();
@@ -2524,6 +2528,7 @@ public class PortraitManager
             if (clickVariant > 1) evalTags.Add("portrait_alt_" + clickVariant);
             if (character != null)
             {
+                character.AppendActorTags(evalTags);
                 AppendSpriteStateTags(character, evalTags);
                 Utility.DistinctInPlace(evalTags);
             }

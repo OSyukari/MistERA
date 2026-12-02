@@ -364,6 +364,21 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
     internal int GetLowerSkinEquipment()
         => contentsIndex != null && contentsIndex.TryGetValue("Skin||Lower", out int id) ? id : -1;
 
+    /// <summary>Carries this "Layer||Slot" key as a main equip slot (slot an item is worn on, not covered).</summary>
+    internal bool HasMainKey(string key) => contentsIndex != null && contentsIndex.ContainsKey(key);
+
+    /// <summary>The item worn on this "Layer||Slot" main key, -1 when free.</summary>
+    internal int GetMainRef(string key)
+        => contentsIndex != null && contentsIndex.TryGetValue(key, out int id) ? id : -1;
+
+    /// <summary>Wears the item on this "Layer||Slot" main key (cross-part main-slot equipping, Character_Body.EquipMainSlots).</summary>
+    internal void SetMainRef(string key, int itemRefID)
+    {
+        if (contentsIndex == null || !contentsIndex.ContainsKey(key)) return;
+        contentsIndex[key] = itemRefID;
+        ClearEquipCache();
+    }
+
 
     /// <summary>
     /// Return -1 fail, return 0 success return 1+ swapped gear
@@ -497,33 +512,31 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
 
     /// <summary>
     /// Mirrors EquipItem(item) without changing anything: true if this part (or one of its organs) would take the item;
-    /// replaces = that would displace another item.
+    /// replaces = that would displace another item. False when the part lacks any of the item's equip slots:
+    /// a part never takes an item partially (multi-part items equip through Character_Body.EquipMainSlots).
     /// </summary>
     public bool PreviewEquip(Item_Instance item, out bool replaces, bool preserveProtected = false)
     {
         replaces = false;
         var comp = item.Comp_Equippable;
         if (comp == null) return false;
-        bool equipped = false, unequip = false, displaces = false;
+        bool equipped = false, displaces = false;
         if (!preserveProtected || Owner.Body.CanFitOutfitMainSlots(item, contentsIndex)) foreach (var slot in comp.equipSlot)
         {
             string Tuple = comp.equipLayer.ToString() + "||" + slot.ToString();
-            if (contentsIndex.TryGetValue(Tuple, out var current))
+            if (!contentsIndex.TryGetValue(Tuple, out var current))
             {
-                if (current == -1) equipped = true;
-                else if (current != item.RefID)
-                {
-                    equipped = true;
-                    displaces = true;
-                }
-            }
-            else
-            {
-                if (equipped) unequip = true;
                 equipped = false;
+                displaces = false;
+                break;
+            }
+            if (current == -1) equipped = true;
+            else if (current != item.RefID)
+            {
+                equipped = true;
+                displaces = true;
             }
         }
-        if (unequip) equipped = false;
         if (equipped)
         {
             replaces = displaces;

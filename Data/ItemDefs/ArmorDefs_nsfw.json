@@ -140,6 +140,7 @@
         },
         {
             "id":"clothing_skin_clit_piercing",
+            "Tags":["sprite_clit_piercing"],
             "promptTags":["clitoral piercing","piercing"],
             "itemComps_Template":[
                 {

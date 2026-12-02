@@ -343,6 +343,7 @@
             "entries": [
                 {
                     "trait_ID": "trait_Size_B_none",
+                    "tags": ["bust_flat"],
                     "trait_displayname": "No Breast",
                     "isDisplayable":false,
                     "trait_score":0,
@@ -350,6 +351,7 @@
                 },
                 {
                     "trait_ID": "trait_Size_B_AAA",
+                    "tags": ["bust_flat"],
                     "promptTags":["nipples"],
                     "trait_displayname": "Nipples",
                     "isDisplayable":false,
@@ -358,6 +360,7 @@
                 },
                 {
                     "trait_ID": "trait_Size_B_AA",
+                    "tags": ["bust_small"],
                     "promptTags_always":["flat chest"],
                     "promptTags":["nipples"],
                     "trait_displayname": "Very Small",
@@ -366,6 +369,7 @@
                 },
                 {
                     "trait_ID": "trait_Size_B_A",
+                    "tags": ["bust_small"],
                     "promptTags_always":["small breasts"],
                     "promptTags":["nipples"],
                     "trait_displayname": "Small",
@@ -374,6 +378,7 @@
                 },
                 {
                     "trait_ID": "trait_Size_B_B",
+                    "tags": ["bust_medium"],
                     "promptTags_always":["medium breasts"],
                     "promptTags":["nipples"],
                     "trait_displayname": "Average",
@@ -382,6 +387,7 @@
                 },
                 {
                     "trait_ID": "trait_Size_B_C",
+                    "tags": ["bust_medium"],
                     "promptTags_always":["medium breasts"],
                     "promptTags":["nipples"],
                     "trait_displayname": "Average+",
@@ -390,6 +396,7 @@
                 },
                 {
                     "trait_ID": "trait_Size_B_D",
+                    "tags": ["bust_large"],
                     "promptTags_always":["large breasts"],
                     "promptTags":["nipples"],
                     "trait_displayname": "Big",
@@ -398,6 +405,7 @@
                 },
                 {
                     "trait_ID": "trait_Size_B_E",
+                    "tags": ["bust_large"],
                     "promptTags_always":["large breasts"],
                     "promptTags":["nipples"],
                     "trait_displayname": "Bigger",
@@ -406,6 +414,7 @@
                 },
                 {
                     "trait_ID": "trait_Size_B_F",
+                    "tags": ["bust_huge"],
                     "promptTags_always":["huge breasts"],
                     "promptTags":["nipples"],
                     "trait_displayname": "Huge",
@@ -414,6 +423,7 @@
                 },
                 {
                     "trait_ID": "trait_Size_B_G",
+                    "tags": ["bust_huge"],
                     "promptTags_always":["huge breasts"],
                     "promptTags":["nipples"],
                     "trait_displayname": "Yuge",
@@ -422,6 +432,7 @@
                 },
                 {
                     "trait_ID": "trait_Size_B_H",
+                    "tags": ["bust_huge"],
                     "promptTags_always":["gigantic breasts"],
                     "promptTags":["nipples"],
                     "trait_displayname": "Holy",

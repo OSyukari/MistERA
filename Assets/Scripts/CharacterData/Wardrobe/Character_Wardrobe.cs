@@ -128,9 +128,7 @@ public partial class Character_Wardrobe
             var organ = piece.GetOrgan(owner.Body);
             return organ != null && organ.PreviewEquip(item, out _);
         }
-        foreach (var part in owner.Body.Body)
-            if (part.PreviewEquip(item, out _)) return true;
-        return false;
+        return owner.Body.WouldFit(item);
     }
 
     bool HasReadyEquipmentChange()

@@ -385,6 +385,44 @@
                         ]
                     }
                 ]
+            },
+            {
+                "ID": "Equipment_TattooDesign",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": true,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "question": "Equipment_TattooDesign",
+                        "npcDecides": false,
+                        "loadOptionsKey": "equipmentOptions",
+                        "loadOptionsResults": [
+                            {
+                                "Type": "EventEnd"
+                            }
+                        ],
+                        "options": [
+                            {
+                                "option": "Equipment_Cancel",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
             }
         ]
     },
@@ -393,6 +431,10 @@
             "zh-cn": {
                 "Equipment_BodyTarget": "选择要处理的部位",
                 "Equipment_PiercingShape": "选择穿饰的样式",
+                "Equipment_TattooDesign": "选择要纹的图案",
+                "Equipment_TattooRemove": "移除$trace$",
+                "Equipment_TattooRemove_tooltip": "把这个纹身从身上彻底洗掉。",
+                "Equipment_TattooAlreadyThere": "这个部位已经有这个纹身了。",
                 "Equipment_ShapeNoSlot": "这个部位戴不了这种样式。",
                 "Equipment_PiercingRemovalQuestion": "要取下$item$吗？",
                 "Equipment_PiercingRemove": "取下",
@@ -406,6 +448,10 @@
             "en-us": {
                 "Equipment_BodyTarget": "Choose the body part",
                 "Equipment_PiercingShape": "Choose a piercing shape",
+                "Equipment_TattooDesign": "Choose a tattoo",
+                "Equipment_TattooRemove": "Remove $trace$",
+                "Equipment_TattooRemove_tooltip": "Washes this tattoo off the body for good.",
+                "Equipment_TattooAlreadyThere": "This body part already has this tattoo.",
                 "Equipment_ShapeNoSlot": "This body part can't take this shape.",
                 "Equipment_PiercingRemovalQuestion": "Remove $item$?",
                 "Equipment_PiercingRemove": "Take it off",

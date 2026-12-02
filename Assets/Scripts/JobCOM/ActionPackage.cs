@@ -830,6 +830,11 @@ public abstract class ActionPackage
     }
 
     [JsonIgnore] public bool isForced { get { return this.extraCOMTags.Contains("forced"); } }
+    /// <summary>
+    /// True when this forced retry (isForced) was triggered because the doer refused the master's order,
+    /// rather than the receiver refusing. Pressure bonuses, fear/trust effects, etc. target the doer instead of the receiver.
+    /// </summary>
+    [JsonProperty] public bool forcedByDoerRefusal = false;
     [JsonIgnore] public virtual bool isPlayerRelatedPackage
     {
         get { return (actorRefs != null && actorRefs.Contains(0)) || (DoerRefs != null && DoerRefs.Contains(0)) || (ReceiverRefs != null && ReceiverRefs.Contains(0)) || this.masterRef == 0; }
@@ -1978,6 +1983,7 @@ public abstract class ActionPackage
         }
 
         packages.Clear();
+        shuffledList.Clear();
         if (targetCOM.requirements.TreatReceiverAsDoer)
         {
             var tempArr = new List<Character_Trainable>();
@@ -2231,6 +2237,7 @@ public abstract class ActionPackage
             for (int r = 0; r < refs.Count; r++)
                 if (refusers.Contains(refs[r])) { packages.RemoveAt(i); break; }
         }
+        shuffledList.Clear();
         for (int i = 0; i < refusers.Count; i++)
         {
             doerRefs.Remove(refusers[i]);
@@ -2914,15 +2921,28 @@ public abstract class ActionPackage
 
             foreach (var ep in packages)
             {
-                foreach (var participant in actors)  // comparing with all actor in the parent AP before subdividing into EPs
+                if (ep.Receiver != null && ep.Receiver != ep.Doer)
                 {
-                    CheckRelationshipChange(ep, participant, ep.Doer, ep.DoerAttitude, ep.Response, ep.DoerTargetTag, m, ep.hasPermission);
-                    if (ep.Doer != ep.Receiver) CheckRelationshipChange(ep, participant, ep.Receiver, ep.ReceiverAttitude, ep.Response, ep.ReceiverTargetTag, m, ep.hasPermission);
+                    // Paired 1:1 EP (including alternating / multi-pair commands): DC/attitude relationship changes only apply between the active pair.
+                    CheckRelationshipChange(ep, ep.Receiver, ep.Doer, ep.DoerAttitude, ep.Response, ep.DoerTargetTag, m, ep.hasPermission);
+                    CheckRelationshipChange(ep, ep.Doer, ep.Receiver, ep.ReceiverAttitude, ep.Response, ep.ReceiverTargetTag, m, ep.hasPermission);
+                }
+                else
+                {
+                    // Collective / receiver-less EP (e.g. TreatReceiverAsDoer group recreation/work): apply across all participating actors.
+                    foreach (var participant in actors)
+                    {
+                        CheckRelationshipChange(ep, participant, ep.Doer, ep.DoerAttitude, ep.Response, ep.DoerTargetTag, m, ep.hasPermission);
+                    }
                 }
                 if (isForced)
                 {   // force AP success
-
-                    if (ep.Receiver != null)
+                    if (forcedByDoerRefusal)
+                    {
+                        if (ep.Doer != null && ep.Master != null && ep.Doer != ep.Master)
+                            ep.Doer.Relationships.IncreaseRelationshipWith(ep.Master.RefID, RelationshipScoreType.Fear, ep.RecentRefusalPenalty + 1, m.exp, false);
+                    }
+                    else if (ep.Receiver != null)
                     {
                         if (ep.Doer != null && ep.Doer != ep.Receiver) ep.Receiver.Relationships.IncreaseRelationshipWith(ep.Doer.RefID, RelationshipScoreType.Fear, ep.RecentRefusalPenalty + 1, m.exp, false);
                         if (ep.Master != null && ep.Master != ep.Doer && ep.Master != ep.Receiver) ep.Receiver.Relationships.IncreaseRelationshipWith(ep.Master.RefID, RelationshipScoreType.Fear, ep.RecentRefusalPenalty + 1, m.exp, false);
@@ -2956,7 +2976,12 @@ public abstract class ActionPackage
             {   // force AP failed
                 foreach (var ep in packages)
                 {
-                    if (ep.Receiver != null)
+                    if (forcedByDoerRefusal)
+                    {
+                        if (ep.RefusalCausedByDoer && ep.Doer != null && ep.Master != null && ep.Doer != ep.Master)
+                            ep.Doer.Relationships.IncreaseRelationshipWith(ep.Master.RefID, RelationshipScoreType.Trust, -1, m.exp, false);
+                    }
+                    else if (!ep.RefusalCausedByDoer && ep.Receiver != null)
                     {
                         if (ep.Doer != null && ep.Doer != ep.Receiver) ep.Receiver.Relationships.IncreaseRelationshipWith(ep.Doer.RefID, RelationshipScoreType.Trust, -1, m.exp, false);
                         if (ep.Master != null && ep.Master!=ep.Doer && ep.Master != ep.Receiver) ep.Receiver.Relationships.IncreaseRelationshipWith(ep.Master.RefID, RelationshipScoreType.Trust, -1, m.exp, false);
@@ -3183,6 +3208,14 @@ public abstract class ActionPackage
             foreach (var pair in ListEP)
                 if (pair.Response >= Memory_Response.Accept)
                     bodyEquipment.Apply(source, pair.Doer, bodyEquipment.selfOnly ? pair.Doer : pair.Receiver);
+            PackageRepeat = false;
+        }
+        else if (targetCOM is COM_UseTattooTool tattooCOM && tattooCOM.InnerItem != null)
+        {
+            var source = targetCOM.requirements.requireInventory?.ResolveFaction(job, doer, receiver, Master)?.Inventory;
+            foreach (var pair in ListEP)
+                if (pair.Response >= Memory_Response.Accept)
+                    tattooCOM.Apply(source, pair.Doer, tattooCOM.selfOnly ? pair.Doer : pair.Receiver);
             PackageRepeat = false;
         }
         else if (targetCOM is COM_UseItemCOM && (targetCOM as COM_UseItemCOM).InnerItem != null)
@@ -4039,7 +4072,8 @@ public abstract class ActionPackage
 
         var targetDoer = this.doerRefs.Contains(0) ? scr_System_CampaignManager.current.Player : this.doer.Count == 1 ? this.doer[0] : null;
 
-        var targetEP = this.ListEP.Find(ep => ep.Doer == targetDoer);
+        var targetEP = this.ListEP.Find(ep => ep.Doer == targetDoer && ep.Response == Memory_Response.Refuse)
+            ?? this.ListEP.Find(ep => ep.Doer == targetDoer);
         bool doerCausedRefusal = targetEP != null && targetEP.RefusalCausedByDoer;
 
         // "OnAPRefuse" (Data/Events/OnActionRefuse.json) frames "self" as the requester whose request
@@ -4123,6 +4157,7 @@ public abstract class ActionPackage
             //forceAP.ResetRequest(forceAP.doerRefs, forceAP.receiverRefs, forceAP.masterRef, true);
             forceAP.Reset(true);
             forceAP.AddExtraCOMTag("forced");
+            forceAP.forcedByDoerRefusal = doerCausedRefusal;
             //Debug.Log($"adding force AP, isrepeat? {forceAP.PackageRepeat}");
             if (upgradeScene != null ? upgradeScene.ValidateUpgradeRetry(forceAP, upgradeParentAct) : forceAP.Validate())
             {

@@ -287,6 +287,9 @@ public class OutfitEquipmentPreview
     readonly List<(BodyEquipLayer, BodyPartEquipSlot)> slotKeys = new List<(BodyEquipLayer, BodyPartEquipSlot)>();
     readonly List<BodyPartEquipSlot> remainingCovers = new List<BodyPartEquipSlot>();
     readonly HashSet<BodyPartEquipSlot> blockedCovers = new HashSet<BodyPartEquipSlot>();
+    // multi-part main-slot resolution (an item's equipSlot keys can live on several holders: leotard = Torso + Lower)
+    readonly List<(Holder holder, (BodyEquipLayer layer, BodyPartEquipSlot slot) key)> slotTargets = new List<(Holder, (BodyEquipLayer, BodyPartEquipSlot))>();
+    readonly HashSet<(BodyEquipLayer, BodyPartEquipSlot)> seenMainKeys = new HashSet<(BodyEquipLayer, BodyPartEquipSlot)>();
     readonly List<(Dictionary<(BodyEquipLayer, BodyPartEquipSlot), Item_Instance> table,
         (BodyEquipLayer, BodyPartEquipSlot) key, Item_Instance item)> originalEquipment
         = new List<(Dictionary<(BodyEquipLayer, BodyPartEquipSlot), Item_Instance>, (BodyEquipLayer, BodyPartEquipSlot), Item_Instance)>();
@@ -394,40 +397,51 @@ public class OutfitEquipmentPreview
             if (explain) reason = item.DisplayName + ": " + restrictReason;
             return false;
         }
-        Holder target = null;
+        // every main slot on a holder carrying it (multi-part items span holders; with replace, prefer an unblocked one)
+        slotTargets.Clear();
+        seenMainKeys.Clear();
         bool hasMatchingSlots = false;
-        foreach (var holder in holders)
-        {
-            bool fits = true;
-            bool blocked = false;
-            foreach (var slot in comp.equipSlot)
-            {
-                if (!holder.main.TryGetValue((comp.equipLayer, slot), out var old)) { fits = false; break; }
-                if (old != null && old != item && (!replace || !Character_Body.CanReplaceOutfitEquipment(old)))
-                    blocked = true;
-            }
-            if (!fits) continue;
-            hasMatchingSlots = true;
-            if (!blocked) target = holder;
-            if (target != null || !replace) break; // Live redress uses the first matching holder.
-        }
-        if (target == null)
-        {
-            if (explain)
-                reason = LocalizeDictionary.QueryThenParse(hasMatchingSlots ? "ui_wardrobe_req_conflicts" : "ui_wardrobe_req_doesNotFit")
-                    .Replace("$item$", item.DisplayName);
-            return false;
-        }
+        bool missingSlot = false;
         foreach (var slot in comp.equipSlot)
         {
             var key = (comp.equipLayer, slot);
-            var old = target.main[key];
+            if (!seenMainKeys.Add(key)) continue;
+            Holder chosen = null;
+            bool keyMatched = false;
+            foreach (var holder in holders)
+            {
+                if (!holder.main.TryGetValue(key, out var old)) continue;
+                keyMatched = true;
+                if (old != null && old != item && (!replace || !Character_Body.CanReplaceOutfitEquipment(old)))
+                {
+                    // live redress (replace = false) uses the first matching holder: occupied there = conflict.
+                    // replace skips holders it can't take and keeps searching.
+                    if (!replace) break;
+                    continue;
+                }
+                chosen = holder;
+                break;
+            }
+            if (keyMatched) hasMatchingSlots = true;
+            if (chosen != null) slotTargets.Add((chosen, key));
+            else if (!keyMatched) missingSlot = true;
+        }
+        if (slotTargets.Count < seenMainKeys.Count)
+        {
+            if (explain)
+                reason = LocalizeDictionary.QueryThenParse(hasMatchingSlots && !missingSlot ? "ui_wardrobe_req_conflicts" : "ui_wardrobe_req_doesNotFit")
+                    .Replace("$item$", item.DisplayName);
+            return false;
+        }
+        foreach (var target in slotTargets)
+        {
+            var old = target.holder.main[target.key];
             if (old != null && old != item)
             {
                 projectedTakenOff.Add(old);
                 Remove(old);
             }
-            SetSlot(target.main, key, item);
+            SetSlot(target.holder.main, target.key, item);
         }
         var remaining = remainingCovers;
         remaining.Clear();
@@ -557,24 +571,26 @@ public class OutfitEquipmentPreview
         var comp = candidate?.Comp_Equippable;
         if (comp == null || comp.equipSlot == null || comp.equipSlot.Count == 0) return;
 
-        Holder target = null;
-        foreach (var h in holders)
-        {
-            if (!h.external) continue;
-            bool fits = true;
-            foreach (var slot in comp.equipSlot)
-            {
-                if (!h.main.ContainsKey((comp.equipLayer, slot))) { fits = false; break; }
-            }
-            if (fits) { target = h; break; }
-        }
-        if (target == null) return;
-
+        // every main slot on the first external holder carrying it (multi-part items highlight every holder's cell)
+        slotTargets.Clear();
+        seenMainKeys.Clear();
         foreach (var slot in comp.equipSlot)
         {
             var key = (comp.equipLayer, slot);
-            addedSlots.Add((target.externalIndex, comp.equipLayer, slot));
-            if (target.main.TryGetValue(key, out var old) && old != null) replacedItems.Add(old);
+            if (!seenMainKeys.Add(key)) continue;
+            foreach (var h in holders)
+            {
+                if (!h.external || !h.main.ContainsKey(key)) continue;
+                slotTargets.Add((h, key));
+                break;
+            }
+        }
+        if (slotTargets.Count < seenMainKeys.Count) return;
+
+        foreach (var target in slotTargets)
+        {
+            addedSlots.Add((target.holder.externalIndex, target.key.layer, target.key.slot));
+            if (target.holder.main.TryGetValue(target.key, out var old) && old != null) replacedItems.Add(old);
         }
 
         if (comp.coverSlot != null && comp.coverSlot.Count > 0)

@@ -1117,6 +1117,14 @@ public class Event : I_SerializationCallbackReceiver
             GiveBirth,
 
             /// <summary>
+            /// [string scopeKey] <br/>
+            /// Runs Character_Trainable.TickLabor() on every resolved character (e.g. from Labor_OnRestBegin when a
+            /// resting command starts, so ready early labor enters intense labor immediately instead of waiting for
+            /// the hourly tick). Always true when scopeKey resolves.
+            /// </summary>
+            TickLabor,
+
+            /// <summary>
             /// [string chainID, string eventID, int delayMinMinutes, int delayMaxMinutes] <br/>
             /// Starts event chain chainID (Index_Events.chains) on owner.Self: eventID (one of the chain's events) runs
             /// after a delay rolled in [min, max]. False if the chain/event is unknown or the chain is already active on self.

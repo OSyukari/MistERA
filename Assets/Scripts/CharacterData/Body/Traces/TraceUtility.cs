@@ -227,6 +227,43 @@ public static class TraceUtility
         return Add(holder, GetDefinition(traceID), amount, source, slot);
     }
 
+    /// <summary> the tag every tattoo trace definition carries (Docs/Body/Plan_TattooTool.md), how other systems identify them </summary>
+    public const string TattooTag = "tattoo";
+
+    /// <summary> remove one trace instance from its holder (tattoo tool removal). Returns true if it was there </summary>
+    public static bool Remove(I_TraceHolder holder, TraceInstance t)
+    {
+        if (holder == null || t == null) return false;
+        if (!holder.Traces.Remove(t)) return false;
+        NotifyChanged(holder);
+        return true;
+    }
+
+    /// <summary> every trace instance on the body whose definition carries the tag, parts in body order </summary>
+    public static void FindByTag(Character_Body body, string tag, List<TraceInstance> result)
+    {
+        if (body == null || string.IsNullOrEmpty(tag) || result == null) return;
+        var collected = new List<(I_TraceHolder holder, TraceInstance trace)>();
+        foreach (var part in body.Body)
+        {
+            if (part == null) continue;
+            collected.Clear();
+            part.GetTraces(collected, false);
+            foreach (var pair in collected)
+                if (pair.trace.Base != null && pair.trace.Base.tags != null && pair.trace.Base.tags.Contains(tag))
+                    result.Add(pair.trace);
+        }
+    }
+
+    /// <summary> any trace on the character's body whose definition carries the tag </summary>
+    public static bool HasTraceTag(Character_Trainable c, string tag)
+    {
+        if (c?.Body == null) return false;
+        var found = new List<TraceInstance>();
+        FindByTag(c.Body, tag, found);
+        return found.Count > 0;
+    }
+
     static void NotifyChanged(I_TraceHolder holder)
     {
         var body = holder?.Owner?.Body;

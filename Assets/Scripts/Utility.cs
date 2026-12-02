@@ -1926,6 +1926,20 @@ public static class UtilityEX
                     parsedSuccessful = true;
                 }
                 break;
+            case "restoreENST":
+                {
+                    var target = scr_System_CampaignManager.current.CurrentTarget;
+                    if (target == null)
+                    {
+                        Debug.LogError("restoreENST: error target null");
+                        break;
+                    }
+                    target.Stats?.Energy?.RestoreMax();
+                    target.Stats?.Stamina?.RestoreMax();
+                    Debug.Log($"restoreENST [{target.RefID} {target.FullName}]: EN={(target.Stats?.Energy == null ? "-" : target.Stats.Energy.Value.ToString())}, ST={(target.Stats?.Stamina == null ? "-" : target.Stats.Stamina.Value.ToString())}");
+                    parsedSuccessful = true;
+                }
+                break;
             case "setFactionMembertype":
                 if (parsed.Count() >= 3)
                 {

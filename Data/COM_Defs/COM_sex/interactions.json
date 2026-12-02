@@ -379,9 +379,7 @@
                     "displayName":"com_interaction_endOngoingSex_displayName_8"
                 }
             ],
-            "AcceptanceCheck":{ "baseAcceptanceValue":0 },
-            "DifficultyCheck":{ "baseD20Check":0 },
-
+            
             "description_ongoing":{ "Entries":[{"texts":[""]}], "keepLooking":false },
             "description_after":{ "Entries":[{"texts":[""]}], "keepLooking":false },
             "description_remove":{ "Entries":[{"texts":[""]}], "keepLooking":false },

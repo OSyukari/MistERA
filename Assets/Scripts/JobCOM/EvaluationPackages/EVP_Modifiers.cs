@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using static EvaluationPackage;
@@ -473,7 +473,7 @@ public partial class EvaluationPackage
             {
                 float average = 50f;
 
-                bool forced = !isDoer && isThreat;
+                bool forced = isThreat;
                 int mood = self.Stats.Mood == null ? 0 : (int)self.Stats.Mood.Severity;
 
 

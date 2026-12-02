@@ -19,6 +19,7 @@ public static class BodyTraitUtility
     /// <summary> front + back pubic hair (fur for animals), entries described by tags pubes_none / pubes_sparse / pubes_dense (Plan_BodyTraces.md) </summary>
     public const string Group_PubicHair = "trait_PubicHair";
     public const string Tag_PubesNone = "pubes_none";
+    public const string Tag_PubesSparse = "pubes_sparse";
     public const string Tag_PubesDense = "pubes_dense";
 
     /// <summary> first entry of the group carrying the tag, null if none </summary>

@@ -1,0 +1,408 @@
+{
+    "COMs": {
+        "list": [
+            {
+                "ID": "com_tattoo_fit_chest_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_tattoo_fit_chest_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_tattoo_tool",
+                    "targetCOMClass": {
+                        "$type": "COM_UseTattooTool, Assembly-CSharp",
+                        "ID": "com_tattoo_fit_chest_self",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_tattoo_fit_chest_self",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": true,
+                        "targetSlot": "Torso",
+                        "tattooIDs": [
+                            "trace_tattoo_rose_chest",
+                            "trace_tattoo_butterfly_chest",
+                            "trace_tattoo_dragon_chest",
+                            "trace_tattoo_lewd_chest"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "torso"
+                                    ],
+                                    "requireSlots": [
+                                        "Torso"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_tattoo_fit_chest_self"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_tattoo_fit_chest_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_tattoo_fit_chest_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_tattoo_tool",
+                    "targetCOMClass": {
+                        "$type": "COM_UseTattooTool, Assembly-CSharp",
+                        "ID": "com_tattoo_fit_chest_onTarget",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_tattoo_fit_chest_onTarget",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": false,
+                        "targetSlot": "Torso",
+                        "tattooIDs": [
+                            "trace_tattoo_rose_chest",
+                            "trace_tattoo_butterfly_chest",
+                            "trace_tattoo_dragon_chest",
+                            "trace_tattoo_lewd_chest"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "torso"
+                                    ],
+                                    "requireSlots": [
+                                        "Torso"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1,
+                                        "treatDoerAsReceiver": false
+                                    }
+                                },
+                                "displayName": "com_tattoo_fit_chest_onTarget"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_tattoo_fit_arm_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_tattoo_fit_arm_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_tattoo_tool",
+                    "targetCOMClass": {
+                        "$type": "COM_UseTattooTool, Assembly-CSharp",
+                        "ID": "com_tattoo_fit_arm_self",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_tattoo_fit_arm_self",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": true,
+                        "targetSlot": "Arm",
+                        "tattooIDs": [
+                            "trace_tattoo_rose_arm",
+                            "trace_tattoo_butterfly_arm",
+                            "trace_tattoo_heart_arm"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "arm"
+                                    ],
+                                    "requireSlots": [
+                                        "Arm"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_tattoo_fit_arm_self"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_tattoo_fit_arm_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_tattoo_fit_arm_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_tattoo_tool",
+                    "targetCOMClass": {
+                        "$type": "COM_UseTattooTool, Assembly-CSharp",
+                        "ID": "com_tattoo_fit_arm_onTarget",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_tattoo_fit_arm_onTarget",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": false,
+                        "targetSlot": "Arm",
+                        "tattooIDs": [
+                            "trace_tattoo_rose_arm",
+                            "trace_tattoo_butterfly_arm",
+                            "trace_tattoo_heart_arm"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "arm"
+                                    ],
+                                    "requireSlots": [
+                                        "Arm"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1,
+                                        "treatDoerAsReceiver": false
+                                    }
+                                },
+                                "displayName": "com_tattoo_fit_arm_onTarget"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_tattoo_fit_lower_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_tattoo_fit_lower_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_tattoo_tool",
+                    "targetCOMClass": {
+                        "$type": "COM_UseTattooTool, Assembly-CSharp",
+                        "ID": "com_tattoo_fit_lower_self",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_tattoo_fit_lower_self",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": true,
+                        "targetSlot": "Lower",
+                        "tattooIDs": [
+                            "trace_tattoo_lewd_lower",
+                            "trace_tattoo_rose_lower",
+                            "trace_tattoo_dragon_lower",
+                            "trace_tattoo_owner_lower"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "lower"
+                                    ],
+                                    "requireSlots": [
+                                        "Lower"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_tattoo_fit_lower_self"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            },
+            {
+                "ID": "com_tattoo_fit_lower_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_tattoo_fit_lower_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_tattoo_tool",
+                    "targetCOMClass": {
+                        "$type": "COM_UseTattooTool, Assembly-CSharp",
+                        "ID": "com_tattoo_fit_lower_onTarget",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_tattoo_fit_lower_onTarget",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": false,
+                        "targetSlot": "Lower",
+                        "tattooIDs": [
+                            "trace_tattoo_lewd_lower",
+                            "trace_tattoo_rose_lower",
+                            "trace_tattoo_dragon_lower",
+                            "trace_tattoo_owner_lower"
+                        ],
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": [
+                                        "lower"
+                                    ],
+                                    "requireSlots": [
+                                        "Lower"
+                                    ],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1,
+                                        "treatDoerAsReceiver": false
+                                    }
+                                },
+                                "displayName": "com_tattoo_fit_lower_onTarget"
+                            }
+                        ],
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_tattoo_fit_chest_self": "纹身：胸口（自己）",
+                "com_tattoo_fit_chest_onTarget": "纹身：胸口",
+                "com_tattoo_fit_arm_self": "纹身：手臂（自己）",
+                "com_tattoo_fit_arm_onTarget": "纹身：手臂",
+                "com_tattoo_fit_lower_self": "纹身：小腹（自己）",
+                "com_tattoo_fit_lower_onTarget": "纹身：小腹"
+            },
+            "en-us": {
+                "com_tattoo_fit_chest_self": "Apply chest tattoo (self)",
+                "com_tattoo_fit_chest_onTarget": "Apply chest tattoo",
+                "com_tattoo_fit_arm_self": "Apply arm tattoo (self)",
+                "com_tattoo_fit_arm_onTarget": "Apply arm tattoo",
+                "com_tattoo_fit_lower_self": "Apply lower tattoo (self)",
+                "com_tattoo_fit_lower_onTarget": "Apply lower tattoo"
+            }
+        }
+    }
+}

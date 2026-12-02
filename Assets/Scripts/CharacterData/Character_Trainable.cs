@@ -1661,6 +1661,17 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             if (ReproductionUtility.IsDangerDay(this)) tags.Add("dangerDay");
             if (Body != null)
             {
+                var bodyTraits = Body.BodyTraits;
+                for (int i = 0; i < bodyTraits.Count; i++)
+                {
+                    var traitTags = bodyTraits[i]?.tags;
+                    if (traitTags == null || traitTags.Count == 0) continue;
+                    for (int j = 0; j < traitTags.Count; j++)
+                    {
+                        var tt = traitTags[j];
+                        if (!string.IsNullOrEmpty(tt) && tt != "do_not_use") tags.Add(tt);
+                    }
+                }
                 var internals = Body.Internals;
                 for (int i = 0; i < internals.Count; i++)
                 {
