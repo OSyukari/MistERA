@@ -103,7 +103,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_medical_checkup_16"
+                                "com_furniture_medical_checkup_16",
+                                "com_furniture_medical_checkup_17",
+                                "com_furniture_medical_checkup_18"
                             ]
                         }
                     ]
@@ -232,7 +234,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_medical_checkup_Begin_13"
+                                "com_furniture_medical_checkup_Begin_13",
+                                "com_furniture_medical_checkup_Begin_14",
+                                "com_furniture_medical_checkup_Begin_15"
                             ]
                         }
                     ]
@@ -265,7 +269,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_medical_checkup_Joined_Fallback_1",
-                                "com_furniture_medical_checkup_Joined_Fallback_2"
+                                "com_furniture_medical_checkup_Joined_Fallback_2",
+                                "com_furniture_medical_checkup_Joined_Fallback_3"
                             ]
                         }
                     ]
@@ -327,7 +332,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_furniture_medical_checkup_Refuse_8"
+                                "com_furniture_medical_checkup_Refuse_8",
+                                "com_furniture_medical_checkup_Refuse_9",
+                                "com_furniture_medical_checkup_Refuse_10"
                             ]
                         }
                     ]
@@ -355,7 +362,9 @@
                                 }
                             ],
                             "responses": [
-                                "com_furniture_medical_checkup_Ongoing_Fallback_1"
+                                "com_furniture_medical_checkup_Ongoing_Fallback_1",
+                                "com_furniture_medical_checkup_Ongoing_Fallback_4",
+                                "com_furniture_medical_checkup_Ongoing_Fallback_5"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -370,7 +379,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_medical_checkup_Ongoing_4"
+                                "com_furniture_medical_checkup_Ongoing_4",
+                                "com_furniture_medical_checkup_Ongoing_5",
+                                "com_furniture_medical_checkup_Ongoing_6"
                             ]
                         }
                     ]
@@ -475,7 +486,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_medical_checkup_Tryjoin_Fallback_1",
-                                "com_furniture_medical_checkup_Tryjoin_Fallback_2"
+                                "com_furniture_medical_checkup_Tryjoin_Fallback_2",
+                                "com_furniture_medical_checkup_Tryjoin_Fallback_3"
                             ]
                         }
                     ]
@@ -508,7 +520,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_medical_checkup_Join_Refused_Fallback_1",
-                                "com_furniture_medical_checkup_Join_Refused_Fallback_2"
+                                "com_furniture_medical_checkup_Join_Refused_Fallback_2",
+                                "com_furniture_medical_checkup_Join_Refused_Fallback_3"
                             ]
                         }
                     ]
@@ -582,7 +595,7 @@
                 "com_furniture_medical_checkup_JoinFailed_4": "$self$朝门外的$target$摆摆手：\"人多了反而别扭，你在外头等着就行。\"",
                 "com_furniture_medical_checkup_JoinFailed_5": "\"没事，很快就能查完，不用挤进来。\" $self$躺在床上对$target$说。",
                 "com_furniture_medical_checkup_JoinFailed_6": "$self$冲$target$点点头：\"等出去了再聊。\"",
-                "com_furniture_medical_checkup_Ongoing_Fallback_1": "$self$点了点头，没有多说什么。",
+                "com_furniture_medical_checkup_Ongoing_Fallback_1": "$self$点了点头，没有多说什么，配合着躺平在检查床上。",
                 "com_furniture_medical_checkup_Fallback_1": "检查告一段落，$self$从检查床上坐起身，顺手理了理衣袖。",
                 "com_furniture_medical_checkup_Fallback_2": "$self$听完大致结果后点了点头，配合着结束了这次体检。",
                 "com_furniture_medical_checkup_Joined_Fallback_1": "\"行，我来帮着核对记录。\" $self$拿起夹板站到一旁。",
@@ -597,11 +610,24 @@
                 "com_furniture_medical_checkup_Join_Refused_Fallback_2": "$self$朝$target$摆摆手，没再挤在床边。",
                 "com_furniture_medical_checkup_Begin_Fallback_1": "$self$在检查床边坐稳，偏头示意可以开始检查了。",
                 "com_furniture_medical_checkup_Begin_Fallback_2": "$self$放松肩膀配合着检查姿势，安静地等着流程开始。",
-                "com_furniture_medical_checkup_16": "(unimplemented)",
-                "com_furniture_medical_checkup_Begin_13": "(unimplemented)",
-                "com_furniture_medical_checkup_Ongoing_4": "(unimplemented)",
+                "com_furniture_medical_checkup_16": "“好，各项数据都记下来了，可以起身了。”",
+                "com_furniture_medical_checkup_Begin_13": "“先在床边躺平，$target$，我给你做个基础检查。”",
+                "com_furniture_medical_checkup_Ongoing_4": "$self$低头在记录板上划了两笔，头也没抬地说：“别乱动，再等一会。”",
                 "com_furniture_medical_checkup_Refuse_7": "(unimplemented)",
-                "com_furniture_medical_checkup_Refuse_8": "(unimplemented)"
+                "com_furniture_medical_checkup_Refuse_8": "“不想查就算了，身体是你自己的。”",
+                "com_furniture_medical_checkup_Begin_14": "$self$拿出记录板和器具，朝检查床抬了抬下巴：“放松点，很快就好。”",
+                "com_furniture_medical_checkup_Begin_15": "“别紧张，常规体检而已，躺稳了。”",
+                "com_furniture_medical_checkup_Ongoing_Fallback_4": "“检查完早点跟我说结果啊。”$self$看着天花板随口念叨了一句。",
+                "com_furniture_medical_checkup_Ongoing_Fallback_5": "$self$把胳膊放回身侧，安静等着对面做完记录。",
+                "com_furniture_medical_checkup_Join_Refused_Fallback_3": "\"成，人手够用我就先忙别的去了。\"",
+                "com_furniture_medical_checkup_17": "$self$合上记录板，朝$target$点了点头：“没什么大碍，注意休息就行。”",
+                "com_furniture_medical_checkup_18": "“检查完了，比预想的顺利。”$self$收起手边的器具。",
+                "com_furniture_medical_checkup_Refuse_9": "$self$把记录板放回桌面上，挑了挑眉：“随你咯。”",
+                "com_furniture_medical_checkup_Refuse_10": "“行吧，什么时候想查了再说。”",
+                "com_furniture_medical_checkup_Tryjoin_Fallback_3": "\"需要我帮着扶一下器械或者记录吗？\"",
+                "com_furniture_medical_checkup_Joined_Fallback_3": "\"交给我吧，你报数我来写。\" $self$握紧了手里的笔。",
+                "com_furniture_medical_checkup_Ongoing_5": "“心率和呼吸都在测着呢。”$self$一边核对读数一边示意对方稳住姿势。",
+                "com_furniture_medical_checkup_Ongoing_6": "$self$盯着手上的仪器看了两秒，神色平静地继续下一项。"
             }
         }
     }

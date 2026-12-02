@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
@@ -238,7 +238,12 @@ public static class SideRectUtility
                     if (slot != BodyPartEquipSlot.None) AddText.Invoke(box, LocalizeDictionary.QueryThenParse("equip_slot_" + Utility.GetEnumString(typeof(BodyPartEquipSlot), slot)), false);
 
                     int score = ins.GetRevealingScore(BodyEquipLayer.Skin);
-                    if (score > 1 && !scr_System_CampaignManager.current.XrayMode)
+                    bool xray = scr_System_CampaignManager.current.XrayMode;
+                    Item_Instance skinEquip = null;
+                    bool hasVisibleSkinEquip = ins.equipLayers.Contains(BodyEquipLayer.Skin)
+                        && ins.TryGetEquip(out skinEquip, BodyEquipLayer.Skin, slot)
+                        && chara.Body.IsOrganEquipmentVisible(skinEquip, ins, xray);
+                    if (score > 1 && !xray && !hasVisibleSkinEquip)
                     {
                         AddText.Invoke(box, " " + score + " ", false);
                         AddText.Invoke(box, " " + score + " ", false);
@@ -248,10 +253,10 @@ public static class SideRectUtility
                     {
                         if (ins.equipLayers.Contains(BodyEquipLayer.Skin))
                         {
-                            if (ins.TryGetEquip(out var equipped, BodyEquipLayer.Skin, slot))
+                            if (skinEquip != null && (score <= 1 || xray || hasVisibleSkinEquip))
                             {
                                 hasEquip = true;
-                                AddItem(box, equipped, false);
+                                AddItem(box, skinEquip, false);
                             }
                             else
                             {

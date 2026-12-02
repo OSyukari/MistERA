@@ -14,6 +14,7 @@
                         "ActionPackageClass": "ActionPackage_Interaction",
                         "displayName": "com_bodyEquipment_fit_nipple_self",
                         "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
                         "selfOnly": true,
                         "targetSlot": "Nipples",
                         "fittedItemIDs": [
@@ -76,6 +77,7 @@
                         "ActionPackageClass": "ActionPackage_Interaction",
                         "displayName": "com_bodyEquipment_fit_nipple_onTarget",
                         "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
                         "selfOnly": false,
                         "targetSlot": "Nipples",
                         "fittedItemIDs": [
@@ -138,6 +140,7 @@
                         "ActionPackageClass": "ActionPackage_Interaction",
                         "displayName": "com_bodyEquipment_fit_clit_self",
                         "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
                         "selfOnly": true,
                         "targetSlot": "Clitoris",
                         "fittedItemIDs": [
@@ -200,6 +203,7 @@
                         "ActionPackageClass": "ActionPackage_Interaction",
                         "displayName": "com_bodyEquipment_fit_clit_onTarget",
                         "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
                         "selfOnly": false,
                         "targetSlot": "Clitoris",
                         "fittedItemIDs": [
@@ -263,6 +267,7 @@
                         "ActionPackageClass": "ActionPackage_Interaction",
                         "displayName": "com_bodyEquipment_fit_nipcover_self",
                         "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
                         "selfOnly": true,
                         "targetSlot": "Nipples",
                         "fittedItemIDs": [
@@ -325,6 +330,7 @@
                         "ActionPackageClass": "ActionPackage_Interaction",
                         "displayName": "com_bodyEquipment_fit_nipcover_onTarget",
                         "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
                         "selfOnly": false,
                         "targetSlot": "Nipples",
                         "fittedItemIDs": [
@@ -387,9 +393,9 @@
                         "ActionPackageClass": "ActionPackage_Interaction",
                         "displayName": "com_bodyEquipment_fit_lower_self",
                         "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
                         "selfOnly": true,
                         "targetSlot": "Clitoris",
-                        "fallbackFittedItemID": "body_equipment_bandage_lower",
                         "fittedItemIDs": [
                             "body_equipment_bandage_clit"
                         ],
@@ -450,9 +456,9 @@
                         "ActionPackageClass": "ActionPackage_Interaction",
                         "displayName": "com_bodyEquipment_fit_lower_onTarget",
                         "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
                         "selfOnly": false,
                         "targetSlot": "Clitoris",
-                        "fallbackFittedItemID": "body_equipment_bandage_lower",
                         "fittedItemIDs": [
                             "body_equipment_bandage_clit"
                         ],
@@ -498,6 +504,1098 @@
                         }
                     }
                 }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_plug_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_plug_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_plug",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_plug_self",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_plug_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": true,
+                        "targetSlot": "Anus",
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": ["anus"],
+                                    "requireSlots": ["Anus"],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_plug_self"
+                            }
+                        ],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_plug_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_plug_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_plug",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_plug_onTarget",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_plug_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": false,
+                        "targetSlot": "Anus",
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": ["anus"],
+                                    "requireSlots": ["Anus"],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1,
+                                        "treatDoerAsReceiver": false
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_plug_onTarget"
+                            }
+                        ],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_vibrator_v_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_vibrator_v_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_vibrator",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_vibrator_v_self",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_vibrator_v_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": true,
+                        "targetSlot": "Vagina",
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": ["vagina"],
+                                    "requireSlots": ["Vagina"],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_vibrator_v_self"
+                            }
+                        ],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_vibrator_v_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_vibrator_v_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_vibrator",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_vibrator_v_onTarget",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_vibrator_v_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": false,
+                        "targetSlot": "Vagina",
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": ["vagina"],
+                                    "requireSlots": ["Vagina"],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1,
+                                        "treatDoerAsReceiver": false
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_vibrator_v_onTarget"
+                            }
+                        ],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_vibrator_a_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_vibrator_a_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_vibrator",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_vibrator_a_self",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_vibrator_a_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": true,
+                        "targetSlot": "Anus",
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": ["anus"],
+                                    "requireSlots": ["Anus"],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_vibrator_a_self"
+                            }
+                        ],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_vibrator_a_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_vibrator_a_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_vibrator",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_vibrator_a_onTarget",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_vibrator_a_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": false,
+                        "targetSlot": "Anus",
+                        "timeScale": 1,
+                        "comTags": [
+                            "interaction",
+                            "allowedDuringSex",
+                            "permission_intimacy_high",
+                            "norepeat"
+                        ],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": {
+                                    "BodyTags": ["anus"],
+                                    "requireSlots": ["Anus"],
+                                    "minRevealingScore": 0,
+                                    "requireAction": false,
+                                    "requireConscious": false
+                                }
+                            }
+                        },
+                        "variants": [
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1,
+                                        "treatDoerAsReceiver": false
+                                    }
+                                },
+                                "displayName": "com_bodyEquipment_fit_vibrator_a_onTarget"
+                            }
+                        ],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_egg_nipple_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_egg_nipple_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_egg",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_egg_nipple_self",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_egg_nipple_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": true,
+                        "targetSlot": "Nipples",
+                        "timeScale": 1,
+                        "comTags": ["interaction", "allowedDuringSex", "permission_intimacy_high", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": { "BodyTags": ["nipple"], "requireSlots": ["Nipples"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_bodyEquipment_fit_egg_nipple_self" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_egg_nipple_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_egg_nipple_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_egg",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_egg_nipple_onTarget",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_egg_nipple_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": false,
+                        "targetSlot": "Nipples",
+                        "timeScale": 1,
+                        "comTags": ["interaction", "allowedDuringSex", "permission_intimacy_high", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": { "BodyTags": ["nipple"], "requireSlots": ["Nipples"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "treatDoerAsReceiver": false } }, "displayName": "com_bodyEquipment_fit_egg_nipple_onTarget" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_egg_clit_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_egg_clit_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_egg",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_egg_clit_self",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_egg_clit_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": true,
+                        "targetSlot": "Clitoris",
+                        "timeScale": 1,
+                        "comTags": ["interaction", "allowedDuringSex", "permission_intimacy_high", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": { "BodyTags": ["clit"], "requireSlots": ["Clitoris"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_bodyEquipment_fit_egg_clit_self" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_egg_clit_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_egg_clit_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_egg",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_egg_clit_onTarget",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_egg_clit_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": false,
+                        "targetSlot": "Clitoris",
+                        "timeScale": 1,
+                        "comTags": ["interaction", "allowedDuringSex", "permission_intimacy_high", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": { "BodyTags": ["clit"], "requireSlots": ["Clitoris"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "treatDoerAsReceiver": false } }, "displayName": "com_bodyEquipment_fit_egg_clit_onTarget" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_egg_v_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_egg_v_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_egg",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_egg_v_self",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_egg_v_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": true,
+                        "targetSlot": "Vagina",
+                        "timeScale": 1,
+                        "comTags": ["interaction", "allowedDuringSex", "permission_intimacy_high", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": { "BodyTags": ["vagina"], "requireSlots": ["Vagina"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_bodyEquipment_fit_egg_v_self" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_egg_v_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_egg_v_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_egg",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_egg_v_onTarget",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_egg_v_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": false,
+                        "targetSlot": "Vagina",
+                        "timeScale": 1,
+                        "comTags": ["interaction", "allowedDuringSex", "permission_intimacy_high", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": { "BodyTags": ["vagina"], "requireSlots": ["Vagina"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "treatDoerAsReceiver": false } }, "displayName": "com_bodyEquipment_fit_egg_v_onTarget" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_egg_a_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_egg_a_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_egg",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_egg_a_self",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_egg_a_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": true,
+                        "targetSlot": "Anus",
+                        "timeScale": 1,
+                        "comTags": ["interaction", "allowedDuringSex", "permission_intimacy_high", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": { "BodyTags": ["anus"], "requireSlots": ["Anus"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_bodyEquipment_fit_egg_a_self" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_egg_a_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_egg_a_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_egg",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_egg_a_onTarget",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_egg_a_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": false,
+                        "targetSlot": "Anus",
+                        "timeScale": 1,
+                        "comTags": ["interaction", "allowedDuringSex", "permission_intimacy_high", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": { "BodyTags": ["anus"], "requireSlots": ["Anus"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "treatDoerAsReceiver": false } }, "displayName": "com_bodyEquipment_fit_egg_a_onTarget" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_device_vibrate_V",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_device_vibrate_V",
+                "hidden": true,
+                "timeScale": 1,
+                "comTags": ["sex", "toy", "vibration", "no_masturbation", "norepeat", "allowedDuringSex"],
+                "requirements": {
+                    "requirement": {
+                        "req_Doers": { "BodyTags": ["vagina"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false },
+                        "req_Receivers": { "BodyTags": ["vagina"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                    }
+                },
+                "variants": [
+                    {
+                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "displayName": "com_device_vibrate_V"
+                    }
+                ],
+                "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                "DifficultyCheck": { "baseD20Check": 0 },
+                "description_begin": {
+                    "Entries": [
+                        { "keepLooking": true, "texts": ["com_device_vibrate_V_desc"] }
+                    ]
+                }
+            },
+            {
+                "ID": "com_device_vibrate_A",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_device_vibrate_A",
+                "hidden": true,
+                "timeScale": 1,
+                "comTags": ["sex", "toy", "vibration", "no_masturbation", "norepeat", "allowedDuringSex"],
+                "requirements": {
+                    "requirement": {
+                        "req_Doers": { "BodyTags": ["anus"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false },
+                        "req_Receivers": { "BodyTags": ["anus"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                    }
+                },
+                "variants": [
+                    {
+                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "displayName": "com_device_vibrate_A"
+                    }
+                ],
+                "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                "DifficultyCheck": { "baseD20Check": 0 },
+                "description_begin": {
+                    "Entries": [
+                        { "keepLooking": true, "texts": ["com_device_vibrate_A_desc"] }
+                    ]
+                }
+            },
+            {
+                "ID": "com_device_vibrate_B",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_device_vibrate_B",
+                "hidden": true,
+                "timeScale": 1,
+                "comTags": ["sex", "toy", "vibration", "no_masturbation", "norepeat", "allowedDuringSex"],
+                "requirements": {
+                    "requirement": {
+                        "req_Doers": { "BodyTags": ["breast"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false },
+                        "req_Receivers": { "BodyTags": ["breast"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                    }
+                },
+                "variants": [
+                    {
+                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "displayName": "com_device_vibrate_B"
+                    }
+                ],
+                "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                "DifficultyCheck": { "baseD20Check": 0 },
+                "description_begin": {
+                    "Entries": [
+                        { "keepLooking": true, "texts": ["com_device_vibrate_B_desc"] }
+                    ]
+                }
+            },
+            {
+                "ID": "com_device_vibrate_C",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_device_vibrate_C",
+                "hidden": true,
+                "timeScale": 1,
+                "comTags": ["sex", "toy", "vibration", "no_masturbation", "norepeat", "allowedDuringSex"],
+                "requirements": {
+                    "requirement": {
+                        "req_Doers": { "BodyTags": ["clit"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false },
+                        "req_Receivers": { "BodyTags": ["clit"], "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                    }
+                },
+                "variants": [
+                    {
+                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "displayName": "com_device_vibrate_C"
+                    }
+                ],
+                "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                "DifficultyCheck": { "baseD20Check": 0 },
+                "description_begin": {
+                    "Entries": [
+                        { "keepLooking": true, "texts": ["com_device_vibrate_C_desc"] }
+                    ]
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_strapon_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_strapon_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_strapon",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_strapon_self",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_strapon_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": true,
+                        "targetSlot": "Lower",
+                        "timeScale": 1,
+                        "comTags": ["interaction", "allowedDuringSex", "permission_intimacy_high", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": { "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_bodyEquipment_fit_strapon_self" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_bodyEquipment_fit_strapon_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_bodyEquipment_fit_strapon_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "body_equipment_strapon",
+                    "targetCOMClass": {
+                        "$type": "COM_UseBodyEquipment, Assembly-CSharp",
+                        "ID": "com_bodyEquipment_fit_strapon_onTarget",
+                        "moveInnerItem": true,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_bodyEquipment_fit_strapon_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_equipItem",
+                        "selfOnly": false,
+                        "targetSlot": "Lower",
+                        "timeScale": 1,
+                        "comTags": ["interaction", "allowedDuringSex", "permission_intimacy_high", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Receivers": { "minRevealingScore": 0, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "treatDoerAsReceiver": false } }, "displayName": "com_bodyEquipment_fit_strapon_onTarget" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
+                        "DifficultyCheck": { "baseD20Check": 0 }
+                    }
+                }
+            },
+            {
+                "ID": "com_toy_pen_V_self",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_toy_pen_V_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "toy_penetrator",
+                    "targetCOMClass": {
+                        "$type": "COM_SexToy, Assembly-CSharp",
+                        "ID": "com_toy_pen_V_self",
+                        "toyActsAsDoer": true,
+                        "traceKeywords": ["insert"],
+                        "ActionPackageClass": "ActionPackage_Sex",
+                        "displayName": "com_toy_pen_V_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_sexUseItem",
+                        "timeScale": 3,
+                        "comTags": ["sex", "toy", "penetration", "permission_vaginal", "allowedDuringSex"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["arm"], "requireSlots": ["Hand"], "cost_ST": 1 },
+                                "req_Receivers": { "BodyTags": ["vagina"], "minRevealingScore": 1, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_toy_pen_V_self" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                        "DifficultyCheck": { "baseD20Check": 0 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_toy_pen_V_self_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_toy_pen_V_onTarget",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_toy_pen_V_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "toy_penetrator",
+                    "targetCOMClass": {
+                        "$type": "COM_SexToy, Assembly-CSharp",
+                        "ID": "com_toy_pen_V_onTarget",
+                        "toyActsAsDoer": true,
+                        "traceKeywords": ["insert"],
+                        "ActionPackageClass": "ActionPackage_Sex",
+                        "displayName": "com_toy_pen_V_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_sexUseItem",
+                        "timeScale": 3,
+                        "comTags": ["sex", "toy", "penetration", "permission_vaginal", "allowedDuringSex"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["arm"], "requireSlots": ["Hand"], "cost_ST": 1 },
+                                "req_Receivers": { "BodyTags": ["vagina"], "minRevealingScore": 1, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "treatDoerAsReceiver": false } }, "displayName": "com_toy_pen_V_onTarget" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 27, "SkillBonus_Receiver": ["skill_sensitivity_V"] },
+                        "DifficultyCheck": { "baseD20Check": 10 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_toy_pen_V_onTarget_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_toy_pen_A_self",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_toy_pen_A_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "toy_penetrator",
+                    "targetCOMClass": {
+                        "$type": "COM_SexToy, Assembly-CSharp",
+                        "ID": "com_toy_pen_A_self",
+                        "toyActsAsDoer": true,
+                        "traceKeywords": ["insert"],
+                        "ActionPackageClass": "ActionPackage_Sex",
+                        "displayName": "com_toy_pen_A_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_sexUseItem",
+                        "timeScale": 3,
+                        "comTags": ["sex", "toy", "penetration", "permission_anal", "allowedDuringSex"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["arm"], "requireSlots": ["Hand"], "cost_ST": 1 },
+                                "req_Receivers": { "BodyTags": ["anus"], "minRevealingScore": 1, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_toy_pen_A_self" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                        "DifficultyCheck": { "baseD20Check": 0 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_toy_pen_A_self_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_toy_pen_A_onTarget",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_toy_pen_A_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "toy_penetrator",
+                    "targetCOMClass": {
+                        "$type": "COM_SexToy, Assembly-CSharp",
+                        "ID": "com_toy_pen_A_onTarget",
+                        "toyActsAsDoer": true,
+                        "traceKeywords": ["insert"],
+                        "ActionPackageClass": "ActionPackage_Sex",
+                        "displayName": "com_toy_pen_A_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_sexUseItem",
+                        "timeScale": 3,
+                        "comTags": ["sex", "toy", "penetration", "permission_anal", "allowedDuringSex"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["arm"], "requireSlots": ["Hand"], "cost_ST": 1 },
+                                "req_Receivers": { "BodyTags": ["anus"], "minRevealingScore": 1, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "treatDoerAsReceiver": false } }, "displayName": "com_toy_pen_A_onTarget" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 30, "SkillBonus_Receiver": ["skill_sensitivity_A"] },
+                        "DifficultyCheck": { "baseD20Check": 10 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_toy_pen_A_onTarget_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_toy_pen_M_onTarget",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_toy_pen_M_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "toy_penetrator",
+                    "targetCOMClass": {
+                        "$type": "COM_SexToy, Assembly-CSharp",
+                        "ID": "com_toy_pen_M_onTarget",
+                        "toyActsAsDoer": true,
+                        "traceKeywords": ["lick", "wet", "oral"],
+                        "ActionPackageClass": "ActionPackage_Sex",
+                        "displayName": "com_toy_pen_M_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_sexUseItem",
+                        "timeScale": 3,
+                        "comTags": ["sex", "toy", "penetration", "allowedDuringSex"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["arm"], "requireSlots": ["Hand"], "cost_ST": 1 },
+                                "req_Receivers": { "BodyTags": ["mouth"], "minRevealingScore": 1, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "treatDoerAsReceiver": false } }, "displayName": "com_toy_pen_M_onTarget" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 24, "SkillBonus_Receiver": ["skill_sensitivity_M"] },
+                        "DifficultyCheck": { "baseD20Check": 10 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_toy_pen_M_onTarget_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_toy_onahole_self",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_toy_onahole_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "toy_onahole",
+                    "targetCOMClass": {
+                        "$type": "COM_SexToy, Assembly-CSharp",
+                        "ID": "com_toy_onahole_self",
+                        "toyActsAsDoer": false,
+                        "traceKeywords": ["insert"],
+                        "ActionPackageClass": "ActionPackage_Sex",
+                        "displayName": "com_toy_onahole_self",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_sexUseItem",
+                        "timeScale": 3,
+                        "comTags": ["sex", "toy", "penetration", "allowedDuringSex"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["penis", "arm"], "requireSlots": ["Hand"], "minRevealingScore": 1, "cost_ST": 1 },
+                                "req_Receivers": { "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_toy_onahole_self" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                        "DifficultyCheck": { "baseD20Check": 0 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_toy_onahole_self_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_toy_onahole_onTarget",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_toy_onahole_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "toy_onahole",
+                    "targetCOMClass": {
+                        "$type": "COM_SexToy, Assembly-CSharp",
+                        "ID": "com_toy_onahole_onTarget",
+                        "toyActsAsDoer": true,
+                        "traceKeywords": ["insert"],
+                        "ActionPackageClass": "ActionPackage_Sex",
+                        "displayName": "com_toy_onahole_onTarget",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_sexUseItem",
+                        "timeScale": 3,
+                        "comTags": ["sex", "toy", "service", "penetration", "allowedDuringSex"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["arm"], "requireSlots": ["Hand"], "cost_ST": 1 },
+                                "req_Receivers": { "BodyTags": ["penis"], "minRevealingScore": 1, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "treatDoerAsReceiver": false } }, "displayName": "com_toy_onahole_onTarget" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 20, "SkillBonus_Receiver": ["skill_sensitivity_C"] },
+                        "DifficultyCheck": { "baseD20Check": 10 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_toy_onahole_onTarget_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_toy_onahole_oral",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_toy_onahole_oral",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "toy_onahole",
+                    "targetCOMClass": {
+                        "$type": "COM_SexToy, Assembly-CSharp",
+                        "ID": "com_toy_onahole_oral",
+                        "toyActsAsDoer": false,
+                        "traceKeywords": ["lick"],
+                        "ActionPackageClass": "ActionPackage_Sex",
+                        "displayName": "com_toy_onahole_oral",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_sexUseItem",
+                        "timeScale": 2,
+                        "comTags": ["sex", "toy", "allowedDuringSex", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["mouth", "arm"], "requireSlots": ["Hand"], "cost_ST": 1 },
+                                "req_Receivers": { "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_toy_onahole_oral" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                        "DifficultyCheck": { "baseD20Check": 0 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_toy_onahole_oral_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_toy_apply_lube_onahole",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_toy_apply_lube",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "toy_onahole",
+                    "targetCOMClass": {
+                        "$type": "COM_LubeToy, Assembly-CSharp",
+                        "ID": "com_toy_apply_lube_onahole",
+                        "applyToWornOrgan": false,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_toy_apply_lube",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_sexUseItem",
+                        "selfOnly": true,
+                        "timeScale": 2,
+                        "comTags": ["sex", "toy", "allowedDuringSex", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["arm"], "requireSlots": ["Hand"] },
+                                "req_Receivers": { "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_toy_apply_lube" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                        "DifficultyCheck": { "baseD20Check": 0 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_toy_apply_lube_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_toy_apply_lube_penetrator",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_toy_apply_lube",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "toy_penetrator",
+                    "targetCOMClass": {
+                        "$type": "COM_LubeToy, Assembly-CSharp",
+                        "ID": "com_toy_apply_lube_penetrator",
+                        "applyToWornOrgan": false,
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_toy_apply_lube",
+                        "itemFolder": "$itemID$",
+                        "itemFolderTemplate": "com_sexUseItem",
+                        "selfOnly": true,
+                        "timeScale": 2,
+                        "comTags": ["sex", "toy", "allowedDuringSex", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["arm"], "requireSlots": ["Hand"] },
+                                "req_Receivers": { "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_toy_apply_lube" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                        "DifficultyCheck": { "baseD20Check": 0 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_toy_apply_lube_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_lube_penis_self",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_lube_penis_self",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "lubricant",
+                    "targetCOMClass": {
+                        "$type": "COM_LubeToy, Assembly-CSharp",
+                        "ID": "com_lube_penis_self",
+                        "applyToWornOrgan": true,
+                        "organTag": "penis",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_lube_penis_self",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": true,
+                        "timeScale": 2,
+                        "comTags": ["interaction", "ingestItem", "allowedDuringSex", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["arm"], "requireSlots": ["Hand"] },
+                                "req_Receivers": { "BodyTags": ["penis"], "minRevealingScore": 1, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } }, "displayName": "com_lube_penis_self" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                        "DifficultyCheck": { "baseD20Check": 0 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_lube_penis_self_desc"] }] }
+                    }
+                }
+            },
+            {
+                "ID": "com_lube_penis_onTarget",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_lube_penis_onTarget",
+                "hidden": true,
+                "GenerateCOM": {
+                    "itemTag": "lubricant",
+                    "targetCOMClass": {
+                        "$type": "COM_LubeToy, Assembly-CSharp",
+                        "ID": "com_lube_penis_onTarget",
+                        "applyToWornOrgan": true,
+                        "organTag": "penis",
+                        "ActionPackageClass": "ActionPackage_Interaction",
+                        "displayName": "com_lube_penis_onTarget",
+                        "itemFolder": "$itemID$",
+                        "selfOnly": false,
+                        "timeScale": 2,
+                        "comTags": ["interaction", "ingestItem", "allowedDuringSex", "norepeat"],
+                        "requirements": {
+                            "requirement": {
+                                "req_Doers": { "BodyTags": ["arm"], "requireSlots": ["Hand"] },
+                                "req_Receivers": { "BodyTags": ["penis"], "minRevealingScore": 1, "requireAction": false, "requireConscious": false }
+                            }
+                        },
+                        "variants": [{ "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "treatDoerAsReceiver": false } }, "displayName": "com_lube_penis_onTarget" }],
+                        "AcceptanceCheck": { "baseAcceptanceValue": 20 },
+                        "DifficultyCheck": { "baseD20Check": 0 },
+                        "description_begin": { "Entries": [{ "keepLooking": true, "texts": ["com_lube_penis_onTarget_desc"] }] }
+                    }
+                }
             }
         ]
     },
@@ -511,7 +1609,53 @@
                 "com_bodyEquipment_fit_nipcover_self": "安装乳头贴（自己）",
                 "com_bodyEquipment_fit_nipcover_onTarget": "安装乳头贴",
                 "com_bodyEquipment_fit_lower_self": "安装胯部贴（自己）",
-                "com_bodyEquipment_fit_lower_onTarget": "安装胯部贴"
+                "com_bodyEquipment_fit_lower_onTarget": "安装胯部贴",
+                "com_bodyEquipment_fit_plug_self": "插入肛门（自己）",
+                "com_bodyEquipment_fit_plug_onTarget": "插入肛门",
+                "com_bodyEquipment_fit_vibrator_v_self": "插入阴道（自己）",
+                "com_bodyEquipment_fit_vibrator_v_onTarget": "插入阴道",
+                "com_bodyEquipment_fit_vibrator_a_self": "插入肛门（自己）",
+                "com_bodyEquipment_fit_vibrator_a_onTarget": "插入肛门",
+                "com_bodyEquipment_fit_egg_nipple_self": "贴在乳头（自己）",
+                "com_bodyEquipment_fit_egg_nipple_onTarget": "贴在乳头",
+                "com_bodyEquipment_fit_egg_clit_self": "贴在阴蒂（自己）",
+                "com_bodyEquipment_fit_egg_clit_onTarget": "贴在阴蒂",
+                "com_bodyEquipment_fit_egg_v_self": "放入阴道（自己）",
+                "com_bodyEquipment_fit_egg_v_onTarget": "放入阴道",
+                "com_bodyEquipment_fit_egg_a_self": "放入肛门（自己）",
+                "com_bodyEquipment_fit_egg_a_onTarget": "放入肛门",
+                "com_device_vibrate_V": "器具震动（阴道）",
+                "com_device_vibrate_A": "器具震动（肛门）",
+                "com_device_vibrate_B": "器具震动（胸部）",
+                "com_device_vibrate_C": "器具震动（阴蒂）",
+                "com_device_vibrate_V_desc": "$doer.firstname$体内的器具发出一阵震动",
+                "com_device_vibrate_A_desc": "$doer.firstname$后穴里的器具发出一阵震动",
+                "com_device_vibrate_B_desc": "$doer.firstname$胸前的跳蛋发出一阵震动",
+                "com_device_vibrate_C_desc": "$doer.firstname$阴蒂上的跳蛋发出一阵震动",
+                "com_bodyEquipment_fit_strapon_self": "穿戴在胯部（自己）",
+                "com_bodyEquipment_fit_strapon_onTarget": "穿戴在胯部",
+                "com_toy_pen_V_self": "用$name$自慰（阴道）",
+                "com_toy_pen_V_onTarget": "用$name$插入阴道",
+                "com_toy_pen_A_self": "用$name$自慰（肛门）",
+                "com_toy_pen_A_onTarget": "用$name$插入肛门",
+                "com_toy_pen_M_onTarget": "用$name$插入口腔",
+                "com_toy_onahole_self": "用$name$自慰",
+                "com_toy_onahole_onTarget": "用$name$侍奉",
+                "com_toy_pen_V_self_desc": "$doer.firstname$手持$name$插入自己的阴道抽插起来",
+                "com_toy_pen_V_onTarget_desc": "$doer.firstname$手持$name$插入$receiver.firstname$的阴道抽插起来",
+                "com_toy_pen_A_self_desc": "$doer.firstname$手持$name$插入自己的后穴抽插起来",
+                "com_toy_pen_A_onTarget_desc": "$doer.firstname$手持$name$插入$receiver.firstname$的后穴抽插起来",
+                "com_toy_pen_M_onTarget_desc": "$doer.firstname$手持$name$伸进$receiver.firstname$的口中抽动起来",
+                "com_toy_onahole_self_desc": "$doer.firstname$将自己的肉棒套进$name$里套弄起来",
+                "com_toy_onahole_onTarget_desc": "$doer.firstname$用$name$套住$receiver.firstname$的肉棒上下套弄起来",
+                "com_toy_onahole_oral": "往$name$里吐唾液",
+                "com_toy_onahole_oral_desc": "$doer.firstname$舔湿并往$name$里涂上唾液以作润滑",
+                "com_toy_apply_lube": "往$name$涂润滑液",
+                "com_toy_apply_lube_desc": "$doer.firstname$用手指将润滑液涂进$name$里",
+                "com_lube_penis_self": "涂在阴茎/穿戴阳具上（自己）",
+                "com_lube_penis_self_desc": "$doer.firstname$将$name$均匀涂抹在阴茎/穿戴阳具上",
+                "com_lube_penis_onTarget": "涂在阴茎/穿戴阳具上",
+                "com_lube_penis_onTarget_desc": "$doer.firstname$将$name$均匀涂抹在$receiver.firstname$的阴茎/穿戴阳具上"
             },
             "en-us": {
                 "com_bodyEquipment_fit_nipple_self": "Fit nipple piercing (self)",
@@ -521,7 +1665,53 @@
                 "com_bodyEquipment_fit_nipcover_self": "Fit nipple pasty (self)",
                 "com_bodyEquipment_fit_nipcover_onTarget": "Fit nipple pasty",
                 "com_bodyEquipment_fit_lower_self": "Fit crotch pasty (self)",
-                "com_bodyEquipment_fit_lower_onTarget": "Fit crotch pasty"
+                "com_bodyEquipment_fit_lower_onTarget": "Fit crotch pasty",
+                "com_bodyEquipment_fit_plug_self": "Insert into anus (self)",
+                "com_bodyEquipment_fit_plug_onTarget": "Insert into anus",
+                "com_bodyEquipment_fit_vibrator_v_self": "Insert into vagina (self)",
+                "com_bodyEquipment_fit_vibrator_v_onTarget": "Insert into vagina",
+                "com_bodyEquipment_fit_vibrator_a_self": "Insert into anus (self)",
+                "com_bodyEquipment_fit_vibrator_a_onTarget": "Insert into anus",
+                "com_bodyEquipment_fit_egg_nipple_self": "Attach to nipple (self)",
+                "com_bodyEquipment_fit_egg_nipple_onTarget": "Attach to nipple",
+                "com_bodyEquipment_fit_egg_clit_self": "Attach to clitoris (self)",
+                "com_bodyEquipment_fit_egg_clit_onTarget": "Attach to clitoris",
+                "com_bodyEquipment_fit_egg_v_self": "Insert into vagina (self)",
+                "com_bodyEquipment_fit_egg_v_onTarget": "Insert into vagina",
+                "com_bodyEquipment_fit_egg_a_self": "Insert into anus (self)",
+                "com_bodyEquipment_fit_egg_a_onTarget": "Insert into anus",
+                "com_device_vibrate_V": "Device Vibration (Vagina)",
+                "com_device_vibrate_A": "Device Vibration (Anus)",
+                "com_device_vibrate_B": "Device Vibration (Breasts)",
+                "com_device_vibrate_C": "Device Vibration (Clitoris)",
+                "com_device_vibrate_V_desc": "The vibrating device inside $doer.firstname$ buzzes",
+                "com_device_vibrate_A_desc": "The vibrating device in $doer.firstname$'s anus buzzes",
+                "com_device_vibrate_B_desc": "The vibrating egg on $doer.firstname$'s nipple buzzes",
+                "com_device_vibrate_C_desc": "The vibrating egg on $doer.firstname$'s clitoris buzzes",
+                "com_bodyEquipment_fit_strapon_self": "Fit strap-on (self)",
+                "com_bodyEquipment_fit_strapon_onTarget": "Fit strap-on",
+                "com_toy_pen_V_self": "Masturbate with $name$ (Vagina)",
+                "com_toy_pen_V_onTarget": "Use $name$ on vagina",
+                "com_toy_pen_A_self": "Masturbate with $name$ (Anus)",
+                "com_toy_pen_A_onTarget": "Use $name$ on anus",
+                "com_toy_pen_M_onTarget": "Use $name$ on mouth",
+                "com_toy_onahole_self": "Masturbate with $name$",
+                "com_toy_onahole_onTarget": "Use $name$ on partner",
+                "com_toy_pen_V_self_desc": "$doer.firstname$ works $name$ in and out of their own vagina",
+                "com_toy_pen_V_onTarget_desc": "$doer.firstname$ thrusts $name$ into $receiver.firstname$'s vagina",
+                "com_toy_pen_A_self_desc": "$doer.firstname$ works $name$ in and out of their own anus",
+                "com_toy_pen_A_onTarget_desc": "$doer.firstname$ thrusts $name$ into $receiver.firstname$'s anus",
+                "com_toy_pen_M_onTarget_desc": "$doer.firstname$ works $name$ into $receiver.firstname$'s mouth",
+                "com_toy_onahole_self_desc": "$doer.firstname$ strokes their penis inside $name$",
+                "com_toy_onahole_onTarget_desc": "$doer.firstname$ strokes $receiver.firstname$'s penis with $name$",
+                "com_toy_onahole_oral": "Wet $name$ with saliva",
+                "com_toy_onahole_oral_desc": "$doer.firstname$ licks and wets $name$ with saliva for lubrication",
+                "com_toy_apply_lube": "Apply lube to $name$",
+                "com_toy_apply_lube_desc": "$doer.firstname$ fingers lubricant into $name$",
+                "com_lube_penis_self": "Apply to penis / strap-on (self)",
+                "com_lube_penis_self_desc": "$doer.firstname$ coats their penis/strap-on with $name$",
+                "com_lube_penis_onTarget": "Apply to penis / strap-on",
+                "com_lube_penis_onTarget_desc": "$doer.firstname$ coats $receiver.firstname$'s penis/strap-on with $name$"
             }
         }
     }

@@ -955,7 +955,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_finger_caress_C_Refuse_1"
+                                "com_sex_finger_caress_C_Refuse_1",
+                                "com_sex_finger_caress_C_Refuse_3",
+                                "com_sex_finger_caress_C_Refuse_4"
                             ]
                         },
                         {
@@ -1082,7 +1084,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_finger_caress_C_Refuse_2"
+                                "com_sex_finger_caress_C_Refuse_2",
+                                "com_sex_finger_caress_C_Refuse_5",
+                                "com_sex_finger_caress_C_Refuse_6"
                             ]
                         },
                         {
@@ -1359,8 +1363,12 @@
                 "com_sex_finger_caress_C_Climax_timestop_3": "阴蒂在指腹下剧烈抽动着泄出爱液，$self$却连眨眼都做不到，整个人仍停在时间冻结前的瞬间。",
                 "com_sex_finger_caress_C_76": "“看来力道刚刚好？”$self$顺着湿滑的触感加快了揉弄的频率，目光一直落在$target$脸上。",
                 "com_sex_finger_caress_C_77": "指尖沾满温热的爱液，$self$没有停手，而是用指腹把阴蒂轻轻夹住来回碾磨。",
-                "com_sex_finger_caress_C_Refuse_1": "(unimplemented)",
-                "com_sex_finger_caress_C_Refuse_2": "(unimplemented)"
+                "com_sex_finger_caress_C_Refuse_1": "“让我用手去弄别人的阴蒂？没那兴致。”",
+                "com_sex_finger_caress_C_Refuse_2": "“行吧，这么敏感不碰就是了。”",
+                "com_sex_finger_caress_C_Refuse_3": "$self$往后退了半步，直接回绝了$target$：“这种事别指使我。”",
+                "com_sex_finger_caress_C_Refuse_4": "“抱歉，$target$，我不想动手。”",
+                "com_sex_finger_caress_C_Refuse_5": "$self$收回伸出去的手，挑了挑眉：“随你咯。”",
+                "com_sex_finger_caress_C_Refuse_6": "“躲这么快干嘛，我不弄了行吧。”"
             },
             "en-us": {
                 "com_sex_finger_caress_C_Climax_timestop_1": "Frozen in stopped time, $self$'s body shudders through a silent climax without any awareness, her gaze remaining blank and still.",

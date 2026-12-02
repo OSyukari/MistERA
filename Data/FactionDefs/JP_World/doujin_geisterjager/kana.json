@@ -6,7 +6,7 @@
     "portraitPriorityList":[
       {
         "$type": "PortraitManager+CharaPortrait_ImageSprite, Assembly-CSharp",
-        "config_path": "BBQDSK_Geisterjager/kana_red.spriteconfig",
+        "config_path": "BBQDSK_Geisterjager/kana_red_tree.spriteconfig",
         "RequireSelfContextKeys": ["red_eyes"],
         "portrait_offset_x": 18.98455,
         "portrait_offset_y": -14.5907,
@@ -18,7 +18,7 @@
       },
       {
         "$type": "PortraitManager+CharaPortrait_ImageSprite, Assembly-CSharp",
-        "config_path": "BBQDSK_Geisterjager/kana.spriteconfig",
+        "config_path": "BBQDSK_Geisterjager/kana_tree.spriteconfig",
         "portrait_offset_x": 18.98455,
         "portrait_offset_y": -14.5907,
         "portrait_offset_size": 1.3,

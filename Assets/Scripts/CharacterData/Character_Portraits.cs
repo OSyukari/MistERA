@@ -80,9 +80,14 @@ public class PortraitManager
     {
         get
         {
-            if (serializedBannerBGColor != null) return serializedBannerBGColor;
-            var template = CacheTemplate;
-            if (template != null && template.Portrait != null) return template.Portrait.CharaBannerBGColor;
+            var current = this;
+            for (int depth = 0; depth < 8 && current != null; depth++)
+            {
+                if (current.serializedBannerBGColor != null) return current.serializedBannerBGColor;
+                var next = current.CacheTemplate?.Portrait;
+                if (next == null || next == current || next == this) break;
+                current = next;
+            }
             return "";
         }
     }
@@ -99,7 +104,9 @@ public class PortraitManager
         get
         {
             if (string.IsNullOrEmpty(portraitBaseIDOverride)) return null;
-            return scr_System_Serializer.current.MasterList.Character_Bases.GetByID(portraitBaseIDOverride);
+            var template = scr_System_Serializer.current?.MasterList?.Character_Bases?.GetByID(portraitBaseIDOverride);
+            if (template != null && template.Portrait == this) return null;
+            return template;
         }
     }
 
@@ -822,7 +829,7 @@ public class PortraitManager
         forceRefresh = forceRefresh || handler != null;
         if (_cache_ActivityPortrait == null || forceRefresh)
         {
-            if (box != null) box.spriteClickVariant = 0;
+            if (box != null) { box.spriteClickVariant = 0; box.spriteClickValues = null; }
             if (handler != null)
             {
                 tags_active = handler.SelfPortraitTag;
@@ -842,6 +849,13 @@ public class PortraitManager
         {
             if (scr_System_CentralControl.current.LogPrefs.DLog_Portraits) Debug.Log($"{Owner?.CallName} DrawActivityPortrait Tags [{String.Join(" ", tags_active)}] with path {_cache_ActivityPortrait_path}, is same? {box.currentHandler == _cache_ActivityPortrait}");
             box.currentHandler = _cache_ActivityPortrait;
+            // tree configs: the cached path may come from another box state (e.g. the box showed another character since);
+            // resolve again with this box so its spriteDrawState (debug state panel) matches the draw
+            if (_cache_ActivityPortrait is CharaPortrait_ImageSprite treeHandler && treeHandler.tree != null && tags_active != null)
+            {
+                GetValidPortraitWithHandler(tags_active, tags_active_target, in _cache_ActivityPortrait, out var treePath, out _, box);
+                if (!string.IsNullOrEmpty(treePath)) _cache_ActivityPortrait_path = treePath;
+            }
             //box.currentPortrait = _cache_ActivityPortrait_path;
             box.Draw(_cache_ActivityPortrait.DrawPortrait(box, _cache_ActivityPortrait_path, lowPriority));
             return;
@@ -972,7 +986,11 @@ public class PortraitManager
         if (box != null && box.currentlyRunning == null)
         {
             Debug.Log("clicked!");
-            if (box.currentHandler is CharaPortrait_ImageSprite spriteHandler && _cache_ActivityPortrait == spriteHandler && tags_active != null)
+            if (box.currentHandler is CharaPortrait_ImageSprite treeHandler && treeHandler.tree != null)
+            {
+                // tree configs: states are picked in the debug state panel (scr_Panel_SexComTarget); a click only refreshes
+            }
+            else if (box.currentHandler is CharaPortrait_ImageSprite spriteHandler && _cache_ActivityPortrait == spriteHandler && tags_active != null)
             {
                 int variantCount = Mathf.Max(2, spriteHandler.click_variant_count);
                 box.spriteClickVariant = (box.spriteClickVariant + 1) % variantCount;
@@ -988,6 +1006,24 @@ public class PortraitManager
             DrawActivityPortrait(box, null, true, true);
            // _cache_ActivityPortrait.Click();
         }
+    }
+
+    /// <summary>
+    /// Tree configs: redraw the activity portrait in box with its current spriteClickValues (debug state panel).
+    /// False when box does not show this manager's tree activity portrait.
+    /// </summary>
+    public bool RedrawTreeState(scr_CharPortraitBox box)
+    {
+        if (box == null || !(box.currentHandler is CharaPortrait_ImageSprite treeHandler) || treeHandler.tree == null) return false;
+        if (_cache_ActivityPortrait != treeHandler || tags_active == null) return false;
+        GetValidPortraitWithHandler(tags_active, tags_active_target, in _cache_ActivityPortrait, out var treePath, out _, box);
+        if (string.IsNullOrEmpty(treePath)) return false;
+        if (treePath != _cache_ActivityPortrait_path)
+        {
+            _cache_ActivityPortrait_path = treePath;
+            box.Draw(_cache_ActivityPortrait.DrawPortrait(box, _cache_ActivityPortrait_path, true));
+        }
+        return true;
     }
 
     public void DrawPortrait(scr_CharPortraitBox box, I_hasPortrait handler = null)
@@ -1936,6 +1972,9 @@ public class PortraitManager
             [JsonConverter(typeof(StringEnumConverter))] public SpriteFilterMode? filter_mode = null;
             public Dictionary<string, SpritePiece> sprites = null;
             public List<SpriteLayer> layers = null;
+            public ImageSpriteTreeNode tree = null;
+            public List<ImageSpriteStateAxis> states = null;
+            public List<ImageSpriteStateAxis> overlays = null;
         }
 
         /// <summary>Canvas width in pixels. 0 = auto-inferred from the first drawn layer piece.</summary>
@@ -1967,8 +2006,18 @@ public class PortraitManager
         public Dictionary<string, SpritePiece> sprites = new Dictionary<string, SpritePiece>(StringComparer.OrdinalIgnoreCase);
         /// <summary>Ordered bottom-to-top layers assembled into the final portrait.</summary>
         public List<SpriteLayer> layers = new List<SpriteLayer>();
+        /// <summary>Tree config (Docs/Portraits/Plan_ImageSpriteTree.md). When set, layers and click_variant_count are ignored.</summary>
+        public ImageSpriteTreeNode tree = null;
+        /// <summary>Tree configs: state axes in priority order. Null = one "pose" axis with only "normal".</summary>
+        public List<ImageSpriteStateAxis> states = null;
+        /// <summary>
+        /// Tree configs: overlay axes (expression, face fx, bubble, insets …) independent of the state axes and of each other;
+        /// a leaf keys at most one of them and no state axis with it (load warning otherwise).
+        /// </summary>
+        public List<ImageSpriteStateAxis> overlays = null;
 
         [JsonIgnore] bool _externalLoaded = false;
+        [JsonIgnore] ImageSpriteTreeResolver _treeResolver = null;
 
         // Runtime recipe cache mapping deterministic composite keys -> draw instructions
         struct ResolvedPiece
@@ -2064,6 +2113,9 @@ public class PortraitManager
                 {
                     layers = ext.layers;
                 }
+                if (tree == null && ext.tree != null) tree = ext.tree;
+                if (states == null && ext.states != null) states = ext.states;
+                if (overlays == null && ext.overlays != null) overlays = ext.overlays;
             }
             catch (Exception e)
             {
@@ -2099,7 +2151,11 @@ public class PortraitManager
             newEntry.filter_mode = this.filter_mode;
             newEntry.sprites = this.sprites;
             newEntry.layers = this.layers;
+            newEntry.tree = this.tree;
+            newEntry.states = this.states;
+            newEntry.overlays = this.overlays;
             newEntry._externalLoaded = this._externalLoaded;
+            newEntry._treeResolver = this._treeResolver;
             return newEntry;
         }
 
@@ -2108,7 +2164,62 @@ public class PortraitManager
             if (Disable) return false;
 
             EnsureExternalConfigLoaded();
-            return layers != null && layers.Count > 0;
+            return tree != null || (layers != null && layers.Count > 0);
+        }
+
+        ImageSpriteTreeResolver GetTreeResolver()
+        {
+            if (_treeResolver != null || tree == null) return _treeResolver;
+            var cc = scr_System_CentralControl.current;
+            bool log = cc != null && cc.LogPrefs.DLog_Portraits;
+            string label = !string.IsNullOrEmpty(config_path) ? config_path : (Owner?.Owner?.CallName ?? "");
+            if (log && layers != null && layers.Count > 0)
+                Debug.LogWarning($"CharaPortrait_ImageSprite [{label}]: both tree and layers are set; layers are ignored.");
+            _treeResolver = ImageSpriteTreeResolver.Build(tree, states, overlays, label, log);
+            return _treeResolver;
+        }
+
+        /// <summary>Tree configs: number of state + overlay axes (debug state panel rows); 0 = not a tree config.</summary>
+        public int StateAxisCount
+        {
+            get
+            {
+                var resolver = tree != null ? GetTreeResolver() : null;
+                return resolver != null ? resolver.AxisCount : 0;
+            }
+        }
+
+        public string StateAxisName(int axis)
+        {
+            var resolver = GetTreeResolver();
+            return resolver != null && axis >= 0 && axis < resolver.AxisCount ? resolver.AxisName(axis) : "";
+        }
+
+        /// <summary>Value of axis the box drew last; "" = not drawn by this tree yet.</summary>
+        public string StateAxisValue(scr_CharPortraitBox box, int axis)
+        {
+            var resolver = GetTreeResolver();
+            if (resolver == null || box == null) return "";
+            int v = resolver.ValueOf(box.spriteDrawState, axis);
+            return v >= 0 ? resolver.AxisValue(axis, v) : "";
+        }
+
+        /// <summary>
+        /// Tree configs: the next (dir 1) or previous (dir -1) value of one axis that the box's last draw supported.
+        /// apply = record it in box.spriteClickValues for that axis only (caller redraws). False = no other value.
+        /// </summary>
+        public bool StepStateAxis(scr_CharPortraitBox box, int axis, int dir, bool apply)
+        {
+            var resolver = GetTreeResolver();
+            if (resolver == null || box == null) return false;
+            int v = resolver.StepValue(box.spriteDrawState, axis, dir);
+            if (v < 0) return false;
+            if (apply)
+            {
+                if (box.spriteClickValues == null) box.spriteClickValues = new Dictionary<string, string>();
+                box.spriteClickValues[resolver.AxisName(axis)] = resolver.AxisValue(axis, v);
+            }
+            return true;
         }
 
         public override bool isValidForBox(scr_CharPortraitBox box)
@@ -2194,23 +2305,75 @@ public class PortraitManager
             }
         }
 
-        static bool HasClothingInSlot(Character_Body body, BodyEquipLayer layer, BodyPartEquipSlot slot, string itemTag = null)
+        static bool HasClothingInSlot(Character_Body body, BodyEquipLayer layer, BodyPartEquipSlot slot,
+            string itemTag = null, bool ignorePasties = false)
         {
             if (body?.Body == null) return false;
             foreach (var part in body.Body)
             {
                 if (part == null || !part.availableSlots.Contains(slot)) continue;
                 if (part.TryGetEquip(out var equipped, layer, slot) &&
-                    (itemTag == null || equipped.Tags.Contains(itemTag)))
+                    (itemTag == null || equipped.Tags.Contains(itemTag)) &&
+                    (!ignorePasties || !HasAnyItemTag(equipped, PastyItemTags)))
                     return true;
                 if (part.TryGetCover(out var covering, layer, slot) &&
-                    (itemTag == null || covering.Tags.Contains(itemTag)))
+                    (itemTag == null || covering.Tags.Contains(itemTag)) &&
+                    (!ignorePasties || !HasAnyItemTag(covering, PastyItemTags)))
                     return true;
             }
             return false;
         }
 
+        /// <summary>Item tags that mark any pasty-type equipment (reusable clothing pasties, single-use bandage pasties).</summary>
+        static readonly string[] PastyItemTags = { "pasties", "body_equipment_pasty" };
+        static readonly string[] PiercingItemTags = { "piercing" };
+
+        /// <summary>
+        /// Any item carrying one of itemTags worn in this slot at this layer: body part equip or cover, or an organ
+        /// equip (Nipples / Clitoris live on organs, so HasClothingInSlot alone can't see them).
+        /// </summary>
+        static bool HasTaggedEquipInSlot(Character_Body body, BodyEquipLayer layer, BodyPartEquipSlot slot, string[] itemTags)
+        {
+            if (body?.Body == null) return false;
+            foreach (var part in body.Body)
+            {
+                if (part == null) continue;
+                if (part.availableSlots.Contains(slot))
+                {
+                    if (part.TryGetEquip(out var equipped, layer, slot) && HasAnyItemTag(equipped, itemTags)) return true;
+                    if (part.TryGetCover(out var covering, layer, slot) && HasAnyItemTag(covering, itemTags)) return true;
+                }
+                if (part.internals == null) continue;
+                foreach (var organ in part.internals)
+                {
+                    if (organ == null || !organ.availableSlots.Contains(slot)) continue;
+                    if (organ.TryGetEquip(out var organEquip, layer, slot) && HasAnyItemTag(organEquip, itemTags)) return true;
+                }
+            }
+            return false;
+        }
+
+        static bool HasAnyItemTag(Item_Instance item, string[] itemTags)
+        {
+            var itemTagsList = item?.Tags;
+            if (itemTagsList == null) return false;
+            for (int i = 0; i < itemTags.Length; i++)
+                if (itemTagsList.Contains(itemTags[i])) return true;
+            return false;
+        }
+
+        /// <summary>Legacy layers configs: clothing summary tags + body state tags.</summary>
         static void AppendSpriteStateTags(Character_Trainable c, List<string> tags)
+        {
+            AppendClothingSummaryTags(c, tags);
+            AppendBodyStateTags(c, tags);
+        }
+
+        /// <summary>
+        /// Legacy layers configs only: clothing summaries derived from equipment (sprite_*, pasties / piercing flags, outfit names).
+        /// Tree configs select equipment directly (slot / layer / visibility / item tag) and never see these.
+        /// </summary>
+        static void AppendClothingSummaryTags(Character_Trainable c, List<string> tags)
         {
             if (c == null) return;
 
@@ -2226,7 +2389,10 @@ public class PortraitManager
                 bool anyTop = body.GetRevealingScoreByTag("breast", BodyEquipLayer.None) > 0 || body.GetRevealingScoreByTag("torso", BodyEquipLayer.None) > 0;
                 bool anyBottom = body.GetRevealingScoreByTag("vagina", BodyEquipLayer.None) > 0 || body.GetRevealingScoreByTag("lower", BodyEquipLayer.None) > 0;
                 bool hasBra = HasClothingInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Torso);
-                bool hasPanty = HasClothingInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Lower);
+                bool hasPanty = HasClothingInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Lower, ignorePasties: true);
+                bool hasInnerClothes = HasClothingInSlot(body, BodyEquipLayer.Inner, BodyPartEquipSlot.Torso) ||
+                                       HasClothingInSlot(body, BodyEquipLayer.Inner, BodyPartEquipSlot.Lower);
+                bool hasClothes = clothedTop || clothedBottom || hasInnerClothes;
 
                 if (!anyTop) tags.Add("sprite_top_bare");
                 if (!anyBottom)
@@ -2238,10 +2404,29 @@ public class PortraitManager
                 }
                 if (hasBra) tags.Add("sprite_has_bra");
                 if (hasPanty) tags.Add("sprite_has_panty");
+                if (hasInnerClothes) tags.Add("sprite_has_inner_torso_or_lower");
+                if (hasClothes)
+                {
+                    var hp = c.Stats?.HP;
+                    tags.Add(hp != null && hp.ValuePercentile < 0.5f ? "portrait_clothes_torn" : "portrait_clothes_intact");
+                }
                 if (hasBra && HasClothingInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Torso, "erotic"))
                     tags.Add("skin_erotic_top");
-                if (hasPanty && HasClothingInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Lower, "erotic"))
+                if (hasPanty && HasClothingInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Lower, "erotic", ignorePasties: true))
                     tags.Add("skin_erotic_bottom");
+                // Pasties: shown whenever the relevant part is equipped with (any) pasty item
+                // (clothing pasties "pasties" tag, or the bandage body equipment "body_equipment_pasty" tag).
+                // Nipple pasties occupy the same Skin-layer Nipples slot as nipple piercings, so they replace each other.
+                if (HasTaggedEquipInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Nipples, PastyItemTags))
+                    tags.Add("nipple_pasties_equipped");
+                else if (HasTaggedEquipInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Nipples, PiercingItemTags))
+                {
+                    tags.Add("nipple_piercing_equipped");
+                    if (!hasBra && !hasClothes) tags.Add("nipple_piercing_visible");
+                }
+                if (HasTaggedEquipInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Clitoris, PastyItemTags)
+                    || HasTaggedEquipInSlot(body, BodyEquipLayer.Skin, BodyPartEquipSlot.Lower, PastyItemTags))
+                    tags.Add("crotch_pasties_equipped");
                 if (clothedTop != clothedBottom) tags.Add("sprite_half_dressed");
 
                 // Special outfit tags from equipped clothing items (ID / Tags)
@@ -2257,7 +2442,7 @@ public class PortraitManager
                         var itemTags = item.Tags;
 
                         bool isBunny = baseId.IndexOf("bunny", StringComparison.OrdinalIgnoreCase) >= 0
-                            || (itemTags != null && (itemTags.Contains("bunny") || itemTags.Contains("reverse_bunny")));
+                            || (itemTags != null && (itemTags.Contains("bunny") || itemTags.Contains("bunnygirl") || itemTags.Contains("reverse_bunny")));
                         if (isBunny) tags.Add("bunny");
 
                         bool isOpenShirt = baseId.IndexOf("open_shirt", StringComparison.OrdinalIgnoreCase) >= 0
@@ -2271,8 +2456,13 @@ public class PortraitManager
 
                         if (itemTags != null)
                         {
-                            if (item.Comp_Equippable?.equipLayer == BodyEquipLayer.Inner && itemTags.Contains("erotic"))
-                                tags.Add("inner_erotic");
+                            if (itemTags.Contains("erotic"))
+                            {
+                                var layer = item.Comp_Equippable?.equipLayer;
+                                if (layer == BodyEquipLayer.Inner) tags.Add("inner_erotic");
+                                if (layer == BodyEquipLayer.Skin && !HasAnyItemTag(item, PastyItemTags))
+                                    tags.Add("sprite_skin_erotic_clothing");
+                            }
 
                             for (int ti = 0; ti < itemTags.Count; ti++)
                             {
@@ -2285,9 +2475,7 @@ public class PortraitManager
                     }
                 }
 
-                if (!tags.Contains("inner_erotic") &&
-                    (HasClothingInSlot(body, BodyEquipLayer.Inner, BodyPartEquipSlot.Torso) ||
-                     HasClothingInSlot(body, BodyEquipLayer.Inner, BodyPartEquipSlot.Lower)))
+                if (hasInnerClothes && !tags.Contains("inner_erotic"))
                     tags.Add("inner_casual");
 
                 if (clothedTop || clothedBottom)
@@ -2310,7 +2498,17 @@ public class PortraitManager
                 {
                     tags.Add("sprite_naked");
                 }
+            }
+        }
 
+        /// <summary>Body state tags (traces, fill, toys, pregnancy, mood, climax, ...) used by both legacy and tree configs.</summary>
+        static void AppendBodyStateTags(Character_Trainable c, List<string> tags)
+        {
+            if (c == null) return;
+
+            var body = c.Body;
+            if (body != null)
+            {
                 // Tattoos expose their region tags. Fresh and dried surface traces share the "cum" definition tag.
                 foreach (var (_, t) in body.GetTraces())
                 {
@@ -2518,58 +2716,130 @@ public class PortraitManager
             return false;
         }
 
-        string ResolveCompositeKey(List<string> tags, int clickVariant = 0)
+        ResolvedOverlay MakeOverlay(List<ResolvedPiece> pieces, PortraitOverlayAnchor anchor, float offsetX, float offsetY, float scale)
+        {
+            var ovSb = new StringBuilder(pieces.Count * 48);
+            ovSb.Append((int)filter_mode);
+            AppendPiecesHashInput(ovSb, pieces);
+            return new ResolvedOverlay
+            {
+                SpriteKey = OverlayKeyPrefix + ComputeFnv1a64Hex(ovSb.ToString()),
+                Anchor = anchor,
+                OffsetX = offsetX,
+                OffsetY = offsetY,
+                Scale = scale,
+                FilterMode = UnityFilterMode,
+                Pieces = pieces
+            };
+        }
+
+        /// <summary>
+        /// Tree configs: collect the matched leaves, decide each axis (box panel choices first), and append each leaf's piece
+        /// in z order. The decision is written to the box for the debug state panel.
+        /// </summary>
+        void ResolveTreePieces(List<string> evalTags, Character_Trainable character, scr_CharPortraitBox box,
+            List<ResolvedPiece> resolved, ref List<ResolvedOverlay> overlays)
+        {
+            var resolver = GetTreeResolver();
+            if (resolver == null) return;
+
+            var leaves = new List<ImageSpriteTreeNode>(16);
+            ImageSpriteDrawState state;
+            if (box != null)
+            {
+                if (box.spriteDrawState == null) box.spriteDrawState = new ImageSpriteDrawState();
+                state = box.spriteDrawState;
+            }
+            else state = new ImageSpriteDrawState();
+            resolver.Resolve(evalTags, character, box?.spriteClickValues, leaves, state);
+
+            for (int i = 0; i < leaves.Count; i++)
+            {
+                var leaf = leaves[i];
+                var piece = resolver.PieceFor(leaf, state);
+                if (piece == null || piece.none) continue;
+
+                bool isOverlay = leaf.overlay_anchor != PortraitOverlayAnchor.None;
+                List<ResolvedPiece> targetList = isOverlay ? new List<ResolvedPiece>(2) : resolved;
+                AppendTreePiece(piece, targetList);
+                if (isOverlay && targetList.Count > 0)
+                {
+                    if (overlays == null) overlays = new List<ResolvedOverlay>(4);
+                    overlays.Add(MakeOverlay(targetList, leaf.overlay_anchor, leaf.overlay_offset_x, leaf.overlay_offset_y, leaf.overlay_scale));
+                }
+            }
+        }
+
+        void AppendTreePiece(ImageSpriteTreePiece p, List<ResolvedPiece> output)
+        {
+            if (p.none) return;
+            if (p.pieces != null && p.pieces.Count > 0)
+            {
+                for (int i = 0; i < p.pieces.Count; i++)
+                {
+                    if (TryResolvePiece(p.pieces[i], out var rp)) output.Add(rp);
+                }
+                return;
+            }
+            if (!string.IsNullOrEmpty(p.sprite) || !string.IsNullOrEmpty(p.image) || (p.src != null && p.src.Length >= 4))
+            {
+                if (TryResolvePiece(p, out var rp)) output.Add(rp);
+            }
+        }
+
+        string ResolveCompositeKey(List<string> tags, int clickVariant = 0, scr_CharPortraitBox box = null)
         {
             if (!isValid()) return "";
 
             var character = Owner?.Owner;
+            bool useTree = tree != null;
             List<string> evalTags = tags != null ? new List<string>(tags) : new List<string>();
-            if (clickVariant > 0) evalTags.Add("portrait_alt");
-            if (clickVariant > 1) evalTags.Add("portrait_alt_" + clickVariant);
+            if (!useTree)
+            {
+                if (clickVariant > 0) evalTags.Add("portrait_alt");
+                if (clickVariant > 1) evalTags.Add("portrait_alt_" + clickVariant);
+            }
             if (character != null)
             {
                 character.AppendActorTags(evalTags);
-                AppendSpriteStateTags(character, evalTags);
+                // tree configs select equipment themselves: no clothing summary tags
+                if (useTree) AppendBodyStateTags(character, evalTags);
+                else AppendSpriteStateTags(character, evalTags);
                 Utility.DistinctInPlace(evalTags);
             }
-            var resolved = new List<ResolvedPiece>(layers.Count);
+            var resolved = new List<ResolvedPiece>(layers != null ? layers.Count : 16);
             List<ResolvedOverlay> overlays = null;
 
-            for (int l = 0; l < layers.Count; l++)
+            if (useTree)
             {
-                var layer = layers[l];
-                if (layer == null || layer.variants == null || layer.variants.Count == 0) continue;
-                if (!layer.Validate(evalTags, character)) continue;
-
-                bool isOverlay = layer.overlay_anchor != PortraitOverlayAnchor.None;
-                List<ResolvedPiece> targetList = isOverlay ? new List<ResolvedPiece>(2) : resolved;
-
-                for (int vi = 0; vi < layer.variants.Count; vi++)
+                ResolveTreePieces(evalTags, character, box, resolved, ref overlays);
+            }
+            else
+            {
+                for (int l = 0; l < layers.Count; l++)
                 {
-                    var variant = layer.variants[vi];
-                    if (variant == null) continue;
-                    if (!variant.Validate(evalTags) || !variant.Validate(character)) continue;
+                    var layer = layers[l];
+                    if (layer == null || layer.variants == null || layer.variants.Count == 0) continue;
+                    if (!layer.Validate(evalTags, character)) continue;
 
-                    AppendVariantPieces(variant, targetList);
-                    if (layer.mode == LayerMatchMode.first) break;
-                }
+                    bool isOverlay = layer.overlay_anchor != PortraitOverlayAnchor.None;
+                    List<ResolvedPiece> targetList = isOverlay ? new List<ResolvedPiece>(2) : resolved;
 
-                if (isOverlay && targetList.Count > 0)
-                {
-                    if (overlays == null) overlays = new List<ResolvedOverlay>(4);
-                    var ovSb = new StringBuilder(targetList.Count * 48);
-                    ovSb.Append((int)filter_mode);
-                    AppendPiecesHashInput(ovSb, targetList);
-                    overlays.Add(new ResolvedOverlay
+                    for (int vi = 0; vi < layer.variants.Count; vi++)
                     {
-                        SpriteKey = OverlayKeyPrefix + ComputeFnv1a64Hex(ovSb.ToString()),
-                        Anchor = layer.overlay_anchor,
-                        OffsetX = layer.overlay_offset_x,
-                        OffsetY = layer.overlay_offset_y,
-                        Scale = layer.overlay_scale,
-                        FilterMode = UnityFilterMode,
-                        Pieces = targetList
-                    });
+                        var variant = layer.variants[vi];
+                        if (variant == null) continue;
+                        if (!variant.Validate(evalTags) || !variant.Validate(character)) continue;
+
+                        AppendVariantPieces(variant, targetList);
+                        if (layer.mode == LayerMatchMode.first) break;
+                    }
+
+                    if (isOverlay && targetList.Count > 0)
+                    {
+                        if (overlays == null) overlays = new List<ResolvedOverlay>(4);
+                        overlays.Add(MakeOverlay(targetList, layer.overlay_anchor, layer.overlay_offset_x, layer.overlay_offset_y, layer.overlay_scale));
+                    }
                 }
             }
 
@@ -2674,7 +2944,7 @@ public class PortraitManager
 
         internal override string PortraitPath(List<string> tags, scr_CharPortraitBox box)
         {
-            return ResolveCompositeKey(tags, box?.spriteClickVariant ?? 0);
+            return ResolveCompositeKey(tags, box?.spriteClickVariant ?? 0, box);
         }
 
         internal override string IconPath(List<string> tags)

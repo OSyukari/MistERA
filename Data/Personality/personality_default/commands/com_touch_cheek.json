@@ -142,7 +142,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_cheek_Begin_14"
+                                "com_touch_cheek_Begin_14",
+                                "com_touch_cheek_Begin_15",
+                                "com_touch_cheek_Begin_16"
                             ]
                         }
                     ],
@@ -407,7 +409,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_cheek_1"
+                                "com_touch_cheek_1",
+                                "com_touch_cheek_3",
+                                "com_touch_cheek_4"
                             ],
                             "variants": [
                                 {
@@ -416,7 +420,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_touch_cheek_2"
+                                        "com_touch_cheek_2",
+                                        "com_touch_cheek_5",
+                                        "com_touch_cheek_6"
                                     ]
                                 }
                             ]
@@ -532,7 +538,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_touch_cheek_Refuse_2"
+                                "com_touch_cheek_Refuse_2",
+                                "com_touch_cheek_Refuse_3",
+                                "com_touch_cheek_Refuse_4"
                             ]
                         }
                     ],
@@ -579,7 +587,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_cheek_Ongoing_1"
+                                "com_touch_cheek_Ongoing_1",
+                                "com_touch_cheek_Ongoing_2",
+                                "com_touch_cheek_Ongoing_3"
                             ]
                         }
                     ]
@@ -676,12 +686,22 @@
                 "com_touch_cheek_Ongoing_NPC_3": "$self$偏头看了看$target$，语气轻松：\"手感有这么好吗，一直捏个没完。\"",
                 "com_touch_cheek_Begin_Receiver_1": "$self$顺从地配合着$target$的动作。",
                 "com_touch_cheek_Ongoing_Fallback_1": "$self$偏着头感受着脸颊上的温度，神色平静。",
-                "com_touch_cheek_Begin_14": "(unimplemented)",
-                "com_touch_cheek_1": "(unimplemented)",
-                "com_touch_cheek_2": "(unimplemented)",
-                "com_touch_cheek_Ongoing_1": "(unimplemented)",
+                "com_touch_cheek_Begin_14": "“别偏头，$target$，让我捏一下脸。”",
+                "com_touch_cheek_1": "$self$收回手：“行了，不捏你了。”",
+                "com_touch_cheek_2": "“还真挺滑溜的，手感不错。”",
+                "com_touch_cheek_Ongoing_1": "$self$指腹轻抚着对方的脸颊，顺口道：“皮肤还挺细的。”",
                 "com_touch_cheek_Refuse_1": "(unimplemented)",
-                "com_touch_cheek_Refuse_2": "(unimplemented)"
+                "com_touch_cheek_Refuse_2": "“行吧，不让捏脸就算了。”",
+                "com_touch_cheek_3": "“怎么脸有点发烫？”$self$打量了$target$一眼。",
+                "com_touch_cheek_4": "“摸起来挺软乎的。”$self$随口评价了一句。",
+                "com_touch_cheek_5": "$self$轻轻捏了捏$target$的脸蛋才松手：“挺乖的嘛。”",
+                "com_touch_cheek_6": "“嗯，气色看着比刚才好多了。”$self$收回手指。",
+                "com_touch_cheek_Refuse_3": "$self$收回手指，挑了挑眉：“还挺护脸的嘛。”",
+                "com_touch_cheek_Refuse_4": "“没事，我也就顺手逗你一下。”",
+                "com_touch_cheek_Begin_15": "$self$抬手凑近对方的脸颊，嘴角微扬：“看着挺软的。”",
+                "com_touch_cheek_Begin_16": "“我碰一下脸，别躲啊。”",
+                "com_touch_cheek_Ongoing_2": "“别乱动，脸都要被我捏歪了。”$self$一边轻捏一边偏头看了一眼。",
+                "com_touch_cheek_Ongoing_3": "$self$掌心托着对方的下颌轻轻摩挲着：“挺暖和的。”"
             },
             "en-us": {
                 "com_touch_cheek_Begin_1": "$self$ doesn't shy away, but instead leans her cheek into $target$'s palm, like a small animal seeking affection.",

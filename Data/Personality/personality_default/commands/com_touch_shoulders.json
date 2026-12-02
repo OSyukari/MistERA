@@ -142,7 +142,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_shoulders_Begin_1"
+                                "com_touch_shoulders_Begin_1",
+                                "com_touch_shoulders_Begin_2",
+                                "com_touch_shoulders_Begin_3"
                             ]
                         }
                     ],
@@ -407,7 +409,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_shoulders_1"
+                                "com_touch_shoulders_1",
+                                "com_touch_shoulders_3",
+                                "com_touch_shoulders_4"
                             ],
                             "variants": [
                                 {
@@ -416,7 +420,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_touch_shoulders_2"
+                                        "com_touch_shoulders_2",
+                                        "com_touch_shoulders_5",
+                                        "com_touch_shoulders_6"
                                     ]
                                 }
                             ]
@@ -532,7 +538,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_touch_shoulders_Refuse_2"
+                                "com_touch_shoulders_Refuse_2",
+                                "com_touch_shoulders_Refuse_3",
+                                "com_touch_shoulders_Refuse_4"
                             ]
                         }
                     ],
@@ -579,7 +587,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_shoulders_Ongoing_1"
+                                "com_touch_shoulders_Ongoing_1",
+                                "com_touch_shoulders_Ongoing_2",
+                                "com_touch_shoulders_Ongoing_3"
                             ]
                         }
                     ]
@@ -699,12 +709,22 @@
                 "com_touch_shoulders_Ongoing_NPC_3": "$self$语气轻松地对$target$说道：\"行啦，这下舒服多了，谢了。\"",
                 "com_touch_shoulders_Begin_Receiver_1": "$self$顺从地配合着$target$的动作。",
                 "com_touch_shoulders_Ongoing_Fallback_1": "$self$肩头微微放松下来，任由对方按抚着。",
-                "com_touch_shoulders_Begin_1": "(unimplemented)",
-                "com_touch_shoulders_1": "(unimplemented)",
-                "com_touch_shoulders_2": "(unimplemented)",
-                "com_touch_shoulders_Ongoing_1": "(unimplemented)",
+                "com_touch_shoulders_Begin_1": "“肩膀看着挺沉的啊，$target$，我帮你捏两下。”",
+                "com_touch_shoulders_1": "$self$拍平对方的肩线收回手：“行了，差不多了。”",
+                "com_touch_shoulders_2": "“这下松快多了吧？”$self$拍了拍对方的肩头收手。",
+                "com_touch_shoulders_Ongoing_1": "$self$拇指按着对方的肩井穴轻轻揉动，顺口道：“这儿最容易酸了。”",
                 "com_touch_shoulders_Refuse_1": "(unimplemented)",
-                "com_touch_shoulders_Refuse_2": "(unimplemented)"
+                "com_touch_shoulders_Refuse_2": "“行吧，好心帮你按按还不乐意。”",
+                "com_touch_shoulders_3": "“感觉怎么样？”$self$偏头看了看$target$。",
+                "com_touch_shoulders_4": "“肩膀还挺结实的。”$self$随手收回了手。",
+                "com_touch_shoulders_Begin_2": "$self$双手搭上对方的肩头，顺口道：“怎么这么硬，绷太紧了吧？”",
+                "com_touch_shoulders_Begin_3": "“站稳了，我顺手按一下肩膀。”",
+                "com_touch_shoulders_Refuse_3": "$self$收回手，挑了挑眉：“随你咯，酸着吧。”",
+                "com_touch_shoulders_Refuse_4": "“没事，不碰肩膀就是了。”",
+                "com_touch_shoulders_Ongoing_2": "“力道重了就吱一声。”$self$一边捏肩一边偏头看了一眼。",
+                "com_touch_shoulders_Ongoing_3": "$self$指腹顺着斜方肌来回按压着：“放松点，别跟块石头似的。”",
+                "com_touch_shoulders_5": "$self$揉散了肩颈那块硬结，朝$target$点点头：“平时别总端着架子，累。”",
+                "com_touch_shoulders_6": "“嗯，力道还行吧？”$self$收回手活动了一下指关节。"
             },
             "en-us": {
                 "com_touch_shoulders_Begin_A_1": "$self$ naturally leans closer to $target$, dipping her shoulder slightly to meet their hand.",

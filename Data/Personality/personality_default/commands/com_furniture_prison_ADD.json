@@ -97,7 +97,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_prison_ADD_Begin_13"
+                                "com_furniture_prison_ADD_Begin_13",
+                                "com_furniture_prison_ADD_Begin_14",
+                                "com_furniture_prison_ADD_Begin_15"
                             ]
                         }
                     ]
@@ -249,7 +251,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_prison_ADD_16"
+                                "com_furniture_prison_ADD_16",
+                                "com_furniture_prison_ADD_17",
+                                "com_furniture_prison_ADD_18"
                             ]
                         }
                     ]
@@ -282,7 +286,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_prison_ADD_Join_Refused_Fallback_1",
-                                "com_furniture_prison_ADD_Join_Refused_Fallback_2"
+                                "com_furniture_prison_ADD_Join_Refused_Fallback_2",
+                                "com_furniture_prison_ADD_Join_Refused_Fallback_3"
                             ]
                         }
                     ]
@@ -379,7 +384,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_furniture_prison_ADD_Refuse_8"
+                                "com_furniture_prison_ADD_Refuse_8",
+                                "com_furniture_prison_ADD_Refuse_9",
+                                "com_furniture_prison_ADD_Refuse_10"
                             ]
                         }
                     ]
@@ -444,7 +451,9 @@
                                 }
                             ],
                             "responses": [
-                                "com_furniture_prison_ADD_Ongoing_Fallback_1"
+                                "com_furniture_prison_ADD_Ongoing_Fallback_1",
+                                "com_furniture_prison_ADD_Ongoing_Fallback_4",
+                                "com_furniture_prison_ADD_Ongoing_Fallback_5"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -459,7 +468,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_prison_ADD_Ongoing_4"
+                                "com_furniture_prison_ADD_Ongoing_4",
+                                "com_furniture_prison_ADD_Ongoing_5",
+                                "com_furniture_prison_ADD_Ongoing_6"
                             ]
                         }
                     ]
@@ -492,7 +503,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_prison_ADD_Tryjoin_Fallback_1",
-                                "com_furniture_prison_ADD_Tryjoin_Fallback_2"
+                                "com_furniture_prison_ADD_Tryjoin_Fallback_2",
+                                "com_furniture_prison_ADD_Tryjoin_Fallback_3"
                             ]
                         }
                     ]
@@ -525,7 +537,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_prison_ADD_Joined_Fallback_1",
-                                "com_furniture_prison_ADD_Joined_Fallback_2"
+                                "com_furniture_prison_ADD_Joined_Fallback_2",
+                                "com_furniture_prison_ADD_Joined_Fallback_3"
                             ]
                         }
                     ]
@@ -599,7 +612,7 @@
                 "com_furniture_prison_ADD_Begin_10": "时间静止中的$self$凝固在原地，连眨眼都没有，像座雕像一样被挪了进去。",
                 "com_furniture_prison_ADD_Begin_11": "$self$保持着前一刻的姿势一动不动，对周遭的一切毫无感知。",
                 "com_furniture_prison_ADD_Begin_12": "静止的空气里，$self$既没有呼吸的起伏，也没有任何反抗的动作。",
-                "com_furniture_prison_ADD_Ongoing_Fallback_1": "$self$点了点头，没有多说什么。",
+                "com_furniture_prison_ADD_Ongoing_Fallback_1": "$self$点了点头，没有多说什么，退到里面找了个地方坐下。",
                 "com_furniture_prison_ADD_Fallback_1": "铁门落锁的声音响起，$self$靠着墙边坐下，沉默地望向门外。",
                 "com_furniture_prison_ADD_Fallback_2": "门锁扣严后，$self$在狭小的空间里找了个角落待着。",
                 "com_furniture_prison_ADD_Begin_Fallback_1": "$self$看了一眼里面，没再多说什么，顺着动静往里走去。",
@@ -614,11 +627,24 @@
                 "com_furniture_prison_ADD_Joined_Fallback_2": "$self$点头应下，伸手帮着把门往里带紧。",
                 "com_furniture_prison_ADD_Join_Refused_Fallback_1": "\"成，那你自己处理吧。\" $self$退开两步，转身走出了走廊。",
                 "com_furniture_prison_ADD_Join_Refused_Fallback_2": "$self$收回手，没再插手这边的事。",
-                "com_furniture_prison_ADD_Begin_13": "(unimplemented)",
-                "com_furniture_prison_ADD_16": "(unimplemented)",
-                "com_furniture_prison_ADD_Ongoing_4": "(unimplemented)",
+                "com_furniture_prison_ADD_Begin_13": "“别乱动，$target$，老实进去待着。”",
+                "com_furniture_prison_ADD_16": "$self$咔哒一声落了锁，拽了拽门把确认关紧：“安分点。”",
+                "com_furniture_prison_ADD_Ongoing_4": "$self$按住门扇正把锁扣往里推，偏头对$target$说：“马上就锁牢了。”",
                 "com_furniture_prison_ADD_Refuse_7": "(unimplemented)",
-                "com_furniture_prison_ADD_Refuse_8": "(unimplemented)"
+                "com_furniture_prison_ADD_Refuse_8": "“不愿进去？那算了，我也不硬塞。”",
+                "com_furniture_prison_ADD_17": "“行了，门锁好了，里面待着吧。”$self$收起钥匙退开半步。",
+                "com_furniture_prison_ADD_18": "$self$隔着栅栏看了眼里面的$target$：“有事再叫人，别折腾门锁。”",
+                "com_furniture_prison_ADD_Ongoing_Fallback_4": "“锁紧了就行，外头有动静记得吱一声。”$self$隔着门缝往外看了一眼。",
+                "com_furniture_prison_ADD_Ongoing_Fallback_5": "$self$抱起胳膊靠在墙边，一副既来之则安之的样子。",
+                "com_furniture_prison_ADD_Joined_Fallback_3": "\"交给我吧，锁扣对齐了你就拧钥匙。\" $self$顶住门框说道。",
+                "com_furniture_prison_ADD_Begin_14": "$self$握住门把朝里偏了偏下巴：“进去吧，省得我动手推。”",
+                "com_furniture_prison_ADD_Begin_15": "“就在这儿待一会儿，别想着跑。”",
+                "com_furniture_prison_ADD_Tryjoin_Fallback_3": "\"门挺沉的，要我一起帮着合上吗？\"",
+                "com_furniture_prison_ADD_Refuse_9": "$self$松开握着门把的手，挑了挑眉：“随你咯，别到时候自己跑进去。”",
+                "com_furniture_prison_ADD_Refuse_10": "“行吧，那先把门留着。”",
+                "com_furniture_prison_ADD_Join_Refused_Fallback_3": "\"行，你一个人搞得定我就先忙别的去了。\"",
+                "com_furniture_prison_ADD_Ongoing_5": "“别靠太近，门扇沉着呢。”$self$用力把门合严，准备拧上钥匙。",
+                "com_furniture_prison_ADD_Ongoing_6": "$self$盯着门缝对齐锁舌，随口应了声：“就差最后这一下。”"
             }
         }
     }

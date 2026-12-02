@@ -74,6 +74,40 @@ public class ActionPackage_Sex : ActionPackage
         var targetscom = targetCOM as COM_Sex;
         if (targetscom == null) return isValid;
 
+        if (ListEP != null)
+        {
+            bool isPen = COM_Sex.IsPenetrationCOM(targetscom);
+            var toyCOM = targetscom as COM_SexToy;
+            for (int i = 0; i < ListEP.Count; i++)
+            {
+                var ep = ListEP[i];
+                if (ep == null) continue;
+                if (toyCOM != null)
+                {
+                    if (ep.sexToyItemRef >= 0 && !toyCOM.IsToyStillAvailable(ep.sexToyItemRef, job, doer, receiver, Master))
+                    {
+                        tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_toyUnavailable"));
+                        isValid = false;
+                        return false;
+                    }
+                }
+                else if ((ep.doerInternal != null && ep.doerInternal.IsArtificial && (ep.doerInternal.Owner?.Body == null || !ep.doerInternal.Owner.Body.IsEquipped(ep.doerInternal.sourceItemRef)))
+                    || (ep.receiverInternal != null && ep.receiverInternal.IsArtificial && (ep.receiverInternal.Owner?.Body == null || !ep.receiverInternal.Owner.Body.IsEquipped(ep.receiverInternal.sourceItemRef))))
+                {
+                    tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_deviceRemoved"));
+                    isValid = false;
+                    return false;
+                }
+                if (isPen && ((ep.doerInternal != null && ep.doerInternal.canBePenetrated && ep.doerInternal.IsOccupiedByEquipment)
+                    || (ep.receiverInternal != null && ep.receiverInternal.canBePenetrated && ep.receiverInternal.IsOccupiedByEquipment)))
+                {
+                    tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_occupiedByEquipment"));
+                    isValid = false;
+                    return false;
+                }
+            }
+        }
+
         if (targetCOM.comTags.Contains("overpenetration") && !targetscom.ValidateActorLength(ref this.tooltip, DoerRefs, receiverRefs))
         {
             isValid = false;
@@ -115,14 +149,14 @@ public class ActionPackage_Sex : ActionPackage
             {
                 if (validTargets != null) validTargets.Add(ep.Receiver.RefID);
                 occupiedBodyTags.AddRange(ep.targetCOM.variants[ep.VariantID].requirements.requirement.doerBodyTags);
-                if (ep.doerInternal != null) occupiedBodyTags.AddRange(ep.doerInternal.Parent.Base.tags);
+                if (ep.doerInternal?.Parent?.Base != null) occupiedBodyTags.AddRange(ep.doerInternal.Parent.Base.tags);
                 returnVal = true;
             }
             else if (ep.ReceiverRef == c && ep.Doer != null)
             {
                 if (validTargets != null) validTargets.Add(ep.Doer.RefID);
                 occupiedBodyTags.AddRange(ep.targetCOM.variants[ep.VariantID].requirements.requirement.receiverBodyTags); 
-                if (ep.receiverInternal != null) occupiedBodyTags.AddRange(ep.receiverInternal.Parent.Base.tags);
+                if (ep.receiverInternal?.Parent?.Base != null) occupiedBodyTags.AddRange(ep.receiverInternal.Parent.Base.tags);
                 returnVal = true;
             }
         }

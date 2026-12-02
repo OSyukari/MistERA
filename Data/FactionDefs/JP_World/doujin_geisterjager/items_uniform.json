@@ -3,7 +3,7 @@
     "list": [
       {
         "id": "clothing_bbqdsk_kana_uniform",
-        "Tags": ["sprite_bbqdsk_uniform"],
+        "Tags": ["sprite_bbqdsk_uniform", "clothing_exorcist_uniform"],
         "promptTags": ["exorcist uniform"],
         "itemComps_Template": [
           {

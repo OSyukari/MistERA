@@ -35,7 +35,7 @@
       },
       {
         "id": "clothing_jp_skin_bra_black",
-        "Tags": ["underwear", "sprite_jp_bra_black"],
+        "Tags": ["underwear", "sprite_jp_bra_black", "clothing_underwear_black"],
         "promptTags": ["black bra"],
         "itemComps_Template": [
           {
@@ -51,7 +51,7 @@
       },
       {
         "id": "clothing_jp_skin_panty_black",
-        "Tags": ["underwear", "sprite_jp_panty_black"],
+        "Tags": ["underwear", "sprite_jp_panty_black", "clothing_underwear_black"],
         "promptTags": ["black panties"],
         "itemComps_Template": [
           {
@@ -67,7 +67,7 @@
       },
       {
         "id": "clothing_jp_skin_bra_fuchsia",
-        "Tags": ["underwear", "sprite_jp_bra_fuchsia"],
+        "Tags": ["underwear", "sprite_jp_bra_fuchsia", "clothing_underwear_fuchsia"],
         "promptTags": ["fuchsia triangle bra"],
         "itemComps_Template": [
           {
@@ -83,7 +83,7 @@
       },
       {
         "id": "clothing_jp_skin_thong_fuchsia",
-        "Tags": ["underwear", "sprite_jp_thong_fuchsia"],
+        "Tags": ["underwear", "sprite_jp_thong_fuchsia", "clothing_underwear_fuchsia"],
         "promptTags": ["fuchsia thong"],
         "itemComps_Template": [
           {
@@ -99,7 +99,7 @@
       },
       {
         "id": "clothing_jp_skin_bra_indigo",
-        "Tags": ["underwear", "sprite_jp_bra_indigo"],
+        "Tags": ["underwear", "sprite_jp_bra_indigo", "clothing_underwear_indigo"],
         "promptTags": ["indigo bra"],
         "itemComps_Template": [
           {
@@ -115,7 +115,7 @@
       },
       {
         "id": "clothing_jp_skin_thong_indigo",
-        "Tags": ["underwear", "sprite_jp_thong_indigo"],
+        "Tags": ["underwear", "sprite_jp_thong_indigo", "clothing_underwear_indigo"],
         "promptTags": ["indigo thong"],
         "itemComps_Template": [
           {
@@ -131,7 +131,7 @@
       },
       {
         "id": "clothing_jp_skin_sheer_leotard_white",
-        "Tags": ["underwear", "sprite_jp_sheer_leotard_white"],
+        "Tags": ["underwear", "sprite_jp_sheer_leotard_white", "clothing_sheer_white_leotard"],
         "promptTags": ["sheer white leotard"],
         "itemComps_Template": [
           {
@@ -148,7 +148,7 @@
       },
       {
         "id": "clothing_jp_skin_leotard_black",
-        "Tags": ["underwear", "sprite_jp_leotard_black"],
+        "Tags": ["underwear", "sprite_jp_leotard_black", "clothing_black_leotard"],
         "promptTags": ["black leotard"],
         "itemComps_Template": [
           {
@@ -164,7 +164,7 @@
       },
       {
         "id": "clothing_jp_skin_bra_cutout",
-        "Tags": ["nsfw", "underwear", "erotic", "rarity_common"],
+        "Tags": ["nsfw", "underwear", "erotic", "clothing_erotic", "clothing_cutout_underwear", "rarity_common"],
         "promptTags": ["cutout bra"],
         "value": 1800,
         "itemComps_Template": [
@@ -182,7 +182,7 @@
       },
       {
         "id": "clothing_jp_skin_panty_cutout",
-        "Tags": ["nsfw", "underwear", "erotic", "rarity_common"],
+        "Tags": ["nsfw", "underwear", "erotic", "clothing_erotic", "clothing_cutout_underwear", "rarity_common"],
         "promptTags": ["cutout panties"],
         "value": 1800,
         "itemComps_Template": [
@@ -198,9 +198,67 @@
           }
         ]
       },
+      
+      {
+        "id": "clothing_jp_skin_reverse_bunny",
+        "Tags": ["nsfw", "erotic", "bunny", "reverse_bunny", "clothing_erotic", "clothing_reversebunny", "rarity_common"],
+        "promptTags": ["reverse bunnygirl suit", "detached collar with bow tie", "wrist cuffs", "black thighhigh stockings", "pump heels", "bunny ears", "exposed breasts", "exposed crotch"],
+        "value": 8900,
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Neck", "Thigh", "Leg"],
+              "equipLayer": "Skin",
+              "coverSlot": ["Thigh", "Leg", "Feet", "Feet"],
+              "revealing": "Erotic"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_nipple_pasties",
+        "Tags": ["nsfw", "underwear", "erotic", "pasties", "clothing_erotic", "clothing_pasties", "rarity_common"],
+        "promptTags": ["heart-shaped nipple pasties", "nipple covers"],
+        "value": 1200,
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Nipples"],
+              "equipLayer": "Skin",
+              "coversNipple": true,
+              "revealing": "Erotic"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_crotch_pasties",
+        "Tags": ["nsfw", "underwear", "erotic", "pasties", "clothing_erotic", "clothing_pasties", "rarity_common"],
+        "promptTags": ["heart-shaped crotch pasty", "vagina cover", "exposed crotch"],
+        "value": 1200,
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Clitoris"],
+              "equipLayer": "Skin",
+              "coverSlot": ["Lower"],
+              "revealing": "Erotic"
+            }
+          }
+        ]
+      },
       {
         "id": "clothing_jp_inner_leather_shoes",
-        "Tags": ["leather_shoes", "rarity_common"],
+        "Tags": ["leather_shoes", "clothing_leather_shoes", "rarity_common"],
         "promptTags": ["leather shoes"],
         "value": 800,
         "itemComps_Template": [
@@ -228,7 +286,7 @@
       },
       {
         "id": "clothing_jp_outer_glasses",
-        "Tags": ["glasses", "rarity_common"],
+        "Tags": ["glasses", "clothing_glasses", "rarity_common"],
         "promptTags": ["glasses", "eyewear"],
         "value": 900,
         "itemComps_Template": [
@@ -245,7 +303,7 @@
       },
       {
         "id": "clothing_jp_outer_gas_mask",
-        "Tags": ["gas_mask", "rarity_common"],
+        "Tags": ["gas_mask", "clothing_gasmask", "rarity_common"],
         "promptTags": ["gas mask", "respirator mask"],
         "value": 1600,
         "itemComps_Template": [
@@ -262,7 +320,7 @@
       },
       {
         "id": "clothing_jp_school_uniform_female",
-        "Tags": ["school_uniform", "rarity_common"],
+        "Tags": ["school_uniform", "clothing_school_uniform", "rarity_common"],
         "promptTags": ["school uniform", "white shirt", "neck tie", "blazer", "pleated skirt"],
         "itemComps_Template": [
           {
@@ -278,7 +336,7 @@
       },
       {
         "id": "clothing_jp_erotic_showgirl_costume",
-        "Tags": ["nsfw", "erotic", "rarity_common"],
+        "Tags": ["nsfw", "erotic", "clothing_erotic", "clothing_showgirl", "rarity_common"],
         "promptTags": ["erotic showgirl costume", "dark cape", "garter belt", "fishnet stockings", "exposed breasts"],
         "value": 5800,
         "itemComps_Template": [
@@ -287,10 +345,10 @@
             "comp_Equippable": {
               "requireActorTags_any": ["humanrace", "humanoid", "android"],
               "intendedFor": { "appearance": ["Female"] },
-              "equipSlot": ["Torso"],
-              "equipLayer": "Inner",
+              "equipSlot": ["Neck", "Thigh", "Leg"],
+              "equipLayer": "Skin",
               "allowHalfDressed": true,
-              "coverSlot": ["Lower"],
+              "coverSlot": ["Thigh", "Leg", "Feet", "Feet"],
               "revealing": "Erotic"
             }
           }
@@ -316,7 +374,7 @@
       },
       {
         "id": "clothing_jp_inner_maid_uniform",
-        "Tags": ["sprite_jp_maid_uniform"],
+        "Tags": ["sprite_jp_maid_uniform", "clothing_maid_uniform"],
         "promptTags": ["maid uniform"],
         "itemComps_Template": [
           {
@@ -327,6 +385,62 @@
               "equipSlot": ["Torso"],
               "equipLayer": "Inner",
               "coverSlot": ["Lower"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_erotic_maid_apron",
+        "Tags": ["nsfw", "erotic", "clothing_erotic", "clothing_eroticmaid", "rarity_common"],
+        "promptTags": ["erotic maid outfit", "frilled maid apron", "maid headdress", "exposed breasts"],
+        "value": 6800,
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso"],
+              "equipLayer": "Skin",
+              "coverSlot": ["Lower"],
+              "revealing": "Erotic"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_inner_open_shirt",
+        "Tags": ["nsfw", "open_shirt", "clothing_front_open_shirt", "rarity_common"],
+        "promptTags": ["open shirt", "unbuttoned shirt", "white shirt"],
+        "value": 3200,
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso"],
+              "equipLayer": "Inner",
+              "allowHalfDressed": true,
+              "revealing": "SeeThrough"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_slingshot_bikini",
+        "Tags": ["nsfw", "underwear", "sprite_slingshot", "clothing_slingshot_bikini", "rarity_common"],
+        "promptTags": ["slingshot swimsuit", "slingshot bikini", "micro bikini"],
+        "value": 4500,
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso", "Lower"],
+              "equipLayer": "Skin",
+              "revealing": "ShapeReveal"
             }
           }
         ]
@@ -341,6 +455,12 @@
         "clothing_jp_outer_gas_mask": "Gas Mask",
         "clothing_jp_skin_bra_cutout": "Cutout Bra",
         "clothing_jp_skin_panty_cutout": "Cutout Panties",
+        "clothing_jp_skin_reverse_bunny": "Reverse Bunny Suit",
+        "clothing_jp_skin_reverse_bunny_tooltip": "A bunnygirl suit worn inside-out: detached collar with bow tie, wrist cuffs and sheer black thighhighs with heels - while the chest and crotch stay completely bare. Usually finished with pasties.",
+        "clothing_jp_skin_nipple_pasties": "Heart Nipple Pasties",
+        "clothing_jp_skin_nipple_pasties_tooltip": "Self-adhesive heart-shaped pasties that cover the nipples and nothing else. Cannot be worn together with nipple piercings.",
+        "clothing_jp_skin_crotch_pasties": "Heart Crotch Pasties",
+        "clothing_jp_skin_crotch_pasties_tooltip": "A heart-shaped pasty worn over the clitoris, covering the vagina while leaving everything around it bare.",
         "clothing_jp_school_uniform_female": "Student Uniform (Female)",
         "clothing_jp_erotic_showgirl_costume": "Erotic Showgirl Costume",
         "clothing_jp_erotic_showgirl_costume_tooltip": "A dark cape with purple lining, a pink garter belt, and fishnet stockings.",
@@ -355,7 +475,13 @@
         "clothing_jp_skin_sheer_leotard_white": "Sheer White Leotard",
         "clothing_jp_skin_leotard_black": "Black Leotard",
         "clothing_jp_inner_maid_uniform": "Maid Uniform",
-        "clothing_jp_inner_longdress": "Long One-Piece Dress"
+        "clothing_jp_inner_longdress": "Long One-Piece Dress",
+        "clothing_jp_skin_erotic_maid_apron": "Erotic Maid Apron",
+        "clothing_jp_skin_erotic_maid_apron_tooltip": "A frilled maid apron and headdress worn on bare skin; covers the lower front, leaves the chest open. Can be worn over panties.",
+        "clothing_jp_inner_open_shirt": "Front-Open Shirt",
+        "clothing_jp_inner_open_shirt_tooltip": "A loose unbuttoned shirt worn either over a bra or bare.",
+        "clothing_jp_skin_slingshot_bikini": "Slingshot Bikini",
+        "clothing_jp_skin_slingshot_bikini_tooltip": "A daring slingshot bikini held only by narrow straps."
       },
       "zh-cn": {
         "clothing_jp_inner_leather_shoes": "皮鞋",
@@ -363,6 +489,12 @@
         "clothing_jp_outer_gas_mask": "防毒面具",
         "clothing_jp_skin_bra_cutout": "情趣镂空胸罩",
         "clothing_jp_skin_panty_cutout": "情趣镂空内裤",
+        "clothing_jp_skin_reverse_bunny": "逆兔女郎装",
+        "clothing_jp_skin_reverse_bunny_tooltip": "反着穿的兔女郎套装：领结项圈、袖扣与黑色透明过膝袜高跟一应俱全——唯独胸口和胯间完全敞开。通常会再配上乳贴。",
+        "clothing_jp_skin_nipple_pasties": "心形乳贴",
+        "clothing_jp_skin_nipple_pasties_tooltip": "自粘式的心形乳贴，只遮住乳头，其余一览无余。不能与乳头穿环同时佩戴。",
+        "clothing_jp_skin_crotch_pasties": "心形胯贴",
+        "clothing_jp_skin_crotch_pasties_tooltip": "贴在阴蒂上的心形贴片，遮住阴道，周围寸缕不着。",
         "clothing_jp_school_uniform_female": "学生制服（女）",
         "clothing_jp_erotic_showgirl_costume": "情趣舞台女郎装",
         "clothing_jp_erotic_showgirl_costume_tooltip": "紫色内衬的暗色斗篷，搭配粉色吊袜带和渔网袜。",
@@ -377,7 +509,13 @@
         "clothing_jp_skin_sheer_leotard_white": "白色透视连体衣",
         "clothing_jp_skin_leotard_black": "黑色连体衣",
         "clothing_jp_inner_maid_uniform": "女仆制服",
-        "clothing_jp_inner_longdress": "连衣长裙"
+        "clothing_jp_inner_longdress": "连衣长裙",
+        "clothing_jp_skin_erotic_maid_apron": "情趣女仆围裙",
+        "clothing_jp_skin_erotic_maid_apron_tooltip": "直接穿在身上的荷叶边女仆围裙和头饰；遮住下身前侧，胸口敞开。可以叠穿在内裤外。",
+        "clothing_jp_inner_open_shirt": "敞怀衬衫",
+        "clothing_jp_inner_open_shirt_tooltip": "前襟敞开的宽松衬衫，内搭胸罩或直接裸穿皆有不同风情。",
+        "clothing_jp_skin_slingshot_bikini": "V字高叉泳衣",
+        "clothing_jp_skin_slingshot_bikini_tooltip": "大胆的V字高叉弹弓比基尼，仅以细带遮掩要害。"
       }
     }
   }

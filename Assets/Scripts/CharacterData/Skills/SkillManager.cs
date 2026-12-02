@@ -164,6 +164,8 @@ public class SkillManager
         Debug.Log($"CheckExperienceGain {Owner.FirstName}, {String.Join(" ", ownerTags)}");
         foreach (var i in scr_System_Serializer.current.index_Experiences.List)
         {
+            if (i.ExcludeOwnerTags != null && i.ExcludeOwnerTags.Count > 0 && ownerTags != null && ownerTags.Count > 0
+                && Utility.ListContainsLoose(i.ExcludeOwnerTags, ownerTags)) continue;
             if ((ownerTags == null || ownerTags.Count < 1) && i.RequiredOwnerTags != null && i.RequiredOwnerTags.Count > 0) continue;
             if (i.RequiredCOMTags != null && i.RequiredCOMTags.Count > 0) continue;
             if (i.RequiredAnyCOMTags != null && i.RequiredAnyCOMTags.Count > 0) continue;

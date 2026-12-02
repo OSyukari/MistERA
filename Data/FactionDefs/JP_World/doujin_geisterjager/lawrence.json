@@ -6,7 +6,7 @@
     "portraitPriorityList": [
       {
         "$type": "PortraitManager+CharaPortrait_ImageSprite, Assembly-CSharp",
-        "config_path": "BBQDSK_Geisterjager/lawrence.spriteconfig",
+        "config_path": "BBQDSK_Geisterjager/lawrence_tree.spriteconfig",
         "portrait_offset_x": 3.934357,
         "portrait_offset_y": -23.44837,
         "portrait_offset_size": 1.25,

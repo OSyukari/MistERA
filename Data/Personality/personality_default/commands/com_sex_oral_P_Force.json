@@ -1282,7 +1282,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_oral_P_Force_Refuse_1"
+                                "com_sex_oral_P_Force_Refuse_1",
+                                "com_sex_oral_P_Force_Refuse_3",
+                                "com_sex_oral_P_Force_Refuse_4"
                             ]
                         },
                         {
@@ -1411,7 +1413,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_oral_P_Force_Refuse_2"
+                                "com_sex_oral_P_Force_Refuse_2",
+                                "com_sex_oral_P_Force_Refuse_5",
+                                "com_sex_oral_P_Force_Refuse_6"
                             ]
                         }
                     ],
@@ -1430,7 +1434,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 com_sex_oral_P_Force 进行中",
                             "responses": [
-                                "com_sex_oral_P_Force_Ongoing_1"
+                                "com_sex_oral_P_Force_Ongoing_1",
+                                "com_sex_oral_P_Force_Ongoing_2",
+                                "com_sex_oral_P_Force_Ongoing_3"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1652,9 +1658,15 @@
                 "com_sex_oral_P_Force_Climax_timestop_3": "喉咙在顶弄下不受控地收紧抽搐着，$self$却连眨眼都做不到，整个人仍停在时间冻结前的瞬间。",
                 "com_sex_oral_P_Force_49": "“就是这样，别用牙齿。”$self$低头看着嘴角挂满津液的$target$，挺腰往更深处顶去。",
                 "com_sex_oral_P_Force_50": "湿滑的口腔包裹着柱身来回磨蹭，$self$喘了口气，干脆扣住$target$的脑袋连根送了进去。",
-                "com_sex_oral_P_Force_Ongoing_1": "(unimplemented)",
-                "com_sex_oral_P_Force_Refuse_1": "(unimplemented)",
-                "com_sex_oral_P_Force_Refuse_2": "(unimplemented)"
+                "com_sex_oral_P_Force_Ongoing_1": "$self$按住$target$的脑袋往外撤了撤，低头喘了口气：“喉咙挺紧的嘛。”",
+                "com_sex_oral_P_Force_Refuse_1": "“让我按着别人的脑袋往喉咙里捅？这种事我不干。”",
+                "com_sex_oral_P_Force_Refuse_2": "“行吧，怕呛着不让顶就算了。”",
+                "com_sex_oral_P_Force_Refuse_3": "$self$往后退了半步，直接回绝了$target$：“你自己来吧，别指使我。”",
+                "com_sex_oral_P_Force_Refuse_4": "“抱歉，$target$，这个吩咐我没法照办。”",
+                "com_sex_oral_P_Force_Refuse_5": "$self$退开半步，挑了挑眉：“随你咯。”",
+                "com_sex_oral_P_Force_Refuse_6": "“躲这么快干嘛，我又没硬按着你。”",
+                "com_sex_oral_P_Force_Ongoing_2": "“别咬着牙啊，张开一点才进得去。”$self$捏着对方的下颌提醒了一句。",
+                "com_sex_oral_P_Force_Ongoing_3": "“呼……里面湿热得要命，差点没忍住。”$self$低头看了眼$target$。"
             },
             "en-us": {
                 "com_sex_oral_P_Force_Climax_timestop_1": "Frozen in stopped time, $self$'s body shudders through a silent climax without any awareness, her gaze remaining blank and still.",

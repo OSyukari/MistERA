@@ -376,6 +376,8 @@ public static class TraceUtility
     public static float DepositLiquid(BodyInternal_Instance target, TraceDefinition_Temporary def, Character_Trainable sourceChara, TraceSource src, float amount)
     {
         if (target == null || def == null || !target.canContain || amount <= 0) return 0;
+        bool internalProduction = sourceChara != null && sourceChara == target.Owner;
+        if (!internalProduction && target.IsLiquidSealed) return 0;
         string itemID = def.liquidItemID;
 
         // source in the name (<itemID>_nameOverwrite, eg. "$name$'s Saliva"; generic item name without the key)
@@ -408,10 +410,50 @@ public static class TraceUtility
         }
         if (src != null && src.raceName != "") item.extraTooltip = LocalizeDictionary.QueryThenParse("Item_Instance_secretion_sourceRace").Replace("$race$", src.raceName);
         comp.amount = add;
-        target.Ingest(item);
+        if (!target.Ingest(item, internalProduction: internalProduction))
+        {
+            scr_System_CampaignManager.current.Unregister(item);
+            return 0;
+        }
 
-        if (def.spillRatio > 0) Land(target, null, def, add * def.spillRatio, src);
+        if (def.spillRatio > 0 && !target.IsLiquidSealed) Land(target, null, def, add * def.spillRatio, src);
         return add;
+    }
+
+    /// <summary>
+    /// Transfers a share of surface liquid traces (saliva, lube, love juice, cum) from a penetrating organ (e.g.
+    /// saliva-coated or lubed strap-on / dildo / penis) into the penetrated container organ during penetration.
+    /// </summary>
+    public static void TransferSurfaceLiquidIntoOrgan(BodyInternal_Instance source, BodyInternal_Instance target, float share = 0.5f)
+    {
+        if (source == null || target == null || source == target || !source.HasTraces
+            || !target.canContain || target.IsLiquidSealed || share <= 0f) return;
+        var list = source.Traces;
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            var t = list[i];
+            if (t == null || t.amount < 0.1f) continue;
+            if (!(GetDefinition(t.traceID) is TraceDefinition_Temporary liquid)
+                || liquid.matter != TraceMatter.Liquid || string.IsNullOrEmpty(liquid.liquidItemID)) continue;
+            float move = t.amount * Math.Min(1f, share);
+            if (move < 0.1f) continue;
+            var src = new TraceSource { refID = t.sourceRefID, name = t.sourceName, raceID = t.sourceRaceID, raceName = t.sourceRaceName, partID = t.sourcePartID };
+            float deposited = DepositLiquid(target, liquid, source.Owner, src, move);
+            if (deposited <= 0f) continue;
+            t.amount -= deposited;
+            if (t.amount < 0.1f) list.RemoveAt(i);
+        }
+    }
+
+    /// <summary>Applies a surface liquid trace (e.g. trace_lube) directly onto an organ (strap-on, penis, dildo).</summary>
+    public static bool ApplyLiquidTrace(BodyInternal_Instance target, string traceID, float amount, Character_Trainable applier = null)
+    {
+        if (target == null || !target.AllowTraces || amount <= 0f || string.IsNullOrEmpty(traceID)) return false;
+        var def = GetDefinition(traceID);
+        if (def == null) return false;
+        var src = applier != null ? TraceSource.From(applier) : null;
+        Land(target, null, def, amount, src);
+        return true;
     }
 
     //---- tick / clean ----

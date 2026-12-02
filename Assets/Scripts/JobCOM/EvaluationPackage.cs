@@ -1416,6 +1416,7 @@ public partial class EvaluationPackage : I_ResultStorage
             //Debug.LogError("resetting internals");
             doerInternal = null;
             receiverInternal = null;
+            sexToyItemRef = -1;
             ClearExtraDoerOrgans();
             tracePart_doer = "";
             tracePart_receiver = "";
@@ -2021,11 +2022,20 @@ public partial class EvaluationPackage : I_ResultStorage
     }
     public bool disabled = false;
     public string bodypart_doer = "", bodypart_receiver = "";
+    /// <summary>Locked Item_Instance RefID for a COM_SexToy act (-1 for ordinary acts). Omitted from saves when -1.</summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [System.ComponentModel.DefaultValue(-1)]
+    public int sexToyItemRef = -1;
     BodyInternal_Instance _doerInternal = null, _receiverInternal = null;
     [JsonIgnore]
     public BodyInternal_Instance doerInternal
     { get
         {
+            if (_doerInternal == null && targetCOM is COM_SexToy toy && toy.toyActsAsDoer && sexToyItemRef >= 0)
+            {
+                var art = scr_System_CampaignManager.current?.FindItemInstanceByID(sexToyItemRef)?.Comp_BodyInternal?.GetOrCreateInternal(sexToyItemRef);
+                if (art != null) { art.AttachToOwner(Doer, sexToyItemRef); _doerInternal = art; }
+            }
             if (_doerInternal == null && bodypart_doer != "" && targetCOM != null)
             {
                 var rand = Doer.Body.GetRandomPartWithBaseID(bodypart_doer);
@@ -2037,7 +2047,7 @@ public partial class EvaluationPackage : I_ResultStorage
         {
             //Debug.LogError($"Setting Doerinternal to {(value == null? "null" : value.Parent.Base.DisplayName)}");
             _doerInternal = value;
-            bodypart_doer = value == null ? "" : value.Parent.Base.ID;
+            bodypart_doer = value?.Parent?.Base?.ID ?? "";
         }
     }
     [JsonIgnore]
@@ -2045,6 +2055,11 @@ public partial class EvaluationPackage : I_ResultStorage
     {
         get
         {
+            if (_receiverInternal == null && targetCOM is COM_SexToy toy && !toy.toyActsAsDoer && sexToyItemRef >= 0)
+            {
+                var art = scr_System_CampaignManager.current?.FindItemInstanceByID(sexToyItemRef)?.Comp_BodyInternal?.GetOrCreateInternal(sexToyItemRef);
+                if (art != null) { art.AttachToOwner(Receiver ?? Doer, sexToyItemRef); _receiverInternal = art; }
+            }
             if (_receiverInternal == null && bodypart_receiver != "" && targetCOM != null)
             {
                 var rand = (Receiver == null ? Doer : Receiver).Body.GetRandomPartWithBaseID(bodypart_receiver);
@@ -2055,7 +2070,7 @@ public partial class EvaluationPackage : I_ResultStorage
         set
         {
             _receiverInternal = value;
-            bodypart_receiver = value == null ? "" : value.Parent.Base.ID;
+            bodypart_receiver = value?.Parent?.Base?.ID ?? "";
         }
     }
 
@@ -2104,8 +2119,8 @@ public partial class EvaluationPackage : I_ResultStorage
         var d = doerInternal;
         var r = receiverInternal;
         if (d == null || r == null) return false;
-        if (d.canFuck && r.canBePenetrated) { penetrator = d; penetrated = r; return true; }
-        if (r.canFuck && d.canBePenetrated) { penetrator = r; penetrated = d; return true; }
+        if (d.canFuck && r.canBePenetrated && !r.IsOccupiedByEquipment) { penetrator = d; penetrated = r; return true; }
+        if (r.canFuck && d.canBePenetrated && !d.IsOccupiedByEquipment) { penetrator = r; penetrated = d; return true; }
         return false;
     }
 
@@ -2135,8 +2150,8 @@ public partial class EvaluationPackage : I_ResultStorage
     public bool TryGetLubricationDCMod(out int value, out BodyInternal_Instance penetrated)
     {
         value = 0;
-        if (!TryGetPenetration(out _, out penetrated)) return false;
-        return penetrated.TryGetLubricationDCModifier(out value);
+        if (!TryGetPenetration(out var penetrator, out penetrated)) return false;
+        return penetrated.TryGetLubricationDCModifier(out value, penetrator != null ? penetrator.SurfaceLiquidAmount : 0f);
     }
 
     /// <summary>
@@ -2184,6 +2199,7 @@ public partial class EvaluationPackage : I_ResultStorage
         float fuckerMOD = fucker == null || fucker.SensitivitySkill == null ? 0 : fucker.SensitivitySkill.GetSkillLevel * 0.2f;
         float fuckedMOD = fucked == null || fucked.SensitivitySkill == null ? 0 : fucked.SensitivitySkill.GetSkillLevel * 0.2f;
 
+        if (p != null && p.devicePulseStrength > 0f) return p.devicePulseStrength + fuckedMOD;
         float value = 5 + fuckerMOD + fuckedMOD;
         if (isforce) value *= 1.2f;
         return value;
@@ -2208,7 +2224,7 @@ public partial class EvaluationPackage : I_ResultStorage
         // only a command tagged "penetration" penetrates: the organs alone (any penis on a mouth / nipple) used to make
         // licking balls, paizuri and the condom mouth command penetrate too - the rest only stimulate both organs
         bool penetrates = com.comTags.Contains("penetration") || (com.ParentCOM != null && com.ParentCOM.comTags.Contains("penetration"));
-        if (penetrates && internal_fucker != null && internal_fucked != null && internal_fucker.canFuck && internal_fucked.canBePenetrated)
+        if (penetrates && internal_fucker != null && internal_fucked != null && internal_fucker.canFuck && internal_fucked.canBePenetrated && !internal_fucked.IsOccupiedByEquipment)
         {
             if (log) Debug.Log("Fuck_3 " + fuckerName + " fucking " + fuckedName);
             history.Add(internal_fucked);
@@ -2332,8 +2348,38 @@ public partial class EvaluationPackage : I_ResultStorage
         }
 
 
-        if (fucker.canBeStimulated) Stimulate(m,isReceiverFucked ? true : false, ref fuckerTags, targetCOM, VariantID, ref fuckerPleasure, fucker, fucked.Owner, fuckerPl, fucked, fuckerPn, expansion);
+        bool fuckerStimulated = false;
+        if (fucker.canBeStimulated)
+        {
+            Stimulate(m,isReceiverFucked ? true : false, ref fuckerTags, targetCOM, VariantID, ref fuckerPleasure, fucker, fucked.Owner, fuckerPl, fucked, fuckerPn, expansion);
+            fuckerStimulated = true;
+        }
         if (fucked.canBeStimulated) Stimulate(m,isReceiverFucked ? false : true, ref fuckedTags, targetCOM, VariantID, ref fuckedPleasure, fucked, fucker.Owner, fuckedPl, fucker, fuckedPn + failedDCPain, expansion);
+        else if (history.Count <= 1 && fucked.Owner != null && fucked.Owner != fucker.Owner)
+            UtilityEX.CheckExperienceGainNoStimulate(fucked.Owner, 1, !isReceiverFucked, fuckedTags, isReceiverFucked ? DoerTargetTag : ReceiverTargetTag, m.exp);
+        if (history.Count <= 1 && fucker.HasTraces && fucked.canContain && !fucked.IsLiquidSealed)
+            TraceUtility.TransferSurfaceLiquidIntoOrgan(fucker, fucked, 0.5f);
+        // Double strap-on: stimulate the wearer's occupied organ (e.g. vagina) once per committed penetration round.
+        if (fucker.IsArtificial && fucker.sourceItemRef >= 0 && history.Count <= 1 && fucker.Owner?.Body != null)
+        {
+            var bodyComp = fucker.Owner.Body.ResolveEquip(fucker.sourceItemRef)?.Comp_BodyInternal;
+            if (bodyComp != null && bodyComp.StimulatesWearerOrgan)
+            {
+                var wearerOrgan = fucker.Owner.Body.GetInternalByEquipRef(fucker.sourceItemRef);
+                if (wearerOrgan != null && wearerOrgan.canBeStimulated)
+                {
+                    var wearerTags = OrganStimulationTags(!isReceiverFucked);
+                    wearerTags.AddRange(wearerOrgan.Base.tags);
+                    wearerTags.Add("penetration");
+                    float wearerStrength = Math.Max(0f, fuckerPl * bodyComp.WearerStimulationRatio);
+                    Stimulate(m, isReceiverFucked ? true : false, ref wearerTags, targetCOM, VariantID, ref fuckerPleasure, wearerOrgan, fucked.Owner, wearerStrength, null, 0, 0);
+                    MergeStimulationTags(!isReceiverFucked, wearerTags);
+                    fuckerStimulated = true;
+                }
+            }
+        }
+        if (!fuckerStimulated && history.Count <= 1 && fucker.Owner != null)
+            UtilityEX.CheckExperienceGainNoStimulate(fucker.Owner, 1, isReceiverFucked, fuckerTags, isReceiverFucked ? ReceiverTargetTag : DoerTargetTag, m.exp);
         MergeStimulationTags(!isReceiverFucked, fuckerTags);
         MergeStimulationTags(isReceiverFucked, fuckedTags);
 
@@ -2527,7 +2573,7 @@ public partial class EvaluationPackage : I_ResultStorage
         body.Stimulate(ref ownerTags, ref pleasureTotal,ref pleasure, ref pain);
         double summaryPainDeduction = Math.Max(0, summaryGrossPleasure - pleasure);
 
-        if (sourceBody != null) body.LogLastInteractedRef(sourceBody);
+        if (sourceBody != null && (!sourceBody.IsArtificial || sourceBody.canContain)) body.LogLastInteractedRef(sourceBody);
         else if (scr_System_CentralControl.current.DLOG_NSFW.log_Cum && body.canFuck) Debug.Log($"[EP.Stimulate] {body.Owner?.FirstName}.{body.baseID} stimulated with sourceBody=NULL (no LogLastInteractedRef), source={source?.FirstName}");
 
         //pleasure -= (pain + expansion);

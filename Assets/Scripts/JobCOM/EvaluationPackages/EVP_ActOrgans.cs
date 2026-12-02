@@ -14,7 +14,10 @@ public partial class EvaluationPackage
         var owner = doerSide ? Doer : (Receiver == null ? Doer : Receiver);
         if (owner == null || targetCOM == null) return new List<BodyInternal_Instance>();
         var tags = doerSide ? targetCOM.GetDoerActTags() : targetCOM.GetReceiverActTags(IsStrongAct);
-        return owner.Body.GetInternalsWithTags(tags);
+        var list = owner.Body.GetInternalsWithTags(tags);
+        if (COM_Sex.IsPenetrationCOM(targetCOM))
+            list.RemoveAll(x => x.canBePenetrated && x.IsOccupiedByEquipment);
+        return list;
     }
 
     //---- extra doer organs (COM.doerExtraActTags, eg. breast_oral_P: mouth + breast) ----
@@ -125,11 +128,13 @@ public partial class EvaluationPackage
 
         var doerSlots = GetSideRequireSlots(true);
         var receiverSlots = GetSideRequireSlots(false);
+        var slotsOnReceiver = receiverSide is BodyInternal_Instance rArt && rArt.IsArtificial ? null : receiverSlots;
         foreach (var doerSide in doerSides)
         {
-            // extra doer organs (breast_oral_P breast) are not what req_Doers.requireSlots names
-            var slotsOnDoer = doerSide == primary ? doerSlots : null;
-            TraceUtility.LeaveContactTraces(doerSide, receiverSide, keywords, receiverSlots);
+            // extra doer organs (breast_oral_P breast) and artificial toy organs (COM_SexToy uses requireSlots: ["Hand"]
+            // for the holding hand, not the toy's trace slot) use their own TraceSlots instead of requireSlots
+            var slotsOnDoer = doerSide == primary && !(doerSide is BodyInternal_Instance dArt && dArt.IsArtificial) ? doerSlots : null;
+            TraceUtility.LeaveContactTraces(doerSide, receiverSide, keywords, slotsOnReceiver);
             TraceUtility.LeaveContactTraces(receiverSide, doerSide, keywords, slotsOnDoer);
         }
     }
@@ -181,14 +186,35 @@ public partial class EvaluationPackage
         {
             var current = doerSide ? doerInternal : receiverInternal;
             var organs = current != null ? new List<BodyInternal_Instance>() { current } : ActOrganCandidates(doerSide);
-            foreach (var organ in organs) SingleUseEquipUtility.TakeOffFilled(organ, m, job?.ParentRoom);
+            foreach (var organ in organs)
+                if (!organ.IsArtificial) SingleUseEquipUtility.TakeOffFilled(organ, m, job?.ParentRoom);
         }
     }
 
     /// <summary>Picks that side's organ for the act (TryRespond, when none is chosen yet).</summary>
     BodyInternal_Instance PickActOrgan(bool doerSide)
     {
+        if (targetCOM is COM_SexToy toyCOM && ((doerSide && toyCOM.toyActsAsDoer) || (!doerSide && !toyCOM.toyActsAsDoer)))
+        {
+            var item = sexToyItemRef >= 0
+                ? scr_System_CampaignManager.current?.FindItemInstanceByID(sexToyItemRef)
+                : toyCOM.FindUnequippedToy(job, p?.doer, p?.receiver, p?.Master);
+            var bodyComp = item?.Comp_BodyInternal;
+            if (bodyComp != null)
+            {
+                sexToyItemRef = item.RefID;
+                var organ = bodyComp.GetOrCreateInternal(item.RefID);
+                if (organ != null)
+                {
+                    organ.AttachToOwner(doerSide ? Doer : (Receiver ?? Doer), item.RefID);
+                    return organ;
+                }
+            }
+            return null;
+        }
         var candidates = ActOrganCandidates(doerSide);
+        if (p != null && p.devicePulseOrgan != null && candidates.Contains(p.devicePulseOrgan))
+            return p.devicePulseOrgan;
         // an act allowed by an equipped item instead of its prerequisite act (nipple ring, a _noSex copy): use that organ
         var alternativeTags = ParentlessAlternativeTags(doerSide);
         if (alternativeTags != null)
@@ -221,7 +247,9 @@ public partial class EvaluationPackage
     bool IsActOrganProtected(bool doerSide)
     {
         var current = doerSide ? doerInternal : receiverInternal;
-        if (current != null) return SingleUseEquipUtility.HasEmptyWornContainer(current);
-        return ProtectedFreeOrgans(ActOrganCandidates(doerSide)).Count > 0;
+        if (current != null) return !current.IsArtificial && SingleUseEquipUtility.HasEmptyWornContainer(current);
+        var candidates = ActOrganCandidates(doerSide);
+        candidates.RemoveAll(x => x.IsArtificial);
+        return ProtectedFreeOrgans(candidates).Count > 0;
     }
 }

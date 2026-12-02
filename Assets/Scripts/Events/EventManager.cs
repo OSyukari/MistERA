@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -207,6 +208,24 @@ public class EventManager
     }
 
     public List<ActiveEventChain> activeChains = new List<ActiveEventChain>();
+    [Newtonsoft.Json.JsonIgnore] ActiveEventChain[] _chainSnapshot = new ActiveEventChain[0];
+
+    [System.Serializable]
+    public class DevicePulseEntry
+    {
+        public int itemRefID = -1;
+        public int minutesUntilNext = 1;
+    }
+
+    [System.Serializable]
+    public class ActiveDeviceChain
+    {
+        public int selfRef = -1;
+        public List<DevicePulseEntry> entries = new List<DevicePulseEntry>();
+    }
+
+    public List<ActiveDeviceChain> activeDeviceChains = new List<ActiveDeviceChain>();
+    [Newtonsoft.Json.JsonIgnore] ActiveDeviceChain[] _deviceChainSnapshot = new ActiveDeviceChain[0];
 
     public ActiveEventChain FindChain(string chainID, Character_Trainable self)
     {
@@ -285,46 +304,227 @@ public class EventManager
     /// </summary>
     public void TickEventChains()
     {
-        if (activeChains.Count < 1) return;
-        // copy: a chain event started (and run) here may start/end chains
-        foreach (var ac in activeChains.ToArray())
+        int count = activeChains.Count;
+        if (count > 0)
         {
-            if (!activeChains.Contains(ac)) continue;
-            var self = scr_System_CampaignManager.current.FindInstanceByID(ac.selfRef);
-            if (self == null)
+            if (_chainSnapshot.Length < count) _chainSnapshot = new ActiveEventChain[Math.Max(count, _chainSnapshot.Length * 2)];
+            activeChains.CopyTo(0, _chainSnapshot, 0, count);
+            for (int i = 0; i < count; i++)
             {
-                activeChains.Remove(ac);
-                continue;
-            }
-            if (ac.running != null)
-            {
-                if (activeEvents.Contains(ac.running)) continue;
-                ac.running = null;
-            }
-            if (ac.nextEventID == "")
-            {
-                activeChains.Remove(ac);
-                continue;
-            }
-            ac.minutesUntilNext -= 1;
-            if (ac.minutesUntilNext > 0) continue;
+                var ac = _chainSnapshot[i];
+                _chainSnapshot[i] = null;
+                if (ac == null || !activeChains.Contains(ac)) continue;
+                var self = scr_System_CampaignManager.current.FindInstanceByID(ac.selfRef);
+                if (self == null)
+                {
+                    activeChains.Remove(ac);
+                    continue;
+                }
+                if (ac.running != null)
+                {
+                    if (activeEvents.Contains(ac.running)) continue;
+                    ac.running = null;
+                }
+                if (ac.nextEventID == "")
+                {
+                    activeChains.Remove(ac);
+                    continue;
+                }
+                ac.minutesUntilNext -= 1;
+                if (ac.minutesUntilNext > 0) continue;
 
-            var ev = new EventInstance(self, ac.nextEventID, "", immediateInit: false);
-            // inherit the chain's AppendStrings snapshot (injected at StartChain) - add-if-missing so the
-            // event's own entries, if any, are never clobbered
-            foreach (var kvp in ac.appendStrings)
-            {
-                if (!ev.AppendStrings.ContainsKey(kvp.Key)) ev.AppendStrings.Add(kvp.Key, new List<string>(kvp.Value));
+                var ev = new EventInstance(self, ac.nextEventID, "", immediateInit: false);
+                foreach (var kvp in ac.appendStrings)
+                {
+                    if (!ev.AppendStrings.ContainsKey(kvp.Key)) ev.AppendStrings.Add(kvp.Key, new List<string>(kvp.Value));
+                }
+                ev.LoadNext(ac.nextEventID, "");
+                string startedID = ac.nextEventID;
+                ac.nextEventID = "";
+                ac.running = ev;
+                if (!ev.isValid || !StartEvent(ev, false))
+                {
+                    Debug.LogWarning($"event chain [{ac.chainID}] on {self.FirstName}: event [{startedID}] could not start, chain ended");
+                    activeChains.Remove(ac);
+                }
             }
-            ev.LoadNext(ac.nextEventID, "");
-            string startedID = ac.nextEventID;
-            ac.nextEventID = "";
-            // set before starting: outside an update the event runs inside StartEvent and may already call SetChainNext
-            ac.running = ev;
-            if (!ev.isValid || !StartEvent(ev, false))
+        }
+        TickDeviceChains();
+    }
+
+    /// <summary>
+    /// Arms, updates in-place, or removes one fitted vibrating device's pulse schedule on wearer (fit, removal, level change).
+    /// </summary>
+    public void SyncDeviceSchedule(Character_Trainable wearer, Item_Instance item, bool resetTimer = false)
+    {
+        if (wearer == null || item == null) return;
+        int selfRef = wearer.RefID;
+        int itemRef = item.RefID;
+        var vib = item.Comp_Vibrator;
+        bool shouldRun = !wearer.Deleted && wearer.Body != null && wearer.Body.IsEquipped(itemRef)
+            && vib != null && vib.IsActive;
+
+        ActiveDeviceChain chain = null;
+        int chainIdx = -1;
+        for (int i = 0; i < activeDeviceChains.Count; i++)
+        {
+            if (activeDeviceChains[i].selfRef == selfRef) { chain = activeDeviceChains[i]; chainIdx = i; break; }
+        }
+
+        if (!shouldRun)
+        {
+            if (chain == null) return;
+            for (int e = chain.entries.Count - 1; e >= 0; e--)
+                if (chain.entries[e].itemRefID == itemRef) chain.entries.RemoveAt(e);
+            if (chain.entries.Count == 0) activeDeviceChains.RemoveAt(chainIdx);
+            return;
+        }
+
+        int interval = Math.Max(1, vib.CurrentLevelDef.intervalMinutes);
+        if (chain == null)
+        {
+            chain = new ActiveDeviceChain { selfRef = selfRef };
+            activeDeviceChains.Add(chain);
+        }
+        for (int e = 0; e < chain.entries.Count; e++)
+        {
+            if (chain.entries[e].itemRefID == itemRef)
             {
-                Debug.LogWarning($"event chain [{ac.chainID}] on {self.FirstName}: event [{startedID}] could not start, chain ended");
-                activeChains.Remove(ac);
+                if (resetTimer || chain.entries[e].minutesUntilNext > interval || chain.entries[e].minutesUntilNext < 1)
+                    chain.entries[e].minutesUntilNext = interval;
+                return;
+            }
+        }
+        chain.entries.Add(new DevicePulseEntry { itemRefID = itemRef, minutesUntilNext = interval });
+    }
+
+    /// <summary>
+    /// Per-minute device vibration tick: zero managed allocation between pulses.
+    /// </summary>
+    void TickDeviceChains()
+    {
+        int count = activeDeviceChains.Count;
+        if (count < 1) return;
+        if (_deviceChainSnapshot.Length < count) _deviceChainSnapshot = new ActiveDeviceChain[Math.Max(count, _deviceChainSnapshot.Length * 2)];
+        activeDeviceChains.CopyTo(0, _deviceChainSnapshot, 0, count);
+
+        for (int i = 0; i < count; i++)
+        {
+            var chain = _deviceChainSnapshot[i];
+            _deviceChainSnapshot[i] = null;
+            if (chain == null || chain.entries == null || chain.entries.Count < 1)
+            {
+                activeDeviceChains.Remove(chain);
+                continue;
+            }
+            bool anyDue = false;
+            for (int e = 0; e < chain.entries.Count; e++)
+            {
+                var entry = chain.entries[e];
+                entry.minutesUntilNext -= 1;
+                if (entry.minutesUntilNext <= 0) anyDue = true;
+            }
+            if (!anyDue) continue;
+
+            var wearer = scr_System_CampaignManager.current.FindInstanceByID(chain.selfRef);
+            if (wearer == null || wearer.Deleted || wearer.Body == null)
+            {
+                activeDeviceChains.Remove(chain);
+                continue;
+            }
+            for (int e = chain.entries.Count - 1; e >= 0; e--)
+            {
+                var entry = chain.entries[e];
+                if (entry.minutesUntilNext > 0) continue;
+                var item = wearer.Body.ResolveEquip(entry.itemRefID);
+                var organ = wearer.Body.GetInternalByEquipRef(entry.itemRefID);
+                var vib = item?.Comp_Vibrator;
+                if (item == null || organ == null || vib == null || !vib.IsActive)
+                {
+                    chain.entries.RemoveAt(e);
+                    continue;
+                }
+                var levelDef = vib.CurrentLevelDef;
+                entry.minutesUntilNext = Math.Max(1, levelDef.intervalMinutes);
+                string levelLabel = !string.IsNullOrEmpty(levelDef.labelKey)
+                    ? LocalizeDictionary.QueryThenParse(levelDef.labelKey)
+                    : levelDef.level.ToString();
+                string comID = ResolveDeviceVibrationCOMID(organ);
+                string pulseEventID = vib.PulseEventID;
+                if (!string.IsNullOrEmpty(pulseEventID) && !string.IsNullOrEmpty(comID))
+                {
+                    var evDef = scr_System_Serializer.current.GetEventByID(pulseEventID);
+                    if (evDef != null && !BlockedWithoutTargets(evDef, wearer))
+                    {
+                        var ev = new EventInstance(wearer, pulseEventID, "", immediateInit: false);
+                        ev.Parameters[EquipmentEventUtility.ItemParam] = item.RefID;
+                        ev.Parameters[EquipmentEventUtility.VibrationLevelParam] = vib.vibrationLevel;
+                        ev.AppendStrings["item"] = new List<string> { item.DisplayName };
+                        ev.AppendStrings["organ"] = new List<string> { organ.DisplayNameFull };
+                        ev.AppendStrings["level"] = new List<string> { levelLabel };
+                        ev.AppendStrings["deviceVibrateCOM"] = new List<string> { comID };
+                        ev.LoadNext(evDef, "");
+                        if (ev.isValid) StartEvent(ev, false);
+                    }
+                }
+            }
+            if (chain.entries.Count == 0) activeDeviceChains.Remove(chain);
+        }
+    }
+
+    static string ResolveDeviceVibrationCOMID(BodyInternal_Instance organ)
+    {
+        if (organ == null) return "";
+        if (organ.hasTag("vagina")) return "com_device_vibrate_V";
+        if (organ.hasTag("anus")) return "com_device_vibrate_A";
+        if (organ.hasTag("breast") || organ.hasTag("nipple")) return "com_device_vibrate_B";
+        if (organ.hasTag("clit")) return "com_device_vibrate_C";
+        return "";
+    }
+
+    /// <summary>
+    /// Reconciles saved device schedules against fitted devices and rebuilds per-character decay holds after load.
+    /// </summary>
+    public void ReconcileDeviceSchedules()
+    {
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return;
+        for (int i = activeDeviceChains.Count - 1; i >= 0; i--)
+        {
+            var chain = activeDeviceChains[i];
+            var wearer = chain != null ? campaign.FindInstanceByID(chain.selfRef) : null;
+            if (wearer == null || wearer.Deleted || wearer.Body == null || chain.entries == null)
+            {
+                activeDeviceChains.RemoveAt(i);
+                continue;
+            }
+            for (int e = chain.entries.Count - 1; e >= 0; e--)
+            {
+                var entry = chain.entries[e];
+                var item = wearer.Body.ResolveEquip(entry.itemRefID);
+                var vib = item?.Comp_Vibrator;
+                if (item == null || !wearer.Body.IsEquipped(entry.itemRefID) || vib == null || !vib.IsActive)
+                {
+                    chain.entries.RemoveAt(e);
+                    continue;
+                }
+                int interval = Math.Max(1, vib.CurrentLevelDef.intervalMinutes);
+                if (entry.minutesUntilNext < 1 || entry.minutesUntilNext > interval)
+                    entry.minutesUntilNext = interval;
+            }
+            if (chain.entries.Count == 0) activeDeviceChains.RemoveAt(i);
+        }
+
+        foreach (var chara in campaign.AllCharacters)
+        {
+            if (chara == null || chara.Deleted || chara.Body == null) continue;
+            chara.Stats?.RefreshDeviceHolds();
+            var equipped = chara.Body.EquippedItemRefs;
+            for (int i = 0; i < equipped.Count; i++)
+            {
+                var item = chara.Body.ResolveEquip(equipped[i]);
+                if (item?.Comp_Vibrator != null && item.Comp_Vibrator.IsActive)
+                    SyncDeviceSchedule(chara, item, resetTimer: false);
             }
         }
     }

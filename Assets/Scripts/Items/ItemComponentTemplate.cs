@@ -64,6 +64,10 @@ public class ItemComponentTemplate
     public ItemComponentTemplate_Contents comp_Contents = null;
     // ItemComponent_Media (movie discs, games - media activities, Job_MediaSession)
     public ItemComponentTemplate_Media comp_Media = null;
+    // ItemComponent_Vibrator (vibrator, egg - vibration levels, pulse schedule, decay hold)
+    public ItemComponentTemplate_Vibrator comp_Vibrator = null;
+    // ItemComponent_BodyInternal (strap-on, dildo, onahole - item-owned artificial BodyInternal_Instance)
+    public ItemComponentTemplate_BodyInternal comp_BodyInternal = null;
     public ItemComponent_Base Instantiate(Item_Base parent)
     {
         switch (compType)
@@ -92,6 +96,10 @@ public class ItemComponentTemplate
                 return new ItemComponent_Contents(parent);
             case "ItemComponent_Media":
                 return new ItemComponent_Media(parent);
+            case "ItemComponent_Vibrator":
+                return new ItemComponent_Vibrator(parent);
+            case "ItemComponent_BodyInternal":
+                return new ItemComponent_BodyInternal(parent);
             default:
                 return null;
 

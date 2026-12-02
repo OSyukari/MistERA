@@ -3,6 +3,79 @@ using System.Collections.Generic;
 public class COM_Sex : COM
 {
     new public bool COMRepeat = true;
+
+    internal static bool IsPenetrationCOM(COM com)
+        => com != null && (com.comTags.Contains("penetration")
+            || (com.ParentCOM != null && com.ParentCOM.comTags.Contains("penetration")));
+
+    /// <summary>
+    /// True if actor has no penetrable organ matching bodyTags (e.g. penis/hand side), or at least one matching
+    /// penetrable organ is not occupied by equipment. Zero allocation.
+    /// </summary>
+    internal static bool HasUnoccupiedPenetrableOrgan(Character_Trainable actor, List<string> bodyTags)
+    {
+        if (actor?.Body == null || bodyTags == null || bodyTags.Count < 1) return true;
+        var internals = actor.Body.Internals;
+        bool sawPenetrable = false;
+        for (int i = 0; i < internals.Count; i++)
+        {
+            var organ = internals[i];
+            if (!organ.canBePenetrated || !organ.hasAnyTag(bodyTags)) continue;
+            sawPenetrable = true;
+            if (!organ.IsOccupiedByEquipment) return true;
+        }
+        return !sawPenetrable;
+    }
+
+    protected override bool ValidateCondition(List<string> tooltip, List<Character_Trainable> doers,
+        List<Character_Trainable> receivers, COM com, out bool hardlock, COM_Variant variant = null,
+        int actorCountMult = 1, I_IsJobGiver jobFaction = null, ActionPackage p = null)
+    {
+        if (!base.ValidateCondition(tooltip, doers, receivers, com, out hardlock, variant, actorCountMult, jobFaction, p))
+            return false;
+        if (!IsPenetrationCOM(com)) return true;
+        var doerTags = com.GetDoerActTags();
+        if (doers != null && doerTags != null && doerTags.Count > 0)
+        {
+            for (int i = 0; i < doers.Count; i++)
+                if (!HasUnoccupiedPenetrableOrgan(doers[i], doerTags))
+                {
+                    if (tooltip != null && !scr_UpdateHandler.current.Updating)
+                        tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_occupiedByEquipment"));
+                    return false;
+                }
+        }
+        var recvTags = com.GetReceiverActTags(variant != null && variant.setForce);
+        var recvSide = receivers != null && receivers.Count > 0 ? receivers : doers;
+        if (recvSide != null && recvTags != null && recvTags.Count > 0)
+        {
+            for (int i = 0; i < recvSide.Count; i++)
+                if (!HasUnoccupiedPenetrableOrgan(recvSide[i], recvTags))
+                {
+                    if (tooltip != null && !scr_UpdateHandler.current.Updating)
+                        tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_occupiedByEquipment"));
+                    return false;
+                }
+        }
+        return true;
+    }
+
+    protected override bool ValidateCondition(List<string> tooltip, Character_Trainable doer, COM com,
+        out bool hardlock, COM_Variant variant = null, I_IsJobGiver jobFaction = null, ActionPackage p = null)
+    {
+        if (!base.ValidateCondition(tooltip, doer, com, out hardlock, variant, jobFaction, p))
+            return false;
+        if (!IsPenetrationCOM(com)) return true;
+        if (!HasUnoccupiedPenetrableOrgan(doer, com.GetDoerActTags())
+            || !HasUnoccupiedPenetrableOrgan(doer, com.GetReceiverActTags(variant != null && variant.setForce)))
+        {
+            if (tooltip != null && !scr_UpdateHandler.current.Updating)
+                tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_occupiedByEquipment"));
+            return false;
+        }
+        return true;
+    }
+
     public bool ValidateActorLength(ref List<string> tooltip, int doerRefID, int receiverRefID, List<string> doerTag = null, List<string> receiverTag = null)
     {
         return ValidateActorLength(ref tooltip, new List<int>() { doerRefID }, new List<int>() { receiverRefID }, doerTag, receiverTag);     
@@ -11,22 +84,20 @@ public class COM_Sex : COM
 
     public bool ValidateActorLength(ref List<string> tooltip, List<int> doerRefIDs, List<int> receiverRefIDs, List<string> doerTag = null, List<string> receiverTag = null)
     {
-        //Debug.Log("validateActorLength doer[" + String.Join(" ", doerRefIDs) + "] receiver[" + String.Join(" ", receiverRefIDs) + "]");
         int minDoer = -1, maxReceiver = -1;
         float minDoerLength = 99f, maxReceiverLength = 0f;
 
         if (doerTag == null) doerTag = requirements.requirement.doerBodyTags;
-        //Debug.LogError("ValidateActorLength before forLoop doers");
         foreach (int id in doerRefIDs)
         {
             Character_Trainable c = scr_System_CampaignManager.current.FindInstanceByID(id);
-            foreach(var tag in doerTag)
+            if (c?.Body == null) continue;
+            var internals = c.Body.Internals;
+            for (int i = 0; i < internals.Count; i++)
             {
-                //Debug.LogError("ValidateActorLength before 1st doer "+c.FullName+" with tags "+tag+" and with body count "+c.Body.Body.Count+" and internals "+c.Body.Internals.Count);
-                BodyInternal_Instance doer = c.Body.GetRandomInternalWithTag(tag);
-                //Debug.LogError("ValidateActorLength after 1st doer, instance "+(doer == null?"null":doer.baseID));
-                if (doer == null) continue;
-                else if (doer.canFuck)
+                var doer = internals[i];
+                if (!doer.hasAnyTag(doerTag)) continue;
+                if (doer.canFuck)
                 {
                     if (doer.CurrentDepth < minDoerLength)
                     {
@@ -34,7 +105,7 @@ public class COM_Sex : COM
                         minDoer = id;
                     }
                 }
-                else if (doer.canBePenetrated)
+                else if (doer.canBePenetrated && !doer.IsOccupiedByEquipment)
                 {
                     if (doer.CurrentDepth > maxReceiverLength)
                     {
@@ -46,18 +117,17 @@ public class COM_Sex : COM
         }
 
         if (receiverTag == null) receiverTag = requirements.requirement.receiverBodyTags;
-        
-        //Debug.LogError("ValidateActorLength before forLoop receivers");
+
         foreach (int id in receiverRefIDs)
         {
-            foreach(var tag in receiverTag)
+            Character_Trainable c = scr_System_CampaignManager.current.FindInstanceByID(id);
+            if (c?.Body == null) continue;
+            var internals = c.Body.Internals;
+            for (int i = 0; i < internals.Count; i++)
             {
-                //Debug.LogError("ValidateActorLength before 1st receiver");
-                BodyInternal_Instance receiver = scr_System_CampaignManager.current.FindInstanceByID(id).Body.GetRandomInternalWithTag(tag);
-                //Debug.LogError("ValidateActorLength after 1st receiver");
-
-                if (receiver == null) continue;
-                else if (receiver.canFuck)
+                var receiver = internals[i];
+                if (!receiver.hasAnyTag(receiverTag)) continue;
+                if (receiver.canFuck)
                 {
                     if (receiver.CurrentDepth < minDoerLength)
                     {
@@ -65,7 +135,7 @@ public class COM_Sex : COM
                         minDoer = id;
                     }
                 }
-                else if (receiver.canBePenetrated)
+                else if (receiver.canBePenetrated && !receiver.IsOccupiedByEquipment)
                 {
                     if (receiver.CurrentDepth > maxReceiverLength)
                     {
@@ -75,11 +145,10 @@ public class COM_Sex : COM
                 }
             }
         }
-        //Debug.Log("sexcom validateactors: doers[" + doerRefIDs.ToArray() + "] receivers [" + receiverRefIDs.ToArray()+"] comName ["+ID+"] validVariant["+index+"]");
-        //Debug.Log("mindoer [" + minDoer + "] maxreceiver [" + maxReceiver + "]");
+
         if (minDoer != -1 && maxReceiver != -1)
         {
-            if (minDoerLength <= maxReceiverLength) tooltip.Add( "Command invalid: penis length below requirement");
+            if (minDoerLength <= maxReceiverLength) tooltip.Add("Command invalid: penis length below requirement");
             return minDoerLength > maxReceiverLength;
         }
 
@@ -87,7 +156,7 @@ public class COM_Sex : COM
 
     }
 
-    public override string PreEvaluate (Job sourceJob, List<Character_Trainable> doers, List<Character_Trainable> receivers, ActionPackage p = null)
+    public override string PreEvaluate(Job sourceJob, List<Character_Trainable> doers, List<Character_Trainable> receivers, ActionPackage p = null)
     {
         string tooltip = "";
         if (requirements.requirement.doerBodyTags.Count < 1) return "";

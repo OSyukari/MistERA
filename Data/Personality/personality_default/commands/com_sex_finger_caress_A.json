@@ -972,7 +972,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_finger_caress_A_Refuse_1"
+                                "com_sex_finger_caress_A_Refuse_1",
+                                "com_sex_finger_caress_A_Refuse_5",
+                                "com_sex_finger_caress_A_Refuse_6"
                             ]
                         },
                         {
@@ -1099,7 +1101,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_finger_caress_A_Refuse_2"
+                                "com_sex_finger_caress_A_Refuse_2",
+                                "com_sex_finger_caress_A_Refuse_3",
+                                "com_sex_finger_caress_A_Refuse_4"
                             ]
                         },
                         {
@@ -1381,8 +1385,12 @@
                 "com_sex_finger_caress_A_82": "$self$懒洋洋地舒展了下腰背，顺着指腹在后穴边沿的力道往后贴了贴。",
                 "com_sex_finger_caress_A_Climax_8": "光是看着$target$后穴在指尖下一点点软开，$self$小腹一阵收紧竟跟着迎来了高潮：“哈啊……太犯规了……”",
                 "com_sex_finger_caress_A_Climax_9": "$self$抵在$target$后穴边沿的指尖猛地停住，膝盖一软撑在身侧，急促喘息着泄了出来。",
-                "com_sex_finger_caress_A_Refuse_1": "(unimplemented)",
-                "com_sex_finger_caress_A_Refuse_2": "(unimplemented)"
+                "com_sex_finger_caress_A_Refuse_1": "“让我用手去弄别人的后面？这种事我不干。”",
+                "com_sex_finger_caress_A_Refuse_2": "“行吧，不让碰后面就算了。”",
+                "com_sex_finger_caress_A_Refuse_3": "$self$收回手擦了擦指尖，挑了挑眉：“随你咯，我也不是非碰不可。”",
+                "com_sex_finger_caress_A_Refuse_4": "“这么抗拒啊，那就算了。”",
+                "com_sex_finger_caress_A_Refuse_5": "$self$往后退了半步，直接回绝了$target$：“你自己来吧，别指使我。”",
+                "com_sex_finger_caress_A_Refuse_6": "“抱歉，$target$，这个吩咐我没法照办。”"
             },
             "en-us": {
                 "com_sex_finger_caress_A_Climax_timestop_1": "Frozen in stopped time, $self$'s body shudders through a silent climax without any awareness, her gaze remaining blank and still.",

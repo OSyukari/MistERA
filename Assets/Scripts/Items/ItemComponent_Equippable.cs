@@ -12,6 +12,28 @@ public class ItemComponentTemplate_Equippable : I_ItemComponentTemplate_Comp
     public bool lockable = false;
     public string equipEventID = "";
     public string unequipEventID = "";
+    /// <summary>Blocks penetration of the occupied organ while preserving expansion, storage, and external touch.</summary>
+    public bool occupiesCavity = false;
+    /// <summary>Seals the occupied organ's opening against liquid crossing outward or entering from outside.</summary>
+    public bool sealsLiquid = false;
+    /// <summary>Optional share (0..1) of existing cum in the occupied organ pushed inward (directionIn) on insertion.</summary>
+    public float pushLiquidInwardRatio = 0f;
+    /// <summary>When true, this worn item remains visible under clothes in UI, descriptions, and prompt tags.</summary>
+    public bool alwaysVisible = false;
+    /// <summary>
+    /// Optional JSON-configured concealment rule: when non-empty, the worn item is concealed only when EVERY listed
+    /// slot meets its minScore (evaluated from BodyEquipLayer.None, which includes Skin).
+    /// </summary>
+    public List<SlotVisibilityThreshold> concealWhenSlots = new List<SlotVisibilityThreshold>();
+    /// <summary>True for multi-part devices (vibrator, egg) that must be configured to a slot before NPCs auto-equip them.</summary>
+    public bool requiresSlotConfig = false;
+    /// <summary>Allowed organ slots when configuring this device (e.g. ["Vagina", "Anus"]).</summary>
+    public List<BodyPartEquipSlot> selectableEquipSlots = new List<BodyPartEquipSlot>();
+    /// <summary>
+    /// Optional baseID for preconfigured NPC/wardrobe variants (e.g. body_equipment_vibrator_vagina -> body_equipment_vibrator):
+    /// real inventory instances silently rebase to this configurable item while keeping their slot bound.
+    /// </summary>
+    public string convertToBaseID = "";
     public int equipCount = 1;
     public List<string> equipTags = new List<string>();
     public List<Stat_Modifier> stat_modifiers = new List<Stat_Modifier>();
@@ -48,6 +70,13 @@ public class ItemComponentTemplate_Equippable : I_ItemComponentTemplate_Comp
     public string usedItemNote = "";
 
     [System.Serializable]
+    public class SlotVisibilityThreshold
+    {
+        public BodyPartEquipSlot slot = BodyPartEquipSlot.None;
+        public int minScore = 0;
+    }
+
+    [System.Serializable]
     public class PartialUndress
     {
         public string displayName = "";
@@ -58,7 +87,8 @@ public class ItemComponentTemplate_Equippable : I_ItemComponentTemplate_Comp
         errorMsg = "";
         if (equipLayer == BodyEquipLayer.None) errorMsg += "ItemComponentTemplate_Equippable: component is invalid, missing equipLayer data\n";
         
-        if (equipSlot.Count < 1) errorMsg += "ItemComponentTemplate_Equippable: component is invalid, missing equipSlot data\n";
+        if (equipSlot.Count < 1 && !(requiresSlotConfig && selectableEquipSlots != null && selectableEquipSlots.Count > 0))
+            errorMsg += "ItemComponentTemplate_Equippable: component is invalid, missing equipSlot data\n";
         
         if (errorMsg == "") return true;
         else return false;
@@ -112,9 +142,10 @@ public class ItemComponent_Equippable : ItemComponent_Base
         {
             if (_tooltip == null)
             {
+                var displaySlots = NeedsSlotConfig ? SelectableEquipSlots : equipSlot;
                 _tooltip = LocalizeDictionary.QueryThenParse("ItemComponent_Equippable_tooltip")
                     .Replace("$layer$", $"{equipLayer}")
-                    .Replace("$slots$", String.Join("|", equipSlot))
+                    .Replace("$slots$", String.Join("|", displaySlots))
                     .Replace("$covers$", coverSlot.Count > 0 ?
                         LocalizeDictionary.QueryThenParse("ItemComponent_Equippable_tooltip_covers")
                     .Replace("$layer$", $"{equipLayer}")
@@ -231,7 +262,55 @@ public class ItemComponent_Equippable : ItemComponent_Base
         return false;
     }
 
-    [JsonIgnore] public List<BodyPartEquipSlot> equipSlot { get { return CompTemplate.comp_Equippable.equipSlot; } }
+    static readonly List<BodyPartEquipSlot> EmptySlots = new List<BodyPartEquipSlot>(0);
+    [JsonIgnore] Item_Instance _ownerInstance;
+    [JsonIgnore] BodyPartEquipSlot _cachedBoundSlot = BodyPartEquipSlot.None;
+    [JsonIgnore] List<BodyPartEquipSlot> _cachedBoundSlotList;
+
+    internal void SetOwnerInstance(Item_Instance owner)
+    {
+        if (_ownerInstance != owner)
+        {
+            _ownerInstance = owner;
+            _tooltip = null;
+        }
+    }
+
+    internal void InvalidateBoundSlotCache()
+    {
+        _cachedBoundSlot = BodyPartEquipSlot.None;
+        _tooltip = null;
+    }
+
+    [JsonIgnore] public BodyPartEquipSlot BoundEquipSlot => _ownerInstance != null ? _ownerInstance.boundEquipSlot : BodyPartEquipSlot.None;
+    [JsonIgnore] public bool RequiresSlotConfig => CompTemplate.comp_Equippable.requiresSlotConfig;
+    [JsonIgnore] public bool NeedsSlotConfig => RequiresSlotConfig && BoundEquipSlot == BodyPartEquipSlot.None;
+    [JsonIgnore] public List<BodyPartEquipSlot> SelectableEquipSlots => CompTemplate.comp_Equippable.selectableEquipSlots;
+    [JsonIgnore] public string ConvertToBaseID => CompTemplate.comp_Equippable.convertToBaseID;
+    [JsonIgnore] public bool OccupiesCavity => CompTemplate.comp_Equippable.occupiesCavity;
+    [JsonIgnore] public bool SealsLiquid => CompTemplate.comp_Equippable.sealsLiquid;
+    [JsonIgnore] public float PushLiquidInwardRatio => CompTemplate.comp_Equippable.pushLiquidInwardRatio;
+    [JsonIgnore] public bool AlwaysVisible => CompTemplate.comp_Equippable.alwaysVisible;
+    [JsonIgnore] public List<ItemComponentTemplate_Equippable.SlotVisibilityThreshold> ConcealWhenSlots => CompTemplate.comp_Equippable.concealWhenSlots;
+
+    [JsonIgnore] public List<BodyPartEquipSlot> equipSlot
+    {
+        get
+        {
+            var bound = BoundEquipSlot;
+            if (bound != BodyPartEquipSlot.None)
+            {
+                if (_cachedBoundSlotList == null || _cachedBoundSlot != bound)
+                {
+                    _cachedBoundSlot = bound;
+                    _cachedBoundSlotList = new List<BodyPartEquipSlot>(1) { bound };
+                }
+                return _cachedBoundSlotList;
+            }
+            if (CompTemplate.comp_Equippable.requiresSlotConfig) return EmptySlots;
+            return CompTemplate.comp_Equippable.equipSlot;
+        }
+    }
     [JsonIgnore] public List<BodyPartEquipSlot> coverSlot { get { return CompTemplate.comp_Equippable.coverSlot; } }
     [JsonIgnore] public BodyEquipLayer equipLayer { get { return CompTemplate.comp_Equippable.equipLayer; } }
     [JsonIgnore] public Revealing revealing { get { return CompTemplate.comp_Equippable.revealing; } }

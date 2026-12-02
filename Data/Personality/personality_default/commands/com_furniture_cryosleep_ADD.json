@@ -63,7 +63,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_cryosleep_ADD_Joined_Fallback_1",
-                                "com_furniture_cryosleep_ADD_Joined_Fallback_2"
+                                "com_furniture_cryosleep_ADD_Joined_Fallback_2",
+                                "com_furniture_cryosleep_ADD_Joined_Fallback_3"
                             ]
                         }
                     ]
@@ -157,7 +158,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_cryosleep_ADD_13"
+                                "com_furniture_cryosleep_ADD_13",
+                                "com_furniture_cryosleep_ADD_14",
+                                "com_furniture_cryosleep_ADD_15"
                             ]
                         }
                     ]
@@ -237,7 +240,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_cryosleep_ADD_Begin_10"
+                                "com_furniture_cryosleep_ADD_Begin_10",
+                                "com_furniture_cryosleep_ADD_Begin_11",
+                                "com_furniture_cryosleep_ADD_Begin_12"
                             ]
                         }
                     ]
@@ -265,7 +270,9 @@
                                 }
                             ],
                             "responses": [
-                                "com_furniture_cryosleep_ADD_Ongoing_Fallback_1"
+                                "com_furniture_cryosleep_ADD_Ongoing_Fallback_1",
+                                "com_furniture_cryosleep_ADD_Ongoing_Fallback_4",
+                                "com_furniture_cryosleep_ADD_Ongoing_Fallback_5"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -280,7 +287,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_cryosleep_ADD_Ongoing_4"
+                                "com_furniture_cryosleep_ADD_Ongoing_4",
+                                "com_furniture_cryosleep_ADD_Ongoing_5",
+                                "com_furniture_cryosleep_ADD_Ongoing_6"
                             ]
                         }
                     ]
@@ -342,7 +351,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_furniture_cryosleep_ADD_Refuse_8"
+                                "com_furniture_cryosleep_ADD_Refuse_8",
+                                "com_furniture_cryosleep_ADD_Refuse_9",
+                                "com_furniture_cryosleep_ADD_Refuse_10"
                             ]
                         }
                     ]
@@ -447,7 +458,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_cryosleep_ADD_Tryjoin_Fallback_1",
-                                "com_furniture_cryosleep_ADD_Tryjoin_Fallback_2"
+                                "com_furniture_cryosleep_ADD_Tryjoin_Fallback_2",
+                                "com_furniture_cryosleep_ADD_Tryjoin_Fallback_3"
                             ]
                         }
                     ]
@@ -480,7 +492,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_cryosleep_ADD_Join_Refused_Fallback_1",
-                                "com_furniture_cryosleep_ADD_Join_Refused_Fallback_2"
+                                "com_furniture_cryosleep_ADD_Join_Refused_Fallback_2",
+                                "com_furniture_cryosleep_ADD_Join_Refused_Fallback_3"
                             ]
                         }
                     ]
@@ -548,7 +561,7 @@
                 "com_furniture_cryosleep_ADD_Join_4": "$self$朝刚凑过来的$target$点点头：\"你们动作快点啊，里头已经开始凉了。\"",
                 "com_furniture_cryosleep_ADD_Join_5": "\"你也来帮忙？记得帮我把舱门检查严实些。\" $self$躺着叮嘱了一句。",
                 "com_furniture_cryosleep_ADD_Join_6": "$self$看着$target$站到操作台边，安心地闭上了眼睛。",
-                "com_furniture_cryosleep_ADD_Ongoing_Fallback_1": "$self$点了点头，没有多说什么。",
+                "com_furniture_cryosleep_ADD_Ongoing_Fallback_1": "$self$点了点头，没有多说什么，听着舱外嗡嗡作响的制冷声闭上了眼。",
                 "com_furniture_cryosleep_ADD_Fallback_1": "舱门平稳合拢，低温缓缓漫开，$self$在休眠舱内逐渐归于沉静。",
                 "com_furniture_cryosleep_ADD_Fallback_2": "$self$安静地留在休眠舱中，随着程序启动慢慢闭上了眼睛。",
                 "com_furniture_cryosleep_ADD_Refuse_Fallback_1": "$self$撑着舱沿摇了摇头：\"我现在还不打算进休眠舱。\"",
@@ -563,11 +576,24 @@
                 "com_furniture_cryosleep_ADD_Ongoing_Fallback_3": "$self$留在舱内保持姿势不动，等着程序一步步走完。",
                 "com_furniture_cryosleep_ADD_Join_Refused_Fallback_1": "\"行，那你一个人照看就行。\" $self$收回手，退到一旁。",
                 "com_furniture_cryosleep_ADD_Join_Refused_Fallback_2": "$self$朝$target$点点头，没再插手，转身忙别的事去了。",
-                "com_furniture_cryosleep_ADD_13": "(unimplemented)",
-                "com_furniture_cryosleep_ADD_Begin_10": "(unimplemented)",
-                "com_furniture_cryosleep_ADD_Ongoing_4": "(unimplemented)",
+                "com_furniture_cryosleep_ADD_13": "$self$确认面板上的绿灯亮起，低声道：“行了，好好睡一觉吧。”",
+                "com_furniture_cryosleep_ADD_Begin_10": "“进去躺稳吧，$target$，我帮你把温度调好。”",
+                "com_furniture_cryosleep_ADD_Ongoing_4": "$self$盯着冷却槽的读数，朝旁边的$target$偏了下头：“运行挺稳的，别担心。”",
                 "com_furniture_cryosleep_ADD_Refuse_7": "(unimplemented)",
-                "com_furniture_cryosleep_ADD_Refuse_8": "(unimplemented)"
+                "com_furniture_cryosleep_ADD_Refuse_8": "“行吧，你不愿进去休眠我也不强求。”",
+                "com_furniture_cryosleep_ADD_Tryjoin_Fallback_3": "\"两个人核对读数保险点，要我一起看吗？\"",
+                "com_furniture_cryosleep_ADD_Join_Refused_Fallback_3": "\"成，有异常再叫我过来。\"",
+                "com_furniture_cryosleep_ADD_Refuse_9": "$self$关掉刚点亮的面板，朝$target$摆了摆手：“随你咯，先留在这儿吧。”",
+                "com_furniture_cryosleep_ADD_Refuse_10": "“那就算了，省得我再调一遍参数。”",
+                "com_furniture_cryosleep_ADD_Ongoing_Fallback_4": "“外面冷不冷……算了，看着你们弄好我就放心了。”$self$声音隔着舱门传出来有些发闷。",
+                "com_furniture_cryosleep_ADD_Ongoing_Fallback_5": "$self$往里靠了靠调整好姿势，隔着玻璃朝外面的$target$抬了下手。",
+                "com_furniture_cryosleep_ADD_14": "“密封和降温都正常。”$self$收回手指，退开半步看着舱内。",
+                "com_furniture_cryosleep_ADD_15": "$self$把指示灯又核对了一遍：“休眠开始了，有事我会叫醒你的。”",
+                "com_furniture_cryosleep_ADD_Begin_11": "$self$伸手点亮操作面板，朝$target$示意了一下：“准备好了就合上舱门。”",
+                "com_furniture_cryosleep_ADD_Begin_12": "“别紧张，只是短暂休眠一下，参数我都核对过了。”",
+                "com_furniture_cryosleep_ADD_Joined_Fallback_3": "\"交给我吧，温度降下来我就喊你。\" $self$凑近屏幕盯着曲线。",
+                "com_furniture_cryosleep_ADD_Ongoing_5": "“温控已经降下来了。”$self$手指在面板边缘轻敲了一下，确认一切正常。",
+                "com_furniture_cryosleep_ADD_Ongoing_6": "$self$看了一眼舱门内的情况，转头对$target$说：“休眠程序已经挂上了。”"
             }
         }
     }

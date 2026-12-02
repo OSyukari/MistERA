@@ -44,6 +44,9 @@ public abstract class ActionPackage
 {
     // Scoped to event execution; packages_previous must not retain the event owner.
     [JsonIgnore] internal EventInstance SourceEvent;
+    /// <summary>When set on a device vibration pulse AP, overrides base COM strength and pins the exact fitted organ.</summary>
+    [JsonIgnore] internal float devicePulseStrength = 0f;
+    [JsonIgnore] internal BodyInternal_Instance devicePulseOrgan = null;
 
     // Explicit event package only; never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool IgnoreStatCost = false;
@@ -3210,6 +3213,13 @@ public abstract class ActionPackage
                     bodyEquipment.Apply(source, pair.Doer, bodyEquipment.selfOnly ? pair.Doer : pair.Receiver);
             PackageRepeat = false;
         }
+        else if (targetCOM is COM_LubeToy lubeToy)
+        {
+            foreach (var pair in ListEP)
+                if (pair.Response >= Memory_Response.Accept)
+                    lubeToy.Apply(job, doer, receiver, Master, pair.Doer, lubeToy.selfOnly || pair.Receiver == null ? pair.Doer : pair.Receiver);
+            PackageRepeat = false;
+        }
         else if (targetCOM is COM_UseTattooTool tattooCOM && tattooCOM.InnerItem != null)
         {
             var source = targetCOM.requirements.requireInventory?.ResolveFaction(job, doer, receiver, Master)?.Inventory;
@@ -3255,8 +3265,24 @@ public abstract class ActionPackage
 
                 foreach (var target in targets)
                 {
+                    if (target?.Body == null) continue;
+                    if (!target.Body.CanConsumeIngestible(ingestCOM.InnerItem, ingestCOM.ingestBodyTag))
+                    {
+                        if (m != null)
+                        {
+                            var desc = new DescriptionCollector(LocalizeDictionary.QueryThenParse("ui_ingest_blockedBySeal")
+                                .Replace("$name$", target.FirstName)
+                                .Replace("$item$", ingestCOM.InnerItem.DisplayName), new List<int>() { target.RefID });
+                            m.AddMessage_After(desc, RecordingRoom);
+                        }
+                        continue;
+                    }
                     var instance = itemFaction.Inventory.RemoveItem(ingestCOM.InnerItem.ID, target);
-                    if (instance != null && instance.Comp_Ingestible != null) target.Body.ConsumeIngestible(instance, ingestCOM.ingestBodyTag, true);
+                    if (instance != null && instance.Comp_Ingestible != null)
+                    {
+                        if (!target.Body.ConsumeIngestible(instance, ingestCOM.ingestBodyTag, true))
+                            itemFaction.Inventory.AddItem(instance);
+                    }
                 }
             }
         }
@@ -4332,8 +4358,8 @@ public abstract class ActionPackage
     List<CondomAnswer> BuildCondomAnswers(EvaluationPackage ep, Character_Trainable requester, Character_Trainable granter, Event demandEvent)
     {
         var answers = new List<CondomAnswer>();
-        var organ = ep.doerInternal != null && ep.doerInternal.hasTag("penis") ? ep.doerInternal
-            : ep.receiverInternal != null && ep.receiverInternal.hasTag("penis") ? ep.receiverInternal : null;
+        var organ = ep.doerInternal != null && !ep.doerInternal.IsArtificial && ep.doerInternal.hasTag("penis") ? ep.doerInternal
+            : ep.receiverInternal != null && !ep.receiverInternal.IsArtificial && ep.receiverInternal.hasTag("penis") ? ep.receiverInternal : null;
         var wearer = organ?.Owner;
         if (wearer == null) return answers;
         var self = scr_System_Serializer.current.GetByNameOrID_COM("com_condom_self");

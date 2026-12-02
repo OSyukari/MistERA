@@ -25,7 +25,8 @@
                             "_comment": "时停中",
                             "responses": [
                                 "com_sex_P_V_outside_Climax_timestop_1",
-                                "com_sex_P_V_outside_Climax_timestop_2"
+                                "com_sex_P_V_outside_Climax_timestop_2",
+                                "com_sex_P_V_outside_Climax_timestop_3"
                             ]
                         },
                         {
@@ -42,7 +43,8 @@
                             "_comment": "睡眠中",
                             "responses": [
                                 "com_sex_P_V_outside_Climax_sleeping_1",
-                                "com_sex_P_V_outside_Climax_sleeping_2"
+                                "com_sex_P_V_outside_Climax_sleeping_2",
+                                "com_sex_P_V_outside_Climax_sleeping_3"
                             ]
                         },
                         {
@@ -61,7 +63,8 @@
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
                                 "com_sex_P_V_outside_Climax_unconscious_1",
-                                "com_sex_P_V_outside_Climax_unconscious_2"
+                                "com_sex_P_V_outside_Climax_unconscious_2",
+                                "com_sex_P_V_outside_Climax_unconscious_3"
                             ]
                         },
                         {
@@ -265,7 +268,9 @@
                             },
                             "_comment": "施方 开始 com_sex_P_V_outside",
                             "responses": [
-                                "com_sex_P_V_outside_Begin_19"
+                                "com_sex_P_V_outside_Begin_19",
+                                "com_sex_P_V_outside_Begin_20",
+                                "com_sex_P_V_outside_Begin_21"
                             ]
                         }
                     ],
@@ -613,7 +618,9 @@
                                     },
                                     "_comment": "施方 com_sex_P_V_outside 结果正面",
                                     "responses": [
-                                        "com_sex_P_V_outside_67"
+                                        "com_sex_P_V_outside_67",
+                                        "com_sex_P_V_outside_68",
+                                        "com_sex_P_V_outside_69"
                                     ]
                                 }
                             ]
@@ -637,7 +644,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_P_V_outside_Refuse_1"
+                                "com_sex_P_V_outside_Refuse_1",
+                                "com_sex_P_V_outside_Refuse_5",
+                                "com_sex_P_V_outside_Refuse_6"
                             ]
                         },
                         {
@@ -764,7 +773,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_P_V_outside_Refuse_2"
+                                "com_sex_P_V_outside_Refuse_2",
+                                "com_sex_P_V_outside_Refuse_3",
+                                "com_sex_P_V_outside_Refuse_4"
                             ]
                         }
                     ],
@@ -942,10 +953,21 @@
                 "com_sex_P_V_outside_Climax_sleeping_2": "$self$在睡梦中发出一声压抑的轻吟，身体无意识地剧烈颤抖着到达了顶峰，随后又软软地陷入沉睡。",
                 "com_sex_P_V_outside_Climax_unconscious_1": "失去意识的$self$无法做出任何回应，身体却本能地弓起、剧烈痉挛着迎来了高潮。",
                 "com_sex_P_V_outside_Climax_unconscious_2": "昏迷中的$self$双目紧闭，只有不受控制颤抖的躯体暴露出她刚刚攀上了顶峰。",
-                "com_sex_P_V_outside_67": "(unimplemented)",
-                "com_sex_P_V_outside_Begin_19": "(unimplemented)",
-                "com_sex_P_V_outside_Refuse_1": "(unimplemented)",
-                "com_sex_P_V_outside_Refuse_2": "(unimplemented)"
+                "com_sex_P_V_outside_67": "“股间又滑又烫的……蹭得真舒服。”$self$加快了摆腰的节奏。",
+                "com_sex_P_V_outside_Begin_19": "“腿并紧一点，$target$，这样夹着才舒服。”",
+                "com_sex_P_V_outside_Refuse_1": "“让我拿肉棒去蹭别人的大腿？这种事我不干。”",
+                "com_sex_P_V_outside_Refuse_2": "“行吧，不让蹭就算了。”",
+                "com_sex_P_V_outside_Climax_timestop_3": "凝固的躯体在股间的摩擦刺激下微微战栗，泄出爱液的$self$却对这番高潮全无察觉。",
+                "com_sex_P_V_outside_Climax_unconscious_3": "毫无知觉的$self$喉间溢出一声微弱的气音，躯体在高潮的余波中微微抽搐，依旧没有清醒。",
+                "com_sex_P_V_outside_Begin_20": "$self$扶住对方的腰凑近些，压低声音道：“别缩啊，就只在外面蹭蹭。”",
+                "com_sex_P_V_outside_Begin_21": "“放松点，腿缝挺软的嘛。”",
+                "com_sex_P_V_outside_Climax_sleeping_3": "睡梦里的$self$喘息陡然急促了一瞬，腿肉随着高潮的余韵轻轻抽搐，眼皮却依旧沉沉合着。",
+                "com_sex_P_V_outside_Refuse_3": "$self$退开半步，挑了挑眉：“随你咯。”",
+                "com_sex_P_V_outside_Refuse_4": "“躲这么快干嘛，我又没硬要顶进去。”",
+                "com_sex_P_V_outside_68": "$self$感觉到腿缝里已经渗出不少湿滑的液体，低喘了一声：“这样磨着快受不了了……”",
+                "com_sex_P_V_outside_69": "“夹得这么紧，你也挺有感觉的吧？”$self$按住$target$的胯部继续往前顶。",
+                "com_sex_P_V_outside_Refuse_5": "$self$往后退了半步，直接回绝了$target$：“你自己来吧，别指使我。”",
+                "com_sex_P_V_outside_Refuse_6": "“抱歉，$target$，这个吩咐我没法照办。”"
             },
             "en-us": {
                 "com_sex_P_V_outside_Climax_timestop_1": "Frozen in stopped time, $self$'s body shudders through a silent climax without any awareness, her gaze remaining blank and still.",

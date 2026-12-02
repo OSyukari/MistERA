@@ -187,12 +187,12 @@ public class ActionPackage_Wardrobe : ActionPackage_Interaction
 
         if (equipRef != -1)
         {
-            if (com.isRedress) chara.Reequip(chara.Body.ResolveEquip(equipRef));
+            var initiator = DoerRefs.Count > 0
+                ? scr_System_CampaignManager.current.FindInstanceByID(DoerRefs[0])
+                : null;
+            if (com.isRedress) chara.Reequip(chara.Body.ResolveEquip(equipRef), initiator: initiator);
             else
             {
-                var initiator = DoerRefs.Count > 0
-                    ? scr_System_CampaignManager.current.FindInstanceByID(DoerRefs[0])
-                    : null;
                 chara.RequestUnequipItem(equipRef, unequipArmor: true,
                     takenOffBySelf: initiator == null || initiator == chara, initiator: initiator);
             }

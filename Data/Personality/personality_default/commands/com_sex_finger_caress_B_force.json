@@ -31,7 +31,9 @@
                             },
                             "_comment": "施方兜底（受方无法行动时也成立）",
                             "responses": [
-                                "com_sex_finger_caress_B_force_Climax_7"
+                                "com_sex_finger_caress_B_force_Climax_7",
+                                "com_sex_finger_caress_B_force_Climax_8",
+                                "com_sex_finger_caress_B_force_Climax_9"
                             ]
                         }
                     ]
@@ -149,7 +151,9 @@
                             },
                             "_comment": "施方 开始 com_sex_finger_caress_B_force",
                             "responses": [
-                                "com_sex_finger_caress_B_force_Begin_19"
+                                "com_sex_finger_caress_B_force_Begin_19",
+                                "com_sex_finger_caress_B_force_Begin_20",
+                                "com_sex_finger_caress_B_force_Begin_21"
                             ]
                         }
                     ]
@@ -319,7 +323,9 @@
                             },
                             "_comment": "施方 com_sex_finger_caress_B_force 结果",
                             "responses": [
-                                "com_sex_finger_caress_B_force_31"
+                                "com_sex_finger_caress_B_force_31",
+                                "com_sex_finger_caress_B_force_35",
+                                "com_sex_finger_caress_B_force_36"
                             ],
                             "variants": [
                                 {
@@ -328,7 +334,9 @@
                                     },
                                     "_comment": "施方 com_sex_finger_caress_B_force 结果正面",
                                     "responses": [
-                                        "com_sex_finger_caress_B_force_32"
+                                        "com_sex_finger_caress_B_force_32",
+                                        "com_sex_finger_caress_B_force_33",
+                                        "com_sex_finger_caress_B_force_34"
                                     ]
                                 }
                             ]
@@ -377,7 +385,9 @@
                             },
                             "_comment": "施方 com_sex_finger_caress_B_force 进行中",
                             "responses": [
-                                "com_sex_finger_caress_B_force_Ongoing_10"
+                                "com_sex_finger_caress_B_force_Ongoing_10",
+                                "com_sex_finger_caress_B_force_Ongoing_11",
+                                "com_sex_finger_caress_B_force_Ongoing_12"
                             ]
                         }
                     ]
@@ -399,7 +409,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_finger_caress_B_force_Refuse_10"
+                                "com_sex_finger_caress_B_force_Refuse_10",
+                                "com_sex_finger_caress_B_force_Refuse_14",
+                                "com_sex_finger_caress_B_force_Refuse_15"
                             ]
                         },
                         {
@@ -444,7 +456,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_finger_caress_B_force_Refuse_11"
+                                "com_sex_finger_caress_B_force_Refuse_11",
+                                "com_sex_finger_caress_B_force_Refuse_12",
+                                "com_sex_finger_caress_B_force_Refuse_13"
                             ]
                         }
                     ]
@@ -527,13 +541,27 @@
                 "com_sex_finger_caress_B_force_Refuse_7": "$self$往后退开半步，冷声道：“别碰那里。”",
                 "com_sex_finger_caress_B_force_Refuse_8": "$self$抬手挡住伸过来的手指，神色冷淡地回绝了这次触碰。",
                 "com_sex_finger_caress_B_force_Refuse_9": "“拿开。”$self$直接侧身避过，语气里没有半分商量的余地。",
-                "com_sex_finger_caress_B_force_31": "(unimplemented)",
-                "com_sex_finger_caress_B_force_32": "(unimplemented)",
-                "com_sex_finger_caress_B_force_Begin_19": "(unimplemented)",
-                "com_sex_finger_caress_B_force_Ongoing_10": "(unimplemented)",
-                "com_sex_finger_caress_B_force_Refuse_10": "(unimplemented)",
-                "com_sex_finger_caress_B_force_Climax_7": "(unimplemented)",
-                "com_sex_finger_caress_B_force_Refuse_11": "(unimplemented)"
+                "com_sex_finger_caress_B_force_31": "$self$松开捏红的乳头：“行了，先歇口气吧。”",
+                "com_sex_finger_caress_B_force_32": "“已经充血立起来了呢……一捻就抖，真敏感。”",
+                "com_sex_finger_caress_B_force_Begin_19": "“别乱躲，$target$，这儿很快就会硬起来的。”",
+                "com_sex_finger_caress_B_force_Ongoing_10": "$self$用两根手指夹住乳头反复捻揉，顺口道：“越捏越硬了呢。”",
+                "com_sex_finger_caress_B_force_Refuse_10": "“让我去玩弄别人的乳头？没那兴致。”",
+                "com_sex_finger_caress_B_force_Climax_7": "$self$看着$target$在指尖拨弄下颤抖着攀上高潮，轻哼了一声：“这样就受不了了？”",
+                "com_sex_finger_caress_B_force_Refuse_11": "“行吧，这么怕疼那不捏就是了。”",
+                "com_sex_finger_caress_B_force_Ongoing_11": "“别乱扭啊，等会儿捏疼了可别怪我不轻不重。”$self$手下力道稳稳加了一分。",
+                "com_sex_finger_caress_B_force_Ongoing_12": "$self$盯着那颗被玩得发红的乳尖，指腹轻轻弹了一下：“反应真可爱。”",
+                "com_sex_finger_caress_B_force_Climax_8": "“顶峰的感觉不错吧，连胸口都在发抖呢。”$self$没有立刻松手，指尖依旧贴着敏感的乳尖。",
+                "com_sex_finger_caress_B_force_Climax_9": "$self$看着对方失神颤栗的样子，慢慢放轻了揉捻的力道。",
+                "com_sex_finger_caress_B_force_Refuse_12": "$self$收回手，挑了挑眉：“随你咯，小气。”",
+                "com_sex_finger_caress_B_force_Refuse_13": "“不让玩就算了，我又没硬要动手。”",
+                "com_sex_finger_caress_B_force_Refuse_14": "$self$往后退了半步，直接回绝了$target$：“这种事别指使我。”",
+                "com_sex_finger_caress_B_force_Refuse_15": "“抱歉，$target$，我不想动手。”",
+                "com_sex_finger_caress_B_force_33": "$self$捏着硬起的乳尖拉扯了两下，笑了一声：“嘴上不说，身体倒挺诚实的。”",
+                "com_sex_finger_caress_B_force_34": "“嗯，这样玩弄着很有反应嘛。”$self$指腹继续在乳晕上打圈。",
+                "com_sex_finger_caress_B_force_Begin_20": "$self$用指尖抵住乳尖轻轻一捻，朝$target$挑了挑眉：“忍着点。”",
+                "com_sex_finger_caress_B_force_Begin_21": "“我来帮你把乳头揉热乎点。”",
+                "com_sex_finger_caress_B_force_35": "“都肿起来了呢。”$self$看着$target$的反应评价了一句。",
+                "com_sex_finger_caress_B_force_36": "“手感还挺不错的。”$self$收回手指理了理袖口。"
             }
         }
     }

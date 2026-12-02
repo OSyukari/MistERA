@@ -423,6 +423,411 @@
                         ]
                     }
                 ]
+            },
+            {
+                "ID": "Equipment_FitDevice",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 60,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": ["equipmentCommit"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "outcome"] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outcome",
+                        "options": [
+                            {
+                                "option": "fitting failed",
+                                "Results": [
+                                    { "Type": "ExistCallbackID", "arguments": ["equipmentFailed"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "failed"] }
+                                ]
+                            },
+                            {
+                                "option": "fitted or stale",
+                                "Results": [{ "Type": "EventEnd" }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "failed",
+                        "options": [
+                            {
+                                "option": "failure cooldown",
+                                "Results": [
+                                    { "Type": "AddCooldown", "arguments": ["Equipment_FitDevice", "self", ""] },
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_RemoveDevice",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 0,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "player initiator",
+                                "target_chara_conditions": {
+                                    "equipmentInitiator": [{ "parameters": ["isPlayer"] }]
+                                },
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "playerChoice"] }]
+                            },
+                            {
+                                "option": "wearer decides",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "confirmWearer"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "playerChoice",
+                        "options": [
+                            {
+                                "option": "owned item with location faction",
+                                "Results": [
+                                    { "Type": "ExistCallbackID", "arguments": ["equipmentTransferToLocation"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "playerOwnedBranch"] }
+                                ]
+                            },
+                            {
+                                "option": "outfit piece or no location faction",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "playerUnownedBranch"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "playerOwnedBranch",
+                        "options": [
+                            {
+                                "option": "has config",
+                                "Results": [
+                                    { "Type": "ExistCallbackID", "arguments": ["equipmentConfig"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "confirmPlayerOwnedConfig"] }
+                                ]
+                            },
+                            {
+                                "option": "no config",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "confirmPlayerOwned"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "playerUnownedBranch",
+                        "options": [
+                            {
+                                "option": "has config",
+                                "Results": [
+                                    { "Type": "ExistCallbackID", "arguments": ["equipmentConfig"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "confirmPlayerConfig"] }
+                                ]
+                            },
+                            {
+                                "option": "no config",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "confirmPlayer"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "confirmPlayerOwnedConfig",
+                        "question": "Equipment_DeviceRemovalQuestion",
+                        "npcDecides": false,
+                        "options": [
+                            {
+                                "option": "Equipment_DeviceKeep",
+                                "isDefaultCancel": true,
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepDevice"] }]
+                            },
+                            {
+                                "option": "Equipment_DeviceRemove",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removeDevice"] }]
+                            },
+                            {
+                                "option": "Equipment_DeviceStore",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "storeDevice"] }]
+                            },
+                            {
+                                "option": "Equipment_DeviceConfig",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "configDevice"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "confirmPlayerOwned",
+                        "question": "Equipment_DeviceRemovalQuestion",
+                        "npcDecides": false,
+                        "options": [
+                            {
+                                "option": "Equipment_DeviceKeep",
+                                "isDefaultCancel": true,
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepDevice"] }]
+                            },
+                            {
+                                "option": "Equipment_DeviceRemove",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removeDevice"] }]
+                            },
+                            {
+                                "option": "Equipment_DeviceStore",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "storeDevice"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "confirmPlayerConfig",
+                        "question": "Equipment_DeviceRemovalQuestion",
+                        "npcDecides": false,
+                        "options": [
+                            {
+                                "option": "Equipment_DeviceKeep",
+                                "isDefaultCancel": true,
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepDevice"] }]
+                            },
+                            {
+                                "option": "Equipment_DeviceRemove",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removeDevice"] }]
+                            },
+                            {
+                                "option": "Equipment_DeviceConfig",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "configDevice"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "confirmPlayer",
+                        "question": "Equipment_DeviceRemovalQuestion",
+                        "npcDecides": false,
+                        "options": [
+                            {
+                                "option": "Equipment_DeviceKeep",
+                                "isDefaultCancel": true,
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepDevice"] }]
+                            },
+                            {
+                                "option": "Equipment_DeviceRemove",
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removeDevice"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "confirmWearer",
+                        "question": "Equipment_DeviceRemovalQuestion",
+                        "npcDecides": true,
+                        "options": [
+                            {
+                                "option": "Equipment_DeviceRemove",
+                                "isDefaultAccept": true,
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removeDevice"] }]
+                            },
+                            {
+                                "option": "Equipment_DeviceKeep",
+                                "isDefaultCancel": true,
+                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepDevice"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "removeDevice",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": ["equipmentCommit"] },
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "storeDevice",
+                        "options": [
+                            {
+                                "option": "equipment transfer to location",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": ["equipmentTransferToLocation"] },
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "configDevice",
+                        "options": [
+                            {
+                                "option": "open device config",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": ["equipmentConfig"] },
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "keepDevice",
+                        "options": [
+                            {
+                                "option": "cool down removal",
+                                "Results": [
+                                    { "Type": "AddCooldown", "arguments": ["Equipment_RemoveDevice", "self", "", "60"] },
+                                    { "Type": "EventEnd" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_SelectEquipSlot",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": true,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "question": "Equipment_SelectEquipSlot",
+                        "npcDecides": false,
+                        "loadOptionsKey": "equipmentOptions",
+                        "loadOptionsResults": [
+                            {
+                                "Type": "EventEnd"
+                            }
+                        ],
+                        "options": [
+                            {
+                                "option": "Equipment_Cancel",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_ConfigDevice",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": true,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "question": "Equipment_ConfigDevice",
+                        "npcDecides": false,
+                        "loadOptionsKey": "equipmentOptions",
+                        "loadOptionsResults": [
+                            {
+                                "Type": "EventEnd"
+                            }
+                        ],
+                        "options": [
+                            {
+                                "option": "Equipment_Cancel",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_VibrationPulse",
+                "_comment": "Background-compatible hook fired when a fitted vibrating device pulses. Carries equipmentItem (RefID), vibrationLevel, $item$, and $organ$.",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 0,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "line": "Equipment_VibrationPulse_desc",
+                        "Results": [
+                            { "Type": "ExecuteAPOnSingleChara", "arguments": ["self", "none", "$deviceVibrateCOM$", "1", "true", "true", "skip", "full"] },
+                            { "Type": "EventEnd" }
+                        ]
+                    }
+                ]
             }
         ]
     },
@@ -443,7 +848,28 @@
                 "Equipment_PiercingDiscard_tooltip": "取下并丢弃：不再属于其衣柜，会被丢在地上。",
                 "Equipment_PiercingKeep": "不取下",
                 "Equipment_PiercingKeep_tooltip": "保持佩戴，一小时内不会再次请求取下。",
-                "Equipment_Cancel": "取消"
+                "Equipment_Cancel": "取消",
+                "Equipment_SelectEquipSlot": "选择要将$item$装备到的部位",
+                "Equipment_SlotOccupied": "该部位已有装备。",
+                "Equipment_DeviceRemovalQuestion": "要取下$item$吗？",
+                "Equipment_DeviceKeep": "不取下",
+                "Equipment_DeviceKeep_tooltip": "保持佩戴，一小时内不会再次请求取下。",
+                "Equipment_DeviceRemove": "取下",
+                "Equipment_DeviceRemove_tooltip": "取下后仍留在原主物品栏中，之后可以再戴上。",
+                "Equipment_DeviceStore": "从物品栏移出",
+                "Equipment_DeviceStore_tooltip": "取下并从物品栏移出，转交至当前地点所属势力（$locationFaction$）的库存。",
+                "Equipment_DeviceConfig": "调整设置",
+                "Equipment_DeviceConfig_tooltip": "保持佩戴，调整$item$的震动等级。",
+                "Equipment_ConfigDevice": "调整$item$的震动等级",
+                "Equipment_ConfigCurrentMark": "（当前）",
+                "Equipment_ConfigAlreadySelected": "已是当前档位。",
+                "Equipment_VibrationPulse_desc": "$organ$上的$item$发出一阵震动（$level$）。",
+                "ui_COM_occupiedByEquipment": "目标部位被装备占据，无法插入。",
+                "ui_COM_deviceRemoved": "穿戴的器具已被取下。",
+                "ui_COM_toyUnavailable": "没有可用的未装备器具。",
+                "ui_COM_selectToyFirst": "请先在器具栏选择一个$name$。",
+                "comManager_header_toySelect": "可用器具",
+                "ui_ingest_blockedBySeal": "$name$的部位被堵住了，无法使用$item$。"
             },
             "en-us": {
                 "Equipment_BodyTarget": "Choose the body part",
@@ -460,7 +886,28 @@
                 "Equipment_PiercingDiscard_tooltip": "Taken off and thrown away: it leaves their wardrobe and is dropped on the floor.",
                 "Equipment_PiercingKeep": "Don't unequip",
                 "Equipment_PiercingKeep_tooltip": "Stays on; no removal is requested again for an hour.",
-                "Equipment_Cancel": "Cancel"
+                "Equipment_Cancel": "Cancel",
+                "Equipment_SelectEquipSlot": "Choose where to equip $item$",
+                "Equipment_SlotOccupied": "That slot is already occupied.",
+                "Equipment_DeviceRemovalQuestion": "Remove $item$?",
+                "Equipment_DeviceKeep": "Don't unequip",
+                "Equipment_DeviceKeep_tooltip": "Stays on; no removal is requested again for an hour.",
+                "Equipment_DeviceRemove": "Take it off",
+                "Equipment_DeviceRemove_tooltip": "Taken off, it stays in its owner's inventory and can be put back on later.",
+                "Equipment_DeviceStore": "Remove from inventory",
+                "Equipment_DeviceStore_tooltip": "Taken off and transferred to the current location's faction inventory ($locationFaction$).",
+                "Equipment_DeviceConfig": "Configure",
+                "Equipment_DeviceConfig_tooltip": "Keep worn and adjust $item$'s vibration level.",
+                "Equipment_ConfigDevice": "Adjust vibration level for $item$",
+                "Equipment_ConfigCurrentMark": " (Current)",
+                "Equipment_ConfigAlreadySelected": "Already at this level.",
+                "Equipment_VibrationPulse_desc": "The $item$ on $organ$ vibrates ($level$).",
+                "ui_COM_occupiedByEquipment": "The target cavity is occupied by equipment.",
+                "ui_COM_deviceRemoved": "The equipped device is no longer worn.",
+                "ui_COM_toyUnavailable": "No unequipped toy is available.",
+                "ui_COM_selectToyFirst": "Select a $name$ in the toy bar first.",
+                "comManager_header_toySelect": "Toys",
+                "ui_ingest_blockedBySeal": "$name$'s cavity is sealed; $item$ could not be applied."
             }
         }
     }

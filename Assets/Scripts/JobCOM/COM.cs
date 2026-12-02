@@ -220,6 +220,11 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
     /// under. Generated templates use "$itemID$".
     /// </summary>
     public string itemFolder = "";
+    /// <summary>
+    /// Optional COM_ItemFolder template ID (empty = "com_useItem"). Allows separating e.g. "com_equipItem"
+    /// (equip/fit commands in the top item bar) from "com_sexUseItem" (handheld sex-toy commands in the sex grid).
+    /// </summary>
+    public string itemFolderTemplate = "";
     [JsonIgnore] public virtual bool isHiddenParent
     {
         get

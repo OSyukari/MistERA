@@ -3098,11 +3098,20 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         => RequestEquipItem(itemRefID, forceEquip);
 
     internal bool RequestEquipItem(int itemRefID, bool forceEquip, bool preserveProtected = false,
-        BodyInternal_Instance target = null, Func<bool> stillWanted = null, Action<bool> finished = null)
+        BodyInternal_Instance target = null, Func<bool> stillWanted = null, Action<bool> finished = null,
+        Character_Trainable initiator = null)
     {
         var item = Body.ResolveEquip(itemRefID);
-        var comp = item?.Comp_Equippable;
+        var comp = EquipmentEventUtility.NormalizeConfigurableItem(item);
         if (comp == null) return false;
+        if (comp.NeedsSlotConfig)
+        {
+            if (Body.IsEquipped(itemRefID)) return false;
+            return EquipmentEventUtility.RequestSlotConfiguration(this, initiator, item, (_, chosenOrgan) =>
+            {
+                RequestEquipItem(itemRefID, forceEquip, preserveProtected, chosenOrgan, stillWanted, finished, initiator);
+            });
+        }
         if (string.IsNullOrEmpty(comp.EquipEventID))
             return (stillWanted == null || stillWanted()) && CommitEquipItem(itemRefID, forceEquip, preserveProtected, target);
         if (Body.IsEquipped(itemRefID) || EquipmentEventUtility.IsCoolingDown(this, comp.EquipEventID)) return false;
@@ -3111,7 +3120,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 && !Body.IsEquipped(itemRefID) && (stillWanted == null || stillWanted())
                 && (target == null || Body.Internals.Contains(target)),
             () => CommitEquipItem(itemRefID, forceEquip, preserveProtected: true, target: target), finished,
-            itemRefID: itemRefID);
+            initiator: initiator, itemRefID: itemRefID);
     }
 
     internal bool CommitEquipItem(int itemRefID, bool forceEquip = false, bool preserveProtected = false,
@@ -3130,6 +3139,11 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                     NotePutOn(itemRefID);
                     Skills.RefreshAvailableSkillChecks();
                     if (comp.statModifiers.Count > 0) this.Stats.RefreshAllStats(true);
+                    if (item.Comp_Vibrator != null)
+                    {
+                        this.Stats?.RefreshDeviceHolds();
+                        scr_UpdateHandler.current?.EventHandler?.SyncDeviceSchedule(this, item, resetTimer: true);
+                    }
                     this.PortraitManager.ClearHandlerCache();
                     return true;
                 }
@@ -4093,19 +4107,24 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         Character_Trainable initiator = null)
     {
         var item = Body.ResolveEquip(itemRefID);
-        var comp = item?.Comp_Equippable;
+        var comp = EquipmentEventUtility.NormalizeConfigurableItem(item);
         if (comp == null || string.IsNullOrEmpty(comp.UnequipEventID))
             return (stillWanted == null || stillWanted())
                 && CommitUnequipItem(itemRefID, revealingFilter, unequipArmor, takenOffBySelf);
         if (!CanUnequip(comp, revealingFilter, unequipArmor)
             || !Body.IsEquipped(itemRefID) || EquipmentEventUtility.IsCoolingDown(this, comp.UnequipEventID)) return false;
+        bool ownedInInventory = itemRefID >= 0 && Inventory.Contains(item);
+        var locFaction = ownedInInventory ? CurrentRoom?.FactionOwner : null;
         return EquipmentEventUtility.Request(this, comp.UnequipEventID, false, item.DisplayName,
             () => Body.ResolveEquip(itemRefID) == item && Body.IsEquipped(itemRefID)
                 && (stillWanted == null || stillWanted()),
             () => CommitUnequipItem(itemRefID, revealingFilter, unequipArmor, takenOffBySelf), finished, initiator,
             itemRefID,
-            // an owned item (not an outfit piece) can also be discarded from the wardrobe by the event
-            itemRefID >= 0 && Inventory.Contains(item) ? () => EquipmentEventUtility.DiscardToFloor(this, item) : (Action)null);
+            // an owned item (not an outfit piece) can also be discarded or transferred to the location faction
+            ownedInInventory ? () => EquipmentEventUtility.DiscardToFloor(this, item) : (Action)null,
+            locFaction?.Inventory != null ? () => EquipmentEventUtility.TransferToLocationFaction(this, item) : (Action)null,
+            locFaction?.Inventory != null ? locFaction.FactionDisplayName : "",
+            item.Comp_Vibrator != null ? () => EquipmentEventUtility.RequestDeviceConfig(this, initiator ?? this, item) : (Action)null);
     }
 
     bool CommitUnequipItem(int itemRefID, int RevealingFilter, bool unequipArmor, bool takenOffBySelf)
@@ -4129,6 +4148,11 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             {
                 NoteTakenOff(itemRefID);
                 if (comp.statModifiers.Count > 0) this.Stats.RefreshAllStats(true);
+                if (instance.Comp_Vibrator != null)
+                {
+                    this.Stats?.RefreshDeviceHolds();
+                    scr_UpdateHandler.current?.EventHandler?.SyncDeviceSchedule(this, instance);
+                }
                 Skills.RefreshAvailableSkillChecks();
                 this.PortraitManager.ClearHandlerCache();
                 // one-time use (condom): used up when it comes off - destroyed, its used variant left on the floor
@@ -4403,6 +4427,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     {
         var comp = item?.Comp_Equippable;
         if (comp == null || (layer != BodyEquipLayer.None && comp.equipLayer != layer)) return false;
+        if (comp.NeedsSlotConfig) return false;
         if (isOutfitPiece && projectedOutfit == null && Wardrobe?.ManagesEquipmentEvent(item.RefID) == true) return false;
         if (projectedOutfit != null) return !projectedOutfit.Overrides(comp.equipLayer);
         if (!isOutfitPiece && Wardrobe != null && Wardrobe.OverridesLayer(comp.equipLayer)) return false;
@@ -4447,7 +4472,8 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// Put an owned item (inventory item or active outfit piece) on, replacing what is in its slots.
     /// The item stays in the inventory.
     /// </summary>
-    public void Reequip(Item_Instance item, BodyEquipLayer layerFilter = BodyEquipLayer.None, bool preserveProtected = false)
+    public void Reequip(Item_Instance item, BodyEquipLayer layerFilter = BodyEquipLayer.None, bool preserveProtected = false,
+        Character_Trainable initiator = null)
     {
         if (item == null) return;
         if (Wardrobe?.ManagesEquipmentEvent(item.RefID) == true) return;
@@ -4457,7 +4483,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         ItemComponent_Equippable comp = item.Comp_Equippable;
         if (comp != null && (layerFilter == BodyEquipLayer.None || comp.equipLayer == layerFilter))
         {
-            RequestEquipItem(item.RefID, true, preserveProtected);
+            RequestEquipItem(item.RefID, true, preserveProtected, initiator: initiator);
         }
     }
 
@@ -4473,6 +4499,11 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         if (!Body.UnequipItem(item.RefID)) return;
         var comp = item.Comp_Equippable;
         if (comp != null && comp.statModifiers.Count > 0) this.Stats.RefreshAllStats(true);
+        if (item.Comp_Vibrator != null)
+        {
+            this.Stats?.RefreshDeviceHolds();
+            scr_UpdateHandler.current?.EventHandler?.SyncDeviceSchedule(this, item);
+        }
         Skills.RefreshAvailableSkillChecks();
         this.PortraitManager.ClearHandlerCache();
     }
@@ -4533,6 +4564,11 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         this.wardrobe.ReEstablishParent(this);
         if (this.Body != null) Body.ReEstablishParent(this);
         if (!equipInInventory && this.Inventory != null) MigrateEquipIntoInventory();
+        if (this.Body != null)
+        {
+            Body.ReconcileMultiSlotEquipment();
+            Body.ReconcileArtificialInternals();
+        }
         if (this.Memory != null) Memory.ReEstablishParent(this);
         if (this.Skills != null) Skills.ReEstablishParent(this);
         if (this.Stats != null) Stats.ReEstablishParent(this);  // stats require memory

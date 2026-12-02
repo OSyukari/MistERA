@@ -1514,7 +1514,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_undress_all_Begin_19"
+                                "com_undress_all_Begin_19",
+                                "com_undress_all_Begin_20",
+                                "com_undress_all_Begin_21"
                             ]
                         }
                     ]
@@ -1659,7 +1661,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_undress_all_27"
+                                "com_undress_all_27",
+                                "com_undress_all_28",
+                                "com_undress_all_29"
                             ],
                             "variants": [
                                 {
@@ -1978,7 +1982,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_redress_outer_Begin_19"
+                                "com_redress_outer_Begin_19",
+                                "com_redress_outer_Begin_20",
+                                "com_redress_outer_Begin_21"
                             ]
                         }
                     ]
@@ -2120,7 +2126,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_redress_outer_27"
+                                "com_redress_outer_27",
+                                "com_redress_outer_28",
+                                "com_redress_outer_29"
                             ],
                             "variants": [
                                 {
@@ -2260,7 +2268,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_redress_inner_Begin_19"
+                                "com_redress_inner_Begin_19",
+                                "com_redress_inner_Begin_20",
+                                "com_redress_inner_Begin_21"
                             ]
                         }
                     ]
@@ -2402,7 +2412,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_redress_inner_27"
+                                "com_redress_inner_27",
+                                "com_redress_inner_28",
+                                "com_redress_inner_29"
                             ],
                             "variants": [
                                 {
@@ -2542,7 +2554,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_redress_skin_Begin_19"
+                                "com_redress_skin_Begin_19",
+                                "com_redress_skin_Begin_20",
+                                "com_redress_skin_Begin_21"
                             ]
                         }
                     ]
@@ -2684,7 +2698,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_redress_skin_27"
+                                "com_redress_skin_27",
+                                "com_redress_skin_28",
+                                "com_redress_skin_29"
                             ],
                             "variants": [
                                 {
@@ -2824,7 +2840,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_redress_all_Begin_19"
+                                "com_redress_all_Begin_19",
+                                "com_redress_all_Begin_20",
+                                "com_redress_all_Begin_21"
                             ]
                         }
                     ]
@@ -2966,7 +2984,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_redress_all_27"
+                                "com_redress_all_27",
+                                "com_redress_all_28",
+                                "com_redress_all_29"
                             ],
                             "variants": [
                                 {
@@ -3012,7 +3032,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_outer_Join_Refused_4",
-                                "com_redress_outer_Join_Refused_5"
+                                "com_redress_outer_Join_Refused_5",
+                                "com_redress_outer_Join_Refused_6"
                             ]
                         }
                     ]
@@ -3079,7 +3100,8 @@
                             ],
                             "responses": [
                                 "com_redress_inner_Refuse_10",
-                                "com_redress_inner_Refuse_11"
+                                "com_redress_inner_Refuse_11",
+                                "com_redress_inner_Refuse_18"
                             ]
                         },
                         {
@@ -3122,7 +3144,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_redress_inner_Refuse_14"
+                                "com_redress_inner_Refuse_14",
+                                "com_redress_inner_Refuse_16",
+                                "com_redress_inner_Refuse_17"
                             ]
                         },
                         {
@@ -3320,7 +3344,8 @@
                             ],
                             "responses": [
                                 "com_undress_all_Refuse_10",
-                                "com_undress_all_Refuse_11"
+                                "com_undress_all_Refuse_11",
+                                "com_undress_all_Refuse_18"
                             ]
                         },
                         {
@@ -3363,7 +3388,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_undress_all_Refuse_14"
+                                "com_undress_all_Refuse_14",
+                                "com_undress_all_Refuse_16",
+                                "com_undress_all_Refuse_17"
                             ]
                         },
                         {
@@ -3407,7 +3434,8 @@
                             ],
                             "responses": [
                                 "com_redress_skin_Refuse_10",
-                                "com_redress_skin_Refuse_11"
+                                "com_redress_skin_Refuse_11",
+                                "com_redress_skin_Refuse_16"
                             ]
                         },
                         {
@@ -3450,7 +3478,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_redress_skin_Refuse_14"
+                                "com_redress_skin_Refuse_14",
+                                "com_redress_skin_Refuse_17",
+                                "com_redress_skin_Refuse_18"
                             ]
                         },
                         {
@@ -3748,7 +3778,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_all_Join_Refused_4",
-                                "com_redress_all_Join_Refused_5"
+                                "com_redress_all_Join_Refused_5",
+                                "com_redress_all_Join_Refused_6"
                             ]
                         }
                     ]
@@ -3781,7 +3812,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_skin_Join_Refused_4",
-                                "com_redress_skin_Join_Refused_5"
+                                "com_redress_skin_Join_Refused_5",
+                                "com_redress_skin_Join_Refused_6"
                             ]
                         }
                     ]
@@ -3814,7 +3846,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_undress_all_Tryjoin_4",
-                                "com_undress_all_Tryjoin_5"
+                                "com_undress_all_Tryjoin_5",
+                                "com_undress_all_Tryjoin_6"
                             ]
                         }
                     ]
@@ -3847,7 +3880,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_skin_Joined_4",
-                                "com_redress_skin_Joined_5"
+                                "com_redress_skin_Joined_5",
+                                "com_redress_skin_Joined_6"
                             ]
                         }
                     ]
@@ -3880,7 +3914,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_undress_all_Joined_4",
-                                "com_undress_all_Joined_5"
+                                "com_undress_all_Joined_5",
+                                "com_undress_all_Joined_6"
                             ]
                         }
                     ]
@@ -3979,7 +4014,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_inner_Joined_4",
-                                "com_redress_inner_Joined_5"
+                                "com_redress_inner_Joined_5",
+                                "com_redress_inner_Joined_6"
                             ]
                         }
                     ]
@@ -4046,7 +4082,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_inner_Tryjoin_4",
-                                "com_redress_inner_Tryjoin_5"
+                                "com_redress_inner_Tryjoin_5",
+                                "com_redress_inner_Tryjoin_6"
                             ]
                         }
                     ]
@@ -4303,7 +4340,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_all_Joined_4",
-                                "com_redress_all_Joined_5"
+                                "com_redress_all_Joined_5",
+                                "com_redress_all_Joined_6"
                             ]
                         }
                     ]
@@ -4336,7 +4374,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_skin_Tryjoin_4",
-                                "com_redress_skin_Tryjoin_5"
+                                "com_redress_skin_Tryjoin_5",
+                                "com_redress_skin_Tryjoin_6"
                             ]
                         }
                     ]
@@ -4399,7 +4438,8 @@
                             ],
                             "responses": [
                                 "com_redress_all_Refuse_10",
-                                "com_redress_all_Refuse_11"
+                                "com_redress_all_Refuse_11",
+                                "com_redress_all_Refuse_16"
                             ]
                         },
                         {
@@ -4442,7 +4482,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_redress_all_Refuse_14"
+                                "com_redress_all_Refuse_14",
+                                "com_redress_all_Refuse_17",
+                                "com_redress_all_Refuse_18"
                             ]
                         },
                         {
@@ -4516,7 +4558,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_inner_Join_Refused_4",
-                                "com_redress_inner_Join_Refused_5"
+                                "com_redress_inner_Join_Refused_5",
+                                "com_redress_inner_Join_Refused_6"
                             ]
                         }
                     ]
@@ -4549,7 +4592,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_all_Tryjoin_4",
-                                "com_redress_all_Tryjoin_5"
+                                "com_redress_all_Tryjoin_5",
+                                "com_redress_all_Tryjoin_6"
                             ]
                         }
                     ]
@@ -4645,7 +4689,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_outer_Tryjoin_4",
-                                "com_redress_outer_Tryjoin_5"
+                                "com_redress_outer_Tryjoin_5",
+                                "com_redress_outer_Tryjoin_6"
                             ]
                         }
                     ]
@@ -4678,7 +4723,8 @@
                             ],
                             "responses": [
                                 "com_redress_outer_Refuse_10",
-                                "com_redress_outer_Refuse_11"
+                                "com_redress_outer_Refuse_11",
+                                "com_redress_outer_Refuse_18"
                             ]
                         },
                         {
@@ -4721,7 +4767,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_redress_outer_Refuse_14"
+                                "com_redress_outer_Refuse_14",
+                                "com_redress_outer_Refuse_16",
+                                "com_redress_outer_Refuse_17"
                             ]
                         },
                         {
@@ -4865,7 +4913,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_undress_all_Join_Refused_4",
-                                "com_undress_all_Join_Refused_5"
+                                "com_undress_all_Join_Refused_5",
+                                "com_undress_all_Join_Refused_6"
                             ]
                         }
                     ]
@@ -4928,7 +4977,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_redress_outer_Joined_4",
-                                "com_redress_outer_Joined_5"
+                                "com_redress_outer_Joined_5",
+                                "com_redress_outer_Joined_6"
                             ]
                         }
                     ]
@@ -5754,36 +5804,86 @@
                 "com_undress_skin_Begin_16": "(unimplemented)",
                 "com_undress_skin_1": "(unimplemented)",
                 "com_undress_all_Begin_18": "(unimplemented)",
-                "com_undress_all_Begin_19": "(unimplemented)",
-                "com_undress_all_27": "(unimplemented)",
+                "com_undress_all_Begin_19": "“别乱动，$target$，我帮你把身上这些都解开。”",
+                "com_undress_all_27": "“好了，都脱干净了。”$self$把换下的衣物拢到一旁放好。",
                 "com_redress_outer_Begin_18": "(unimplemented)",
-                "com_redress_outer_Begin_19": "(unimplemented)",
-                "com_redress_outer_27": "(unimplemented)",
+                "com_redress_outer_Begin_19": "“站稳了，$target$，我帮你把外衣套上。”",
+                "com_redress_outer_27": "“好了，扣子都系好了。”$self$抚平肩头退开半步。",
                 "com_redress_inner_Begin_18": "(unimplemented)",
-                "com_redress_inner_Begin_19": "(unimplemented)",
-                "com_redress_inner_27": "(unimplemented)",
+                "com_redress_inner_Begin_19": "“站稳了，$target$，我帮你把内衬这层套上。”",
+                "com_redress_inner_27": "“好了，里层穿妥当了。”$self$抚平衣角退开半步。",
                 "com_redress_skin_Begin_18": "(unimplemented)",
-                "com_redress_skin_Begin_19": "(unimplemented)",
-                "com_redress_skin_27": "(unimplemented)",
+                "com_redress_skin_Begin_19": "“站稳了，$target$，我帮你把贴身这层穿上。”",
+                "com_redress_skin_27": "“好了，贴身的穿好了。”$self$松开手退开半步。",
                 "com_redress_all_Begin_18": "(unimplemented)",
-                "com_redress_all_Begin_19": "(unimplemented)",
-                "com_redress_all_27": "(unimplemented)",
-                "com_redress_inner_Refuse_14": "(unimplemented)",
+                "com_redress_all_Begin_19": "“站稳了，$target$，我帮你把整套衣服都穿好。”",
+                "com_redress_all_27": "“好了，从里到外都穿妥当了。”$self$拍平肩头退开半步。",
+                "com_redress_inner_Refuse_14": "“不穿就算了，衣服放这儿你自己看着办。”",
                 "com_redress_inner_Refuse_15": "(unimplemented)",
                 "com_undress_skin_Refuse_1": "(unimplemented)",
                 "com_undress_skin_Refuse_2": "(unimplemented)",
-                "com_redress_outer_Refuse_14": "(unimplemented)",
+                "com_redress_outer_Refuse_14": "“不穿就算了，衣服放这儿你自己看着办。”",
                 "com_redress_outer_Refuse_15": "(unimplemented)",
                 "com_undress_inner_Refuse_1": "(unimplemented)",
                 "com_undress_inner_Refuse_2": "(unimplemented)",
-                "com_undress_all_Refuse_14": "(unimplemented)",
+                "com_undress_all_Refuse_14": "“不愿脱就算了，我也省得动手。”",
                 "com_undress_all_Refuse_15": "(unimplemented)",
                 "com_undress_outer_Refuse_1": "(unimplemented)",
                 "com_undress_outer_Refuse_2": "(unimplemented)",
-                "com_redress_all_Refuse_14": "(unimplemented)",
+                "com_redress_all_Refuse_14": "“不穿就算了，衣服放这儿你自己看着办。”",
                 "com_redress_all_Refuse_15": "(unimplemented)",
-                "com_redress_skin_Refuse_14": "(unimplemented)",
-                "com_redress_skin_Refuse_15": "(unimplemented)"
+                "com_redress_skin_Refuse_14": "“不穿就算了，衣物放这儿你自己看着办。”",
+                "com_redress_skin_Refuse_15": "(unimplemented)",
+                "com_redress_all_Refuse_16": "\"这种事我不想照做，抱歉了。\" $self$直接回绝了$target$。",
+                "com_redress_skin_Refuse_16": "\"这种事我不想照做，抱歉了。\" $self$直接回绝了$target$。",
+                "com_redress_skin_Refuse_17": "$self$把衣物搁回手边，挑了挑眉：“随你咯。”",
+                "com_redress_skin_Refuse_18": "“行吧，那我也不勉强。”",
+                "com_redress_inner_28": "$self$上下打量了一遍确认没勒着：“行了，还算服帖吧？”",
+                "com_redress_inner_29": "“内衬穿好了，外头要不要再套别的？”",
+                "com_redress_outer_Begin_20": "$self$抖开外衣搭过去，朝$target$偏了偏头：“胳膊伸一下。”",
+                "com_redress_outer_Begin_21": "“别乱动，领子我顺手给你拉齐。”",
+                "com_redress_all_28": "$self$上下打量了一遍确认没穿歪：“行了，这样出门没问题。”",
+                "com_redress_all_29": "“全穿齐整了，感觉合身吗？”",
+                "com_undress_all_Join_Refused_6": "\"成，不打扰你们了。\"",
+                "com_redress_inner_Refuse_16": "$self$把衣物搁回手边，挑了挑眉：“随你咯。”",
+                "com_redress_inner_Refuse_17": "“行吧，那我也不勉强。”",
+                "com_redress_all_Tryjoin_6": "\"衣服挺多件的吧，要我帮着递一下吗？\"",
+                "com_undress_all_Tryjoin_6": "\"扣子有点多吧，要我一起帮着解吗？\"",
+                "com_redress_inner_Joined_6": "\"交给我吧，我来把后面的搭扣扣上。\"",
+                "com_redress_outer_Refuse_16": "$self$把外衣搁回椅背上，挑了挑眉：“随你咯。”",
+                "com_redress_outer_Refuse_17": "“行吧，那我也不勉强。”",
+                "com_redress_all_Begin_20": "$self$抱起那堆衣物递过去，朝$target$偏了偏头：“从里到外一件件来，别急。”",
+                "com_redress_all_Begin_21": "“别乱动，我顺手帮你把全套穿齐整。”",
+                "com_undress_all_Joined_6": "\"交给我吧，我来把脱下来的衣服叠好。\"",
+                "com_redress_skin_Join_Refused_6": "\"成，不打扰你们了。\"",
+                "com_redress_outer_28": "$self$上下打量了一遍确认没穿歪：“行了，这样出门没问题。”",
+                "com_redress_outer_29": "“外衣穿妥当了，自己再扯扯下摆吧。”",
+                "com_redress_skin_Joined_6": "\"交给我吧，我来帮着把边角拉平整。\"",
+                "com_redress_skin_28": "$self$确认边缘没有卷起来：“行了，感觉松紧还合适吧？”",
+                "com_redress_skin_29": "“这层穿稳了，剩下的你自己来还是我接着帮？”",
+                "com_redress_outer_Join_Refused_6": "\"成，不打扰你们了。\"",
+                "com_redress_all_Joined_6": "\"交给我吧，我来帮着把外衣抖开递过去。\"",
+                "com_redress_outer_Joined_6": "\"交给我吧，我来帮着把后背的衣摆扯平。\"",
+                "com_redress_all_Join_Refused_6": "\"成，不打扰你们了。\"",
+                "com_redress_inner_Tryjoin_6": "\"肩带不太好扣吧，要我帮着扶一下吗？\"",
+                "com_redress_inner_Refuse_18": "\"这种事我不想照做，抱歉了。\" $self$直接回绝了$target$。",
+                "com_redress_skin_Begin_20": "$self$拿起贴身衣物递过去，朝$target$偏了偏头：“别绷着，我动作轻点。”",
+                "com_redress_skin_Begin_21": "“先穿好这一层，免得着凉。”",
+                "com_redress_all_Refuse_17": "$self$把衣物搁回手边，挑了挑眉：“随你咯。”",
+                "com_redress_all_Refuse_18": "“行吧，那我也不勉强。”",
+                "com_undress_all_28": "$self$拍了拍手，退开半步上下打量了一眼：“省事多了吧？”",
+                "com_undress_all_29": "“全解下来了，剩下的你自己看着办吧。”",
+                "com_redress_outer_Tryjoin_6": "\"衣服挺沉的吧，要我帮着托一下吗？\"",
+                "com_undress_all_Refuse_16": "$self$收回手，挑了挑眉：“随你咯。”",
+                "com_undress_all_Refuse_17": "“行吧，那你自己穿着就是。”",
+                "com_undress_all_Begin_20": "$self$伸手搭上扣子，朝$target$示意了一下：“抬一下胳膊，这样好脱些。”",
+                "com_undress_all_Begin_21": "“站稳了，别一会儿踩到衣角绊倒。”",
+                "com_redress_skin_Tryjoin_6": "\"贴身衣物不太好套吧，要我帮着扶一下吗？\"",
+                "com_redress_inner_Begin_20": "$self$抖开内衣搭过去，朝$target$偏了偏头：“抬一下手，这样好穿。”",
+                "com_redress_inner_Begin_21": "“别乱动，肩带我顺手给你理平。”",
+                "com_undress_all_Refuse_18": "\"这种事我不想照做，抱歉了。\" $self$直接回绝了$target$。",
+                "com_redress_inner_Join_Refused_6": "\"成，不打扰你们了。\"",
+                "com_redress_outer_Refuse_18": "\"这种事我不想照做，抱歉了。\" $self$直接回绝了$target$。"
             },
             "en-us": {
                 "com_undress_outer_Begin_A_1": "$self$ lifts her arms to help $target$, a small smile on her lips.",

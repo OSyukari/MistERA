@@ -142,7 +142,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_fingers_Begin_13"
+                                "com_touch_fingers_Begin_13",
+                                "com_touch_fingers_Begin_14",
+                                "com_touch_fingers_Begin_15"
                             ]
                         }
                     ],
@@ -407,7 +409,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_fingers_37"
+                                "com_touch_fingers_37",
+                                "com_touch_fingers_41",
+                                "com_touch_fingers_42"
                             ],
                             "variants": [
                                 {
@@ -416,7 +420,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_touch_fingers_38"
+                                        "com_touch_fingers_38",
+                                        "com_touch_fingers_39",
+                                        "com_touch_fingers_40"
                                     ]
                                 }
                             ]
@@ -532,7 +538,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_touch_fingers_Refuse_2"
+                                "com_touch_fingers_Refuse_2",
+                                "com_touch_fingers_Refuse_3",
+                                "com_touch_fingers_Refuse_4"
                             ]
                         }
                     ],
@@ -579,7 +587,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_fingers_Ongoing_1"
+                                "com_touch_fingers_Ongoing_1",
+                                "com_touch_fingers_Ongoing_2",
+                                "com_touch_fingers_Ongoing_3"
                             ]
                         }
                     ]
@@ -675,12 +685,22 @@
                 "com_touch_fingers_Ongoing_NPC_3": "$self$语气轻松地对$target$说道：\"行啦，这下手指松快多了，谢了。\"",
                 "com_touch_fingers_Begin_Receiver_1": "$self$顺从地配合着$target$的动作。",
                 "com_touch_fingers_Ongoing_Fallback_1": "$self$任由指尖被轻轻握着，没有抽回手。",
-                "com_touch_fingers_Begin_13": "(unimplemented)",
-                "com_touch_fingers_37": "(unimplemented)",
-                "com_touch_fingers_38": "(unimplemented)",
-                "com_touch_fingers_Ongoing_1": "(unimplemented)",
+                "com_touch_fingers_Begin_13": "“手伸出来点，$target$，我拉一下。”",
+                "com_touch_fingers_37": "$self$松开对方的手指：“行了，放开你了。”",
+                "com_touch_fingers_38": "“手指挺修长的，握着挺舒服。”",
+                "com_touch_fingers_Ongoing_1": "$self$十指松松地扣着对方的手指，顺口道：“骨节挺匀称的。”",
                 "com_touch_fingers_Refuse_1": "(unimplemented)",
-                "com_touch_fingers_Refuse_2": "(unimplemented)"
+                "com_touch_fingers_Refuse_2": "“行吧，手都不给牵一下。”",
+                "com_touch_fingers_39": "$self$顺着指节轻轻捏了两下才松手：“这下暖和点了吧？”",
+                "com_touch_fingers_40": "“嗯，手心软软的。”$self$朝$target$点了点头。",
+                "com_touch_fingers_Refuse_3": "$self$收回伸出去的手，挑了挑眉：“随你咯。”",
+                "com_touch_fingers_Refuse_4": "“不让碰就算了，我又没打算干嘛。”",
+                "com_touch_fingers_Begin_14": "$self$低头握住对方的手指，顺口道：“手怎么这么凉？”",
+                "com_touch_fingers_Begin_15": "“别缩手，让我捏一下指尖。”",
+                "com_touch_fingers_41": "“手劲儿倒是不小。”$self$看了眼$target$。",
+                "com_touch_fingers_42": "“握起来挺稳的。”$self$随手收回了手。",
+                "com_touch_fingers_Ongoing_2": "“别动，我把你指缝里的凉气捂热乎。”$self$一边揉着指节一边偏头看了一眼。",
+                "com_touch_fingers_Ongoing_3": "$self$拇指在对方指腹上摩挲了两下：“平时手艺挺灵巧吧？”"
             },
             "en-us": {
                 "com_touch_fingers_Begin_1": "$self$ didn't pull back; instead, she interlaced her fingers with $target$'s, holding hands tightly.",

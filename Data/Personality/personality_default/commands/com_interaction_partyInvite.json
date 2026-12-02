@@ -26,7 +26,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_interaction_partyInvite_Fallback_1"
+                                "com_interaction_partyInvite_Fallback_1",
+                                "com_interaction_partyInvite_Fallback_2",
+                                "com_interaction_partyInvite_Fallback_3"
                             ]
                         }
                     ]
@@ -57,7 +59,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_interaction_partyInvite_Begin_Fallback_1"
+                                "com_interaction_partyInvite_Begin_Fallback_1",
+                                "com_interaction_partyInvite_Begin_Fallback_2",
+                                "com_interaction_partyInvite_Begin_Fallback_3"
                             ]
                         }
                     ]
@@ -102,7 +106,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_interaction_partyInvite_Refuse_5"
+                                "com_interaction_partyInvite_Refuse_5",
+                                "com_interaction_partyInvite_Refuse_6",
+                                "com_interaction_partyInvite_Refuse_7"
                             ]
                         }
                     ]
@@ -165,7 +171,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_interaction_partyInvite_Tryjoin_Fallback_1"
+                                "com_interaction_partyInvite_Tryjoin_Fallback_1",
+                                "com_interaction_partyInvite_Tryjoin_Fallback_2",
+                                "com_interaction_partyInvite_Tryjoin_Fallback_3"
                             ]
                         }
                     ]
@@ -195,7 +203,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_interaction_partyInvite_Joined_Fallback_1"
+                                "com_interaction_partyInvite_Joined_Fallback_1",
+                                "com_interaction_partyInvite_Joined_Fallback_2",
+                                "com_interaction_partyInvite_Joined_Fallback_3"
                             ]
                         }
                     ]
@@ -225,7 +235,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_interaction_partyInvite_Join_Refused_Fallback_1"
+                                "com_interaction_partyInvite_Join_Refused_Fallback_1",
+                                "com_interaction_partyInvite_Join_Refused_Fallback_2",
+                                "com_interaction_partyInvite_Join_Refused_Fallback_3"
                             ]
                         }
                     ]
@@ -340,14 +352,26 @@
                 "com_interaction_partyInvite_JoinFailed_Receiver_1": "“抱歉啦$target$，这次不太方便带人，下次吧。”",
                 "com_interaction_partyInvite_JoinFailed_Receiver_2": "$self$看了$target$一眼，神色有些歉意：“回头有空再约。”",
                 "com_interaction_partyInvite_JoinFailed_Receiver_3": "“先这样吧，你忙你的去。”",
-                "com_interaction_partyInvite_Join_Refused_Fallback_1": "$self$点点头：“理解，那我先忙别的去了。”",
-                "com_interaction_partyInvite_Joined_Fallback_1": "$self$笑了笑，顺势站到了队伍里。",
-                "com_interaction_partyInvite_Tryjoin_Fallback_1": "$self$走上前问：“我也一起加入，可以吗？”",
+                "com_interaction_partyInvite_Join_Refused_Fallback_1": "“理解，那我先忙别的去了。”",
+                "com_interaction_partyInvite_Joined_Fallback_1": "“谢了，那我就跟在后面吧。”",
+                "com_interaction_partyInvite_Tryjoin_Fallback_1": "“正好顺路，我也一起加入可以吗？”",
                 "com_interaction_partyInvite_Refuse_Fallback_1": "$self$摇头婉拒道：“抱歉，我现在不太方便同行。”",
-                "com_interaction_partyInvite_Fallback_1": "$self$看了一眼身旁，神色平静。",
-                "com_interaction_partyInvite_Begin_Fallback_1": "$self$朝$target$示意了一下，打算同行。",
+                "com_interaction_partyInvite_Fallback_1": "$self$见$target$应了下来，便顺手理了理包：“走吧，我带路。”",
+                "com_interaction_partyInvite_Begin_Fallback_1": "$self$朝$target$抬了抬下巴：“正好同路，一起走？”",
                 "com_interaction_partyInvite_Refuse_4": "(unimplemented)",
-                "com_interaction_partyInvite_Refuse_5": "(unimplemented)"
+                "com_interaction_partyInvite_Refuse_5": "“行吧，那我自己先走了。”",
+                "com_interaction_partyInvite_Tryjoin_Fallback_2": "$self$停在几步外问道：“人多热闹点，方便带我一个吗？”",
+                "com_interaction_partyInvite_Tryjoin_Fallback_3": "“介意多我一个同行吗？”",
+                "com_interaction_partyInvite_Joined_Fallback_2": "$self$顺势站到队伍里：“多个人也好照应。”",
+                "com_interaction_partyInvite_Joined_Fallback_3": "“挺好，人齐了就走吧。”",
+                "com_interaction_partyInvite_Refuse_6": "$self$摆了摆手，没再强求：“有空再说。”",
+                "com_interaction_partyInvite_Refuse_7": "“没事，你忙你的。”$self$说完便转开了身。",
+                "com_interaction_partyInvite_Fallback_2": "“行，那跟紧点，别走岔了。”",
+                "com_interaction_partyInvite_Fallback_3": "$self$往路那边偏了偏身：“有事随时叫我。”",
+                "com_interaction_partyInvite_Join_Refused_Fallback_2": "$self$点点头，退开半步：“没事，你们走吧。”",
+                "com_interaction_partyInvite_Join_Refused_Fallback_3": "“行吧，那改天再说。”",
+                "com_interaction_partyInvite_Begin_Fallback_2": "$self$放慢步子等在旁边：“我正要过去，搭个伴吧。”",
+                "com_interaction_partyInvite_Begin_Fallback_3": "“一个人走也无聊，$target$要不要一块儿？”"
             }
         }
     }

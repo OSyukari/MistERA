@@ -5,8 +5,8 @@
 
     {  "ExperienceID":"experience_sex_male", "tags":["nsfw"], "RequiredOwnerTags":["human"], "RequiredCOMTags":["human","unsafe","male"] , "ExcludeOwnerTags":["unconscious", "timestop"], "ExcludeCOMTags":["masturbate"] },
     {  "ExperienceID":"experience_sex_female", "tags":["nsfw"], "RequiredOwnerTags":["human"], "RequiredCOMTags":["human","unsafe","female"], "ExcludeOwnerTags":["unconscious", "timestop"], "ExcludeCOMTags":["masturbate"] },
-    {  "ExperienceID":"experience_sex_masturbate", "tags":["nsfw"], "applyToReceiver":false, "RequiredOwnerTags":["human"], "RequiredCOMTags":["unsafe","masturbate"] },
-    {  "ExperienceID":"experience_sex_masturbate_climax", "tags":["nsfw"], "RequiredOwnerTags":["masturbate","climax"] },
+    {  "ExperienceID":"experience_sex_masturbate", "tags":["nsfw"], "applyToReceiver":false, "RequiredOwnerTags":["human"], "RequiredCOMTags":["unsafe","masturbate"], "ExcludeOwnerTags":["no_masturbation"], "ExcludeCOMTags":["no_masturbation"] },
+    {  "ExperienceID":"experience_sex_masturbate_climax", "tags":["nsfw"], "RequiredOwnerTags":["masturbate","climax"], "ExcludeOwnerTags":["no_masturbation"], "ExcludeCOMTags":["no_masturbation"] },
     {  "ExperienceID":"experience_sex_exposure", "tags":["nsfw"], "RequiredOwnerTags":["human"], "RequiredCOMTags":["unsafe","naked"] },
     {  "ExperienceID":"experience_sex_animal", "tags":["nsfw"], "RequiredOwnerTags":["human"], "RequiredCOMTags":["animal","unsafe"], "RequiredAnyCOMTags":["sex","service"] },
     {  "ExperienceID":"experience_sex_animal_climax", "tags":["nsfw"], "RequiredOwnerTags":["human","climax"], "RequiredCOMTags":["animal","unsafe"], "RequiredAnyCOMTags":["sex","service"] },

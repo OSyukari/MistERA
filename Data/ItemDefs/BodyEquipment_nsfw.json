@@ -38,6 +38,7 @@
                     "hidden",
                     "do_not_sell",
                     "piercing",
+                    "clothing_piercing",
                     "wardrobe_only",
                     "piercing_ring",
                     "nsfw"
@@ -69,6 +70,7 @@
                     "hidden",
                     "do_not_sell",
                     "piercing",
+                    "clothing_piercing",
                     "wardrobe_only",
                     "piercing_stud",
                     "nsfw"
@@ -98,6 +100,7 @@
                     "hidden",
                     "do_not_sell",
                     "piercing",
+                    "clothing_piercing",
                     "wardrobe_only",
                     "piercing_ring",
                     "nsfw"
@@ -128,6 +131,7 @@
                     "hidden",
                     "do_not_sell",
                     "piercing",
+                    "clothing_piercing",
                     "wardrobe_only",
                     "piercing_stud",
                     "nsfw"
@@ -156,6 +160,7 @@
                     "hidden",
                     "do_not_sell",
                     "body_equipment_pasty",
+                    "clothing_pasties",
                     "nsfw"
                 ],
                 "itemComps_Template": [
@@ -179,7 +184,7 @@
             },
             {
                 "id": "body_equipment_bandage_clit",
-                "Tags": ["hidden", "do_not_sell", "body_equipment_pasty", "nsfw"],
+                "Tags": ["hidden", "do_not_sell", "body_equipment_pasty", "clothing_pasties", "nsfw"],
                 "itemComps_Template": [
                     {
                         "compType": "ItemComponent_Equippable",
@@ -188,33 +193,6 @@
                             "coverSlot": ["Lower"],
                             "equipLayer": "Skin",
                             "revealing": "NonRevealing",
-                            "equipEventID": "Equipment_FitPasty",
-                            "unequipEventID": "Equipment_RemovePasty",
-                            "singleUse": true,
-                            "usedItemID": "body_equipment_bandage_used",
-                            "usedItemNote": "body_equipment_bandage_used_note"
-                        }
-                    }
-                ]
-            },
-            {
-                "id": "body_equipment_bandage_lower",
-                "Tags": [
-                    "hidden",
-                    "do_not_sell",
-                    "body_equipment_pasty",
-                    "nsfw"
-                ],
-                "itemComps_Template": [
-                    {
-                        "compType": "ItemComponent_Equippable",
-                        "comp_Equippable": {
-                            "equipSlot": [
-                                "Lower"
-                            ],
-                            "equipLayer": "Skin",
-                            "revealing": "NonRevealing",
-                            "forbidBodyTags": ["clit"],
                             "equipEventID": "Equipment_FitPasty",
                             "unequipEventID": "Equipment_RemovePasty",
                             "singleUse": true,
@@ -240,6 +218,391 @@
                         "comp_Contents": {}
                     }
                 ]
+            },
+            {
+                "id": "body_equipment_anal_plug",
+                "Tags": ["adult_toy", "body_equipment_plug", "nsfw"],
+                "value": 80,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": ["Anus"],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "occupiesCavity": true,
+                            "sealsLiquid": true,
+                            "promptTags": ["anal plug"],
+                            "equipEventID": "Equipment_FitDevice",
+                            "unequipEventID": "Equipment_RemoveDevice"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_anal_tail",
+                "Tags": ["adult_toy", "body_equipment_plug", "body_equipment_tail", "nsfw"],
+                "value": 120,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": ["Anus"],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "occupiesCavity": true,
+                            "sealsLiquid": true,
+                            "alwaysVisible": true,
+                            "promptTags": ["tail plug", "anal tail"],
+                            "equipEventID": "Equipment_FitDevice",
+                            "unequipEventID": "Equipment_RemoveDevice"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_vibrator_small",
+                "Tags": ["adult_toy", "toy_penetrator", "body_equipment_vibrator", "nsfw"],
+                "value": 120,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "requiresSlotConfig": true,
+                            "selectableEquipSlots": ["Vagina", "Anus"],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "occupiesCavity": true,
+                            "sealsLiquid": true,
+                            "pushLiquidInwardRatio": 0.4,
+                            "concealWhenSlots": [
+                                { "slot": "Lower", "minScore": 3 },
+                                { "slot": "Thigh", "minScore": 3 }
+                            ],
+                            "promptTags": ["inserted vibrator"],
+                            "equipEventID": "Equipment_FitDevice",
+                            "unequipEventID": "Equipment_RemoveDevice"
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_Vibrator",
+                        "comp_Vibrator": {
+                            "defaultLevel": 0,
+                            "pulseEventID": "Equipment_VibrationPulse",
+                            "levels": [
+                                { "level": 0, "labelKey": "vibration_level_off", "strength": 0, "intervalMinutes": 0, "holdDecay": false },
+                                { "level": 1, "labelKey": "vibration_level_low", "strength": 5, "intervalMinutes": 10, "holdDecay": false },
+                                { "level": 2, "labelKey": "vibration_level_medium", "strength": 10, "intervalMinutes": 5, "holdDecay": true },
+                                { "level": 3, "labelKey": "vibration_level_high", "strength": 17, "intervalMinutes": 3, "holdDecay": true }
+                            ]
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_BodyInternal",
+                        "comp_BodyInternal": {
+                            "internalBaseID": "vibrator_penis_base",
+                            "attachWhenEquipped": false,
+                            "fixedSize": 9,
+                            "fixedDepth": 11
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_vibrator",
+                "Tags": ["adult_toy", "toy_penetrator", "body_equipment_vibrator", "nsfw"],
+                "value": 150,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "requiresSlotConfig": true,
+                            "selectableEquipSlots": ["Vagina", "Anus"],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "occupiesCavity": true,
+                            "sealsLiquid": true,
+                            "pushLiquidInwardRatio": 0.5,
+                            "concealWhenSlots": [
+                                { "slot": "Lower", "minScore": 3 },
+                                { "slot": "Thigh", "minScore": 3 }
+                            ],
+                            "promptTags": ["inserted vibrator"],
+                            "equipEventID": "Equipment_FitDevice",
+                            "unequipEventID": "Equipment_RemoveDevice"
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_Vibrator",
+                        "comp_Vibrator": {
+                            "defaultLevel": 0,
+                            "pulseEventID": "Equipment_VibrationPulse",
+                            "levels": [
+                                { "level": 0, "labelKey": "vibration_level_off", "strength": 0, "intervalMinutes": 0, "holdDecay": false },
+                                { "level": 1, "labelKey": "vibration_level_low", "strength": 6, "intervalMinutes": 10, "holdDecay": false },
+                                { "level": 2, "labelKey": "vibration_level_medium", "strength": 12, "intervalMinutes": 5, "holdDecay": true },
+                                { "level": 3, "labelKey": "vibration_level_high", "strength": 20, "intervalMinutes": 3, "holdDecay": true }
+                            ]
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_BodyInternal",
+                        "comp_BodyInternal": {
+                            "internalBaseID": "vibrator_penis_base",
+                            "attachWhenEquipped": false,
+                            "fixedSize": 12,
+                            "fixedDepth": 14
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_vibrator_large",
+                "Tags": ["adult_toy", "toy_penetrator", "body_equipment_vibrator", "nsfw"],
+                "value": 200,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "requiresSlotConfig": true,
+                            "selectableEquipSlots": ["Vagina", "Anus"],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "occupiesCavity": true,
+                            "sealsLiquid": true,
+                            "pushLiquidInwardRatio": 0.65,
+                            "concealWhenSlots": [
+                                { "slot": "Lower", "minScore": 3 },
+                                { "slot": "Thigh", "minScore": 3 }
+                            ],
+                            "promptTags": ["inserted vibrator"],
+                            "equipEventID": "Equipment_FitDevice",
+                            "unequipEventID": "Equipment_RemoveDevice"
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_Vibrator",
+                        "comp_Vibrator": {
+                            "defaultLevel": 0,
+                            "pulseEventID": "Equipment_VibrationPulse",
+                            "levels": [
+                                { "level": 0, "labelKey": "vibration_level_off", "strength": 0, "intervalMinutes": 0, "holdDecay": false },
+                                { "level": 1, "labelKey": "vibration_level_low", "strength": 7, "intervalMinutes": 10, "holdDecay": false },
+                                { "level": 2, "labelKey": "vibration_level_medium", "strength": 14, "intervalMinutes": 5, "holdDecay": true },
+                                { "level": 3, "labelKey": "vibration_level_high", "strength": 24, "intervalMinutes": 3, "holdDecay": true }
+                            ]
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_BodyInternal",
+                        "comp_BodyInternal": {
+                            "internalBaseID": "vibrator_penis_base",
+                            "attachWhenEquipped": false,
+                            "fixedSize": 16,
+                            "fixedDepth": 18
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_vibrator_vagina",
+                "Tags": ["hidden", "do_not_sell", "wardrobe_only", "adult_toy", "nsfw"],
+                "value": 150,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": ["Vagina"],
+                            "convertToBaseID": "body_equipment_vibrator",
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "occupiesCavity": true,
+                            "sealsLiquid": true,
+                            "pushLiquidInwardRatio": 0.5,
+                            "concealWhenSlots": [
+                                { "slot": "Lower", "minScore": 3 },
+                                { "slot": "Thigh", "minScore": 3 }
+                            ],
+                            "promptTags": ["inserted vibrator"],
+                            "equipEventID": "Equipment_FitDevice",
+                            "unequipEventID": "Equipment_RemoveDevice"
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_Vibrator",
+                        "comp_Vibrator": {
+                            "defaultLevel": 1,
+                            "pulseEventID": "Equipment_VibrationPulse",
+                            "levels": [
+                                { "level": 0, "labelKey": "vibration_level_off", "strength": 0, "intervalMinutes": 0, "holdDecay": false },
+                                { "level": 1, "labelKey": "vibration_level_low", "strength": 6, "intervalMinutes": 10, "holdDecay": false },
+                                { "level": 2, "labelKey": "vibration_level_medium", "strength": 12, "intervalMinutes": 5, "holdDecay": true },
+                                { "level": 3, "labelKey": "vibration_level_high", "strength": 20, "intervalMinutes": 3, "holdDecay": true }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_vibrator_anus",
+                "Tags": ["hidden", "do_not_sell", "wardrobe_only", "adult_toy", "nsfw"],
+                "value": 150,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": ["Anus"],
+                            "convertToBaseID": "body_equipment_vibrator",
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "occupiesCavity": true,
+                            "sealsLiquid": true,
+                            "pushLiquidInwardRatio": 0.5,
+                            "concealWhenSlots": [
+                                { "slot": "Lower", "minScore": 3 },
+                                { "slot": "Thigh", "minScore": 3 }
+                            ],
+                            "promptTags": ["inserted vibrator"],
+                            "equipEventID": "Equipment_FitDevice",
+                            "unequipEventID": "Equipment_RemoveDevice"
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_Vibrator",
+                        "comp_Vibrator": {
+                            "defaultLevel": 1,
+                            "pulseEventID": "Equipment_VibrationPulse",
+                            "levels": [
+                                { "level": 0, "labelKey": "vibration_level_off", "strength": 0, "intervalMinutes": 0, "holdDecay": false },
+                                { "level": 1, "labelKey": "vibration_level_low", "strength": 6, "intervalMinutes": 10, "holdDecay": false },
+                                { "level": 2, "labelKey": "vibration_level_medium", "strength": 12, "intervalMinutes": 5, "holdDecay": true },
+                                { "level": 3, "labelKey": "vibration_level_high", "strength": 20, "intervalMinutes": 3, "holdDecay": true }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_egg",
+                "Tags": ["adult_toy", "body_equipment_egg", "nsfw"],
+                "value": 90,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "requiresSlotConfig": true,
+                            "selectableEquipSlots": ["Nipples", "Clitoris", "Vagina", "Anus"],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "promptTags": ["vibrating egg"],
+                            "equipEventID": "Equipment_FitDevice",
+                            "unequipEventID": "Equipment_RemoveDevice"
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_Vibrator",
+                        "comp_Vibrator": {
+                            "defaultLevel": 0,
+                            "pulseEventID": "Equipment_VibrationPulse",
+                            "levels": [
+                                { "level": 0, "labelKey": "vibration_level_off", "strength": 0, "intervalMinutes": 0, "holdDecay": false },
+                                { "level": 1, "labelKey": "vibration_level_low", "strength": 5, "intervalMinutes": 10, "holdDecay": false },
+                                { "level": 2, "labelKey": "vibration_level_medium", "strength": 10, "intervalMinutes": 5, "holdDecay": true },
+                                { "level": 3, "labelKey": "vibration_level_high", "strength": 16, "intervalMinutes": 3, "holdDecay": true }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_strapon",
+                "Tags": ["adult_toy", "body_equipment_strapon", "nsfw"],
+                "value": 180,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": ["Lower"],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "forbidBodyTags": ["penis"],
+                            "promptTags": ["strap-on"],
+                            "equipEventID": "Equipment_FitDevice",
+                            "unequipEventID": "Equipment_RemoveDevice"
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_BodyInternal",
+                        "comp_BodyInternal": {
+                            "internalBaseID": "strapon_penis_base",
+                            "fixedSize": 13,
+                            "fixedDepth": 15
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_strapon_double",
+                "Tags": ["adult_toy", "body_equipment_strapon", "body_equipment_strapon_double", "nsfw"],
+                "value": 240,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_Equippable",
+                        "comp_Equippable": {
+                            "equipSlot": ["Lower", "Vagina"],
+                            "equipLayer": "Skin",
+                            "revealing": "SeeThrough",
+                            "forbidBodyTags": ["penis"],
+                            "requireBodyTags": ["vagina"],
+                            "occupiesCavity": true,
+                            "sealsLiquid": true,
+                            "promptTags": ["strap-on", "double-ended strap-on"],
+                            "equipEventID": "Equipment_FitDevice",
+                            "unequipEventID": "Equipment_RemoveDevice"
+                        }
+                    },
+                    {
+                        "compType": "ItemComponent_BodyInternal",
+                        "comp_BodyInternal": {
+                            "internalBaseID": "strapon_penis_base",
+                            "fixedSize": 13,
+                            "fixedDepth": 15,
+                            "stimulatesWearerOrgan": true,
+                            "wearerStimulationRatio": 1.0
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_dildo",
+                "Tags": ["adult_toy", "toy_penetrator", "body_equipment_dildo", "nsfw"],
+                "value": 120,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_BodyInternal",
+                        "comp_BodyInternal": {
+                            "internalBaseID": "dildo_penis_base",
+                            "fixedSize": 13,
+                            "fixedDepth": 15
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "body_equipment_onahole",
+                "Tags": ["adult_toy", "toy_onahole", "body_equipment_onahole", "nsfw"],
+                "value": 110,
+                "itemComps_Template": [
+                    {
+                        "compType": "ItemComponent_BodyInternal",
+                        "comp_BodyInternal": {
+                            "internalBaseID": "onahole_vagina_base",
+                            "fixedSize": 10,
+                            "fixedDepth": 14,
+                            "fixedVolume": 30
+                        }
+                    }
+                ]
             }
         ]
     },
@@ -255,7 +618,6 @@
                 "body_equipment_clit_stud": "阴蒂钉",
                 "body_equipment_bandage_nipple": "乳头贴",
                 "body_equipment_bandage_clit": "胯部贴",
-                "body_equipment_bandage_lower": "胯部贴",
                 "body_equipment_piercing_tool_tooltip": "用来给乳头或阴蒂穿环的工具，可重复使用。",
                 "body_equipment_tattoo_tool_tooltip": "用来在身上纹上或洗掉永久纹身的工具，可重复使用。",
                 "body_equipment_bandage_tooltip": "可以贴在乳头或胯部遮挡。",
@@ -265,12 +627,47 @@
                 "body_equipment_clit_stud_tooltip": "穿在阴蒂上的钉。",
                 "body_equipment_bandage_nipple_tooltip": "贴在乳头上的创可贴。",
                 "body_equipment_bandage_clit_tooltip": "贴在胯部的创可贴。",
-                "body_equipment_bandage_lower_tooltip": "贴在胯部的创可贴。",
                 "body_equipment_bandage_used": "用过的创可贴",
                 "body_equipment_bandage_used_tooltip": "已经用过的创可贴。",
                 "body_equipment_bandage_used_note": "曾作为$item$贴在$part$上。",
                 "equipment_discarded": "丢弃的饰品",
-                "equipment_discarded_tooltip": "被取下后丢弃的饰品。"
+                "equipment_discarded_tooltip": "被取下后丢弃的饰品。",
+                "body_equipment_anal_plug": "肛塞",
+                "body_equipment_anal_plug_tooltip": "塞入肛门的塞子，会堵住后穴并封住液体。",
+                "body_equipment_anal_tail": "肛塞尾巴",
+                "body_equipment_anal_tail_tooltip": "带尾巴的肛塞，即使穿着衣服也能看见露出的尾巴。",
+                "body_equipment_vibrator_small": "小型按摩棒",
+                "body_equipment_vibrator_small_tooltip": "纤细小巧的按摩棒，更容易适应紧致的部位。",
+                "body_equipment_vibrator": "按摩棒",
+                "body_equipment_vibrator_tooltip": "可插入阴道或肛门的标准尺寸按摩棒。首次装备时选择部位。",
+                "body_equipment_vibrator_large": "大型按摩棒",
+                "body_equipment_vibrator_large_tooltip": "粗大且深入的按摩棒，能带来强烈刺激并扩张紧致的部位。",
+                "body_equipment_vibrator_vagina": "按摩棒（阴道）",
+                "body_equipment_vibrator_vagina_tooltip": "预设为插入阴道的按摩棒。",
+                "body_equipment_vibrator_anus": "按摩棒（肛门）",
+                "body_equipment_vibrator_anus_tooltip": "预设为插入肛门的按摩棒。",
+                "body_equipment_egg": "跳蛋",
+                "body_equipment_egg_tooltip": "可贴在乳头、阴蒂或放入阴道、肛门的小型震动跳蛋。",
+                "ItemComponent_Vibrator_tooltip": "震动等级：$level$",
+                "vibration_level_off": "关闭",
+                "vibration_level_low": "弱",
+                "vibration_level_medium": "中",
+                "vibration_level_high": "强",
+                "bodyPart_internal_strapon": "穿戴假阳具",
+                "ItemComponent_BodyInternal_tooltip": "器具尺寸：粗度 $size$ / 长度 $depth$",
+                "ItemComponent_BodyInternal_contents": "内部液体：$list$",
+                "ItemComponent_BodyInternal_traces": "表面痕迹：$list$",
+                "body_equipment_strapon": "穿戴假阳具",
+                "body_equipment_strapon_tooltip": "固定在胯部的穿戴式假阳具，穿戴后可执行插入类性指令。",
+                "body_equipment_strapon_double": "双头穿戴假阳具",
+                "body_equipment_strapon_double_tooltip": "同时固定在胯部并插入穿戴者阴道的双头假阳具，插入对象时穿戴者也会获得快感。",
+                "bodyPart_internal_dildo": "假阳具",
+                "bodyPart_internal_vibrator": "按摩棒",
+                "bodyPart_internal_onahole": "飞机杯",
+                "body_equipment_dildo": "假阳具",
+                "body_equipment_dildo_tooltip": "手持式假阳具，可用于自慰或对他人使用。",
+                "body_equipment_onahole": "飞机杯",
+                "body_equipment_onahole_tooltip": "手持式飞机杯，可用于男性自慰或对他人使用。"
             },
             "en-us": {
                 "body_equipment_piercing_tool": "Piercing Tool",
@@ -282,7 +679,6 @@
                 "body_equipment_clit_stud": "Clitoral Stud",
                 "body_equipment_bandage_nipple": "Nipple Pasty",
                 "body_equipment_bandage_clit": "Crotch Pasty",
-                "body_equipment_bandage_lower": "Crotch Pasty",
                 "body_equipment_piercing_tool_tooltip": "A reusable tool for piercing a nipple or clitoris.",
                 "body_equipment_tattoo_tool_tooltip": "A reusable tool for inking a permanent tattoo on the body or removing one.",
                 "body_equipment_bandage_tooltip": "Can be stuck over a nipple or the crotch.",
@@ -292,12 +688,47 @@
                 "body_equipment_clit_stud_tooltip": "A stud through the clitoris.",
                 "body_equipment_bandage_nipple_tooltip": "A bandage stuck over a nipple.",
                 "body_equipment_bandage_clit_tooltip": "A bandage stuck over the crotch.",
-                "body_equipment_bandage_lower_tooltip": "A bandage stuck over the crotch.",
                 "body_equipment_bandage_used": "Used Bandage",
                 "body_equipment_bandage_used_tooltip": "A used bandage.",
                 "body_equipment_bandage_used_note": "Worn as a $item$ on $part$.",
                 "equipment_discarded": "Discarded Accessory",
-                "equipment_discarded_tooltip": "An accessory that was taken off and thrown away."
+                "equipment_discarded_tooltip": "An accessory that was taken off and thrown away.",
+                "body_equipment_anal_plug": "Anal Plug",
+                "body_equipment_anal_plug_tooltip": "A plug inserted into the anus, occupying the cavity and sealing liquids.",
+                "body_equipment_anal_tail": "Anal Tail",
+                "body_equipment_anal_tail_tooltip": "A tail plug that remains visible even under clothes.",
+                "body_equipment_vibrator_small": "Small Vibrator",
+                "body_equipment_vibrator_small_tooltip": "A slim, compact vibrator gentle enough for tight cavities.",
+                "body_equipment_vibrator": "Vibrator",
+                "body_equipment_vibrator_tooltip": "A standard-sized vibrator that can be inserted into the vagina or anus. Choose a slot when equipping.",
+                "body_equipment_vibrator_large": "Large Vibrator",
+                "body_equipment_vibrator_large_tooltip": "A thick, deep vibrator capable of intense stimulation and stretching tight cavities.",
+                "body_equipment_vibrator_vagina": "Vibrator (Vaginal)",
+                "body_equipment_vibrator_vagina_tooltip": "A vibrator preconfigured for vaginal insertion.",
+                "body_equipment_vibrator_anus": "Vibrator (Anal)",
+                "body_equipment_vibrator_anus_tooltip": "A vibrator preconfigured for anal insertion.",
+                "body_equipment_egg": "Vibrating Egg",
+                "body_equipment_egg_tooltip": "A small vibrating egg that fits a nipple, clitoris, vagina, or anus.",
+                "ItemComponent_Vibrator_tooltip": "Vibration: $level$",
+                "vibration_level_off": "Off",
+                "vibration_level_low": "Low",
+                "vibration_level_medium": "Medium",
+                "vibration_level_high": "High",
+                "bodyPart_internal_strapon": "Strap-On",
+                "ItemComponent_BodyInternal_tooltip": "Dimensions: Size $size$ / Depth $depth$",
+                "ItemComponent_BodyInternal_contents": "Contents: $list$",
+                "ItemComponent_BodyInternal_traces": "Surface: $list$",
+                "body_equipment_strapon": "Strap-On",
+                "body_equipment_strapon_tooltip": "A wearable strap-on dildo fitted over the groin, usable for penetration acts.",
+                "body_equipment_strapon_double": "Double-Ended Strap-On",
+                "body_equipment_strapon_double_tooltip": "A double-ended strap-on fitted over the groin and inserted into the wearer's vagina; stimulates the wearer during penetration.",
+                "bodyPart_internal_dildo": "Dildo",
+                "bodyPart_internal_vibrator": "Vibrator",
+                "bodyPart_internal_onahole": "Onahole",
+                "body_equipment_dildo": "Dildo",
+                "body_equipment_dildo_tooltip": "A handheld dildo for solo masturbation or use on a partner.",
+                "body_equipment_onahole": "Onahole",
+                "body_equipment_onahole_tooltip": "A handheld onahole sleeve for solo masturbation or use on a partner."
             }
         }
     }

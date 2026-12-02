@@ -96,6 +96,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
             campaignManager.Observer_UpdateCurrentTargetAnchor += OnAnchorChange;
             campaignManager.Observer_CurrentTargetClick += OnPointerClick;
             campaignManager.Observer_Peek += OnPeek;
+            if (!isBannerBox) campaignManager.CurrentTarget_Box = this;
         }
         if (isCurrentTargetEXBox)
         {
@@ -158,6 +159,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
             currentHandler = null;
             currentPortrait = "";
             spriteClickVariant = 0;
+            spriteClickValues = null;
         }
         CheckCharaChange(id);
     }
@@ -170,6 +172,8 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     //int chara_refID = -1;
     PortraitManager portrait = null;
+    /// <summary>Portrait manager this box draws (the target, or a peeked character).</summary>
+    public PortraitManager Portrait { get { return portrait; } }
    // Canvas canvas = null;
     public bool InitializeWithArgument(int refID)
     {
@@ -510,7 +514,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
 
     private void CheckCharaChange(PortraitManager newPortrait, I_hasPortrait handler = null)
     {
-        if (portrait != newPortrait || handler != null) spriteClickVariant = 0;
+        if (portrait != newPortrait || handler != null) { spriteClickVariant = 0; spriteClickValues = null; }
         portrait = newPortrait;
         if (portrait != null)
         {
@@ -577,6 +581,10 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     public string currentPortrait = "";
     /// <summary>Transient click variant for CharaPortrait_ImageSprite. Zero is the default portrait.</summary>
     [System.NonSerialized] public int spriteClickVariant;
+    /// <summary>Tree ImageSprite configs: debug panel choices, axis name -> value; null / missing axis = decided by the config defaults.</summary>
+    [System.NonSerialized] public Dictionary<string, string> spriteClickValues;
+    /// <summary>Tree ImageSprite configs: the last draw's chosen value per axis and supported combinations.</summary>
+    [System.NonSerialized] public ImageSpriteDrawState spriteDrawState;
 
 
     void OnDestroy()
@@ -593,6 +601,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
             campaignManager.Observer_UpdateCurrentTargetAnchor -= OnAnchorChange;
             campaignManager.Observer_UpdateCurrentTargetAnchor -= OnAnchorChange;
             if (ReferenceEquals(campaignManager.CurrentTargetEX_Box, this)) campaignManager.CurrentTargetEX_Box = null;
+            if (ReferenceEquals(campaignManager.CurrentTarget_Box, this)) campaignManager.CurrentTarget_Box = null;
             campaignManager = null;
         }
     }

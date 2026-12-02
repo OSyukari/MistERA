@@ -123,7 +123,7 @@
 
         {
             "id":"clothing_skin_nipple_piercing",
-            "Tags":["sprite_nipple_piercing"],
+            "Tags":["sprite_nipple_piercing","piercing","clothing_piercing"],
             "promptTags":["nipple piercing","piercing"],
             "itemComps_Template":[
                 {

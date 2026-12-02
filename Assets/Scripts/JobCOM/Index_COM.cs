@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
@@ -35,7 +35,7 @@ public class Index_COM : I_IndexHasID, I_SerializationCallbackReceiver, I_NeedLa
                 continue;
             }
 
-            else if (list[i].comTags.Contains("sex") && !(list[i] is COM_Sex))
+            else if (list[i].comTags.Contains("sex") && !(list[i] is COM_Sex) && !(list[i] is COM_ItemFolder))
             {
                 var serializedParent = JsonConvert.SerializeObject(list[i], UtilityEX.SerializerSettings);
                 list[i] = JsonConvert.DeserializeObject<COM_Sex>(serializedParent, UtilityEX.SerializerSettings);
@@ -86,14 +86,7 @@ public class Index_COM : I_IndexHasID, I_SerializationCallbackReceiver, I_NeedLa
             if (!string.IsNullOrEmpty(com.itemFolder)) members.Add(com);
         if (members.Count == 0) return;
 
-        var template = GetByID(ItemFolderTemplateID) as COM_ItemFolder;
-        if (template == null)
-        {
-            Debug.LogError($"Index_COM: item folder template [{ItemFolderTemplateID}] missing, {members.Count} commands stay without folder");
-            return;
-        }
-        var serializedTemplate = JsonConvert.SerializeObject(template, UtilityEX.SerializerSettings);
-
+        var templateCache = new Dictionary<string, string>();
         for (int i = 0; i < members.Count; i++)
         {
             var com = members[i];
@@ -105,7 +98,19 @@ public class Index_COM : I_IndexHasID, I_SerializationCallbackReceiver, I_NeedLa
                 com.hidden = true;
                 continue;
             }
-            var folderID = ItemFolderTemplateID + "_" + item.ID;
+            string templateID = string.IsNullOrEmpty(com.itemFolderTemplate) ? ItemFolderTemplateID : com.itemFolderTemplate;
+            if (!templateCache.TryGetValue(templateID, out var serializedTemplate))
+            {
+                var template = GetByID(templateID) as COM_ItemFolder;
+                if (template == null)
+                {
+                    Debug.LogError($"Index_COM: item folder template [{templateID}] missing for [{com.ID}]");
+                    continue;
+                }
+                serializedTemplate = JsonConvert.SerializeObject(template, UtilityEX.SerializerSettings);
+                templateCache[templateID] = serializedTemplate;
+            }
+            var folderID = templateID + "_" + item.ID;
             var folder = GetByID(folderID);
             if (folder == null)
             {
@@ -390,6 +395,11 @@ public class Index_COM : I_IndexHasID, I_SerializationCallbackReceiver, I_NeedLa
             }
             else
             {
+                if (!i.comTags.Contains("unsafe")
+                    && (i.comTags.Contains("service") || i.comTags.Contains("sex") || (i.comTags.Contains("touch") && !i.comTags.Contains("safe"))))
+                {
+                    i.comTags.Add("unsafe");
+                }
                 generatedCOMs.Add(i.ID);
                 i.OnAfterDeserialize();
                 list_generated.Add(i);

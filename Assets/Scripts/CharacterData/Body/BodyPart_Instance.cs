@@ -233,19 +233,25 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
     [JsonIgnore] public string DisplayName { get { return Base.DisplayName; } }
     [JsonIgnore] public string Tooltip { get { return String.Format(Base.Tooltip, OwnerRace); } }
 
-    public bool hasTag(string tag)
-    {
-        bool hastag = Base.tags.Contains(tag);
-        foreach (BodyInternal_Instance i in internals)
-        {
-            hastag = hastag || i.hasTag(tag);
-        }
+    public bool hasTag(string tag) => hasTag(tag, false);
 
-        return hastag;
+    public bool hasTag(string tag, bool includeArtificial)
+    {
+        if (Base.tags.Contains(tag)) return true;
+        for (int i = 0; i < internals.Count; i++)
+            if (internals[i].hasTag(tag)) return true;
+        if (includeArtificial && artificialInternals != null)
+        {
+            for (int i = 0; i < artificialInternals.Count; i++)
+                if (artificialInternals[i].hasTag(tag)) return true;
+        }
+        return false;
     }
     [JsonIgnore] public int sortOrder { get { return Base.sortOrder; } }
 
     public List<BodyInternal_Instance> internals = new List<BodyInternal_Instance>();
+    /// <summary>Runtime-only artificial organs provided by items worn on this part (strap-on, dildo, onahole). Never serialized here.</summary>
+    [JsonIgnore] public List<BodyInternal_Instance> artificialInternals = new List<BodyInternal_Instance>();
 
     [JsonIgnore] public List<BodyPartEquipSlot> availableSlots { get { return Base.AvailableSlots; } }
     [JsonIgnore] public List<BodyEquipLayer> equipLayers { get { return Base.equipLayers; } }
@@ -257,7 +263,17 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
     }
     public BodyInternal_Instance GetRandInternalWithTagsLoose(List<string> tags)
     {
-        return Utility.GetRandomElement(internals.FindAll(x => Utility.ListContainsLoose(x.Base.tags, tags)));
+        var matches = internals.FindAll(x => Utility.ListContainsLoose(x.Base.tags, tags));
+        if (artificialInternals != null && artificialInternals.Count > 0)
+        {
+            for (int i = 0; i < artificialInternals.Count; i++)
+            {
+                var art = artificialInternals[i];
+                if (art?.Base != null && Utility.ListContainsLoose(art.Base.tags, tags))
+                    matches.Add(art);
+            }
+        }
+        return Utility.GetRandomElement(matches);
     }
 
     List<int> _equippedRefIDs = null;
@@ -747,6 +763,14 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
         foreach (BodyInternal_Instance i in internals)
         {
             if (i.hasTag(tag)) score = Math.Max(score, i.GetRevealingScore(layer));
+        }
+        if (artificialInternals != null)
+        {
+            for (int a = 0; a < artificialInternals.Count; a++)
+            {
+                var art = artificialInternals[a];
+                if (art != null && art.hasTag(tag)) score = Math.Max(score, art.GetRevealingScore(layer));
+            }
         }
         return score;
     }

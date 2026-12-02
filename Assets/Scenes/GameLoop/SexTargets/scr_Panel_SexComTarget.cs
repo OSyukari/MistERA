@@ -8,7 +8,7 @@ using System;
 
 public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
-    public enum SubPanel { None, SexCom, Equipment, History, Internals, Schedule }
+    public enum SubPanel { None, SexCom, Equipment, History, Internals, Schedule, SpriteStates }
     public enum InternalsTab { Internals, Wombs }
 
     private const int ID_ToggleSexCom = -3;
@@ -19,6 +19,7 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
     private const int ID_TabWombs = -8;
     private const int ID_Hide = -9;
     private const int ID_ToggleSchedule = -10;
+    private const int ID_ToggleSpriteStates = -11;     // debug mode only: tree ImageSprite state axes of the target portrait
 
     public RectTransform child;     // SexCom content root
     private Image image_bg;
@@ -41,6 +42,12 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
     public scr_memoryBox prefab_MemoryEntry;
     public scr_Panel_BodyDetail prefab_PanelInternal;
     public scr_panel_wombdata prefab_PanelWomb;
+
+    // debug sprite state panel: one row per state axis of the target's tree ImageSprite portrait
+    public RectTransform panel_SpriteStates, content_SpriteStates;
+    public scr_box_SpriteState prefab_SpriteState;
+    private PortraitManager.CharaPortrait_ImageSprite builtStatesFor = null;
+    private readonly List<scr_box_SpriteState> spriteStateRows = new List<scr_box_SpriteState>();
 
     private bool hovered = false;
     private bool forceShown = false;    // post-update reminder, sex only
@@ -221,6 +228,9 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
             && !(scr_UpdateHandler.current != null && scr_UpdateHandler.current.Updating);
         bool inSex = sexJob != null;
         if (!inSex && activePanel == SubPanel.SexCom) activePanel = SubPanel.None;
+        bool debug = scr_System_CampaignManager.current.DebugMode;
+        var stateHandler = debug ? SpriteStateHandler(SpriteStateBox()) : null;
+        if (stateHandler == null && activePanel == SubPanel.SpriteStates) activePanel = SubPanel.None;
         if (activePanel == SubPanel.None) lastCenteredPanel = SubPanel.None;
 
         bool barVisible = roomView && (hovered || (inSex && forceShown));
@@ -232,12 +242,15 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         SetActive(panel_History, contentVisible && activePanel == SubPanel.History);
         SetActive(panel_Internals, contentVisible && activePanel == SubPanel.Internals);
         SetActive(panel_Schedules, contentVisible && activePanel == SubPanel.Schedule);
+        SetActive(panel_SpriteStates, contentVisible && activePanel == SubPanel.SpriteStates);
         SetActive(content_Internals, internalsTab == InternalsTab.Internals);
         SetActive(content_Wombs, internalsTab == InternalsTab.Wombs);
+        if (buttonsByID != null && buttonsByID.TryGetValue(ID_ToggleSpriteStates, out var stateToggle)) SetActive(stateToggle.SelfRect, debug);
 
         if (contentVisible)
         {
             if (activePanel == SubPanel.SexCom) SyncSexRows();
+            else if (activePanel == SubPanel.SpriteStates) RebuildSpriteStatesIfStale(stateHandler);
             else if (activePanel != SubPanel.None) RebuildIfStale(activePanel);
         }
 
@@ -261,6 +274,72 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
     {
         userHidden = !userHidden;
         ApplyVisibility();
+    }
+
+    private static scr_CharPortraitBox SpriteStateBox()
+    {
+        return scr_System_CampaignManager.current.CurrentTarget_Box;
+    }
+
+    /// <summary>The tree ImageSprite handler the box drew last; null = no state axes to show.</summary>
+    private static PortraitManager.CharaPortrait_ImageSprite SpriteStateHandler(scr_CharPortraitBox box)
+    {
+        var handler = box != null ? box.currentHandler as PortraitManager.CharaPortrait_ImageSprite : null;
+        return handler != null && handler.StateAxisCount > 0 ? handler : null;
+    }
+
+    /// <summary>One row per state axis; rebuilt when the box draws with another handler.</summary>
+    private void RebuildSpriteStatesIfStale(PortraitManager.CharaPortrait_ImageSprite handler)
+    {
+        if (handler == builtStatesFor) return;
+        ClearSpriteStateRows();
+        builtStatesFor = handler;
+        if (handler == null || prefab_SpriteState == null || content_SpriteStates == null) return;
+
+        int count = handler.StateAxisCount;
+        for (int a = 0; a < count; a++)
+        {
+            var row = Instantiate(prefab_SpriteState);
+            row.transform.SetParent(content_SpriteStates, false);
+            row.axis = a;
+            AddSpriteStateButton(row.prevButton, row, -1);
+            AddSpriteStateButton(row.nextButton, row, 1);
+            spriteStateRows.Add(row);
+        }
+    }
+
+    private void AddSpriteStateButton(scr_SelectableText button, scr_box_SpriteState row, int dir)
+    {
+        if (button == null) return;
+        button.Initialize(this, new ButtonValidator_SpriteStateStep(this, row, dir));
+        button.optionID = AssertUniqueHash(-button.GetInstanceID());
+        buttonsByID.Add(button.optionID, button);
+        validatorsByID.Add(button.optionID, button.Validator);
+        button.Validate();
+    }
+
+    private void ClearSpriteStateRows()
+    {
+        for (int i = 0; i < spriteStateRows.Count; i++)
+        {
+            var row = spriteStateRows[i];
+            if (row == null) continue;
+            RemoveSpriteStateButton(row.prevButton);
+            RemoveSpriteStateButton(row.nextButton);
+            Destroy(row.gameObject);
+        }
+        spriteStateRows.Clear();
+    }
+
+    private void RemoveSpriteStateButton(scr_SelectableText button)
+    {
+        if (button == null) return;
+        if (validatorsByID.TryGetValue(button.optionID, out var validator))
+        {
+            validator.Destroy();
+            validatorsByID.Remove(button.optionID);
+        }
+        buttonsByID.Remove(button.optionID);
     }
 
 
@@ -670,6 +749,9 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
                 case ID_Hide:
                     button.Initialize(this, new ButtonValidator_HidePanel(this, button));
                     break;
+                case ID_ToggleSpriteStates:
+                    button.Initialize(this, new ButtonValidator_TogglePanel(this, SubPanel.SpriteStates, button));
+                    break;
                 default:
                     button.Initialize(this, button_alwaysValid);
                     break;
@@ -871,6 +953,11 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
                 state = ButtonValidator_States.Invalid;
                 return false;
             }
+            if (panel == SubPanel.SpriteStates && SpriteStateHandler(SpriteStateBox()) == null)
+            {
+                state = ButtonValidator_States.Invalid;
+                return false;
+            }
             state = ButtonValidator_States.Valid;
             return true;
         }
@@ -878,6 +965,49 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         public void OnClickButton()
         {
             parent.TogglePanel(panel);
+        }
+    }
+
+    /// <summary>Debug sprite state row button: previous (dir -1) / next (dir 1) value of the row's axis; refreshes the row text.</summary>
+    public class ButtonValidator_SpriteStateStep : ButtonValidator, I_ButtonClickable
+    {
+        scr_box_SpriteState row;
+        int dir;
+
+        public ButtonValidator_SpriteStateStep(scr_Menu parent, scr_box_SpriteState row, int dir) : base(parent)
+        {
+            this.row = row;
+            this.dir = dir;
+        }
+
+        public override bool IsButtonValid()
+        {
+            var box = SpriteStateBox();
+            var handler = SpriteStateHandler(box);
+            bool known = row != null && handler != null && row.axis < handler.StateAxisCount;
+            if (row != null && row.valueText != null)
+                row.valueText.text = known ? handler.StateAxisName(row.axis) + ": " + handler.StateAxisValue(box, row.axis) : "";
+            if (known && handler.StepStateAxis(box, row.axis, dir, false))
+            {
+                state = ButtonValidator_States.Valid;
+                return true;
+            }
+            state = ButtonValidator_States.Invalid;
+            return false;
+        }
+
+        public void OnClickButton()
+        {
+            var box = SpriteStateBox();
+            var handler = SpriteStateHandler(box);
+            if (row == null || handler == null || box.Portrait == null) return;
+            if (handler.StepStateAxis(box, row.axis, dir, true)) box.Portrait.RedrawTreeState(box);
+        }
+
+        public override void Destroy()
+        {
+            row = null;
+            base.Destroy();
         }
     }
 

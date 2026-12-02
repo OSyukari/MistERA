@@ -616,7 +616,11 @@ public class Job : IDisposable, I_Disposable
         foreach (var com in coms)
         {
             bool factionReqOk = !com.hasFactionReq || com.requirements.requireFaction.Validate(FactionOwner, out var r);
-            bool inventoryReqOk = com.requirements.requireInventory == null || parentAP == null || com.requirements.requireInventory.Validate(this, parentAP.doer, parentAP.receiver, parentAP.Master, out var rInv);
+            bool inventoryReqOk = com is COM_SexToy toyCOM
+                ? toyCOM.FindUnequippedToy(this, parentAP?.doer, parentAP?.receiver, parentAP?.Master) != null
+                : com is COM_LubeToy lubeCOM
+                    ? lubeCOM.HasRequiredItems(this, parentAP?.doer, parentAP?.receiver, parentAP?.Master)
+                    : (com.requirements.requireInventory == null || parentAP == null || com.requirements.requireInventory.Validate(this, parentAP.doer, parentAP.receiver, parentAP.Master, out var rInv));
             if (factionReqOk && inventoryReqOk) return true;
         }
         return false;

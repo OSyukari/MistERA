@@ -16,6 +16,34 @@
                 }
             },
             {
+                "$type": "COM_ItemFolder, Assembly-CSharp",
+                "ID": "com_equipItem",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_equipItem_displayName",
+                "hidden": true,
+                "comTags": ["interaction", "ingestItem", "allowedDuringSex"],
+                "requirements": {
+                    "requirement": {
+                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                    }
+                }
+            },
+            {
+                "$type": "COM_ItemFolder, Assembly-CSharp",
+                "ID": "com_sexUseItem",
+                "ActionPackageClass": "ActionPackage_Sex",
+                "displayName": "com_useItem_displayName",
+                "hidden": true,
+                "HideWhenInvalid": true,
+                "categoryTags": ["com_category_service"],
+                "comTags": ["sex", "toy", "allowedDuringSex"],
+                "requirements": {
+                    "requirement": {
+                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                    }
+                }
+            },
+            {
                 "ID": "com_furniture_ingestStomach_self",
                 "kojoParticipants": "SoloOnly",
                 "ActionPackageClass": "ActionPackage_Interaction",
@@ -103,6 +131,7 @@
         "Entries": {
             "zh-cn": {
                 "com_useItem_displayName": "使用$name$",
+                "com_equipItem_displayName": "装备$name$",
                 "com_furniture_ingestStomach_self": "服用",
                 "com_furniture_ingestStomach_onTarget": "喂对方服用",
                 "com_furniture_ingestStomach_begin_ordered_1": "$doer.firstname$依言把$name$送到自己嘴边",

@@ -84,6 +84,7 @@ public class Item_Instance : IDisposable, I_Disposable, I_CombatItem
         if (this.Count == 0 || item.Count == 0) return false;
         if (this.nameOverwrite != item.nameOverwrite) return false;
         if (this.extraTooltip != item.extraTooltip) return false;
+        if (this.boundEquipSlot != item.boundEquipSlot) return false;
 
         foreach(var comp in this.compInstances)
         {
@@ -107,6 +108,7 @@ public class Item_Instance : IDisposable, I_Disposable, I_CombatItem
         if (this.BaseID != item.BaseID) return false;
         if (this.nameOverwrite != item.nameOverwrite) return false;
         if (this.extraTooltip != item.extraTooltip) return false;
+        if (this.boundEquipSlot != item.boundEquipSlot) return false;
 
         foreach (var comp in this.compInstances)
         {
@@ -271,6 +273,50 @@ public class Item_Instance : IDisposable, I_Disposable, I_CombatItem
     [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string extraTooltip = "";
+    /// <summary>
+    /// Chosen equip slot for a multi-part configurable device (vibrator, egg). Omitted from saves when None (0 bytes
+    /// for ordinary clothes).
+    /// </summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [DefaultValue(BodyPartEquipSlot.None)]
+    public BodyPartEquipSlot boundEquipSlot = BodyPartEquipSlot.None;
+
+    public void SetBoundEquipSlot(BodyPartEquipSlot slot)
+    {
+        if (boundEquipSlot == slot) return;
+        boundEquipSlot = slot;
+        _equippable?.InvalidateBoundSlotCache();
+    }
+
+    /// <summary>
+    /// Silently replaces a preconfigured variant's base definition (e.g. body_equipment_vibrator_vagina) with its
+    /// configurable base (body_equipment_vibrator) while keeping its RefID and bound slot. Virtual wardrobe pieces
+    /// (RefID &lt; 0) are left untouched.
+    /// </summary>
+    public bool ConvertToConfigurable(string newBaseID, BodyPartEquipSlot slot)
+    {
+        if (referenceID < 0 || string.IsNullOrEmpty(newBaseID) || parentID == newBaseID) return false;
+        if (scr_System_Serializer.current.GetByNameOrID_Item_Base(newBaseID) == null) return false;
+        parentID = newBaseID;
+        _base = null;
+        parent = null;
+        _equippable = null;
+        _ingestible = null;
+        _contents = null;
+        _defense = null;
+        _weapon = null;
+        _records = null;
+        _knowledge = null;
+        _vibrator = null;
+        compInstances_nonSerialized.Clear();
+        for (int i = 0; i < compInstances.Count; i++)
+        {
+            if (compInstances[i] is ItemComponent_Vibrator vib) vib.RebindBase(newBaseID);
+        }
+        if (slot != BodyPartEquipSlot.None) boundEquipSlot = slot;
+        OnAfterDeserialize();
+        return true;
+    }
     [JsonProperty] protected List<ItemComponent_Base> compInstances = new List<ItemComponent_Base>();
     protected List<ItemComponent_Base> compInstances_nonSerialized = new List<ItemComponent_Base>();
     [JsonIgnore] public List<ItemComponent_Base> Comps { get
@@ -346,8 +392,37 @@ public class Item_Instance : IDisposable, I_Disposable, I_CombatItem
             if (_equippable == null)
             {
                 _equippable = GetComp("ItemComponent_Equippable") as ItemComponent_Equippable;
+                _equippable?.SetOwnerInstance(this);
             }
             return _equippable;
+        }
+    }
+
+    ItemComponent_Vibrator _vibrator = null;
+    [JsonIgnore]
+    public ItemComponent_Vibrator Comp_Vibrator
+    {
+        get
+        {
+            if (_vibrator == null)
+            {
+                _vibrator = GetComp("ItemComponent_Vibrator") as ItemComponent_Vibrator;
+            }
+            return _vibrator;
+        }
+    }
+
+    ItemComponent_BodyInternal _bodyInternal = null;
+    [JsonIgnore]
+    public ItemComponent_BodyInternal Comp_BodyInternal
+    {
+        get
+        {
+            if (_bodyInternal == null)
+            {
+                _bodyInternal = GetComp("ItemComponent_BodyInternal") as ItemComponent_BodyInternal;
+            }
+            return _bodyInternal;
         }
     }
 

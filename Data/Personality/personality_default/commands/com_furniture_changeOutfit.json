@@ -26,7 +26,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_changeOutfit_Tryjoin_Fallback_1",
-                                "com_furniture_changeOutfit_Tryjoin_Fallback_2"
+                                "com_furniture_changeOutfit_Tryjoin_Fallback_2",
+                                "com_furniture_changeOutfit_Tryjoin_Fallback_3"
                             ]
                         }
                     ]
@@ -83,7 +84,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_changeOutfit_13"
+                                "com_furniture_changeOutfit_13",
+                                "com_furniture_changeOutfit_14",
+                                "com_furniture_changeOutfit_15"
                             ],
                             "variants": [
                                 {
@@ -179,7 +182,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_changeOutfit_Begin_8"
+                                "com_furniture_changeOutfit_Begin_8",
+                                "com_furniture_changeOutfit_Begin_9",
+                                "com_furniture_changeOutfit_Begin_10"
                             ]
                         }
                     ]
@@ -271,7 +276,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_furniture_changeOutfit_Refuse_7"
+                                "com_furniture_changeOutfit_Refuse_7",
+                                "com_furniture_changeOutfit_Refuse_9",
+                                "com_furniture_changeOutfit_Refuse_10"
                             ]
                         },
                         {
@@ -340,7 +347,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_changeOutfit_Join_Refused_Fallback_1",
-                                "com_furniture_changeOutfit_Join_Refused_Fallback_2"
+                                "com_furniture_changeOutfit_Join_Refused_Fallback_2",
+                                "com_furniture_changeOutfit_Join_Refused_Fallback_3"
                             ]
                         }
                     ]
@@ -368,7 +376,9 @@
                                 }
                             ],
                             "responses": [
-                                "com_furniture_changeOutfit_Ongoing_Fallback_1"
+                                "com_furniture_changeOutfit_Ongoing_Fallback_1",
+                                "com_furniture_changeOutfit_Ongoing_Fallback_4",
+                                "com_furniture_changeOutfit_Ongoing_Fallback_5"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -391,7 +401,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_changeOutfit_Ongoing_8"
+                                "com_furniture_changeOutfit_Ongoing_8",
+                                "com_furniture_changeOutfit_Ongoing_9",
+                                "com_furniture_changeOutfit_Ongoing_10"
                             ],
                             "variants": [
                                 {
@@ -435,7 +447,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_furniture_changeOutfit_Joined_Fallback_1",
-                                "com_furniture_changeOutfit_Joined_Fallback_2"
+                                "com_furniture_changeOutfit_Joined_Fallback_2",
+                                "com_furniture_changeOutfit_Joined_Fallback_3"
                             ]
                         }
                     ]
@@ -513,7 +526,7 @@
                 "com_furniture_changeOutfit_Refuse_5": "\"换来换去麻烦得很，今天就这样吧。\" $self$站在原地没动弹。",
                 "com_furniture_changeOutfit_Refuse_6": "$self$干脆地回绝了：\"那套我不想穿，你自己看着办。\"",
                 "com_furniture_changeOutfit_Refuse_Fallback_1": "$self$点了点头，没有多说什么。",
-                "com_furniture_changeOutfit_Ongoing_Fallback_1": "$self$点了点头，没有多说什么。",
+                "com_furniture_changeOutfit_Ongoing_Fallback_1": "$self$点了点头，没有多说什么，识趣地往旁边转了半个身。",
                 "com_furniture_changeOutfit_Joined_Fallback_1": "\"多谢，我很快就好。\" $self$站到一旁抖开衣物换了起来。",
                 "com_furniture_changeOutfit_Joined_Fallback_2": "$self$点点头，找了处空位开始整理自己的替换衣物。",
                 "com_furniture_changeOutfit_Refuse_Fallback_2": "$self$按住衣角摇了摇头：\"我现在不想换衣服，就这样吧。\"",
@@ -528,13 +541,26 @@
                 "com_furniture_changeOutfit_Begin_Fallback_2": "$self$拿过替换的衣物抖了抖，准备开始更衣。",
                 "com_furniture_changeOutfit_Join_Refused_Fallback_1": "\"行，那我等会儿再来。\" $self$抱着衣服退开几步。",
                 "com_furniture_changeOutfit_Join_Refused_Fallback_2": "$self$点了点头，没再多说，拿着衣物转身走开。",
-                "com_furniture_changeOutfit_13": "(unimplemented)",
+                "com_furniture_changeOutfit_13": "“好了，换上这身利索多了。”$self$拉平衣摆转过身来。",
                 "com_furniture_changeOutfit_Begin_7": "(unimplemented)",
-                "com_furniture_changeOutfit_Begin_8": "(unimplemented)",
+                "com_furniture_changeOutfit_Begin_8": "“我换身衣服，$target$先稍微回避一下，或者转过去。”",
                 "com_furniture_changeOutfit_Ongoing_7": "(unimplemented)",
-                "com_furniture_changeOutfit_Ongoing_8": "(unimplemented)",
-                "com_furniture_changeOutfit_Refuse_7": "(unimplemented)",
-                "com_furniture_changeOutfit_Refuse_8": "(unimplemented)"
+                "com_furniture_changeOutfit_Ongoing_8": "$self$背过身拉着衣领，偏头瞄了眼旁边的$target$：“看什么呢，马上换好了。”",
+                "com_furniture_changeOutfit_Refuse_7": "“行吧，那我另找个没人的地方换去。”",
+                "com_furniture_changeOutfit_Refuse_8": "(unimplemented)",
+                "com_furniture_changeOutfit_14": "$self$低头检查了一下扣子，朝$target$扬了扬下巴：“行了，走吧。”",
+                "com_furniture_changeOutfit_15": "“久等了，这身还挺合身的。”",
+                "com_furniture_changeOutfit_Tryjoin_Fallback_3": "\"这间屋子够宽敞，介意我也在这儿换一下吗？\"",
+                "com_furniture_changeOutfit_Ongoing_Fallback_4": "“不急，你慢慢换，我看着门口。”$self$站在一旁随口应道。",
+                "com_furniture_changeOutfit_Ongoing_Fallback_5": "$self$低头摆弄着袖口没往那边看：“换好了叫我一声。”",
+                "com_furniture_changeOutfit_Refuse_9": "$self$把衣服抱回怀里，朝$target$摆了摆手：“不借就算了。”",
+                "com_furniture_changeOutfit_Refuse_10": "“没事，换身衣服而已，我去隔壁。”",
+                "com_furniture_changeOutfit_Join_Refused_Fallback_3": "\"没事，你先换完吧，我不急。\"",
+                "com_furniture_changeOutfit_Joined_Fallback_3": "\"那我站这边角上，各自换各自的。\" $self$顺手把外套挂好。",
+                "com_furniture_changeOutfit_Ongoing_9": "“这件的系带有点绕，等我一下。”$self$低头忙着扣紧衣襟。",
+                "com_furniture_changeOutfit_Ongoing_10": "$self$把换下的衣服叠到一边，动作利落地套上新衣。",
+                "com_furniture_changeOutfit_Begin_9": "$self$拎起准备好的衣物抖了抖：“这身穿着不太方便，换一套。”",
+                "com_furniture_changeOutfit_Begin_10": "“等我几分钟，我换完这身就出来。”"
             }
         }
     }

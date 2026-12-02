@@ -19,6 +19,11 @@ public enum Ranking
 public class BodyInternal_Instance : I_TraceHolder
 {
     public BodyInternal_Womb womb = null;
+    /// <summary>RefID of the Item_Instance owning this artificial organ (-1 for biological organs). Omitted from saves when -1.</summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [System.ComponentModel.DefaultValue(-1)]
+    public int sourceItemRef = -1;
+    [JsonIgnore] public bool IsArtificial => sourceItemRef >= 0 || (Base?.isArtificial ?? false);
 
     //---- traces (Docs/Body/Plan_BodyTraces.md) ----
     [JsonProperty] List<TraceInstance> traces = null;
@@ -475,6 +480,7 @@ public class BodyInternal_Instance : I_TraceHolder
         if (self < MinFlowAmount) return;
         var def = Base;
         var outOrgan = def.overflowShare > 0 || def.backflowShare > 0 ? FlowTarget(def.tag_directionOut) : null;
+        if (outOrgan != null && outOrgan.IsLiquidSealed) outOrgan = null;
 
         if (outOrgan != null && def.overflowShare > 0)
         {
@@ -489,7 +495,7 @@ public class BodyInternal_Instance : I_TraceHolder
         if (def.seepTargetRatio > 0 && def.seepMaxStep > 0)
         {
             var inOrgan = FlowTarget(def.tag_directionIn);
-            if (inOrgan != null)
+            if (inOrgan != null && !inOrgan.IsLiquidSealed)
             {
                 float missing = self * def.seepTargetRatio - inOrgan.FlowableCum;
                 if (missing > 0) MoveCumTo(inOrgan, Math.Min(missing, self * def.seepMaxStep));
@@ -672,15 +678,32 @@ public class BodyInternal_Instance : I_TraceHolder
 
                 foreach(var i in lastInteactedRefs)
                 {
-                    lastinteractedRefs_cache.Add( scr_System_CampaignManager.current.FindInstanceByID(i.Item1).Body.GetRandomInternalWithBaseID(i.Item2));
+                    if (i.Item1 == -1 && i.Item2 != null && i.Item2.StartsWith("item:") && int.TryParse(i.Item2.Substring(5), out int itemRef))
+                    {
+                        var art = scr_System_CampaignManager.current.FindItemInstanceByID(itemRef)?.Comp_BodyInternal?.GetOrCreateInternal(itemRef);
+                        if (art != null) lastinteractedRefs_cache.Add(art);
+                        continue;
+                    }
+                    var found = scr_System_CampaignManager.current.FindInstanceByID(i.Item1)?.Body?.GetRandomInternalWithBaseID(i.Item2);
+                    if (found != null) lastinteractedRefs_cache.Add(found);
                 }
             }
             return lastinteractedRefs_cache;
         } }
     public void LogLastInteractedRef(BodyInternal_Instance instance)
     {
-        if (instance == null || instance.Owner == null) return;
+        if (instance == null) return;
         if (lastInteactedRefs == null) lastInteactedRefs = new List<Tuple<int, string>>();
+
+        if (instance.IsArtificial && instance.sourceItemRef >= 0)
+        {
+            string key = "item:" + instance.sourceItemRef;
+            if (lastInteactedRefs.Find(x => x.Item1 == -1 && x.Item2 == key) == null)
+                lastInteactedRefs.Add(new Tuple<int, string>(-1, key));
+            lastinteractedRefs_cache = null;
+            return;
+        }
+        if (instance.Owner == null) return;
 
         if (lastInteactedRefs.Find(x=>x.Item1 == instance.Owner.RefID && x.Item2 == instance.baseID) == null) lastInteactedRefs.Add(new Tuple<int, string>(instance.Owner.RefID, instance.baseID));
         lastinteractedRefs_cache = null;
@@ -751,11 +774,13 @@ public class BodyInternal_Instance : I_TraceHolder
         {
             orifice_depth = (float)Owner.Body.Height * Base.depthRatio;
         }
+        else if (Base.fixedDepth > 0f) orifice_depth = Base.fixedDepth;
 
         if (Base.sizeRatio != 0)
         {
             orifice_size = Mathf.Sqrt((float)(Owner.Body.Height * Owner.Body.Weight)) * Base.sizeRatio;// Base.sizeRatio == 0 ? 0 : Utility.RandVariation(Owner.Body.Height, 0.1f) * Base.sizeRatio;
         }
+        else if (Base.fixedSize > 0f) orifice_size = Base.fixedSize;
 
         if (Base.volumeRatio != 0)
         {
@@ -774,6 +799,55 @@ public class BodyInternal_Instance : I_TraceHolder
         }
 
         return true;
+    }
+
+    /// <summary>Initializes an item-backed artificial organ without requiring a biological owner yet.</summary>
+    public bool InitializeArtificial(string internalBaseID, int itemRefID, float sizeOverride = 0f, float depthOverride = 0f, float volumeOverride = 0f)
+    {
+        this.baseID = internalBaseID ?? "";
+        this.sourceItemRef = itemRefID;
+        basePointer = scr_System_Serializer.current?.GetByNameOrID_BodyInternal_Base(this.baseID);
+        if (Base == null) return false;
+
+        orifice_depth = depthOverride > 0f ? depthOverride : Base.fixedDepth;
+        orifice_size = sizeOverride > 0f ? sizeOverride : Base.fixedSize;
+        volume_capacity = volumeOverride > 0f ? volumeOverride : Base.fixedVolume;
+
+        contentsIndex.Clear();
+        foreach (BodyEquipLayer i in equipLayers)
+            foreach (BodyPartEquipSlot j in availableSlots)
+                contentsIndex.Add(i.ToString() + "||" + j.ToString(), -1);
+        return true;
+    }
+
+    /// <summary>Attaches this item-backed artificial organ to a host body part while the item is worn.</summary>
+    public void AttachToPart(BodyPart_Instance hostPart, int itemRefID)
+    {
+        sourceItemRef = itemRefID;
+        Parent = hostPart;
+        owner = hostPart?.Owner;
+        ownerRefID = owner != null ? owner.RefID : -1;
+        _displayNameFull = string.Empty;
+        if (HasTraces) TraceUtility.FixSlots(this);
+    }
+
+    /// <summary>Binds an unequipped handheld toy's artificial organ to an acting owner for a COM_SexToy round.</summary>
+    public void AttachToOwner(Character_Trainable actor, int itemRefID)
+    {
+        sourceItemRef = itemRefID;
+        Parent = null;
+        owner = actor;
+        ownerRefID = actor != null ? actor.RefID : -1;
+        _displayNameFull = string.Empty;
+    }
+
+    /// <summary>Detaches this item-backed artificial organ when the item is unequipped or lost.</summary>
+    public void DetachFromPart()
+    {
+        Parent = null;
+        owner = null;
+        ownerRefID = -1;
+        _displayNameFull = string.Empty;
     }
 
     [JsonIgnore] public Ranking Rank_Depth
@@ -894,22 +968,39 @@ public class BodyInternal_Instance : I_TraceHolder
         }
     }
 
-    /// <summary>Lubrication points from all liquid currently in this organ, measured in ml.</summary>
-    [JsonIgnore] public float ContainedLiquidLubricationBonus
+    /// <summary>Total ml of liquid traces currently coating this organ's surface (saliva, lube, love juice, cum). Zero allocation.</summary>
+    [JsonIgnore] public float SurfaceLiquidAmount
     {
         get
         {
-            var definition = Base;
-            if (definition == null) return 0;
-            float maximum = definition.liquidLubricationBonusMax;
-            float halfAmount = definition.liquidLubricationHalfAmountMl;
-            if (maximum <= 0 || float.IsNaN(maximum) || float.IsInfinity(maximum)
-                || halfAmount <= 0 || float.IsNaN(halfAmount) || float.IsInfinity(halfAmount)) return 0;
-            float amount = CurrentlyContainedLiquid;
-            if (amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount)) return 0;
-            float bonus = (float)(maximum / (1.0 + (double)halfAmount / amount));
-            return float.IsNaN(bonus) || float.IsInfinity(bonus) ? 0 : Math.Max(0, bonus);
+            if (traces == null || traces.Count == 0) return 0f;
+            float sum = 0f;
+            for (int i = 0; i < traces.Count; i++)
+            {
+                var t = traces[i];
+                if (t == null || t.amount <= 0f) continue;
+                if (TraceUtility.GetDefinition(t.traceID) is TraceDefinition_Temporary tmp && tmp.matter == TraceMatter.Liquid)
+                    sum += t.amount;
+            }
+            return sum;
         }
+    }
+
+    /// <summary>Lubrication points from all liquid currently in this organ, measured in ml.</summary>
+    [JsonIgnore] public float ContainedLiquidLubricationBonus => GetContainedLiquidLubricationBonus(0f);
+
+    float GetContainedLiquidLubricationBonus(float extraLiquidMl)
+    {
+        var definition = Base;
+        if (definition == null) return 0;
+        float maximum = definition.liquidLubricationBonusMax;
+        float halfAmount = definition.liquidLubricationHalfAmountMl;
+        if (maximum <= 0 || float.IsNaN(maximum) || float.IsInfinity(maximum)
+            || halfAmount <= 0 || float.IsNaN(halfAmount) || float.IsInfinity(halfAmount)) return 0;
+        float amount = CurrentlyContainedLiquid + Math.Max(0f, extraLiquidMl);
+        if (amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount)) return 0;
+        float bonus = (float)(maximum / (1.0 + (double)halfAmount / amount));
+        return float.IsNaN(bonus) || float.IsInfinity(bonus) ? 0 : Math.Max(0, bonus);
     }
 
     /// <summary>Body-local lubrication points, evaluated live without storing liquid or queuing changes.</summary>
@@ -922,10 +1013,10 @@ public class BodyInternal_Instance : I_TraceHolder
     }
 
     /// <summary>
-    /// Signed sex-DC modifier while this organ is penetrated, from EffectiveLubrication and its definition's lubricationDC
-    /// curve. False when the organ needs no lubrication or has no authored curve.
+    /// Signed sex-DC modifier while this organ is penetrated, from EffectiveLubrication (plus any surface liquid
+    /// carried on the penetrator) and its definition's lubricationDC curve. False when the organ needs no lubrication.
     /// </summary>
-    public bool TryGetLubricationDCModifier(out int value)
+    public bool TryGetLubricationDCModifier(out int value, float extraLiquidMl = 0f)
     {
         value = 0;
         if (!needLubrication) return false;
@@ -933,7 +1024,9 @@ public class BodyInternal_Instance : I_TraceHolder
         if (def.lubricationDCMin > def.lubricationDCMax || (def.lubricationDCScale == 0 && def.lubricationDCOffset == 0)
             || float.IsNaN(def.lubricationDCScale) || float.IsInfinity(def.lubricationDCScale)
             || float.IsNaN(def.lubricationDCOffset) || float.IsInfinity(def.lubricationDCOffset)) return false;
-        float lubrication = EffectiveLubrication;
+        float lubrication = extraLiquidMl > 0f
+            ? (float)Math.Min(float.MaxValue, (double)DerivedLubrication + GetContainedLiquidLubricationBonus(extraLiquidMl))
+            : EffectiveLubrication;
         if (float.IsNaN(lubrication) || float.IsInfinity(lubrication)) return false;
         value = (int)Math.Truncate(Math.Clamp((double)lubrication * def.lubricationDCScale + def.lubricationDCOffset, def.lubricationDCMin, def.lubricationDCMax));
         return true;
@@ -1020,7 +1113,7 @@ public class BodyInternal_Instance : I_TraceHolder
     {
         get
         {
-            if (this.orifice_depth == 0 || Owner.Stats.SexStimulation == null) return this.orifice_depth;
+            if (this.orifice_depth == 0 || IsArtificial || Owner?.Stats?.SexStimulation == null) return this.orifice_depth;
             float mod = Owner.Stats.SexStimulation.Severity * 0.02f;
             return mod * MaxDepth + (1 - mod) * Depth;
         }
@@ -1034,7 +1127,7 @@ public class BodyInternal_Instance : I_TraceHolder
     [JsonIgnore] public float Size
     {
         get { if (orifice_size == 0) return 0;
-            if (this.ExpansionSkill == null) return orifice_size;
+            if (IsArtificial || this.ExpansionSkill == null) return orifice_size;
             return orifice_size * ( 1 + this.ExpansionSkill.GetSkillLevel * 0.1f); }
     }
     [JsonIgnore]
@@ -1048,7 +1141,7 @@ public class BodyInternal_Instance : I_TraceHolder
     {
         get
         {
-            if (Size == 0) return 0;
+            if (Size == 0 || IsArtificial) return Size;
 
             float mod = (Owner?.Stats?.SexStimulation?.Severity ?? 0) * 0.02f;
             if (needLubrication)
@@ -1224,6 +1317,17 @@ public class BodyInternal_Instance : I_TraceHolder
             return this.canContain && CurrentlyContained >= VisiblyExpandedCapacity;
         } }
 
+    internal static bool IsLiquidItem(Item_Instance item)
+        => item is Item_Instance_Cum || item?.Comp_Ingestible?.isLiquid == true;
+
+    bool CanExpelItem(Item_Instance item, bool excludeLiquid = false)
+    {
+        var ing = item?.Comp_Ingestible;
+        if (ing == null || !ing.CanBeExpelled) return false;
+        if ((excludeLiquid || IsLiquidSealed) && IsLiquidItem(item)) return false;
+        return true;
+    }
+
     [JsonIgnore]
     public bool canDeflate
     {
@@ -1232,8 +1336,7 @@ public class BodyInternal_Instance : I_TraceHolder
             if (!this.canContain || !isVisiblyExpanded) return false;
             foreach (var item in Contains)
             {
-                var ing = item.Comp_Ingestible;
-                if (ing != null && ing.CanBeExpelled) return true;
+                if (CanExpelItem(item)) return true;
             }
             return false;
         }
@@ -1246,8 +1349,7 @@ public class BodyInternal_Instance : I_TraceHolder
             if (!this.canContain) return false;
             foreach (var item in Contains)
             {
-                var ing = item.Comp_Ingestible;
-                if (ing != null && ing.CanBeExpelled) return true;
+                if (CanExpelItem(item)) return true;
             }
             return false;
         }
@@ -1263,7 +1365,7 @@ public class BodyInternal_Instance : I_TraceHolder
         {
             var ing = item.Comp_Ingestible;
             if (ing == null) continue;
-            if (ing.CanBeExpelled) expellableTotal += ing.amount;
+            if (CanExpelItem(item)) expellableTotal += ing.amount;
             else nonExpellableTotal += ing.amount;
         }
         if (expellableTotal <= 0f) return false;
@@ -1273,7 +1375,7 @@ public class BodyInternal_Instance : I_TraceHolder
         foreach (var item in contents)
         {
             var ing = item.Comp_Ingestible;
-            if (ing != null && ing.CanBeExpelled && ing.amount - ing.amount * ratio > 0f) return true;
+            if (CanExpelItem(item) && ing.amount - ing.amount * ratio > 0f) return true;
         }
         return false;
     }
@@ -1288,16 +1390,20 @@ public class BodyInternal_Instance : I_TraceHolder
     /// remaining or original total. Does NOT decide what happens to the returned items (delete vs. drop in
     /// room, etc.) — that's the caller's call.
     /// </summary>
-    public List<Item_Instance> Deflate(bool fullDeflate)
+    public List<Item_Instance> Deflate(bool fullDeflate) => DeflateInternal(fullDeflate, excludeLiquid: false, ignoreSelfSeal: false);
+
+    List<Item_Instance> DeflateInternal(bool fullDeflate, bool excludeLiquid, bool ignoreSelfSeal)
     {
         var contents = this.Contains;
 
         float expellableTotal = 0f, nonExpellableTotal = 0f;
         for (int i = 0; i < contents.Count; i++)
         {
-            var ing = contents[i].Comp_Ingestible;
+            var item = contents[i];
+            var ing = item.Comp_Ingestible;
             if (ing == null) continue;
-            if (ing.CanBeExpelled) expellableTotal += ing.amount;
+            bool expellable = ing.CanBeExpelled && (!IsLiquidItem(item) || (!excludeLiquid && (ignoreSelfSeal || !IsLiquidSealed)));
+            if (expellable) expellableTotal += ing.amount;
             else nonExpellableTotal += ing.amount;
         }
         if (expellableTotal <= 0f) return null;
@@ -1311,6 +1417,7 @@ public class BodyInternal_Instance : I_TraceHolder
             var item = contents[i];
             var ing = item.Comp_Ingestible;
             if (ing == null || !ing.CanBeExpelled) continue;
+            if (IsLiquidItem(item) && (excludeLiquid || (!ignoreSelfSeal && IsLiquidSealed))) continue;
 
             float newAmount = ing.amount * ratio;
             float removed = ing.amount - newAmount;
@@ -1611,9 +1718,10 @@ public class BodyInternal_Instance : I_TraceHolder
     //   2. Try directionIn (same expanding-capacity rule, recursive).
     //   3. directionIn exhausted → fits in max capacity → ingest here.
     //   4. Over max capacity → ingest here, push existing cum out via directionOut.
-    public bool Ingest(Item_Instance item, ExperienceLog m = null, bool forceFill = false, List<BodyInternal_Instance> fillHistory = null, bool ignoreClimaxAppend = false, ISet<string> forbiddenExperienceIDs = null)
+    public bool Ingest(Item_Instance item, ExperienceLog m = null, bool forceFill = false, List<BodyInternal_Instance> fillHistory = null, bool ignoreClimaxAppend = false, ISet<string> forbiddenExperienceIDs = null, bool internalProduction = false)
     {
         if (!this.canContain) return false;
+        if (!internalProduction && IsLiquidSealed && IsLiquidItem(item)) return false;
         var comp = item.Comp_Ingestible;
 
         bool isCum = item is Item_Instance_Cum;
@@ -1654,7 +1762,7 @@ public class BodyInternal_Instance : I_TraceHolder
         BodyInternal_Instance dirIn = (Base.tag_directionIn == "" || Base.tag_directionIn == "ext")
             ? null : Owner.Body.GetRandomInternalWithTag(Base.tag_directionIn);
 
-        if (dirIn != null && dirIn != this && dirIn.canContain && !fillHistory.Contains(dirIn))
+        if (dirIn != null && dirIn != this && dirIn.canContain && !dirIn.IsLiquidSealed && !fillHistory.Contains(dirIn))
         {
             if (dirIn.Ingest(item, m, false, fillHistory, ignoreClimaxAppend: ignoreClimaxAppend, forbiddenExperienceIDs: forbiddenExperienceIDs)) return true;
         }
@@ -1684,7 +1792,8 @@ public class BodyInternal_Instance : I_TraceHolder
         BodyInternal_Instance dirOut = FlowTarget(Base.tag_directionOut);
         bool outside = dirOut == null && LeadsOutside(Base.tag_directionOut);
         if (dirOut == null && !outside) return;
-        if (dirOut != null && fillHistory != null && fillHistory.Contains(dirOut)) return;
+        if (outside && IsLiquidSealed) return;
+        if (dirOut != null && (dirOut.IsLiquidSealed || (fillHistory != null && fillHistory.Contains(dirOut)))) return;
 
         // not the static flow buffer: IngestAtMaxCapacity can come back here for the next organ out
         var pushed = new List<Item_Instance_Cum>();
@@ -1848,7 +1957,19 @@ public class BodyInternal_Instance : I_TraceHolder
         }
     }
 
-    [JsonIgnore] public string DisplayName { get { return Base.DisplayName; } }
+    [JsonIgnore] public string DisplayName
+    {
+        get
+        {
+            if (sourceItemRef >= 0)
+            {
+                var item = Owner?.Body?.ResolveEquip(sourceItemRef)
+                    ?? scr_System_CampaignManager.current?.FindItemInstanceByID(sourceItemRef);
+                if (item != null) return item.DisplayName;
+            }
+            return Base.DisplayName;
+        }
+    }
 
     string _displayNameFull = string.Empty;
     [JsonIgnore] public string DisplayNameFull { get { 
@@ -1924,7 +2045,11 @@ public class BodyInternal_Instance : I_TraceHolder
     public bool TransferContentTo(BodyInternal_Instance instance, bool fullDeflate, ExperienceLog m = null, List<string> movedTags = null)
     {
         if (instance == null || !instance.canContain) return false;
-        var items = this.Deflate(fullDeflate);
+        bool goingInward = FlowTarget(Base?.tag_directionIn) == instance;
+        // Directional sealing: inward transfer (e.g. vagina -> womb, mouth -> stomach) is blocked only if destination
+        // is sealed; outward/cross-body transfer is blocked if either end is sealed.
+        bool blockLiquid = instance.IsLiquidSealed || (!goingInward && IsLiquidSealed);
+        var items = DeflateInternal(fullDeflate, excludeLiquid: blockLiquid, ignoreSelfSeal: goingInward);
         if (items == null || items.Count < 1) return false;
 
         bool any = false;
@@ -1979,17 +2104,45 @@ public class BodyInternal_Instance : I_TraceHolder
     /// <summary>Built from the items worn on this organ, never saved; rebuilt when a slot changes or after load.</summary>
     [JsonIgnore] Dictionary<string, OrganStatEntry> _organStats;
     [JsonIgnore] bool _organStatsDirty = true;
+    [JsonIgnore] bool _isOccupiedByEquipment;
+    [JsonIgnore] bool _isLiquidSealed;
+
+    /// <summary>An item worn on this organ occupies its cavity (blocks penetration) - no allocation.</summary>
+    [JsonIgnore] public bool IsOccupiedByEquipment
+    {
+        get
+        {
+            if (_organStatsDirty) RebuildOrganStats();
+            return _isOccupiedByEquipment;
+        }
+    }
+
+    /// <summary>An item worn on this organ seals its opening against liquid crossing outward or entering from outside - no allocation.</summary>
+    [JsonIgnore] public bool IsLiquidSealed
+    {
+        get
+        {
+            if (_organStatsDirty) RebuildOrganStats();
+            return _isLiquidSealed;
+        }
+    }
 
     void RebuildOrganStats()
     {
         _organStatsDirty = false;
         _organStats?.Clear();
+        _isOccupiedByEquipment = false;
+        _isLiquidSealed = false;
         if (contentsIndex == null || Owner?.Body == null) return;
         List<int> seen = null;
         foreach (var pair in contentsIndex)
         {
             if (pair.Value == -1) continue;
-            var mods = Owner.Body.ResolveEquip(pair.Value)?.Comp_Equippable?.OrganStatModifiers;
+            var comp = Owner.Body.ResolveEquip(pair.Value)?.Comp_Equippable;
+            if (comp == null) continue;
+            if (comp.OccupiesCavity) _isOccupiedByEquipment = true;
+            if (comp.SealsLiquid) _isLiquidSealed = true;
+            var mods = comp.OrganStatModifiers;
             if (mods == null || mods.Count == 0) continue;
             // an item in two slots of this organ counts once
             seen ??= new List<int>();
@@ -2176,6 +2329,28 @@ public class BodyInternal_Instance : I_TraceHolder
         return equipped;
     }
 
+    /// <summary>Carries this "Layer||Slot" key as a main equip slot on this organ.</summary>
+    internal bool HasMainKey(string key)
+    {
+        EnsureSlotKeys();
+        return contentsIndex != null && contentsIndex.ContainsKey(key);
+    }
+
+    /// <summary>The item worn on this "Layer||Slot" main key, -1 when free.</summary>
+    internal int GetMainRef(string key)
+        => contentsIndex != null && contentsIndex.TryGetValue(key, out int id) ? id : -1;
+
+    /// <summary>Wears the item on this "Layer||Slot" main key (multi-slot equipping spanning body part + organ).</summary>
+    internal void SetMainRef(string key, int itemRefID, ItemComponent_Equippable comp = null)
+    {
+        EnsureSlotKeys();
+        if (contentsIndex == null || !contentsIndex.ContainsKey(key)) return;
+        contentsIndex[key] = itemRefID;
+        _organStatsDirty = true;
+        Parent?.ClearEquipCache();
+        if (comp != null && comp.PushLiquidInwardRatio > 0f) PushLiquidInwardOnEquip(comp.PushLiquidInwardRatio);
+    }
+
     public bool EquipItem(Item_Instance item, bool forceEquip = false, bool preserveProtected = false)
     {
         var comp = item.Comp_Equippable;
@@ -2230,7 +2405,25 @@ public class BodyInternal_Instance : I_TraceHolder
         }
 
         _organStatsDirty = true;
+        if (equipped && comp.PushLiquidInwardRatio > 0f) PushLiquidInwardOnEquip(comp.PushLiquidInwardRatio);
         return equipped;
+    }
+
+    /// <summary>
+    /// On inserting a cavity-occupying device configured with pushLiquidInwardRatio, pushes up to that share of
+    /// existing cum inward (e.g. vagina -> womb) if directionIn can contain and is not sealed.
+    /// </summary>
+    void PushLiquidInwardOnEquip(float ratio)
+    {
+        if (!canContain || Base == null || ratio <= 0f) return;
+        float cum = FlowableCum;
+        if (cum < MinFlowAmount) return;
+        var inOrgan = FlowTarget(Base.tag_directionIn);
+        if (inOrgan == null || inOrgan.IsLiquidSealed) return;
+        float room = inOrgan.RemainingMaxCapacity;
+        if (room < MinFlowAmount) return;
+        float toMove = Math.Min(cum * Math.Min(1f, ratio), room);
+        if (toMove >= MinFlowAmount) MoveCumTo(inOrgan, toMove);
     }
 
     public int EquipItemDirect(int itemRefID, BodyPartEquipSlot slot, BodyEquipLayer layer)

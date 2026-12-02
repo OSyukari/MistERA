@@ -6,6 +6,7 @@
         "Entries": {
             "en-us": {
                 "com_useItem_displayName": "Use $name$",
+                "com_equipItem_displayName": "Equip $name$",
                 "com_furniture_ingestStomach_self": "Take Orally",
                 "com_furniture_ingestStomach_onTarget": "Feed to Them",
                 "com_furniture_ingestStomach_begin_1": "$doer.firstname$ swallowed $name$",

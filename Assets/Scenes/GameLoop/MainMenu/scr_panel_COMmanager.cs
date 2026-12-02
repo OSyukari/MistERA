@@ -264,16 +264,157 @@ public class scr_panel_COMmanager : scr_Menu
             undress_target_name.SetExternalTooltip($"Inventory: {String.Join("|", gear)}");
 
         }
+        RefreshToySelection();
     }
 
     private void OnNotifyUpdate(bool value)
     {
         if (!this.gameObject.activeInHierarchy) return;
+        RefreshToySelection(onlyIfChanged: true);
         ValidateAll();   
     }
     public RectTransform prefab_equippedItem;
+    public RectTransform toySelectBox, toySelectList;
     List<int> managedPlayerEquipRefs = new List<int>();
     List<int> managedTargetEquipRefs = new List<int>();
+    List<int> managedToySelectButtons = new List<int>();
+    List<int> lastToyItemRefs = new List<int>();
+    readonly Dictionary<string, int> selectedToyByBaseID = new Dictionary<string, int>();
+
+    public bool HasToySelectionUI => toySelectList != null && prefab_equippedItem != null;
+
+    public int GetSelectedToyRef(string baseID)
+    {
+        if (string.IsNullOrEmpty(baseID)) return -1;
+        return selectedToyByBaseID.TryGetValue(baseID, out int refID) ? refID : -1;
+    }
+
+    public void ToggleSelectedToy(string baseID, int itemRefID)
+    {
+        if (string.IsNullOrEmpty(baseID) || itemRefID < 0) return;
+        if (selectedToyByBaseID.TryGetValue(baseID, out int cur) && cur == itemRefID)
+            selectedToyByBaseID.Remove(baseID);
+        else
+            selectedToyByBaseID[baseID] = itemRefID;
+        ValidateAll();
+    }
+
+    static bool IsSelectableHandheldToy(Item_Instance item, Inventory inv, Character_Trainable player, Character_Trainable target)
+    {
+        if (item == null || item.RefID < 0 || item.Comp_BodyInternal == null) return false;
+        if (!item.Tags.Contains("toy_penetrator") && !item.Tags.Contains("toy_onahole")) return false;
+        if (inv is CharacterInventory ci && ci.FactionOwner?.Body != null && ci.FactionOwner.Body.IsEquipped(item.RefID)) return false;
+        if (player?.Body != null && player.Body.IsEquipped(item.RefID)) return false;
+        if (target?.Body != null && target.Body.IsEquipped(item.RefID)) return false;
+        return true;
+    }
+
+    void CollectAccessibleToys(List<Item_Instance> result)
+    {
+        result.Clear();
+        var campaign = scr_System_CampaignManager.current;
+        var player = campaign?.Player;
+        if (player == null) return;
+        var target = campaign.CurrentTarget;
+        var seen = new HashSet<int>();
+
+        void AddFrom(Inventory inv)
+        {
+            if (inv?.Contents == null) return;
+            var contents = inv.Contents;
+            for (int i = 0; i < contents.Count; i++)
+            {
+                var item = contents[i];
+                if (!IsSelectableHandheldToy(item, inv, player, target)) continue;
+                if (seen.Add(item.RefID)) result.Add(item);
+            }
+        }
+
+        AddFrom(player.Inventory);
+        if (target != null && target != player) AddFrom(target.Inventory);
+        var roomFaction = currentSexJob?.ParentRoom?.FactionOwner ?? player.CurrentRoom?.FactionOwner;
+        AddFrom(roomFaction?.Inventory);
+        if (currentSexJob != null)
+        {
+            var factions = currentSexJob.GetValidInventoryFactions(player);
+            if (factions != null)
+                for (int i = 0; i < factions.Count; i++) AddFrom(factions[i]?.Inventory);
+        }
+        result.Sort((a, b) =>
+        {
+            int c = string.CompareOrdinal(a.BaseID, b.BaseID);
+            return c != 0 ? c : a.RefID.CompareTo(b.RefID);
+        });
+    }
+
+    void RefreshToySelection(bool onlyIfChanged = false)
+    {
+        if (!HasToySelectionUI) return;
+        if (scr_System_CentralControl.current.isSafeMode)
+        {
+            if (toySelectBox != null) toySelectBox.gameObject.SetActive(false);
+            return;
+        }
+
+        var toys = new List<Item_Instance>();
+        CollectAccessibleToys(toys);
+
+        // Drop any selected ref that is no longer accessible or was equipped
+        if (selectedToyByBaseID.Count > 0)
+        {
+            var staleKeys = new List<string>();
+            foreach (var kvp in selectedToyByBaseID)
+                if (!toys.Exists(t => t.RefID == kvp.Value)) staleKeys.Add(kvp.Key);
+            for (int i = 0; i < staleKeys.Count; i++) selectedToyByBaseID.Remove(staleKeys[i]);
+        }
+
+        if (onlyIfChanged && toys.Count == lastToyItemRefs.Count)
+        {
+            bool same = true;
+            for (int i = 0; i < toys.Count; i++)
+                if (toys[i].RefID != lastToyItemRefs[i]) { same = false; break; }
+            if (same)
+            {
+                if (toySelectBox != null) toySelectBox.gameObject.SetActive(toys.Count > 0);
+                return;
+            }
+        }
+
+        foreach (var btnID in managedToySelectButtons) DestroyUndressButton(btnID);
+        managedToySelectButtons.Clear();
+        lastToyItemRefs.Clear();
+
+        if (toySelectBox != null) toySelectBox.gameObject.SetActive(toys.Count > 0);
+        if (toys.Count == 0) return;
+
+        // Count duplicates per BaseID so multiple items of the same type get #1 / #2 suffixes
+        var counts = new Dictionary<string, int>();
+        for (int i = 0; i < toys.Count; i++)
+            counts[toys[i].BaseID] = counts.TryGetValue(toys[i].BaseID, out int n) ? n + 1 : 1;
+        var seenCount = new Dictionary<string, int>();
+        for (int i = 0; i < toys.Count; i++)
+        {
+            var toy = toys[i];
+            lastToyItemRefs.Add(toy.RefID);
+            int idx = seenCount.TryGetValue(toy.BaseID, out int s) ? s + 1 : 1;
+            seenCount[toy.BaseID] = idx;
+            string label = counts[toy.BaseID] > 1 ? $"{toy.DisplayName} #{idx}" : toy.DisplayName;
+            managedToySelectButtons.Add(MakeToySelectButton(toySelectList, prefab_equippedItem, toy.RefID, toy.BaseID, label));
+        }
+    }
+
+    int MakeToySelectButton(RectTransform parentRect, RectTransform prefab, int itemRefID, string baseID, string label)
+    {
+        RectTransform r = Instantiate(prefab);
+        r.SetParent(parentRect, false);
+        scr_SelectableText comp = r.GetComponent<scr_SelectableText>();
+        comp.Initialize(this, new ButtonValidator_selectToy(this, itemRefID, baseID, label, comp));
+        comp.optionID = AssertUniqueHash(comp.GetHashCode());
+        buttonsByID.Add(comp.optionID, comp);
+        validatorsByID.Add(comp.optionID, comp.Validator);
+        comp.Validate();
+        return comp.optionID;
+    }
     private void RefreshEquips(ref List<int> managedList, Character_Trainable chara, RectTransform gridList)
     {
         // player
@@ -752,6 +893,8 @@ public class scr_panel_COMmanager : scr_Menu
     protected void OnSaveReload(bool value)
     {
         Debug.Log("OnSaveReload, clearing tracked jobs");
+        selectedToyByBaseID.Clear();
+        lastToyItemRefs.Clear();
 
         for (int i = joinableAPTracker.Count - 1; i >= 0; i--)
         {
@@ -1967,6 +2110,12 @@ public class scr_panel_COMmanager : scr_Menu
 
             if (scr_System_CampaignManager.current.DebugMode) tooltip = $"parentJob {this.job.DisplayName} refID {this.job.RefID}{(this.jobRefID != this.job.RefID ? " -> "+this.jobRefID : "")}\ntags: {String.Join(" ", package.ComTags)}{(package.targetCOM == null?"\n":$"\ncommand AC {package.targetCOM.baseAcceptanceValue}\n")}";
             else tooltip = "";
+
+            if (!package.IsSexSceneEntry && package is ActionPackage_Sex)
+            {
+                if (scr_System_CampaignManager.current.displaySex) package.ResetRequest(parent.SexComDoers, parent.SexComReceivers, 0);
+                else package.ResetRequest(new List<int>() { scr_System_CampaignManager.current.Player.RefID }, scr_System_CampaignManager.current.CurrentTargetRef > 0 ? new List<int>() { job.targetActorRef } : new List<int>() { }, 0);
+            }
 
             if (!com.isValid)
             {
@@ -3853,6 +4002,48 @@ public class scr_panel_COMmanager : scr_Menu
         public void OnClickButton()
         {
             parent.SubmitWardrobePackage(package, text.Text.text);
+        }
+    }
+
+    public class ButtonValidator_selectToy : ButtonValidator, I_ButtonClickable
+    {
+        new scr_panel_COMmanager parent;
+        scr_SelectableText text;
+        int itemRefID;
+        string baseID;
+        string label;
+
+        public ButtonValidator_selectToy(scr_panel_COMmanager parent, int itemRefID, string baseID, string label, scr_SelectableText text) : base(parent)
+        {
+            this.parent = parent;
+            this.itemRefID = itemRefID;
+            this.baseID = baseID ?? "";
+            this.label = label ?? "";
+            this.text = text;
+            text.isButtonToggle = true;
+            text.useDisabledColorWhenUntoggled = true;
+            this.noValidate = true;
+        }
+
+        public override bool IsButtonValid()
+        {
+            var item = scr_System_CampaignManager.current?.FindItemInstanceByID(itemRefID);
+            if (item == null)
+            {
+                text.gameObject.SetActive(false);
+                return false;
+            }
+            text.gameObject.SetActive(true);
+            text.SetText(label);
+            bool selected = parent.GetSelectedToyRef(baseID) == itemRefID;
+            text.Toggle(true, selected);
+            tooltip = item.Tooltip;
+            return true;
+        }
+
+        public void OnClickButton()
+        {
+            parent.ToggleSelectedToy(baseID, itemRefID);
         }
     }
 

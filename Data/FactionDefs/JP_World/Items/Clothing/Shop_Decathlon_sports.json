@@ -6,7 +6,7 @@
             "id":"clothing_jp_dkn_sports_bra",
             "promptTags":["sports bra","athletic wear"],
             "displayName":"DECATHL○N Compression Sports Bra",
-            "Tags":["rarity_common","sportswear","underwear","sprite_sports_bra"],
+            "Tags":["rarity_common","sportswear","underwear","sprite_sports_bra","clothing_sports_underwear"],
             "value":2800,
             "itemComps_Template":[
                 {
@@ -30,7 +30,7 @@
             "id":"clothing_jp_dkn_sports_panties",
             "promptTags":["sports briefs","athletic panties","athletic wear"],
             "displayName":"DECATHL○N Compression Sports Briefs",
-            "Tags":["rarity_common","sportswear","underwear","sprite_sports_panty"],
+            "Tags":["rarity_common","sportswear","underwear","sprite_sports_panty","clothing_sports_underwear"],
             "value":1800,
             "itemComps_Template":[
                 {
@@ -266,7 +266,7 @@
             "id":"clothing_jp_dkn_swimsuit_onepiece",
             "promptTags":["one-piece swimsuit","swimsuit"],
             "displayName":"DECATHL○N One-Piece Swimsuit",
-            "Tags":["rarity_common","swimwear"],
+            "Tags":["rarity_common","swimwear","clothing_onepiece_swimsuit"],
             "value":4800,
             "itemComps_Template":[
                 {

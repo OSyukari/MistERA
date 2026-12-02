@@ -2841,11 +2841,17 @@ public static class EventUtility
         if (required.Any(c => !participants.Contains(c))) return Fail("required actor outside pair");
 
         var job = isSolo ? doers[0].InteractionJob : receiver.InteractionJob;
-        var com = scr_System_Serializer.current.MasterList.COMs.GetByID(exec.arguments[2]);
+        string comID = exec.arguments[2];
+        if (!string.IsNullOrEmpty(comID) && comID.Length > 2 && comID[0] == '$' && comID[comID.Length - 1] == '$'
+            && owner.AppendStrings.TryGetValue(comID.Substring(1, comID.Length - 2), out var resolvedComIDs) && resolvedComIDs.Count > 0)
+            comID = resolvedComIDs[0];
+        var com = scr_System_Serializer.current.MasterList.COMs.GetByID(comID);
         if (job == null) return Fail("missing interaction job");
         if (job.ParentRoom == null) return Fail("missing job room");
         if (com == null) return Fail("missing COM");
         bool sceneEntry = com.comTags.Contains("initSex");
+        bool isDevicePulse = owner.Parameters.ContainsKey(EquipmentEventUtility.VibrationLevelParam);
+        bool skipJobSwap = sceneEntry || isDevicePulse;
 
         var campaign = scr_System_CampaignManager.current;
         var collector = owner.EntryResultsSilentActive ? owner.message
@@ -2890,8 +2896,8 @@ public static class EventUtility
             if (owner.silent && owner.SilentFamily == null) owner.SilentFamily = new ExpeditionSilentRunner.ExecutionFamily();
             foreach (var doer in doers)
             {
-                if (!sceneEntry) doer.ChangeCurrentJob(job);
-                if (!sceneEntry || campaign.Map.FindRoomByChara(doer.RefID)?.RefID != job.ParentRoom.RefID)
+                if (!skipJobSwap) doer.ChangeCurrentJob(job);
+                if (!skipJobSwap || campaign.Map.FindRoomByChara(doer.RefID)?.RefID != job.ParentRoom.RefID)
                     campaign.MoveCharacterTo(doer, job.ParentRoom);
             }
 
@@ -2914,6 +2920,11 @@ public static class EventUtility
                 ap.RequestPermissions = permissionMode == PermissionModeRequest && (!resolveInEvent || iteration == 0);
                 ap.ResolveInEvent = firstEventRound;
                 ap.AuthoredSexSceneEntry = sceneEntry;
+                if (isDevicePulse)
+                {
+                    ap.devicePulseOrgan = EquipmentEventUtility.GetEventEquipmentOrgan(owner);
+                    ap.devicePulseStrength = EquipmentEventUtility.GetEventEquipmentItem(owner)?.Comp_Vibrator?.CurrentLevelDef?.strength ?? 0f;
+                }
                 if (!ap.Validate()) return Fail("validation failed: " + (ap.tooltip == null ? "<null tooltip>" : string.Join(" | ", ap.tooltip)), true);
                 // before injection: ForceExecute1 rebuilds the EPs, so this round already runs with the permissions held
                 if (permissionMode == PermissionModeGrant) GrantMissingPermissions(owner, ap, owner.EntryResultsSilentActive ? null : collector);
@@ -3027,7 +3038,7 @@ public static class EventUtility
                 try { Flush(keep); }
                 catch
                 {
-                    if (!sceneEntry) foreach (var doer in doers) doer.ChangeCurrentJob(previousJobs[doer]);
+                    if (!skipJobSwap) foreach (var doer in doers) doer.ChangeCurrentJob(previousJobs[doer]);
                     owner.SilentFamily = previousFamily;
                     throw;
                 }
@@ -3035,7 +3046,7 @@ public static class EventUtility
             try
             {
                 // Entry APs commit scene membership themselves; no interaction-job staging was done.
-                if (!sceneEntry) foreach (var doer in doers) doer.ChangeCurrentJob(previousJobs[doer]);
+                if (!skipJobSwap) foreach (var doer in doers) doer.ChangeCurrentJob(previousJobs[doer]);
             }
             finally { owner.SilentFamily = previousFamily; }
         }

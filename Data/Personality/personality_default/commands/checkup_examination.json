@@ -24,7 +24,8 @@
                             ],
                             "responses": [
                                 "checkup_examination_Ongoing_4",
-                                "checkup_examination_Ongoing_5"
+                                "checkup_examination_Ongoing_5",
+                                "checkup_examination_Ongoing_9"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -39,7 +40,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "checkup_examination_Ongoing_8"
+                                "checkup_examination_Ongoing_8",
+                                "checkup_examination_Ongoing_10",
+                                "checkup_examination_Ongoing_11"
                             ]
                         }
                     ]
@@ -101,7 +104,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "checkup_examination_Refuse_10"
+                                "checkup_examination_Refuse_10",
+                                "checkup_examination_Refuse_11",
+                                "checkup_examination_Refuse_12"
                             ]
                         }
                     ]
@@ -134,7 +139,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "checkup_examination_Tryjoin_4",
-                                "checkup_examination_Tryjoin_5"
+                                "checkup_examination_Tryjoin_5",
+                                "checkup_examination_Tryjoin_6"
                             ]
                         }
                     ]
@@ -251,7 +257,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "checkup_examination_Begin_18"
+                                "checkup_examination_Begin_18",
+                                "checkup_examination_Begin_19",
+                                "checkup_examination_Begin_20"
                             ]
                         }
                     ]
@@ -381,7 +389,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "checkup_examination_21"
+                                "checkup_examination_21",
+                                "checkup_examination_22",
+                                "checkup_examination_23"
                             ]
                         }
                     ]
@@ -414,7 +424,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "checkup_examination_Join_Refused_4",
-                                "checkup_examination_Join_Refused_5"
+                                "checkup_examination_Join_Refused_5",
+                                "checkup_examination_Join_Refused_6"
                             ]
                         }
                     ]
@@ -541,7 +552,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "checkup_examination_Joined_4",
-                                "checkup_examination_Joined_5"
+                                "checkup_examination_Joined_5",
+                                "checkup_examination_Joined_6"
                             ]
                         }
                     ]
@@ -637,11 +649,23 @@
                 "checkup_examination_Join_Refused_5": "$self$点点头：\"知道了，你们先忙，我不打扰了。\"",
                 "checkup_examination_Joined_4": "$self$走进检查区站好：\"我也过来一起做个检查。\"",
                 "checkup_examination_Joined_5": "\"算我一个吧。\" $self$说着在旁边找了个位置。",
-                "checkup_examination_Ongoing_8": "(unimplemented)",
-                "checkup_examination_Begin_18": "(unimplemented)",
-                "checkup_examination_21": "(unimplemented)",
+                "checkup_examination_Ongoing_8": "$self$一边记着数据一边提醒道：“再坚持两分钟，还有最后一项。”",
+                "checkup_examination_Begin_18": "“别紧绷着，$target$，照着平时呼吸就行。”",
+                "checkup_examination_21": "“好了，全部项目都走完了，你可以坐起来了。”",
                 "checkup_examination_Refuse_9": "(unimplemented)",
-                "checkup_examination_Refuse_10": "(unimplemented)"
+                "checkup_examination_Refuse_10": "“不想做检查那就算了，我也不勉强。”",
+                "checkup_examination_Joined_6": "\"多谢，正好我也想确认一下身体状况。\" $self$站定在检查台侧。",
+                "checkup_examination_Begin_19": "$self$理了理手边的检查单：“先从基础项开始，配合一下。”",
+                "checkup_examination_Begin_20": "“躺舒服点，免得一会儿测出来的数值不准。”",
+                "checkup_examination_Refuse_11": "$self$合上检查单放到一边：“行吧，随你。”",
+                "checkup_examination_Refuse_12": "“没事，下次觉得需要的时候再来。”",
+                "checkup_examination_Ongoing_9": "“大概还要多久啊……”$self$小声问了一句，身子倒还稳稳躺着。",
+                "checkup_examination_Tryjoin_6": "\"检查床这边还有空位吧？介意我一块儿做吗？\"",
+                "checkup_examination_Ongoing_10": "“别晃，这会儿正对准着测呢。”$self$低头核对着面板上的读数。",
+                "checkup_examination_Ongoing_11": "$self$神情专注地按着步骤检查，没怎么分神：“快结束了。”",
+                "checkup_examination_22": "$self$收起记录夹，朝$target$示意了一下：“整体状况还算稳定。”",
+                "checkup_examination_23": "“辛苦了，检查到此结束。”$self$把器具放回原位。",
+                "checkup_examination_Join_Refused_6": "\"没事，等你们查完我再过来。\""
             }
         }
     }

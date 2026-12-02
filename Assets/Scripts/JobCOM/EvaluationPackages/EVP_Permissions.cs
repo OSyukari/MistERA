@@ -250,14 +250,14 @@ public partial class EvaluationPackage
             {
                 // a climaxing granter cannot refuse the act, but still says no to what it could not be asked for
                 if (missing.Granter.Climaxing && missing.Granter.canAct && missing.Query != null && missing.Query.Error.Length == 0
-                    && TryRecordPermissionAnswer(missing))
+                    && !ShouldSuppressRefusedPermissionKojo(missing) && TryRecordPermissionAnswer(missing))
                     LogPermissionKojo(missing.Granter, missing.Holder, PermissionRefusedKojoID(missing.Definition.ID), PermissionGrantType.Normal);
                 continue;
             }
             if (!PermissionService.AcceptsRequest(missing.Granter, missing.Holder, missing.Query))
             {
                 // refusal kojo once per scene for the pair and permission; the next rounds ask again silently
-                if (TryRecordPermissionAnswer(missing))
+                if (!ShouldSuppressRefusedPermissionKojo(missing) && TryRecordPermissionAnswer(missing))
                     LogPermissionKojo(missing.Granter, missing.Holder, PermissionRefusedKojoID(missing.Definition.ID), PermissionGrantType.Normal);
                 continue;
             }
@@ -284,6 +284,22 @@ public partial class EvaluationPackage
     bool TryRecordPermissionAnswer(MissingPermission missing)
     {
         return !(job is Job_Sex_Group scene) || scene.TryRecordPermissionAnswer(missing.Granter.RefID, missing.Holder.RefID, missing.Definition.ID);
+    }
+
+    /// <summary>
+    /// True when the granter cannot refuse the act (cannotRefuse, isRestrained, or the DebugMode imprisoned override)
+    /// and the missing permission is not an interactive SoftEvent demand: hides its [id]_Refused kojo without
+    /// consuming TryRecordPermissionAnswer. Auto-grants still display [id]_Granted, and interactive SoftEvent demand
+    /// permissions (mode == SoftEvent with demandEventID) keep both their log-side refusal and demand event.
+    /// </summary>
+    static bool ShouldSuppressRefusedPermissionKojo(MissingPermission missing)
+    {
+        if (missing?.Granter == null || missing.Definition == null) return false;
+        if (missing.Definition.mode == PermissionMode.SoftEvent && !string.IsNullOrEmpty(missing.Definition.demandEventID))
+            return false;
+        var g = missing.Granter;
+        return g.cannotRefuse || g.isRestrained
+            || (scr_System_CampaignManager.current != null && scr_System_CampaignManager.current.DebugMode && g.isImprisoned);
     }
 
     /// <summary>The granter's [id]_Granted / _Refused kojo into the job's messages, ahead of this round's acceptance
@@ -360,8 +376,25 @@ public partial class EvaluationPackage
         }
         if (com is COM_IngestItem ingest && !string.IsNullOrEmpty(ingest.ingestBodyTag)) receiverParts.Add(ingest.ingestBodyTag);
 
-        foreach (var part in isDoer ? doerParts : receiverParts) ownerTags.Add("body_" + part);
-        foreach (var part in isDoer ? receiverParts : doerParts) ownerTags.Add("partner_body_" + part);
+        var partner = isDoer ? ep.Receiver : ep.Doer;
+        var ownChosen = isDoer ? ep.doerInternal : ep.receiverInternal;
+        var partnerChosen = isDoer ? ep.receiverInternal : ep.doerInternal;
+        // An artificial penis (strap-on) is non-penile for unprotected-penis / danger-day-creampie permission checks.
+        bool ownPenisArtificial = (ownChosen != null && ownChosen.IsArtificial && ownChosen.hasTag("penis"))
+            || (ownChosen == null && granter?.Body != null && !granter.Body.HasBodyTag("penis", includeArtificial: false));
+        bool partnerPenisArtificial = (partnerChosen != null && partnerChosen.IsArtificial && partnerChosen.hasTag("penis"))
+            || (partnerChosen == null && partner?.Body != null && !partner.Body.HasBodyTag("penis", includeArtificial: false));
+
+        foreach (var part in isDoer ? doerParts : receiverParts)
+        {
+            if (part == "penis" && ownPenisArtificial) continue;
+            ownerTags.Add("body_" + part);
+        }
+        foreach (var part in isDoer ? receiverParts : doerParts)
+        {
+            if (part == "penis" && partnerPenisArtificial) continue;
+            ownerTags.Add("partner_body_" + part);
+        }
     }
 
     /// <summary>

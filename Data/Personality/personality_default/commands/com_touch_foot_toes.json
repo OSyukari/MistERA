@@ -139,7 +139,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_foot_toes_Begin_10"
+                                "com_touch_foot_toes_Begin_10",
+                                "com_touch_foot_toes_Begin_11",
+                                "com_touch_foot_toes_Begin_12"
                             ]
                         }
                     ],
@@ -395,7 +397,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_foot_toes_1"
+                                "com_touch_foot_toes_1",
+                                "com_touch_foot_toes_3",
+                                "com_touch_foot_toes_4"
                             ],
                             "variants": [
                                 {
@@ -404,7 +408,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_touch_foot_toes_2"
+                                        "com_touch_foot_toes_2",
+                                        "com_touch_foot_toes_5",
+                                        "com_touch_foot_toes_6"
                                     ]
                                 }
                             ]
@@ -517,7 +523,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_touch_foot_toes_Refuse_2"
+                                "com_touch_foot_toes_Refuse_2",
+                                "com_touch_foot_toes_Refuse_3",
+                                "com_touch_foot_toes_Refuse_4"
                             ]
                         }
                     ],
@@ -564,7 +572,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_foot_toes_Ongoing_1"
+                                "com_touch_foot_toes_Ongoing_1",
+                                "com_touch_foot_toes_Ongoing_2",
+                                "com_touch_foot_toes_Ongoing_3"
                             ]
                         }
                     ]
@@ -648,12 +658,22 @@
                 "com_touch_foot_toes_Ongoing_NPC_3": "$self$语气带着点羞恼对$target$说道：\"行啦，下次别老往脚心上挠。\"",
                 "com_touch_foot_toes_Begin_Receiver_1": "$self$顺从地配合着$target$的动作。",
                 "com_touch_foot_toes_Ongoing_Fallback_1": "$self$脚尖微微蜷了蜷，仍安静地待在原地。",
-                "com_touch_foot_toes_Begin_10": "(unimplemented)",
-                "com_touch_foot_toes_1": "(unimplemented)",
-                "com_touch_foot_toes_2": "(unimplemented)",
-                "com_touch_foot_toes_Ongoing_1": "(unimplemented)",
+                "com_touch_foot_toes_Begin_10": "“脚伸过来点，$target$，我帮你捏一下。”",
+                "com_touch_foot_toes_1": "$self$松开对方的脚踝：“行了，放开你了。”",
+                "com_touch_foot_toes_2": "“脚趾还挺圆润的，捏起来怪软的。”",
+                "com_touch_foot_toes_Ongoing_1": "$self$拇指按着对方的脚背轻轻揉捏，顺口道：“怎么脚趾一直蜷着？”",
                 "com_touch_foot_toes_Refuse_1": "(unimplemented)",
-                "com_touch_foot_toes_Refuse_2": "(unimplemented)"
+                "com_touch_foot_toes_Refuse_2": "“怕痒啊？那不碰脚就是了。”",
+                "com_touch_foot_toes_Ongoing_2": "“怕痒就说一声，我放轻点力道。”$self$一边揉着脚踝一边偏头看了一眼。",
+                "com_touch_foot_toes_Ongoing_3": "$self$指尖顺着脚趾缝轻刮了一下：“反应还挺明显的嘛。”",
+                "com_touch_foot_toes_Begin_11": "$self$俯身托住对方的脚踝，顺口道：“脚尖怎么冰凉的？”",
+                "com_touch_foot_toes_Begin_12": "“别乱动，这儿怕痒的话先忍一下。”",
+                "com_touch_foot_toes_3": "“走了一天路吧，脚底板还挺紧的。”$self$看了眼$target$。",
+                "com_touch_foot_toes_4": "“捏起来挺软的。”$self$随手理了理指尖。",
+                "com_touch_foot_toes_Refuse_3": "$self$收回伸出去的手，挑了挑眉：“行吧，小气。”",
+                "com_touch_foot_toes_Refuse_4": "“不让捏就算了，我又没硬要碰。”",
+                "com_touch_foot_toes_5": "$self$顺着脚心轻轻按了两下才松手：“这下暖和点了吧？”",
+                "com_touch_foot_toes_6": "“没怎么躲啊，看来还挺受用的。”$self$收回手抬眼看了看。"
             },
             "en-us": {
                 "com_touch_foot_toes_Begin_01": "$self$ felt ticklish and couldn't help shrinking her foot back, but immediately extended it again with a doting smile. \"Seriously, do you like this place that much?\"",

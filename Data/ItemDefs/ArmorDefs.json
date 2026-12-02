@@ -547,6 +547,7 @@
 
         {
             "id":"clothing_cape",
+            "Tags":["clothing_cape"],
             "promptTags":["cape"],
             "itemComps_Template":[
                 {

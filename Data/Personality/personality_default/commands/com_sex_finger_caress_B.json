@@ -25,7 +25,8 @@
                             "_comment": "时停中",
                             "responses": [
                                 "com_sex_finger_caress_B_Climax_timestop_1",
-                                "com_sex_finger_caress_B_Climax_timestop_2"
+                                "com_sex_finger_caress_B_Climax_timestop_2",
+                                "com_sex_finger_caress_B_Climax_timestop_3"
                             ]
                         },
                         {
@@ -42,7 +43,8 @@
                             "_comment": "睡眠中",
                             "responses": [
                                 "com_sex_finger_caress_B_Climax_sleeping_1",
-                                "com_sex_finger_caress_B_Climax_sleeping_2"
+                                "com_sex_finger_caress_B_Climax_sleeping_2",
+                                "com_sex_finger_caress_B_Climax_sleeping_3"
                             ]
                         },
                         {
@@ -61,7 +63,8 @@
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
                                 "com_sex_finger_caress_B_Climax_unconscious_1",
-                                "com_sex_finger_caress_B_Climax_unconscious_2"
+                                "com_sex_finger_caress_B_Climax_unconscious_2",
+                                "com_sex_finger_caress_B_Climax_unconscious_3"
                             ]
                         },
                         {
@@ -347,7 +350,9 @@
                             },
                             "_comment": "施方 开始 com_sex_finger_caress_B",
                             "responses": [
-                                "com_sex_finger_caress_B_Begin_19"
+                                "com_sex_finger_caress_B_Begin_19",
+                                "com_sex_finger_caress_B_Begin_20",
+                                "com_sex_finger_caress_B_Begin_21"
                             ]
                         },
                         {
@@ -815,7 +820,9 @@
                             },
                             "_comment": "施方 com_sex_finger_caress_B 结果",
                             "responses": [
-                                "com_sex_finger_caress_B_76"
+                                "com_sex_finger_caress_B_76",
+                                "com_sex_finger_caress_B_80",
+                                "com_sex_finger_caress_B_81"
                             ],
                             "variants": [
                                 {
@@ -824,7 +831,9 @@
                                     },
                                     "_comment": "施方 com_sex_finger_caress_B 结果正面",
                                     "responses": [
-                                        "com_sex_finger_caress_B_77"
+                                        "com_sex_finger_caress_B_77",
+                                        "com_sex_finger_caress_B_78",
+                                        "com_sex_finger_caress_B_79"
                                     ]
                                 }
                             ]
@@ -933,7 +942,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_finger_caress_B_Refuse_1"
+                                "com_sex_finger_caress_B_Refuse_1",
+                                "com_sex_finger_caress_B_Refuse_5",
+                                "com_sex_finger_caress_B_Refuse_6"
                             ]
                         },
                         {
@@ -1060,7 +1071,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_finger_caress_B_Refuse_2"
+                                "com_sex_finger_caress_B_Refuse_2",
+                                "com_sex_finger_caress_B_Refuse_3",
+                                "com_sex_finger_caress_B_Refuse_4"
                             ]
                         },
                         {
@@ -1135,7 +1148,9 @@
                             },
                             "_comment": "施方 com_sex_finger_caress_B 进行中",
                             "responses": [
-                                "com_sex_finger_caress_B_Ongoing_10"
+                                "com_sex_finger_caress_B_Ongoing_10",
+                                "com_sex_finger_caress_B_Ongoing_11",
+                                "com_sex_finger_caress_B_Ongoing_12"
                             ]
                         }
                     ]
@@ -1311,12 +1326,27 @@
                 "com_sex_finger_caress_B_Climax_sleeping_2": "$self$在睡梦中发出一声压抑的轻吟，身体无意识地剧烈颤抖着到达了顶峰，随后又软软地陷入沉睡。",
                 "com_sex_finger_caress_B_Climax_unconscious_1": "失去意识的$self$无法做出任何回应，身体却本能地弓起、剧烈痉挛着迎来了高潮。",
                 "com_sex_finger_caress_B_Climax_unconscious_2": "昏迷中的$self$双目紧闭，只有不受控制颤抖的躯体暴露出她刚刚攀上了顶峰。",
-                "com_sex_finger_caress_B_76": "(unimplemented)",
-                "com_sex_finger_caress_B_77": "(unimplemented)",
-                "com_sex_finger_caress_B_Begin_19": "(unimplemented)",
-                "com_sex_finger_caress_B_Ongoing_10": "(unimplemented)",
-                "com_sex_finger_caress_B_Refuse_1": "(unimplemented)",
-                "com_sex_finger_caress_B_Refuse_2": "(unimplemented)"
+                "com_sex_finger_caress_B_76": "$self$收回手晃了晃指尖：“感觉怎么样？”",
+                "com_sex_finger_caress_B_77": "“已经硬起来了啊……挺敏感的嘛。”$self$指腹轻轻打着圈。",
+                "com_sex_finger_caress_B_Begin_19": "“别缩着，$target$，我力道会放轻点的。”",
+                "com_sex_finger_caress_B_Ongoing_10": "$self$用指腹夹住那颗硬起的乳尖轻轻捻动，顺口道：“挺敏感的嘛。”",
+                "com_sex_finger_caress_B_Refuse_1": "“让我去摸别人的胸？没那兴致。”",
+                "com_sex_finger_caress_B_Refuse_2": "“行吧，不让揉胸就算了。”",
+                "com_sex_finger_caress_B_Refuse_3": "$self$收回伸出去的手，挑了挑眉：“随你咯，小气。”",
+                "com_sex_finger_caress_B_Refuse_4": "“躲这么快干嘛，我不碰就是了。”",
+                "com_sex_finger_caress_B_Ongoing_11": "“别总挺着胸往我手上凑啊，再揉下去可就停不住了。”$self$一边拨弄一边偏头看了一眼。",
+                "com_sex_finger_caress_B_Ongoing_12": "$self$掌心托着柔软的胸部来回揉按着：“这反应还挺老实的。”",
+                "com_sex_finger_caress_B_Begin_20": "$self$指尖贴上对方的胸口，抬眼看了$target$一下：“挺软的嘛。”",
+                "com_sex_finger_caress_B_Begin_21": "“放松点，先从这边开始。”",
+                "com_sex_finger_caress_B_78": "$self$感觉到手下的乳尖明显充血挺立，嘴角弯了一下：“这么快就有反应了？”",
+                "com_sex_finger_caress_B_79": "“呼……呼吸都变重了呢，很舒服吧？”",
+                "com_sex_finger_caress_B_Refuse_5": "$self$往后退了半步，直接回绝了$target$：“这种事别指使我。”",
+                "com_sex_finger_caress_B_Refuse_6": "“抱歉，$target$，我不想动手。”",
+                "com_sex_finger_caress_B_Climax_sleeping_3": "睡梦里的$self$喘息陡然急促了一瞬，胸口随着高潮的余韵轻轻起伏，眼皮却依旧沉沉合着。",
+                "com_sex_finger_caress_B_Climax_unconscious_3": "毫无知觉的$self$喉间溢出一声微弱的气音，躯体在高潮的余波中微微抽搐，依旧没有清醒。",
+                "com_sex_finger_caress_B_80": "“这边挺有弹性的，揉起来很顺手。”$self$看了眼$target$的反应。",
+                "com_sex_finger_caress_B_81": "“行了，先缓一下吧。”$self$放慢了手上的力道。",
+                "com_sex_finger_caress_B_Climax_timestop_3": "凝固的躯体在极致的刺激下微微战栗，挺翘的乳尖早已充血硬起，$self$却对这番潮热的高潮全无察觉。"
             },
             "en-us": {
                 "com_sex_finger_caress_B_Climax_timestop_1": "Frozen in stopped time, $self$'s body shudders through a silent climax without any awareness, her gaze remaining blank and still.",

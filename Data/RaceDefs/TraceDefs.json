@@ -186,6 +186,7 @@
                 "allowRandomSpread": true,
                 "spreadChance": 0.3,
                 "matter": "Liquid",
+                "liquidItemID": "consumable_lube",
                 "evaporationPerMinute": 0.05
             },
             {

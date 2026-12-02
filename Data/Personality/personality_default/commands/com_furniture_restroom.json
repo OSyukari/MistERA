@@ -66,7 +66,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_restroom_1"
+                                "com_furniture_restroom_1",
+                                "com_furniture_restroom_2",
+                                "com_furniture_restroom_3"
                             ],
                             "variants": [
                                 {
@@ -135,7 +137,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_restroom_Begin_2"
+                                "com_furniture_restroom_Begin_2",
+                                "com_furniture_restroom_Begin_3",
+                                "com_furniture_restroom_Begin_4"
                             ]
                         }
                     ]
@@ -194,7 +198,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_furniture_restroom_Refuse_1"
+                                "com_furniture_restroom_Refuse_1",
+                                "com_furniture_restroom_Refuse_3",
+                                "com_furniture_restroom_Refuse_4"
                             ]
                         },
                         {
@@ -234,7 +240,9 @@
                             ],
                             "_comment": "受方 → 对方 ｜ 进行中",
                             "responses": [
-                                "com_furniture_restroom_Ongoing_Receiver_4"
+                                "com_furniture_restroom_Ongoing_Receiver_4",
+                                "com_furniture_restroom_Ongoing_Receiver_5",
+                                "com_furniture_restroom_Ongoing_Receiver_6"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -257,7 +265,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_restroom_Ongoing_2"
+                                "com_furniture_restroom_Ongoing_2",
+                                "com_furniture_restroom_Ongoing_3",
+                                "com_furniture_restroom_Ongoing_4"
                             ],
                             "variants": [
                                 {
@@ -327,7 +337,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_furniture_restroom_Tryjoin_Fallback_1"
+                                "com_furniture_restroom_Tryjoin_Fallback_1",
+                                "com_furniture_restroom_Tryjoin_Fallback_2",
+                                "com_furniture_restroom_Tryjoin_Fallback_3"
                             ]
                         }
                     ]
@@ -357,7 +369,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_furniture_restroom_Joined_Fallback_1"
+                                "com_furniture_restroom_Joined_Fallback_1",
+                                "com_furniture_restroom_Joined_Fallback_2",
+                                "com_furniture_restroom_Joined_Fallback_3"
                             ]
                         }
                     ]
@@ -387,7 +401,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_furniture_restroom_Join_Refused_Fallback_1"
+                                "com_furniture_restroom_Join_Refused_Fallback_1",
+                                "com_furniture_restroom_Join_Refused_Fallback_2",
+                                "com_furniture_restroom_Join_Refused_Fallback_3"
                             ]
                         }
                     ]
@@ -524,7 +540,7 @@
                 "com_furniture_restroom_JoinFailed_Self_1": "“抱歉啊$target$，这儿一次就够一个人用，你稍等。”",
                 "com_furniture_restroom_JoinFailed_Self_2": "$self$压着声音回道：“马上好，先别进来。”",
                 "com_furniture_restroom_JoinFailed_Self_3": "“现在不太方便，$target$先去外面候着吧。”",
-                "com_furniture_restroom_Ongoing_Receiver_4": "$self$点点头，照常应对着。",
+                "com_furniture_restroom_Ongoing_Receiver_4": "$self$点点头，照常应对着，目光却识趣地往别处挪了挪。",
                 "com_furniture_restroom_Refuse_RefuseCtx_1": "$self$摇摇头回绝了这个要求。",
                 "com_furniture_restroom_Begin_Fallback_1": "$self$朝洗手间的方向走了过去。",
                 "com_furniture_restroom_Refuse_Fallback_1": "$self$摇摇头：“我现在还不用去。”",
@@ -533,13 +549,29 @@
                 "com_furniture_restroom_Tryjoin_Fallback_1": "$self$在门边问了一句：“方便一起进去用一下吗？”",
                 "com_furniture_restroom_Joined_Fallback_1": "$self$走了进来，站在另一侧整理起来。",
                 "com_furniture_restroom_Join_Refused_Fallback_1": "$self$停下脚步：“那我等会儿再来。”",
-                "com_furniture_restroom_1": "(unimplemented)",
+                "com_furniture_restroom_1": "$self$整理好衣物走出来，长舒了一口气：“久等了。”",
                 "com_furniture_restroom_Begin_1": "(unimplemented)",
-                "com_furniture_restroom_Begin_2": "(unimplemented)",
+                "com_furniture_restroom_Begin_2": "“先等我一下，我得去趟厕所。”",
                 "com_furniture_restroom_Ongoing_1": "(unimplemented)",
-                "com_furniture_restroom_Ongoing_2": "(unimplemented)",
-                "com_furniture_restroom_Refuse_1": "(unimplemented)",
-                "com_furniture_restroom_Refuse_2": "(unimplemented)"
+                "com_furniture_restroom_Ongoing_2": "$self$背过身去整理着衣物，没怎么看旁边的$target$：“很快就好，别一直盯着这边。”",
+                "com_furniture_restroom_Refuse_1": "“行吧，那我再忍忍，或者换个地方。”",
+                "com_furniture_restroom_Refuse_2": "(unimplemented)",
+                "com_furniture_restroom_Refuse_3": "$self$皱了皱眉，朝$target$摆摆手：“不让用就算了。”",
+                "com_furniture_restroom_Refuse_4": "“真小气……那我另找个隔间去。”",
+                "com_furniture_restroom_Join_Refused_Fallback_2": "“行，你先用着，我在外头等。”$self$退开半步让出门口。",
+                "com_furniture_restroom_Join_Refused_Fallback_3": "“没事，我也不算太急，回头再来。”",
+                "com_furniture_restroom_2": "“行了，舒服多了，继续吧。”",
+                "com_furniture_restroom_3": "$self$洗了手甩干水珠，朝$target$点了点头：“没让你等太久吧？”",
+                "com_furniture_restroom_Ongoing_Receiver_5": "“没事，你慢慢来，我不急。”$self$站在一旁随口回道。",
+                "com_furniture_restroom_Ongoing_Receiver_6": "$self$抱起胳膊等在旁边：“好了叫我一声就行。”",
+                "com_furniture_restroom_Joined_Fallback_2": "“谢了，我很快就好。”$self$顺手带上门走到空位边。",
+                "com_furniture_restroom_Joined_Fallback_3": "$self$点头应了声，径直走进旁边的隔间。",
+                "com_furniture_restroom_Begin_3": "$self$朝$target$抬了下手示意稍等，神色有些憋不住似的：“马上就好。”",
+                "com_furniture_restroom_Begin_4": "“抱歉，借过一下，我去方便下。”",
+                "com_furniture_restroom_Ongoing_3": "“呃……能先稍微转过去一点吗？”$self$压低声音说了一句。",
+                "com_furniture_restroom_Ongoing_4": "$self$低头忙着自己的事，嘴里含糊应了声：“马上完事。”",
+                "com_furniture_restroom_Tryjoin_Fallback_2": "“厕位够的话，能让我也顺便用一下吗？”$self$敲了敲门框问道。",
+                "com_furniture_restroom_Tryjoin_Fallback_3": "$self$站在门口探头看了看：“介意多我一个吗？”"
             }
         }
     }

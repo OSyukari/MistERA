@@ -140,7 +140,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_ears_Begin_1"
+                                "com_touch_ears_Begin_1",
+                                "com_touch_ears_Begin_2",
+                                "com_touch_ears_Begin_3"
                             ]
                         }
                     ],
@@ -396,7 +398,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_ears_1"
+                                "com_touch_ears_1",
+                                "com_touch_ears_5",
+                                "com_touch_ears_6"
                             ],
                             "variants": [
                                 {
@@ -405,7 +409,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_touch_ears_2"
+                                        "com_touch_ears_2",
+                                        "com_touch_ears_3",
+                                        "com_touch_ears_4"
                                     ]
                                 }
                             ]
@@ -518,7 +524,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_touch_ears_Refuse_2"
+                                "com_touch_ears_Refuse_2",
+                                "com_touch_ears_Refuse_3",
+                                "com_touch_ears_Refuse_4"
                             ]
                         }
                     ],
@@ -565,7 +573,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_ears_Ongoing_1"
+                                "com_touch_ears_Ongoing_1",
+                                "com_touch_ears_Ongoing_2",
+                                "com_touch_ears_Ongoing_3"
                             ]
                         }
                     ]
@@ -650,12 +660,22 @@
                 "com_touch_ears_Ongoing_NPC_3": "$self$语气轻松地对$target$说道：\"行啦，再捏下去耳朵都要红透了。\"",
                 "com_touch_ears_Begin_Receiver_1": "$self$顺从地配合着$target$的动作。",
                 "com_touch_ears_Ongoing_Fallback_1": "$self$耳廓微微一动，静静地受着这番触碰。",
-                "com_touch_ears_Begin_1": "(unimplemented)",
-                "com_touch_ears_1": "(unimplemented)",
-                "com_touch_ears_2": "(unimplemented)",
-                "com_touch_ears_Ongoing_1": "(unimplemented)",
+                "com_touch_ears_Begin_1": "“别躲，$target$，我就碰一下耳朵。”",
+                "com_touch_ears_1": "$self$收回手指：“行了，不逗你了。”",
+                "com_touch_ears_2": "“耳垂软软的，捏着还挺上瘾。”",
+                "com_touch_ears_Ongoing_1": "$self$用指腹轻揉着对方的耳垂，顺口道：“这么快就红透了？”",
                 "com_touch_ears_Refuse_1": "(unimplemented)",
-                "com_touch_ears_Refuse_2": "(unimplemented)"
+                "com_touch_ears_Refuse_2": "“怕痒啊？那不碰耳朵就是了。”",
+                "com_touch_ears_Refuse_3": "$self$收回手，挑了挑眉：“行吧，看来这是敏感带。”",
+                "com_touch_ears_Refuse_4": "“躲这么快，我不碰了行吧。”",
+                "com_touch_ears_Begin_2": "$self$凑近了些，指尖朝对方的耳廓伸去：“耳朵红了没？”",
+                "com_touch_ears_Begin_3": "“让我捏一下耳垂，很快就好。”",
+                "com_touch_ears_3": "$self$指腹轻轻揉了一下才松开：“怎么这么烫啊，敏感到这地步？”",
+                "com_touch_ears_4": "“挺乖的，没乱躲。”$self$收回手笑了笑。",
+                "com_touch_ears_Ongoing_2": "“别缩脖子嘛，我又没用力捏。”$self$指尖沿着耳廓滑过。",
+                "com_touch_ears_Ongoing_3": "$self$看着对方微颤的肩头，嘴角弯了一下：“挺敏感的嘛。”",
+                "com_touch_ears_5": "“耳朵挺怕痒的嘛？”$self$偏头看了看$target$。",
+                "com_touch_ears_6": "“摸起来热乎乎的。”$self$随手理了理指尖。"
             },
             "en-us": {
                 "com_touch_ears_Begin_Allow_1": "$self$ naturally leans her cheek into $target$'s palm, letting out a comfortable hum. \"Mmm... that tickles.\"",

@@ -125,7 +125,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_player_putDownHere_Fallback_1"
+                                "com_player_putDownHere_Fallback_1",
+                                "com_player_putDownHere_Fallback_2",
+                                "com_player_putDownHere_Fallback_3"
                             ]
                         }
                     ]
@@ -242,7 +244,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_player_putDownHere_Begin_Fallback_1"
+                                "com_player_putDownHere_Begin_Fallback_1",
+                                "com_player_putDownHere_Begin_Fallback_2",
+                                "com_player_putDownHere_Begin_Fallback_3"
                             ]
                         }
                     ]
@@ -303,7 +307,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_player_putDownHere_Refuse_5"
+                                "com_player_putDownHere_Refuse_5",
+                                "com_player_putDownHere_Refuse_6",
+                                "com_player_putDownHere_Refuse_7"
                             ]
                         }
                     ]
@@ -370,7 +376,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_player_putDownHere_Tryjoin_Fallback_1"
+                                "com_player_putDownHere_Tryjoin_Fallback_1",
+                                "com_player_putDownHere_Tryjoin_Fallback_2",
+                                "com_player_putDownHere_Tryjoin_Fallback_3"
                             ]
                         }
                     ]
@@ -402,7 +410,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_player_putDownHere_Joined_Fallback_1"
+                                "com_player_putDownHere_Joined_Fallback_1",
+                                "com_player_putDownHere_Joined_Fallback_2",
+                                "com_player_putDownHere_Joined_Fallback_3"
                             ]
                         }
                     ]
@@ -434,7 +444,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_player_putDownHere_Join_Refused_Fallback_1"
+                                "com_player_putDownHere_Join_Refused_Fallback_1",
+                                "com_player_putDownHere_Join_Refused_Fallback_2",
+                                "com_player_putDownHere_Join_Refused_Fallback_3"
                             ]
                         }
                     ]
@@ -583,14 +595,26 @@
                 "com_player_putDownHere_JoinFailed_Receiver_1": "“不用麻烦啦$target$，这会儿已经放稳了。”",
                 "com_player_putDownHere_JoinFailed_Receiver_2": "$self$朝$target$摆摆手：“你忙你的去吧，这边没问题。”",
                 "com_player_putDownHere_JoinFailed_Receiver_3": "“没事$target$，这点距离我自己能站住。”",
-                "com_player_putDownHere_Join_Refused_Fallback_1": "$self$退开半步：“好，那你来安置吧。”",
-                "com_player_putDownHere_Fallback_1": "$self$把人安顿在了这里。",
-                "com_player_putDownHere_Tryjoin_Fallback_1": "$self$走近一步：“需要我帮忙搭把手吗？”",
+                "com_player_putDownHere_Join_Refused_Fallback_1": "“好，那你来安置吧。”",
+                "com_player_putDownHere_Fallback_1": "$self$活动了一下发僵的肩膀：“站稳了吧？”",
+                "com_player_putDownHere_Tryjoin_Fallback_1": "“需要我帮忙搭把手吗？”",
                 "com_player_putDownHere_Refuse_Fallback_1": "$self$摇摇头：“放这儿不太合适吧。”",
-                "com_player_putDownHere_Joined_Fallback_1": "$self$上前扶了一把，帮着把人放稳。",
-                "com_player_putDownHere_Begin_Fallback_1": "$self$看了看脚边，准备就地把人放下。",
+                "com_player_putDownHere_Joined_Fallback_1": "“扶稳了，你放手就行。”",
+                "com_player_putDownHere_Begin_Fallback_1": "“就这儿吧，你先试着站稳。”",
                 "com_player_putDownHere_Refuse_4": "(unimplemented)",
-                "com_player_putDownHere_Refuse_5": "(unimplemented)"
+                "com_player_putDownHere_Refuse_5": "“不愿在这儿待着？那随便你。”",
+                "com_player_putDownHere_Tryjoin_Fallback_2": "$self$走近一步问道：“我看你一个人不太好放稳。”",
+                "com_player_putDownHere_Tryjoin_Fallback_3": "“我来扶一把吧，免得摔了。”",
+                "com_player_putDownHere_Fallback_2": "“总算轻快了，你自己活动活动。”",
+                "com_player_putDownHere_Fallback_3": "$self$退开半步看了眼周围：“这儿落脚还算稳当。”",
+                "com_player_putDownHere_Begin_Fallback_2": "$self$低头看了看脚边：“地上没东西挡着，慢点落脚。”",
+                "com_player_putDownHere_Begin_Fallback_3": "“抱了一路有点沉，先在这儿歇口气。”",
+                "com_player_putDownHere_Refuse_6": "$self$收回手站直：“行吧，那你自己找地方去。”",
+                "com_player_putDownHere_Refuse_7": "“没关系，我也就是顺手把人放这儿。”",
+                "com_player_putDownHere_Join_Refused_Fallback_2": "$self$退开半步让出空位：“你自己小心点。”",
+                "com_player_putDownHere_Join_Refused_Fallback_3": "“行，用不着我帮忙我就先走了。”",
+                "com_player_putDownHere_Joined_Fallback_2": "$self$上前托了一把：“这样就稳当多了。”",
+                "com_player_putDownHere_Joined_Fallback_3": "“顺手的事，不客气。”"
             }
         }
     }

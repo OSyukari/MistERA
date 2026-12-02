@@ -25,7 +25,8 @@
                             "_comment": "时停中",
                             "responses": [
                                 "com_sex_oral_V_Climax_timestop_1",
-                                "com_sex_oral_V_Climax_timestop_2"
+                                "com_sex_oral_V_Climax_timestop_2",
+                                "com_sex_oral_V_Climax_timestop_3"
                             ]
                         },
                         {
@@ -42,7 +43,8 @@
                             "_comment": "睡眠中",
                             "responses": [
                                 "com_sex_oral_V_Climax_sleeping_1",
-                                "com_sex_oral_V_Climax_sleeping_2"
+                                "com_sex_oral_V_Climax_sleeping_2",
+                                "com_sex_oral_V_Climax_sleeping_3"
                             ]
                         },
                         {
@@ -61,7 +63,8 @@
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
                                 "com_sex_oral_V_Climax_unconscious_1",
-                                "com_sex_oral_V_Climax_unconscious_2"
+                                "com_sex_oral_V_Climax_unconscious_2",
+                                "com_sex_oral_V_Climax_unconscious_3"
                             ]
                         },
                         {
@@ -350,7 +353,9 @@
                             },
                             "_comment": "施方 开始 com_sex_oral_V",
                             "responses": [
-                                "com_sex_oral_V_Begin_28"
+                                "com_sex_oral_V_Begin_28",
+                                "com_sex_oral_V_Begin_29",
+                                "com_sex_oral_V_Begin_30"
                             ],
                             "variants": [
                                 {
@@ -938,7 +943,9 @@
                                     },
                                     "_comment": "施方 com_sex_oral_V 结果正面",
                                     "responses": [
-                                        "com_sex_oral_V_121"
+                                        "com_sex_oral_V_121",
+                                        "com_sex_oral_V_122",
+                                        "com_sex_oral_V_123"
                                     ],
                                     "variants": [
                                         {
@@ -1152,7 +1159,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_oral_V_Refuse_1"
+                                "com_sex_oral_V_Refuse_1",
+                                "com_sex_oral_V_Refuse_5",
+                                "com_sex_oral_V_Refuse_6"
                             ]
                         },
                         {
@@ -1294,7 +1303,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_oral_V_Refuse_2"
+                                "com_sex_oral_V_Refuse_2",
+                                "com_sex_oral_V_Refuse_3",
+                                "com_sex_oral_V_Refuse_4"
                             ]
                         }
                     ],
@@ -1583,10 +1594,21 @@
                 "com_sex_oral_V_Climax_sleeping_2": "$self$在睡梦中发出一声压抑的轻吟，身体无意识地剧烈颤抖着到达了顶峰，随后又软软地陷入沉睡。",
                 "com_sex_oral_V_Climax_unconscious_1": "失去意识的$self$无法做出任何回应，身体却本能地弓起、剧烈痉挛着迎来了高潮。",
                 "com_sex_oral_V_Climax_unconscious_2": "昏迷中的$self$双目紧闭，只有不受控制颤抖的躯体暴露出她刚刚攀上了顶峰。",
-                "com_sex_oral_V_121": "(unimplemented)",
-                "com_sex_oral_V_Begin_28": "(unimplemented)",
-                "com_sex_oral_V_Refuse_1": "(unimplemented)",
-                "com_sex_oral_V_Refuse_2": "(unimplemented)"
+                "com_sex_oral_V_121": "$self$抬起头喘了口气，嘴角沾着晶亮的淫水：“才舔几下就湿成这样了？”",
+                "com_sex_oral_V_Begin_28": "“别夹腿，$target$，我帮你舔一下。”",
+                "com_sex_oral_V_Refuse_1": "“让我用嘴去舔别人的小穴？这种事我不干。”",
+                "com_sex_oral_V_Refuse_2": "“行吧，不让舔下面就算了。”",
+                "com_sex_oral_V_Climax_timestop_3": "凝固的躯体在阴蒂与小穴的舔吮刺激下微微战栗，泄出淫水的$self$却对这番高潮全无察觉。",
+                "com_sex_oral_V_Refuse_3": "$self$直起身抹了抹嘴，挑了挑眉：“随你咯。”",
+                "com_sex_oral_V_Refuse_4": "“躲这么快干嘛，我又没硬要凑过去。”",
+                "com_sex_oral_V_Climax_sleeping_3": "睡梦里的$self$喘息陡然急促了一瞬，双腿随着高潮的余韵轻轻抽搐，眼皮却依旧沉沉合着。",
+                "com_sex_oral_V_Refuse_5": "$self$往后退了半步，直接回绝了$target$：“你自己来吧，别指使我。”",
+                "com_sex_oral_V_Refuse_6": "“抱歉，$target$，这个吩咐我没法照办。”",
+                "com_sex_oral_V_Climax_unconscious_3": "毫无知觉的$self$喉间溢出一声微弱的气音，躯体在高潮的余波中微微抽搐，依旧没有清醒。",
+                "com_sex_oral_V_Begin_29": "$self$俯身凑近对方的腿间，含糊交代了一句：“力道重了记得讲。”",
+                "com_sex_oral_V_Begin_30": "“放松点，先从外面舔起。”",
+                "com_sex_oral_V_122": "“呼……阴蒂肿得这么硬，挺舒服的吧？”$self$用指腹抹了下唇边。",
+                "com_sex_oral_V_123": "“味道还挺甜的嘛，腿都在抖了。”$self$朝$target$偏了下头。"
             },
             "en-us": {
                 "com_sex_oral_V_Climax_timestop_1": "Frozen in stopped time, $self$'s body shudders through a silent climax without any awareness, her gaze remaining blank and still.",

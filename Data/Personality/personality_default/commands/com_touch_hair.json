@@ -142,7 +142,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_hair_Begin_14"
+                                "com_touch_hair_Begin_14",
+                                "com_touch_hair_Begin_15",
+                                "com_touch_hair_Begin_16"
                             ]
                         }
                     ],
@@ -407,7 +409,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_hair_1"
+                                "com_touch_hair_1",
+                                "com_touch_hair_3",
+                                "com_touch_hair_4"
                             ],
                             "variants": [
                                 {
@@ -416,7 +420,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_touch_hair_2"
+                                        "com_touch_hair_2",
+                                        "com_touch_hair_5",
+                                        "com_touch_hair_6"
                                     ]
                                 }
                             ]
@@ -532,7 +538,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_touch_hair_Refuse_2"
+                                "com_touch_hair_Refuse_2",
+                                "com_touch_hair_Refuse_3",
+                                "com_touch_hair_Refuse_4"
                             ]
                         }
                     ],
@@ -579,7 +587,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_hair_Ongoing_1"
+                                "com_touch_hair_Ongoing_1",
+                                "com_touch_hair_Ongoing_2",
+                                "com_touch_hair_Ongoing_3"
                             ]
                         }
                     ]
@@ -676,12 +686,22 @@
                 "com_touch_hair_Ongoing_NPC_3": "$self$语气轻松地对$target$说道：\"行啦，再摸下去我真要犯困了。\"",
                 "com_touch_hair_Begin_Receiver_1": "$self$顺从地配合着$target$的动作。",
                 "com_touch_hair_Ongoing_Fallback_1": "$self$任由发丝被轻抚着，神情显得颇为安静。",
-                "com_touch_hair_Begin_14": "(unimplemented)",
-                "com_touch_hair_1": "(unimplemented)",
-                "com_touch_hair_2": "(unimplemented)",
-                "com_touch_hair_Ongoing_1": "(unimplemented)",
+                "com_touch_hair_Begin_14": "“别乱动，$target$，你这儿有点翘起来了，我帮你理一下。”",
+                "com_touch_hair_1": "$self$收回手：“行了，理顺了。”",
+                "com_touch_hair_2": "“发质真不错，摸起来滑溜溜的。”",
+                "com_touch_hair_Ongoing_1": "$self$指腹穿过发丝轻轻顺着，顺口道：“平时用什么洗的，还挺顺。”",
                 "com_touch_hair_Refuse_1": "(unimplemented)",
-                "com_touch_hair_Refuse_2": "(unimplemented)"
+                "com_touch_hair_Refuse_2": "“行吧，不让碰头发就算了。”",
+                "com_touch_hair_3": "“别老乱抓，刚顺好又该乱了。”$self$看了眼$target$。",
+                "com_touch_hair_4": "“摸起来挺软的。”$self$随口说了一句。",
+                "com_touch_hair_Begin_15": "$self$抬手凑近对方的发顶，顺口道：“看着挺顺滑的。”",
+                "com_touch_hair_Begin_16": "“我顺一下头发，很快就好。”",
+                "com_touch_hair_Refuse_3": "$self$收回手，挑了挑眉：“刚理好怕弄乱啊？”",
+                "com_touch_hair_Refuse_4": "“没事，我也就顺手帮你压一下翘起来的头发。”",
+                "com_touch_hair_Ongoing_2": "“别低头太猛，我这儿正顺着呢。”$self$一边理着发顶一边偏头看了一眼。",
+                "com_touch_hair_Ongoing_3": "$self$指尖把缠在一起的发梢理开：“好了，马上完事。”",
+                "com_touch_hair_5": "$self$把翘起的一缕发丝压平才松手：“这下看着利索多了。”",
+                "com_touch_hair_6": "“嗯，挺好打理的嘛。”$self$收回手指笑了笑。"
             },
             "en-us": {
                 "com_touch_hair_Begin_1": "$self$ naturally leans her head into $target$'s palm as if accustomed to it, letting out a comfortable hum.",

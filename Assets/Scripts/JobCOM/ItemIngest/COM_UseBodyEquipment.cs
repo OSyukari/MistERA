@@ -4,12 +4,13 @@ using System.Collections.Generic;
 /// <summary>Inventory commands for fitting a bandage and selecting a piercing on a chosen body part.</summary>
 public class COM_UseBodyEquipment : COM_UseItemCOM
 {
-    const string LowerPastyID = "body_equipment_bandage_lower";
     public BodyPartEquipSlot targetSlot;
     public List<string> fittedItemIDs = new List<string>();
     public string fallbackFittedItemID = "";
     /// <summary>One unit of the used item (bandage) is used up by a successful fitting; false = reusable (piercing tool).</summary>
     public bool consumeInnerItem = false;
+    /// <summary>True for carried wearable devices (plug, tail, vibrator): move one unit of the used item itself to the wearer and equip it.</summary>
+    public bool moveInnerItem = false;
     string skinKey;
     string fallbackEquipEventID;
     List<string> fittingEvents;
@@ -19,6 +20,8 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
     {
         base.InitializeChildCOM(baseCOM, item);
         skinKey = "Skin||" + targetSlot;
+        if (moveInnerItem && fittedItemIDs.Count == 0 && item != null)
+            fittedItemIDs.Add(item.ID);
         fittingEvents = new List<string>(fittedItemIDs.Count);
         foreach (var fittedID in fittedItemIDs)
         {
@@ -60,7 +63,22 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
     bool CanApply(Character_Trainable wearer)
     {
         if (wearer?.Body == null || string.IsNullOrEmpty(skinKey)) return false;
-        if (targetSlot == BodyPartEquipSlot.Lower) return FindLowerSlot(wearer) != null;
+        if (targetSlot == BodyPartEquipSlot.Lower)
+        {
+            if (FindLowerSlot(wearer) == null) return false;
+            if (fittedItemIDs.Count > 0)
+            {
+                if (fittingEvents != null)
+                {
+                    int i = 0;
+                    while (i < fittingEvents.Count && EquipmentEventUtility.IsCoolingDown(wearer, fittingEvents[i])) i++;
+                    if (i >= fittingEvents.Count) return false;
+                }
+                var probe = new Item_Instance(fittedItemIDs[0], "");
+                if (probe.Comp_Equippable != null && !wearer.Body.CanEquipWithoutReplacing(probe)) return false;
+            }
+            return true;
+        }
         bool primaryAvailable = true;
         if (fittingEvents != null)
         {
@@ -75,18 +93,10 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
             {
                 if (!organ.availableSlots.Contains(targetSlot)) continue;
                 hasPrimarySlot = true;
-                if (primaryAvailable && IsSlotEmpty(organ))
-                    return targetSlot != BodyPartEquipSlot.Clitoris || !HasLegacyLowerPasty(wearer);
+                if (primaryAvailable && IsSlotEmpty(organ)) return true;
             }
         }
         return HasLowerRoute && !hasPrimarySlot && FindLowerSlot(wearer) != null;
-    }
-
-    static bool HasLegacyLowerPasty(Character_Trainable wearer)
-    {
-        foreach (var part in wearer.Body.Body)
-            if (wearer.Body.ResolveEquip(part.GetLowerSkinEquipment())?.BaseID == LowerPastyID) return true;
-        return false;
     }
 
     BodyPart_Instance FindLowerSlot(Character_Trainable wearer)
@@ -184,9 +194,7 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
     void ApplyToSlot(FactionInventory source, Character_Trainable actor, Character_Trainable wearer,
         BodyInternal_Instance organ, Func<bool> stillHere)
     {
-        bool StillValid() => stillHere() && wearer.Body.Internals.Contains(organ)
-            && IsSlotEmpty(organ)
-            && (targetSlot != BodyPartEquipSlot.Clitoris || !HasLegacyLowerPasty(wearer));
+        bool StillValid() => stillHere() && wearer.Body.Internals.Contains(organ) && IsSlotEmpty(organ);
         if (!StillValid()) return;
 
         // NPC: the first shape that fits, no choice
@@ -236,13 +244,17 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
 
     /// <summary>Why this shape can't go on the organ: the wearer's restrictions (CanBeWornBy), or the organ has no such
     /// slot. "" = it fits (occupancy is checked when fitting).</summary>
-    static string ShapeBlockReason(string itemID, Character_Trainable wearer, BodyInternal_Instance organ)
+    string ShapeBlockReason(string itemID, Character_Trainable wearer, BodyInternal_Instance organ)
     {
         if (scr_System_Serializer.current.GetByNameOrID_Item_Base(itemID) == null)
             return LocalizeDictionary.QueryThenParse("Equipment_ShapeNoSlot");
         var probe = new Item_Instance(itemID, "");
         var comp = probe.Comp_Equippable;
-        if (comp == null || !organ.PreviewEquip(probe, out _))
+        if (comp == null)
+            return LocalizeDictionary.QueryThenParse("Equipment_ShapeNoSlot");
+        if (comp.RequiresSlotConfig && targetSlot != BodyPartEquipSlot.None)
+            probe.SetBoundEquipSlot(targetSlot);
+        if (!organ.PreviewEquip(probe, out _))
             return LocalizeDictionary.QueryThenParse("Equipment_ShapeNoSlot");
         if (comp.CanBeWornBy(wearer, out string reason)) return "";
         return reason.Length > 0 ? reason : LocalizeDictionary.QueryThenParse("Equipment_ShapeNoSlot");
@@ -256,11 +268,30 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
         var probe = new Item_Instance(itemID, "");
         var comp = probe.Comp_Equippable;
         if (comp == null || EquipmentEventUtility.IsCoolingDown(wearer, comp.EquipEventID)) return;
+        if (comp.RequiresSlotConfig && targetSlot != BodyPartEquipSlot.None)
+            probe.SetBoundEquipSlot(targetSlot);
         // the request still matches the world: same people here, target free, the item still in the source
         bool StillValid() => stillValid() && source.GetItem(InnerItem.ID) != null
             && (target != null || wearer.Body.CanEquipWithoutReplacing(probe));
         bool Commit()
         {
+            if (moveInnerItem)
+            {
+                var device = source.RemoveItem(InnerItem.ID, wearer);
+                if (device == null) return false;
+                var prevSlot = device.boundEquipSlot;
+                var deviceComp = EquipmentEventUtility.NormalizeConfigurableItem(device);
+                if (deviceComp != null && deviceComp.RequiresSlotConfig && targetSlot != BodyPartEquipSlot.None)
+                    device.SetBoundEquipSlot(targetSlot);
+                if (wearer.CommitEquipItem(device.RefID, target: target))
+                {
+                    if (wearer.Inventory.AddItem(device)) return true;
+                    wearer.Body.UnequipItem(device.RefID);
+                }
+                device.SetBoundEquipSlot(prevSlot);
+                source.AddItem(device);
+                return false;
+            }
             Item_Instance consumed = null;
             if (consumeInnerItem)
             {

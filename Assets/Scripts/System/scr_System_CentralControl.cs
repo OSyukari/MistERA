@@ -1327,6 +1327,7 @@ public class SaveFile
     public scr_System_CampaignManager_Serializable Campaign;
     public Dictionary<string, EventManager.EventCooldown> EventCooldowns;
     public List<EventManager.ActiveEventChain> EventChains;
+    public List<EventManager.ActiveDeviceChain> DeviceVibrationChains;
 
     public SaveFile() { }
     public SaveFile(bool createNew)
@@ -1338,6 +1339,7 @@ public class SaveFile
         this.Campaign = scr_System_CampaignManager.current.GetSerializable();
         this.EventCooldowns = scr_UpdateHandler.current.EventHandler.eventCooldowns;
         this.EventChains = scr_UpdateHandler.current.EventHandler.activeChains;
+        this.DeviceVibrationChains = scr_UpdateHandler.current.EventHandler.activeDeviceChains;
         this.Version = Application.version;
         this.Language = LocalizeDictionary.Instance.Index.cachedLang;
         this.SaveDescription = LocalizeDictionary.QueryThenParse("ui_load_fileDescription")
@@ -1377,6 +1379,9 @@ public class SaveFile
                 EventCooldowns ?? new Dictionary<string, EventManager.EventCooldown>();
             scr_UpdateHandler.current.EventHandler.activeChains =
                 EventChains ?? new List<EventManager.ActiveEventChain>();
+            scr_UpdateHandler.current.EventHandler.activeDeviceChains =
+                DeviceVibrationChains ?? new List<EventManager.ActiveDeviceChain>();
+            scr_UpdateHandler.current.EventHandler.ReconcileDeviceSchedules();
         }
         finally { LoadingVersion = null; }
     }

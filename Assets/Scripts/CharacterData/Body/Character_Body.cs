@@ -138,6 +138,9 @@ public class Character_Body
         {
             if (part.HasTraces) n += part.Traces.Count;
             foreach (var organ in part.internals) if (organ.HasTraces) n += organ.Traces.Count;
+            if (part.artificialInternals != null)
+                for (int a = 0; a < part.artificialInternals.Count; a++)
+                    if (part.artificialInternals[a].HasTraces) n += part.artificialInternals[a].Traces.Count;
         }
         return n;
     }
@@ -152,6 +155,9 @@ public class Character_Body
         {
             if (part.HasTraces) TraceUtility.Tick(part, minutes);
             foreach (var organ in part.internals) if (organ.HasTraces) TraceUtility.Tick(organ, minutes);
+            if (part.artificialInternals != null)
+                for (int a = 0; a < part.artificialInternals.Count; a++)
+                    if (part.artificialInternals[a].HasTraces) TraceUtility.Tick(part.artificialInternals[a], minutes);
         }
     }
 
@@ -432,7 +438,12 @@ public class Character_Body
             if (internals == null || internals.Count < 1)
             {
                 internals = new List<BodyInternal_Instance>();
-                foreach (BodyPart_Instance b in Body) internals.AddRange(b.internals);
+                foreach (BodyPart_Instance b in Body)
+                {
+                    internals.AddRange(b.internals);
+                    if (b.artificialInternals != null && b.artificialInternals.Count > 0)
+                        internals.AddRange(b.artificialInternals);
+                }
             }
             return internals;
         }
@@ -936,12 +947,27 @@ public class Character_Body
         return true;
     }
 
+    readonly struct MainSlotCarrier
+    {
+        public readonly BodyPart_Instance Part;
+        public readonly BodyInternal_Instance Organ;
+        public MainSlotCarrier(BodyPart_Instance part) { Part = part; Organ = null; }
+        public MainSlotCarrier(BodyInternal_Instance organ) { Part = null; Organ = organ; }
+        public int GetRef(string key) => Part != null ? Part.GetMainRef(key) : Organ.GetMainRef(key);
+        public void SetRef(string key, int itemRefID, ItemComponent_Equippable comp)
+        {
+            if (Part != null) Part.SetMainRef(key, itemRefID);
+            else Organ.SetMainRef(key, itemRefID, comp);
+        }
+    }
+
     /// <summary>
-    /// Every equipSlot key of the item with the body parts carrying it, first part first (left-first, like the legacy
-    /// per-part loop for Hand / Thigh pairs). keys[i] is claimed on candidates[i]; duplicate slots resolve once.
-    /// False when a key lives on no body part (organ items - Mouth, Nipples... - take the legacy organ path instead).
+    /// Every equipSlot key of the item with the body parts or biological organs carrying it, first part first (left-first,
+    /// like the legacy per-part loop for Hand / Thigh pairs). Supports items spanning body parts and organs (e.g. double
+    /// strap-on: Lower on Pelvis + Vagina on Vagina). keys[i] is claimed on candidates[i]; duplicate slots resolve once.
     /// </summary>
-    bool TryResolveMainSlots(Item_Instance item, out List<string> keys, out List<List<BodyPart_Instance>> candidates)
+    bool TryResolveMainSlots(Item_Instance item, out List<string> keys, out List<List<MainSlotCarrier>> candidates,
+        BodyInternal_Instance targetOrgan = null)
     {
         keys = null;
         candidates = null;
@@ -949,14 +975,25 @@ public class Character_Body
         if (comp == null || comp.equipSlot == null || comp.equipSlot.Count == 0) return false;
         var seen = new HashSet<string>();
         keys = new List<string>(comp.equipSlot.Count);
-        candidates = new List<List<BodyPart_Instance>>(comp.equipSlot.Count);
+        candidates = new List<List<MainSlotCarrier>>(comp.equipSlot.Count);
         foreach (var slot in comp.equipSlot)
         {
             string key = comp.equipLayer.ToString() + "||" + slot.ToString();
             if (!seen.Add(key)) continue;
-            var carriers = new List<BodyPart_Instance>();
+            var carriers = new List<MainSlotCarrier>();
             foreach (BodyPart_Instance part in Body)
-                if (part.HasMainKey(key)) carriers.Add(part);
+                if (part.HasMainKey(key)) carriers.Add(new MainSlotCarrier(part));
+            if (carriers.Count == 0)
+            {
+                if (targetOrgan != null && !targetOrgan.IsArtificial && targetOrgan.HasMainKey(key))
+                    carriers.Add(new MainSlotCarrier(targetOrgan));
+                else
+                {
+                    foreach (BodyPart_Instance part in Body)
+                        for (int o = 0; o < part.internals.Count; o++)
+                            if (part.internals[o].HasMainKey(key)) carriers.Add(new MainSlotCarrier(part.internals[o]));
+                }
+            }
             if (carriers.Count == 0) return false;
             keys.Add(key);
             candidates.Add(carriers);
@@ -966,8 +1003,8 @@ public class Character_Body
 
     /// <summary>
     /// Mirrors EquipMainSlots without changing anything: every main slot is free, already the item's, or holds an item
-    /// that could come off. resolvable = the slots live on body parts (false = organ item, use the legacy part preview);
-    /// replaces = at least one slot would displace another item.
+    /// that could come off. resolvable = every slot lives on a body part or organ; replaces = at least one slot would
+    /// displace another item.
     /// </summary>
     bool PreviewEquipMain(Item_Instance item, out bool resolvable, out bool replaces, bool preserveProtected = false)
     {
@@ -980,7 +1017,7 @@ public class Character_Body
             bool keyFits = false;
             for (int c = 0; c < candidates[i].Count; c++)
             {
-                int occupant = candidates[i][c].GetMainRef(keys[i]);
+                int occupant = candidates[i][c].GetRef(keys[i]);
                 if (occupant == -1 || occupant == item.RefID) { keyFits = true; break; }
                 if (preserveProtected && !CanReplaceOutfitEquipment(occupant)) continue;
                 keyFits = true;
@@ -994,32 +1031,33 @@ public class Character_Body
     }
 
     /// <summary>
-    /// Equips the item into its main slots on the resolved body parts (a leotard spans Torso on the chest and Lower
-    /// on the pelvis). Multi-slot items are all-or-nothing: a slot that can't be claimed rolls the whole item back off.
-    /// Displaced items are unequipped first (event-locked ones can refuse and keep their slot).
+    /// Equips the item into its main slots on the resolved body parts / organs (a leotard spans Torso + Lower; a double
+    /// strap-on spans Lower on Pelvis + Vagina on the vagina organ). Multi-slot items are all-or-nothing: a slot that
+    /// can't be claimed rolls the whole item back off. Displaced items are unequipped first.
     /// </summary>
-    bool EquipMainSlots(Item_Instance item, List<string> keys, List<List<BodyPart_Instance>> candidates, bool preserveProtected)
+    bool EquipMainSlots(Item_Instance item, List<string> keys, List<List<MainSlotCarrier>> candidates, bool preserveProtected)
     {
         // no-mutation pass: every key needs a slot that is free, ours, or allowed to come off
         for (int i = 0; i < keys.Count; i++)
             if (!HasViableMainSlot(item, keys[i], candidates[i], preserveProtected)) return false;
 
+        var comp = item.Comp_Equippable;
         bool equipped = false;
         for (int i = 0; i < keys.Count; i++)
         {
             for (int c = 0; c < candidates[i].Count; c++)
             {
-                BodyPart_Instance part = candidates[i][c];
-                int occupant = part.GetMainRef(keys[i]);
+                var carrier = candidates[i][c];
+                int occupant = carrier.GetRef(keys[i]);
                 if (occupant == item.RefID) { equipped = true; break; }
                 if (occupant != -1)
                 {
                     if (preserveProtected && !CanReplaceOutfitEquipment(occupant)) continue;
                     Owner.UnequipItem(occupant, -1, true);
-                    occupant = part.GetMainRef(keys[i]);
+                    occupant = carrier.GetRef(keys[i]);
                     if (occupant != -1) continue;
                 }
-                part.SetMainRef(keys[i], item.RefID);
+                carrier.SetRef(keys[i], item.RefID, comp);
                 equipped = true;
                 break;
             }
@@ -1027,7 +1065,7 @@ public class Character_Body
         if (!equipped) return false;
         // all-or-nothing: an item that only got some of its slots is rolled back whole
         for (int i = 0; i < keys.Count; i++)
-            if (!candidates[i].Exists(part => part.GetMainRef(keys[i]) == item.RefID))
+            if (!candidates[i].Exists(carrier => carrier.GetRef(keys[i]) == item.RefID))
             {
                 UnequipItem(item.RefID);
                 return false;
@@ -1036,11 +1074,11 @@ public class Character_Body
     }
 
     /// <summary>A main slot that is free, the item's own, or held by an item allowed to come off.</summary>
-    bool HasViableMainSlot(Item_Instance item, string key, List<BodyPart_Instance> candidates, bool preserveProtected)
+    bool HasViableMainSlot(Item_Instance item, string key, List<MainSlotCarrier> candidates, bool preserveProtected)
     {
         for (int c = 0; c < candidates.Count; c++)
         {
-            int occupant = candidates[c].GetMainRef(key);
+            int occupant = candidates[c].GetRef(key);
             if (occupant == -1 || occupant == item.RefID) return true;
             if (!preserveProtected || CanReplaceOutfitEquipment(occupant)) return true;
         }
@@ -1060,9 +1098,9 @@ public class Character_Body
         
         //Debug.Log($"Equipping {item.DisplayName} on {Owner.FirstName} with slots [{String.Join("|", comp.equipSlot)}]");
         bool equipped = false;
-        if (target != null)
+        if (target != null && comp.equipSlot.Count <= 1)
         {
-            if (!Internals.Contains(target) || !target.PreviewEquip(item, out bool replaces) || replaces) return false;
+            if (!Internals.Contains(target) || target.IsArtificial || !target.PreviewEquip(item, out bool replaces) || replaces) return false;
             equipped = target.EquipItem(item);
             // the part path clears these after its organs; the direct organ path has to do it itself
             if (equipped)
@@ -1075,9 +1113,8 @@ public class Character_Body
                 }
             }
         }
-        else if (TryResolveMainSlots(item, out var keys, out var candidates))
-            // main slots span body parts (leotard: Torso + Lower): all-or-nothing transaction, no per-part fallback
-            // (the per-part loop would equip only the one slot each part carries)
+        else if (TryResolveMainSlots(item, out var keys, out var candidates, target))
+            // main slots span body parts and/or organs (leotard: Torso + Lower; double strap-on: Lower + Vagina): all-or-nothing transaction
             equipped = EquipMainSlots(item, keys, candidates, preserveProtected);
         else foreach (BodyPart_Instance part in Body)
         {
@@ -1099,6 +1136,7 @@ public class Character_Body
                 }
             }
             _cached_exposedPortraitKeys = null;
+            ReconcileArtificialInternals();
             return true;
         }
         else
@@ -1154,6 +1192,25 @@ public class Character_Body
     /// </summary>
     /// <param name="i"></param>
     /// <param name="bodyTag"></param>
+    /// <summary>Read-only check before removing a consumable item from inventory (respects liquid seals).</summary>
+    public bool CanConsumeIngestible(Item_Base itemBase, string bodyTag = "")
+    {
+        if (itemBase == null) return false;
+        var ingestTemplate = itemBase.GetCompTemplateByID("ItemComponent_Ingestible")?.comp_Ingestible;
+        if (ingestTemplate == null) return false;
+        if (scr_System_CentralControl.current.isSafeMode) return true;
+        if (string.IsNullOrEmpty(bodyTag) && ingestTemplate.ingestMethod.Count > 0) bodyTag = ingestTemplate.ingestMethod[0].bodyTags;
+        if (string.IsNullOrEmpty(bodyTag)) return false;
+        bool isLiquid = ingestTemplate.isLiquid;
+        for (int idx = 0; idx < Internals.Count; idx++)
+        {
+            var organ = Internals[idx];
+            if (!organ.canContain || !organ.hasTag(bodyTag)) continue;
+            if (!isLiquid || !organ.IsLiquidSealed) return true;
+        }
+        return false;
+    }
+
     public bool ConsumeIngestible(Item_Instance i, string bodyTag = "", bool forcefill = false)
     {
         ItemComponent_Ingestible ingest = i.Comp_Ingestible;
@@ -1173,17 +1230,19 @@ public class Character_Body
 
         if (bodyTag != "")
         {
-            var internals = Internals.FindAll(x => x.canContain && x.hasTag(bodyTag));
+            bool isLiquid = BodyInternal_Instance.IsLiquidItem(i);
+            var internals = Internals.FindAll(x => x.canContain && x.hasTag(bodyTag) && (!isLiquid || !x.IsLiquidSealed));
             if (internals.Count < 1)
             {
-                Debug.LogError("ConsumeIngestible instance [" + i.DisplayName + "] ingestmethod [" + bodyTag + "] has null internal on " + Owner.FirstName);
+                if (!isLiquid || !Internals.Exists(x => x.canContain && x.hasTag(bodyTag)))
+                    Debug.LogError("ConsumeIngestible instance [" + i.DisplayName + "] ingestmethod [" + bodyTag + "] has null internal on " + Owner.FirstName);
                 return false;
             }
             else
             {
                 var randInternal = Utility.GetRandomElement(internals);
                 if (randInternal == null) return false;
-                randInternal.Ingest(i, null, forcefill);
+                if (!randInternal.Ingest(i, null, forcefill)) return false;
                 if (i.Tags.Contains("food_meal")) Owner.NotifyFoodConsume(i);
                 return true;
             }
@@ -1215,20 +1274,21 @@ public class Character_Body
         return;
     }
 
-    public bool HasBodyTag(List<string> list)
+    public bool HasBodyTag(List<string> list, bool includeArtificial = false)
     {
         for (int i = 0; i < list.Count; i++)
         {
-            if (!HasBodyTag(list[i])) return false;
+            if (!HasBodyTag(list[i], includeArtificial)) return false;
         }
         return true;
     }
 
     /// <summary>
-    /// HasBodyTag results per tag. Body tags only come from the parts' / internals' Base data, so a result holds until the
-    /// body's part list changes - call ClearBodyCaches whenever it does (AddMissing does). Not saved.
+    /// HasBodyTag results per tag. Biological tags only come from the parts' / biological internals' Base data;
+    /// _bodyTagWithArtificialCache also reflects attached artificial organs (strap-on, dildo, onahole). Not saved.
     /// </summary>
     [NonSerialized][JsonIgnore] Dictionary<string, bool> _bodyTagCache = null;
+    [NonSerialized][JsonIgnore] Dictionary<string, bool> _bodyTagWithArtificialCache = null;
 
     /// <summary>Wipe the caches derived from the part list (Internals, HasBodyTag). Call after anything adds / removes /
     /// replaces body parts or their internals.</summary>
@@ -1236,6 +1296,7 @@ public class Character_Body
     {
         internals = null;
         _bodyTagCache?.Clear();
+        _bodyTagWithArtificialCache?.Clear();
         _cached_exposedPortraitKeys = null;
         ClearEquipCaches();
         ClearPermissionApplicability();
@@ -1276,19 +1337,21 @@ public class Character_Body
     }
 
 
-    public bool HasBodyTag(string s)
+    public bool HasBodyTag(string s, bool includeArtificial = false)
     {
         if (s == null) return false;
-        if (_bodyTagCache == null) _bodyTagCache = new Dictionary<string, bool>();
-        else if (_bodyTagCache.TryGetValue(s, out bool cached)) return cached;
+        var cache = includeArtificial
+            ? (_bodyTagWithArtificialCache ?? (_bodyTagWithArtificialCache = new Dictionary<string, bool>()))
+            : (_bodyTagCache ?? (_bodyTagCache = new Dictionary<string, bool>()));
+        if (cache.TryGetValue(s, out bool cached)) return cached;
 
         bool has = false;
         var parts = Body;
         for (int i = 0; i < parts.Count; i++)
         {
-            if (parts[i].hasTag(s)) { has = true; break; }
+            if (parts[i].hasTag(s, includeArtificial)) { has = true; break; }
         }
-        _bodyTagCache[s] = has;
+        cache[s] = has;
         return has;
     }
 
@@ -1304,6 +1367,88 @@ public class Character_Body
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// Highest coverage score of one slot across all body parts carrying it (BodyEquipLayer.None includes Skin).
+    /// Zero allocation.
+    /// </summary>
+    public int GetMaxSlotRevealingScore(BodyPartEquipSlot slot, BodyEquipLayer layer)
+    {
+        int score = 0;
+        if (Body == null) return score;
+        for (int i = 0; i < Body.Count; i++)
+        {
+            var part = Body[i];
+            if (part != null && part.availableSlots.Contains(slot))
+                score = Math.Max(score, part.GetSlotRevealingScore(slot, layer));
+        }
+        return score;
+    }
+
+    /// <summary>
+    /// Shared visibility decision for equipment worn on an organ (UI, prompt tags, descriptions).
+    /// Respects JSON-configured alwaysVisible and concealWhenSlots (all thresholds evaluated from BodyEquipLayer.None,
+    /// which includes Skin); falls back to the organ's ordinary coverage score when neither is configured.
+    /// </summary>
+    public bool IsOrganEquipmentVisible(Item_Instance item, BodyInternal_Instance organ, bool xray = false)
+    {
+        if (item == null) return false;
+        if (xray) return true;
+        var comp = item.Comp_Equippable;
+        if (comp != null)
+        {
+            if (comp.AlwaysVisible) return true;
+            var concealRules = comp.ConcealWhenSlots;
+            if (concealRules != null && concealRules.Count > 0)
+            {
+                for (int i = 0; i < concealRules.Count; i++)
+                {
+                    var rule = concealRules[i];
+                    if (rule == null || rule.slot == BodyPartEquipSlot.None) continue;
+                    if (GetMaxSlotRevealingScore(rule.slot, BodyEquipLayer.None) < rule.minScore) return true;
+                }
+                return false;
+            }
+        }
+        return organ == null || organ.GetRevealingScore(BodyEquipLayer.None) <= 1;
+    }
+
+    /// <summary>Returns the exact Item_Instance equipped on (layer, slot) across organs and body parts, or null.</summary>
+    public Item_Instance GetEquippedItemOnSlot(BodyPartEquipSlot slot, BodyEquipLayer layer = BodyEquipLayer.Skin)
+    {
+        if (Body == null || slot == BodyPartEquipSlot.None) return null;
+        for (int i = 0; i < Internals.Count; i++)
+        {
+            if (Internals[i].TryGetEquip(out var item, layer, slot)) return item;
+        }
+        for (int i = 0; i < Body.Count; i++)
+        {
+            if (Body[i].TryGetEquip(out var item, layer, slot)) return item;
+        }
+        return null;
+    }
+
+    /// <summary>Returns the exact Item_Instance equipped on an organ matching organTag (optionally filtered by slot), or null.</summary>
+    public Item_Instance GetEquippedItemOnOrgan(string organTag, BodyPartEquipSlot slot = BodyPartEquipSlot.None, BodyEquipLayer layer = BodyEquipLayer.Skin)
+    {
+        if (string.IsNullOrEmpty(organTag)) return null;
+        for (int i = 0; i < Internals.Count; i++)
+        {
+            var organ = Internals[i];
+            if (!organ.hasTag(organTag)) continue;
+            if (slot != BodyPartEquipSlot.None)
+            {
+                if (organ.TryGetEquip(out var item, layer, slot)) return item;
+            }
+            else
+            {
+                var slots = organ.availableSlots;
+                for (int s = 0; s < slots.Count; s++)
+                    if (organ.TryGetEquip(out var item, layer, slots[s])) return item;
+            }
+        }
+        return null;
     }
 
     public int GetRevealingScoreByTag(string tag, BodyEquipLayer layer = BodyEquipLayer.Skin)
@@ -1364,8 +1509,90 @@ public class Character_Body
             //if (returnVal) break;
         }
         _cached_exposedPortraitKeys = null;
+        if (returnVal) ReconcileArtificialInternals();
         return returnVal;
 
+    }
+
+    /// <summary>
+    /// Validates every worn multi-slot item (e.g. double strap-on: Lower + Vagina) on load; if any required main slot
+    /// is missing, unequips the item cleanly so no half-fitted equipment survives load.
+    /// </summary>
+    public void ReconcileMultiSlotEquipment()
+    {
+        var refs = new List<int>(EquippedItemRefs);
+        for (int i = 0; i < refs.Count; i++)
+        {
+            int refID = refs[i];
+            var item = ResolveEquip(refID);
+            var comp = item?.Comp_Equippable;
+            if (comp == null || comp.equipSlot == null || comp.equipSlot.Count <= 1) continue;
+            bool complete = true;
+            for (int s = 0; s < comp.equipSlot.Count; s++)
+            {
+                string key = comp.equipLayer.ToString() + "||" + comp.equipSlot[s].ToString();
+                bool found = false;
+                for (int p = 0; p < Body.Count && !found; p++)
+                {
+                    var part = Body[p];
+                    if (part.GetMainRef(key) == refID) { found = true; break; }
+                    for (int o = 0; o < part.internals.Count; o++)
+                        if (part.internals[o].GetMainRef(key) == refID) { found = true; break; }
+                }
+                if (!found) { complete = false; break; }
+            }
+            if (!complete) UnequipItem(refID);
+        }
+    }
+
+    /// <summary>
+    /// Syncs runtime artificialInternals on each BodyPart_Instance from currently equipped items carrying
+    /// ItemComponent_BodyInternal. Called on equip, unequip, and load; zero save footprint on BodyPart_Instance.
+    /// </summary>
+    public void ReconcileArtificialInternals()
+    {
+        var parts = Body;
+        for (int p = 0; p < parts.Count; p++)
+        {
+            var artList = parts[p].artificialInternals;
+            if (artList != null && artList.Count > 0)
+            {
+                for (int a = 0; a < artList.Count; a++) artList[a]?.DetachFromPart();
+                artList.Clear();
+            }
+        }
+
+        ClearEquipCaches();
+        var refs = EquippedItemRefs;
+        for (int i = 0; i < refs.Count; i++)
+        {
+            int refID = refs[i];
+            var item = ResolveEquip(refID);
+            var bodyComp = item?.Comp_BodyInternal;
+            if (bodyComp == null || !bodyComp.AttachWhenEquipped) continue;
+
+            BodyPart_Instance hostPart = null;
+            for (int p = 0; p < parts.Count && hostPart == null; p++)
+            {
+                if (parts[p].EquippedRefIDs.Contains(refID)) hostPart = parts[p];
+            }
+            if (hostPart == null)
+            {
+                for (int p = 0; p < parts.Count && hostPart == null; p++)
+                    if (parts[p].GetInternalByEquipRef(refID) != null) hostPart = parts[p];
+            }
+            if (hostPart == null) continue;
+
+            var organ = bodyComp.GetOrCreateInternal(refID);
+            if (organ == null) continue;
+            organ.AttachToPart(hostPart, refID);
+            if (hostPart.artificialInternals == null) hostPart.artificialInternals = new List<BodyInternal_Instance>();
+            if (!hostPart.artificialInternals.Contains(organ)) hostPart.artificialInternals.Add(organ);
+        }
+
+        internals = null;
+        _bodyTagWithArtificialCache?.Clear();
+        _cached_exposedPortraitKeys = null;
     }
 
     public List<BodyInternal_Instance> GetInternalsWithTags(List<string> tags)

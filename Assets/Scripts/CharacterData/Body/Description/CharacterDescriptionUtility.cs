@@ -296,7 +296,7 @@ public static class CharacterDescriptionUtility
         public float lubrication = float.NaN;
         public bool virgin;
 
-        public static Context Capture(BodyInternal_Instance organ)
+        public static Context Capture(BodyInternal_Instance organ, bool seeAll = false)
         {
             var ctx = new Context();
             ctx.organ = organ;
@@ -316,7 +316,9 @@ public static class CharacterDescriptionUtility
             {
                 foreach (var slot in organ.availableSlots)
                 {
-                    if (organ.TryGetEquip(out var item, layer, slot) && !ctx.equips.Contains(item)) ctx.equips.Add(item);
+                    if (organ.TryGetEquip(out var item, layer, slot) && !ctx.equips.Contains(item)
+                        && (ctx.chara?.Body == null || ctx.chara.Body.IsOrganEquipmentVisible(item, organ, seeAll)))
+                        ctx.equips.Add(item);
                 }
             }
             var cycle = ctx.chara?.ReproCycle;
@@ -503,7 +505,7 @@ public static class CharacterDescriptionUtility
             var profile = index.GetBodyDescriptionProfileByID(organ.Base.descriptionProfile);
             if (profile == null) continue;
             if (!seeAll && !exposed && !profile.IsAlwaysVisible) continue;
-            AddLine(lines, Render(profile, Context.Capture(organ)));
+            AddLine(lines, Render(profile, Context.Capture(organ, seeAll)));
         }
     }
 }

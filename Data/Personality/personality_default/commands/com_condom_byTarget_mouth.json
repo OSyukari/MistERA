@@ -22,16 +22,16 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "com_condom_byTarget_mouth_Begin_4",
-                                        "com_condom_byTarget_mouth_Begin_5",
-                                        "com_condom_byTarget_mouth_Begin_6"
+                                        "$self$手腕被绑着腾不出手，只能把套圈叼在唇间凑近过去：“唔……你站稳点，别乱动。”",
+                                        "“手被捆着……只能用嘴给你弄了。”$self$含糊说完，俯身衔住了避孕套边缘。",
+                                        "绳索勒紧了腕子，$self$咬着套口朝$target$偏了偏头，示意对方挺起腰来。"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "com_condom_byTarget_mouth_Begin_1",
-                                "com_condom_byTarget_mouth_Begin_2",
-                                "com_condom_byTarget_mouth_Begin_3"
+                                "“别乱动，$target$，我用嘴帮你戴上。”$self$说完便低头含住了套口。",
+                                "$self$撕开包装把套圈衔在唇间，抬眼看了$target$一下：“小心别刮到牙。”",
+                                "“忍着点，可能有点痒。”$self$含糊交代完，俯身凑近了过去。"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -44,9 +44,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_condom_byTarget_mouth_Begin_7",
-                                "com_condom_byTarget_mouth_Begin_8",
-                                "com_condom_byTarget_mouth_Begin_9"
+                                "“用嘴戴啊……你小心牙齿别刮着。”",
+                                "$self$低头看着$target$的动作，下意识收了收小腹：“有点痒……慢点。”",
+                                "“行，那你叼稳点。”$self$配合地稳住腰身。"
                             ]
                         }
                     ]
@@ -71,9 +71,9 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_condom_byTarget_mouth_4",
-                                        "com_condom_byTarget_mouth_5",
-                                        "com_condom_byTarget_mouth_6"
+                                        "$self$吐出套边直起身，喘了口气活动下勒酸的手腕：“……行了，套严实了。”",
+                                        "“呼……手绑着全靠嘴卷还真累人。”$self$抬起下巴，拿肩头蹭了蹭嘴角。",
+                                        "$self$低头确认已经服帖地裹到根部，闷声道：“总算戴稳了。”"
                                     ],
                                     "variants": [
                                         {
@@ -84,9 +84,9 @@
                                             },
                                             "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定成功",
                                             "responses": [
-                                                "com_condom_byTarget_mouth_10",
-                                                "com_condom_byTarget_mouth_11",
-                                                "com_condom_byTarget_mouth_12"
+                                                "$self$抬起头，拿手背抹了抹唇角的水渍：“搞定，套得还挺服帖吧？”",
+                                                "“呼……用嘴卷到底还挺费劲的。”$self$舔了舔发干的嘴唇，顺手理了理呼吸。",
+                                                "“戴严实了，这样就安全多了。”$self$朝$target$抬了抬下巴。"
                                             ]
                                         }
                                     ]
@@ -97,9 +97,9 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受·判定失败",
                                     "responses": [
-                                        "com_condom_byTarget_mouth_1",
-                                        "com_condom_byTarget_mouth_2",
-                                        "com_condom_byTarget_mouth_3"
+                                        "$self$松开嘴咳了两声，手被绑着没法去扶：“太滑了叼不住……全歪了！”",
+                                        "“唔——牙齿差点磕到，手活动不开根本卷不直啊。”$self$皱眉直起身。",
+                                        "“掉下来了啦……绑成这样用嘴戴太难控制了。”"
                                     ],
                                     "variants": [
                                         {
@@ -110,18 +110,18 @@
                                             },
                                             "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定失败",
                                             "responses": [
-                                                "com_condom_byTarget_mouth_7",
-                                                "com_condom_byTarget_mouth_8",
-                                                "com_condom_byTarget_mouth_9"
+                                                "$self$吐出嘴里的橡胶直起身：“太滑了叼不住，半截就歪了。”",
+                                                "“唔……差点拿牙咬到你，还是换个新的重来吧。”$self$擦了擦嘴角。",
+                                                "“这口水全抹外面了，根本往下滚不动。”"
                                             ]
                                         }
                                     ]
                                 }
                             ],
                             "responses": [
-                                "com_condom_byTarget_mouth_16",
-                                "com_condom_byTarget_mouth_17",
-                                "com_condom_byTarget_mouth_18"
+                                "“行了，凑合着先这样吧。”$self$抹了下唇边吐了口气。",
+                                "$self$看了眼已经套上去的避孕套：“……弄完了，能继续了吗？”",
+                                "“嗯，这样应该不会滑。”$self$顺了口气。"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -134,7 +134,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_condom_byTarget_mouth_22"
+                                "“行吧，总算套上去了。”$self$调整了一下呼吸。",
+                                "$self$动了动腰适应着那层微温的薄膜：“……湿漉漉的，感觉还挺明显。”",
+                                "“弄好了就继续吧。”"
                             ],
                             "variants": [
                                 {
@@ -143,9 +145,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_condom_byTarget_mouth_19",
-                                        "com_condom_byTarget_mouth_20",
-                                        "com_condom_byTarget_mouth_21"
+                                        "“挺服帖的……你嘴上功夫倒挺稳。”",
+                                        "$self$吐了口气，低头看着根部套好的胶圈：“比用手戴还贴合呢。”",
+                                        "“唔，弄好了就抬起头吧，怪痒的。”$self$略微放松了腰胯。"
                                     ]
                                 }
                             ]
@@ -169,7 +171,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_condom_byTarget_mouth_Refuse_7"
+                                "“让我叫人用嘴给我戴这个？……用不着，我自己来就行。”",
+                                "$self$摆了摆手，直接回绝了$target$：“这种事我不使唤人。”",
+                                "“抱歉，$target$，这个吩咐我没法照办。”"
                             ]
                         },
                         {
@@ -181,12 +185,12 @@
                             },
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
                             "responses": [
-                                "com_condom_byTarget_mouth_Refuse_1",
-                                "com_condom_byTarget_mouth_Refuse_2",
-                                "com_condom_byTarget_mouth_Refuse_3",
-                                "com_condom_byTarget_mouth_Refuse_4",
                                 "com_condom_byTarget_mouth_Refuse_5",
-                                "com_condom_byTarget_mouth_Refuse_6"
+                                "com_condom_byTarget_mouth_Refuse_6",
+                                "com_condom_byTarget_mouth_Refuse_7",
+                                "com_condom_byTarget_mouth_Refuse_8",
+                                "com_condom_byTarget_mouth_Refuse_9",
+                                "com_condom_byTarget_mouth_Refuse_10"
                             ]
                         },
                         {
@@ -197,7 +201,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_condom_byTarget_mouth_Refuse_1"
+                                "com_condom_byTarget_mouth_Refuse_2",
+                                "com_condom_byTarget_mouth_Refuse_3",
+                                "com_condom_byTarget_mouth_Refuse_4"
                             ]
                         }
                     ]
@@ -222,16 +228,16 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 接受",
                                     "responses": [
-                                        "com_condom_byTarget_mouth_Ongoing_4",
-                                        "com_condom_byTarget_mouth_Ongoing_5",
-                                        "com_condom_byTarget_mouth_Ongoing_6"
+                                        "$self$嘴里含着套圈不好说话，只能偏头瞥了$target$一眼，含糊地唔了一声。",
+                                        "橡胶和津液混在一起有点滑，$self$一边小心地用唇舌往下推，一边暗自觉得被$target$盯着看有些不自在。",
+                                        "$self$鼻息沉了些，专心控着唇齿不刮到里面，没工夫理会旁边的$target$。"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "com_condom_byTarget_mouth_Ongoing_1",
-                                "com_condom_byTarget_mouth_Ongoing_2",
-                                "com_condom_byTarget_mouth_Ongoing_3"
+                                "$self$嘴里含着套圈不好说话，只含糊地唔了一声，继续用唇舌往下推。",
+                                "橡胶和津液混在一起有点滑，$self$屏住呼吸，小心地控制着唇齿不刮到里面。",
+                                "$self$微微偏着头，鼻息沉了些，正专心用嘴把边缘往根部送。"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -244,9 +250,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_condom_byTarget_mouth_Ongoing_7",
-                                "com_condom_byTarget_mouth_Ongoing_8",
-                                "com_condom_byTarget_mouth_Ongoing_9"
+                                "“轻、轻点……牙齿别蹭到。”$self$微微吸了口气，手撑在身侧稳住重心。",
+                                "$self$低头看着对方动作，声音压得低了些：“快到底了，别松口。”",
+                                "“唔……湿漉漉的，倒是比用手顺滑。”$self$配合着挺了挺腰。"
                             ]
                         }
                     ]
@@ -265,9 +271,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "受方 → 新来的人 ｜ 接受",
                             "responses": [
-                                "com_condom_byTarget_mouth_Interrupt_1",
-                                "com_condom_byTarget_mouth_Interrupt_2",
-                                "com_condom_byTarget_mouth_Interrupt_3"
+                                "$self$松开嘴抬起头，拿手背抹了下唇角：“$target$来得巧，正帮着戴套呢，先把门带一下？”",
+                                "“唔……”$self$先把嘴里的东西吐出来才开口，“$target$有事找我们？”",
+                                "$self$跪在原地抬头看了一眼：“稍等一下，这边马上好。”"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -277,9 +283,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 → 新来的人 ｜ 接受",
                             "responses": [
-                                "com_condom_byTarget_mouth_Interrupt_4",
-                                "com_condom_byTarget_mouth_Interrupt_5",
-                                "com_condom_byTarget_mouth_Interrupt_6"
+                                "“哎呀，$target$先等会儿！正用嘴戴着呢，别吓着人咬到了！”",
+                                "$self$赶紧往旁边侧了侧身，朝门口的$target$干笑：“能先回避一下吗？”",
+                                "“呃，$target$？不好意思，这边正忙着呢……”"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -301,9 +307,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "受方 → 加入者 ｜ 接受",
                             "responses": [
-                                "com_condom_byTarget_mouth_Join_1",
-                                "com_condom_byTarget_mouth_Join_2",
-                                "com_condom_byTarget_mouth_Join_3"
+                                "$self$腾出一只手朝$target$偏了偏下巴：“来搭把手，先帮我扶稳点。”",
+                                "“正好$target$，帮我撕一下下一个包装，嘴里占着呢。”",
+                                "“谢啦$target$，有人帮着扶省力多了。”"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -313,9 +319,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 → 加入者 ｜ 接受",
                             "responses": [
-                                "com_condom_byTarget_mouth_Join_4",
-                                "com_condom_byTarget_mouth_Join_5",
-                                "com_condom_byTarget_mouth_Join_6"
+                                "“$target$来得正好，帮我拿张纸巾擦擦吧。”",
+                                "$self$偏头看了$target$一眼，倒也不拘束：“过来一起吧。”",
+                                "“多个人看着怪不好意思的……不过既然来了就别客气。”"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -341,9 +347,9 @@
                             },
                             "_comment": "受方 → 未能加入的人 ｜ 未能加入",
                             "responses": [
-                                "com_condom_byTarget_mouth_JoinFailed_1",
-                                "com_condom_byTarget_mouth_JoinFailed_2",
-                                "com_condom_byTarget_mouth_JoinFailed_3"
+                                "$self$含糊地唔了一声示意无妨，顺手朝$target$摆了摆手：“先去忙吧。”",
+                                "“没事$target$，这点事我自己还能搞定。”",
+                                "“不用这么多人围着，$target$，回头再说。”"
                             ]
                         },
                         {
@@ -354,9 +360,9 @@
                             },
                             "_comment": "施方 → 未能加入的人 ｜ 未能加入",
                             "responses": [
-                                "com_condom_byTarget_mouth_JoinFailed_4",
-                                "com_condom_byTarget_mouth_JoinFailed_5",
-                                "com_condom_byTarget_mouth_JoinFailed_6"
+                                "“这边快戴好了，$target$不用特意过来。”",
+                                "$self$朝$target$摆了摆手：“地方窄，下回再说吧。”",
+                                "“没事$target$，这会儿还能应付得来。”"
                             ]
                         }
                     ]
@@ -377,9 +383,9 @@
                             },
                             "_comment": "加入者 → 玩家 ｜ 尝试加入",
                             "responses": [
-                                "com_condom_byTarget_mouth_Tryjoin_1",
-                                "com_condom_byTarget_mouth_Tryjoin_2",
-                                "com_condom_byTarget_mouth_Tryjoin_3"
+                                "“$target$，用嘴戴不太好找准角度吧，要我帮忙扶着吗？”",
+                                "$self$走近两步看了看：“需要我搭把手把包装拆了递过去吗？”",
+                                "“我看你们弄得有点费劲，算我一个怎么样？”"
                             ]
                         },
                         {
@@ -389,9 +395,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_condom_byTarget_mouth_Tryjoin_4",
-                                "com_condom_byTarget_mouth_Tryjoin_5",
-                                "com_condom_byTarget_mouth_Tryjoin_6"
+                                "“用嘴戴挺费劲的，要我帮着稳一下吗？”",
+                                "$self$停在旁边问道：“多个人搭把手快些，算我一个？”",
+                                "“需要我顺手帮个忙吗？”"
                             ]
                         }
                     ]
@@ -412,9 +418,9 @@
                             },
                             "_comment": "加入者 → 玩家 ｜ 加入成功",
                             "responses": [
-                                "com_condom_byTarget_mouth_Joined_1",
-                                "com_condom_byTarget_mouth_Joined_2",
-                                "com_condom_byTarget_mouth_Joined_3"
+                                "“好，那我先帮着扶稳，省得叼不住。”",
+                                "$self$凑近到旁边，伸手替着递过新的包装：“这样顺手多了吧。”",
+                                "“谢了$target$，正好我也想来凑个热闹。”"
                             ]
                         },
                         {
@@ -424,9 +430,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_condom_byTarget_mouth_Joined_4",
-                                "com_condom_byTarget_mouth_Joined_5",
-                                "com_condom_byTarget_mouth_Joined_6"
+                                "“那我来帮忙扶着，这样好叼准些。”",
+                                "$self$靠过来蹲在旁边：“交给我吧，别客气。”",
+                                "“好啊，人多点干活也省事。”"
                             ]
                         }
                     ]
@@ -447,9 +453,9 @@
                             },
                             "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
                             "responses": [
-                                "com_condom_byTarget_mouth_Join_Refused_1",
-                                "com_condom_byTarget_mouth_Join_Refused_2",
-                                "com_condom_byTarget_mouth_Join_Refused_3"
+                                "“行吧，那你们自己慢慢用嘴套吧。”",
+                                "$self$摆了摆手退开两步：“不用我帮忙就算了。”",
+                                "“好，那我先去旁边待着，不打扰你们。”"
                             ]
                         },
                         {
@@ -459,9 +465,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_condom_byTarget_mouth_Join_Refused_4",
-                                "com_condom_byTarget_mouth_Join_Refused_5",
-                                "com_condom_byTarget_mouth_Join_Refused_6"
+                                "“行，那我不凑这个热闹了。”",
+                                "$self$收回手退后半步：“你们自己弄吧。”",
+                                "“好吧，那我先忙别的去了。”"
                             ]
                         }
                     ]
@@ -555,7 +561,16 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "com_condom_byTarget_mouth_Refuse_1": "(unimplemented)"
+                "com_condom_byTarget_mouth_Refuse_1": "(unimplemented)",
+                "com_condom_byTarget_mouth_Refuse_2": "“行吧，不愿用嘴戴就算了，那我自己来。”",
+                "com_condom_byTarget_mouth_Refuse_3": "$self$收回腰身，挑了挑眉：“随你咯，别到时候反悔。”",
+                "com_condom_byTarget_mouth_Refuse_4": "“不乐意帮忙就算了，我也不勉强。”",
+                "com_condom_byTarget_mouth_Refuse_5": "“用嘴给你戴？算了，我现在不想弄这个。”",
+                "com_condom_byTarget_mouth_Refuse_6": "$self$把避孕套推回$target$手里，摇了摇头：“你自己用手套吧。”",
+                "com_condom_byTarget_mouth_Refuse_7": "“满嘴胶味怪难受的，今天不想用嘴来。”",
+                "com_condom_byTarget_mouth_Refuse_8": "$self$往后退开半步：“换别的吧，我不干。”",
+                "com_condom_byTarget_mouth_Refuse_9": "“不了，这姿势怪别扭的。”",
+                "com_condom_byTarget_mouth_Refuse_10": "$self$直接别过脸去：“别拿这个塞给我。”"
             }
         }
     }

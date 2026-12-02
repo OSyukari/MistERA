@@ -1602,7 +1602,7 @@ public class Job_Sex_Group : Job
     bool TryNPCLube(Character_Trainable c, Character_Trainable penetrated, string orificeTag)
     {
         var organs = penetrated.Body.GetInternalsWithTags(new List<string>() { orificeTag });
-        if (organs == null || organs.Count < 1 || organs.TrueForAll(x => x.IsSufficientlyLubricated)) return false;
+        if (organs == null || organs.Count < 1 || organs.TrueForAll(x => x.IsSufficientlyLubricated || x.IsLiquidSealed)) return false;
         // one attempt per penetrated character per scene: a refused application keeps the item, so retrying every turn
         // could stall the act - wait while it is pending, then move on whatever the outcome
         if (npcLubeAttempted.Contains(penetrated.RefID)) return HasPendingLube(penetrated.RefID);

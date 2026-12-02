@@ -142,7 +142,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_hug_Begin_19"
+                                "com_touch_hug_Begin_19",
+                                "com_touch_hug_Begin_20",
+                                "com_touch_hug_Begin_21"
                             ]
                         }
                     ],
@@ -407,7 +409,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_hug_55"
+                                "com_touch_hug_55",
+                                "com_touch_hug_59",
+                                "com_touch_hug_60"
                             ],
                             "variants": [
                                 {
@@ -416,7 +420,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_touch_hug_56"
+                                        "com_touch_hug_56",
+                                        "com_touch_hug_57",
+                                        "com_touch_hug_58"
                                     ]
                                 }
                             ]
@@ -437,7 +443,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_touch_hug_Refuse_1"
+                                "com_touch_hug_Refuse_1",
+                                "com_touch_hug_Refuse_3",
+                                "com_touch_hug_Refuse_4"
                             ]
                         },
                         {
@@ -532,7 +540,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_touch_hug_Refuse_2"
+                                "com_touch_hug_Refuse_2",
+                                "com_touch_hug_Refuse_5",
+                                "com_touch_hug_Refuse_6"
                             ]
                         }
                     ],
@@ -579,7 +589,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_hug_Ongoing_1"
+                                "com_touch_hug_Ongoing_1",
+                                "com_touch_hug_Ongoing_2",
+                                "com_touch_hug_Ongoing_3"
                             ]
                         }
                     ]
@@ -699,12 +711,24 @@
                 "com_touch_hug_Ongoing_NPC_3": "$self$看着$target$笑道：\"行啦，再抱下去天都要黑了。\"",
                 "com_touch_hug_Begin_Receiver_1": "$self$顺从地配合着$target$的动作。",
                 "com_touch_hug_Ongoing_Fallback_1": "$self$安静地待在这个拥抱里，没有挣动。",
-                "com_touch_hug_Begin_19": "(unimplemented)",
-                "com_touch_hug_55": "(unimplemented)",
-                "com_touch_hug_56": "(unimplemented)",
-                "com_touch_hug_Ongoing_1": "(unimplemented)",
-                "com_touch_hug_Refuse_1": "(unimplemented)",
-                "com_touch_hug_Refuse_2": "(unimplemented)"
+                "com_touch_hug_Begin_19": "“过来，$target$，让我抱一下。”",
+                "com_touch_hug_55": "$self$松开手退开半步：“行了，接着忙吧。”",
+                "com_touch_hug_56": "“嗯……身上挺暖和的。”$self$轻轻拍了拍对方的后背。",
+                "com_touch_hug_Ongoing_1": "$self$环着对方的背轻拍了两下，顺口道：“挺暖和的嘛。”",
+                "com_touch_hug_Refuse_1": "“让我去抱别人？没那兴致。”",
+                "com_touch_hug_Refuse_2": "“行吧，不抱就不抱，我也不是非要贴过去。”",
+                "com_touch_hug_Begin_20": "$self$张开双臂迎上去，顺口道：“站近点，就抱一小会儿。”",
+                "com_touch_hug_Begin_21": "“别紧绷着，借我靠一下。”",
+                "com_touch_hug_Ongoing_2": "“别乱动，再让我抱两秒。”$self$声音贴着肩头传来，略微发闷。",
+                "com_touch_hug_Ongoing_3": "$self$双臂收拢了些，安静靠在对方肩上歇了口气。",
+                "com_touch_hug_57": "$self$把下巴搁在$target$肩窝处缓了口气：“这样抱一下还挺踏实的。”",
+                "com_touch_hug_58": "“好了，充完电了。”$self$松开手臂笑了笑。",
+                "com_touch_hug_59": "“怎么一动不动的？”$self$偏头看了看$target$。",
+                "com_touch_hug_60": "“抱一下而已，别这么拘谨。”$self$随手理了理衣襟。",
+                "com_touch_hug_Refuse_3": "$self$摆了摆手，直接回绝了$target$：“这种事别指使我。”",
+                "com_touch_hug_Refuse_4": "“抱歉，$target$，我不想凑过去。”",
+                "com_touch_hug_Refuse_5": "$self$收回手臂插进兜里，挑了挑眉：“随你咯。”",
+                "com_touch_hug_Refuse_6": "“躲这么远干嘛，又不会咬你。”"
             },
             "en-us": {
                 "com_touch_hug_Begin_1": "$self$ naturally opened her arms and buried her face deep in the crook of $target$'s neck, letting out a comfortable sigh.",

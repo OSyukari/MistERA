@@ -112,7 +112,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_interaction_carry_Fallback_1"
+                                "com_interaction_carry_Fallback_1",
+                                "com_interaction_carry_Fallback_2",
+                                "com_interaction_carry_Fallback_3"
                             ]
                         }
                     ]
@@ -215,7 +217,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_interaction_carry_Begin_Fallback_1"
+                                "com_interaction_carry_Begin_Fallback_1",
+                                "com_interaction_carry_Begin_Fallback_2",
+                                "com_interaction_carry_Begin_Fallback_3"
                             ]
                         }
                     ]
@@ -276,7 +280,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_interaction_carry_Refuse_5"
+                                "com_interaction_carry_Refuse_5",
+                                "com_interaction_carry_Refuse_6",
+                                "com_interaction_carry_Refuse_7"
                             ]
                         }
                     ]
@@ -343,7 +349,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_interaction_carry_Tryjoin_Fallback_1"
+                                "com_interaction_carry_Tryjoin_Fallback_1",
+                                "com_interaction_carry_Tryjoin_Fallback_2",
+                                "com_interaction_carry_Tryjoin_Fallback_3"
                             ]
                         }
                     ]
@@ -375,7 +383,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_interaction_carry_Joined_Fallback_1"
+                                "com_interaction_carry_Joined_Fallback_1",
+                                "com_interaction_carry_Joined_Fallback_2",
+                                "com_interaction_carry_Joined_Fallback_3"
                             ]
                         }
                     ]
@@ -407,7 +417,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_interaction_carry_Join_Refused_Fallback_1"
+                                "com_interaction_carry_Join_Refused_Fallback_1",
+                                "com_interaction_carry_Join_Refused_Fallback_2",
+                                "com_interaction_carry_Join_Refused_Fallback_3"
                             ]
                         }
                     ]
@@ -551,13 +563,25 @@
                 "com_interaction_carry_JoinFailed_Receiver_2": "$self$朝$target$点点头：“等会儿腾开手再说吧。”",
                 "com_interaction_carry_JoinFailed_Receiver_3": "“你先忙自己的去，这边我们自己应付得来。”",
                 "com_interaction_carry_Refuse_Fallback_1": "$self$往后退了半步：“别这样，现在不太合适。”",
-                "com_interaction_carry_Fallback_1": "$self$停下脚步，调整了一下姿势。",
-                "com_interaction_carry_Tryjoin_Fallback_1": "$self$走近一步：“需要我一起搭把手吗？”",
-                "com_interaction_carry_Joined_Fallback_1": "$self$上前伸手托住一侧，帮着一起稳住。",
-                "com_interaction_carry_Begin_Fallback_1": "$self$稳住重心，准备把人抱起来。",
-                "com_interaction_carry_Join_Refused_Fallback_1": "$self$停住脚步：“好吧，那你自己小心点。”",
+                "com_interaction_carry_Fallback_1": "“还行，走这一段不算费劲。”",
+                "com_interaction_carry_Tryjoin_Fallback_1": "“看着挺沉的，需要我搭把手吗？”",
+                "com_interaction_carry_Joined_Fallback_1": "“好，我托住这边，你慢点走。”",
+                "com_interaction_carry_Begin_Fallback_1": "“先说好，$target$别乱晃，摔了我可不负责。”",
+                "com_interaction_carry_Join_Refused_Fallback_1": "“行，那你自己小心点，别闪着腰。”",
                 "com_interaction_carry_Refuse_4": "(unimplemented)",
-                "com_interaction_carry_Refuse_5": "(unimplemented)"
+                "com_interaction_carry_Refuse_5": "“不抱就不抱，自己走还省得我费力气。”",
+                "com_interaction_carry_Join_Refused_Fallback_2": "$self$停住脚步，让开了路：“用不着我帮忙就好。”",
+                "com_interaction_carry_Join_Refused_Fallback_3": "“好吧，那我就在边上看着。”",
+                "com_interaction_carry_Fallback_2": "$self$换了个更省力的手势托稳：“到了地方我再放你下来。”",
+                "com_interaction_carry_Fallback_3": "“别低头看，免得晃得慌。”",
+                "com_interaction_carry_Begin_Fallback_2": "$self$稳住下盘，试了试分量：“比看着沉一点啊。”",
+                "com_interaction_carry_Begin_Fallback_3": "“抓稳点，我带你过去。”",
+                "com_interaction_carry_Tryjoin_Fallback_2": "$self$凑近两步问道：“两个人抬稳当些吧？”",
+                "com_interaction_carry_Tryjoin_Fallback_3": "“要帮忙扶一把吗？”",
+                "com_interaction_carry_Refuse_6": "$self$收回手活动了下肩：“行，那你自己跟上。”",
+                "com_interaction_carry_Refuse_7": "“没事，我也就顺手问一嘴。”",
+                "com_interaction_carry_Joined_Fallback_2": "$self$顺手接住一侧的重量：“这样稳多了吧。”",
+                "com_interaction_carry_Joined_Fallback_3": "“别客气，送到地方就行。”"
             }
         }
     }

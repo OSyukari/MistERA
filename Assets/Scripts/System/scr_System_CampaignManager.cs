@@ -41,6 +41,8 @@ public class scr_System_CampaignManager : MonoBehaviour
 {
 
     public scr_CharPortraitBox CurrentTargetEX_Box = null;
+    /// <summary>Current target's activity portrait box (non-banner); used by the debug sprite state panel.</summary>
+    public scr_CharPortraitBox CurrentTarget_Box = null;
 
     public MenuHandler CanvasAnchor = null;
 
@@ -2998,9 +3000,12 @@ public class scr_System_CampaignManager : MonoBehaviour
 
     public List<int> FindRefIDByBaseID(string baseID)
     {
+        if (string.IsNullOrEmpty(baseID)) return null;
         List<int> list = new List<int>();
-        foreach (KeyValuePair<int, Character_Trainable> entry in Index_referenceID) {
-            if ((entry.Value as Character_Trainable).BaseID == baseID) list.Add(entry.Key);
+        foreach (KeyValuePair<int, Character_Trainable> entry in Index_referenceID)
+        {
+            var c = entry.Value;
+            if (c != null && (c.BaseID == baseID || c.baseTemplateID == baseID)) list.Add(entry.Key);
         }
         if (list.Count > 0) return list;
         else return null;

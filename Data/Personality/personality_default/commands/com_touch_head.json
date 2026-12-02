@@ -169,7 +169,8 @@
                             ],
                             "responses": [
                                 "com_touch_head_Begin_7",
-                                "com_touch_head_Begin_8"
+                                "com_touch_head_Begin_8",
+                                "com_touch_head_Begin_9"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -408,7 +409,8 @@
                             ],
                             "responses": [
                                 "com_touch_head_Receiver_fb_1",
-                                "com_touch_head_Receiver_fb_2"
+                                "com_touch_head_Receiver_fb_2",
+                                "com_touch_head_Receiver_fb_3"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -461,7 +463,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_touch_head_Refuse_1"
+                                "com_touch_head_Refuse_1",
+                                "com_touch_head_Refuse_3",
+                                "com_touch_head_Refuse_4"
                             ]
                         },
                         {
@@ -557,7 +561,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_touch_head_Refuse_2"
+                                "com_touch_head_Refuse_2",
+                                "com_touch_head_Refuse_5",
+                                "com_touch_head_Refuse_6"
                             ]
                         }
                     ],
@@ -634,7 +640,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_touch_head_Ongoing_9"
+                                "com_touch_head_Ongoing_9",
+                                "com_touch_head_Ongoing_10",
+                                "com_touch_head_Ongoing_11"
                             ]
                         }
                     ]
@@ -726,8 +734,8 @@
                 "com_touch_head_woken_1": "$self$迷迷糊糊地睁开眼，看着头顶的手愣了半拍：\"……怎么了？我刚才睡着了？\"",
                 "com_touch_head_woken_2": "意识刚回笼，$self$抬手揉了揉眼睛，顺着$target$的手掌蹭了蹭才清醒过来：\"唔……你来了啊。\"",
                 "com_touch_head_woken_3": "$self$打了个小小的哈欠，声音还带着刚醒时的沙哑：\"叫我就直接喊嘛，摸头算怎么回事。\"",
-                "com_touch_head_Receiver_fb_1": "$self$任由$target$把手搭在自己头上，表情有些微妙。\n\"……摸够了吗？\"",
-                "com_touch_head_Receiver_fb_2": "$self$微微偏开脑袋，不太习惯被这样摸头。\n\"别一直揉，头发要乱了。\"",
+                "com_touch_head_Receiver_fb_1": "$self$任由$target$把手搭在自己头上，表情有些微妙：“……摸够了吗？”",
+                "com_touch_head_Receiver_fb_2": "$self$微微偏开脑袋，不太习惯被这样摸头：“别一直揉，头发要乱了。”",
                 "com_touch_head_Refuse_woken_1": "$self$猛地惊醒过来，一把拍开$target$的手坐起身：\"干什么呢！吓我一跳！\"",
                 "com_touch_head_Refuse_woken_2": "睡意瞬间消散，$self$皱着眉往后挪开：\"别趁人睡着的时候乱碰。\"",
                 "com_touch_head_Refuse_woken_3": "$self$警惕地护住头顶，眼神还没完全清明就先冷下了脸：\"谁准你碰我的？\"",
@@ -751,13 +759,21 @@
                 "com_touch_head_Begin_4": "$self$被绑着动弹不得，只能偏过头躲开$target$的视线：\"别拿这种哄小孩的动作敷衍人……\"",
                 "com_touch_head_Begin_5": "束缚让$self$无处可退，手腕勒出紧绷的痕，她咬着牙把头往旁边别开。",
                 "com_touch_head_Begin_6": "\"把手拿开。\" $self$挣不开身上的束缚，只能盯着$target$冷冷出声。",
-                "com_touch_head_Begin_7": "衣物收拾妥当后，$self$低头整理了一下衣角，神情平静。",
-                "com_touch_head_Begin_8": "$self$顺了顺衣摆，朝$target$微微点头示意。",
+                "com_touch_head_Begin_7": "$self$收回搭在对方头顶的手，笑了笑：“行了，头发没给你揉乱吧？”",
+                "com_touch_head_Begin_8": "“手感还挺好的。”$self$顺手理了理自己的袖口，朝$target$偏了下头。",
                 "com_touch_head_Ongoing_7": "$self$感受着头顶传来的动作，神色平静地待在原地。",
                 "com_touch_head_Ongoing_8": "见$target$还在继续，$self$只是微微偏了偏头，没有多说什么。",
-                "com_touch_head_Ongoing_9": "(unimplemented)",
-                "com_touch_head_Refuse_1": "(unimplemented)",
-                "com_touch_head_Refuse_2": "(unimplemented)"
+                "com_touch_head_Ongoing_9": "$self$掌心轻轻揉着对方的头顶，顺口道：“今天挺安分的嘛。”",
+                "com_touch_head_Refuse_1": "“让我去摸别人的头？没那兴致。”",
+                "com_touch_head_Refuse_2": "“行吧，不让摸头就算了。”",
+                "com_touch_head_Receiver_fb_3": "“行了行了，再揉真成鸡窝了。”$self$抬手拨开$target$的手掌。",
+                "com_touch_head_Refuse_3": "$self$摆了摆手，直接回绝了$target$：“这种事别指使我。”",
+                "com_touch_head_Refuse_4": "“抱歉，$target$，我不想凑过去。”",
+                "com_touch_head_Begin_9": "$self$轻轻拍了拍对方的发顶才收手：“精神点，别老垂头丧气的。”",
+                "com_touch_head_Ongoing_10": "“别乱晃，我手还搭着呢。”$self$一边轻拍一边偏头看了一眼。",
+                "com_touch_head_Ongoing_11": "$self$指腹顺着发顶抚平了几下：“挺软的，摸起来还怪顺手。”",
+                "com_touch_head_Refuse_5": "$self$收回伸出去的手，挑了挑眉：“还挺护着脑袋的嘛。”",
+                "com_touch_head_Refuse_6": "“没事，我也就顺手拍一下。”"
             },
             "en-us": {
                 "com_touch_head_Begin_Doer_Permission_1": "$self$ smiles and rests a hand on $target$'s head, gently smoothing their hair with her palm.",

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -1621,12 +1621,15 @@ public static class LLMUtils
                     AddRequestedOrganTags(c, ins.Base, gear, true, ignoreClothing);
 
                     // organs lie under the Skin layer: underwear covers them too (None = Skin + Inner + Outer)
-                    if (!ignoreClothing && ins.GetRevealingScore(BodyEquipLayer.None) > 1 && !xray) continue;
-                    bool grouped = promptGroups != null && ins.Base.promptGroups != null && ins.Base.promptGroups.Count > 0;
-                    var organTags = grouped ? new List<string>() : gear;
-                    if (ins.Base.promptTags != null) organTags.AddRange(ins.Base.promptTags);
-                    AddRequestedOrganTags(c, ins.Base, organTags, false, ignoreClothing);
-                    if (grouped) ActorPromptProfileUtility.AddGroupedPrompts(organTags, ins.Base.promptGroups, promptGroups);
+                    bool organVisible = ignoreClothing || ins.GetRevealingScore(BodyEquipLayer.None) <= 1 || xray;
+                    if (organVisible)
+                    {
+                        bool grouped = promptGroups != null && ins.Base.promptGroups != null && ins.Base.promptGroups.Count > 0;
+                        var organTags = grouped ? new List<string>() : gear;
+                        if (ins.Base.promptTags != null) organTags.AddRange(ins.Base.promptTags);
+                        AddRequestedOrganTags(c, ins.Base, organTags, false, ignoreClothing);
+                        if (grouped) ActorPromptProfileUtility.AddGroupedPrompts(organTags, ins.Base.promptGroups, promptGroups);
+                    }
 
                     if (ignoreClothing) continue;
                     foreach (var slot in ins.availableSlots)
@@ -1634,7 +1637,8 @@ public static class LLMUtils
                         foreach (var layer in layers)
                         {
                             if (!ins.equipLayers.Contains(layer)) continue;
-                            if (ins.TryGetEquip(out var item, layer, slot) && item?.Base != null)
+                            if (ins.TryGetEquip(out var item, layer, slot) && item?.Base != null
+                                && c.Body.IsOrganEquipmentVisible(item, ins, xray))
                                 gear.AddRange(CollectItemTags(item, c.Body, xray));
                         }
                     }

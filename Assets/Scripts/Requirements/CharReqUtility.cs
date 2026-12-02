@@ -35,7 +35,7 @@ public static class CharaReqUtility
             return false;
         }
 
-        if (q.BodyTags.Count > 0 && !c.Body.HasBodyTag(q.BodyTags))
+        if (q.BodyTags.Count > 0 && !c.Body.HasBodyTag(q.BodyTags, includeArtificial: true))
         {
             if (logging) _tooltip.Add(LocalizeDictionary.QueryThenParse("ui_ap_CharaReqUtility_missingBodypart")
                                         .Replace("$name$", c.FirstName)

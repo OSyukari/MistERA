@@ -22,16 +22,16 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "com_condom_remove_byTarget_Begin_4",
-                                        "com_condom_remove_byTarget_Begin_5",
-                                        "com_condom_remove_byTarget_Begin_6"
+                                        "$self$双手被绑着，只能用指尖勉强捏住套边往外扯：“……绑成这样还要我帮你摘，别乱晃。”",
+                                        "“唔，手腕活动不开……”$self$咬着唇凑近些，小心地把避孕套一点点褪出来。",
+                                        "绳索勒得腕子发酸，$self$闷声嘀咕了一句：“你自己稳住点，洒了我可不管。”"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "com_condom_remove_byTarget_Begin_1",
-                                "com_condom_remove_byTarget_Begin_2",
-                                "com_condom_remove_byTarget_Begin_3"
+                                "“别乱动，$target$，我帮你摘下来。”",
+                                "$self$捏住套边往上拎了一下，抬眼看了$target$一眼：“忍着点，可能有点粘。”",
+                                "“行，那你自己站稳，我把这层褪掉。”"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -44,9 +44,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_condom_remove_byTarget_Begin_7",
-                                "com_condom_remove_byTarget_Begin_8",
-                                "com_condom_remove_byTarget_Begin_9"
+                                "“轻点扯，刚才套得还挺紧的。”",
+                                "$self$低头看着$target$的手指，配合地稳住腰身：“小心点，别洒出来了。”",
+                                "“嗯……终于要摘掉了吗。”"
                             ]
                         }
                     ]
@@ -71,9 +71,9 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_condom_remove_byTarget_10",
-                                        "com_condom_remove_byTarget_11",
-                                        "com_condom_remove_byTarget_12"
+                                        "“好了，摘下来了。”$self$随手打了个结，拿纸巾擦了擦指尖。",
+                                        "$self$确认没漏出来，朝$target$抬了抬下巴：“挺干净的，搞定。”",
+                                        "“总算褪下来了，这样你应该松快不少吧？”"
                                     ],
                                     "variants": [
                                         {
@@ -84,9 +84,9 @@
                                             },
                                             "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定成功",
                                             "responses": [
-                                                "com_condom_remove_byTarget_7",
-                                                "com_condom_remove_byTarget_8",
-                                                "com_condom_remove_byTarget_9"
+                                                "“呼……总算摘下来了。”$self$活动了一下被勒得发红的手腕。",
+                                                "$self$把褪下来的套子攥在手里，松了口气：“绑成这样还能没弄洒，算你运气好。”",
+                                                "“行了，接下来呢？”$self$甩了甩有些酸胀的手指。"
                                             ]
                                         }
                                     ]
@@ -97,9 +97,9 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受·判定失败",
                                     "responses": [
-                                        "com_condom_remove_byTarget_4",
-                                        "com_condom_remove_byTarget_5",
-                                        "com_condom_remove_byTarget_6"
+                                        "“等等，太滑了抓不住……差点弄洒了！”",
+                                        "$self$手一滑赶紧松开，拿纸巾垫了垫：“黏得太紧了，换个角度重捋。”",
+                                        "“哎呀，卡在半截了……别乱动，让我重新捏住边缘。”"
                                     ],
                                     "variants": [
                                         {
@@ -110,18 +110,18 @@
                                             },
                                             "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定失败",
                                             "responses": [
-                                                "com_condom_remove_byTarget_1",
-                                                "com_condom_remove_byTarget_2",
-                                                "com_condom_remove_byTarget_3"
+                                                "“啧，手腕被绑着根本使不上劲，卡住了！”",
+                                                "$self$皱眉甩了甩被绳索拽住的手：“太滑了捏不住，别洒出来啊，你自己来！”",
+                                                "“唔……卷边缠住了，手活动不开没法往外褪。”"
                                             ]
                                         }
                                     ]
                                 }
                             ],
                             "responses": [
-                                "com_condom_remove_byTarget_16",
-                                "com_condom_remove_byTarget_17",
-                                "com_condom_remove_byTarget_18"
+                                "“行了，凑合着先放一边吧。”$self$收回手吐了口气。",
+                                "$self$把摘下来的套子丢进旁边：“……弄完了，能继续了吗？”",
+                                "“嗯，好了。”$self$顺手理了理指尖。"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -134,7 +134,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_condom_remove_byTarget_22"
+                                "“行，那先这样吧。”$self$调整了一下呼吸。",
+                                "$self$动了动腰胯：“……感觉轻松多了。”",
+                                "“嗯，弄好了就行。”"
                             ],
                             "variants": [
                                 {
@@ -143,9 +145,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "com_condom_remove_byTarget_19",
-                                        "com_condom_remove_byTarget_20",
-                                        "com_condom_remove_byTarget_21"
+                                        "“呼，摘掉之后松快多了。”",
+                                        "$self$低头看了眼干净的性器，朝$target$点点头：“没洒出来吧？挺稳的。”",
+                                        "“总算透气了……”$self$吐了口气。"
                                     ]
                                 }
                             ]
@@ -169,7 +171,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_condom_remove_byTarget_Refuse_7"
+                                "com_condom_remove_byTarget_Refuse_11",
+                                "com_condom_remove_byTarget_Refuse_12",
+                                "com_condom_remove_byTarget_Refuse_13"
                             ]
                         },
                         {
@@ -181,12 +185,12 @@
                             },
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
                             "responses": [
-                                "com_condom_remove_byTarget_Refuse_1",
                                 "com_condom_remove_byTarget_Refuse_2",
                                 "com_condom_remove_byTarget_Refuse_3",
                                 "com_condom_remove_byTarget_Refuse_4",
                                 "com_condom_remove_byTarget_Refuse_5",
-                                "com_condom_remove_byTarget_Refuse_6"
+                                "com_condom_remove_byTarget_Refuse_6",
+                                "com_condom_remove_byTarget_Refuse_7"
                             ]
                         },
                         {
@@ -197,7 +201,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_condom_remove_byTarget_Refuse_1"
+                                "com_condom_remove_byTarget_Refuse_8",
+                                "com_condom_remove_byTarget_Refuse_9",
+                                "com_condom_remove_byTarget_Refuse_10"
                             ]
                         }
                     ]
@@ -222,16 +228,16 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 接受",
                                     "responses": [
-                                        "com_condom_remove_byTarget_Ongoing_4",
-                                        "com_condom_remove_byTarget_Ongoing_5",
-                                        "com_condom_remove_byTarget_Ongoing_6"
+                                        "“看什么看，$target$，帮人摘个套子而已……”$self$偏过头，手下动作没停。",
+                                        "$self$捏着套边往外拉，余光瞥见旁边的$target$，耳根微微泛红：“别光站着看啊。”",
+                                        "“唔……这种事在旁边盯着看也太怪了吧。”"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "com_condom_remove_byTarget_Ongoing_1",
-                                "com_condom_remove_byTarget_Ongoing_2",
-                                "com_condom_remove_byTarget_Ongoing_3"
+                                "$self$低头用手指顺着套边一点点往外推：“别晃，马上就摘下来了。”",
+                                "“粘得有点紧……”$self$一边捏着套口一边稳住力道往外褪。",
+                                "$self$小心地把避孕套卷起来往外拉，生怕弄洒了里面的东西。"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -244,9 +250,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_condom_remove_byTarget_Ongoing_7",
-                                "com_condom_remove_byTarget_Ongoing_8",
-                                "com_condom_remove_byTarget_Ongoing_9"
+                                "“慢点往外褪，别拽到皮……”",
+                                "$self$微微抬起胯方便对方动作：“摘下来了没有？”",
+                                "“唔……终于快褪掉了，刚才箍得有点紧。”"
                             ]
                         }
                     ]
@@ -265,9 +271,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "受方 → 新来的人 ｜ 接受",
                             "responses": [
-                                "com_condom_remove_byTarget_Interrupt_4",
-                                "com_condom_remove_byTarget_Interrupt_5",
-                                "com_condom_remove_byTarget_Interrupt_6"
+                                "“哎，$target$先别进来！手上正拿着刚摘下来的套子呢。”",
+                                "$self$停下往外褪的手，朝门口的$target$干笑两声：“麻烦把门带一下？”",
+                                "“呃，$target$？不好意思，这边刚弄完正收拾呢……”"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -277,9 +283,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 → 新来的人 ｜ 接受",
                             "responses": [
-                                "com_condom_remove_byTarget_Interrupt_1",
-                                "com_condom_remove_byTarget_Interrupt_2",
-                                "com_condom_remove_byTarget_Interrupt_3"
+                                "“哎呀，$target$先等会儿！正摘套呢，别吓着人弄洒了！”",
+                                "$self$下意识拿手遮了一下胯间，朝$target$示意：“能先回避一下吗？”",
+                                "“撞得真巧，$target$是来找我们的，还是刚好路过？”"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -301,9 +307,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "受方 → 加入者 ｜ 接受",
                             "responses": [
-                                "com_condom_remove_byTarget_Join_4",
-                                "com_condom_remove_byTarget_Join_5",
-                                "com_condom_remove_byTarget_Join_6"
+                                "“正好$target$，帮我拿一下垃圾袋，免得滴在地上。”",
+                                "$self$朝$target$偏了偏下巴：“来搭把手，这玩意儿有点滑。”",
+                                "“谢啦$target$，一起收拾省事多了。”"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -313,9 +319,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 → 加入者 ｜ 接受",
                             "responses": [
-                                "com_condom_remove_byTarget_Join_1",
-                                "com_condom_remove_byTarget_Join_2",
-                                "com_condom_remove_byTarget_Join_3"
+                                "“哟，$target$也来啊？正好帮我递张纸巾擦擦。”",
+                                "$self$偏头看了$target$一眼，倒也不拘束：“过来一起吧。”",
+                                "“多个人看着还有点怪……不过既然来了就别客气。”"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -341,9 +347,9 @@
                             },
                             "_comment": "受方 → 未能加入的人 ｜ 未能加入",
                             "responses": [
-                                "com_condom_remove_byTarget_JoinFailed_1",
-                                "com_condom_remove_byTarget_JoinFailed_2",
-                                "com_condom_remove_byTarget_JoinFailed_3"
+                                "“没事$target$，这一个我自己就能收拾干净。”",
+                                "$self$低头继续手里那点活计，顺口回道：“你先去忙吧。”",
+                                "“不用这么多人围着，$target$，回头再说。”"
                             ]
                         },
                         {
@@ -354,9 +360,9 @@
                             },
                             "_comment": "施方 → 未能加入的人 ｜ 未能加入",
                             "responses": [
-                                "com_condom_remove_byTarget_JoinFailed_4",
-                                "com_condom_remove_byTarget_JoinFailed_5",
-                                "com_condom_remove_byTarget_JoinFailed_6"
+                                "“这边就快摘好了，$target$不用特意过来。”",
+                                "$self$朝$target$摆了摆手：“地方窄，下回再说吧。”",
+                                "“没事$target$，这会儿还能应付得来。”"
                             ]
                         }
                     ]
@@ -377,9 +383,9 @@
                             },
                             "_comment": "加入者 → 玩家 ｜ 尝试加入",
                             "responses": [
-                                "com_condom_remove_byTarget_Tryjoin_1",
-                                "com_condom_remove_byTarget_Tryjoin_2",
-                                "com_condom_remove_byTarget_Tryjoin_3"
+                                "“$target$，需要我递张纸巾或者搭把手吗？”",
+                                "$self$走近两步看了看：“要不我来帮忙收拾？”",
+                                "“我看你们弄得有点手忙脚乱，算我一个怎么样？”"
                             ]
                         },
                         {
@@ -389,9 +395,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_condom_remove_byTarget_Tryjoin_4",
-                                "com_condom_remove_byTarget_Tryjoin_5",
-                                "com_condom_remove_byTarget_Tryjoin_6"
+                                "“需要我顺手帮着递下纸巾吗？”",
+                                "$self$停在旁边问道：“多个人搭把手收拾快些。”",
+                                "“要不让我也加入一起？”"
                             ]
                         }
                     ]
@@ -412,9 +418,9 @@
                             },
                             "_comment": "加入者 → 玩家 ｜ 加入成功",
                             "responses": [
-                                "com_condom_remove_byTarget_Joined_1",
-                                "com_condom_remove_byTarget_Joined_2",
-                                "com_condom_remove_byTarget_Joined_3"
+                                "“好，那我先帮着拿纸巾接住。”",
+                                "$self$凑近到旁边，顺手接过垃圾袋：“这样顺手多了吧。”",
+                                "“谢了$target$，正好我也来搭把手。”"
                             ]
                         },
                         {
@@ -424,9 +430,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_condom_remove_byTarget_Joined_4",
-                                "com_condom_remove_byTarget_Joined_5",
-                                "com_condom_remove_byTarget_Joined_6"
+                                "“那我来帮忙接着，动作能快些。”",
+                                "$self$靠过来抽了几张纸巾：“交给我吧，别客气。”",
+                                "“好啊，人多点收拾也省事。”"
                             ]
                         }
                     ]
@@ -447,9 +453,9 @@
                             },
                             "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
                             "responses": [
-                                "com_condom_remove_byTarget_Join_Refused_1",
-                                "com_condom_remove_byTarget_Join_Refused_2",
-                                "com_condom_remove_byTarget_Join_Refused_3"
+                                "“行吧，那你们自己摘好了再收拾。”",
+                                "$self$摆了摆手退开两步：“不用我帮忙就算了。”",
+                                "“好，那我先去旁边待着，不打扰你们。”"
                             ]
                         },
                         {
@@ -459,9 +465,9 @@
                             },
                             "_comment": "兜底",
                             "responses": [
-                                "com_condom_remove_byTarget_Join_Refused_4",
-                                "com_condom_remove_byTarget_Join_Refused_5",
-                                "com_condom_remove_byTarget_Join_Refused_6"
+                                "“行，那我不凑这个热闹了。”",
+                                "$self$收回手退后半步：“你们自己弄吧。”",
+                                "“好吧，那我先忙别的去了。”"
                             ]
                         }
                     ]
@@ -555,7 +561,19 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "com_condom_remove_byTarget_Refuse_1": "(unimplemented)"
+                "com_condom_remove_byTarget_Refuse_1": "(unimplemented)",
+                "com_condom_remove_byTarget_Refuse_2": "“你自己有手，干嘛非要我帮你摘用过的套子？”",
+                "com_condom_remove_byTarget_Refuse_3": "$self$把手缩了回去，摇了摇头：“这种事你自己来。”",
+                "com_condom_remove_byTarget_Refuse_4": "“黏糊糊的怪脏的，我不碰。”",
+                "com_condom_remove_byTarget_Refuse_5": "$self$往后退开半步：“换别的吧，我不帮你摘。”",
+                "com_condom_remove_byTarget_Refuse_6": "“手太累了，你自己褪下来吧。”",
+                "com_condom_remove_byTarget_Refuse_7": "$self$直接别过脸去：“别拿这个指使我。”",
+                "com_condom_remove_byTarget_Refuse_8": "“行吧，不愿摘就算了，那我自己来。”",
+                "com_condom_remove_byTarget_Refuse_9": "$self$收回腰身，挑了挑眉：“随你咯。”",
+                "com_condom_remove_byTarget_Refuse_10": "“不乐意帮忙就算了，我自己褪下来。”",
+                "com_condom_remove_byTarget_Refuse_11": "“让我叫人帮我摘用过的套子？……用不着，我自己来就行。”",
+                "com_condom_remove_byTarget_Refuse_12": "$self$摆了摆手，直接回绝了$target$：“这种事我不使唤人。”",
+                "com_condom_remove_byTarget_Refuse_13": "“抱歉，$target$，这个吩咐我没法照办。”"
             }
         }
     }

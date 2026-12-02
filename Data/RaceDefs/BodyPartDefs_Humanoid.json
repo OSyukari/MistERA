@@ -431,6 +431,59 @@
                     "SSE_iWant_SLWidget/apropos2/ass7.png",
                     "SSE_iWant_SLWidget/apropos2/ass8.png"
                 ]
+            },
+            {
+                "id": "strapon_penis_base",
+                "displayName": "%%bodyPart_internal_strapon%%",
+                "tooltip": "An artificial strap-on dildo worn over the groin.",
+                "isArtificial": true,
+                "coverSlots": ["Lower"],
+                "traceSlots": ["Penis"],
+                "tags": ["nsfw", "penis", "artificial", "external"],
+                "fixedSize": 13,
+                "fixedDepth": 15,
+                "sortOrder": 70
+            },
+            {
+                "id": "dildo_penis_base",
+                "displayName": "%%bodyPart_internal_dildo%%",
+                "tooltip": "A handheld dildo.",
+                "isArtificial": true,
+                "traceSlots": ["Penis"],
+                "tags": ["nsfw", "penis", "artificial", "external"],
+                "fixedSize": 13,
+                "fixedDepth": 15,
+                "sortOrder": 71
+            },
+            {
+                "id": "vibrator_penis_base",
+                "displayName": "%%bodyPart_internal_vibrator%%",
+                "tooltip": "A handheld vibrator.",
+                "isArtificial": true,
+                "traceSlots": ["Penis"],
+                "tags": ["nsfw", "penis", "artificial", "external"],
+                "fixedSize": 11,
+                "fixedDepth": 13,
+                "sortOrder": 72
+            },
+            {
+                "id": "onahole_vagina_base",
+                "displayName": "%%bodyPart_internal_onahole%%",
+                "tooltip": "A handheld onahole sleeve.",
+                "isArtificial": true,
+                "traceSlots": ["Vagina"],
+                "tags": ["nsfw", "vagina", "artificial", "internal"],
+                "needLubrication": true,
+                "liquidLubricationBonusMax": 100.0,
+                "liquidLubricationHalfAmountMl": 5.0,
+                "lubricationDCScale": 0.1,
+                "lubricationDCOffset": -4.0,
+                "lubricationDCMin": -4,
+                "lubricationDCMax": 2,
+                "fixedSize": 10,
+                "fixedDepth": 14,
+                "fixedVolume": 30,
+                "sortOrder": 73
             }
         ]
     }

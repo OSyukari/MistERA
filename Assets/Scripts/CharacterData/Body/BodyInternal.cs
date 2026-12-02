@@ -137,5 +137,10 @@ public class BodyInternal_Base
     public float depthRatio = 0, aroused_depthMod = 1;
 
     public float volumeRatio = 0, visibleExpansionRatio = 1, maxExpansionRatio = 1;
+
+    /// <summary>True for item-backed artificial organs (strap-on, dildo, onahole): usable in sex acts without altering biological gender/body checks.</summary>
+    public bool isArtificial = false;
+    /// <summary>Optional fixed dimensions (> 0 overrides height/weight ratio scaling when initializing an artificial or fixed-size organ).</summary>
+    public float fixedSize = 0f, fixedDepth = 0f, fixedVolume = 0f;
 }
 

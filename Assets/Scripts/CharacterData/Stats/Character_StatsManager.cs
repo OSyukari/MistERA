@@ -1156,6 +1156,43 @@ public class StatsManager : I_StatsManager
         }
     }
 
+    [JsonIgnore] Dictionary<string, int> _deviceHoldCounts;
+    [JsonIgnore] bool _hasAnyDeviceHold;
+
+    /// <summary>
+    /// Rebuilds the cached per-status decay-hold counts from fitted vibrating devices (fit, removal, level change, load).
+    /// Checked without allocation in UpdateTimeMinute.
+    /// </summary>
+    public void RefreshDeviceHolds()
+    {
+        _hasAnyDeviceHold = false;
+        _deviceHoldCounts?.Clear();
+        var internals = Owner?.Body?.Internals;
+        if (internals == null) return;
+        for (int i = 0; i < internals.Count; i++)
+        {
+            var organ = internals[i];
+            if (organ == null) continue;
+            string statusID = organ.Sensitivity;
+            if (string.IsNullOrEmpty(statusID)) continue;
+            var slots = organ.availableSlots;
+            var layers = organ.equipLayers;
+            for (int l = 0; l < layers.Count; l++)
+            {
+                for (int s = 0; s < slots.Count; s++)
+                {
+                    if (!organ.TryGetEquip(out var item, layers[l], slots[s])) continue;
+                    var vib = item?.Comp_Vibrator;
+                    if (vib == null || !vib.HoldsDecay) continue;
+                    _deviceHoldCounts ??= new Dictionary<string, int>();
+                    _deviceHoldCounts.TryGetValue(statusID, out int count);
+                    _deviceHoldCounts[statusID] = count + 1;
+                    _hasAnyDeviceHold = true;
+                }
+            }
+        }
+    }
+
     /// <summary>
     /// Called by character update
     /// </summary>
@@ -1186,10 +1223,13 @@ public class StatsManager : I_StatsManager
             // removed earlier in this loop (string-match removal of an expired status, wake-up, removal events)
             if (!_statusInstances.TryGetValue(key, out var curr)) continue;
 
-            // Sex-type statuses have their decay and duration paused while either timer is active:
+            // Sex-type statuses have their decay and duration paused while any timer or active device hold is active:
             // - curr.pauseXMinAfterMod: per-instance, refreshed when THIS status is stimulated
             // - pauseLLMTicks: manager-level, set for the duration of an LLM sex interaction
-            bool sexPaused = curr.BaseRef.variationMode.pauseXMinAfterMod > 0 && (curr.pauseXMinAfterMod > 0 || pauseLLMTicks > 0);
+            // - _deviceHoldCounts: cached count of fitted vibrating devices holding this stimulation status
+            bool deviceHeld = _hasAnyDeviceHold && _deviceHoldCounts != null
+                && _deviceHoldCounts.TryGetValue(curr.ID, out int holdCount) && holdCount > 0;
+            bool sexPaused = curr.BaseRef.variationMode.pauseXMinAfterMod > 0 && (curr.pauseXMinAfterMod > 0 || pauseLLMTicks > 0 || deviceHeld);
             if (curr.pauseXMinAfterMod > 0) curr.pauseXMinAfterMod = Math.Max(0, curr.pauseXMinAfterMod - time);
 
             if (!sexPaused && time > 0 && curr.Decay != 0)
