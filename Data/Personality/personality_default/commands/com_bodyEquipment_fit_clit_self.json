@@ -1,0 +1,97 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_clit_self_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_bodyEquipment_fit_clit_self_Begin_self_1",
+                                "com_bodyEquipment_fit_clit_self_Begin_self_2",
+                                "com_bodyEquipment_fit_clit_self_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_bodyEquipment_fit_clit_self_Begin_fb_1",
+                                "com_bodyEquipment_fit_clit_self_Begin_fb_2",
+                                "com_bodyEquipment_fit_clit_self_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_clit_self_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "com_bodyEquipment_fit_clit_self_Refuse_self_1",
+                                "com_bodyEquipment_fit_clit_self_Refuse_self_2",
+                                "com_bodyEquipment_fit_clit_self_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "com_bodyEquipment_fit_clit_self_Refuse_fb_1",
+                                "com_bodyEquipment_fit_clit_self_Refuse_fb_2",
+                                "com_bodyEquipment_fit_clit_self_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_bodyEquipment_fit_clit_self_Begin_self_1": "“嘶……自己给阴蒂戴这个还真有点紧张。”",
+                "com_bodyEquipment_fit_clit_self_Begin_self_2": "$self$低头调整着角度，小声嘀咕：“手别抖，慢慢扣上就好。”",
+                "com_bodyEquipment_fit_clit_self_Begin_self_3": "“冰凉凉的……呼，忍一下就戴好了。”",
+                "com_bodyEquipment_fit_clit_self_Begin_fb_1": "“嘶……自己给阴蒂戴这个还真有点紧张。”",
+                "com_bodyEquipment_fit_clit_self_Begin_fb_2": "$self$低头调整着角度，小声嘀咕：“手别抖，慢慢扣上就好。”",
+                "com_bodyEquipment_fit_clit_self_Begin_fb_3": "“冰凉凉的……呼，忍一下就戴好了。”",
+                "com_bodyEquipment_fit_clit_self_Refuse_self_1": "“要在自己阴蒂上戴这个？还是算了吧。”",
+                "com_bodyEquipment_fit_clit_self_Refuse_self_2": "$self$把工具放回一旁：“我可下不去这个手。”",
+                "com_bodyEquipment_fit_clit_self_Refuse_self_3": "“不行不行，这也太勉强自己了。”",
+                "com_bodyEquipment_fit_clit_self_Refuse_fb_1": "“要在自己阴蒂上戴这个？还是算了吧。”",
+                "com_bodyEquipment_fit_clit_self_Refuse_fb_2": "$self$把工具放回一旁：“我可下不去这个手。”",
+                "com_bodyEquipment_fit_clit_self_Refuse_fb_3": "“不行不行，这也太勉强自己了。”"
+            }
+        }
+    }
+}

@@ -44,7 +44,7 @@ public static class WardrobeRuntimeTests
             var swimming = new RecreationActivity
             {
                 ID = "swimming",
-                outfit = new OutfitSet { pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_dkn_swim_trunks"), new OutfitPiece("clothing_jp_dkn_rash_guard") },
+                outfit = new OutfitSet { pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_swim_trunks"), new OutfitPiece("clothing_jp_rash_guard") },
                     overrideSkin = true, overrideInner = true, overrideOuter = true },
                 wardrobeRequirements = new OutfitRequirements { slotTags = new Dictionary<BodyPartEquipSlot, List<string>>
                     { [BodyPartEquipSlot.Lower] = new List<string> { "swimwear" } }, personalitySlotTags = new List<string> { "swimwear" } }
@@ -60,7 +60,7 @@ public static class WardrobeRuntimeTests
                 "Player-managed temporary home did not receive supplied activity clothes.");
             Set(f, "Faction_Home_Temporary_Cache", null);
 
-            var stock = new[] { new Item_Instance("clothing_jp_dkn_swim_trunks", ""), new Item_Instance("clothing_jp_dkn_rash_guard", "") };
+            var stock = new[] { new Item_Instance("clothing_jp_swim_trunks", ""), new Item_Instance("clothing_jp_rash_guard", "") };
             for (int i = 0; i < stock.Length; i++)
             {
                 stock[i].RegisterItem(900094 + i); // Assigns the detached object's ID only; no campaign registration.
@@ -71,7 +71,7 @@ public static class WardrobeRuntimeTests
             draft.pieces.AddRange(stock.Select(item => new OutfitPiece(item.BaseID)));
             Require(wardrobe.ValidateDraft(draft, out var validity), "Valid swimwear rejected: " + validity);
             var trunks = draft.Clone();
-            trunks.pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_dkn_swim_trunks") };
+            trunks.pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_swim_trunks") };
             Require(!wardrobe.ValidateDraft(trunks, out _), "An uncovered torso satisfied the female appearance default.");
             c.Appearance = Humanoid_GenderAppearance.Male;
             Require(wardrobe.ValidateDraft(trunks, out _), "The male appearance lower-only default rejected swim trunks.");
@@ -141,6 +141,22 @@ public static class WardrobeRuntimeTests
             Require(loaded.PlayerOutfits.Count == 2 && loaded.PlayerOutfits.All(o => o.playerEdited), "Player wardrobe provenance did not survive saving.");
             Require(!loaded.TryActivityOutfit(venue, swimming, null, day, out _, out _), "Loading changed invalid outfit eligibility.");
 
+            // Temporary outfit assignment (Plan_FreshenUpChangeOutfit.md §6): resolves, survives saving, a deleted outfit ends it.
+            var tryAssigned = typeof(Character_Wardrobe).GetMethod("TryGetAssignedOutfit", Fields);
+            Set(wardrobe, "assignedKey", poolKey); Set(wardrobe, "assignedStamp", "stamp");
+            var assignedArgs = new object[] { null };
+            Require((bool)tryAssigned.Invoke(wardrobe, assignedArgs) && ((OutfitSet)assignedArgs[0])?.key == poolKey,
+                "The assigned outfit did not resolve.");
+            var assignedLoaded = JsonConvert.DeserializeObject<Character_Wardrobe>(JsonConvert.SerializeObject(wardrobe));
+            Set(assignedLoaded, "owner", c);
+            Require(assignedLoaded.AssignedKey == poolKey, "Saving and loading lost the outfit assignment.");
+            Set(wardrobe, "assignedKey", "@wardrobe:missing");
+            Require(!(bool)tryAssigned.Invoke(wardrobe, new object[] { null }) && wardrobe.AssignedKey == null,
+                "An assignment to a missing outfit did not end.");
+            Set(wardrobe, "assignedKey", OutfitUtility.Key_Default);
+            Require((bool)tryAssigned.Invoke(wardrobe, new object[] { null }), "Assigning the default clothes was refused.");
+            Set(wardrobe, "assignedKey", null); Set(wardrobe, "assignedStamp", null);
+
             // Personality dressCodeID inheritance & fallback: empty inherits Fallback, then auto-resolves defaultDressCodes; cycles terminate.
             var child = new Character_Personality();
             Set(child, "fallbackRef", personality);
@@ -177,7 +193,7 @@ public static class WardrobeRuntimeTests
             c.Appearance = Humanoid_GenderAppearance.Female;
             var trunksOnly = new OutfitSet { key = OutfitUtility.ActivityKey(venue.ID, relaxSwimming), playerEdited = true,
                 overrideSkin = true, overrideInner = true, overrideOuter = true,
-                pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_dkn_swim_trunks") } };
+                pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_swim_trunks") } };
             home.Inventory.Contents.Add(stock[0]);
             Require(wardrobe.SavePlayerOutfit(trunksOnly, out _), "Could not save trunks-only test outfit.");
             Require(wardrobe.TryActivityOutfit(venue, relaxSwimming, null, day, out _, out _),
@@ -187,7 +203,7 @@ public static class WardrobeRuntimeTests
                 "replaceBaseDressCode=false bypassed base female dress code.");
 
             // Clothing intendedFor: advisory audience metadata (shown in tooltip, does not forbid wearing).
-            var onePieceItem = new Item_Instance("clothing_jp_dkn_swimsuit_onepiece", "");
+            var onePieceItem = new Item_Instance("clothing_jp_swimsuit_onepiece", "");
             Require(onePieceItem.Comp_Equippable != null && onePieceItem.Comp_Equippable.intendedFor != null
                 && onePieceItem.Comp_Equippable.intendedFor.IsSpecified, "One-piece swimsuit is missing intendedFor metadata.");
             Require(!string.IsNullOrEmpty(onePieceItem.Comp_Equippable.Tooltip), "Equip tooltip was empty.");
@@ -201,7 +217,7 @@ public static class WardrobeRuntimeTests
             {
                 key = wardrobe.NewPoolKey(), playerEdited = true,
                 overrideSkin = true, overrideInner = true, overrideOuter = true,
-                pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_dkn_swimsuit_onepiece") }
+                pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_swimsuit_onepiece") }
             };
             Require(wardrobe.ValidateDraft(onePieceDraft, out var opReason),
                 "intendedFor should not forbid wearing a swimsuit: " + opReason);
@@ -216,29 +232,29 @@ public static class WardrobeRuntimeTests
             {
                 ID = "cond_swim",
                 outfit = new OutfitSet { overrideSkin = true, overrideInner = true, overrideOuter = true,
-                    pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_dkn_swim_trunks"), new OutfitPiece("clothing_jp_dkn_rash_guard") } },
+                    pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_swim_trunks"), new OutfitPiece("clothing_jp_rash_guard") } },
                 conditionalOutfits = new List<ConditionalOutfit>
                 {
                     new ConditionalOutfit
                     {
                         ID = "f", priority = 20, requireTags_any = new List<string> { "appearance_female" },
                         outfit = new OutfitSet { overrideSkin = true, overrideInner = true, overrideOuter = true,
-                            pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_dkn_swimsuit_onepiece") } }
+                            pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_swimsuit_onepiece") } }
                     },
                     new ConditionalOutfit
                     {
                         ID = "m", priority = 10, requireTags_all = new List<string> { "appearance_male" },
                         outfit = new OutfitSet { overrideSkin = true, overrideInner = true, overrideOuter = true,
-                            pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_dkn_swim_trunks") } }
+                            pieces = new List<OutfitPiece> { new OutfitPiece("clothing_jp_swim_trunks") } }
                     }
                 }
             };
             Require(condActivity.ResolveOutfitFor(c) == null, "Animal should not receive humanoid conditional or fallback outfit.");
             Set(c, "_actorKeywords", new List<string> { "humanrace" });
             c.Appearance = Humanoid_GenderAppearance.Female;
-            Require(condActivity.ResolveOutfitFor(c)?.pieces[0].baseID == "clothing_jp_dkn_swimsuit_onepiece", "Female did not receive female conditional outfit.");
+            Require(condActivity.ResolveOutfitFor(c)?.pieces[0].baseID == "clothing_jp_swimsuit_onepiece", "Female did not receive female conditional outfit.");
             c.Appearance = Humanoid_GenderAppearance.Male;
-            Require(condActivity.ResolveOutfitFor(c)?.pieces[0].baseID == "clothing_jp_dkn_swim_trunks", "Male did not receive male conditional outfit.");
+            Require(condActivity.ResolveOutfitFor(c)?.pieces[0].baseID == "clothing_jp_swim_trunks", "Male did not receive male conditional outfit.");
             var newDraft = wardrobe.BeginEdit(wardrobe.NewPoolKey(), out _);
             Require(!newDraft.overrideSkin && newDraft.overrideInner && newDraft.overrideOuter, "New draft should default overrideSkin=false.");
 

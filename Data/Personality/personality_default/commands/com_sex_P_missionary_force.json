@@ -66,7 +66,9 @@
                             },
                             "_comment": "兜底（任何状态）",
                             "responses": [
-                                "com_sex_P_missionary_force_Climax_Recv_1"
+                                "com_sex_P_missionary_force_Climax_Recv_1",
+                                "com_sex_P_missionary_force_Climax_1",
+                                "com_sex_P_missionary_force_Climax_2"
                             ]
                         }
                     ],
@@ -392,10 +394,7 @@
                             "responses": [
                                 "com_sex_P_missionary_force_Begin_Hostile_1",
                                 "com_sex_P_missionary_force_Begin_Hostile_2",
-                                "com_sex_P_missionary_force_Begin_Hostile_3",
-                                "com_sex_P_missionary_force_Begin_AwakeCase_1",
-                                "com_sex_P_missionary_force_Begin_AwakeCase_2",
-                                "com_sex_P_missionary_force_Begin_AwakeCase_3"
+                                "com_sex_P_missionary_force_Begin_Hostile_3"
                             ]
                         },
                         {
@@ -432,9 +431,9 @@
                             ],
                             "_comment": "施方 开始 com_sex_P_missionary_force",
                             "responses": [
-                                "com_sex_P_missionary_force_Begin_FE_Partner_1",
-                                "com_sex_P_missionary_force_Begin_FE_Partner_2",
-                                "com_sex_P_missionary_force_Begin_FE_Partner_3"
+                                "com_sex_P_missionary_force_Begin_1",
+                                "com_sex_P_missionary_force_Begin_2",
+                                "com_sex_P_missionary_force_Begin_3"
                             ]
                         }
                     ],
@@ -750,8 +749,8 @@
                                                     "_comment": "初体验 有允许",
                                                     "responses": [
                                                         "com_sex_P_missionary_force_FE_Perm_1",
-                                                        "com_sex_P_missionary_force_FE_Perm_2",
-                                                        "com_sex_P_missionary_force_FE_Perm_3"
+                                                        "com_sex_P_missionary_force_12",
+                                                        "com_sex_P_missionary_force_13"
                                                     ]
                                                 },
                                                 {
@@ -908,8 +907,8 @@
                                                     "_comment": "初体验 有允许",
                                                     "responses": [
                                                         "com_sex_P_missionary_force_FE_Perm_1",
-                                                        "com_sex_P_missionary_force_FE_Perm_2",
-                                                        "com_sex_P_missionary_force_FE_Perm_3"
+                                                        "com_sex_P_missionary_force_10",
+                                                        "com_sex_P_missionary_force_11"
                                                     ]
                                                 },
                                                 {
@@ -983,7 +982,7 @@
                                     ],
                                     "_comment": "受方 结果负面",
                                     "responses": [
-                                        "com_sex_P_missionary_force_Fail_1",
+                                        "com_sex_P_missionary_force_14",
                                         "com_sex_P_missionary_force_Fail_2",
                                         "com_sex_P_missionary_force_Fail_3",
                                         "com_sex_P_missionary_force_FailCase_1",
@@ -994,7 +993,9 @@
                             ],
                             "_comment": "受方 com_sex_P_missionary_force 结果",
                             "responses": [
-                                "com_sex_P_missionary_force_Fail_1"
+                                "com_sex_P_missionary_force_2",
+                                "com_sex_P_missionary_force_3",
+                                "com_sex_P_missionary_force_4"
                             ]
                         },
                         {
@@ -1006,7 +1007,9 @@
                                     },
                                     "_comment": "施方 com_sex_P_missionary_force 结果正面",
                                     "responses": [
-                                        "com_sex_P_missionary_force_1"
+                                        "com_sex_P_missionary_force_1",
+                                        "com_sex_P_missionary_force_8",
+                                        "com_sex_P_missionary_force_9"
                                     ]
                                 },
                                 {
@@ -1035,9 +1038,9 @@
                             ],
                             "_comment": "施方 com_sex_P_missionary_force 结果",
                             "responses": [
-                                "com_sex_P_missionary_force_FE_Partner_1",
-                                "com_sex_P_missionary_force_FE_Partner_2",
-                                "com_sex_P_missionary_force_FE_Partner_3"
+                                "com_sex_P_missionary_force_5",
+                                "com_sex_P_missionary_force_6",
+                                "com_sex_P_missionary_force_7"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1066,7 +1069,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_P_missionary_force_Refuse_1"
+                                "com_sex_P_missionary_force_Refuse_1",
+                                "com_sex_P_missionary_force_Refuse_5",
+                                "com_sex_P_missionary_force_Refuse_6"
                             ]
                         },
                         {
@@ -1140,7 +1145,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_P_missionary_force_Refuse_2"
+                                "com_sex_P_missionary_force_Refuse_2",
+                                "com_sex_P_missionary_force_Refuse_3",
+                                "com_sex_P_missionary_force_Refuse_4"
                             ]
                         }
                     ],
@@ -1187,7 +1194,9 @@
                             },
                             "_comment": "施方 com_sex_P_missionary_force 进行中",
                             "responses": [
-                                "com_sex_P_missionary_force_Ongoing_1"
+                                "com_sex_P_missionary_force_Ongoing_1",
+                                "com_sex_P_missionary_force_Ongoing_2",
+                                "com_sex_P_missionary_force_Ongoing_3"
                             ]
                         }
                     ],
@@ -1220,26 +1229,26 @@
                 "com_sex_P_missionary_force_Begin_TimestopCase_1": "停滞的时间里，$self$保持着仰卧的定格姿态，对上方抵住敏感软肉的侵入物毫无知觉。",
                 "com_sex_P_missionary_force_Begin_TimestopCase_2": "$self$静止的眼眸望向空处，哪怕弱点已被撑开按压住，身体也没有半点颤动。",
                 "com_sex_P_missionary_force_Begin_TimestopCase_3": "凝固的空气中只有软肉被挤压的细微水声，$self$像人偶般维持着时停前的姿势。",
-                "com_sex_P_missionary_force_Begin_FE_Sleep_1": "睡梦中的$self$身子猛地一颤，发出一声短促的呜咽，初次被撑开的痛楚没能把她弄醒。",
-                "com_sex_P_missionary_force_Begin_FE_Sleep_2": "$self$不安地动了动，无意识地绷直了双腿，呼吸很快又平复下来，浑然不知自己的第一次正被顶着敏感处夺走。",
-                "com_sex_P_missionary_force_Begin_FE_Sleep_3": "初次破瓜的痛意混着内壁深处被抵住的酸麻，$self$在沉睡中皱起眉头，喉间溢出一声细微的闷哼。",
-                "com_sex_P_missionary_force_Begin_Sleep_1": "内壁深处那块软肉被缓缓抵住时，$self$在睡梦中发出一声含糊的嘤咛，眉头微蹙，却没有醒来。",
-                "com_sex_P_missionary_force_Begin_Sleep_2": "柱身整根没入、前端压上敏感处的瞬间，$self$的腰无意识地轻轻一颤，温热的内壁本能地包裹上去，呼吸依旧绵长。",
+                "com_sex_P_missionary_force_Begin_FE_Sleep_1": "睡梦中的$self$腰身轻颤，发出一声短促的呜咽，初次被撑开的痛楚没能把她弄醒。",
+                "com_sex_P_missionary_force_Begin_FE_Sleep_2": "$self$不安地动了动，无意识地并紧了双腿，呼吸很快又平复下来，浑然不知自己的第一次正被顶着敏感处夺走。",
+                "com_sex_P_missionary_force_Begin_FE_Sleep_3": "初次破瓜的痛意混着内壁深处被抵住的酸麻，$self$在沉睡中偏过头，喉间溢出一声细微的闷哼。",
+                "com_sex_P_missionary_force_Begin_Sleep_1": "内壁深处那块软肉被缓缓抵住时，$self$在睡梦中发出一声含糊的嘤咛，侧过脸，却没有醒来。",
+                "com_sex_P_missionary_force_Begin_Sleep_2": "柱身整根没入、前端压上敏感处的瞬间，$self$的腰无意识地轻抖了一下，温热的内壁本能地包裹上去，呼吸依旧绵长。",
                 "com_sex_P_missionary_force_Begin_Sleep_3": "熟睡的$self$仰面躺着，只是偏过头往枕边蹭了蹭，对体内正被顶住G点的状况毫无察觉。",
-                "com_sex_P_missionary_force_Begin_SleepCase_1": "熟睡的$self$在仰卧中双腿被分开，侵入的前端抵住内壁软肉，她在梦里发出一声沉闷的鼻音，眉头微微蹙起。",
+                "com_sex_P_missionary_force_Begin_SleepCase_1": "熟睡的$self$在仰卧中双腿被分开，侵入的前端抵住内壁软肉，她在梦里发出一声沉闷的鼻音，肩膀轻轻晃了晃。",
                 "com_sex_P_missionary_force_Begin_SleepCase_2": "敏感点被按压的瞬间，沉睡中的$self$腰腹无意识地缩了一下，温热的软肉本能地包裹上去。",
                 "com_sex_P_missionary_force_Begin_SleepCase_3": "$self$偏着头呼吸微促，对身上已经抵住自己弱点的侵入毫无察觉。",
-                "com_sex_P_missionary_force_Begin_Fainted_1": "彻底失去意识的$self$仰面躺着，双腿毫无阻力地被分开，任由$target$从上方将柱身捅入并抵住深处软肉。",
+                "com_sex_P_missionary_force_Begin_Fainted_1": "彻底失去意识的$self$仰面躺着，被撑开的小穴毫无阻力地任由前端抵住深处软肉。",
                 "com_sex_P_missionary_force_Begin_Fainted_2": "$self$人事不省，瘫软的身体随着压上的力道只被动地晃了晃，没有任何反应。",
                 "com_sex_P_missionary_force_Begin_Fainted_3": "昏迷中的$self$呼吸微弱，连内壁最敏感的一点都被单方面从正面按压，眼帘沉重地合着。",
                 "com_sex_P_missionary_force_Begin_Restrained_1": "手脚被缚住无法并拢双腿，$self$只能仰躺着眼睁睁看$target$压上来抵住自己的弱点，溢出一声闷哼：\"唔……趁我动不了专门顶那里……\"",
                 "com_sex_P_missionary_force_Begin_Restrained_2": "$self$挣了一下腕间的束缚，最敏感的软肉已被前端紧紧抵住，羞耻得偏过头去：\"哈啊……太麻了，先把我的手解开啊……\"",
-                "com_sex_P_missionary_force_Begin_Restrained_3": "被固定住的仰卧姿势让体内弱点无处躲闪，$self$在软肉被按压的刺激下腰肢剧颤，呼吸一下子急促起来。",
+                "com_sex_P_missionary_force_Begin_Restrained_3": "被固定住的仰卧姿势让体内弱点无处躲闪，$self$在软肉被按压时腿根发软，小穴紧缩着溢出一声闷哼。",
                 "com_sex_P_missionary_force_Begin_FE_Player_1": "\"我的第一次……全部都是你的了……\" 被顶开的那一瞬疼得眼角泛泪，$self$还是仰起脸望着$target$。",
                 "com_sex_P_missionary_force_Begin_FE_Player_2": "\"轻点……我有点怕疼……但是你可以继续……\" $self$疼得指尖发颤，却把身上的$target$抱得更紧。",
                 "com_sex_P_missionary_force_Begin_FE_Player_3": "温热的血丝顺着腿根滑落，$self$抬手摸了摸$target$的脸颊：\"嗯……虽然又疼又麻，但能看着你的脸把第一次给你，太好了……\"",
                 "com_sex_P_missionary_force_Begin_FE_Perm_1": "\"等、等一下……我是第一次，一进来就顶着那种地方……\" $self$疼得腰背发僵，眼泪一下子涌了出来。",
-                "com_sex_P_missionary_force_Begin_FE_Perm_2": "\"呜……原来第一次……会这么胀痛……里面那块地方还发麻……\" 初次被撑开的地方火辣辣的，$self$抓紧了身下的支点。",
+                "com_sex_P_missionary_force_Begin_FE_Perm_2": "\"呜……原来第一次……会这么胀痛……里面那块地方还发麻……\" 初次被撑开的地方火辣辣的，$self$用力抓紧了$target$的手臂。",
                 "com_sex_P_missionary_force_Begin_FE_Perm_3": "$self$环住$target$的肩膀急促喘息，等破瓜的痛感混着酥麻稍稍缓和才小声开口：\"唔……再等我几秒钟适应一下……\"",
                 "com_sex_P_missionary_force_Begin_FE_Like_1": "\"这是我的第一次……你会温柔一点的，对吧……\" $self$疼得轻嘶一声，眼角泛起泪光。",
                 "com_sex_P_missionary_force_Begin_FE_Like_2": "\"疼……好疼……你慢一点，尤其别磨里面那里……我可以忍住……\" $self$咬着下唇，搭在$target$背上的手微微发抖。",
@@ -1303,30 +1312,30 @@
                 "com_sex_P_missionary_force_RestrainedFail_3": "僵硬的仰卧受缚姿势让内壁最敏感处被磨得火辣辣地痛，$self$眼角泛起泪花喊停：\"够了……里面磨得好疼，快停下。\"",
                 "com_sex_P_missionary_force_FailPerm_1": "$self$仰躺着没怎么动腰，内壁深处被磨得发酸：\"嗯……稍微换个角度好不好？一直磨同一个地方有点受不了。\"",
                 "com_sex_P_missionary_force_FailPerm_2": "$self$被压得有些胸闷，轻轻推了推$target$的肩膀：\"……慢一点吧，光蹭那里有点发麻发疼。\"",
-                "com_sex_P_missionary_force_FailPerm_3": "过度集中的摩擦只带来酸胀的不适，$self$微蹙着眉叹了口气：\"唔……那一点磨太久反而没感觉了，歇会儿再试吧。\"",
+                "com_sex_P_missionary_force_FailPerm_3": "过度集中的摩擦只带来酸胀的不适，$self$偏过头叹了口气：\"唔……那一点磨太久反而没感觉了，歇会儿再试吧。\"",
                 "com_sex_P_missionary_force_Fail_1": "$self$皱着眉别过脸，同一处内壁被磨得火辣辣地疼，身体随着撞击被动晃动：\"……你别光磨一个地方……好痛。\"",
                 "com_sex_P_missionary_force_Fail_2": "$self$紧抓着身侧，脸上没有半分愉悦，只有强忍不适的冷淡：\"……快点完事吧。\"",
                 "com_sex_P_missionary_force_Fail_3": "$self$闭上眼不肯看压在身上的$target$，声音沙哑：\"……能不能换个地方蹭，里面磨得太难受了。\"",
                 "com_sex_P_missionary_force_FailCase_1": "从上方硬往同一处内壁碾磨的力道过猛，$self$被磨得火辣辣地发疼，连忙抵住$target$的胸口：\"嘶……等一下，别光磨一个地方，里面好疼！\"",
-                "com_sex_P_missionary_force_FailCase_2": "$self$被压得喘不过气，敏感处被反复硬蹭的酸胀让她眉头紧锁：\"唔……慢一点，或者换个位置，那样干磨着难受……\"",
+                "com_sex_P_missionary_force_FailCase_2": "$self$被压得喘不过气，敏感处被反复硬蹭的酸胀让她咬紧下唇：\"唔……慢一点，或者换个位置，那样干磨着难受……\"",
                 "com_sex_P_missionary_force_FailCase_3": "杂乱的顶弄始终没对准角度，$self$拍了拍$target$的肩膀：\"先停一下，节奏全乱了，歇会儿再动吧。\"",
                 "com_sex_P_missionary_force_FE_Timestop_1": "初次被破开的小穴混着血丝与湿液，定格的$self$脸上没有任何神情变化。",
                 "com_sex_P_missionary_force_FE_Timestop_2": "停滞的时间里，$self$静止的眼眸毫无焦距，任由敏感内壁在毫无知觉的状态下被反复顶磨。",
                 "com_sex_P_missionary_force_FE_Timestop_3": "$self$维持着仰卧的固定姿态，对敏感处正在发生的初体验一无所知。",
-                "com_sex_P_missionary_force_Timestop_1": "$self$保持着仰卧的定格姿势纹丝不动，只有敏感内壁在凝固的时间里被动地被反复研磨。",
+                "com_sex_P_missionary_force_Timestop_1": "$self$保持着仰卧的定格姿势一动不动，只有敏感内壁在凝固的时间里被动地被反复研磨。",
                 "com_sex_P_missionary_force_Timestop_2": "$self$静止的神情与下身直抵弱点的顶弄形成鲜明反差，随着$target$的撞击，她连眼睫都没颤动半分。",
                 "com_sex_P_missionary_force_Timestop_3": "完全静止的$self$任由柱身抵在毫无防备的敏感处进出，被带出的湿液在停滞的空气中悬在结合处。",
                 "com_sex_P_missionary_force_TimestopCase_1": "$self$在凝固的时间里保持着仰卧的姿势，对上方在敏感软肉上反复碾磨的动作毫无知觉。",
                 "com_sex_P_missionary_force_TimestopCase_2": "结合处渗出的湿液停在定格的腿根上，$self$静止的眉眼没有半分波动。",
                 "com_sex_P_missionary_force_TimestopCase_3": "任凭身上的$target$如何压着腰研磨那一点，$self$被定住的身体都只是被动承受着冲击。",
-                "com_sex_P_missionary_force_FE_Sleep_1": "睡梦中的$self$眉头始终没有松开，初次被撑开的地方还在隐隐作痛。",
+                "com_sex_P_missionary_force_FE_Sleep_1": "睡梦中的$self$把脸往一侧偏了偏，初次被撑开的地方还在隐隐作痛。",
                 "com_sex_P_missionary_force_FE_Sleep_2": "$self$在沉睡中随着针对敏感软肉的顶磨无意识地轻哼，破瓜后的小穴在梦里本能地收紧。",
                 "com_sex_P_missionary_force_FE_Sleep_3": "熟睡的$self$仰躺着呼吸微促，对体内初次被反复研磨G点的刺激毫无知觉。",
-                "com_sex_P_missionary_force_Sleep_1": "$self$在睡梦中发出无意识的嘤咛，身体随着$target$针对敏感点的顶磨被动摇晃，眉头微微蹙起。",
+                "com_sex_P_missionary_force_Sleep_1": "$self$在睡梦中发出无意识的嘤咛，身体随着$target$针对敏感点的顶磨被动摇晃，偏过头蹭了蹭肩窝。",
                 "com_sex_P_missionary_force_Sleep_2": "$self$没有醒来，温热的内壁在沉睡中本能地收缩包裹，呼吸变得有些温热急促。",
                 "com_sex_P_missionary_force_Sleep_3": "$self$发出均匀的呼吸声，完全没察觉到敏感处正被反复研磨，只有交合处溢出的湿液顺着腿根滑落。",
                 "com_sex_P_missionary_force_SleepCase_1": "熟睡的$self$在上方针对敏感软肉的顶磨下被动地前后晃动，梦里溢出微促的鼻息，却没有醒来。",
-                "com_sex_P_missionary_force_SleepCase_2": "内壁在沉睡中随着每一次碾压本能地收缩包裹，$self$偶尔皱了皱眉，往枕边偏了偏头。",
+                "com_sex_P_missionary_force_SleepCase_2": "内壁在沉睡中随着每一次碾压本能地收缩包裹，$self$在梦里偏了偏头。",
                 "com_sex_P_missionary_force_SleepCase_3": "交合处被磨出的湿液顺着熟睡的$self$腿根滑落，她的腰肢在梦里无意识地顺着研磨轻轻颤动。",
                 "com_sex_P_missionary_force_Fainted_1": "昏迷的$self$仰面躺着一动不动，软绵绵的躯体随着敏感处被反复顶磨的动作被动晃动。",
                 "com_sex_P_missionary_force_Fainted_2": "$self$依然人事不省，交合处溢出的湿液顺着腿根滑落，沉寂的面容没有半点知觉。",
@@ -1345,14 +1354,38 @@
                 "com_sex_P_missionary_force_Refuse_Hostile_3": "$self$后退两步拉开距离，声音冷硬：\"你脑子里只有这种下流的事吗？离我远点！\"",
                 "com_sex_P_missionary_force_Refuse_Case_1": "$self$察觉到$target$想专门顶弄自己的敏感处，连忙并拢双腿把人推开：\"不行，一直磨那里太刺激了，我不要。\"",
                 "com_sex_P_missionary_force_Refuse_Case_2": "$self$伸手抵住$target$的胸口，摇了摇头：\"别乱来，那种玩法身体受不了的。\"",
-                "com_sex_P_missionary_force_Refuse_Case_3": "$self$侧身避开$target$压下来的动作，皱起眉头：\"停下，我没答应让你这样做。\"",
+                "com_sex_P_missionary_force_Refuse_Case_3": "$self$侧身避开$target$压下来的动作，沉下脸：\"停下，我没答应让你这样做。\"",
                 "com_sex_P_missionary_force_Ongoing_Player_1": "仰躺着被追着敏感点顶磨的$self$转头对上旁观的$target$的视线，羞得连忙用手臂遮住脸：\"唔……别在旁边盯着看啊……\"",
                 "com_sex_P_missionary_force_Ongoing_Player_2": "双腿大张着被研磨的水声清晰可闻，$self$眼角泛红地瞥了旁观的$target$一眼，声音被撞得发颤：\"哈啊……你、你在那边看够了没有……\"",
                 "com_sex_P_missionary_force_Ongoing_Player_3": "察觉到$target$的目光落在自己每次被碾过弱点时腰肢乱颤的模样上，$self$难堪地偏过头去，耳根一直红到了脖颈。",
-                "com_sex_P_missionary_force_1": "(unimplemented)",
-                "com_sex_P_missionary_force_Ongoing_1": "(unimplemented)",
-                "com_sex_P_missionary_force_Refuse_1": "(unimplemented)",
-                "com_sex_P_missionary_force_Refuse_2": "(unimplemented)"
+                "com_sex_P_missionary_force_1": "每次顶过那块敏感软肉，小穴都会猛地收缩着涌出爱液，$self$按稳$target$的腰加快了研磨节奏：\"哈……这里被磨得一缩一缩的，舒服坏了吧？\"",
+                "com_sex_P_missionary_force_Ongoing_1": "$self$压在身下人上方一下下顶磨敏感软肉，偏过头冲旁观的$target$挑了挑眉：\"看见了吗？只要专门磨这里，里面就会收得这么紧。\"",
+                "com_sex_P_missionary_force_Refuse_1": "$self$停在原地没有动手，转头看向发号施令的$target$：\"这种专门欺负里面敏感点的事，你自己去做吧，我不听使唤。\"",
+                "com_sex_P_missionary_force_Refuse_2": "$self$停下压近的动作，看着退开的$target$耸了耸肩：\"行吧，既然受不了这么刺激的，那就先算了。\"",
+                "com_sex_P_missionary_force_Ongoing_2": "肉体拍击与湿腻的水声接连响起，$self$针对弱点的抽插丝毫未停，只是瞥了$target$一眼：\"在旁边看着不心痒吗？\"",
+                "com_sex_P_missionary_force_Ongoing_3": "$self$按稳腰胯狠狠顶了进去，听着身下的闷哼对一旁的$target$轻笑：\"顶着敏感点磨的样子，从旁边看得够清楚吧？\"",
+                "com_sex_P_missionary_force_Refuse_3": "$self$松开撑在$target$身侧的手往后退了半步：\"你不肯让我顶那里就算了，我也不硬来。\"",
+                "com_sex_P_missionary_force_Refuse_4": "\"好吧，那换个温和点的。\" $self$啧了一声，收起了原本打算欺负敏感点的架势。",
+                "com_sex_P_missionary_force_2": "$self$痛苦地别过脸，同一处内壁被磨得火辣辣地疼，身体随着撞击被动晃动：\"……你别光磨一个地方……好痛。\"",
+                "com_sex_P_missionary_force_3": "同一处内壁被反复硬蹭得生疼，$self$抬手抵住$target$的胸口：\"够了……别一直死磨那个地方……\"",
+                "com_sex_P_missionary_force_4": "$self$咬着牙忍住火辣辣的摩擦感，偏过头低声道：\"……节奏全乱了，这样弄一点都不舒服。\"",
+                "com_sex_P_missionary_force_5": "$self$稍微放慢了研磨的动作，察觉到身下有些生涩的抵触：\"……顶到那里太刺激了吗？我换个角度。\"",
+                "com_sex_P_missionary_force_6": "\"别绷得那么紧，一直顶同一个地方怕你受不了。\" $self$停顿了半拍，放轻力道改为平缓地抽送。",
+                "com_sex_P_missionary_force_7": "$self$撑起些上半身减轻压下去的重量，改为浅浅地试探：\"这样轻一点磨，会好受些吗？\"",
+                "com_sex_P_missionary_force_Refuse_5": "\"抱歉，我没兴趣按你的命令去折腾别人。\" $self$冷淡地摇了摇头，直接回绝了$target$。",
+                "com_sex_P_missionary_force_Refuse_6": "$self$扫了$target$一眼，干脆地把脸别开：\"别随便对我发号施令，我不做。\"",
+                "com_sex_P_missionary_force_8": "$self$盯着身下泛红的脸颊，特意把龟头压在敏感点上短促地顶弄：\"别躲，每次撞这里你都叫得这么甜。\"",
+                "com_sex_P_missionary_force_9": "湿滑的穴肉把肉棒吸得死紧，$self$顺势挺腰狠狠刮过那一点：\"里面全湿透了，就这么喜欢被顶着这里磨吗？\"",
+                "com_sex_P_missionary_force_10": "\"第一次……原来会一直顶在最敏感的地方……\" $self$咬着唇，抱在$target$肩头的手臂还在微微发抖。",
+                "com_sex_P_missionary_force_11": "$self$随着温和的研磨慢慢放松下来，脸颊泛起红晕：\"唔……那块地方好像没有刚才那么胀痛了……\"",
+                "com_sex_P_missionary_force_Climax_1": "敏感软肉被反复碾磨后骤然炸开酥麻，$self$双腿一软，小穴一阵阵抽紧：\"呜……那里不行……停不下来了……！\"",
+                "com_sex_P_missionary_force_Climax_2": "$self$紧抓着$target$的肩膀失神地颤抖，滚烫的爱液顺着结合处涌了出来：\"哈啊……全被磨化了……要去了……！\"",
+                "com_sex_P_missionary_force_12": "\"第一次……原来会一直顶在最敏感的地方……\" $self$咬着唇，抱在$target$肩头的手臂还在微微发抖。",
+                "com_sex_P_missionary_force_13": "$self$随着温和的研磨慢慢放松下来，脸颊泛起红晕：\"唔……那块地方好像没有刚才那么胀痛了……\"",
+                "com_sex_P_missionary_force_Begin_1": "龟头刚抵住那块微微鼓起的软肉，$self$便感觉到身下的腿猛地夹紧了：\"就是这里吧？一顶到就吸得这么紧。\"",
+                "com_sex_P_missionary_force_Begin_2": "$self$双手撑在$target$肩侧，让前端顺着敏感软肉的弧度碾了过去：\"忍着点，这个角度正好能专门磨到你里面这里。\"",
+                "com_sex_P_missionary_force_Begin_3": "湿热的内壁随着刺激一阵阵收紧，$self$低笑一声沉下腰：\"才刚开始顶到这里，里面就渗出这么多水了。\"",
+                "com_sex_P_missionary_force_14": "$self$痛苦地别过脸，同一处内壁被磨得火辣辣地疼，身体随着撞击被动晃动：\"……你别光磨一个地方……好痛。\""
             }
         }
     }

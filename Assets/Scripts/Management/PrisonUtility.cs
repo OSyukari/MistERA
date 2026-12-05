@@ -129,27 +129,37 @@ public static class PrisonUtility
 
     /// <summary>
     /// A free cell for c anywhere in faction: any prison bed (a cage wherever it stands, or a bed in a jail room) c may be
-    /// held on - a cell with room left first, then an empty bed nobody owns. A bed with normal owners is never picked
-    /// (nobody is displaced). Null = none.
+    /// held on. Search the preferred room first when specified. Within each search, prefer a cell with space to an
+    /// unowned empty bed. A bed with normal owners is never picked. Null = none.
     /// </summary>
-    public static Job_Furniture FindFreeCell(Manageable faction, Character_Trainable c)
+    public static Job_Furniture FindFreeCell(Manageable faction, Character_Trainable c, Room_Instance preferredRoom = null)
     {
         if (faction == null || c == null) return null;
         Job_Furniture emptyBed = null;
+        var preferredCell = FindAvailableCellInRoom(faction, c, preferredRoom, ref emptyBed) ?? emptyBed;
+        if (preferredCell != null) return preferredCell;
+
         var map = scr_System_CampaignManager.current.Map;
         foreach (var roomRef in faction.ManagedRooms.Keys)
         {
-            var room = map.GetRoomByRef(roomRef);
-            if (room == null) continue;
-            foreach (var furniture in room.Furnitures)
-            {
-                var bed = furniture?.JobGiver;
-                if (!Manageable.IsPrisonBed(bed) || faction.GetAssignCellRefusal(c, bed) != "") continue;
-                if (faction.IsCellBed(roomRef, bed.RefID)) return bed;
-                if (emptyBed == null && bed.OwnerRefs.Count == 0) emptyBed = bed;
-            }
+            if (roomRef == preferredRoom?.RefID) continue;
+            var cell = FindAvailableCellInRoom(faction, c, map.GetRoomByRef(roomRef), ref emptyBed);
+            if (cell != null) return cell;
         }
         return emptyBed;
+    }
+
+    static Job_Furniture FindAvailableCellInRoom(Manageable faction, Character_Trainable c, Room_Instance room, ref Job_Furniture emptyBed)
+    {
+        if (room == null) return null;
+        foreach (var furniture in room.Furnitures)
+        {
+            var bed = furniture?.JobGiver;
+            if (!Manageable.IsPrisonBed(bed) || faction.GetAssignCellRefusal(c, bed) != "") continue;
+            if (faction.IsCellBed(room.RefID, bed.RefID)) return bed;
+            if (emptyBed == null && bed.OwnerRefs.Count == 0) emptyBed = bed;
+        }
+        return null;
     }
 
     /// <summary> c has a cell in faction, or one is free for them </summary>
@@ -162,10 +172,10 @@ public static class PrisonUtility
     /// A new prisoner of faction without a cell gets a free one (FindFreeCell): expedition captives at expedition end,
     /// prisoners placed by npcInit. None free = no cell (area = current room).
     /// </summary>
-    public static bool TryAutoAssignCell(Manageable faction, Character_Trainable c)
+    public static bool TryAutoAssignCell(Manageable faction, Character_Trainable c, Room_Instance preferredRoom = null)
     {
         if (faction == null || c == null || !IsPrisonerOf(c, faction) || faction.TryGetCell(c.RefID, out _)) return false;
-        var bed = FindFreeCell(faction, c);
+        var bed = FindFreeCell(faction, c, preferredRoom);
         if (bed == null)
         {
             Debug.Log($"PrisonUtility.TryAutoAssignCell: no free prison bed in {faction.ID} for {c.FirstName}");
@@ -257,10 +267,10 @@ public static class PrisonUtility
     /// The captive choice's default answer without asking (e.g. prisoners placed by campaign init): keep them with a free
     /// cell - or, no cell free in owner, release them as the first member type (let go when there is none).
     /// </summary>
-    public static void AutoResolveNewPrisoner(Manageable owner, Character_Trainable c)
+    public static void AutoResolveNewPrisoner(Manageable owner, Character_Trainable c, Room_Instance preferredRoom = null)
     {
         if (owner == null || c == null || !IsPrisonerOf(c, owner)) return;
-        if (owner.TryGetCell(c.RefID, out _) || TryAutoAssignCell(owner, c)) return;
+        if (owner.TryGetCell(c.RefID, out _) || TryAutoAssignCell(owner, c, preferredRoom)) return;
         Debug.LogError($"PrisonUtility.AutoResolveNewPrisoner: no free cell in {owner.ID} for prisoner {c.FirstName} ({c.RefID}) - releasing them as a member");
         foreach (var type in GetOptionTypes(Tag_ReleaseOption))
         {

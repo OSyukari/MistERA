@@ -174,7 +174,7 @@ public class TA_ScenarioTextWindow : EditorWindow
     {
         scroll = EditorGUILayout.BeginScrollView(scroll);
 
-        EditorGUILayout.HelpBox("Extract / Update store read the loaded masterlist (play mode, mod-patched) into Docs/TextAuthoring/Store/. Render task works any time for units already extracted. Tasks: Docs/TextAuthoring/Generated/<time>_<task>/. Selection and review: store_viewer.html.", MessageType.Info);
+        EditorGUILayout.HelpBox("Update store reads the loaded masterlist (play mode, mod-patched) into Docs/TextAuthoring/Store/. Render task works any time for units already extracted. Tasks: Docs/TextAuthoring/Generated/<time>_<task>/. Selection and review: store_viewer.html.", MessageType.Info);
         using (new EditorGUILayout.HorizontalScope())
         {
             mode = (TA_Mode)EditorGUILayout.EnumPopup(new GUIContent("Task", "Completion: commands / events (coder agent: structure + generic narration, kojo left blank). Kojo: one personality's kojo in the selected units."), mode);
@@ -182,7 +182,7 @@ public class TA_ScenarioTextWindow : EditorWindow
                 if (GUILayout.Button("Refresh lists", GUILayout.Width(100))) Refresh();
         }
         if (!loaded) EditorGUILayout.HelpBox(GameReady ? "Loading..." : "Enter play mode and load the game once to list personalities, commands and events (the lists are kept in Store/tree.json for later).", MessageType.None);
-        else if (fromCache) EditorGUILayout.HelpBox("Lists from the last play session (Store/tree.json). Render task (extracted units), Import run and Apply work; Extract / Update store need play mode.", MessageType.None);
+        else if (fromCache) EditorGUILayout.HelpBox("Lists from the last play session (Store/tree.json). Render task (extracted units), Import run and Apply work; Update store needs play mode.", MessageType.None);
 
         if (loaded)
         {
@@ -210,10 +210,8 @@ public class TA_ScenarioTextWindow : EditorWindow
             {
                 using (new EditorGUI.DisabledScope(!GameReady))
                 {
-                    if (GUILayout.Button(new GUIContent($"Extract selected ({count})", "Into the store, with the checked personalities' kojo layers (+ the kojo target)"), GUILayout.Height(24)))
-                        lastResult = ExtractSelected();
                     if (GUILayout.Button(new GUIContent(selected > 0 ? $"Update store ({selected} selected)" : "Update store",
-                        "Scan (selected units, none = the whole store) → re-extract what changed → remove units that no longer exist (asks first)"), GUILayout.Height(24)))
+                        "Selected units (none = everything): re-extract what changed, add the checked personalities' kojo layers (+ the kojo target), extract units not in the store yet, remove units that no longer exist (asks first)"), GUILayout.Height(24)))
                         lastResult = UpdateStore();
                 }
                 using (new EditorGUI.DisabledScope(selected < 1))
@@ -851,61 +849,40 @@ public class TA_ScenarioTextWindow : EditorWindow
         return results;
     }
 
-    /// <summary>Extract (play mode) the tree selection into the store.</summary>
-    string ExtractSelected()
-    {
-        var picked = PickedPersonalities();
-        if (picked.Count < 1) return "No personality selected.";
-        var comIDs = new List<string>();
-        CollectSelected(comRoots, comIDs);
-        var eventIDs = new List<string>();
-        CollectSelected(eventGroups, eventIDs);
-        if (comIDs.Count + eventIDs.Count < 1) return "Nothing selected.";
-
-        var x = Extraction.Start();
-        var index = TA_Store.LoadIndex();
-        var log = new StringBuilder();
-        var units = new List<string>();
-        for (int i = 0; i < comIDs.Count + eventIDs.Count; i++)
-        {
-            bool isCom = i < comIDs.Count;
-            var id = isCom ? comIDs[i] : eventIDs[i - comIDs.Count];
-            var unit = isCom ? TA_CommandDocBuilder.UnitName(id) : TA_EventDocBuilder.UnitName(id);
-            var snap = x.Extract(isCom ? "command" : "event", id, LayerUnion(TA_Store.Row(index, unit), picked), out string skip);
-            if (snap == null) { log.AppendLine($"  skipped {unit}: {skip}"); continue; }
-            log.AppendLine($"  {unit}: {TA_Store.Commit(index, snap)}");
-            units.Add(unit);
-        }
-        TA_Store.SaveIndex(index);
-        if (x.index.errors.Count > 0) log.AppendLine("Source index errors: " + string.Join("; ", x.index.errors));
-        if (TA_CaseTemplate.warnings.Count > 0) log.AppendLine("Case template: " + string.Join("; ", TA_CaseTemplate.warnings));
-        log.AppendLine(WriteKojoIndex(x));
-        var result = $"Extracted {units.Count} unit(s) -> {TA_Store.Root}\n{log}";
-        // also with no unit extracted: the rewritten kojo index carries its own findings (T2)
-        result += "\n" + TA_Changes.SyncFindings();
-        ReloadStore();
-        return result;
-    }
-
     /// <summary>
     /// Scan (play mode): re-extract the selected (or all) store units in memory with their stored layers and compare the
     /// hashes; marks rows outdated with the changed slots, writes Store/_scan.md. Nothing is saved but the flags.
     /// </summary>
     string Scan()
     {
+        var result = ScanUnits(Extraction.Start(), false);
+        ReloadStore();
+        return result;
+    }
+
+    /// <summary>
+    /// Scan's pass. commit (Update store): a changed unit's fresh snapshot is committed right away instead of being
+    /// marked outdated and extracted a second time; the report lists the same changes. Committing also adds the checked
+    /// personalities' kojo layers (+ the kojo target) a unit does not have yet.
+    /// </summary>
+    string ScanUnits(Extraction x, bool commit)
+    {
+        var addLayers = commit ? PickedPersonalities() : new List<string>();
         var index = TA_Store.LoadIndex();
         var units = new List<string>();
         var picked = SelectedUnits();
         for (int i = 0; i < picked.Count; i++) if (TA_Store.Row(index, picked[i]) != null) units.Add(picked[i]);
         if (picked.Count < 1) foreach (var prop in TA_Store.Units(index).Properties()) units.Add(prop.Name);
-        var x = Extraction.Start();
         var report = new StringBuilder();
-        int outdated = 0;
+        int outdated = 0, committed = 0;
         for (int i = 0; i < units.Count; i++)
         {
             var row = TA_Store.Row(index, units[i]);
             if (row == null) continue;
-            var snap = x.Extract((string)row["kind"], (string)row["unitID"], TA_Store.Personalities(row), out string skip);
+            int storedLayers = TA_Store.Personalities(row).Count;
+            var layers = LayerUnion(row, addLayers);
+            bool layersAdded = layers.Count > storedLayers;
+            var snap = x.Extract((string)row["kind"], (string)row["unitID"], layers, out string skip);
             if (snap == null)
             {
                 row["outdated"] = true;
@@ -918,45 +895,116 @@ public class TA_ScenarioTextWindow : EditorWindow
             var fresh = TA_Store.Hashes(snap);
             var old = row["hashes"] as JObject;
             bool versionChanged = (int?)row["extractorVersion"] != TA_DocBuilderBase.ExtractorVersion;
-            bool changed = versionChanged || old == null || (string)old["unit"] != (string)fresh["unit"];
+            bool changed = versionChanged || layersAdded || old == null || (string)old["unit"] != (string)fresh["unit"];
             row["outdated"] = changed;
             row.Remove("missing");
             if (!changed) { row.Remove("changedSlots"); continue; }
             var changes = TA_Store.Compare(old, fresh);
-            row["changedSlots"] = changes;
             outdated++;
             bool structChanged = old == null || (string)old["struct"] != (string)fresh["struct"];
-            report.AppendLine($"## {units[i]} — {(versionChanged ? "extractor version changed" : structChanged ? "structure changed" : "text changed")}");
+            report.AppendLine($"## {units[i]} — {(versionChanged ? "extractor version changed" : layersAdded ? "kojo layers added" : structChanged ? "structure changed" : "text changed")}{(commit ? " (re-extracted)" : "")}");
             for (int c = 0; c < changes.Count; c++) report.AppendLine($"- {(string)changes[c]["handle"]}: {(string)changes[c]["change"]}");
             if (changes.Count < 1) report.AppendLine("- (no slot differs: streams, findings or coverage changed)");
             report.AppendLine();
+            if (commit) { TA_Store.Commit(index, snap, fresh); committed++; }
+            else row["changedSlots"] = changes;
         }
         TA_Store.SaveIndex(index);
         var path = Path.Combine(TA_Store.Root, "_scan.md");
-        File.WriteAllText(path, $"# Scan {DateTime.Now:yyyy-MM-dd HH:mm}\n\n> {units.Count} unit(s) scanned, {outdated} outdated.\n\n{report}", new UTF8Encoding(false));
-        ReloadStore();
-        return $"Scan: {units.Count} unit(s), {outdated} outdated -> {path}";
+        File.WriteAllText(path, $"# Scan {DateTime.Now:yyyy-MM-dd HH:mm}\n\n> {units.Count} unit(s) scanned, {outdated} outdated{(commit ? $", {committed} re-extracted" : "")}.\n\n{report}", new UTF8Encoding(false));
+        return $"Scan: {units.Count} unit(s), {outdated} outdated{(commit ? $", {committed} re-extracted" : "")} -> {path}";
     }
 
     /// <summary>
     /// Update store (play mode, Plan_TaskReorg.md §7): Scan the selected units (none = the whole store), re-extract every
-    /// outdated one, then remove the units that no longer exist (one confirm). Per-position kojo counts over every
+    /// outdated one, extract the masterlist units the store has no row for, then remove the units that no longer exist
+    /// (one confirm). Per-position kojo counts over every
     /// personality come with each extraction (kp `cov`), so there is no separate coverage scan.
     /// </summary>
     string UpdateStore()
     {
+        // one source index for the whole pass; changed units are committed by the scan itself (no second extraction)
         var log = new StringBuilder();
-        log.AppendLine(Scan());
-        log.AppendLine(ReExtractOutdated());
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var times = new List<string>();
+        var x = Extraction.Start();
+        Lap(watch, times, $"source index ({x.index.reusedFiles} file(s) cached, {x.index.readFiles} read)");
+        log.AppendLine(ScanUnits(x, true));
+        Lap(watch, times, "scan");
+        // rows marked outdated by an earlier Scan outside this selection
+        log.AppendLine(ReExtractOutdated(x, false));
+        Lap(watch, times, "re-extract");
+        log.AppendLine(ExtractNewUnits(x));
+        Lap(watch, times, "new units");
         bool anyMissing = false;
         foreach (var prop in TA_Store.Units(TA_Store.LoadIndex()).Properties())
             if ((bool?)prop.Value["missing"] ?? false) { anyMissing = true; break; }
-        if (anyMissing) log.AppendLine(RemoveMissingUnits());
-        log.AppendLine(WriteKojoIndex(null));
+        if (anyMissing) { log.AppendLine(RemoveMissingUnits()); watch.Restart(); }
+        if (x.index.errors.Count > 0) log.AppendLine("Source index errors: " + string.Join("; ", x.index.errors));
+        if (TA_CaseTemplate.warnings.Count > 0) log.AppendLine("Case template: " + string.Join("; ", TA_CaseTemplate.warnings));
+        log.AppendLine(WriteKojoIndex(x));
+        Lap(watch, times, "kojo index");
         // the index carries the per-entry shadowing findings (Plan_KojoTemplates.md T2): sync them after writing it
         log.AppendLine(TA_Changes.SyncFindings());
+        Lap(watch, times, "findings");
         ReloadStore();
+        Lap(watch, times, "reload");
+        log.AppendLine("Time: " + string.Join(" · ", times));
         return log.ToString();
+    }
+
+    /// <summary>
+    /// Update store's add pass: extracts the tree units (live masterlist) that have no store row yet, with the checked
+    /// personalities' layers. Limited to the selection when there is one, like the scan.
+    /// </summary>
+    string ExtractNewUnits(Extraction x)
+    {
+        var nodes = new List<Node>();
+        var kinds = new List<string>();
+        bool anySelected = CountSelected(comRoots) + CountSelected(eventGroups) > 0;
+        CollectUnitNodes(comRoots, anySelected, "command", nodes, kinds);
+        CollectUnitNodes(eventGroups, anySelected, "event", nodes, kinds);
+        var index = TA_Store.LoadIndex();
+        var units = new List<string>();
+        var pending = new List<int>();
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            if (units.Contains(nodes[i].unit) || TA_Store.Row(index, nodes[i].unit) != null) continue;
+            units.Add(nodes[i].unit);
+            pending.Add(i);
+        }
+        if (pending.Count < 1) return "New units: none";
+        var picked = PickedPersonalities();
+        if (picked.Count < 1) return $"New units: {pending.Count} not extracted - no personality selected.";
+        var log = new StringBuilder();
+        int n = 0;
+        for (int p = 0; p < pending.Count; p++)
+        {
+            var node = nodes[pending[p]];
+            var snap = x.Extract(kinds[pending[p]], node.id, picked, out string skip);
+            if (snap == null) { log.AppendLine($"  skipped {node.unit}: {skip}"); continue; }
+            log.AppendLine($"  {node.unit}: {TA_Store.Commit(index, snap)}");
+            n++;
+        }
+        if (n > 0) TA_Store.SaveIndex(index);
+        return $"New units: {n} extracted\n{log}";
+    }
+
+    /// <summary>Unit rows (id + unit) of a tree, only the selected ones when onlySelected.</summary>
+    static void CollectUnitNodes(List<Node> nodes, bool onlySelected, string kind, List<Node> into, List<string> kinds)
+    {
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            var n = nodes[i];
+            if (n.id != null && n.unit != null && (!onlySelected || n.selected)) { into.Add(n); kinds.Add(kind); }
+            CollectUnitNodes(n.children, onlySelected, kind, into, kinds);
+        }
+    }
+
+    static void Lap(System.Diagnostics.Stopwatch watch, List<string> times, string phase)
+    {
+        times.Add($"{phase} {watch.Elapsed.TotalSeconds:0.0}s");
+        watch.Restart();
     }
 
     /// <summary>
@@ -990,26 +1038,28 @@ public class TA_ScenarioTextWindow : EditorWindow
         return $"Removed {missing.Count} unit(s):\n  {string.Join("\n  ", missing)}";
     }
 
-    /// <summary>Re-extract (play mode) every outdated row with its stored layers.</summary>
-    string ReExtractOutdated()
+    /// <summary>
+    /// Re-extract (play mode) every outdated row with its stored layers; rows the scan found missing are left to
+    /// RemoveMissingUnits. sync = sync findings after (Update store syncs once at its end).
+    /// </summary>
+    string ReExtractOutdated(Extraction x, bool sync)
     {
         var index = TA_Store.LoadIndex();
-        var x = Extraction.Start();
         var log = new StringBuilder();
         int n = 0;
         foreach (var prop in TA_Store.Units(index).Properties())
         {
             var row = (JObject)prop.Value;
-            if (!((bool?)row["outdated"] ?? false)) continue;
+            if (!((bool?)row["outdated"] ?? false) || ((bool?)row["missing"] ?? false)) continue;
             var snap = x.Extract((string)row["kind"], (string)row["unitID"], TA_Store.Personalities(row), out string skip);
             if (snap == null) { log.AppendLine($"  skipped {prop.Name}: {skip}"); continue; }
             log.AppendLine($"  {prop.Name}: {TA_Store.Commit(index, snap)}");
             n++;
         }
+        if (n == 0 && log.Length == 0) return "Re-extracted 0 unit(s)";
         TA_Store.SaveIndex(index);
-        ReloadStore();
-        var sync = n > 0 ? "\n" + TA_Changes.SyncFindings() : "";
-        return $"Re-extracted {n} unit(s)\n{log}{sync}";
+        var synced = sync && n > 0 ? "\n" + TA_Changes.SyncFindings() : "";
+        return $"Re-extracted {n} unit(s)\n{log}{synced}";
     }
 
     /// <summary>
@@ -1151,9 +1201,15 @@ public class TA_ScenarioTextWindow : EditorWindow
     {
         var run = ResolveRunFolder(out string err);
         if (run == null) return err;
-        var result = TA_Changes.ImportRun(run) + "\n" + TA_Changes.SyncFindings();
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var times = new List<string>();
+        var result = TA_Changes.ImportRun(run);
+        Lap(watch, times, "import");
+        result += "\n" + TA_Changes.SyncFindings();
+        Lap(watch, times, "findings");
         ReloadStore();
-        return result;
+        Lap(watch, times, "reload");
+        return result + "\nTime: " + string.Join(" · ", times);
     }
 
     // ---------------------------------------------------------------- handoff

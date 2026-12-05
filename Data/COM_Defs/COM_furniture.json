@@ -1005,38 +1005,128 @@
                 "description_remove": { "Entries": [{"texts":["com_furniture_takeShower_description_remove_1", "com_furniture_takeShower_description_remove_2", "com_furniture_takeShower_description_remove_3"]}], "keepLooking": false }
             },
             {
-                "ID": "com_furniture_restroom_fix",
+                "ID": "com_furniture_restroom_fix_folder",
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_furniture_restroom_fix_displayName_1",
-                "_comment":"always usable (Docs/Body/Plan_InternalFluidFlow.md): redresses, then OnFixClothesDeflate offers to spit out the mouth's contents and washes the face; nothing to do -> a plain 'fixed clothes and took a breather' line. NPCs come here when undressed or with traces on the head (TryFindRedressNode).",
+                "_comment": "Fix Clothes folder (Docs/Wardrobe/Plan_FreshenUpChangeOutfit.md), never executed: opens com_furniture_restroom_fix (doer = target: alone, or with the receiver assisting) and com_furniture_restroom_fix_other (receiver = target, doer assists). NPC dispatch only picks the children. Only the selected target is put in (forbidTeammateJoin).",
                 "timeScale": 10,
                 "comTags": [
                     "furniture",
                     "bathroom",
-                    "fixingClothes",
-                    "privacy"
+                    "fixingClothes"
                 ],
+                "requirements": {
+                    "requirement": {
+                        "forbidTeammateJoin": true
+                    }
+                },
                 "variants": [
                     {
                         "requirements": {
                             "requirement": {
-                                "doerCount": 1
+                                "doerCount": 1,
+                                "receiverCount": 0
+                            }
+                        },
+                        "displayName": "com_furniture_restroom_fix_displayName_1"
+                    },
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
                             }
                         },
                         "displayName": "com_furniture_restroom_fix_displayName_1"
                     }
                 ],
-                "results_EP": {
-                    "results_character": [
-                        {
-                            "entry_conditions": {
-                                "applyToDoer": true
-                            },
-                            "entry_results": {
-                                "type": "redress",
-                                "tags":["lower"]
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 16
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                }
+            },
+            {
+                "parentCOMID": "com_furniture_restroom_fix_folder",
+                "ID": "com_furniture_restroom_fix",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_furniture_restroom_fix_displayName_1",
+                "_comment": "Fix Clothes, doer = target (Docs/Wardrobe/Plan_FreshenUpChangeOutfit.md, Docs/Body/Plan_InternalFluidFlow.md): alone, or 'have $target$ help' with the receivers assisting; joiners join as receivers = assistants (like the shower). com_furniture_freshen_event 'fix' (OnFixClothesDeflate): spit out the mouth's contents, wash the face, redress what is worn; nothing to do -> a plain 'fixed clothes and took a breather' line. NPCs come here when undressed or with traces on the head (TryFindRedressNode).",
+                "allowJoining": true,
+                "timeScale": 10,
+                "comTags": [
+                    "furniture",
+                    "bathroom",
+                    "fixingClothes",
+                    "privacy",
+                    "permission_intimacy_medium"
+                ],
+                "variants": [
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0
                             }
                         },
+                        "displayName": "com_furniture_restroom_fix_displayName_1"
+                    },
+                    {
+                        "_comment": "assisted: the receivers help the doer",
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 99,
+                                "req_Receivers": {
+                                    "requireSlots": [
+                                        "Hand"
+                                    ]
+                                }
+                            }
+                        },
+                        "displayName": "com_furniture_restroom_fix_displayName_assisted",
+                        "joinDisplayName": "com_furniture_restroom_fix_other_displayName",
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_furniture_restroom_fix_assisted_begin_1",
+                                        "com_furniture_restroom_fix_assisted_begin_2",
+                                        "com_furniture_restroom_fix_assisted_begin_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_furniture_restroom_fix_assisted_ongoing_1",
+                                        "com_furniture_restroom_fix_assisted_ongoing_2",
+                                        "com_furniture_restroom_fix_assisted_ongoing_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_furniture_restroom_fix_assisted_onComplete_1",
+                                        "com_furniture_restroom_fix_assisted_onComplete_2",
+                                        "com_furniture_restroom_fix_assisted_onComplete_3"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "results_EP": {
+                    "results_character": [
                         {
                             "entry_conditions": {
                                 "applyToDoer": true
@@ -1046,68 +1136,610 @@
                                 "value": "5"
                             }
                         }
-                    ],
-                    "result_event": { "id_overwrite": "com_furniture_restroom_fix_clean", "requireSuccess": true }
+                    ]
                 },
-
+                "results_AP": {
+                    "result_event": {
+                        "id_overwrite": "com_furniture_freshen_event",
+                        "eventLabel": "fix",
+                        "requireSuccess": true
+                    }
+                },
                 "AcceptanceCheck": {
-                    "baseAcceptanceValue": 25
+                    "_comment": "Medium tier (permission_intimacy_medium; Docs/Interactions/AcceptanceAndRelationships.md): only the assisted variant rolls (no receiver = always accepted). Tidying clothes = touch-level - copies com_touch_back (AC 16, Goodwill 30->90 max 3, Trust 20->80 max 3, cap 6).",
+                    "baseAcceptanceValue": 16,
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 6,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1.5,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1,
+                                "min": 0,
+                                "max": 3
+                            }
+                        ]
+                    }
                 },
-                "DifficultyCheck": { "baseD20Check": 0 },
-                "description_ongoing":{ "Entries":[{"texts":["com_furniture_restroom_fix_ongoing_1", "com_furniture_restroom_fix_ongoing_2", "com_furniture_restroom_fix_ongoing_3"]}], "keepLooking":false },
-                "description_begin":{ "Entries":[{"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_furniture_restroom_fix_begin_ordered_1", "com_furniture_restroom_fix_begin_ordered_2", "com_furniture_restroom_fix_begin_ordered_3"]}, {"texts":["com_furniture_restroom_fix_begin_1", "com_furniture_restroom_fix_begin_2", "com_furniture_restroom_fix_begin_3"]}], "keepLooking":false },
-                "description_onComplete":{ "Entries":[{"keepLooking":true, "texts":["com_furniture_restroom_fix_onComplete_1", "com_furniture_restroom_fix_onComplete_2", "com_furniture_restroom_fix_onComplete_3"]}] },
-                "description_remove":{ "Entries":[{"texts":["com_furniture_restroom_fix_description_remove_1", "com_furniture_restroom_fix_description_remove_2", "com_furniture_restroom_fix_description_remove_3"]}], "keepLooking":false }            },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_ongoing": {
+                    "Entries": [
+                        {
+                            "texts": [
+                                "com_furniture_restroom_fix_ongoing_1",
+                                "com_furniture_restroom_fix_ongoing_2",
+                                "com_furniture_restroom_fix_ongoing_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_furniture_restroom_fix_begin_ordered_1",
+                                "com_furniture_restroom_fix_begin_ordered_2",
+                                "com_furniture_restroom_fix_begin_ordered_3"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_furniture_restroom_fix_begin_1",
+                                "com_furniture_restroom_fix_begin_2",
+                                "com_furniture_restroom_fix_begin_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_furniture_restroom_fix_onComplete_1",
+                                "com_furniture_restroom_fix_onComplete_2",
+                                "com_furniture_restroom_fix_onComplete_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "texts": [
+                                "com_furniture_restroom_fix_description_remove_1",
+                                "com_furniture_restroom_fix_description_remove_2",
+                                "com_furniture_restroom_fix_description_remove_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "requirements": {
+                    "requirement": {
+                        "forbidTeammateJoin": true
+                    }
+                }
+            },
             {
-                "ID": "com_furniture_changeOutfit",
+                "parentCOMID": "com_furniture_restroom_fix_folder",
+                "ID": "com_furniture_restroom_fix_other",
                 "ActionPackageClass": "ActionPackage_Interaction",
-                "displayName": "com_furniture_changeOutfit_displayName_1",
+                "displayName": "com_furniture_restroom_fix_other_displayName",
+                "_comment": "Help $target$ freshen up: receiver = target, doer assists. Same event as com_furniture_restroom_fix with the receiver as its self (receiverAsSelf). Not joinable (a joiner would become a second target).",
+                "allowJoining": false,
                 "timeScale": 10,
-                "HideWhenInvalid":true,
                 "comTags": [
                     "furniture",
-                    "changingOutfit",
-                    "privacy"
+                    "bathroom",
+                    "fixingClothes",
+                    "privacy",
+                    "permission_intimacy_medium"
                 ],
-                "requirements":{
-                    "requirement":{
-                        "req_Doers":{
-                            "requireOutfitChange" :true
-                        }  }  },
+                "requirements": {
+                    "requirement": {
+                        "forbidTeammateJoin": true
+                    }
+                },
                 "variants": [
                     {
                         "requirements": {
                             "requirement": {
-                                "doerCount": 1
+                                "doerCount": 1,
+                                "receiverCount": 1,
+                                "req_Doers": {
+                                    "requireSlots": [
+                                        "Hand"
+                                    ]
+                                }
                             }
                         },
-                        "displayName": "com_furniture_changeOutfit_displayName_1"
+                        "displayName": "com_furniture_restroom_fix_other_displayName"
                     }
                 ],
                 "results_EP": {
                     "results_character": [
                         {
                             "entry_conditions": {
-                                "applyToDoer": true
+                                "applyToReceiver": true
                             },
                             "entry_results": {
-                                "type": "changeOutfit"
+                                "type": "statMod_EN",
+                                "value": "5"
                             }
                         }
                     ]
                 },
-
-                "AcceptanceCheck": {
-                    "baseAcceptanceValue": 25
+                "results_AP": {
+                    "result_event": {
+                        "id_overwrite": "com_furniture_freshen_event",
+                        "eventLabel": "fix",
+                        "requireSuccess": true,
+                        "receiverAsSelf": true
+                    }
                 },
-                "DifficultyCheck": { "baseD20Check": 0 },
-                "description_ongoing":{ "Entries":[{"texts":["com_furniture_changeOutfit_ongoing_1", "com_furniture_changeOutfit_ongoing_2", "com_furniture_changeOutfit_ongoing_3"]}], "keepLooking":false },
-                "description_begin":{ "Entries":[
-                    { "conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_furniture_changeOutfit_begin_ordered_1", "com_furniture_changeOutfit_begin_ordered_2", "com_furniture_changeOutfit_begin_ordered_3"] },
-                    { "texts":["com_furniture_changeOutfit_begin_1", "com_furniture_changeOutfit_begin_2", "com_furniture_changeOutfit_begin_3"] }
-                ], "keepLooking":false },
-                "description_onComplete":{ "Entries":[{"keepLooking":true, "texts":["com_furniture_changeOutfit_onComplete_1", "com_furniture_changeOutfit_onComplete_2", "com_furniture_changeOutfit_onComplete_3"]}] },
-                "description_remove":{ "Entries":[{"texts":["com_furniture_changeOutfit_remove_1", "com_furniture_changeOutfit_remove_2", "com_furniture_changeOutfit_remove_3"]}], "keepLooking":false }
+                "AcceptanceCheck": {
+                    "_comment": "same Medium-tier values as com_furniture_restroom_fix's assisted variant",
+                    "baseAcceptanceValue": 16,
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 6,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1.5,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1,
+                                "min": 0,
+                                "max": 3
+                            }
+                        ]
+                    }
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "texts": [
+                                "com_furniture_restroom_fix_other_begin_1",
+                                "com_furniture_restroom_fix_other_begin_2",
+                                "com_furniture_restroom_fix_other_begin_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_ongoing": {
+                    "Entries": [
+                        {
+                            "texts": [
+                                "com_furniture_restroom_fix_other_ongoing_1",
+                                "com_furniture_restroom_fix_other_ongoing_2",
+                                "com_furniture_restroom_fix_other_ongoing_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_furniture_restroom_fix_other_onComplete_1",
+                                "com_furniture_restroom_fix_other_onComplete_2",
+                                "com_furniture_restroom_fix_other_onComplete_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "texts": [
+                                "com_furniture_restroom_fix_other_remove_1",
+                                "com_furniture_restroom_fix_other_remove_2",
+                                "com_furniture_restroom_fix_other_remove_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                }
+            },
+            {
+                "ID": "com_furniture_changeOutfit_folder",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_furniture_changeOutfit_displayName_1",
+                "_comment": "Change Outfit folder (Docs/Wardrobe/Plan_FreshenUpChangeOutfit.md), never executed: opens com_furniture_changeOutfit (doer = target: alone, or with the receiver assisting) and com_furniture_changeOutfit_other (receiver = target, doer assists). NPC dispatch only picks the children. Only the selected target is put in (forbidTeammateJoin).",
+                "timeScale": 10,
+                "comTags": [
+                    "furniture",
+                    "changingOutfit"
+                ],
+                "requirements": {
+                    "requirement": {
+                        "forbidTeammateJoin": true
+                    }
+                },
+                "variants": [
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0
+                            }
+                        },
+                        "displayName": "com_furniture_changeOutfit_displayName_1"
+                    },
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
+                        "displayName": "com_furniture_changeOutfit_displayName_1"
+                    }
+                ],
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 18
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                }
+            },
+            {
+                "parentCOMID": "com_furniture_changeOutfit_folder",
+                "ID": "com_furniture_changeOutfit",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_furniture_changeOutfit_displayName_1",
+                "_comment": "Change Outfit, doer = target (Docs/Wardrobe/Plan_FreshenUpChangeOutfit.md): alone, or 'have $target$ help' with the receivers assisting; joiners join as receivers = assistants. com_furniture_freshen_event 'change' (OnFixClothesDeflate): clean up, then the outfit choice - the player picks (own wardrobe, or the target NPC's: held until the schedule block ends), an NPC alone takes the wanted outfit. No requireOutfitChange gate: NPCs are only sent here by TryFindOutfitChangeNode, the player may always change.",
+                "allowJoining": true,
+                "timeScale": 10,
+                "comTags": [
+                    "furniture",
+                    "changingOutfit",
+                    "privacy",
+                    "permission_intimacy_medium"
+                ],
+                "variants": [
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0
+                            }
+                        },
+                        "displayName": "com_furniture_changeOutfit_displayName_1"
+                    },
+                    {
+                        "_comment": "assisted: the receivers help the doer",
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 99,
+                                "req_Receivers": {
+                                    "requireSlots": [
+                                        "Hand"
+                                    ]
+                                }
+                            }
+                        },
+                        "displayName": "com_furniture_changeOutfit_displayName_assisted",
+                        "joinDisplayName": "com_furniture_changeOutfit_other_displayName",
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_furniture_changeOutfit_assisted_begin_1",
+                                        "com_furniture_changeOutfit_assisted_begin_2",
+                                        "com_furniture_changeOutfit_assisted_begin_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_furniture_changeOutfit_assisted_ongoing_1",
+                                        "com_furniture_changeOutfit_assisted_ongoing_2",
+                                        "com_furniture_changeOutfit_assisted_ongoing_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_furniture_changeOutfit_assisted_onComplete_1",
+                                        "com_furniture_changeOutfit_assisted_onComplete_2",
+                                        "com_furniture_changeOutfit_assisted_onComplete_3"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "results_AP": {
+                    "result_event": {
+                        "id_overwrite": "com_furniture_freshen_event",
+                        "eventLabel": "change",
+                        "requireSuccess": true
+                    }
+                },
+                "AcceptanceCheck": {
+                    "_comment": "Medium tier (permission_intimacy_medium; Docs/Interactions/AcceptanceAndRelationships.md): only the assisted variant rolls (no receiver = always accepted). Undressing in front of the helper = shower-level - copies com_furniture_takeShower (AC 18, Goodwill 40->80 max 2, Trust 20->80 max 3, Desire 50->200 max 6, cap 10).",
+                    "baseAcceptanceValue": 18,
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 10,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -2,
+                                "min": 0,
+                                "max": 2
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerDesire",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.04,
+                                "offset": -2,
+                                "min": 0,
+                                "max": 6
+                            }
+                        ]
+                    }
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_ongoing": {
+                    "Entries": [
+                        {
+                            "texts": [
+                                "com_furniture_changeOutfit_ongoing_1",
+                                "com_furniture_changeOutfit_ongoing_2",
+                                "com_furniture_changeOutfit_ongoing_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_furniture_changeOutfit_begin_ordered_1",
+                                "com_furniture_changeOutfit_begin_ordered_2",
+                                "com_furniture_changeOutfit_begin_ordered_3"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_furniture_changeOutfit_begin_1",
+                                "com_furniture_changeOutfit_begin_2",
+                                "com_furniture_changeOutfit_begin_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_furniture_changeOutfit_onComplete_1",
+                                "com_furniture_changeOutfit_onComplete_2",
+                                "com_furniture_changeOutfit_onComplete_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "texts": [
+                                "com_furniture_changeOutfit_remove_1",
+                                "com_furniture_changeOutfit_remove_2",
+                                "com_furniture_changeOutfit_remove_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "requirements": {
+                    "requirement": {
+                        "forbidTeammateJoin": true
+                    }
+                }
+            },
+            {
+                "parentCOMID": "com_furniture_changeOutfit_folder",
+                "ID": "com_furniture_changeOutfit_other",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_furniture_changeOutfit_other_displayName",
+                "_comment": "Help $target$ change outfit: receiver = target, doer assists (picks the target's outfit when the doer is the player). Same event as com_furniture_changeOutfit with the receiver as its self (receiverAsSelf). Not joinable (a joiner would become a second target).",
+                "allowJoining": false,
+                "timeScale": 10,
+                "comTags": [
+                    "furniture",
+                    "changingOutfit",
+                    "privacy",
+                    "permission_intimacy_medium"
+                ],
+                "requirements": {
+                    "requirement": {
+                        "forbidTeammateJoin": true
+                    }
+                },
+                "variants": [
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1,
+                                "req_Doers": {
+                                    "requireSlots": [
+                                        "Hand"
+                                    ]
+                                }
+                            }
+                        },
+                        "displayName": "com_furniture_changeOutfit_other_displayName"
+                    }
+                ],
+                "results_AP": {
+                    "result_event": {
+                        "id_overwrite": "com_furniture_freshen_event",
+                        "eventLabel": "change",
+                        "requireSuccess": true,
+                        "receiverAsSelf": true
+                    }
+                },
+                "AcceptanceCheck": {
+                    "_comment": "same Medium-tier values as com_furniture_changeOutfit's assisted variant",
+                    "baseAcceptanceValue": 18,
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 10,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -2,
+                                "min": 0,
+                                "max": 2
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerDesire",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.04,
+                                "offset": -2,
+                                "min": 0,
+                                "max": 6
+                            }
+                        ]
+                    }
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "texts": [
+                                "com_furniture_changeOutfit_other_begin_1",
+                                "com_furniture_changeOutfit_other_begin_2",
+                                "com_furniture_changeOutfit_other_begin_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_ongoing": {
+                    "Entries": [
+                        {
+                            "texts": [
+                                "com_furniture_changeOutfit_other_ongoing_1",
+                                "com_furniture_changeOutfit_other_ongoing_2",
+                                "com_furniture_changeOutfit_other_ongoing_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_furniture_changeOutfit_other_onComplete_1",
+                                "com_furniture_changeOutfit_other_onComplete_2",
+                                "com_furniture_changeOutfit_other_onComplete_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "texts": [
+                                "com_furniture_changeOutfit_other_remove_1",
+                                "com_furniture_changeOutfit_other_remove_2",
+                                "com_furniture_changeOutfit_other_remove_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                }
             },
             {
                 "ID": "com_furniture_cryosleep_ADD",
@@ -2270,6 +2902,52 @@
                 "com_furniture_restroom_fix": "随时可执行。指令结束时角色会穿上所有衣物\n可选择吐出口腔内的可排出内容物（如精液），并会洗净脸上的痕迹\nNPC如果衣冠不整，或脸上有痕迹，会优先寻找合适的地点（卫生间或卧室的梳妆台）整理",
 
                 "com_furniture_changeOutfit_displayName_1": "更换服装",
+                "com_furniture_restroom_fix_displayName_assisted": "让$target$帮忙整理仪容",
+                "com_furniture_restroom_fix_assisted_begin_1": "$receiver.firstname$站到$doer.firstname$身边，帮着理起衣服",
+                "com_furniture_restroom_fix_assisted_begin_2": "$doer.firstname$抬起手臂，让$receiver.firstname$替自己抚平衣角",
+                "com_furniture_restroom_fix_assisted_begin_3": "$receiver.firstname$伸手帮$doer.firstname$把歪掉的衣领拉正",
+                "com_furniture_restroom_fix_assisted_ongoing_1": "$receiver.firstname$还在帮$doer.firstname$抚平衣服",
+                "com_furniture_restroom_fix_assisted_ongoing_2": "$doer.firstname$对着镜子，任$receiver.firstname$在身后整理",
+                "com_furniture_restroom_fix_assisted_ongoing_3": "$receiver.firstname$替$doer.firstname$理着衣摆，没停手",
+                "com_furniture_restroom_fix_assisted_onComplete_1": "在$receiver.firstname$的帮忙下，$doer.firstname$整理好了仪容",
+                "com_furniture_restroom_fix_assisted_onComplete_2": "$receiver.firstname$替$doer.firstname$把最后一处褶皱抚平",
+                "com_furniture_restroom_fix_assisted_onComplete_3": "$doer.firstname$看了看镜子里理齐的自己，朝$receiver.firstname$点了点头",
+                "com_furniture_restroom_fix_other_displayName": "帮$target$整理仪容",
+                "com_furniture_restroom_fix_other_begin_1": "$doer.firstname$走到$receiver.firstname$面前，替对方理起衣服",
+                "com_furniture_restroom_fix_other_begin_2": "$doer.firstname$伸手把$receiver.firstname$歪掉的衣领拉正",
+                "com_furniture_restroom_fix_other_begin_3": "$doer.firstname$让$receiver.firstname$站好，动手替对方整理",
+                "com_furniture_restroom_fix_other_ongoing_1": "$doer.firstname$还在替$receiver.firstname$抚平衣服",
+                "com_furniture_restroom_fix_other_ongoing_2": "$doer.firstname$低头替$receiver.firstname$理着衣摆",
+                "com_furniture_restroom_fix_other_ongoing_3": "$receiver.firstname$站着不动，任$doer.firstname$替自己整理",
+                "com_furniture_restroom_fix_other_onComplete_1": "$doer.firstname$替$receiver.firstname$把衣服理平了",
+                "com_furniture_restroom_fix_other_onComplete_2": "$doer.firstname$退开一步，打量着整理好的$receiver.firstname$",
+                "com_furniture_restroom_fix_other_onComplete_3": "$receiver.firstname$在$doer.firstname$的帮忙下整理好了仪容",
+                "com_furniture_restroom_fix_other_remove_1": "$doer.firstname$替$receiver.firstname$整理到一半停了手",
+                "com_furniture_restroom_fix_other_remove_2": "$doer.firstname$松开了$receiver.firstname$的衣角",
+                "com_furniture_restroom_fix_other_remove_3": "$doer.firstname$没替$receiver.firstname$整理完就收回了手",
+                "com_furniture_changeOutfit_displayName_assisted": "让$target$帮忙更换服装",
+                "com_furniture_changeOutfit_assisted_begin_1": "$receiver.firstname$在一旁帮$doer.firstname$解开身上的衣物",
+                "com_furniture_changeOutfit_assisted_begin_2": "$doer.firstname$背过身，让$receiver.firstname$帮忙解开后面的扣子",
+                "com_furniture_changeOutfit_assisted_begin_3": "$receiver.firstname$接过$doer.firstname$脱下的衣物，替对方递上要换的那套",
+                "com_furniture_changeOutfit_assisted_ongoing_1": "$receiver.firstname$还在帮$doer.firstname$把衣物换上",
+                "com_furniture_changeOutfit_assisted_ongoing_2": "$doer.firstname$抬起手臂，由$receiver.firstname$替自己套上衣服",
+                "com_furniture_changeOutfit_assisted_ongoing_3": "$receiver.firstname$替$doer.firstname$一件件整理着换下的衣物",
+                "com_furniture_changeOutfit_assisted_onComplete_1": "在$receiver.firstname$的帮忙下，$doer.firstname$换好了服装",
+                "com_furniture_changeOutfit_assisted_onComplete_2": "$receiver.firstname$替$doer.firstname$扣好最后一颗扣子",
+                "com_furniture_changeOutfit_assisted_onComplete_3": "$doer.firstname$换完衣服，朝帮忙的$receiver.firstname$点了点头",
+                "com_furniture_changeOutfit_other_displayName": "帮$target$更换服装",
+                "com_furniture_changeOutfit_other_begin_1": "$doer.firstname$动手替$receiver.firstname$解开身上的衣物",
+                "com_furniture_changeOutfit_other_begin_2": "$doer.firstname$让$receiver.firstname$抬起手，替对方脱下外衣",
+                "com_furniture_changeOutfit_other_begin_3": "$doer.firstname$拿来要换的衣物，开始替$receiver.firstname$更衣",
+                "com_furniture_changeOutfit_other_ongoing_1": "$doer.firstname$还在替$receiver.firstname$换衣服",
+                "com_furniture_changeOutfit_other_ongoing_2": "$doer.firstname$替$receiver.firstname$把衣服一件件套上",
+                "com_furniture_changeOutfit_other_ongoing_3": "$receiver.firstname$由着$doer.firstname$替自己更衣",
+                "com_furniture_changeOutfit_other_onComplete_1": "$doer.firstname$替$receiver.firstname$换好了服装",
+                "com_furniture_changeOutfit_other_onComplete_2": "$doer.firstname$替$receiver.firstname$扣好最后一颗扣子，退开一步",
+                "com_furniture_changeOutfit_other_onComplete_3": "$receiver.firstname$在$doer.firstname$的帮忙下换好了衣服",
+                "com_furniture_changeOutfit_other_remove_1": "$doer.firstname$替$receiver.firstname$换到一半停了手",
+                "com_furniture_changeOutfit_other_remove_2": "$doer.firstname$放下了要给$receiver.firstname$换上的衣物",
+                "com_furniture_changeOutfit_other_remove_3": "$doer.firstname$没替$receiver.firstname$换完就收回了手",
                 "com_furniture_changeOutfit_begin_1": "$doer.firstname$开始更换服装",
                 "com_furniture_changeOutfit_ongoing_1": "$doer.firstname$还在更换服装",
                 "com_furniture_changeOutfit_onComplete_1": "$doer.firstname$换好了服装",

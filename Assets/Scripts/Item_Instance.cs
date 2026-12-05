@@ -156,8 +156,18 @@ public class Item_Instance : IDisposable, I_Disposable, I_CombatItem
     {
         get
         {
-            if (nameOverwrite != "") return LocalizeDictionary.QueryThenParse(nameOverwrite, nameOverwrite);
-            else return Parent.DisplayName;
+            string baseName = nameOverwrite != "" ? LocalizeDictionary.QueryThenParse(nameOverwrite, nameOverwrite) : Parent.DisplayName;
+            if (boundEquipSlot != BodyPartEquipSlot.None && Comp_Equippable != null && Comp_Equippable.ShowEquipSlotInName)
+            {
+                string itemPart = !string.IsNullOrEmpty(Comp_Equippable.BoundDisplayName)
+                    ? LocalizeDictionary.QueryThenParse(Comp_Equippable.BoundDisplayName, Comp_Equippable.BoundDisplayName)
+                    : baseName;
+                string slotKey = "equip_slot_" + boundEquipSlot;
+                string slotName = LocalizeDictionary.QueryThenParse(slotKey, boundEquipSlot.ToString());
+                string fmt = LocalizeDictionary.QueryThenParse("item_boundSlot_nameFormat", "$slot$$item$");
+                return fmt.Replace("$slot$", slotName).Replace("$item$", itemPart);
+            }
+            return baseName;
         }
     }
 
@@ -289,8 +299,8 @@ public class Item_Instance : IDisposable, I_Disposable, I_CombatItem
     }
 
     /// <summary>
-    /// Silently replaces a preconfigured variant's base definition (e.g. body_equipment_vibrator_vagina) with its
-    /// configurable base (body_equipment_vibrator) while keeping its RefID and bound slot. Virtual wardrobe pieces
+    /// Silently replaces a preconfigured variant's base definition with its configurable base
+    /// while keeping its RefID and bound slot. Virtual wardrobe pieces
     /// (RefID &lt; 0) are left untouched.
     /// </summary>
     public bool ConvertToConfigurable(string newBaseID, BodyPartEquipSlot slot)

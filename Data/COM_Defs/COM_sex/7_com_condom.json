@@ -7,31 +7,127 @@
                 "ID": "com_condom_self",
                 "ActionPackageClass": "ActionPackage_Sex",
                 "displayName": "com_condom_self",
-                "categoryTags": ["com_category_service"],
+                "categoryTags": [
+                    "com_category_service"
+                ],
                 "timeScale": 3,
-                "comTags": ["unsafe", "service", "allowedDuringSex", "condom"],
+                "comTags": [
+                    "unsafe",
+                    "service",
+                    "allowedDuringSex",
+                    "condom",
+                    "sexOnly",
+                    "norepeat"
+                ],
                 "itemID": "condom",
                 "itemFolder": "condom",
-                "itemFolderTemplate": "com_equipItem",
                 "selfOnly": true,
                 "requirements": {
                     "requirement": {
-                        "req_Doers": { "BodyTags": ["arm"] },
-                        "req_Receivers": { "BodyTags": ["penis"], "minRevealingScore": 1, "requireConscious": false, "requireAction": false }
+                        "req_Doers": {
+                            "BodyTags": [
+                                "arm"
+                            ]
+                        },
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "penis"
+                            ],
+                            "minRevealingScore": 1,
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
-                "AcceptanceCheck": { "baseAcceptanceValue": 25, "SkillBonus_Doer": ["skill_sexSkill_service"] },
-                "DifficultyCheck": { "baseD20Check": 0 },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 25,
+                    "SkillBonus_Doer": [
+                        "skill_sexSkill_service"
+                    ]
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
                         "displayName": "com_condom_self",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries": [ {"keepLooking": false, "conditions": [{"validatePackage": {"existsMaster_NonActor": true}}], "texts": ["com_condom_self_begin_3", "com_condom_self_begin_4", "com_condom_self_begin_5"]}, { "keepLooking": true, "texts": ["com_condom_self_begin", "com_condom_self_begin_1", "com_condom_self_begin_2"] } ] },
-                        "description_execution_success": { "Entries": [ { "texts": ["com_condom_self_success"] } ] },
-                        "description_execution_failure": { "Entries": [ { "texts": ["com_condom_self_failure"] } ] },
-                        "description_ongoing": { "Entries": [ {"conditions": [], "texts": ["com_condom_self_ongoing_1", "com_condom_self_ongoing_2", "com_condom_self_ongoing_3"]} ] },
-                        "description_remove": { "Entries": [ {"conditions": [], "texts": ["com_condom_self_remove_1", "com_condom_self_remove_2", "com_condom_self_remove_3"]} ] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_self_begin_3",
+                                        "com_condom_self_begin_4",
+                                        "com_condom_self_begin_5"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_condom_self_begin",
+                                        "com_condom_self_begin_1",
+                                        "com_condom_self_begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_success": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_self_success"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_failure": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_self_failure"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_self_ongoing_1",
+                                        "com_condom_self_ongoing_2",
+                                        "com_condom_self_ongoing_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_self_remove_1",
+                                        "com_condom_self_remove_2",
+                                        "com_condom_self_remove_3"
+                                    ]
+                                }
+                            ]
+                        }
                     }
                 ]
             },
@@ -41,42 +137,199 @@
                 "kojoParticipants": "PairDistinct",
                 "ActionPackageClass": "ActionPackage_Sex",
                 "displayName": "com_condom_onTarget_hand",
-                "categoryTags": ["com_category_service"],
+                "categoryTags": [
+                    "com_category_service"
+                ],
                 "timeScale": 3,
-                "comTags": ["unsafe", "service", "permission_intimacy_high", "allowedDuringSex", "condom"],
-                "portraitTags_Doer": ["handjob"],
+                "comTags": [
+                    "unsafe",
+                    "service",
+                    "permission_intimacy_high",
+                    "allowedDuringSex",
+                    "condom",
+                    "sexOnly",
+                    "norepeat"
+                ],
+                "portraitTags_Doer": [
+                    "handjob"
+                ],
                 "itemID": "condom",
                 "itemFolder": "condom",
-                "itemFolderTemplate": "com_equipItem",
                 "requirements": {
                     "requirement": {
-                        "req_Doers": { "BodyTags": ["arm"] },
-                        "req_Receivers": { "BodyTags": ["penis"], "minRevealingScore": 1, "requireConscious": false, "requireAction": false }
+                        "req_Doers": {
+                            "BodyTags": [
+                                "arm"
+                            ]
+                        },
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "penis"
+                            ],
+                            "minRevealingScore": 1,
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
-                "AcceptanceCheck": { 
-                    "baseAcceptanceValue": 17, 
-                    "SkillBonus_Doer": ["skill_sexSkill_service"] ,
-                    "actModifiers":{
-                        "enabled":true, "totalMin":0, "totalMax":9,
-                        "terms":[
-                            {"source":"PartnerGoodwill", "appliesTo":"BothDeciders", "scale":0.05, "offset":-2.5, "min":0, "max":2},
-                            {"source":"PartnerTrust", "appliesTo":"BothDeciders", "scale":0.05, "offset":-1.5, "min":0, "max":3},
-                            {"source":"PartnerDesire", "appliesTo":"BothDeciders", "scale":0.04, "offset":-4, "min":0, "max":6}
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 17,
+                    "SkillBonus_Doer": [
+                        "skill_sexSkill_service"
+                    ],
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 9,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -2.5,
+                                "min": 0,
+                                "max": 2
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1.5,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerDesire",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.04,
+                                "offset": -4,
+                                "min": 0,
+                                "max": 6
+                            }
                         ]
                     }
                 },
-                "DifficultyCheck": { "baseD20Check": 10, "SkillBonus_Doer": ["skill_sexSkill_service"] },
+                "DifficultyCheck": {
+                    "baseD20Check": 10,
+                    "SkillBonus_Doer": [
+                        "skill_sexSkill_service"
+                    ]
+                },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_condom_onTarget_hand",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries": [ {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_condom_onTarget_hand_begin_3", "com_condom_onTarget_hand_begin_4", "com_condom_onTarget_hand_begin_5"]}, {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_condom_onTarget_hand_begin_6", "com_condom_onTarget_hand_begin_7", "com_condom_onTarget_hand_begin_8"]}, {"keepLooking": false, "conditions": [{"validatePackage": {"existsMaster_NonActor": true}}], "texts": ["com_condom_onTarget_hand_begin_9", "com_condom_onTarget_hand_begin_10", "com_condom_onTarget_hand_begin_11"]}, { "keepLooking": true, "texts": ["com_condom_onTarget_hand_begin", "com_condom_onTarget_hand_begin_1", "com_condom_onTarget_hand_begin_2"] } ] },
-                        "description_execution_success": { "Entries": [ { "texts": ["com_condom_onTarget_hand_success"] } ] },
-                        "description_execution_failure": { "Entries": [ { "texts": ["com_condom_onTarget_hand_failure"] } ] },
-                        "description_ongoing": { "Entries": [ {"conditions": [], "texts": ["com_condom_onTarget_hand_ongoing_1", "com_condom_onTarget_hand_ongoing_2", "com_condom_onTarget_hand_ongoing_3"]} ] },
-                        "description_remove": { "Entries": [ {"conditions": [], "texts": ["com_condom_onTarget_hand_remove_1", "com_condom_onTarget_hand_remove_2", "com_condom_onTarget_hand_remove_3"]} ] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isUnconscious",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_onTarget_hand_begin_3",
+                                        "com_condom_onTarget_hand_begin_4",
+                                        "com_condom_onTarget_hand_begin_5"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isTimestopped",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_onTarget_hand_begin_6",
+                                        "com_condom_onTarget_hand_begin_7",
+                                        "com_condom_onTarget_hand_begin_8"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_onTarget_hand_begin_9",
+                                        "com_condom_onTarget_hand_begin_10",
+                                        "com_condom_onTarget_hand_begin_11"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_condom_onTarget_hand_begin",
+                                        "com_condom_onTarget_hand_begin_1",
+                                        "com_condom_onTarget_hand_begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_success": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_onTarget_hand_success"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_failure": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_onTarget_hand_failure"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_onTarget_hand_ongoing_1",
+                                        "com_condom_onTarget_hand_ongoing_2",
+                                        "com_condom_onTarget_hand_ongoing_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_onTarget_hand_remove_1",
+                                        "com_condom_onTarget_hand_remove_2",
+                                        "com_condom_onTarget_hand_remove_3"
+                                    ]
+                                }
+                            ]
+                        }
                     }
                 ]
             },
@@ -86,42 +339,201 @@
                 "kojoParticipants": "PairDistinct",
                 "ActionPackageClass": "ActionPackage_Sex",
                 "displayName": "com_condom_onTarget_mouth",
-                "categoryTags": ["com_category_service"],
+                "categoryTags": [
+                    "com_category_service"
+                ],
                 "timeScale": 3,
-                "comTags": ["unsafe", "service", "permission_intimacy_high", "allowedDuringSex", "condom", "position_face", "position_inequal"],
+                "comTags": [
+                    "unsafe",
+                    "service",
+                    "permission_intimacy_high",
+                    "allowedDuringSex",
+                    "condom",
+                    "position_face",
+                    "position_inequal",
+                    "sexOnly",
+                    "norepeat"
+                ],
                 "itemID": "condom",
                 "itemFolder": "condom",
-                "itemFolderTemplate": "com_equipItem",
                 "dcGated": true,
                 "requirements": {
                     "requirement": {
-                        "req_Doers": { "BodyTags": ["mouth"] },
-                        "req_Receivers": { "BodyTags": ["penis"], "minRevealingScore": 1, "requireConscious": false, "requireAction": false }
+                        "req_Doers": {
+                            "BodyTags": [
+                                "mouth"
+                            ]
+                        },
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "penis"
+                            ],
+                            "minRevealingScore": 1,
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
-                "AcceptanceCheck": { 
-                    "baseAcceptanceValue": 26, 
-                    "SkillBonus_Doer": ["skill_sexSkill_service", "skill_sensitivity_M"] ,
-                    "actModifiers":{
-                        "enabled":true, "totalMin":0, "totalMax":12,
-                        "terms":[
-                            {"source":"PartnerGoodwill", "appliesTo":"BothDeciders", "scale":0.05, "offset":-2.5, "min":0, "max":2},
-                            {"source":"PartnerTrust", "appliesTo":"BothDeciders", "scale":0.05, "offset":-1.5, "min":0, "max":3},
-                            {"source":"PartnerDesire", "appliesTo":"BothDeciders", "scale":0.04, "offset":-4.8, "min":0, "max":9}
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 26,
+                    "SkillBonus_Doer": [
+                        "skill_sexSkill_service",
+                        "skill_sensitivity_M"
+                    ],
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 12,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -2.5,
+                                "min": 0,
+                                "max": 2
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1.5,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerDesire",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.04,
+                                "offset": -4.8,
+                                "min": 0,
+                                "max": 9
+                            }
                         ]
-                    } 
+                    }
                 },
-                "DifficultyCheck": { "baseD20Check": 15, "SkillBonus_Doer": ["skill_sexSkill_service", "skill_sensitivity_M"] },
+                "DifficultyCheck": {
+                    "baseD20Check": 15,
+                    "SkillBonus_Doer": [
+                        "skill_sexSkill_service",
+                        "skill_sensitivity_M"
+                    ]
+                },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_condom_onTarget_mouth",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries": [ {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_condom_onTarget_mouth_begin_3", "com_condom_onTarget_mouth_begin_4", "com_condom_onTarget_mouth_begin_5"]}, {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_condom_onTarget_mouth_begin_6", "com_condom_onTarget_mouth_begin_7", "com_condom_onTarget_mouth_begin_8"]}, {"keepLooking": false, "conditions": [{"validatePackage": {"existsMaster_NonActor": true}}], "texts": ["com_condom_onTarget_mouth_begin_9", "com_condom_onTarget_mouth_begin_10", "com_condom_onTarget_mouth_begin_11"]}, { "keepLooking": true, "texts": ["com_condom_onTarget_mouth_begin", "com_condom_onTarget_mouth_begin_1", "com_condom_onTarget_mouth_begin_2"] } ] },
-                        "description_execution_success": { "Entries": [ { "texts": ["com_condom_onTarget_mouth_success"] } ] },
-                        "description_execution_failure": { "Entries": [ { "texts": ["com_condom_onTarget_mouth_failure"] } ] },
-                        "description_ongoing": { "Entries": [ {"conditions": [], "texts": ["com_condom_onTarget_mouth_ongoing_1", "com_condom_onTarget_mouth_ongoing_2", "com_condom_onTarget_mouth_ongoing_3"]} ] },
-                        "description_remove": { "Entries": [ {"conditions": [], "texts": ["com_condom_onTarget_mouth_remove_1", "com_condom_onTarget_mouth_remove_2", "com_condom_onTarget_mouth_remove_3"]} ] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isUnconscious",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_onTarget_mouth_begin_3",
+                                        "com_condom_onTarget_mouth_begin_4",
+                                        "com_condom_onTarget_mouth_begin_5"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isTimestopped",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_onTarget_mouth_begin_6",
+                                        "com_condom_onTarget_mouth_begin_7",
+                                        "com_condom_onTarget_mouth_begin_8"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_onTarget_mouth_begin_9",
+                                        "com_condom_onTarget_mouth_begin_10",
+                                        "com_condom_onTarget_mouth_begin_11"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_condom_onTarget_mouth_begin",
+                                        "com_condom_onTarget_mouth_begin_1",
+                                        "com_condom_onTarget_mouth_begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_success": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_onTarget_mouth_success"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_failure": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_onTarget_mouth_failure"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_onTarget_mouth_ongoing_1",
+                                        "com_condom_onTarget_mouth_ongoing_2",
+                                        "com_condom_onTarget_mouth_ongoing_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_onTarget_mouth_remove_1",
+                                        "com_condom_onTarget_mouth_remove_2",
+                                        "com_condom_onTarget_mouth_remove_3"
+                                    ]
+                                }
+                            ]
+                        }
                     }
                 ]
             },
@@ -131,43 +543,162 @@
                 "kojoParticipants": "PairDistinct",
                 "ActionPackageClass": "ActionPackage_Sex",
                 "displayName": "com_condom_byTarget_hand",
-                "categoryTags": ["com_category_service"],
+                "categoryTags": [
+                    "com_category_service"
+                ],
                 "timeScale": 3,
-                "comTags": ["unsafe", "service", "permission_intimacy_high", "allowedDuringSex", "condom"],
-                "portraitTags_Receiver": ["handjob"],
+                "comTags": [
+                    "unsafe",
+                    "service",
+                    "permission_intimacy_high",
+                    "allowedDuringSex",
+                    "condom",
+                    "sexOnly",
+                    "norepeat"
+                ],
+                "portraitTags_Receiver": [
+                    "handjob"
+                ],
                 "itemID": "condom",
                 "itemFolder": "condom",
-                "itemFolderTemplate": "com_equipItem",
                 "wearerIsDoer": true,
                 "requirements": {
                     "requirement": {
-                        "req_Doers": { "BodyTags": ["penis"], "minRevealingScore": 1 },
-                        "req_Receivers": { "BodyTags": ["arm"] }
+                        "req_Doers": {
+                            "BodyTags": [
+                                "penis"
+                            ],
+                            "minRevealingScore": 1
+                        },
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "arm"
+                            ]
+                        }
                     }
                 },
-                "AcceptanceCheck": { 
-                    "baseAcceptanceValue": 17, 
-                    "SkillBonus_Receiver": ["skill_sexSkill_service"] ,
-                    "actModifiers":{
-                        "enabled":true, "totalMin":0, "totalMax":9,
-                        "terms":[
-                            {"source":"PartnerGoodwill", "appliesTo":"BothDeciders", "scale":0.05, "offset":-2.5, "min":0, "max":2},
-                            {"source":"PartnerTrust", "appliesTo":"BothDeciders", "scale":0.05, "offset":-1.5, "min":0, "max":3},
-                            {"source":"PartnerDesire", "appliesTo":"BothDeciders", "scale":0.04, "offset":-4, "min":0, "max":6}
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 17,
+                    "SkillBonus_Receiver": [
+                        "skill_sexSkill_service"
+                    ],
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 9,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -2.5,
+                                "min": 0,
+                                "max": 2
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1.5,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerDesire",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.04,
+                                "offset": -4,
+                                "min": 0,
+                                "max": 6
+                            }
                         ]
                     }
                 },
-                "DifficultyCheck": { "baseD20Check": 10, "SkillBonus_Receiver": ["skill_sexSkill_service"] },
+                "DifficultyCheck": {
+                    "baseD20Check": 10,
+                    "SkillBonus_Receiver": [
+                        "skill_sexSkill_service"
+                    ]
+                },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_condom_byTarget_hand",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries": [ {"keepLooking": false, "conditions": [{"validatePackage": {"existsMaster_NonActor": true}}], "texts": ["com_condom_byTarget_hand_begin_3", "com_condom_byTarget_hand_begin_4", "com_condom_byTarget_hand_begin_5"]}, { "keepLooking": true, "texts": ["com_condom_byTarget_hand_begin", "com_condom_byTarget_hand_begin_1", "com_condom_byTarget_hand_begin_2"] } ] },
-                        "description_execution_success": { "Entries": [ { "texts": ["com_condom_byTarget_hand_success"] } ] },
-                        "description_execution_failure": { "Entries": [ { "texts": ["com_condom_byTarget_hand_failure"] } ] },
-                        "description_ongoing": { "Entries": [ {"conditions": [], "texts": ["com_condom_byTarget_hand_ongoing_1", "com_condom_byTarget_hand_ongoing_2", "com_condom_byTarget_hand_ongoing_3"]} ] },
-                        "description_remove": { "Entries": [ {"conditions": [], "texts": ["com_condom_byTarget_hand_remove_1", "com_condom_byTarget_hand_remove_2", "com_condom_byTarget_hand_remove_3"]} ] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_byTarget_hand_begin_3",
+                                        "com_condom_byTarget_hand_begin_4",
+                                        "com_condom_byTarget_hand_begin_5"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_condom_byTarget_hand_begin",
+                                        "com_condom_byTarget_hand_begin_1",
+                                        "com_condom_byTarget_hand_begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_success": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_byTarget_hand_success"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_failure": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_byTarget_hand_failure"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_byTarget_hand_ongoing_1",
+                                        "com_condom_byTarget_hand_ongoing_2",
+                                        "com_condom_byTarget_hand_ongoing_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_byTarget_hand_remove_1",
+                                        "com_condom_byTarget_hand_remove_2",
+                                        "com_condom_byTarget_hand_remove_3"
+                                    ]
+                                }
+                            ]
+                        }
                     }
                 ]
             },
@@ -177,43 +708,164 @@
                 "kojoParticipants": "PairDistinct",
                 "ActionPackageClass": "ActionPackage_Sex",
                 "displayName": "com_condom_byTarget_mouth",
-                "categoryTags": ["com_category_service"],
+                "categoryTags": [
+                    "com_category_service"
+                ],
                 "timeScale": 3,
-                "comTags": ["unsafe", "service", "permission_intimacy_high", "allowedDuringSex", "condom", "position_face", "position_inequal"],
+                "comTags": [
+                    "unsafe",
+                    "service",
+                    "permission_intimacy_high",
+                    "allowedDuringSex",
+                    "condom",
+                    "position_face",
+                    "position_inequal",
+                    "sexOnly",
+                    "norepeat"
+                ],
                 "itemID": "condom",
                 "itemFolder": "condom",
-                "itemFolderTemplate": "com_equipItem",
                 "wearerIsDoer": true,
                 "dcGated": true,
                 "requirements": {
                     "requirement": {
-                        "req_Doers": { "BodyTags": ["penis"], "minRevealingScore": 1 },
-                        "req_Receivers": { "BodyTags": ["mouth"] }
+                        "req_Doers": {
+                            "BodyTags": [
+                                "penis"
+                            ],
+                            "minRevealingScore": 1
+                        },
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "mouth"
+                            ]
+                        }
                     }
                 },
-                "AcceptanceCheck": { 
-                    "baseAcceptanceValue": 26, 
-                    "SkillBonus_Doer": ["skill_sexSkill_service", "skill_sensitivity_M"] ,
-                    "actModifiers":{
-                        "enabled":true, "totalMin":0, "totalMax":12,
-                        "terms":[
-                            {"source":"PartnerGoodwill", "appliesTo":"BothDeciders", "scale":0.05, "offset":-2.5, "min":0, "max":2},
-                            {"source":"PartnerTrust", "appliesTo":"BothDeciders", "scale":0.05, "offset":-1.5, "min":0, "max":3},
-                            {"source":"PartnerDesire", "appliesTo":"BothDeciders", "scale":0.04, "offset":-4.8, "min":0, "max":9}
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 26,
+                    "SkillBonus_Doer": [
+                        "skill_sexSkill_service",
+                        "skill_sensitivity_M"
+                    ],
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 12,
+                        "terms": [
+                            {
+                                "source": "PartnerGoodwill",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -2.5,
+                                "min": 0,
+                                "max": 2
+                            },
+                            {
+                                "source": "PartnerTrust",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.05,
+                                "offset": -1.5,
+                                "min": 0,
+                                "max": 3
+                            },
+                            {
+                                "source": "PartnerDesire",
+                                "appliesTo": "BothDeciders",
+                                "scale": 0.04,
+                                "offset": -4.8,
+                                "min": 0,
+                                "max": 9
+                            }
                         ]
-                    } 
+                    }
                 },
-                "DifficultyCheck": { "baseD20Check": 15, "SkillBonus_Doer": ["skill_sexSkill_service", "skill_sensitivity_M"] },
+                "DifficultyCheck": {
+                    "baseD20Check": 15,
+                    "SkillBonus_Doer": [
+                        "skill_sexSkill_service",
+                        "skill_sensitivity_M"
+                    ]
+                },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_condom_byTarget_mouth",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries": [ {"keepLooking": false, "conditions": [{"validatePackage": {"existsMaster_NonActor": true}}], "texts": ["com_condom_byTarget_mouth_begin_3", "com_condom_byTarget_mouth_begin_4", "com_condom_byTarget_mouth_begin_5"]}, { "keepLooking": true, "texts": ["com_condom_byTarget_mouth_begin", "com_condom_byTarget_mouth_begin_1", "com_condom_byTarget_mouth_begin_2"] } ] },
-                        "description_execution_success": { "Entries": [ { "texts": ["com_condom_byTarget_mouth_success"] } ] },
-                        "description_execution_failure": { "Entries": [ { "texts": ["com_condom_byTarget_mouth_failure"] } ] },
-                        "description_remove": { "Entries": [ {"conditions": [], "texts": ["com_condom_byTarget_mouth_remove_1", "com_condom_byTarget_mouth_remove_2", "com_condom_byTarget_mouth_remove_3"]} ] },
-                        "description_ongoing": { "Entries": [ {"conditions": [], "texts": ["com_condom_byTarget_mouth_ongoing_1", "com_condom_byTarget_mouth_ongoing_2", "com_condom_byTarget_mouth_ongoing_3"]} ] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_byTarget_mouth_begin_3",
+                                        "com_condom_byTarget_mouth_begin_4",
+                                        "com_condom_byTarget_mouth_begin_5"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_condom_byTarget_mouth_begin",
+                                        "com_condom_byTarget_mouth_begin_1",
+                                        "com_condom_byTarget_mouth_begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_success": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_byTarget_mouth_success"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_failure": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_byTarget_mouth_failure"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_byTarget_mouth_remove_1",
+                                        "com_condom_byTarget_mouth_remove_2",
+                                        "com_condom_byTarget_mouth_remove_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_byTarget_mouth_ongoing_1",
+                                        "com_condom_byTarget_mouth_ongoing_2",
+                                        "com_condom_byTarget_mouth_ongoing_3"
+                                    ]
+                                }
+                            ]
+                        }
                     }
                 ]
             },
@@ -222,32 +874,127 @@
                 "ID": "com_condom_remove_self",
                 "ActionPackageClass": "ActionPackage_Sex",
                 "displayName": "com_condom_remove_self",
-                "categoryTags": ["com_category_service"],
+                "categoryTags": [
+                    "com_category_service"
+                ],
                 "timeScale": 3,
-                "comTags": ["unsafe", "service", "allowedDuringSex", "condom"],
+                "comTags": [
+                    "unsafe",
+                    "service",
+                    "allowedDuringSex",
+                    "condom",
+                    "sexOnly",
+                    "norepeat"
+                ],
                 "itemID": "condom",
                 "itemFolder": "condom",
-                "itemFolderTemplate": "com_equipItem",
                 "selfOnly": true,
                 "remove": true,
                 "requirements": {
                     "requirement": {
-                        "req_Doers": { "BodyTags": ["arm"] },
-                        "req_Receivers": { "BodyTags": ["penis"], "requireConscious": false, "requireAction": false }
+                        "req_Doers": {
+                            "BodyTags": [
+                                "arm"
+                            ]
+                        },
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "penis"
+                            ],
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
-                "AcceptanceCheck": { "baseAcceptanceValue": 25, "SkillBonus_Doer": ["skill_sexSkill_service"] },
-                "DifficultyCheck": { "baseD20Check": 0 },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 25,
+                    "SkillBonus_Doer": [
+                        "skill_sexSkill_service"
+                    ]
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
                         "displayName": "com_condom_remove_self",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries": [ {"keepLooking": false, "conditions": [{"validatePackage": {"existsMaster_NonActor": true}}], "texts": ["com_condom_remove_self_begin_3", "com_condom_remove_self_begin_4", "com_condom_remove_self_begin_5"]}, { "keepLooking": true, "texts": ["com_condom_remove_self_begin", "com_condom_remove_self_begin_1", "com_condom_remove_self_begin_2"] } ] },
-                        "description_execution_success": { "Entries": [ { "texts": ["com_condom_remove_self_success"] } ] },
-                        "description_execution_failure": { "Entries": [ { "texts": ["com_condom_remove_self_failure"] } ] },
-                        "description_ongoing": { "Entries": [ {"conditions": [], "texts": ["com_condom_remove_self_ongoing_1", "com_condom_remove_self_ongoing_2", "com_condom_remove_self_ongoing_3"]} ] },
-                        "description_remove": { "Entries": [ {"conditions": [], "texts": ["com_condom_remove_self_remove_1", "com_condom_remove_self_remove_2", "com_condom_remove_self_remove_3"]} ] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_remove_self_begin_3",
+                                        "com_condom_remove_self_begin_4",
+                                        "com_condom_remove_self_begin_5"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_condom_remove_self_begin",
+                                        "com_condom_remove_self_begin_1",
+                                        "com_condom_remove_self_begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_success": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_remove_self_success"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_failure": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_remove_self_failure"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_remove_self_ongoing_1",
+                                        "com_condom_remove_self_ongoing_2",
+                                        "com_condom_remove_self_ongoing_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_remove_self_remove_1",
+                                        "com_condom_remove_self_remove_2",
+                                        "com_condom_remove_self_remove_3"
+                                    ]
+                                }
+                            ]
+                        }
                     }
                 ]
             },
@@ -257,32 +1004,168 @@
                 "kojoParticipants": "PairDistinct",
                 "ActionPackageClass": "ActionPackage_Sex",
                 "displayName": "com_condom_remove_onTarget",
-                "categoryTags": ["com_category_service"],
+                "categoryTags": [
+                    "com_category_service"
+                ],
                 "timeScale": 3,
-                "comTags": ["unsafe", "service", "permission_intimacy_high", "allowedDuringSex", "condom"],
-                "portraitTags_Doer": ["handjob"],
+                "comTags": [
+                    "unsafe",
+                    "service",
+                    "permission_intimacy_high",
+                    "allowedDuringSex",
+                    "condom",
+                    "sexOnly",
+                    "norepeat"
+                ],
+                "portraitTags_Doer": [
+                    "handjob"
+                ],
                 "itemID": "condom",
                 "itemFolder": "condom",
-                "itemFolderTemplate": "com_equipItem",
                 "remove": true,
                 "requirements": {
                     "requirement": {
-                        "req_Doers": { "BodyTags": ["arm"] },
-                        "req_Receivers": { "BodyTags": ["penis"], "requireConscious": false, "requireAction": false }
+                        "req_Doers": {
+                            "BodyTags": [
+                                "arm"
+                            ]
+                        },
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "penis"
+                            ],
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
-                "AcceptanceCheck": { "baseAcceptanceValue": 19, "SkillBonus_Doer": ["skill_sexSkill_service"] },
-                "DifficultyCheck": { "baseD20Check": 10, "SkillBonus_Doer": ["skill_sexSkill_service"] },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 19,
+                    "SkillBonus_Doer": [
+                        "skill_sexSkill_service"
+                    ]
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 10,
+                    "SkillBonus_Doer": [
+                        "skill_sexSkill_service"
+                    ]
+                },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_condom_remove_onTarget",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries": [ {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isUnconscious", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_condom_remove_onTarget_begin_3", "com_condom_remove_onTarget_begin_4", "com_condom_remove_onTarget_begin_5"]}, {"keepLooking": false, "conditions": [{"validateChara": {"statID": "isTimestopped", "operand": "eq", "value": "true", "target": "receiver"}}], "texts": ["com_condom_remove_onTarget_begin_6", "com_condom_remove_onTarget_begin_7", "com_condom_remove_onTarget_begin_8"]}, {"keepLooking": false, "conditions": [{"validatePackage": {"existsMaster_NonActor": true}}], "texts": ["com_condom_remove_onTarget_begin_9", "com_condom_remove_onTarget_begin_10", "com_condom_remove_onTarget_begin_11"]}, { "keepLooking": true, "texts": ["com_condom_remove_onTarget_begin", "com_condom_remove_onTarget_begin_1", "com_condom_remove_onTarget_begin_2"] } ] },
-                        "description_execution_success": { "Entries": [ { "texts": ["com_condom_remove_onTarget_success"] } ] },
-                        "description_execution_failure": { "Entries": [ { "texts": ["com_condom_remove_onTarget_failure"] } ] },
-                        "description_remove": { "Entries": [ {"conditions": [], "texts": ["com_condom_remove_onTarget_remove_1", "com_condom_remove_onTarget_remove_2", "com_condom_remove_onTarget_remove_3"]} ] },
-                        "description_ongoing": { "Entries": [ {"conditions": [], "texts": ["com_condom_remove_onTarget_ongoing_1", "com_condom_remove_onTarget_ongoing_2", "com_condom_remove_onTarget_ongoing_3"]} ] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isUnconscious",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_remove_onTarget_begin_3",
+                                        "com_condom_remove_onTarget_begin_4",
+                                        "com_condom_remove_onTarget_begin_5"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isTimestopped",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_remove_onTarget_begin_6",
+                                        "com_condom_remove_onTarget_begin_7",
+                                        "com_condom_remove_onTarget_begin_8"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_remove_onTarget_begin_9",
+                                        "com_condom_remove_onTarget_begin_10",
+                                        "com_condom_remove_onTarget_begin_11"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_condom_remove_onTarget_begin",
+                                        "com_condom_remove_onTarget_begin_1",
+                                        "com_condom_remove_onTarget_begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_success": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_remove_onTarget_success"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_failure": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_remove_onTarget_failure"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_remove_onTarget_remove_1",
+                                        "com_condom_remove_onTarget_remove_2",
+                                        "com_condom_remove_onTarget_remove_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_remove_onTarget_ongoing_1",
+                                        "com_condom_remove_onTarget_ongoing_2",
+                                        "com_condom_remove_onTarget_ongoing_3"
+                                    ]
+                                }
+                            ]
+                        }
                     }
                 ]
             },
@@ -292,33 +1175,131 @@
                 "kojoParticipants": "PairDistinct",
                 "ActionPackageClass": "ActionPackage_Sex",
                 "displayName": "com_condom_remove_byTarget",
-                "categoryTags": ["com_category_service"],
+                "categoryTags": [
+                    "com_category_service"
+                ],
                 "timeScale": 3,
-                "comTags": ["unsafe", "service", "permission_intimacy_high", "allowedDuringSex", "condom"],
-                "portraitTags_Receiver": ["handjob"],
+                "comTags": [
+                    "unsafe",
+                    "service",
+                    "permission_intimacy_high",
+                    "allowedDuringSex",
+                    "condom",
+                    "sexOnly",
+                    "norepeat"
+                ],
+                "portraitTags_Receiver": [
+                    "handjob"
+                ],
                 "itemID": "condom",
                 "itemFolder": "condom",
-                "itemFolderTemplate": "com_equipItem",
                 "wearerIsDoer": true,
                 "remove": true,
                 "requirements": {
                     "requirement": {
-                        "req_Doers": { "BodyTags": ["penis"] },
-                        "req_Receivers": { "BodyTags": ["arm"] }
+                        "req_Doers": {
+                            "BodyTags": [
+                                "penis"
+                            ]
+                        },
+                        "req_Receivers": {
+                            "BodyTags": [
+                                "arm"
+                            ]
+                        }
                     }
                 },
-                "AcceptanceCheck": { "baseAcceptanceValue": 19, "SkillBonus_Receiver": ["skill_sexSkill_service"] },
-                "DifficultyCheck": { "baseD20Check": 10, "SkillBonus_Receiver": ["skill_sexSkill_service"] },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 19,
+                    "SkillBonus_Receiver": [
+                        "skill_sexSkill_service"
+                    ]
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 10,
+                    "SkillBonus_Receiver": [
+                        "skill_sexSkill_service"
+                    ]
+                },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_condom_remove_byTarget",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries": [ {"keepLooking": false, "conditions": [{"validatePackage": {"existsMaster_NonActor": true}}], "texts": ["com_condom_remove_byTarget_begin_3", "com_condom_remove_byTarget_begin_4", "com_condom_remove_byTarget_begin_5"]}, { "keepLooking": true, "texts": ["com_condom_remove_byTarget_begin", "com_condom_remove_byTarget_begin_1", "com_condom_remove_byTarget_begin_2"] } ] },
-                        "description_execution_success": { "Entries": [ { "texts": ["com_condom_remove_byTarget_success"] } ] },
-                        "description_execution_failure": { "Entries": [ { "texts": ["com_condom_remove_byTarget_failure"] } ] },
-                        "description_remove": { "Entries": [ {"conditions": [], "texts": ["com_condom_remove_byTarget_remove_1", "com_condom_remove_byTarget_remove_2", "com_condom_remove_byTarget_remove_3"]} ] },
-                        "description_ongoing": { "Entries": [ {"conditions": [], "texts": ["com_condom_remove_byTarget_ongoing_1", "com_condom_remove_byTarget_ongoing_2", "com_condom_remove_byTarget_ongoing_3"]} ] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "keepLooking": false,
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_condom_remove_byTarget_begin_3",
+                                        "com_condom_remove_byTarget_begin_4",
+                                        "com_condom_remove_byTarget_begin_5"
+                                    ]
+                                },
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_condom_remove_byTarget_begin",
+                                        "com_condom_remove_byTarget_begin_1",
+                                        "com_condom_remove_byTarget_begin_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_success": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_remove_byTarget_success"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_execution_failure": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_condom_remove_byTarget_failure"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_remove_byTarget_remove_1",
+                                        "com_condom_remove_byTarget_remove_2",
+                                        "com_condom_remove_byTarget_remove_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "conditions": [],
+                                    "texts": [
+                                        "com_condom_remove_byTarget_ongoing_1",
+                                        "com_condom_remove_byTarget_ongoing_2",
+                                        "com_condom_remove_byTarget_ongoing_3"
+                                    ]
+                                }
+                            ]
+                        }
                     }
                 ]
             }
@@ -328,10 +1309,10 @@
         "Entries": {
             "zh-cn": {
                 "com_condom_self": "戴上避孕套",
-                "com_condom_onTarget_hand": "为对方戴上避孕套",
-                "com_condom_onTarget_mouth": "用嘴为对方戴上避孕套",
-                "com_condom_byTarget_hand": "让对方为自己戴上避孕套",
-                "com_condom_byTarget_mouth": "让对方用嘴为自己戴上避孕套",
+                "com_condom_onTarget_hand": "为$target$戴上避孕套",
+                "com_condom_onTarget_mouth": "用嘴为$target$戴上避孕套",
+                "com_condom_byTarget_hand": "让$target$为自己戴上避孕套",
+                "com_condom_byTarget_mouth": "让$target$用嘴为自己戴上避孕套",
                 "com_condom_remove_self": "取下避孕套",
                 "com_condom_remove_onTarget": "为对方取下避孕套",
                 "com_condom_remove_byTarget": "让对方为自己取下避孕套",

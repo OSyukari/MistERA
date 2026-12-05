@@ -2090,12 +2090,15 @@ public class scr_System_CampaignManager : MonoBehaviour
     /// <summary>Returns the lowest-RefID registered, unended sex job containing the actor, regardless of CurrentJob.</summary>
     public Job_Sex_Group FindSexJobForActor(int actorRefID)
     {
-        foreach (var job in Index_JobReferenceID.Values.OrderBy(x => x.RefID))
+        Job_Sex_Group found = null;
+        foreach (var job in Index_JobReferenceID.Values)
         {
-            if (job is Job_Sex_Group sexJob && !sexJob.IsEnded && sexJob.actorRefID.Contains(actorRefID))
-                return sexJob;
+            if (job is Job_Sex_Group sexJob && !sexJob.IsEnded
+                && (found == null || sexJob.RefID < found.RefID)
+                && sexJob.actorRefID.Contains(actorRefID))
+                found = sexJob;
         }
-        return null;
+        return found;
     }
 
     /// <summary>Checks new-scene entry only. Join/event callers must resolve and reuse an existing job separately.</summary>
@@ -4267,7 +4270,11 @@ public static class WorldManager
             // a prisoner placed by campaign init: no capture event, its default answer applied at once (a cell, or member
             // when none is free) - prisoners hold cells, never rooms (Docs/Prison/Plan_PrisonRework.md §3)
             chara.FactionManager.SetHomeFaction(init.Homefaction.factionID, status1, !status1.isPrisoner);
-            if (status1.isPrisoner) PrisonUtility.AutoResolveNewPrisoner(chara.FactionManager.Faction_Home, chara);
+            if (status1.isPrisoner)
+            {
+                var preferredRoom = string.IsNullOrEmpty(init.Homefaction.spawnRoomID) ? null : ResolveNPCInitRoom(init.Homefaction);
+                PrisonUtility.AutoResolveNewPrisoner(chara.FactionManager.Faction_Home, chara, preferredRoom);
+            }
             else if (init.Homefaction.setRoomOwnership)
             {
                 Room_Instance r = ResolveNPCInitRoom(init.Homefaction);
@@ -4279,7 +4286,11 @@ public static class WorldManager
         {
             scr_System_CampaignManager.current.FindorAddHomeFactionByID(init.TempHomefaction.factionID);
             chara.FactionManager.SetTempHomeFaction(init.TempHomefaction.factionID, status, !status.isPrisoner);
-            if (status.isPrisoner) PrisonUtility.AutoResolveNewPrisoner(chara.FactionManager.Faction_Home_Temporary, chara);
+            if (status.isPrisoner)
+            {
+                var preferredRoom = string.IsNullOrEmpty(init.TempHomefaction.spawnRoomID) ? null : ResolveNPCInitRoom(init.TempHomefaction);
+                PrisonUtility.AutoResolveNewPrisoner(chara.FactionManager.Faction_Home_Temporary, chara, preferredRoom);
+            }
             else if (init.TempHomefaction.setRoomOwnership)
             {
                 Room_Instance r = ResolveNPCInitRoom(init.TempHomefaction);

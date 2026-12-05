@@ -456,9 +456,9 @@
                 "sortOrder": 71
             },
             {
-                "id": "vibrator_penis_base",
-                "displayName": "%%bodyPart_internal_vibrator%%",
-                "tooltip": "A handheld vibrator.",
+                "id": "vibrating_dildo_penis_base",
+                "displayName": "%%bodyPart_internal_vibrating_dildo%%",
+                "tooltip": "A handheld vibrating dildo.",
                 "isArtificial": true,
                 "traceSlots": ["Penis"],
                 "tags": ["nsfw", "penis", "artificial", "external"],
@@ -484,6 +484,79 @@
                 "fixedDepth": 14,
                 "fixedVolume": 30,
                 "sortOrder": 73
+            },
+            {
+                "id": "anal_plug_penis_base",
+                "displayName": "%%bodyPart_internal_anal_plug%%",
+                "tooltip": "An anal plug.",
+                "isArtificial": true,
+                "traceSlots": ["Penis"],
+                "tags": ["nsfw", "penis", "artificial", "external"],
+                "fixedSize": 10,
+                "fixedDepth": 8,
+                "volumeShapeFactor": 0.67,
+                "sortOrder": 74
+            },
+            {
+                "id": "vibrating_egg_penis_base",
+                "displayName": "%%bodyPart_internal_vibrating_egg%%",
+                "tooltip": "A small vibrating egg.",
+                "isArtificial": true,
+                "traceSlots": ["Penis"],
+                "tags": ["nsfw", "penis", "artificial", "external"],
+                "fixedSize": 8,
+                "fixedDepth": 6,
+                "volumeShapeFactor": 0.67,
+                "sortOrder": 75
+            },
+            {
+                "id": "beer_can_penis_base",
+                "displayName": "%%bodyPart_internal_beer_can%%",
+                "tooltip": "A canned beer container.",
+                "isArtificial": true,
+                "traceSlots": ["Penis"],
+                "tags": ["nsfw", "penis", "artificial", "external"],
+                "fixedSize": 20,
+                "fixedDepth": 12,
+                "volumeShapeFactor": 1.0,
+                "fixedPhysicalVolume": 350,
+                "sortOrder": 76
+            },
+            {
+                "id": "wine_bottle_penis_base",
+                "displayName": "%%bodyPart_internal_wine_bottle%%",
+                "tooltip": "A wine bottle.",
+                "isArtificial": true,
+                "traceSlots": ["Penis"],
+                "tags": ["nsfw", "penis", "artificial", "external"],
+                "fixedSize": 10,
+                "fixedDepth": 14,
+                "volumeShapeFactor": 0.75,
+                "sortOrder": 77
+            },
+            {
+                "id": "enema_syringe_penis_base",
+                "displayName": "%%bodyPart_internal_enema_syringe%%",
+                "tooltip": "An enema syringe nozzle.",
+                "isArtificial": true,
+                "traceSlots": ["Penis"],
+                "tags": ["nsfw", "penis", "artificial", "external"],
+                "fixedSize": 5,
+                "fixedDepth": 8,
+                "volumeShapeFactor": 0.8,
+                "sortOrder": 78
+            },
+            {
+                "id": "anal_beads_penis_base",
+                "displayName": "%%bodyPart_internal_anal_beads%%",
+                "tooltip": "A string of anal beads.",
+                "isArtificial": true,
+                "traceSlots": ["Penis"],
+                "tags": ["nsfw", "penis", "artificial", "external"],
+                "fixedSize": 10,
+                "fixedDepth": 16,
+                "volumeShapeFactor": 0.65,
+                "sortOrder": 79
             }
         ]
     }

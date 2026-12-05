@@ -575,7 +575,7 @@
                                             ],
                                             "_comment": "初体验 睡眠中 正面位V",
                                             "responses": [
-                                                "com_sex_P_missionary_FE_Sleep_1",
+                                                "com_sex_P_missionary_77",
                                                 "com_sex_P_missionary_64",
                                                 "com_sex_P_missionary_65"
                                             ]
@@ -596,7 +596,7 @@
                                             ],
                                             "_comment": "初体验 睡眠中 正面位V",
                                             "responses": [
-                                                "com_sex_P_missionary_FE_Sleep_1",
+                                                "com_sex_P_missionary_76",
                                                 "com_sex_P_missionary_FE_Sleep_2",
                                                 "com_sex_P_missionary_FE_Sleep_3"
                                             ]
@@ -780,7 +780,7 @@
                                                     "_comment": "初体验 正面位V 有允许（还在适应）",
                                                     "responses": [
                                                         "com_sex_P_missionary_FE_1",
-                                                        "com_sex_P_missionary_FE_2",
+                                                        "com_sex_P_missionary_75",
                                                         "com_sex_P_missionary_FE_9"
                                                     ]
                                                 },
@@ -952,7 +952,7 @@
                                                     },
                                                     "_comment": "受方（被束缚） 判定失败",
                                                     "responses": [
-                                                        "com_sex_P_missionary_RestrainedFail_1",
+                                                        "com_sex_P_missionary_79",
                                                         "com_sex_P_missionary_RestrainedFail_2",
                                                         "com_sex_P_missionary_RestrainedFail_3"
                                                     ]
@@ -960,14 +960,14 @@
                                             ],
                                             "_comment": "受方（被束缚）",
                                             "responses": [
-                                                "com_sex_P_missionary_RestrainedFail_1",
+                                                "com_sex_P_missionary_72",
                                                 "com_sex_P_missionary_RestrainedFail_2",
                                                 "com_sex_P_missionary_RestrainedFail_3"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "com_sex_P_missionary_39",
+                                        "com_sex_P_missionary_78",
                                         "com_sex_P_missionary_40",
                                         "com_sex_P_missionary_41"
                                     ]
@@ -1101,7 +1101,7 @@
                                             "_comment": "初体验 正面位V 有允许（还在适应）",
                                             "responses": [
                                                 "com_sex_P_missionary_FE_1",
-                                                "com_sex_P_missionary_FE_2",
+                                                "com_sex_P_missionary_71",
                                                 "com_sex_P_missionary_66"
                                             ]
                                         },
@@ -1176,9 +1176,10 @@
                             ],
                             "_comment": "2.2.6 ($self$) 正面位V 结果负面 未允许 口上文",
                             "responses": [
-                                "com_sex_P_missionary_39",
+                                "com_sex_P_missionary_73",
                                 "com_sex_P_missionary_40",
-                                "com_sex_P_missionary_41"
+                                "com_sex_P_missionary_41",
+                                "com_sex_P_missionary_74"
                             ]
                         }
                     ],
@@ -1204,7 +1205,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_P_missionary_Refuse_1"
+                                "com_sex_P_missionary_Refuse_1",
+                                "com_sex_P_missionary_Refuse_5",
+                                "com_sex_P_missionary_Refuse_6"
                             ]
                         },
                         {
@@ -1320,9 +1323,7 @@
                                 "com_sex_P_missionary_19",
                                 "com_sex_P_missionary_20",
                                 "com_sex_P_missionary_21",
-                                "com_sex_P_missionary_Refuse_Fallback_1",
-                                "com_sex_P_missionary_Refuse_Fallback_2",
-                                "com_sex_P_missionary_Refuse_Fallback_3"
+                                "com_sex_P_missionary_Refuse_Fallback_1"
                             ]
                         },
                         {
@@ -1333,7 +1334,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_P_missionary_Refuse_2"
+                                "com_sex_P_missionary_Refuse_2",
+                                "com_sex_P_missionary_Refuse_3",
+                                "com_sex_P_missionary_Refuse_4"
                             ]
                         }
                     ],
@@ -1352,7 +1355,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 com_sex_P_missionary 进行中",
                             "responses": [
-                                "com_sex_P_missionary_Ongoing_3"
+                                "com_sex_P_missionary_Ongoing_3",
+                                "com_sex_P_missionary_Ongoing_4",
+                                "com_sex_P_missionary_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1411,16 +1416,16 @@
                 "com_sex_P_missionary_Begin_12": "$self$紧咬着下唇，想忍住羞耻的悲鸣，身体却已经在$target$的强硬攻势下抖个不停。\n\n可小穴被磨得渐渐有了反应，爱液不争气地渗出来，让她羞愤欲死。",
                 "com_sex_P_missionary_Begin_13": "$self$身体颤抖着，紧闭双眼不敢看$target$。\n\n\"不……不要……求你了……轻些……\"\n\n她蜷起腿想挡，却被轻易分开，肉棒顶进来时吓得她屏住了呼吸。",
                 "com_sex_P_missionary_Begin_14": "$self$绝望地抓着床单，声音带着哭腔。\n\n\"既然逃不掉……那就快点结束吧……你要是敢说出去我就杀了你。\"\n\n她闭上眼不再挣扎，任由眼泪把枕头洇湿。",
-                "com_sex_P_missionary_1": "$self$在睡梦中发出无意识的嘤咛，身体随着$target$的动作被动摇晃，眉头因为体内的异物感微微蹙起。",
+                "com_sex_P_missionary_1": "$self$在睡梦中发出无意识的嘤咛，身体随着$target$的动作被动摇晃，偏过头蹭了蹭肩窝。",
                 "com_sex_P_missionary_2": "$self$没有醒来，温热的小穴在沉睡中本能地收缩包裹，呼吸变得有些温热急促。",
                 "com_sex_P_missionary_3": "$self$发出均匀的呼吸声，完全没察觉到体内的抽插，只有交合处溢出的湿液顺着腿根滑落。",
-                "com_sex_P_missionary_4": "$self$沉沉地睡着，随着抽插的动作，身体在床铺上无意识地晃动，嘴角流下晶莹的唾液。\n\n被用到发软的小穴合不拢，爱液混着白沫在结合处积着。",
-                "com_sex_P_missionary_5": "$self$保持着仰卧的定格姿势纹丝不动，只有小穴在凝固的时间里被动地被反复撑开。",
+                "com_sex_P_missionary_4": "$self$沉沉地睡着，身体随着抽插无意识地晃动，被用到发软的小穴合不拢，爱液顺着结合处不断涌出。",
+                "com_sex_P_missionary_5": "$self$保持着仰卧的定格姿势一动不动，只有小穴在凝固的时间里被动地被反复撑开。",
                 "com_sex_P_missionary_6": "$self$静止的神情与下身激烈的抽插形成鲜明反差，随着$target$的撞击，她连眼睫都没颤动半分。",
                 "com_sex_P_missionary_7": "完全静止的$self$任由柱身在毫无防备的小穴里进出，被带出的湿液在停滞的空气中悬在结合处。",
-                "com_sex_P_missionary_8": "完全静止的$self$，脸上还挂着刚才的微笑，下身却正被粗暴地侵犯，小穴只能被动地裹紧入侵者。\n\n整根没入又整根抽出，她的身子随着撞击前后晃，却发不出半点声音。",
+                "com_sex_P_missionary_8": "完全静止的$self$脸上还挂着刚才的微笑，下身却正被粗暴地顶弄，小穴只能被动裹紧入侵的肉棒随着撞击晃动。",
                 "com_sex_P_missionary_9": "$self$猛地惊醒，把身上的$target$推开：\"你在做什么呀！快停下，让人好好睡觉！\"",
-                "com_sex_P_missionary_10": "$self$皱着眉坐起身，并拢双腿避开$target$：\"别碰我，我还困着呢，这种玩笑一点都不好笑！\"",
+                "com_sex_P_missionary_10": "$self$沉下脸坐起身，并拢双腿避开$target$：\"别碰我，我还困着呢，这种玩笑一点都不好笑！\"",
                 "com_sex_P_missionary_11": "$self$猛地睁开眼，手忙脚乱地推开压在身上的$target$：\"啊！你在干什么？！快滚开！\"",
                 "com_sex_P_missionary_12": "$self$惊恐地踢打着$target$，拼命往后缩开身子：\"疯子！从我身上起来！\"",
                 "com_sex_P_missionary_13": "$self$慌乱地挣脱开，抓起手边的东西护在胸前：\"救命！离我远一点！\"",
@@ -1436,7 +1441,7 @@
                 "com_sex_P_missionary_23": "$self$迷迷糊糊哼了声，察觉到体内的充实感后慵懒地伸手抱住$target$的脖子：\"嗯……趁我睡着偷袭吗……真坏心眼……\"",
                 "com_sex_P_missionary_24": "$self$半梦半醒间发出软绵绵的鼻音，双腿顺势勾上$target$的腰：\"哈……既然都进来了……那就随你喜欢吧……\"",
                 "com_sex_P_missionary_25": "$self$揉了揉眼睛，脸颊泛红地把头埋进$target$颈窝，小穴温顺地收紧包裹：\"唔……还困着呢，你慢一点动哦……\"",
-                "com_sex_P_missionary_26": "$self$半梦半醒间发出甜腻的哼声，配合着$target$的动作。\n\n\"哈……是$target$吗……那就……随你喜欢吧……\"\n\n她懒洋洋地分着腿，由着他往深处顶。",
+                "com_sex_P_missionary_26": "$self$半梦半醒间发出甜腻的哼声，懒洋洋地分着腿迎合$target$的动作：\"哈……是你吗……那就……随你喜欢吧……\"",
                 "com_sex_P_missionary_27": "$self$睁开眼看到压在身上的$target$，惊讶过后红着脸漏出一声轻喘：\"呀……！既然都已经进来了……那就继续吧……\"",
                 "com_sex_P_missionary_28": "$self$羞赧地看了眼两人相连的下身，抬手抱住$target$的肩膀：\"真是的……怎么趁我睡着做这种事……轻一点啊。\"",
                 "com_sex_P_missionary_29": "$self$惊醒后惶恐地看着压在身上的$target$，在压迫感下停止了挣扎，眼泪无声滑落：\"唔……我知道了……我不乱动……别伤害我……\"",
@@ -1453,18 +1458,18 @@
                 "com_sex_P_missionary_40": "$self$紧抓着身侧，脸上没有半分愉悦，只有强忍不适的冷淡：\"……快点完事吧。\"",
                 "com_sex_P_missionary_41": "$self$闭上眼不肯看压在身上的$target$，声音沙哑：\"……能不能轻点，里面磨得太难受了。\"",
                 "com_sex_P_missionary_42": "$self$面无表情地承受着撞击，眼神冷得发寒。\n\n\"……你要干就快点。\"\n\n这段她连哼都懒得哼，小穴被磨得难受，由着身子被撞，心思早飞到别处去了。",
-                "com_sex_P_missionary_Begin_Sleep_1": "穴口被缓缓撑开时，$self$在睡梦中发出一声含糊的嘤咛，眉头微蹙，却没有醒来。",
-                "com_sex_P_missionary_Begin_Sleep_2": "柱身整根没入的瞬间，$self$的腰无意识地轻轻一颤，温热的内壁本能地包裹上去，呼吸依旧绵长。",
+                "com_sex_P_missionary_Begin_Sleep_1": "穴口被缓缓撑开时，$self$在睡梦中发出一声含糊的嘤咛，侧过脸，却没有醒来。",
+                "com_sex_P_missionary_Begin_Sleep_2": "柱身整根没入的瞬间，$self$的腰无意识地轻抖了一下，温热的内壁本能地包裹上去，呼吸依旧绵长。",
                 "com_sex_P_missionary_Begin_Timestop_1": "定格的双腿被分开推起，小穴在静止中被动贴合着侵入物，$self$睁着的眼里连焦点都没挪动。",
                 "com_sex_P_missionary_Begin_Timestop_2": "$self$抬到半途的手还悬在半空，整根没入时只有身体随着顶弄轻微晃动了一下。",
-                "com_sex_P_missionary_Begin_FE_Sleep_1": "睡梦中的$self$身子猛地一颤，发出一声短促的呜咽，初次被撑开的痛楚没能把她弄醒。",
-                "com_sex_P_missionary_Begin_FE_Sleep_2": "$self$不安地动了动，无意识地绷直了双腿，呼吸很快又平复下来，浑然不知自己的第一次已经没了。",
+                "com_sex_P_missionary_Begin_FE_Sleep_1": "睡梦中的$self$腰身轻颤，发出一声短促的呜咽，初次被撑开的痛楚没能把她弄醒。",
+                "com_sex_P_missionary_Begin_FE_Sleep_2": "$self$不安地动了动，无意识地并紧了双腿，呼吸很快又平复下来，浑然不知自己的第一次已经没了。",
                 "com_sex_P_missionary_Begin_FE_Timestop_1": "处女膜在凝固的时间里无声破开，$self$睁着的眼连焦点都没动，鲜红顺着结合处缓缓渗出。",
                 "com_sex_P_missionary_Begin_FE_Timestop_2": "$self$脸上还挂着时停前的神情，对自己的第一次正在被夺走一无所知。",
                 "com_sex_P_missionary_Begin_FE_Player_1": "\"我的第一次……全部都是你的了……\" 被顶开的那一瞬疼得眼角泛泪，$self$还是仰起脸望着$target$。",
                 "com_sex_P_missionary_Begin_FE_Player_2": "\"轻点……我有点怕疼……但是你可以继续……\" $self$疼得指尖发颤，却把身上的$target$抱得更紧。",
                 "com_sex_P_missionary_Begin_FE_1": "\"等、等一下……我是第一次，先别往里顶……\" $self$疼得腰背发僵，眼泪一下子涌了出来。",
-                "com_sex_P_missionary_Begin_FE_2": "\"呜……原来第一次……会这么胀痛……\" 初次被撑开的地方火辣辣的，$self$抓紧了身下的支点。",
+                "com_sex_P_missionary_Begin_FE_2": "\"呜……原来第一次……会这么胀痛……\" 初次被撑开的地方火辣辣的，$self$用力抓紧了$target$的手臂。",
                 "com_sex_P_missionary_Begin_FE_3": "\"这是我的第一次……你会温柔一点的，对吧……\" $self$疼得轻嘶一声，眼角泛起泪光。",
                 "com_sex_P_missionary_Begin_FE_4": "\"疼……好疼……你慢一点，我可以忍住……\" $self$咬着下唇，搭在$target$背上的手微微发抖。",
                 "com_sex_P_missionary_Begin_FE_5": "\"不……不要……我还是第一次……！\" $self$疼得失声痛呼，双手拼命推拒着身上的$target$。",
@@ -1482,8 +1487,8 @@
                 "com_sex_P_missionary_FE_Partner_1": "\"放轻松……把腿打开一点，我来引导你。\" 察觉到身下$target$的生涩，$self$放轻了抽送的动作。",
                 "com_sex_P_missionary_Refuse_Receiver_1": "$self$用力推开了$target$，神色戒备。\n\"别碰我！我没同意做这种事。\"",
                 "com_sex_P_missionary_Refuse_Receiver_2": "$self$往后退开一步，冷冷地拒绝了$target$。\n\"现在不行，请离我远点。\"",
-                "com_sex_P_missionary_Refuse_Receiver_3": "$self$用力推开了$target$，神色戒备。\n\"别碰我！我没同意做这种事。\"",
-                "com_sex_P_missionary_Refuse_Receiver_4": "$self$往后退开一步，冷冷地拒绝了$target$。\n\"现在不行，请离我远点。\"",
+                "com_sex_P_missionary_Refuse_Receiver_3": "$self$用力推开了$target$，神色戒备：\"别碰我！我没同意做这种事。\"",
+                "com_sex_P_missionary_Refuse_Receiver_4": "$self$往后退开一步，冷冷地拒绝了$target$：\"现在不行，请离我远点。\"",
                 "com_sex_P_missionary_Climax_6": "灭顶的酥麻冲散了抗拒的力气，$self$瘫软在身下急促喘息，羞愤得浑身发颤：\"呜……好丢人……快放开我……！\"",
                 "com_sex_P_missionary_Climax_7": "$self$俯身压紧身下的$target$，在紧致内壁的包裹下剧烈搏动着将滚烫的精液尽数灌入：\"哈啊……里面吸得太紧了……全都接住！\"",
                 "com_sex_P_missionary_Climax_8": "$self$把$target$的双腿压在胸前，埋在最深处喘着粗气释放到底：\"嗯……！一滴都没忍住，全灌进去了……\"",
@@ -1500,7 +1505,7 @@
                 "com_sex_P_missionary_Begin_FE_Partner_3": "紧致湿热的内壁夹杂着破瓜的颤抖，$self$俯身摸了摸$target$泛红的眼角：\"先深呼吸放松，我等你不疼了再动。\"",
                 "com_sex_P_missionary_FE_Sleep_2": "$self$在沉睡中随着上方的抽插无意识地轻哼，破瓜后的小穴在梦里本能地收紧。",
                 "com_sex_P_missionary_FE_Sleep_3": "熟睡的$self$仰躺着呼吸微促，对体内初次被反复顶弄的痛楚毫无知觉。",
-                "com_sex_P_missionary_Begin_FE_Sleep_3": "初次破瓜的血丝顺着结合处渗出，$self$在沉睡中皱起眉头，喉间溢出一声细微的闷哼。",
+                "com_sex_P_missionary_Begin_FE_Sleep_3": "初次破瓜的血丝顺着结合处渗出，$self$在沉睡中偏过头，喉间溢出一声细微的闷哼。",
                 "com_sex_P_missionary_Begin_FE_9": "正面相对的羞耻混着破瓜的痛楚，$self$红着脸偏过头去：\"等、等等……别一边盯着我看一边往里顶啊……\"",
                 "com_sex_P_missionary_FE_Timestop_2": "停滞的时间里，$self$静止的眼眸毫无焦距，任由小穴在毫无知觉的状态下被反复进出。",
                 "com_sex_P_missionary_FE_Timestop_3": "$self$维持着仰卧的固定姿态，对正在体内发生的初体验一无所知。",
@@ -1508,14 +1513,14 @@
                 "com_sex_P_missionary_FE_8": "\"别突然用力顶啊……里面还在痛呢……\" $self$慌乱地抵着$target$的胸口，双腿直发软。",
                 "com_sex_P_missionary_43": "面对面交合的热气扑在脸上，$self$眼神迷离地望着$target$，随着每一次深顶发出满足的轻吟：\"唔嗯……整个人都要被你填满了……\"",
                 "com_sex_P_missionary_44": "$self$按住$target$伸过来的手，并拢了双腿：\"现在实在没那个心情，我们就安静抱一会儿吧。\"",
-                "com_sex_P_missionary_45": "错位的摩擦让下身有些发酸，$self$微蹙着眉叹了口气：\"唔……今天好像有点进不了状态，歇会儿再试吧。\"",
+                "com_sex_P_missionary_45": "错位的摩擦让下身有些发酸，$self$偏过头叹了口气：\"唔……今天好像有点进不了状态，歇会儿再试吧。\"",
                 "com_sex_P_missionary_46": "刚醒的身子在顶弄下泛起酥麻，$self$咬着唇没有推开$target$：\"唔……至少等我醒过来再进来啊……\"",
                 "com_sex_P_missionary_FE_Player_2": "$self$双手抱住$target$的后背，努力放松紧绷的双腿：\"嗯……能感觉到你在里面慢慢动……\"",
                 "com_sex_P_missionary_FE_Player_3": "\"因为是第一次，我还不太会配合……\" $self$羞赧地蹭了蹭$target$的颈侧，呼吸渐渐变得湿热。",
                 "com_sex_P_missionary_47": "$self$伸手挡在身前，认真地摇了摇头：\"别闹了，这种事不能勉强。\"",
                 "com_sex_P_missionary_48": "刚睡醒的虚弱让$self$无力推开身上的人，只能偏过头小声抽泣：\"呜……快点结束吧……\"",
                 "com_sex_P_missionary_49": "$self$打着哈欠推拒着$target$压过来的肩膀：\"大清早的折腾什么，等我睡醒再说。\"",
-                "com_sex_P_missionary_FE_9": "$self$随着温和的抽送慢慢舒展眉头，脸颊泛起红晕：\"唔……好像没有刚才那么刺痛了……\"",
+                "com_sex_P_missionary_FE_9": "$self$随着温和的抽送慢慢放松下来，脸颊泛起红晕：\"唔……好像没有刚才那么刺痛了……\"",
                 "com_sex_P_missionary_Woken_1": "身上的重量与体内的抽插感把$self$从沉睡中弄醒，她睁开眼就对上近在咫尺的$target$，惊喘出声：\"唔……？！你趁我睡着压上来做什么……\"",
                 "com_sex_P_missionary_Woken_2": "$self$迷迷糊糊地醒过来，发觉双腿正被分开承受着正面的顶弄，脸颊顿时红透：\"嗯……什么时候放进来的……\"",
                 "com_sex_P_missionary_Woken_3": "刚恢复意识就迎上一次深沉的撞击，$self$下意识扶住$target$的肩膀，声音还带着刚醒的软糯：\"哈啊……至少等我醒过来再动啊……\"",
@@ -1528,29 +1533,29 @@
                 "com_sex_P_missionary_Fainted_1": "昏迷的$self$仰面躺着一动不动，软绵绵的躯体随着上方$target$的抽插被动地前后摇晃。",
                 "com_sex_P_missionary_Fainted_2": "$self$依然人事不省，交合处溢出的湿液顺着腿根滑落，沉寂的面容没有半点知觉。",
                 "com_sex_P_missionary_Fainted_3": "失去意识的$self$对外界的顶撞毫无反应，只有腰臀在一次次压下的冲击中轻微晃动。",
-                "com_sex_P_missionary_Begin_Fainted_1": "彻底失去意识的$self$仰面躺着，双腿毫无阻力地被分开，任由$target$从上方将柱身捅入。",
+                "com_sex_P_missionary_Begin_Fainted_1": "彻底失去意识的$self$仰面躺着，被撑开的小穴毫无阻力地吞入整根肉棒。",
                 "com_sex_P_missionary_Begin_Fainted_2": "$self$人事不省，瘫软的身体随着顶入的力道只被动地晃了晃，没有任何反应。",
                 "com_sex_P_missionary_Begin_Fainted_3": "昏迷中的$self$呼吸微弱，闭合的小穴被单方面从正面撑开填满，眼帘沉重地合着。",
                 "com_sex_P_missionary_Begin_Restrained_1": "手脚被缚住无法并拢双腿，$self$只能仰躺着眼睁睁看$target$压上来顶入，溢出一声闷哼：\"唔……别趁我动不了压上来……\"",
                 "com_sex_P_missionary_Begin_Restrained_2": "$self$挣了一下腕间的束缚，下身已被正面撑开塞满，羞耻得偏过头去：\"哈啊……至少先把我的手解开啊……\"",
-                "com_sex_P_missionary_Begin_Restrained_3": "被固定住的仰卧姿势让身体完全敞开，$self$在整根没入的刺激下腰肢轻颤，呼吸一下子急促起来。",
+                "com_sex_P_missionary_Begin_Restrained_3": "被固定住的仰卧姿势让身体完全敞开，$self$被整根没入时腿根发软，小穴紧缩着溢出一声闷哼。",
                 "com_sex_P_missionary_Ongoing_Player_1": "仰躺着被压在身下抽插的$self$转头对上旁观的$target$的视线，羞得连忙用手臂遮住脸：\"唔……别在旁边盯着看啊……\"",
                 "com_sex_P_missionary_Ongoing_Player_2": "双腿大张着被顶弄的画面毫无遮掩，$self$眼角泛红地瞥了旁观的$target$一眼，声音被撞得发颤：\"哈啊……你、你在那边看够了没有……\"",
                 "com_sex_P_missionary_Ongoing_Player_3": "察觉到$target$的目光落在自己起伏的身体与交合处，$self$难堪地偏过头去，耳根一直红到了脖颈。",
-                "com_sex_P_missionary_Begin_DoerFallback_1": "$self$与$target$面对面调整好姿势，开始了正面位的交合。",
-                "com_sex_P_missionary_Begin_DoerFallback_2": "$self$贴近$target$的胸膛，缓缓进入了正面位的状态。",
+                "com_sex_P_missionary_Begin_DoerFallback_1": "\"这么湿了，看着你的脸往里顶感觉真好。\" $self$双手撑在$target$肩侧，沉腰将肉棒一点点送进温热的小穴。",
+                "com_sex_P_missionary_Begin_DoerFallback_2": "$self$低头看着两人相连的地方，喉间溢出一声低笑：\"放松点，别夹得那么紧，让我全部进去。\"",
                 "com_sex_P_missionary_Begin_Fallback_1": "$self$与$target$面对面调整好姿势，开始了正面位的交合。",
                 "com_sex_P_missionary_Begin_Fallback_2": "$self$贴近$target$的胸膛，缓缓进入了正面位的状态。",
                 "com_sex_P_missionary_Fallback_1": "$self$与$target$面对面贴合在一起，呼吸交缠着逐渐加重。",
                 "com_sex_P_missionary_Fallback_2": "$self$顺应着正面位的律动微微仰头，身体随节奏起伏。",
-                "com_sex_P_missionary_Refuse_Fallback_1": "$self$推开凑近的$target$，摇头拒绝了正面位的请求。",
+                "com_sex_P_missionary_Refuse_Fallback_1": "$self$推开凑近的$target$，板着脸拒绝了正面位的请求。",
                 "com_sex_P_missionary_Refuse_Fallback_2": "$self$拉紧衣襟往后退去，神色淡漠地回绝了对方。",
                 "com_sex_P_missionary_JustWoken_1": "$self$刚从睡梦中醒来，迷迷糊糊地察觉到$target$正贴在身侧。",
                 "com_sex_P_missionary_JustWoken_2": "$self$揉了揉惺忪的睡眼，还没完全清醒便感受到了体内的抽插。",
                 "com_sex_P_missionary_Begin_FE_Player_4": "$self$仰面看着压近的$target$，心跳飞快，双手无措地抵在对方胸前：“……第一次的话，稍微温柔一点好不好……”",
                 "com_sex_P_missionary_Climax_timestop_1": "$self$被定格在凝固的时间里，身体在毫无知觉的状态下迎来了剧烈的痉挛与高潮，眼神却依旧空洞静止。",
                 "com_sex_P_missionary_Climax_timestop_2": "时间静止之中，$self$的表情没有丝毫波动，唯有失控颤抖的躯体诚实地承受着攀上顶峰的快感。",
-                "com_sex_P_missionary_Climax_sleeping_1": "沉睡中的$self$猛地绷紧了身子，在梦呓般的短促喘息里迎来了高潮，眉头微蹙却始终没有醒来。",
+                "com_sex_P_missionary_Climax_sleeping_1": "沉睡中的$self$腰背弓起，在梦呓般的短促喘息里迎来了高潮，脸颊泛红却始终没有醒来。",
                 "com_sex_P_missionary_Climax_sleeping_2": "$self$在睡梦中发出一声压抑的轻吟，身体无意识地剧烈颤抖着到达了顶峰，随后又软软地陷入沉睡。",
                 "com_sex_P_missionary_Climax_unconscious_1": "失去意识的$self$无法做出任何回应，身体却本能地弓起、剧烈痉挛着迎来了高潮。",
                 "com_sex_P_missionary_Climax_unconscious_2": "昏迷中的$self$双目紧闭，只有不受控制颤抖的躯体暴露出她刚刚攀上了顶峰。",
@@ -1578,18 +1583,33 @@
                 "com_sex_P_missionary_63": "每一次抽插都牵扯着破瓜的伤口，$self$咬紧牙关忍着痛哼，双腿止不住地打颤。",
                 "com_sex_P_missionary_64": "$self$在沉睡中随着上方的抽插无意识地轻哼，破瓜后的小穴在梦里本能地收紧。",
                 "com_sex_P_missionary_65": "熟睡的$self$仰躺着呼吸微促，对体内初次被反复顶弄的痛楚毫无知觉。",
-                "com_sex_P_missionary_66": "$self$随着温和的抽送慢慢舒展眉头，脸颊泛起红晕：“唔……好像没有刚才那么刺痛了……”",
-                "com_sex_P_missionary_Begin_DoerFallback_3": "$self$双手撑在$target$肩侧，沉腰抵开入口往里推进。",
+                "com_sex_P_missionary_66": "$self$随着温和的抽送慢慢放松下来，脸颊泛起红晕：“唔……好像没有刚才那么刺痛了……”",
+                "com_sex_P_missionary_Begin_DoerFallback_3": "湿软的穴肉刚一吞入龟头便本能地吸住不放，$self$扶稳$target$的腰，稳稳往前挺进深处。",
                 "com_sex_P_missionary_67": "$self$眼里含着泪水，绷着身子承受着上方的撞击：\"求你……轻一点……里面好疼……\"",
                 "com_sex_P_missionary_68": "刚睡醒的虚弱让$self$无力推开身上的人，只能偏过头小声抽泣：\"呜……快点结束吧……\"",
-                "com_sex_P_missionary_Climax_unconscious_3": "高潮的抽搐让$self$的四肢短暂地绷紧了一瞬，穴肉一缩一缩地绞紧柱身，她依然没有半分苏醒的迹象。",
+                "com_sex_P_missionary_Climax_unconscious_3": "高潮的抽搐让$self$的四肢短暂收紧，穴肉一缩一缩地绞紧柱身，她依然没有半分苏醒的迹象。",
                 "com_sex_P_missionary_69": "$self$红着眼眶仰望着身上的$target$，稍微顶深一点就忍不住轻颤：“呜……第一次就被你这样压着做，心都跳乱了……”",
                 "com_sex_P_missionary_70": "“别突然用力顶啊……里面还在痛呢……”$self$慌乱地抵着$target$的胸口，双腿直发软。",
-                "com_sex_P_missionary_Begin_FE_Player_5": "迎上$target$近在咫尺的视线，$self$耳根发烫，攥紧了身下的布料：“……我有点紧张，慢一点进来。”",
+                "com_sex_P_missionary_Begin_FE_Player_5": "迎上$target$近在咫尺的视线，$self$耳根发烫，手指用力攥紧了掌心：“……我有点紧张，慢一点进来。”",
                 "com_sex_P_missionary_Begin_FE_Player_6": "“唔……第一次就要这样面对面吗……”$self$偏过头不敢直视$target$，声音压得很低。",
-                "com_sex_P_missionary_Ongoing_3": "(unimplemented)",
-                "com_sex_P_missionary_Refuse_1": "(unimplemented)",
-                "com_sex_P_missionary_Refuse_2": "(unimplemented)"
+                "com_sex_P_missionary_Ongoing_3": "$self$撑在身下人上方稳稳挺腰抽送，偏过头对旁观的$target$挑了挑眉：\"看够了吗？要不要也过来试试里面的紧致程度？\"",
+                "com_sex_P_missionary_Refuse_1": "$self$停在原地没有动手，转头看向发号施令的$target$：\"这种事我可不听你的安排，要做你自己上。\"",
+                "com_sex_P_missionary_Refuse_2": "$self$被推开后停在原地，看着$target$退开的动作耸了耸肩：\"行吧，既然你不愿意，那就算了。\"",
+                "com_sex_P_missionary_71": "\"第一次……原来会进到这么深的地方……\" $self$咬着唇，抱在$target$肩头的手臂还在微微发抖。",
+                "com_sex_P_missionary_72": "双手被绑着没法推拒身上沉重的压迫，$self$被撞得胸口发闷，偏过头喘息：\"嘶……等一下，压得太重了，我喘不过气……\"",
+                "com_sex_P_missionary_73": "$self$痛苦地别过脸，干涩的内壁被磨得生疼，身体随着撞击被动晃动：\"……你别顶那么深……好痛。\"",
+                "com_sex_P_missionary_74": "$self$闭上眼不肯看压在身上的$target$，声音沙哑：\"……能不能轻点，里面磨得太难受了。\"",
+                "com_sex_P_missionary_Refuse_3": "$self$松开撑在$target$身侧的手往后退了半步，啧了一声：\"不肯就算了，我也没打算硬来。\"",
+                "com_sex_P_missionary_Refuse_4": "\"好吧，不勉强你。\" $self$收起原本压近的架势，顺手整理了一下自己的衣服。",
+                "com_sex_P_missionary_Ongoing_4": "交合处的水声在房间里接连响起，$self$抽插的动作半分没停，只是漫不经心地瞥了$target$一眼：\"在旁边干看着不觉得难受吗？\"",
+                "com_sex_P_missionary_Ongoing_5": "$self$压低身子顶进最深处，听着身下传来的喘息冲着一旁的$target$轻笑：\"别光站着看戏啊，这姿势从旁边看是不是很清楚？\"",
+                "com_sex_P_missionary_Refuse_5": "\"抱歉，我没兴趣按你的要求去摆弄别人。\" $self$直接摇了摇头，回绝了$target$的命令。",
+                "com_sex_P_missionary_Refuse_6": "$self$冷淡地扫了$target$一眼，干脆地拒绝道：\"别随便对我指手画脚，我不做这种事。\"",
+                "com_sex_P_missionary_75": "\"第一次……原来会进到这么深的地方……\" $self$咬着唇，抱在$target$肩头的手臂还在微微发抖。",
+                "com_sex_P_missionary_76": "睡梦中的$self$把脸往一侧偏了偏，初次被撑开的地方还在隐隐作痛。",
+                "com_sex_P_missionary_77": "睡梦中的$self$把脸往一侧偏了偏，初次被撑开的地方还在隐隐作痛。",
+                "com_sex_P_missionary_78": "$self$痛苦地别过脸，干涩的内壁被磨得生疼，身体随着撞击被动晃动：\"……你别顶那么深……好痛。\"",
+                "com_sex_P_missionary_79": "双手被绑着没法推拒身上沉重的压迫，$self$被撞得胸口发闷，偏过头喘息：\"嘶……等一下，压得太重了，我喘不过气……\""
             },
             "en-us": {
                 "com_sex_P_missionary_Climax_1": "$self$ thrusts his hips deep to the hilt with a low groan, coming inside.\n\nHot semen pumps deep in burst after burst; he grips the other's waist and won't pull out until he's drained, then stops with a ragged breath.",

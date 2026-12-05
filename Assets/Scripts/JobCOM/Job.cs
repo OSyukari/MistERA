@@ -567,7 +567,7 @@ public class Job : IDisposable, I_Disposable
             if (factionReqOk)
             {
                 bool haspackage = false;
-                if (allowChild && com.GenerateAP != null)
+                if (allowChild && (com.GenerateAP != null || (com is COM_EquippedToy eqToy && !eqToy.isEquippedFolder)))
                 {
                     foreach(var package in com.MakePackages(this, new List<int>(doers), new List<int>(receivers), masterRef))
                     {
@@ -613,14 +613,19 @@ public class Job : IDisposable, I_Disposable
     public bool AnyComPassesFactionOrInventoryCheck(List<COM> coms, ActionPackage parentAP)
     {
         if (coms == null) return false;
+        bool inSex = this is Job_Sex_Group || scr_System_CampaignManager.current?.displaySex == true;
         foreach (var com in coms)
         {
+            if (com.comTags.Contains("sexOnly") && !inSex) continue;
+            if (inSex && !com.AllowDuringSex && (com.comTags.Contains("interaction") || com.comTags.Contains("ingestItem"))) continue;
             bool factionReqOk = !com.hasFactionReq || com.requirements.requireFaction.Validate(FactionOwner, out var r);
             bool inventoryReqOk = com is COM_SexToy toyCOM
                 ? toyCOM.FindUnequippedToy(this, parentAP?.doer, parentAP?.receiver, parentAP?.Master) != null
                 : com is COM_LubeToy lubeCOM
                     ? lubeCOM.HasRequiredItems(this, parentAP?.doer, parentAP?.receiver, parentAP?.Master)
-                    : (com.requirements.requireInventory == null || parentAP == null || com.requirements.requireInventory.Validate(this, parentAP.doer, parentAP.receiver, parentAP.Master, out var rInv));
+                    : com is COM_UseBodyEquipment equipCOM && equipCOM.sexOnlyWhenBorrowed && !inSex
+                        ? equipCOM.IsOwnedByAnyWearer(parentAP?.doer, parentAP?.receiver)
+                        : (com.requirements.requireInventory == null || parentAP == null || com.requirements.requireInventory.Validate(this, parentAP.doer, parentAP.receiver, parentAP.Master, out var rInv));
             if (factionReqOk && inventoryReqOk) return true;
         }
         return false;

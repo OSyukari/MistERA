@@ -447,16 +447,18 @@ public static class TA_Changes
         var records = new List<JObject>();
         var byId = new Dictionary<string, JObject>();
         var errors = new List<string>();
+        var cache = FindingsCache.Load();
         foreach (var p in TA_Store.Units(store).Properties())
         {
             var unit = p.Name;
-            CollectFindings(Path.Combine(unitsDir, unit + ".json"), unit, records, byId, errors);
+            CollectFindings(cache, Path.Combine(unitsDir, unit + ".json"), unit, records, byId, errors);
             var pids = TA_Store.Personalities((JObject)p.Value);
             for (int i = 0; i < pids.Count; i++)
-                CollectFindings(Path.Combine(unitsDir, unit, TA_Store.Safe(pids[i]) + ".json"), unit, records, byId, errors);
+                CollectFindings(cache, Path.Combine(unitsDir, unit, TA_Store.Safe(pids[i]) + ".json"), unit, records, byId, errors);
         }
         // per-entry shadowing analysis over every personality's own entries (Plan_KojoTemplates.md T2): no unit
-        CollectFindings(TA_KojoIndex.FilePath, null, records, byId, errors);
+        CollectFindings(cache, TA_KojoIndex.FilePath, null, records, byId, errors);
+        cache.Save();
         for (int i = 0; i < records.Count; i++) records[i]["contentHash"] = ContentHash(records[i]);
         SaveBatch(FindingsBatch, "tool", records);
 
@@ -650,13 +652,81 @@ public static class TA_Changes
         return map;
     }
 
-    static void CollectFindings(string path, string unit, List<JObject> records, Dictionary<string, JObject> byId, List<string> errors)
+    /// <summary>
+    /// Store/findings_cache.json: each snapshot's (and the kojo index's) `findings`, keyed by the file's write time and
+    /// size, so SyncFindings re-reads only files written since. Outside changes/ (PurgeCompleted deletes unknown files there).
+    /// </summary>
+    class FindingsCache
     {
-        if (!File.Exists(path)) return;
-        JObject o;
-        try { o = ParseJson(File.ReadAllText(path)); }
-        catch (Exception e) { errors.Add($"{Path.GetFileName(path)}: {e.Message}"); return; }
-        if (!(o["findings"] is JArray findings)) return;
+        JObject files;
+        readonly HashSet<string> used = new HashSet<string>(StringComparer.Ordinal);
+        bool dirty;
+
+        static string FilePath { get { return Path.Combine(TA_Store.Root, "findings_cache.json"); } }
+
+        public static FindingsCache Load()
+        {
+            var c = new FindingsCache();
+            if (File.Exists(FilePath))
+            {
+                try { c.files = ParseJson(File.ReadAllText(FilePath))["files"] as JObject; }
+                catch (Exception) { }
+            }
+            if (c.files == null) { c.files = new JObject(); c.dirty = true; }
+            return c;
+        }
+
+        /// <summary>The file's findings (empty when it has none); null when it is absent or unreadable.</summary>
+        public JArray Get(string path, List<string> errors)
+        {
+            var info = new FileInfo(path);
+            if (!info.Exists) return null;
+            var key = path.Substring(TA_Store.Root.Length).TrimStart('\\', '/').Replace('\\', '/');
+            used.Add(key);
+            long stamp = info.LastWriteTimeUtc.Ticks, size = info.Length;
+            if (files[key] is JObject e && (long?)e["t"] == stamp && (long?)e["n"] == size && e["f"] is JArray cached) return cached;
+            JArray findings;
+            try { findings = ReadFindings(path) ?? new JArray(); }
+            catch (Exception ex) { errors.Add($"{Path.GetFileName(path)}: {ex.Message}"); files.Remove(key); dirty = true; return null; }
+            files[key] = new JObject { ["t"] = stamp, ["n"] = size, ["f"] = findings };
+            dirty = true;
+            return findings;
+        }
+
+        /// <summary>Drops files no longer read (removed units / layers) and writes the cache when anything changed.</summary>
+        public void Save()
+        {
+            var gone = new List<string>();
+            foreach (var p in files.Properties()) if (!used.Contains(p.Name)) gone.Add(p.Name);
+            for (int i = 0; i < gone.Count; i++) files.Remove(gone[i]);
+            if (!dirty && gone.Count == 0) return;
+            Directory.CreateDirectory(TA_Store.Root);
+            File.WriteAllText(FilePath, new JObject { ["version"] = 1, ["files"] = files }.ToString(Formatting.None), new UTF8Encoding(false));
+        }
+
+        /// <summary>The root object's `findings` array, streamed: every other property is skipped without building it.</summary>
+        static JArray ReadFindings(string path)
+        {
+            using (var sr = new StreamReader(path, Encoding.UTF8))
+            using (var reader = new JsonTextReader(sr) { DateParseHandling = DateParseHandling.None })
+            {
+                if (!reader.Read() || reader.TokenType != JsonToken.StartObject) throw new JsonException("not a JSON object");
+                while (reader.Read() && reader.TokenType == JsonToken.PropertyName)
+                {
+                    var name = (string)reader.Value;
+                    if (!reader.Read()) break;
+                    if (name == "findings") return reader.TokenType == JsonToken.StartArray ? JArray.Load(reader) : null;
+                    reader.Skip();
+                }
+            }
+            return null;
+        }
+    }
+
+    static void CollectFindings(FindingsCache cache, string path, string unit, List<JObject> records, Dictionary<string, JObject> byId, List<string> errors)
+    {
+        var findings = cache.Get(path, errors);
+        if (findings == null) return;
         for (int i = 0; i < findings.Count; i++)
         {
             if (!(findings[i] is JObject f)) continue;

@@ -16,37 +16,166 @@
                 "layer": "Outer",
                 "displayName": "com_undress_outer_baseName",
                 "timeScale": 1,
-                "comTags": ["wardrobe", "undress", "undress_outer", "allowedDuringSex"],
+                "comTags": [
+                    "wardrobe",
+                    "undress",
+                    "undress_outer",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
                         "displayName": "com_undress_outer_displayName",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries":[{"texts":["com_undress_outer_begin_self", "com_undress_outer_begin_self_1", "com_undress_outer_begin_self_2"]}], "keepLooking": false },
-                        "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_undress_outer_onComplete_self", "com_undress_outer_onComplete_self_1", "com_undress_outer_onComplete_self_2"]}] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_undress_outer_begin_self",
+                                        "com_undress_outer_begin_self_1",
+                                        "com_undress_outer_begin_self_2"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_undress_outer_onComplete_self",
+                                        "com_undress_outer_onComplete_self_1",
+                                        "com_undress_outer_onComplete_self_2"
+                                    ]
+                                }
+                            ]
+                        }
                     },
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_undress_outer_displayName"
                     }
                 ],
                 "AcceptanceCheck": {
                     "baseAcceptanceValue": 18,
-                    "permissionBonus": [ { "permissions": ["Follow", "Intimacy_Low"], "bonus": 8, "minRate": 65 } ]
+                    "permissionBonus": [
+                        {
+                            "permissions": [
+                                "Follow",
+                                "Intimacy_Low"
+                            ],
+                            "bonus": 8,
+                            "minRate": 65
+                        }
+                    ]
                 },
-                "DifficultyCheck": { "baseD20Check": 0 },
-                "description_begin": { "Entries":[
-                    {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_undress_outer_begin_3", "com_undress_outer_begin_4", "com_undress_outer_begin_5"]},
-                    {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_undress_outer_begin_6", "com_undress_outer_begin_7", "com_undress_outer_begin_8"]},
-                    {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_undress_outer_begin_9", "com_undress_outer_begin_10", "com_undress_outer_begin_11"]},
-                    {"texts":["com_undress_outer_begin", "com_undress_outer_begin_1", "com_undress_outer_begin_2"]}], "keepLooking": false },
-                "description_remove": { "Entries":[{"conditions":[], "texts":["com_undress_outer_remove_1", "com_undress_outer_remove_2", "com_undress_outer_remove_3"]}] },
-                "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_undress_outer_onComplete", "com_undress_outer_onComplete_1", "com_undress_outer_onComplete_2"]}] }
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_outer_begin_3",
+                                "com_undress_outer_begin_4",
+                                "com_undress_outer_begin_5"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_outer_begin_6",
+                                "com_undress_outer_begin_7",
+                                "com_undress_outer_begin_8"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_outer_begin_9",
+                                "com_undress_outer_begin_10",
+                                "com_undress_outer_begin_11"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_undress_outer_begin",
+                                "com_undress_outer_begin_1",
+                                "com_undress_outer_begin_2"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "conditions": [],
+                            "texts": [
+                                "com_undress_outer_remove_1",
+                                "com_undress_outer_remove_2",
+                                "com_undress_outer_remove_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_undress_outer_onComplete",
+                                "com_undress_outer_onComplete_1",
+                                "com_undress_outer_onComplete_2"
+                            ]
+                        }
+                    ]
+                }
             },
             {
                 "$type": "COM_Wardrobe, Assembly-CSharp",
@@ -57,37 +186,165 @@
                 "layer": "Inner",
                 "displayName": "com_undress_inner_baseName",
                 "timeScale": 1,
-                "comTags": ["wardrobe", "undress", "undress_inner", "allowedDuringSex"],
+                "comTags": [
+                    "wardrobe",
+                    "undress",
+                    "undress_inner",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
                         "displayName": "com_undress_inner_displayName",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries":[{"texts":["com_undress_inner_begin_self", "com_undress_inner_begin_self_1", "com_undress_inner_begin_self_2"]}], "keepLooking": false },
-                        "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_undress_inner_onComplete_self", "com_undress_inner_onComplete_self_1", "com_undress_inner_onComplete_self_2"]}] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_undress_inner_begin_self",
+                                        "com_undress_inner_begin_self_1",
+                                        "com_undress_inner_begin_self_2"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_undress_inner_onComplete_self",
+                                        "com_undress_inner_onComplete_self_1",
+                                        "com_undress_inner_onComplete_self_2"
+                                    ]
+                                }
+                            ]
+                        }
                     },
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_undress_inner_displayName"
                     }
                 ],
                 "AcceptanceCheck": {
                     "baseAcceptanceValue": 22,
-                    "permissionBonus": [ { "permissions": ["Intimacy_Medium"], "bonus": 10, "minRate": 65 } ]
+                    "permissionBonus": [
+                        {
+                            "permissions": [
+                                "Intimacy_Medium"
+                            ],
+                            "bonus": 10,
+                            "minRate": 65
+                        }
+                    ]
                 },
-                "DifficultyCheck": { "baseD20Check": 0 },
-                "description_begin": { "Entries":[
-                    {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_undress_inner_begin_3", "com_undress_inner_begin_4", "com_undress_inner_begin_5"]},
-                    {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_undress_inner_begin_6", "com_undress_inner_begin_7", "com_undress_inner_begin_8"]},
-                    {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_undress_inner_begin_9", "com_undress_inner_begin_10", "com_undress_inner_begin_11"]},
-                    {"texts":["com_undress_inner_begin", "com_undress_inner_begin_1", "com_undress_inner_begin_2"]}], "keepLooking": false },
-                "description_remove": { "Entries":[{"conditions":[], "texts":["com_undress_inner_remove_1", "com_undress_inner_remove_2", "com_undress_inner_remove_3"]}] },
-                "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_undress_inner_onComplete", "com_undress_inner_onComplete_1", "com_undress_inner_onComplete_2"]}] }
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_inner_begin_3",
+                                "com_undress_inner_begin_4",
+                                "com_undress_inner_begin_5"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_inner_begin_6",
+                                "com_undress_inner_begin_7",
+                                "com_undress_inner_begin_8"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_inner_begin_9",
+                                "com_undress_inner_begin_10",
+                                "com_undress_inner_begin_11"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_undress_inner_begin",
+                                "com_undress_inner_begin_1",
+                                "com_undress_inner_begin_2"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "conditions": [],
+                            "texts": [
+                                "com_undress_inner_remove_1",
+                                "com_undress_inner_remove_2",
+                                "com_undress_inner_remove_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_undress_inner_onComplete",
+                                "com_undress_inner_onComplete_1",
+                                "com_undress_inner_onComplete_2"
+                            ]
+                        }
+                    ]
+                }
             },
             {
                 "$type": "COM_Wardrobe, Assembly-CSharp",
@@ -98,37 +355,165 @@
                 "layer": "Skin",
                 "displayName": "com_undress_skin_baseName",
                 "timeScale": 1,
-                "comTags": ["wardrobe", "undress", "undress_skin", "allowedDuringSex"],
+                "comTags": [
+                    "wardrobe",
+                    "undress",
+                    "undress_skin",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
                         "displayName": "com_undress_skin_displayName",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries":[{"texts":["com_undress_skin_begin_self", "com_undress_skin_begin_self_1", "com_undress_skin_begin_self_2"]}], "keepLooking": false },
-                        "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_undress_skin_onComplete_self", "com_undress_skin_onComplete_self_1", "com_undress_skin_onComplete_self_2"]}] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_undress_skin_begin_self",
+                                        "com_undress_skin_begin_self_1",
+                                        "com_undress_skin_begin_self_2"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_undress_skin_onComplete_self",
+                                        "com_undress_skin_onComplete_self_1",
+                                        "com_undress_skin_onComplete_self_2"
+                                    ]
+                                }
+                            ]
+                        }
                     },
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_undress_skin_displayName"
                     }
                 ],
                 "AcceptanceCheck": {
                     "baseAcceptanceValue": 26,
-                    "permissionBonus": [ { "permissions": ["Intimacy_High"], "bonus": 12, "minRate": 65 } ]
+                    "permissionBonus": [
+                        {
+                            "permissions": [
+                                "Intimacy_High"
+                            ],
+                            "bonus": 12,
+                            "minRate": 65
+                        }
+                    ]
                 },
-                "DifficultyCheck": { "baseD20Check": 0 },
-                "description_begin": { "Entries":[
-                    {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_undress_skin_begin_3", "com_undress_skin_begin_4", "com_undress_skin_begin_5"]},
-                    {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_undress_skin_begin_6", "com_undress_skin_begin_7", "com_undress_skin_begin_8"]},
-                    {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_undress_skin_begin_9", "com_undress_skin_begin_10", "com_undress_skin_begin_11"]},
-                    {"texts":["com_undress_skin_begin", "com_undress_skin_begin_1", "com_undress_skin_begin_2"]}], "keepLooking": false },
-                "description_remove": { "Entries":[{"conditions":[], "texts":["com_undress_skin_remove_1", "com_undress_skin_remove_2", "com_undress_skin_remove_3"]}] },
-                "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_undress_skin_onComplete", "com_undress_skin_onComplete_1", "com_undress_skin_onComplete_2"]}] }
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_skin_begin_3",
+                                "com_undress_skin_begin_4",
+                                "com_undress_skin_begin_5"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_skin_begin_6",
+                                "com_undress_skin_begin_7",
+                                "com_undress_skin_begin_8"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_skin_begin_9",
+                                "com_undress_skin_begin_10",
+                                "com_undress_skin_begin_11"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_undress_skin_begin",
+                                "com_undress_skin_begin_1",
+                                "com_undress_skin_begin_2"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "conditions": [],
+                            "texts": [
+                                "com_undress_skin_remove_1",
+                                "com_undress_skin_remove_2",
+                                "com_undress_skin_remove_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_undress_skin_onComplete",
+                                "com_undress_skin_onComplete_1",
+                                "com_undress_skin_onComplete_2"
+                            ]
+                        }
+                    ]
+                }
             },
             {
                 "$type": "COM_Wardrobe, Assembly-CSharp",
@@ -141,37 +526,166 @@
                 "layer": "Skin",
                 "displayName": "com_undress_all_displayName",
                 "timeScale": 1,
-                "comTags": ["wardrobe", "undress", "undress_all", "undress_skin", "allowedDuringSex"],
+                "comTags": [
+                    "wardrobe",
+                    "undress",
+                    "undress_all",
+                    "undress_skin",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
                         "displayName": "com_undress_all_displayName",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries":[{"texts":["com_undress_all_begin_self", "com_undress_all_begin_self_1", "com_undress_all_begin_self_2"]}], "keepLooking": false },
-                        "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_undress_all_onComplete_self", "com_undress_all_onComplete_self_1", "com_undress_all_onComplete_self_2"]}] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_undress_all_begin_self",
+                                        "com_undress_all_begin_self_1",
+                                        "com_undress_all_begin_self_2"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_undress_all_onComplete_self",
+                                        "com_undress_all_onComplete_self_1",
+                                        "com_undress_all_onComplete_self_2"
+                                    ]
+                                }
+                            ]
+                        }
                     },
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_undress_all_displayName"
                     }
                 ],
                 "AcceptanceCheck": {
                     "baseAcceptanceValue": 26,
-                    "permissionBonus": [ { "permissions": ["Intimacy_High"], "bonus": 12, "minRate": 65 } ]
+                    "permissionBonus": [
+                        {
+                            "permissions": [
+                                "Intimacy_High"
+                            ],
+                            "bonus": 12,
+                            "minRate": 65
+                        }
+                    ]
                 },
-                "DifficultyCheck": { "baseD20Check": 0 },
-                "description_begin": { "Entries":[
-                    {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_undress_all_begin_3", "com_undress_all_begin_4", "com_undress_all_begin_5"]},
-                    {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_undress_all_begin_6", "com_undress_all_begin_7", "com_undress_all_begin_8"]},
-                    {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_undress_all_begin_9", "com_undress_all_begin_10", "com_undress_all_begin_11"]},
-                    {"texts":["com_undress_all_begin", "com_undress_all_begin_1", "com_undress_all_begin_2"]}], "keepLooking": false },
-                "description_remove": { "Entries":[{"conditions":[], "texts":["com_undress_all_remove_1", "com_undress_all_remove_2", "com_undress_all_remove_3"]}] },
-                "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_undress_all_onComplete", "com_undress_all_onComplete_1", "com_undress_all_onComplete_2"]}] }
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_all_begin_3",
+                                "com_undress_all_begin_4",
+                                "com_undress_all_begin_5"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_all_begin_6",
+                                "com_undress_all_begin_7",
+                                "com_undress_all_begin_8"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_all_begin_9",
+                                "com_undress_all_begin_10",
+                                "com_undress_all_begin_11"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_undress_all_begin",
+                                "com_undress_all_begin_1",
+                                "com_undress_all_begin_2"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "conditions": [],
+                            "texts": [
+                                "com_undress_all_remove_1",
+                                "com_undress_all_remove_2",
+                                "com_undress_all_remove_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_undress_all_onComplete",
+                                "com_undress_all_onComplete_1",
+                                "com_undress_all_onComplete_2"
+                            ]
+                        }
+                    ]
+                }
             },
             {
                 "$type": "COM_Wardrobe, Assembly-CSharp",
@@ -182,34 +696,157 @@
                 "layer": "Outer",
                 "displayName": "com_redress_outer_baseName",
                 "timeScale": 1,
-                "comTags": ["wardrobe", "redress", "redress_outer", "allowedDuringSex"],
+                "comTags": [
+                    "wardrobe",
+                    "redress",
+                    "redress_outer",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
                         "displayName": "com_redress_outer_displayName",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries":[{"texts":["com_redress_outer_begin_4", "com_redress_outer_begin_5", "com_redress_outer_begin_6"]}], "keepLooking": false },
-                        "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_redress_onComplete_self", "com_redress_outer_onComplete_1", "com_redress_outer_onComplete_2"]}] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_redress_outer_begin_4",
+                                        "com_redress_outer_begin_5",
+                                        "com_redress_outer_begin_6"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_redress_onComplete_self",
+                                        "com_redress_outer_onComplete_1",
+                                        "com_redress_outer_onComplete_2"
+                                    ]
+                                }
+                            ]
+                        }
                     },
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_redress_outer_displayName"
                     }
                 ],
-                "AcceptanceCheck": { "baseAcceptanceValue": 0, "alwaysAccept": true },
-                "DifficultyCheck": { "baseD20Check": 0 },
-                "description_begin": { "Entries":[
-                    {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_redress_outer_begin_7", "com_redress_outer_begin_8", "com_redress_outer_begin_9"]},
-                    {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_redress_outer_begin_10", "com_redress_outer_begin_11", "com_redress_outer_begin_12"]},
-                    {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_redress_outer_begin_13", "com_redress_outer_begin_14", "com_redress_outer_begin_15"]},
-                    {"texts":["com_redress_outer_begin_1", "com_redress_outer_begin_2", "com_redress_outer_begin_3"]}], "keepLooking": false },
-                "description_remove": { "Entries":[{"conditions":[], "texts":["com_redress_outer_remove_1", "com_redress_outer_remove_2", "com_redress_outer_remove_3"]}] },
-                "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_redress_onComplete", "com_redress_outer_onComplete_3", "com_redress_outer_onComplete_4"]}] }
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 0,
+                    "alwaysAccept": true
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_outer_begin_7",
+                                "com_redress_outer_begin_8",
+                                "com_redress_outer_begin_9"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_outer_begin_10",
+                                "com_redress_outer_begin_11",
+                                "com_redress_outer_begin_12"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_outer_begin_13",
+                                "com_redress_outer_begin_14",
+                                "com_redress_outer_begin_15"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_redress_outer_begin_1",
+                                "com_redress_outer_begin_2",
+                                "com_redress_outer_begin_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "conditions": [],
+                            "texts": [
+                                "com_redress_outer_remove_1",
+                                "com_redress_outer_remove_2",
+                                "com_redress_outer_remove_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_redress_onComplete",
+                                "com_redress_outer_onComplete_3",
+                                "com_redress_outer_onComplete_4"
+                            ]
+                        }
+                    ]
+                }
             },
             {
                 "$type": "COM_Wardrobe, Assembly-CSharp",
@@ -220,34 +857,157 @@
                 "layer": "Inner",
                 "displayName": "com_redress_inner_baseName",
                 "timeScale": 1,
-                "comTags": ["wardrobe", "redress", "redress_inner", "allowedDuringSex"],
+                "comTags": [
+                    "wardrobe",
+                    "redress",
+                    "redress_inner",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
                         "displayName": "com_redress_inner_displayName",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries":[{"texts":["com_redress_inner_begin_1", "com_redress_inner_begin_2", "com_redress_inner_begin_3"]}], "keepLooking": false },
-                        "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_redress_onComplete_self", "com_redress_inner_onComplete_3", "com_redress_inner_onComplete_4"]}] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_redress_inner_begin_1",
+                                        "com_redress_inner_begin_2",
+                                        "com_redress_inner_begin_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_redress_onComplete_self",
+                                        "com_redress_inner_onComplete_3",
+                                        "com_redress_inner_onComplete_4"
+                                    ]
+                                }
+                            ]
+                        }
                     },
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_redress_inner_displayName"
                     }
                 ],
-                "AcceptanceCheck": { "baseAcceptanceValue": 0, "alwaysAccept": true },
-                "DifficultyCheck": { "baseD20Check": 0 },
-                "description_begin": { "Entries":[
-                    {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_redress_inner_begin_6", "com_redress_inner_begin_7", "com_redress_inner_begin_8"]},
-                    {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_redress_inner_begin_9", "com_redress_inner_begin_10", "com_redress_inner_begin_11"]},
-                    {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_redress_inner_begin_12", "com_redress_inner_begin_13", "com_redress_inner_begin_14"]},
-                    {"texts":["com_redress_begin", "com_redress_inner_begin_4", "com_redress_inner_begin_5"]}], "keepLooking": false },
-                "description_remove": { "Entries":[{"conditions":[], "texts":["com_redress_inner_remove_1", "com_redress_inner_remove_2", "com_redress_inner_remove_3"]}] },
-                "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_redress_onComplete", "com_redress_inner_onComplete_1", "com_redress_inner_onComplete_2"]}] }
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 0,
+                    "alwaysAccept": true
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_inner_begin_6",
+                                "com_redress_inner_begin_7",
+                                "com_redress_inner_begin_8"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_inner_begin_9",
+                                "com_redress_inner_begin_10",
+                                "com_redress_inner_begin_11"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_inner_begin_12",
+                                "com_redress_inner_begin_13",
+                                "com_redress_inner_begin_14"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_redress_begin",
+                                "com_redress_inner_begin_4",
+                                "com_redress_inner_begin_5"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "conditions": [],
+                            "texts": [
+                                "com_redress_inner_remove_1",
+                                "com_redress_inner_remove_2",
+                                "com_redress_inner_remove_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_redress_onComplete",
+                                "com_redress_inner_onComplete_1",
+                                "com_redress_inner_onComplete_2"
+                            ]
+                        }
+                    ]
+                }
             },
             {
                 "$type": "COM_Wardrobe, Assembly-CSharp",
@@ -258,34 +1018,157 @@
                 "layer": "Skin",
                 "displayName": "com_redress_skin_baseName",
                 "timeScale": 1,
-                "comTags": ["wardrobe", "redress", "redress_skin", "allowedDuringSex"],
+                "comTags": [
+                    "wardrobe",
+                    "redress",
+                    "redress_skin",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
                         "displayName": "com_redress_skin_displayName",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries":[{"texts":["com_redress_skin_begin_4", "com_redress_skin_begin_5", "com_redress_skin_begin_6"]}], "keepLooking": false },
-                        "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_redress_onComplete_self", "com_redress_skin_onComplete_1", "com_redress_skin_onComplete_2"]}] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_redress_skin_begin_4",
+                                        "com_redress_skin_begin_5",
+                                        "com_redress_skin_begin_6"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_redress_onComplete_self",
+                                        "com_redress_skin_onComplete_1",
+                                        "com_redress_skin_onComplete_2"
+                                    ]
+                                }
+                            ]
+                        }
                     },
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_redress_skin_displayName"
                     }
                 ],
-                "AcceptanceCheck": { "baseAcceptanceValue": 0, "alwaysAccept": true },
-                "DifficultyCheck": { "baseD20Check": 0 },
-                "description_begin": { "Entries":[
-                    {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_redress_skin_begin_7", "com_redress_skin_begin_8", "com_redress_skin_begin_9"]},
-                    {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_redress_skin_begin_10", "com_redress_skin_begin_11", "com_redress_skin_begin_12"]},
-                    {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_redress_skin_begin_13", "com_redress_skin_begin_14", "com_redress_skin_begin_15"]},
-                    {"texts":["com_redress_skin_begin_1", "com_redress_skin_begin_2", "com_redress_skin_begin_3"]}], "keepLooking": false },
-                "description_remove": { "Entries":[{"conditions":[], "texts":["com_redress_skin_remove_1", "com_redress_skin_remove_2", "com_redress_skin_remove_3"]}] },
-                "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_redress_onComplete", "com_redress_skin_onComplete_3", "com_redress_skin_onComplete_4"]}] }
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 0,
+                    "alwaysAccept": true
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_skin_begin_7",
+                                "com_redress_skin_begin_8",
+                                "com_redress_skin_begin_9"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_skin_begin_10",
+                                "com_redress_skin_begin_11",
+                                "com_redress_skin_begin_12"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_skin_begin_13",
+                                "com_redress_skin_begin_14",
+                                "com_redress_skin_begin_15"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_redress_skin_begin_1",
+                                "com_redress_skin_begin_2",
+                                "com_redress_skin_begin_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "conditions": [],
+                            "texts": [
+                                "com_redress_skin_remove_1",
+                                "com_redress_skin_remove_2",
+                                "com_redress_skin_remove_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_redress_onComplete",
+                                "com_redress_skin_onComplete_3",
+                                "com_redress_skin_onComplete_4"
+                            ]
+                        }
+                    ]
+                }
             },
             {
                 "$type": "COM_Wardrobe, Assembly-CSharp",
@@ -297,34 +1180,507 @@
                 "layer": "Outer",
                 "displayName": "com_redress_all_displayName",
                 "timeScale": 1,
-                "comTags": ["wardrobe", "redress", "redress_all", "allowedDuringSex"],
+                "comTags": [
+                    "wardrobe",
+                    "redress",
+                    "redress_all",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 },
                 "variants": [
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
                         "displayName": "com_redress_all_displayName",
                         "useBaseDescription": false,
-                        "description_begin": { "Entries":[{"texts":["com_redress_all_begin_self", "com_redress_all_begin_self_1", "com_redress_all_begin_self_2"]}], "keepLooking": false },
-                        "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_redress_all_onComplete_self", "com_redress_all_onComplete_self_1", "com_redress_all_onComplete_self_2"]}] }
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_redress_all_begin_self",
+                                        "com_redress_all_begin_self_1",
+                                        "com_redress_all_begin_self_2"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_redress_all_onComplete_self",
+                                        "com_redress_all_onComplete_self_1",
+                                        "com_redress_all_onComplete_self_2"
+                                    ]
+                                }
+                            ]
+                        }
                     },
                     {
-                        "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
                         "displayName": "com_redress_all_displayName"
                     }
                 ],
-                "AcceptanceCheck": { "baseAcceptanceValue": 0, "alwaysAccept": true },
-                "DifficultyCheck": { "baseD20Check": 0 },
-                "description_begin": { "Entries":[
-                    {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_redress_all_begin_3", "com_redress_all_begin_4", "com_redress_all_begin_5"]},
-                    {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_redress_all_begin_6", "com_redress_all_begin_7", "com_redress_all_begin_8"]},
-                    {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_redress_all_begin_9", "com_redress_all_begin_10", "com_redress_all_begin_11"]},
-                    {"texts":["com_redress_all_begin", "com_redress_all_begin_1", "com_redress_all_begin_2"]}], "keepLooking": false },
-                "description_remove": { "Entries":[{"conditions":[], "texts":["com_redress_all_remove_1", "com_redress_all_remove_2", "com_redress_all_remove_3"]}] },
-                "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_redress_all_onComplete", "com_redress_all_onComplete_1", "com_redress_all_onComplete_2"]}] }
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 0,
+                    "alwaysAccept": true
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_all_begin_3",
+                                "com_redress_all_begin_4",
+                                "com_redress_all_begin_5"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_all_begin_6",
+                                "com_redress_all_begin_7",
+                                "com_redress_all_begin_8"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_all_begin_9",
+                                "com_redress_all_begin_10",
+                                "com_redress_all_begin_11"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_redress_all_begin",
+                                "com_redress_all_begin_1",
+                                "com_redress_all_begin_2"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "conditions": [],
+                            "texts": [
+                                "com_redress_all_remove_1",
+                                "com_redress_all_remove_2",
+                                "com_redress_all_remove_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_redress_all_onComplete",
+                                "com_redress_all_onComplete_1",
+                                "com_redress_all_onComplete_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "$type": "COM_Wardrobe, Assembly-CSharp",
+                "ID": "com_undress_sextoy",
+                "ActionPackageClass": "ActionPackage_Wardrobe",
+                "hidden": true,
+                "isRedress": false,
+                "layer": "Skin",
+                "matchItemTags": [
+                    "adult_toy",
+                    "bottle_insertable"
+                ],
+                "displayName": "com_undress_sextoy_baseName",
+                "timeScale": 1,
+                "comTags": [
+                    "wardrobe",
+                    "undress",
+                    "undress_sextoy",
+                    "allowedDuringSex",
+                    "eventHandledComplete",
+                    "norepeat"
+                ],
+                "requirements": {
+                    "requirement": {
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
+                    }
+                },
+                "variants": [
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
+                        "displayName": "com_undress_sextoy_displayName",
+                        "useBaseDescription": false,
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_undress_sextoy_begin_self_1",
+                                        "com_undress_sextoy_begin_self_2",
+                                        "com_undress_sextoy_begin_self_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_undress_sextoy_onComplete_self_1",
+                                        "com_undress_sextoy_onComplete_self_2",
+                                        "com_undress_sextoy_onComplete_self_3"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
+                        "displayName": "com_undress_sextoy_displayName"
+                    }
+                ],
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 26,
+                    "permissionBonus": [
+                        {
+                            "permissions": [
+                                "Intimacy_High"
+                            ],
+                            "bonus": 12,
+                            "minRate": 65
+                        }
+                    ]
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_sextoy_begin_ts_1",
+                                "com_undress_sextoy_begin_ts_2",
+                                "com_undress_sextoy_begin_ts_3"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_sextoy_begin_uc_1",
+                                "com_undress_sextoy_begin_uc_2",
+                                "com_undress_sextoy_begin_uc_3"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_undress_sextoy_begin_ordered_1",
+                                "com_undress_sextoy_begin_ordered_2",
+                                "com_undress_sextoy_begin_ordered_3"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_undress_sextoy_begin_1",
+                                "com_undress_sextoy_begin_2",
+                                "com_undress_sextoy_begin_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "conditions": [],
+                            "texts": [
+                                "com_undress_sextoy_remove_1",
+                                "com_undress_sextoy_remove_2",
+                                "com_undress_sextoy_remove_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_undress_sextoy_onComplete_1",
+                                "com_undress_sextoy_onComplete_2",
+                                "com_undress_sextoy_onComplete_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "$type": "COM_Wardrobe, Assembly-CSharp",
+                "ID": "com_redress_sextoy",
+                "ActionPackageClass": "ActionPackage_Wardrobe",
+                "hidden": true,
+                "isRedress": true,
+                "layer": "Skin",
+                "matchItemTags": [
+                    "adult_toy",
+                    "bottle_insertable"
+                ],
+                "displayName": "com_redress_sextoy_baseName",
+                "timeScale": 1,
+                "comTags": [
+                    "wardrobe",
+                    "redress",
+                    "redress_sextoy",
+                    "allowedDuringSex",
+                    "eventHandledComplete",
+                    "norepeat"
+                ],
+                "requirements": {
+                    "requirement": {
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
+                    }
+                },
+                "variants": [
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 0,
+                                "treatDoerAsReceiver": true
+                            }
+                        },
+                        "displayName": "com_redress_sextoy_displayName",
+                        "useBaseDescription": false,
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_redress_sextoy_begin_self_1",
+                                        "com_redress_sextoy_begin_self_2",
+                                        "com_redress_sextoy_begin_self_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_redress_sextoy_onComplete_self_1",
+                                        "com_redress_sextoy_onComplete_self_2",
+                                        "com_redress_sextoy_onComplete_self_3"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "requirements": {
+                            "requirement": {
+                                "doerCount": 1,
+                                "receiverCount": 1
+                            }
+                        },
+                        "displayName": "com_redress_sextoy_displayName"
+                    }
+                ],
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 26,
+                    "permissionBonus": [
+                        {
+                            "permissions": [
+                                "Intimacy_High"
+                            ],
+                            "bonus": 12,
+                            "minRate": 65
+                        }
+                    ]
+                },
+                "DifficultyCheck": {
+                    "baseD20Check": 0
+                },
+                "description_begin": {
+                    "Entries": [
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isTimestopped",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_sextoy_begin_ts_1",
+                                "com_redress_sextoy_begin_ts_2",
+                                "com_redress_sextoy_begin_ts_3"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validateChara": {
+                                        "statID": "isUnconscious",
+                                        "operand": "eq",
+                                        "value": "true",
+                                        "target": "receiver"
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_sextoy_begin_uc_1",
+                                "com_redress_sextoy_begin_uc_2",
+                                "com_redress_sextoy_begin_uc_3"
+                            ]
+                        },
+                        {
+                            "conditions": [
+                                {
+                                    "validatePackage": {
+                                        "existsMaster_NonActor": true
+                                    }
+                                }
+                            ],
+                            "texts": [
+                                "com_redress_sextoy_begin_ordered_1",
+                                "com_redress_sextoy_begin_ordered_2",
+                                "com_redress_sextoy_begin_ordered_3"
+                            ]
+                        },
+                        {
+                            "texts": [
+                                "com_redress_sextoy_begin_1",
+                                "com_redress_sextoy_begin_2",
+                                "com_redress_sextoy_begin_3"
+                            ]
+                        }
+                    ],
+                    "keepLooking": false
+                },
+                "description_remove": {
+                    "Entries": [
+                        {
+                            "conditions": [],
+                            "texts": [
+                                "com_redress_sextoy_remove_1",
+                                "com_redress_sextoy_remove_2",
+                                "com_redress_sextoy_remove_3"
+                            ]
+                        }
+                    ]
+                },
+                "description_onComplete": {
+                    "Entries": [
+                        {
+                            "keepLooking": true,
+                            "texts": [
+                                "com_redress_sextoy_onComplete_1",
+                                "com_redress_sextoy_onComplete_2",
+                                "com_redress_sextoy_onComplete_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -353,7 +1709,6 @@
                 "com_redress_inner": "穿上衣物",
                 "com_redress_skin": "穿上内衣",
                 "com_redress_all": "穿上全部",
-
                 "com_undress_outer_begin": "$doer.firstname$伸手去解$receiver.firstname$的$item$",
                 "com_undress_outer_onComplete": "$doer.firstname$脱下了$receiver.firstname$的$item$",
                 "com_undress_outer_begin_self": "$doer.firstname$伸手解开$item$，从肩上往下脱",
@@ -378,7 +1733,6 @@
                 "com_redress_all_onComplete": "$doer.firstname$帮$receiver.firstname$把衣服一件件穿好了",
                 "com_redress_all_begin_self": "$doer.firstname$捡起衣服，一件件往身上套",
                 "com_redress_all_onComplete_self": "$doer.firstname$把衣服一件件穿好了",
-
                 "ui_wardrobe_tooltip_noItem": "找不到该衣物",
                 "ui_wardrobe_tooltip_alreadyWorn": "已经穿着",
                 "ui_wardrobe_tooltip_notWorn": "没有穿着",
@@ -550,7 +1904,61 @@
                 "com_redress_all_begin_11": "领了差事，$doer.firstname$低着头替$receiver.firstname$把衣服穿好",
                 "com_redress_all_remove_1": "$doer.firstname$停住了手上的动作",
                 "com_redress_all_remove_2": "衣服没有再穿下去，$doer.firstname$把手收了回来",
-                "com_redress_all_remove_3": "$doer.firstname$的手停在半途，没有继续"
+                "com_redress_all_remove_3": "$doer.firstname$的手停在半途，没有继续",
+                "com_undress_sextoy_displayName": "取出/取下$item$",
+                "com_undress_sextoy_baseName": "取出器具",
+                "com_undress_sextoy": "取出器具",
+                "com_redress_sextoy_displayName": "装上$item$",
+                "com_redress_sextoy_baseName": "装上器具",
+                "com_redress_sextoy": "装上器具",
+                "com_undress_sextoy_begin_self_1": "$doer.firstname$伸手握住身上的$item$，准备将其取出",
+                "com_undress_sextoy_begin_self_2": "$doer.firstname$手指抵住$item$的末端，缓缓往外拉",
+                "com_undress_sextoy_begin_self_3": "$doer.firstname$屏住呼吸，开始把$item$从身上取下",
+                "com_undress_sextoy_onComplete_self_1": "$doer.firstname$将$item$从身上取了出来",
+                "com_undress_sextoy_onComplete_self_2": "$item$缓缓离开了$doer.firstname$的身体",
+                "com_undress_sextoy_onComplete_self_3": "$doer.firstname$顺利取下了$item$",
+                "com_undress_sextoy_begin_1": "$doer.firstname$伸手握住$receiver.firstname$身上的$item$，准备将其取出",
+                "com_undress_sextoy_begin_2": "$doer.firstname$捏住$receiver.firstname$身上的$item$末端，缓缓向外抽出",
+                "com_undress_sextoy_begin_3": "$doer.firstname$凑近$receiver.firstname$，开始取下那件$item$",
+                "com_undress_sextoy_begin_ts_1": "趁时间静止，$doer.firstname$伸手握住$receiver.firstname$身上的$item$向外拉出",
+                "com_undress_sextoy_begin_ts_2": "在静止的时间里，$doer.firstname$将$item$从$receiver.firstname$身上缓缓抽出",
+                "com_undress_sextoy_begin_ts_3": "$doer.firstname$从动弹不得的$receiver.firstname$身上取下$item$",
+                "com_undress_sextoy_begin_uc_1": "$doer.firstname$动作轻柔地握住昏睡中的$receiver.firstname$身上的$item$，缓缓取出",
+                "com_undress_sextoy_begin_uc_2": "趁$receiver.firstname$失去意识，$doer.firstname$将$item$从对方身上抽了出来",
+                "com_undress_sextoy_begin_uc_3": "$doer.firstname$小心地将$item$从沉睡的$receiver.firstname$身上取下",
+                "com_undress_sextoy_begin_ordered_1": "$doer.firstname$依言伸手，准备将$item$从$receiver.firstname$身上取出",
+                "com_undress_sextoy_begin_ordered_2": "$doer.firstname$照着吩咐握住$receiver.firstname$身上的$item$缓缓拉出",
+                "com_undress_sextoy_begin_ordered_3": "$doer.firstname$应下命令，动手取下$receiver.firstname$身上的$item$",
+                "com_undress_sextoy_remove_1": "$doer.firstname$松开了握着$item$的手",
+                "com_undress_sextoy_remove_2": "$doer.firstname$停下了取出$item$的动作",
+                "com_undress_sextoy_remove_3": "$doer.firstname$缩回了手，没有把$item$取下来",
+                "com_undress_sextoy_onComplete_1": "$doer.firstname$将$item$从$receiver.firstname$身上取了出来",
+                "com_undress_sextoy_onComplete_2": "$item$从$receiver.firstname$身上被缓缓抽离",
+                "com_undress_sextoy_onComplete_3": "$doer.firstname$替$receiver.firstname$取下了$item$",
+                "com_redress_sextoy_begin_self_1": "$doer.firstname$拿起$item$，准备装回自己身上",
+                "com_redress_sextoy_begin_self_2": "$doer.firstname$捏着$item$对准位置，缓缓往身上放",
+                "com_redress_sextoy_begin_self_3": "$doer.firstname$深吸一口气，开始将$item$戴回身上",
+                "com_redress_sextoy_onComplete_self_1": "$doer.firstname$把$item$重新装好了",
+                "com_redress_sextoy_onComplete_self_2": "$item$重新固定在了$doer.firstname$身上",
+                "com_redress_sextoy_onComplete_self_3": "$doer.firstname$顺利将$item$装回原位",
+                "com_redress_sextoy_begin_1": "$doer.firstname$拿起$item$，准备装到$receiver.firstname$身上",
+                "com_redress_sextoy_begin_2": "$doer.firstname$拿着$item$凑近$receiver.firstname$，对准位置缓缓推进",
+                "com_redress_sextoy_begin_3": "$doer.firstname$托着$item$，动手替$receiver.firstname$装上",
+                "com_redress_sextoy_begin_ts_1": "趁时间静止，$doer.firstname$将$item$装到$receiver.firstname$身上",
+                "com_redress_sextoy_begin_ts_2": "在静止的时间里，$doer.firstname$把$item$送回$receiver.firstname$的身体",
+                "com_redress_sextoy_begin_ts_3": "$doer.firstname$替动弹不得的$receiver.firstname$装上了$item$",
+                "com_redress_sextoy_begin_uc_1": "$doer.firstname$趁$receiver.firstname$昏睡，悄悄将$item$装到对方身上",
+                "com_redress_sextoy_begin_uc_2": "$doer.firstname$把$item$缓缓放到失去意识的$receiver.firstname$身上",
+                "com_redress_sextoy_begin_uc_3": "$doer.firstname$动作轻缓地替沉睡中的$receiver.firstname$装上$item$",
+                "com_redress_sextoy_begin_ordered_1": "$doer.firstname$依言拿起$item$，准备替$receiver.firstname$装上",
+                "com_redress_sextoy_begin_ordered_2": "$doer.firstname$照着吩咐把$item$对准$receiver.firstname$的身体装上去",
+                "com_redress_sextoy_begin_ordered_3": "$doer.firstname$应下命令，动手将$item$装到$receiver.firstname$身上",
+                "com_redress_sextoy_remove_1": "$doer.firstname$放下了手中的$item$",
+                "com_redress_sextoy_remove_2": "$doer.firstname$停下了装上$item$的动作",
+                "com_redress_sextoy_remove_3": "$doer.firstname$收回了拿着$item$的手",
+                "com_redress_sextoy_onComplete_1": "$doer.firstname$把$item$装到了$receiver.firstname$身上",
+                "com_redress_sextoy_onComplete_2": "$item$重新固定在了$receiver.firstname$身上",
+                "com_redress_sextoy_onComplete_3": "$doer.firstname$替$receiver.firstname$装好了$item$"
             },
             "en-us": {
                 "com_undress_outer_displayName": "Take off $item$",
@@ -567,7 +1975,6 @@
                 "com_redress_inner_baseName": "Put on clothes",
                 "com_redress_skin_baseName": "Put on underwear",
                 "com_redress_all_displayName": "Put everything back on",
-
                 "com_undress_outer_begin": "$doer.firstname$ reaches for $receiver.firstname$'s $item$",
                 "com_undress_outer_onComplete": "$doer.firstname$ took off $receiver.firstname$'s $item$",
                 "com_undress_outer_begin_self": "$doer.firstname$ starts taking off the $item$",
@@ -592,14 +1999,67 @@
                 "com_redress_all_onComplete": "$doer.firstname$ finished getting $receiver.firstname$ properly dressed",
                 "com_redress_all_begin_self": "$doer.firstname$ starts getting dressed again",
                 "com_redress_all_onComplete_self": "$doer.firstname$ is properly dressed again",
-
                 "ui_wardrobe_tooltip_noItem": "Clothing not found",
                 "ui_wardrobe_tooltip_alreadyWorn": "Already worn",
                 "ui_wardrobe_tooltip_notWorn": "Not worn",
                 "ui_wardrobe_tooltip_nothingToRedress": "Nothing to put back on",
                 "ui_wardrobe_tooltip_nothingToUndress": "Nothing to take off",
                 "ui_wardrobe_tooltip_noRedressDuringSex": "Cannot be put back on during sex",
-                "ui_wardrobe_tooltip_noCommand": "Missing command"
+                "ui_wardrobe_tooltip_noCommand": "Missing command",
+                "com_undress_sextoy_displayName": "Remove $item$",
+                "com_undress_sextoy_baseName": "Remove Device",
+                "com_undress_sextoy": "Remove Device",
+                "com_redress_sextoy_displayName": "Equip $item$",
+                "com_redress_sextoy_baseName": "Equip Device",
+                "com_redress_sextoy": "Equip Device",
+                "com_undress_sextoy_begin_self_1": "$doer.firstname$ reaches for $item$, preparing to remove it",
+                "com_undress_sextoy_begin_self_2": "$doer.firstname$ grips the end of $item$ and slowly pulls it free",
+                "com_undress_sextoy_begin_self_3": "$doer.firstname$ takes a breath and begins removing $item$",
+                "com_undress_sextoy_onComplete_self_1": "$doer.firstname$ removes $item$",
+                "com_undress_sextoy_onComplete_self_2": "$item$ slides free from $doer.firstname$",
+                "com_undress_sextoy_onComplete_self_3": "$doer.firstname$ finishes taking off $item$",
+                "com_undress_sextoy_begin_1": "$doer.firstname$ reaches for $receiver.firstname$'s $item$, preparing to remove it",
+                "com_undress_sextoy_begin_2": "$doer.firstname$ grips $receiver.firstname$'s $item$ and slowly pulls it free",
+                "com_undress_sextoy_begin_3": "$doer.firstname$ moves closer to remove $item$ from $receiver.firstname$",
+                "com_undress_sextoy_begin_ts_1": "In stopped time, $doer.firstname$ grips $receiver.firstname$'s $item$ and pulls it out",
+                "com_undress_sextoy_begin_ts_2": "While time is frozen, $doer.firstname$ slowly removes $item$ from $receiver.firstname$",
+                "com_undress_sextoy_begin_ts_3": "$doer.firstname$ takes $item$ off the motionless $receiver.firstname$",
+                "com_undress_sextoy_begin_uc_1": "$doer.firstname$ carefully removes $item$ from the unconscious $receiver.firstname$",
+                "com_undress_sextoy_begin_uc_2": "While $receiver.firstname$ sleeps, $doer.firstname$ slowly pulls $item$ free",
+                "com_undress_sextoy_begin_uc_3": "$doer.firstname$ gently takes $item$ off the sleeping $receiver.firstname$",
+                "com_undress_sextoy_begin_ordered_1": "As ordered, $doer.firstname$ reaches to remove $item$ from $receiver.firstname$",
+                "com_undress_sextoy_begin_ordered_2": "$doer.firstname$ obeys, gripping $receiver.firstname$'s $item$ to pull it free",
+                "com_undress_sextoy_begin_ordered_3": "Following the order, $doer.firstname$ begins removing $receiver.firstname$'s $item$",
+                "com_undress_sextoy_remove_1": "$doer.firstname$ lets go of $item$",
+                "com_undress_sextoy_remove_2": "$doer.firstname$ stops trying to remove $item$",
+                "com_undress_sextoy_remove_3": "$doer.firstname$ pulls their hand back, leaving $item$ in place",
+                "com_undress_sextoy_onComplete_1": "$doer.firstname$ removes $item$ from $receiver.firstname$",
+                "com_undress_sextoy_onComplete_2": "$item$ slides free from $receiver.firstname$",
+                "com_undress_sextoy_onComplete_3": "$doer.firstname$ finishes removing $receiver.firstname$'s $item$",
+                "com_redress_sextoy_begin_self_1": "$doer.firstname$ picks up $item$, preparing to put it back on",
+                "com_redress_sextoy_begin_self_2": "$doer.firstname$ lines $item$ up and eases it back into place",
+                "com_redress_sextoy_begin_self_3": "$doer.firstname$ takes a breath and begins fitting $item$ back on",
+                "com_redress_sextoy_onComplete_self_1": "$doer.firstname$ finishes fitting $item$ back in place",
+                "com_redress_sextoy_onComplete_self_2": "$item$ is settled back onto $doer.firstname$",
+                "com_redress_sextoy_onComplete_self_3": "$doer.firstname$ puts $item$ back into place",
+                "com_redress_sextoy_begin_1": "$doer.firstname$ picks up $item$, preparing to fit it onto $receiver.firstname$",
+                "com_redress_sextoy_begin_2": "$doer.firstname$ brings $item$ to $receiver.firstname$ and eases it into place",
+                "com_redress_sextoy_begin_3": "$doer.firstname$ holds $item$ steady to fit it onto $receiver.firstname$",
+                "com_redress_sextoy_begin_ts_1": "In stopped time, $doer.firstname$ fits $item$ onto $receiver.firstname$",
+                "com_redress_sextoy_begin_ts_2": "While time is frozen, $doer.firstname$ puts $item$ back onto $receiver.firstname$",
+                "com_redress_sextoy_begin_ts_3": "$doer.firstname$ fits $item$ onto the motionless $receiver.firstname$",
+                "com_redress_sextoy_begin_uc_1": "While $receiver.firstname$ is unconscious, $doer.firstname$ quietly fits $item$ onto them",
+                "com_redress_sextoy_begin_uc_2": "$doer.firstname$ eases $item$ onto the sleeping $receiver.firstname$",
+                "com_redress_sextoy_begin_uc_3": "$doer.firstname$ gently puts $item$ back onto the unconscious $receiver.firstname$",
+                "com_redress_sextoy_begin_ordered_1": "As ordered, $doer.firstname$ picks up $item$ to fit it onto $receiver.firstname$",
+                "com_redress_sextoy_begin_ordered_2": "$doer.firstname$ obeys, guiding $item$ into place on $receiver.firstname$",
+                "com_redress_sextoy_begin_ordered_3": "Following the order, $doer.firstname$ fits $item$ onto $receiver.firstname$",
+                "com_redress_sextoy_remove_1": "$doer.firstname$ sets $item$ aside",
+                "com_redress_sextoy_remove_2": "$doer.firstname$ stops fitting $item$",
+                "com_redress_sextoy_remove_3": "$doer.firstname$ pulls back with $item$ still in hand",
+                "com_redress_sextoy_onComplete_1": "$doer.firstname$ fits $item$ onto $receiver.firstname$",
+                "com_redress_sextoy_onComplete_2": "$item$ is settled back into place on $receiver.firstname$",
+                "com_redress_sextoy_onComplete_3": "$doer.firstname$ finishes fitting $item$ onto $receiver.firstname$"
             }
         }
     }

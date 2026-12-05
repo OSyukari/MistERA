@@ -15,9 +15,37 @@ public partial class EvaluationPackage
         if (owner == null || targetCOM == null) return new List<BodyInternal_Instance>();
         var tags = doerSide ? targetCOM.GetDoerActTags() : targetCOM.GetReceiverActTags(IsStrongAct);
         var list = owner.Body.GetInternalsWithTags(tags);
-        if (COM_Sex.IsPenetrationCOM(targetCOM))
-            list.RemoveAll(x => x.canBePenetrated && x.IsOccupiedByEquipment);
+        if (AutoUndressUtility.OccupancyApplies(targetCOM, p))
+        {
+            var itemSex = p as ActionPackage_ItemSex;
+            // slot-based cavity conflict: an organ whose slot holds a dildo / plug is out, unless (sex scene) it can come out
+            list.RemoveAll(x => IsOccupiedForAct(x, itemSex) && !AutoUndressUtility.CanClearOccupancy(x, p));
+        }
         return list;
+    }
+
+    static bool IsOccupiedForAct(BodyInternal_Instance organ, ActionPackage_ItemSex itemSex)
+        => AutoUndressUtility.IsSlotOccupied(organ) && (itemSex == null || !itemSex.ExemptsOccupiedOrgan(organ));
+
+    /// <summary>
+    /// Sex auto-undress: that side's act organ whose slots hold occupying items the act takes out - the picked organ, or
+    /// before the pick the one PickActOrgan would use (unoccupied candidates first). Null when nothing needs taking out.
+    /// </summary>
+    internal BodyInternal_Instance AutoUndressOccupiedOrgan(bool doerSide)
+    {
+        if (!AutoUndressUtility.OccupancyApplies(targetCOM, p)) return null;
+        var itemSex = p as ActionPackage_ItemSex;
+        var current = doerSide ? doerInternal : receiverInternal;
+        if (current != null) return IsOccupiedForAct(current, itemSex) ? current : null;
+        if (itemSex != null && doerSide) return null;
+        var candidates = ActOrganCandidates(doerSide);
+        BodyInternal_Instance occupied = null;
+        foreach (var organ in candidates)
+        {
+            if (!IsOccupiedForAct(organ, itemSex)) return null;
+            if (occupied == null) occupied = organ;
+        }
+        return occupied;
     }
 
     //---- extra doer organs (COM.doerExtraActTags, eg. breast_oral_P: mouth + breast) ----
@@ -194,15 +222,40 @@ public partial class EvaluationPackage
     /// <summary>Picks that side's organ for the act (TryRespond, when none is chosen yet).</summary>
     BodyInternal_Instance PickActOrgan(bool doerSide)
     {
+        if (p is ActionPackage_ItemSex itemSex)
+        {
+            if (doerSide)
+            {
+                var item = itemSex.ResolveSourceItem();
+                var bodyComp = item?.Comp_BodyInternal;
+                if (bodyComp != null)
+                {
+                    sexToyItemRef = item.RefID;
+                    var organ = bodyComp.GetOrCreateInternal(item.RefID);
+                    if (organ != null)
+                    {
+                        organ.AttachToOwner(Doer, item.RefID);
+                        return organ;
+                    }
+                }
+                return null;
+            }
+            var pinned = itemSex.ResolveTargetOrgan();
+            if (pinned != null)
+                return pinned;
+        }
         if (targetCOM is COM_SexToy toyCOM && ((doerSide && toyCOM.toyActsAsDoer) || (!doerSide && !toyCOM.toyActsAsDoer)))
         {
-            var item = sexToyItemRef >= 0
-                ? scr_System_CampaignManager.current?.FindItemInstanceByID(sexToyItemRef)
+            // a fit event's preparation act uses the toy being fitted (ActionPackage.presetToyItemRef)
+            int pinnedToy = sexToyItemRef >= 0 ? sexToyItemRef : p != null ? p.presetToyItemRef : -1;
+            var item = pinnedToy >= 0
+                ? scr_System_CampaignManager.current?.FindItemInstanceByID(pinnedToy)
                 : toyCOM.FindUnequippedToy(job, p?.doer, p?.receiver, p?.Master);
             var bodyComp = item?.Comp_BodyInternal;
             if (bodyComp != null)
             {
                 sexToyItemRef = item.RefID;
+                if (job is Job_Sex_Group sexJob) sexJob.RegisterActiveSexToy(item, -1);
                 var organ = bodyComp.GetOrCreateInternal(item.RefID);
                 if (organ != null)
                 {
@@ -213,6 +266,13 @@ public partial class EvaluationPackage
             return null;
         }
         var candidates = ActOrganCandidates(doerSide);
+        // occupied organs are kept only for auto-undress: use a free one when there is one
+        if (AutoUndressUtility.OccupancyApplies(targetCOM, p))
+        {
+            var itemSexPick = p as ActionPackage_ItemSex;
+            var free = candidates.FindAll(x => !IsOccupiedForAct(x, itemSexPick));
+            if (free.Count > 0) candidates = free;
+        }
         if (p != null && p.devicePulseOrgan != null && candidates.Contains(p.devicePulseOrgan))
             return p.devicePulseOrgan;
         // an act allowed by an equipped item instead of its prerequisite act (nipple ring, a _noSex copy): use that organ

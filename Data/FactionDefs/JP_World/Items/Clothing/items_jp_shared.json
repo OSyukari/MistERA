@@ -355,6 +355,43 @@
         ]
       },
       {
+        "id": "clothing_jp_inner_gothic_coatdress",
+        "Tags": ["clothing_gothic_coatdress", "rarity_common"],
+        "promptTags": ["black coatdress", "embroidered trim", "blue corset", "white ruffles"],
+        "value": 8200,
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso"],
+              "equipLayer": "Inner",
+              "coverSlot": ["Lower"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "clothing_jp_skin_gothic_bodysuit",
+        "Tags": ["nsfw", "erotic", "clothing_erotic", "clothing_gothic_bodysuit", "rarity_common"],
+        "promptTags": ["purple bodysuit", "high-cut leotard", "black gloves", "thigh-high stockings", "split tails"],
+        "value": 6400,
+        "itemComps_Template": [
+          {
+            "compType": "ItemComponent_Equippable",
+            "comp_Equippable": {
+              "requireActorTags_any": ["humanrace", "humanoid", "android"],
+              "intendedFor": { "appearance": ["Female"] },
+              "equipSlot": ["Torso", "Lower"],
+              "equipLayer": "Skin",
+              "coverSlot": ["Hand", "Thigh", "Leg"],
+              "revealing": "Erotic"
+            }
+          }
+        ]
+      },
+      {
         "id": "clothing_jp_inner_longdress",
         "Tags": ["rarity_common"],
         "promptTags": ["long dress", "one-piece dress", "sleeveless dress"],
@@ -476,6 +513,10 @@
         "clothing_jp_skin_leotard_black": "Black Leotard",
         "clothing_jp_inner_maid_uniform": "Maid Uniform",
         "clothing_jp_inner_longdress": "Long One-Piece Dress",
+        "clothing_jp_inner_gothic_coatdress": "Gothic Coatdress",
+        "clothing_jp_inner_gothic_coatdress_tooltip": "A black coatdress with embroidered trim, white ruffles, and a blue corset.",
+        "clothing_jp_skin_gothic_bodysuit": "Gothic Bodysuit",
+        "clothing_jp_skin_gothic_bodysuit_tooltip": "A high-cut purple and black bodysuit with split tails, gloves, and thigh-high stockings.",
         "clothing_jp_skin_erotic_maid_apron": "Erotic Maid Apron",
         "clothing_jp_skin_erotic_maid_apron_tooltip": "A frilled maid apron and headdress worn on bare skin; covers the lower front, leaves the chest open. Can be worn over panties.",
         "clothing_jp_inner_open_shirt": "Front-Open Shirt",
@@ -510,6 +551,10 @@
         "clothing_jp_skin_leotard_black": "黑色连体衣",
         "clothing_jp_inner_maid_uniform": "女仆制服",
         "clothing_jp_inner_longdress": "连衣长裙",
+        "clothing_jp_inner_gothic_coatdress": "哥特式礼服",
+        "clothing_jp_inner_gothic_coatdress_tooltip": "带有刺绣滚边、白色荷叶边和蓝色束腰的黑色礼服。",
+        "clothing_jp_skin_gothic_bodysuit": "哥特式连体衣",
+        "clothing_jp_skin_gothic_bodysuit_tooltip": "黑紫配色的高叉连体衣，配有开叉衣尾、手套和过膝袜。",
         "clothing_jp_skin_erotic_maid_apron": "情趣女仆围裙",
         "clothing_jp_skin_erotic_maid_apron_tooltip": "直接穿在身上的荷叶边女仆围裙和头饰；遮住下身前侧，胸口敞开。可以叠穿在内裤外。",
         "clothing_jp_inner_open_shirt": "敞怀衬衫",

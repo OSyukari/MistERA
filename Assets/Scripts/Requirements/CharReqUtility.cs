@@ -107,12 +107,12 @@ public static class CharaReqUtility
             }
         }
 
-        if (q.minRevealingScore != -1)
+        // a device fit event's insertion act: the device is already in, under the clothes (ActionPackage.IgnoreCoverage)
+        if (q.minRevealingScore != -1 && (p == null || !p.IgnoreCoverage))
         {
-            // requireSlots: only those slots' coverage (gloves block a [Hand] act, sleeves don't)
-            var score = slotReq ? c.Body.GetMaxRevealingScoreBySlots(q.BodyTags, q.requireSlots, BodyEquipLayer.None)
-                                : c.Body.GetMaxRevealingScoreByTags(q.BodyTags, BodyEquipLayer.None);
-            if (score > q.minRevealingScore)
+            var score = CoverageScore(q, c);
+            // in a sex scene the act may take the covering pieces off itself (AutoUndressUtility, Plan_SexAutoUndress.md)
+            if (score > q.minRevealingScore && !AutoUndressUtility.TryClearCoverage(q, c, p, logging ? _tooltip : null))
             {
                 if (logging) _tooltip.Add(LocalizeDictionary.QueryThenParse("ui_ap_CharaReqUtility_missingRevealing")
                                 .Replace("$name$", c.FirstName)
@@ -369,6 +369,17 @@ public static class CharaReqUtility
             }
         }
         return true;
+    }
+
+    /// <summary>
+    /// The coverage minRevealingScore is compared against: requireSlots = only those slots' coverage (gloves block a [Hand]
+    /// act, sleeves don't), else the BodyTags' coverage. Honours BodyPart_Instance.SimulatedOff.
+    /// </summary>
+    internal static int CoverageScore(CharaReq q, Character_Trainable c)
+    {
+        bool slotReq = q.requireSlots != null && q.requireSlots.Count > 0;
+        return slotReq ? c.Body.GetMaxRevealingScoreBySlots(q.BodyTags, q.requireSlots, BodyEquipLayer.None)
+                       : c.Body.GetMaxRevealingScoreByTags(q.BodyTags, BodyEquipLayer.None);
     }
 
     public static bool Validate(CharaReq q, ref List<string> _tooltip, List<Character_Trainable> cs, out bool hardlock, I_IsJobGiver jobFaction = null, ActionPackage p = null)

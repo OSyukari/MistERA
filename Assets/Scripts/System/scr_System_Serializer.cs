@@ -514,6 +514,10 @@ public class scr_System_Serializer : MonoBehaviour
             scr_System_FontManager.Observer_FontProgress -= OnFontProgress;
         }
 
+        Observer_LoadProgress?.Invoke(0.85f, "Caching sprite images...");
+        yield return null;
+        yield return CacheImageSpriteSources();
+
 #if UNITY_EDITOR
         Observer_LoadProgress?.Invoke(0.95f, "Writing debug dumps...");
         yield return null;
@@ -552,11 +556,33 @@ public class scr_System_Serializer : MonoBehaviour
 #endif
     }
 
-    // Font phase occupies the [0.60, 0.95) slice of overall boot progress.
+    // Font phase occupies the [0.60, 0.85) slice of overall boot progress.
     private void OnFontProgress(string description, int index, int total)
     {
         float t = total > 0 ? (float)index / total : 1f;
-        Observer_LoadProgress?.Invoke(0.60f + t * 0.35f, description);
+        Observer_LoadProgress?.Invoke(0.60f + t * 0.25f, description);
+    }
+
+    // Sprite source cache phase occupies [0.85, 0.95): every ImageSprite source of every character template gets its .texcache
+    // now, so no portrait draw decodes a PNG. Current sidecars are only header-checked.
+    private IEnumerator CacheImageSpriteSources()
+    {
+        var images = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var bases = MasterList.Character_Bases.baseCharacters;
+        for (int i = 0; i < bases.Count; i++)
+        {
+            var portrait = bases[i]?.Portrait;
+            if (portrait == null) continue;
+            var list = portrait.portraitPriorityList;
+            if (list != null)
+            {
+                for (int h = 0; h < list.Count; h++)
+                    if (list[h] is PortraitManager.CharaPortrait_ImageSprite sprite) sprite.CollectSourceImages(images);
+            }
+            if (portrait.CharaBanner is PortraitManager.CharaPortrait_ImageSprite banner) banner.CollectSourceImages(images);
+        }
+        yield return AssetsLoader.BuildCompositeSourceCachesCoroutine(images, (done, total) =>
+            Observer_LoadProgress?.Invoke(0.85f + 0.10f * done / Mathf.Max(total, 1), $"Caching sprite images... {done}/{total}"));
     }
 
 

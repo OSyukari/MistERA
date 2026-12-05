@@ -1,0 +1,139 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_vibrator_a_self_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_bodyEquipment_fit_vibrator_a_self_Begin_self_1",
+                                "com_bodyEquipment_fit_vibrator_a_self_Begin_self_2",
+                                "com_bodyEquipment_fit_vibrator_a_self_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_bodyEquipment_fit_vibrator_a_self_Begin_fb_1",
+                                "com_bodyEquipment_fit_vibrator_a_self_Begin_fb_2",
+                                "com_bodyEquipment_fit_vibrator_a_self_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_vibrator_a_self",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_bodyEquipment_fit_vibrator_a_self_self_1",
+                                "com_bodyEquipment_fit_vibrator_a_self_self_2",
+                                "com_bodyEquipment_fit_vibrator_a_self_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_bodyEquipment_fit_vibrator_a_self_fb_1",
+                                "com_bodyEquipment_fit_vibrator_a_self_fb_2",
+                                "com_bodyEquipment_fit_vibrator_a_self_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_vibrator_a_self_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "com_bodyEquipment_fit_vibrator_a_self_Refuse_self_1",
+                                "com_bodyEquipment_fit_vibrator_a_self_Refuse_self_2",
+                                "com_bodyEquipment_fit_vibrator_a_self_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "com_bodyEquipment_fit_vibrator_a_self_Refuse_fb_1",
+                                "com_bodyEquipment_fit_vibrator_a_self_Refuse_fb_2",
+                                "com_bodyEquipment_fit_vibrator_a_self_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_bodyEquipment_fit_vibrator_a_self_Begin_self_1": "“唔……自己往后穴里塞还真有点羞耻……”",
+                "com_bodyEquipment_fit_vibrator_a_self_Begin_self_2": "$self$轻喘着一点点往里送：“嗯……好胀，慢慢来……”",
+                "com_bodyEquipment_fit_vibrator_a_self_Begin_self_3": "“呼……总算抵进去了，感觉好奇怪……”",
+                "com_bodyEquipment_fit_vibrator_a_self_Begin_fb_1": "“唔……自己往后穴里塞还真有点羞耻……”",
+                "com_bodyEquipment_fit_vibrator_a_self_Begin_fb_2": "$self$轻喘着一点点往里送：“嗯……好胀，慢慢来……”",
+                "com_bodyEquipment_fit_vibrator_a_self_Begin_fb_3": "“呼……总算抵进去了，感觉好奇怪……”",
+                "com_bodyEquipment_fit_vibrator_a_self_self_1": "“哈……完全进去了，里面胀鼓鼓的……”",
+                "com_bodyEquipment_fit_vibrator_a_self_self_2": "$self$夹了夹腿，耳根发烫：“稍微一动就磨到敏感处了……”",
+                "com_bodyEquipment_fit_vibrator_a_self_self_3": "“嗯……总算放稳了，真羞人啊。”",
+                "com_bodyEquipment_fit_vibrator_a_self_fb_1": "“哈……完全进去了，里面胀鼓鼓的……”",
+                "com_bodyEquipment_fit_vibrator_a_self_fb_2": "$self$夹了夹腿，耳根发烫：“稍微一动就磨到敏感处了……”",
+                "com_bodyEquipment_fit_vibrator_a_self_fb_3": "“嗯……总算放稳了，真羞人啊。”",
+                "com_bodyEquipment_fit_vibrator_a_self_Refuse_self_1": "“让我自己把这东西塞进后穴里？才不要呢。”",
+                "com_bodyEquipment_fit_vibrator_a_self_Refuse_self_2": "$self$脸一红把东西放下：“太羞耻了，我做不到。”",
+                "com_bodyEquipment_fit_vibrator_a_self_Refuse_self_3": "“不行，还是算了吧。”",
+                "com_bodyEquipment_fit_vibrator_a_self_Refuse_fb_1": "“让我自己把这东西塞进后穴里？才不要呢。”",
+                "com_bodyEquipment_fit_vibrator_a_self_Refuse_fb_2": "$self$脸一红把东西放下：“太羞耻了，我做不到。”",
+                "com_bodyEquipment_fit_vibrator_a_self_Refuse_fb_3": "“不行，还是算了吧。”"
+            }
+        }
+    }
+}

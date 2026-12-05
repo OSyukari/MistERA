@@ -571,7 +571,9 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     {
         if (_storedPortrait != "" && currentPortrait != _storedPortrait)
         {
-            if (isCurrentTargetBox || isCombatBox) scr_System_CentralControl.current.UnloadTextureCache(_storedPortrait);
+            // the character's icon may still show the same texture (ImageSprite composite without icon_crop): keep it
+            if ((isCurrentTargetBox || isCombatBox) && !(portrait != null && portrait.IsIconPath(_storedPortrait)))
+                scr_System_CentralControl.current.UnloadTextureCache(_storedPortrait);
         }
         _storedPortrait = "";
         currentlyRunning = null;

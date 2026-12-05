@@ -1184,8 +1184,8 @@
       {
         "ID": "clothing_skin_socks"
       },
-      { "ID": "clothing_jp_gu_floral_longdress" },
-      { "ID": "clothing_jp_gu_ballet_flats" }
+      { "ID": "clothing_jp_floral_longdress" },
+      { "ID": "clothing_jp_ballet_flats" }
     ],
     "_comment_defaultHairstyle": "Long straight black hair, neatly kept (character card + portrait).",
     "defaultHairstyle": {

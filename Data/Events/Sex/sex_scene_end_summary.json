@@ -3,7 +3,7 @@
     "_comment_targets": "Keep the injected targets unchanged: self is the actual departed character; partners is the actual interacted list and may be empty; participants is the historical roster. Do not scope by current room, generate targets, inject the player, or require partners to exist. Text names only self and assigns no body roles.",
     "_comment_inputs": "True-only AppendStrings keys: sex_summary_hadActs, sex_summary_hadPleasure, sex_summary_hadPain, sex_summary_hadClimax, sex_summary_forcedContext, sex_summary_wasForced, sex_summary_victimAtEntry, sex_summary_aggressorAtEntry, sex_summary_victimAtExit, sex_summary_aggressorAtExit, sex_summary_noActs, sex_summary_entryKnown. False flags are absent. Invariant numeric single-string keys: sex_summary_sceneRef, sex_summary_roomRef, sex_summary_participation, sex_summary_minutes, sex_summary_entryLust, sex_summary_acts (sex commands only; gentle in-scene touch commands are not acts), sex_summary_pleasure (pleasure gained, before pain's deduction), sex_summary_pleasureLostToPain (the part of it pain took away), sex_summary_pain, sex_summary_climaxes, sex_summary_painLevel (chara_status_pain_sex SeverityIndex at settlement - lingering pain; pain sensitivity already applied: 1 = 0-5 not displayed, 2 = 5-15, 3 = 15-30, 4+ = pain_fear), sex_summary_painPeak (the highest of that level during this participation, includes painLevel). wasForced / forcedContext / victim* / aggressor* come from the scene's own rapist roles only (Job_Sex.Rapist / isActorGettingRaped): a forced-tag command (eg. irrumatio com_sex_oral_P_Force), a strong act or a missing permission is not non-consensual. Lists: sex_summary_comIDs, sex_summary_comTags (command tags), sex_summary_categories (command categoryTags, eg. com_category_v). CompareAppendNumber takes exactly [key, op, value]; supported operators are eq, ne, gt, gte, lt, lte. Legacy active scenes have unknown entry/history, so do not infer nothing happened before observation began.",
     "_comment_duplicatePolicy": "Allow queued summaries to overlap in self and targets: another participation or scene may end before an earlier summary finishes. Each record's persisted settlement guard prevents duplicate publication; a global event cooldown must not discard a new participation's frozen summary.",
-    "_comment_kojoExtension": "Stable reaction labels: relieved, forcedAftermath, painful, satisfiedRough, satisfied, sore, contentNonpenetrative, unsatisfied, neutral; all converge on finish. These are provisional initial-presentation rules, not universal personality judgments or C# classifications. A future authored GetKojoEntry fetch branch or premade NPC override can be inserted before a reaction Line, with a fallback to that Line; no Kojo scaffolding is implemented now. Pleasure or climax does not imply consent or erase a forced aftermath. contentNonpenetrative is a stable presentation label, not an inference about which acts occurred.",
+    "_comment_kojoExtension": "Stable reaction labels: relieved, forcedAftermath, painful, satisfiedRough, satisfied, sore, contentNonpenetrative, unsatisfied, neutral. Each label prints its reaction Line, then its kojo_<label> branch fetches the personality kojo SexScene_EndSummary_Kojo_<label> (forcedAftermath: _forcedAftermathClimax when sex_summary_hadClimax) - self -> a random partner, or self -> self when partners is empty - and ends on the kojo Line, or on the silent end Line when nothing is fetched. The summary label is the kojo's context; this event replaces the old com_interaction_endOngoingSex commandResult kojo. Kojo entries: Data/Personality/<personality>/Events/nsfw_SexSceneEndSummary.json. Per personality / member type / activity redirects: an AcceptanceMod with Requirement_KojoFetch { kojoIDs: [\"SexScene_EndSummary_Kojo_<label>\"] } and Result_EvaluationPackage.overrideKojoEventID (SelfReq = the speaker, TargetReq = the partner fetched toward); command-scoped rules (Requirement_ActionPackage) never apply here. These are provisional initial-presentation rules, not universal personality judgments or C# classifications. Pleasure or climax does not imply consent or erase a forced aftermath. contentNonpenetrative is a stable presentation label, not an inference about which acts occurred.",
     "Events": {
         "list": [
             {
@@ -96,60 +96,159 @@
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "relieved",
                         "line": "SexScene_EndSummary_relieved",
-                        "nextEntryLabel": "finish"
+                        "nextEntryLabel": "kojo_relieved"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "kojo_relieved",
+                        "options": [
+                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_relieved", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
+                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_relieved", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "forcedAftermath",
                         "line": "SexScene_EndSummary_forcedAftermath",
-                        "nextEntryLabel": "finish"
+                        "nextEntryLabel": "kojo_forcedAftermath"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "kojo_forcedAftermath",
+                        "_comment": "Forced needs a partner, so no solo fetch. Climax picks the forcedAftermathClimax entry.",
+                        "options": [
+                            { "option": "_pairedClimax", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "ExistAppendStrings", "arguments": ["sex_summary_hadClimax"] }, { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_forcedAftermathClimax", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_forcedAftermath", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "painful",
                         "line": "SexScene_EndSummary_painful",
-                        "nextEntryLabel": "finish"
+                        "nextEntryLabel": "kojo_painful"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "kojo_painful",
+                        "options": [
+                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_painful", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
+                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_painful", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "satisfiedRough",
                         "line": "SexScene_EndSummary_satisfiedRough",
-                        "nextEntryLabel": "finish"
+                        "nextEntryLabel": "kojo_satisfiedRough"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "kojo_satisfiedRough",
+                        "options": [
+                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_satisfiedRough", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
+                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_satisfiedRough", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "satisfied",
                         "line": "SexScene_EndSummary_satisfied",
-                        "nextEntryLabel": "finish"
+                        "nextEntryLabel": "kojo_satisfied"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "kojo_satisfied",
+                        "options": [
+                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_satisfied", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
+                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_satisfied", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "sore",
                         "line": "SexScene_EndSummary_sore",
-                        "nextEntryLabel": "finish"
+                        "nextEntryLabel": "kojo_sore"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "kojo_sore",
+                        "options": [
+                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_sore", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
+                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_sore", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "contentNonpenetrative",
                         "line": "SexScene_EndSummary_contentNonpenetrative",
-                        "nextEntryLabel": "finish"
+                        "nextEntryLabel": "kojo_contentNonpenetrative"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "kojo_contentNonpenetrative",
+                        "options": [
+                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_contentNonpenetrative", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
+                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_contentNonpenetrative", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "unsatisfied",
                         "line": "SexScene_EndSummary_unsatisfied",
-                        "nextEntryLabel": "finish"
+                        "nextEntryLabel": "kojo_unsatisfied"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "kojo_unsatisfied",
+                        "options": [
+                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_unsatisfied", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
+                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_unsatisfied", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "neutral",
                         "line": "SexScene_EndSummary_neutral",
-                        "nextEntryLabel": "finish"
+                        "nextEntryLabel": "kojo_neutral"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "kojo_neutral",
+                        "options": [
+                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_neutral", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
+                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_neutral", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
+                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-                        "label": "finish",
-                        "line": "SexScene_EndSummary_finish",
+                        "label": "kojo",
+                        "line": "$summaryKojo$",
+                        "Results": [
+                            { "Type": "FlushMessageExpAll", "arguments": ["false"] }
+                        ],
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "end",
+                        "line": "",
                         "Results": [
                             { "Type": "FlushMessageExpAll", "arguments": ["false"] }
                         ],
@@ -170,8 +269,7 @@
                 "SexScene_EndSummary_sore": "$self.name$身上还留着些许不适，一时难以完全放松下来。",
                 "SexScene_EndSummary_contentNonpenetrative": "$self.name$留着一点舒适的余韵，这一刻还算平和。",
                 "SexScene_EndSummary_unsatisfied": "对$self.name$而言，先前的期待还悬着，身体的躁意也没有完全消退。",
-                "SexScene_EndSummary_neutral": "对$self.name$而言，这一段暂且告一段落。",
-                "SexScene_EndSummary_finish": "$self.name$这次的参与已结束。"
+                "SexScene_EndSummary_neutral": "对$self.name$而言，这一段暂且告一段落。"
             }
         }
     }

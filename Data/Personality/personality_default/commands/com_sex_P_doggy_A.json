@@ -593,7 +593,7 @@
                                             ],
                                             "_comment": "初体验 睡眠中 后背位A",
                                             "responses": [
-                                                "com_sex_P_doggy_A_FE_Sleep_1",
+                                                "com_sex_P_doggy_A_70",
                                                 "com_sex_P_doggy_A_59",
                                                 "com_sex_P_doggy_A_60"
                                             ]
@@ -615,7 +615,7 @@
                                             ],
                                             "_comment": "初体验 睡眠中 后背位A",
                                             "responses": [
-                                                "com_sex_P_doggy_A_FE_Sleep_1",
+                                                "com_sex_P_doggy_A_66",
                                                 "com_sex_P_doggy_A_FE_Sleep_2",
                                                 "com_sex_P_doggy_A_FE_Sleep_3"
                                             ]
@@ -784,7 +784,7 @@
                                                     "_comment": "玩家专用（无允许兜底）",
                                                     "responses": [
                                                         "com_sex_P_doggy_A_FE_4",
-                                                        "com_sex_P_doggy_A_FE_5",
+                                                        "com_sex_P_doggy_A_64",
                                                         "com_sex_P_doggy_A_45"
                                                     ]
                                                 },
@@ -840,7 +840,7 @@
                                             "_comment": "初体验 后背位A 未允许 敌意",
                                             "responses": [
                                                 "com_sex_P_doggy_A_FE_4",
-                                                "com_sex_P_doggy_A_FE_5",
+                                                "com_sex_P_doggy_A_68",
                                                 "com_sex_P_doggy_A_FE_6"
                                             ]
                                         },
@@ -897,7 +897,7 @@
                                                             "responses": [
                                                                 "com_sex_P_doggy_A_25",
                                                                 "com_sex_P_doggy_A_26",
-                                                                "com_sex_P_doggy_A_27"
+                                                                "com_sex_P_doggy_A_65"
                                                             ]
                                                         }
                                                     ],
@@ -996,7 +996,7 @@
                                         }
                                     ],
                                     "responses": [
-                                        "com_sex_P_doggy_A_39",
+                                        "com_sex_P_doggy_A_63",
                                         "com_sex_P_doggy_A_40",
                                         "com_sex_P_doggy_A_41"
                                     ]
@@ -1053,7 +1053,7 @@
                                                     "responses": [
                                                         "com_sex_P_doggy_A_25",
                                                         "com_sex_P_doggy_A_26",
-                                                        "com_sex_P_doggy_A_27"
+                                                        "com_sex_P_doggy_A_61"
                                                     ]
                                                 }
                                             ],
@@ -1116,7 +1116,7 @@
                                             "_comment": "玩家专用（无允许兜底）",
                                             "responses": [
                                                 "com_sex_P_doggy_A_FE_4",
-                                                "com_sex_P_doggy_A_FE_5",
+                                                "com_sex_P_doggy_A_69",
                                                 "com_sex_P_doggy_A_50"
                                             ]
                                         },
@@ -1172,7 +1172,7 @@
                                     "_comment": "初体验 后背位A 未允许 敌意",
                                     "responses": [
                                         "com_sex_P_doggy_A_FE_4",
-                                        "com_sex_P_doggy_A_FE_5",
+                                        "com_sex_P_doggy_A_62",
                                         "com_sex_P_doggy_A_53"
                                     ]
                                 },
@@ -1214,7 +1214,7 @@
                             ],
                             "_comment": "2.2.6 ($self$) 被后背位A 结果负面 未允许 口上文",
                             "responses": [
-                                "com_sex_P_doggy_A_39",
+                                "com_sex_P_doggy_A_67",
                                 "com_sex_P_doggy_A_40",
                                 "com_sex_P_doggy_A_41"
                             ]
@@ -1242,7 +1242,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_P_doggy_A_Refuse_1"
+                                "com_sex_P_doggy_A_Refuse_1",
+                                "com_sex_P_doggy_A_Refuse_3",
+                                "com_sex_P_doggy_A_Refuse_4"
                             ]
                         },
                         {
@@ -1359,8 +1361,7 @@
                                 "com_sex_P_doggy_A_20",
                                 "com_sex_P_doggy_A_21",
                                 "com_sex_P_doggy_A_Refuse_Fallback_1",
-                                "com_sex_P_doggy_A_Refuse_Fallback_2",
-                                "com_sex_P_doggy_A_Refuse_Fallback_3"
+                                "com_sex_P_doggy_A_Refuse_Fallback_2"
                             ]
                         },
                         {
@@ -1371,7 +1372,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_P_doggy_A_Refuse_2"
+                                "com_sex_P_doggy_A_Refuse_2",
+                                "com_sex_P_doggy_A_Refuse_5",
+                                "com_sex_P_doggy_A_Refuse_6"
                             ]
                         }
                     ],
@@ -1390,7 +1393,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 com_sex_P_doggy_A 进行中",
                             "responses": [
-                                "com_sex_P_doggy_A_Ongoing_3"
+                                "com_sex_P_doggy_A_Ongoing_3",
+                                "com_sex_P_doggy_A_Ongoing_4",
+                                "com_sex_P_doggy_A_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1433,7 +1438,7 @@
                 "com_sex_P_doggy_A_Climax_0": "$self$挺腰从后方顶到最深处，扣着$target$的胯骨不放，埋在紧窄的后穴里搏动着射了出来：\"……嗯！全射给你了……！\"",
                 "com_sex_P_doggy_A_Climax_4": "$self$呜咽着想要忍耐，身体却违背心意在后穴的抽插中剧烈颤抖着到了顶峰：\"呜……明明是被强迫用后面的……为什么会去……！\"",
                 "com_sex_P_doggy_A_Climax_5": "$self$咬住手背想压住声音，强烈的快感还是让她腰腿一软塌了下去：\"不要……别看我这种样子……啊！不行了……！\"",
-                "com_sex_P_doggy_A_Climax_6": "$self$眼泪夺眶而出，后穴不受控地剧烈痉挛着箍紧侵入物，在屈辱中迎来了高潮：\"不……明明不想的……身体却擅自去了……！\"",
+                "com_sex_P_doggy_A_Climax_6": "$self$泪水顺着脸颊滑落，后穴不受控地剧烈痉挛着箍紧侵入物，在屈辱中迎来了高潮：\"不……明明不想的……身体却擅自去了……！\"",
                 "com_sex_P_doggy_A_Climax_1": "$self$的腰猛然塌下，反手紧紧抓住$target$搭在腰侧的手，在剧烈的颤抖中迎来了高潮：\"啊！那里……不行了！要在后面去了……哈啊——！\"",
                 "com_sex_P_doggy_A_Climax_2": "$self$眼前阵阵发白，身子剧烈抽搐，后穴一阵紧似一阵地收缩箍紧：\"太深了……从后面被顶得……要去了！\"",
                 "com_sex_P_doggy_A_Climax_3": "$self$猛地仰起脖颈，双臂发软地趴倒下去，在从尾椎炸开的酥麻中登上了顶峰：\"啊——！后面好舒服……全射进来吧……！\"",
@@ -1446,10 +1451,10 @@
                 "com_sex_P_doggy_A_Begin_6": "$self$不敢反抗，只能屈辱地跪趴着任由后穴被撑开，身体止不住地发抖：\"只要听话就不会动手了吧……我知道了……\"",
                 "com_sex_P_doggy_A_Begin_7": "$self$紧闭双眼，眼泪顺着脸颊滑落，被迫放松后穴承受侵入：\"不要弄伤我……我照做就是了……\"",
                 "com_sex_P_doggy_A_Begin_8": "$self$发着抖趴伏在原地，后穴被强行顶开的钝痛让她溢出呜咽：\"唔……好痛……求你快点结束……\"",
-                "com_sex_P_doggy_A_0": "$self$发出均匀的呼吸声，眉头因为身后后穴的异物感微微蹙起，却依旧沉在梦乡里。",
+                "com_sex_P_doggy_A_0": "$self$发出均匀的呼吸声，因为身后后穴的异物感把脸偏开了一点，却依旧沉在梦乡里。",
                 "com_sex_P_doggy_A_1": "$self$在睡梦中不舒服地轻哼着，温热的内壁本能地包裹着进出的柱身。",
                 "com_sex_P_doggy_A_2": "$self$偶尔无意识地动了动腰，熟睡的身子随着背后的动作软绵绵地前后轻晃。",
-                "com_sex_P_doggy_A_3": "$self$偶尔无意识地皱眉或哼唧，身子随着动作软绵绵地晃动。",
+                "com_sex_P_doggy_A_3": "$self$在梦里含糊地哼唧了两声，身子随着动作软绵绵地晃动。",
                 "com_sex_P_doggy_A_4": "$self$保持着静止的跪趴姿势，对凝固世界里正从身后发生的后穴侵犯没有任何知觉。",
                 "com_sex_P_doggy_A_5": "$self$维持着被定格的姿态，唯有臀部随着身后的抽插被动地起伏晃动。",
                 "com_sex_P_doggy_A_6": "$self$的视线停在原处，后穴的内壁像人偶般被动承受着反复进出。",
@@ -1485,19 +1490,19 @@
                 "com_sex_P_doggy_A_39": "$self$痛苦地皱起眉，每次被从背后顶撞后穴都难受得想往前躲：\"快停下……把这东西从后面拿出去……\"",
                 "com_sex_P_doggy_A_40": "$self$因为后穴强烈的排斥感而干呕出声，肩膀剧烈发颤：\"别碰我……太难受了……\"",
                 "com_sex_P_doggy_A_41": "$self$的身子随着顶撞被动前后晃动，眼神空洞地盯着前方：\"快点结束……别再折磨我了……\"",
-                "com_sex_P_doggy_A_36": "$self$皱着眉往前缩了缩腰，额角渗出冷汗：\"停一下……后面撑得太难受了……\"",
+                "com_sex_P_doggy_A_36": "$self$咬着唇往前缩了缩腰，额角渗出冷汗：\"停一下……后面撑得太难受了……\"",
                 "com_sex_P_doggy_A_37": "$self$有气无力地随着顶撞被动晃动，声音发颤：\"……后面太干涩了，这样抽插有些疼。\"",
                 "com_sex_P_doggy_A_38": "$self$捂着发胀的小腹蜷了蜷腰，眼角挂着泪花：\"太深了……慢一点吧，后面实在吃不消。\"",
                 "com_sex_P_doggy_A_Begin_Sleep_1": "后穴从后方被缓缓撑开时，$self$在梦里难受地哼了声，腰肢塌了塌，却没醒过来。",
-                "com_sex_P_doggy_A_Begin_Sleep_2": "柱身被一寸寸吞入后穴根部，$self$的手指无意识地抓了抓身前，眉头轻蹙又慢慢舒展，依旧沉在梦乡里。",
-                "com_sex_P_doggy_A_Begin_Timestop_1": "定格的后穴被从后方缓缓撑平，内壁被动贴合着柱身，$self$侧脸的角度纹丝未变。",
+                "com_sex_P_doggy_A_Begin_Sleep_2": "柱身被一寸寸吞入后穴根部，$self$的手指无意识地抓了抓身前，把脸往臂弯里埋了埋，依旧沉在梦乡里。",
+                "com_sex_P_doggy_A_Begin_Timestop_1": "定格的后穴被从后方缓缓撑平，内壁被动贴合着柱身，$self$侧脸的角度没有半分变化。",
                 "com_sex_P_doggy_A_Begin_Timestop_2": "后穴吞到根部时，$self$背脊的弧度没有半点变化，定格在静止的空气里毫无知觉。",
-                "com_sex_P_doggy_A_Begin_FE_Sleep_1": "睡梦中的$self$身子猛地一颤，含糊地哼了声，身后传来的胀痛没能把她弄醒。",
+                "com_sex_P_doggy_A_Begin_FE_Sleep_1": "睡梦中的$self$腰往后缩了半寸，含糊地哼了声，身后传来的胀痛没能把她弄醒。",
                 "com_sex_P_doggy_A_Begin_FE_Sleep_2": "$self$不安地往前缩了缩腰，无意识地夹了夹腿，呼吸很快又平复下来，浑然不知自己的后穴已经不是第一次了。",
-                "com_sex_P_doggy_A_Begin_FE_Timestop_1": "紧窄的后穴在凝固的时间里被从后方强行撑开，$self$保持着趴伏的姿势纹丝不动。",
+                "com_sex_P_doggy_A_Begin_FE_Timestop_1": "紧窄的后穴在凝固的时间里被从后方强行撑开，$self$定格在趴伏的姿势里。",
                 "com_sex_P_doggy_A_Begin_FE_Timestop_2": "$self$定格的神情没有任何变化，对自己的后穴第一次正从身后被夺走一无所知。",
                 "com_sex_P_doggy_A_Begin_FE_Player_1": "\"从后面用那里……连脸都不能给你看了……\" 被撑开的那一瞬疼得腰身一软，$self$的声音里带着哭腔。",
-                "com_sex_P_doggy_A_Begin_FE_Player_2": "\"后面是第一次……你扶稳我的腰，慢一点进来……\" $self$疼得往前颤了一下，手指抓紧了身下的支点。",
+                "com_sex_P_doggy_A_Begin_FE_Player_2": "\"后面是第一次……你扶稳我的腰，慢一点进来……\" $self$疼得往前颤了一下，撑在身前的手指用力握紧。",
                 "com_sex_P_doggy_A_Begin_FE_1": "\"等、等一下……后面我是第一次，先别顶那么深……\" $self$疼得腰背发颤，眼泪一下子涌了出来。",
                 "com_sex_P_doggy_A_Begin_FE_2": "\"呜……从后面进来……后面比想象中还要胀……\" 初次被撑开的地方火辣辣的，$self$用力咬住了手臂。",
                 "com_sex_P_doggy_A_Begin_FE_3": "\"后面……真的没问题吗……你轻点……\" $self$趴伏着，撑在身前的手抖个不停。",
@@ -1517,18 +1522,18 @@
                 "com_sex_P_doggy_A_FE_Partner_1": "\"别绷这么紧……把后面放松，不然会伤到的。\" 察觉到身前$target$的僵硬与生涩，$self$放慢了抽送的动作。",
                 "com_sex_P_doggy_A_Refuse_Receiver_1": "$self$用力推开了$target$，神色戒备。\n\"别碰我！我没同意做这种事。\"",
                 "com_sex_P_doggy_A_Refuse_Receiver_2": "$self$往后退开一步，冷冷地拒绝了$target$。\n\"现在不行，请离我远点。\"",
-                "com_sex_P_doggy_A_Refuse_Receiver_3": "$self$用力推开了$target$，神色戒备。\n\"别碰我！我没同意做这种事。\"",
-                "com_sex_P_doggy_A_Refuse_Receiver_4": "$self$往后退开一步，冷冷地拒绝了$target$。\n\"现在不行，请离我远点。\"",
+                "com_sex_P_doggy_A_Refuse_Receiver_3": "$self$用力推开了$target$，神色戒备：\"别碰我！我没同意做这种事。\"",
+                "com_sex_P_doggy_A_Refuse_Receiver_4": "$self$往后退开一步，冷冷地拒绝了$target$：\"现在不行，请离我远点。\"",
                 "com_sex_P_doggy_A_FE_Timestop_2": "停滞的时间里，$self$静止的眼眸毫无焦距，任由后穴在毫无知觉的状态下被从后方反复进出。",
                 "com_sex_P_doggy_A_FE_Timestop_3": "$self$维持着跪趴的固定姿态，对身后正在发生的初体验一无所知。",
                 "com_sex_P_doggy_A_Begin_FE_Player_3": "陌生的胀痛从后穴蔓延开，$self$侧过脸含泪回望身后的$target$：\"嗯……虽然很紧，但已经全部进来了……\"",
                 "com_sex_P_doggy_A_FE_Sleep_2": "$self$在沉睡中随着身后的抽插无意识地轻哼，初次受侵的内壁在梦里本能地收紧。",
                 "com_sex_P_doggy_A_FE_Sleep_3": "熟睡的$self$趴在原处呼吸微促，对后穴初次被反复进出的酸胀毫无知觉。",
-                "com_sex_P_doggy_A_Begin_FE_7": "从背后被强行撑开后穴的剧痛让$self$眼泪夺眶而出，她撑着膝盖拼命挣扎：\"唔……痛死了……快拔出去……！\"",
+                "com_sex_P_doggy_A_Begin_FE_7": "从背后被强行撑开后穴的剧痛让$self$泪水顺着脸颊滑落，她撑着膝盖拼命挣扎：\"唔……痛死了……快拔出去……！\"",
                 "com_sex_P_doggy_A_Begin_Timestop_3": "停滞的时间中，$self$保持着被摆出的跪趴姿态，对身后已被异物填满的处境一无所知。",
                 "com_sex_P_doggy_A_Begin_FE_8": "$self$撑着身子大口喘息，缓过那阵撕扯般的痛感才小声开口：\"唔……先停一下，让我把后面放松下来……\"",
                 "com_sex_P_doggy_A_FE_6": "每一次从背后的抽插都带来剧烈的撕扯感，$self$膝盖发软地往前滑了半寸：\"唔……后面好痛，别再往里顶了……\"",
-                "com_sex_P_doggy_A_Begin_FE_Sleep_3": "初次从后方被撑开后穴的痛意让熟睡的$self$皱起眉头，把脸往枕边埋得更深，喉间漏出一声细微的闷哼。",
+                "com_sex_P_doggy_A_Begin_FE_Sleep_3": "初次从后方被撑开后穴的痛意让熟睡的$self$在梦里偏过头，把脸往臂弯里埋得更深，喉间漏出一声细微的闷哼。",
                 "com_sex_P_doggy_A_Begin_Sleep_3": "熟睡的$self$维持着跪趴的姿势，温热紧致的内壁本能地收拢包裹住侵入物，呼吸绵长平稳。",
                 "com_sex_P_doggy_A_Climax_7": "$self$把$target$的臀部往怀里狠狠一按，在后穴极致的箍紧中闷哼着将精液尽数灌入：\"唔……！后面夹得太紧了……全部接住！\"",
                 "com_sex_P_doggy_A_Climax_8": "$self$俯身压在$target$背上喘着粗气，在下身一阵紧似一阵的收缩包裹中释放到底：\"哈啊……后面吸得真狠，一滴都没剩……\"",
@@ -1555,17 +1560,17 @@
                 "com_sex_P_doggy_A_Fainted_1": "昏迷的$self$维持着被扶住腰的趴伏姿势，软绵绵的躯体随着身后后穴的抽插被动地前后晃动。",
                 "com_sex_P_doggy_A_Fainted_2": "$self$依然人事不省，沉寂的面容没有半点知觉，只有后穴内壁被动包裹着进出的异物。",
                 "com_sex_P_doggy_A_Fainted_3": "失去意识的$self$对外界的顶撞毫无反应，唯有腰臀在身后一次次撞击下发出沉闷的拍击声。",
-                "com_sex_P_doggy_A_Begin_Fainted_1": "彻底失去意识的$self$软绵绵地趴伏着，任由$target$扶起臀部从后方将柱身捅入后穴。",
+                "com_sex_P_doggy_A_Begin_Fainted_1": "彻底失去意识的$self$软绵绵地伏着，紧窄的后穴毫无抵抗地吞入整根肉棒。",
                 "com_sex_P_doggy_A_Begin_Fainted_2": "$self$人事不省，被摆成跪趴的身体随着后穴被顶开的力道被动往前滑了半寸，没有任何反应。",
                 "com_sex_P_doggy_A_Begin_Fainted_3": "昏迷中的$self$呼吸微弱，紧闭的后穴被单方面从背后撑开填满，眼帘沉重地合着。",
                 "com_sex_P_doggy_A_Begin_Restrained_1": "双手被缚住无法撑起上半身，$self$只能跪趴着被迫抬高臀部，在后穴被侵入的瞬间溢出一声闷哼：\"唔……别趁我被绑着从后面插那里……\"",
                 "com_sex_P_doggy_A_Begin_Restrained_2": "$self$挣了一下腕间的束缚，既回不了头也合不上腿，后穴已被整根塞满：\"哈啊……后面太胀了，先把绳子解开啊……\"",
-                "com_sex_P_doggy_A_Begin_Restrained_3": "被固定住的趴伏姿势让身后毫无防备，$self$在后穴被顶到底的刺激下腰肢轻颤，呼吸一下子急促起来。",
+                "com_sex_P_doggy_A_Begin_Restrained_3": "被固定住的趴伏姿势让身后毫无防备，$self$在后穴被顶到底的刺激下腿根发软，后穴紧缩着溢出一声闷哼。",
                 "com_sex_P_doggy_A_Ongoing_Player_1": "跪趴着承受后穴抽插的$self$抬头对上旁观的$target$的视线，羞得连忙把脸埋进臂弯：\"唔……别在前面盯着我看啊……\"",
                 "com_sex_P_doggy_A_Ongoing_Player_2": "身后的拍击声在房间里格外清晰，$self$眼角泛红地望向旁观的$target$，声音被撞得断断续续：\"哈啊……被用后面都已经够羞耻了，你还一直看……\"",
                 "com_sex_P_doggy_A_Ongoing_Player_3": "察觉到$target$正看着自己跪趴着被侵犯后穴的模样，$self$难堪地咬住下唇，耳根一直红到了脖颈。",
-                "com_sex_P_doggy_A_Begin_DoerFallback_1": "$self$与$target$调整好姿势，开始了后背位后穴的接触。",
-                "com_sex_P_doggy_A_Begin_DoerFallback_2": "$self$伏下身子摆好角度，与$target$进入了后背位A的状态。",
+                "com_sex_P_doggy_A_Begin_DoerFallback_1": "\"后面还是这么紧……别憋着气，把腰塌下来。\" $self$扣住$target$的胯骨，缓缓将龟头送进紧窄的后穴。",
+                "com_sex_P_doggy_A_Begin_DoerFallback_2": "$self$掰开臀瓣看着那处一点点吞入柱身，低哼了一声：\"放松点，别夹得那么死，我慢慢往里顶。\"",
                 "com_sex_P_doggy_A_Begin_Fallback_1": "$self$与$target$调整好姿势，开始了后背位后穴的接触。",
                 "com_sex_P_doggy_A_Begin_Fallback_2": "$self$伏下身子摆好角度，与$target$进入了后背位A的状态。",
                 "com_sex_P_doggy_A_Fallback_1": "$self$与$target$维持着后背位的姿势，后穴在节奏中阵阵收紧。",
@@ -1577,14 +1582,14 @@
                 "com_sex_P_doggy_A_Begin_FE_Player_4": "$self$伏低身子感受着身后的贴近，紧张地屏住了呼吸：“……后面还是第一次，先别急……”",
                 "com_sex_P_doggy_A_Climax_timestop_1": "$self$被定格在凝固的时间里，身体在毫无知觉的状态下迎来了剧烈的痉挛与高潮，眼神却依旧空洞静止。",
                 "com_sex_P_doggy_A_Climax_timestop_2": "时间静止之中，$self$的表情没有丝毫波动，唯有失控颤抖的躯体诚实地承受着攀上顶峰的快感。",
-                "com_sex_P_doggy_A_Climax_sleeping_1": "沉睡中的$self$猛地绷紧了身子，在梦呓般的短促喘息里迎来了高潮，眉头微蹙却始终没有醒来。",
+                "com_sex_P_doggy_A_Climax_sleeping_1": "沉睡中的$self$腰背弓起，在梦呓般的短促喘息里迎来了高潮，脸颊泛红却始终没有醒来。",
                 "com_sex_P_doggy_A_Climax_sleeping_2": "$self$在睡梦中发出一声压抑的轻吟，身体无意识地剧烈颤抖着到达了顶峰，随后又软软地陷入沉睡。",
                 "com_sex_P_doggy_A_Climax_unconscious_1": "失去意识的$self$无法做出任何回应，身体却本能地弓起、剧烈痉挛着迎来了高潮。",
                 "com_sex_P_doggy_A_Climax_unconscious_2": "昏迷中的$self$双目紧闭，只有不受控制颤抖的躯体暴露出她刚刚攀上了顶峰。",
                 "com_sex_P_doggy_A_43": "$self$稍微放慢了挺腰的动作，低头看着$target$的反应：“……后面还太紧了吗？我缓一缓。”",
                 "com_sex_P_doggy_A_44": "紧致的后穴随着抽送渐渐软下来含住棒身，$self$双手扣紧$target$的腰，加快了往里顶撞的节奏：“后面……咬得真紧啊……”",
                 "com_sex_P_doggy_A_Begin_FE_Player_5": "看不到身后的不安混着初次的紧张让$self$手心发凉，她小声提醒道：“……慢一点，那里很紧。”",
-                "com_sex_P_doggy_A_Begin_FE_Player_6": "“唔……第一次要用后面吗……”$self$抓紧了身下的布料，肩背绷得紧紧的。",
+                "com_sex_P_doggy_A_Begin_FE_Player_6": "“唔……第一次要用后面吗……”$self$撑在身前的手臂有些发沉，肩背僵着不敢乱动。",
                 "com_sex_P_doggy_A_45": "每一次从背后的抽插都带来剧烈的撕扯感，$self$咬紧牙关忍着痛哼，膝盖止不住地打颤。",
                 "com_sex_P_doggy_A_46": "“还是有点干涩啊……”$self$停顿了半拍，试探着调整了一下顶入的角度。",
                 "com_sex_P_doggy_A_47": "$self$松开些扶在$target$腰上的手，改为小幅度地浅浅抽送：“这样会好受一点吗？”",
@@ -1600,10 +1605,10 @@
                 "com_sex_P_doggy_A_JustWoken_3": "“唔……你什么时候从后面进来的……”$self$声音还带着刚醒的沙哑，一时间没能挣开。",
                 "com_sex_P_doggy_A_53": "每一次从背后的抽插都带来剧烈的撕扯感，$self$膝盖发软地往前滑了半寸：“唔……后面好痛，别再往里顶了……”",
                 "com_sex_P_doggy_A_Fallback_3": "贴合的腰臀随着抽插微微起伏，$self$没有多言，安静地配合着节奏。",
-                "com_sex_P_doggy_A_Begin_DoerFallback_3": "$self$双手扶稳$target$的腰侧，缓缓沉腰抵开后穴入口往里推进。",
+                "com_sex_P_doggy_A_Begin_DoerFallback_3": "温热紧窄的后穴壁一圈圈绞住前端，$self$扶稳$target$的腰侧，沉腰往最深处推进。",
                 "com_sex_P_doggy_A_54": "“就是这个角度吧？”$self$听着身前传来的压抑喘息，大开大合地挺腰撞向后穴深处。",
-                "com_sex_P_doggy_A_55": "肉棒在紧窄的褶皱间来回研磨，$self$按着$target$的胯部，稳稳地一次次贯穿到底。",
-                "com_sex_P_doggy_A_Climax_unconscious_3": "高潮的抽搐让$self$的四肢短暂地绷紧了一瞬，后穴一缩一缩地绞紧柱身，她依然没有半分苏醒的迹象。",
+                "com_sex_P_doggy_A_55": "肉棒在紧窄的肠壁间来回研磨，$self$按着$target$的胯部，稳稳地一次次贯穿到底。",
+                "com_sex_P_doggy_A_Climax_unconscious_3": "高潮的抽搐让$self$的四肢短暂收紧，后穴一缩一缩地绞紧柱身，她依然没有半分苏醒的迹象。",
                 "com_sex_P_doggy_A_56": "$self$趴在臂弯里慢慢调整着呼吸，等胀痛渐渐缓和：“唔……慢一点抽送的话，后面就没刚才那么疼了……”",
                 "com_sex_P_doggy_A_Refuse_Fallback_3": "“抱歉，后面不想被这样碰。”$self$转过身护住腰后，拉开了距离。",
                 "com_sex_P_doggy_A_57": "$self$红着眼眶把脸埋低，后穴传来的撞击感让她声音发颤：“呜……第一次用后面就是这种姿势，太羞耻了……”",
@@ -1611,9 +1616,25 @@
                 "com_sex_P_doggy_A_59": "$self$在沉睡中随着身后的抽插无意识地轻哼，初次受侵的内壁在梦里本能地收紧。",
                 "com_sex_P_doggy_A_60": "熟睡的$self$趴在原处呼吸微促，对后穴初次被反复进出的酸胀毫无知觉。",
                 "com_sex_P_doggy_A_Climax_sleeping_3": "腿根颤抖着泄出一股热流，$self$在梦里无意识地抓紧身下布料，脚趾蜷缩着颤了几下。",
-                "com_sex_P_doggy_A_Ongoing_3": "(unimplemented)",
-                "com_sex_P_doggy_A_Refuse_1": "(unimplemented)",
-                "com_sex_P_doggy_A_Refuse_2": "(unimplemented)"
+                "com_sex_P_doggy_A_Ongoing_3": "$self$扶着身前的腰臀往后穴里稳稳抽送，偏过头冲旁观的$target$挑了挑眉：\"看见了吗？后面被撑开咬得多紧。\"",
+                "com_sex_P_doggy_A_Refuse_1": "$self$停在原地没有动手，转头看向发号施令的$target$：\"要从后面弄别人屁股这种事，你自己上吧，我不听使唤。\"",
+                "com_sex_P_doggy_A_Refuse_2": "$self$被推开后停在原地，看着退开的$target$耸了耸肩：\"行吧，既然你不愿意用后面，那就算了。\"",
+                "com_sex_P_doggy_A_61": "$self$惊醒后脸红到了耳根，抓紧撑在身前的臂弯小声抱怨：\"欸……这个时候弄后面……至少轻一点啊……\"",
+                "com_sex_P_doggy_A_Ongoing_4": "肉体拍击的闷响在房间里接连响起，$self$抽插的动作丝毫未停，只是瞥了$target$一眼：\"在旁边干看着不心痒吗？\"",
+                "com_sex_P_doggy_A_Ongoing_5": "$self$压低身子顶进后穴最深处，听着身下的压抑喘息对一旁的$target$轻笑：\"从后面用这里的样子，看得够清楚吧？\"",
+                "com_sex_P_doggy_A_62": "\"……快点结束。\" $self$盯着身前不肯回头，只有发抖的手指攥紧了拳头。",
+                "com_sex_P_doggy_A_63": "$self$痛苦地偏过头，每次被从背后顶撞后穴都难受得想往前躲：\"快停下……把这东西从后面拿出去……\"",
+                "com_sex_P_doggy_A_64": "\"……快点结束。\" $self$盯着身前不肯回头，只有发抖的手指攥紧了拳头。",
+                "com_sex_P_doggy_A_65": "$self$惊醒后脸红到了耳根，抓紧撑在身前的臂弯小声抱怨：\"欸……这个时候弄后面……至少轻一点啊……\"",
+                "com_sex_P_doggy_A_66": "睡梦中的$self$把脸往臂弯里偏了偏，初次被撑开的后穴还在隐隐作痛。",
+                "com_sex_P_doggy_A_Refuse_3": "\"抱歉，我没兴趣按你的命令去干这种事。\" $self$冷淡地摇了摇头，直接回绝了$target$。",
+                "com_sex_P_doggy_A_Refuse_4": "$self$扫了$target$一眼，干脆地把脸别开：\"别随便对我指手画脚，我不做。\"",
+                "com_sex_P_doggy_A_67": "$self$痛苦地偏过头，每次被从背后顶撞后穴都难受得想往前躲：\"快停下……把这东西从后面拿出去……\"",
+                "com_sex_P_doggy_A_68": "\"……快点结束。\" $self$盯着身前不肯回头，只有发抖的手指攥紧了拳头。",
+                "com_sex_P_doggy_A_Refuse_5": "$self$松开搭在$target$腰侧的手往后退了半步，啧了一声：\"不肯用后面就算了，我也没打算硬来。\"",
+                "com_sex_P_doggy_A_Refuse_6": "\"好吧，不勉强你。\" $self$收起原本凑近的架势，顺手整理了一下自己的衣服。",
+                "com_sex_P_doggy_A_69": "\"……快点结束。\" $self$盯着身前不肯回头，只有发抖的手指攥紧了拳头。",
+                "com_sex_P_doggy_A_70": "睡梦中的$self$把脸往臂弯里偏了偏，初次被撑开的后穴还在隐隐作痛。"
             },
             "en-us": {
                 "com_sex_P_doggy_A_Climax_timestop_1": "Frozen in stopped time, $self$'s body shudders through a silent climax without any awareness, her gaze remaining blank and still.",

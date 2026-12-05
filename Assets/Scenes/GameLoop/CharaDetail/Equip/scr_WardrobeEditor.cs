@@ -9,13 +9,14 @@ using UnityEngine.EventSystems;
 /// Controller for the supplied wardrobe canvas prefab. Load through LoadCanvasIntoScene, then InitializeWithArgument.
 /// Layout, scrolling and controls are supplied by prefabs.
 /// Fixed scr_SelectableText option IDs: 1 save, 3 random, 4 copy chooser, 5 clear pieces,
-/// 10/11/12 replace skin/inner/outer, 13 limit to venue, 14 back to inventory, 9999 cancel.
+/// 10/11/12 replace skin/inner/outer, 13 limit to venue, 14 back to inventory, 15 take worn toys out (overrideInternal),
+/// 9999 cancel.
 /// Dynamic buttons use built-in prefab_text_linkbutton; row prefabs (prefab_option) use optionID -1.
 /// </summary>
 public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
 {
     public const int SaveID = 1, RandomID = 3, CopyID = 4, ClearID = 5;
-    public const int SkinID = 10, InnerID = 11, OuterID = 12, LocaleID = 13, InventoryID = 14, CancelID = 9999;
+    public const int SkinID = 10, InnerID = 11, OuterID = 12, LocaleID = 13, InventoryID = 14, InternalID = 15, CancelID = 9999;
 
     [Header("Canvas references")]
     public scr_HoverableText title, inventorySource, status;
@@ -27,6 +28,8 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
     public TMP_Dropdown layerFilterDropdown;
     public TMP_Dropdown slotFilterDropdown;
     public scr_SelectableText btn_clearFilters;
+    /// <summary>Toggle: list only clothing the character's portrait handlers have a dedicated variant for (marked *).</summary>
+    public scr_SelectableText btn_supportedOnly;
 
     [Header("Equipment preview (sideRect_equip style)")]
     public RectTransform previewList;
@@ -39,7 +42,7 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
 
     sealed class PreviewCell
     {
-        public int partIndex;
+        public int cellIndex;
         public BodyEquipLayer layer;
         public BodyPartEquipSlot slot;
         public scr_SelectableText button;
@@ -51,6 +54,10 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
     Character_Trainable character;
     OutfitSet draft;
     List<OutfitPiece> available;
+    /// <summary> every wearable sex toy as a piece (Character_Wardrobe.AvailableToyPieces); unowned ones are listed disabled </summary>
+    List<OutfitPiece> availableToys;
+    /// <summary> a toy base the draft needs more of than the character owns: saving is blocked (Plan_OutfitSexToys.md D5) </summary>
+    string toyShortage = "";
     OutfitEquipmentPreview currentPreview;
 
     readonly List<scr_WardrobeEditEntry> variantEntries = new List<scr_WardrobeEditEntry>();
@@ -66,9 +73,14 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
     readonly List<BodyPartEquipSlot> slotFilterOptions = new List<BodyPartEquipSlot>();
     BodyEquipLayer selectedLayerFilter = BodyEquipLayer.None; // None = All
     BodyPartEquipSlot selectedSlotFilter = BodyPartEquipSlot.None; // None = All
+    bool supportedOnly;
+    /// <summary>PortraitManager.CollectClothingSupport of the edited character: an item with any of these tags, or one some
+    /// selector matches (slot / layer / tags), is supported.</summary>
+    readonly HashSet<string> supportedTags = new HashSet<string>();
+    readonly List<ImageSpriteEquipSelector> supportedSelectors = new List<ImageSpriteEquipSelector>();
 
-    readonly HashSet<(int partIndex, BodyEquipLayer layer, BodyPartEquipSlot slot)> hoverAddedSlots = new HashSet<(int, BodyEquipLayer, BodyPartEquipSlot)>();
-    readonly HashSet<(int partIndex, BodyEquipLayer layer, BodyPartEquipSlot slot)> hoverConflictSlots = new HashSet<(int, BodyEquipLayer, BodyPartEquipSlot)>();
+    readonly HashSet<(int cellIndex, BodyEquipLayer layer, BodyPartEquipSlot slot)> hoverAddedSlots = new HashSet<(int, BodyEquipLayer, BodyPartEquipSlot)>();
+    readonly HashSet<(int cellIndex, BodyEquipLayer layer, BodyPartEquipSlot slot)> hoverConflictSlots = new HashSet<(int, BodyEquipLayer, BodyPartEquipSlot)>();
     readonly HashSet<Item_Instance> hoverReplacedItems = new HashSet<Item_Instance>();
 
     int variantIndex = -1;
@@ -101,14 +113,14 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
         // OnEnable may run before the caller supplies arguments. Bind only prefab controls here.
         foreach (var button in GetComponentsInChildren<scr_SelectableText>(true))
         {
-            if (button == btn_clearFilters || button.optionID == -1) continue;
+            if (button == btn_clearFilters || button == btn_supportedOnly || button.optionID == -1) continue;
             if (buttonsByID.ContainsKey(button.optionID))
             {
                 Debug.LogError("Wardrobe canvas has duplicate optionID " + button.optionID, this);
                 continue;
             }
             button.Initialize(this, new Button_MenuAction(this, button.optionID));
-            if (button.optionID >= SkinID && button.optionID <= LocaleID) button.isButtonToggle = true;
+            if ((button.optionID >= SkinID && button.optionID <= LocaleID) || button.optionID == InternalID) button.isButtonToggle = true;
             if (button.optionID == SkinID)
             {
                 button.AttachOnHoverEnter(() => ApplyHoverLayerTogglePreview(BodyEquipLayer.Skin));
@@ -134,12 +146,24 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
         {
             int id = AssertUniqueHash(btn_clearFilters.GetHashCode());
             btn_clearFilters.Initialize(this, new Button_Entry(this, ClearFilters,
-                () => selectedLayerFilter != BodyEquipLayer.None || selectedSlotFilter != BodyPartEquipSlot.None,
+                () => selectedLayerFilter != BodyEquipLayer.None || selectedSlotFilter != BodyPartEquipSlot.None || supportedOnly,
                 LocalizeDictionary.QueryThenParse("ui_wardrobe_clearFilters_tooltip"),
                 LocalizeDictionary.QueryThenParse("ui_wardrobe_clearFilters_disabled")));
             btn_clearFilters.optionID = id;
             buttonsByID.Add(id, btn_clearFilters);
             validatorsByID.Add(id, btn_clearFilters.Validator);
+        }
+        if (btn_supportedOnly != null)
+        {
+            int id = AssertUniqueHash(btn_supportedOnly.GetHashCode());
+            btn_supportedOnly.Initialize(this, new Button_Entry(this, ToggleSupportedOnly,
+                () => supportedOnly || HasSupport,
+                LocalizeDictionary.QueryThenParse("ui_wardrobe_supportedOnly_tooltip"),
+                LocalizeDictionary.QueryThenParse("ui_wardrobe_supportedOnly_disabled")));
+            btn_supportedOnly.optionID = id;
+            btn_supportedOnly.isButtonToggle = true;
+            buttonsByID.Add(id, btn_supportedOnly);
+            validatorsByID.Add(id, btn_supportedOnly.Validator);
         }
     }
 
@@ -158,10 +182,15 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
         draft = character.Wardrobe.BeginEdit(key, out int removed);
         if (draft == null) { Close(); return; }
         available = character.Wardrobe.AvailablePieces(key);
+        availableToys = character.Wardrobe.AvailableToyPieces();
         variantIndex = -1;
         showCopies = false;
         selectedLayerFilter = BodyEquipLayer.None;
         selectedSlotFilter = BodyPartEquipSlot.None;
+        supportedOnly = false;
+        supportedTags.Clear();
+        supportedSelectors.Clear();
+        character.PortraitManager?.CollectClothingSupport(supportedTags, supportedSelectors);
         notice = removed > 0 ? LocalizeDictionary.QueryThenParse("ui_wardrobe_notice_removedUnavailable").Replace("$count$", removed.ToString()) : "";
         nameInput.SetTextWithoutNotify(draft.name);
         title.SetText(LocalizeDictionary.QueryThenParse("ui_wardrobe_editorTitle").Replace("$name$", OutfitUtility.KeyDisplayName(key)));
@@ -202,6 +231,13 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
                 if (part?.availableSlots == null) continue;
                 foreach (var slot in part.availableSlots)
                     if (slot != BodyPartEquipSlot.None && seenSlots.Add(slot)) slotFilterOptions.Add(slot);
+                if (part.internals == null) continue;
+                foreach (var organ in part.internals)
+                {
+                    if (organ?.availableSlots == null) continue;
+                    foreach (var slot in organ.availableSlots)
+                        if (slot != BodyPartEquipSlot.None && seenSlots.Add(slot)) slotFilterOptions.Add(slot);
+                }
             }
         }
         foreach (var piece in available)
@@ -241,10 +277,37 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
     {
         selectedLayerFilter = BodyEquipLayer.None;
         selectedSlotFilter = BodyPartEquipSlot.None;
+        supportedOnly = false;
         if (layerFilterDropdown != null) layerFilterDropdown.SetValueWithoutNotify(0);
         if (slotFilterDropdown != null) slotFilterDropdown.SetValueWithoutNotify(0);
         RebuildInventoryPanel();
     }
+
+    void ToggleSupportedOnly()
+    {
+        supportedOnly = !supportedOnly;
+        RebuildInventoryPanel();
+    }
+
+    bool HasSupport => supportedTags.Count > 0 || supportedSelectors.Count > 0;
+
+    /// <summary>Some portrait handler of the character has a dedicated variant for this item.</summary>
+    bool IsSupported(Item_Instance item)
+    {
+        var tags = item?.Tags;
+        if (tags == null) return false;
+        if (supportedTags.Count > 0)
+            for (int i = 0; i < tags.Count; i++)
+                if (supportedTags.Contains(tags[i])) return true;
+        for (int i = 0; i < supportedSelectors.Count; i++)
+            if (supportedSelectors[i].MatchesItem(item)) return true;
+        return false;
+    }
+
+    string PieceLabel(OutfitPiece piece, Item_Instance probe) => IsSupported(probe) ? piece.DisplayName + " *" : piece.DisplayName;
+
+    string SupportedTooltipLine(Item_Instance probe) =>
+        IsSupported(probe) ? "\n" + LocalizeDictionary.QueryThenParse("ui_wardrobe_supported_tooltip") : "";
 
     void SetFiltersFromPreview(BodyEquipLayer layer, BodyPartEquipSlot slot)
     {
@@ -272,10 +335,22 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
         if (draft != null && status != null)
         {
             draftValid = character.Wardrobe.ValidateDraft(draft, out validationReason);
+            toyShortage = character.Wardrobe.ToyShortageReason(draft);
             string statusLine = draftValid
                 ? LocalizeDictionary.QueryThenParse("ui_wardrobe_status_valid")
                 : LocalizeDictionary.QueryThenParse("ui_wardrobe_status_incomplete").Replace("$reason$", validationReason);
             var lines = new List<string> { statusLine };
+            // toy pieces come from the character's inventory: one line per toy, red when not enough are owned
+            foreach (var requirement in character.Wardrobe.ToyRequirements(draft))
+            {
+                string line = LocalizeDictionary.QueryThenParse("ui_wardrobe_toyRequirement")
+                    .Replace("$item$", LocalizeDictionary.QueryThenParse(requirement.toyBaseID))
+                    .Replace("$required$", requirement.required.ToString())
+                    .Replace("$owned$", requirement.owned.ToString())
+                    .Replace("$stock$", requirement.stock.ToString());
+                lines.Add(requirement.required > requirement.owned + requirement.stock
+                    ? Utility.WrapTextColor(line, scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color) : line);
+            }
             if (!string.IsNullOrEmpty(notice)) lines.Add(notice);
             if (!Editable) lines.Add(LocalizeDictionary.QueryThenParse("ui_wardrobe_addKey_notEditable"));
             if (!draftValid) lines.Add(LocalizeDictionary.QueryThenParse("ui_wardrobe_save_incomplete_tooltip"));
@@ -285,6 +360,8 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
             ToggleControl(InnerID, draft.overrideInner);
             ToggleControl(OuterID, draft.overrideOuter);
             ToggleControl(LocaleID, draft.limitToLocaleFaction);
+            ToggleControl(InternalID, draft.OverridesInternal);
+            if (btn_supportedOnly != null) btn_supportedOnly.Toggle(true, supportedOnly);
         }
         base.ValidateAll();
     }
@@ -384,48 +461,79 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
         Color32 neutralColor = scr_System_CentralControl.current.DisplaySetting.TextColor_neutral.Color;
         string clickSlotTip = LocalizeDictionary.QueryThenParse("ui_wardrobe_preview_clickSlot");
 
-        for (int partIndex = 0; partIndex < character.Body.Body.Count; partIndex++)
+        // cellIndex follows OutfitEquipmentPreview holders: part, its organs, next part... (every one counted)
+        int cellIndex = 0;
+        foreach (var part in character.Body.Body)
         {
-            var part = character.Body.Body[partIndex];
-            if (part == null || part.availableSlots == null || part.availableSlots.Count < 1) continue;
+            int partCell = cellIndex++;
+            int firstOrganCell = cellIndex;
+            cellIndex += part?.internals?.Count ?? 0;
+            if (part == null) continue;
+
+            bool partHasSlots = part.availableSlots != null && part.availableSlots.Count > 0;
+            bool organHasSlots = false;
+            // organ slots (Nipples, Mouth...) like sideRect_equip: hidden in safeMode
+            if (!safeMode && part.internals != null)
+                foreach (var organ in part.internals)
+                    if (organ?.availableSlots != null && organ.availableSlots.Count > 0) { organHasSlots = true; break; }
+            if (!partHasSlots && !organHasSlots) continue;
 
             var gearRect = Instantiate(prefab_BodyInstanceGear);
             gearRect.SetParent(previewList, false);
             previewObjects.Add(gearRect.gameObject);
             var childRect = gearRect.GetComponent<scr_BodyInstanceGears>().Instantiate(part.DisplayName);
 
-            foreach (var slot in part.availableSlots)
+            if (partHasSlots)
+                foreach (var slot in part.availableSlots)
+                    SpawnPreviewRow(childRect, rowPrefab, partCell, slot, null, safeMode, neutralColor, clickSlotTip);
+
+            if (!organHasSlots) continue;
+            for (int i = 0; i < part.internals.Count; i++)
             {
-                if (slot == BodyPartEquipSlot.None) continue;
-                var rowRect = Instantiate(rowPrefab);
-                rowRect.SetParent(childRect, false);
-
-                // Column 0: clickable slot name -> filters to (All layers, slot)
-                var capturedSlot = slot;
-                var slotBtn = SpawnLinkButton(rowRect, previewButtons, SlotDisplayName(slot), () => SetFiltersFromPreview(BodyEquipLayer.None, capturedSlot),
-                    showBrackets: false, tooltip: clickSlotTip);
-                slotBtn.Text.color = neutralColor;
-
-                // Layer columns: Skin (if not safeMode), Inner, Outer
-                foreach (var layer in OutfitUtility.AllLayers)
-                {
-                    if (safeMode && layer == BodyEquipLayer.Skin) continue;
-                    var capturedLayer = layer;
-                    var cellBtn = SpawnLinkButton(rowRect, previewButtons, " - ", () => SetFiltersFromPreview(capturedLayer, capturedSlot),
-                        showBrackets: false, tooltip: clickSlotTip);
-
-                    previewCells.Add(new PreviewCell
-                    {
-                        partIndex = partIndex,
-                        layer = layer,
-                        slot = slot,
-                        button = cellBtn,
-                        validator = cellBtn.Validator as Button_Entry,
-                        baseText = " - ",
-                        baseColor = neutralColor
-                    });
-                }
+                var organ = part.internals[i];
+                if (organ?.availableSlots == null) continue;
+                foreach (var slot in organ.availableSlots)
+                    SpawnPreviewRow(childRect, rowPrefab, firstOrganCell + i, slot, organ.equipLayers, safeMode, neutralColor, clickSlotTip);
             }
+        }
+    }
+
+    void SpawnPreviewRow(RectTransform childRect, RectTransform rowPrefab, int cellIndex, BodyPartEquipSlot slot,
+        List<BodyEquipLayer> holderLayers, bool safeMode, Color32 neutralColor, string clickSlotTip)
+    {
+        if (slot == BodyPartEquipSlot.None) return;
+        var rowRect = Instantiate(rowPrefab);
+        rowRect.SetParent(childRect, false);
+
+        // Column 0: clickable slot name -> filters to (All layers, slot)
+        var capturedSlot = slot;
+        var slotBtn = SpawnLinkButton(rowRect, previewButtons, SlotDisplayName(slot), () => SetFiltersFromPreview(BodyEquipLayer.None, capturedSlot),
+            showBrackets: false, tooltip: clickSlotTip);
+        slotBtn.Text.color = neutralColor;
+
+        // Layer columns: Skin (if not safeMode), Inner, Outer; a layer the holder lacks keeps its column blank
+        foreach (var layer in OutfitUtility.AllLayers)
+        {
+            if (safeMode && layer == BodyEquipLayer.Skin) continue;
+            if (holderLayers != null && !holderLayers.Contains(layer))
+            {
+                SpawnLinkButton(rowRect, previewButtons, " ", null, enabled: () => false, showBrackets: false);
+                continue;
+            }
+            var capturedLayer = layer;
+            var cellBtn = SpawnLinkButton(rowRect, previewButtons, " - ", () => SetFiltersFromPreview(capturedLayer, capturedSlot),
+                showBrackets: false, tooltip: clickSlotTip);
+
+            previewCells.Add(new PreviewCell
+            {
+                cellIndex = cellIndex,
+                layer = layer,
+                slot = slot,
+                button = cellBtn,
+                validator = cellBtn.Validator as Button_Entry,
+                baseText = " - ",
+                baseColor = neutralColor
+            });
         }
     }
 
@@ -442,7 +550,7 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
             var cell = previewCells[i];
             if (cell.button == null) continue;
             bool layerOverridden = draft.Overrides(cell.layer);
-            bool hasItem = currentPreview.TryGetProjectedSlot(cell.partIndex, cell.layer, cell.slot, out var item, out bool isCover, out bool isOutfitPiece);
+            bool hasItem = currentPreview.TryGetProjectedSlot(cell.cellIndex, cell.layer, cell.slot, out var item, out bool isCover, out bool isOutfitPiece);
             string cellText = hasItem ? item.DisplayName : " - ";
             Color32 cellColor = (!layerOverridden || !hasItem || isCover || !isOutfitPiece) ? dimColor : neutralColor;
             string cellTooltip = hasItem
@@ -466,17 +574,19 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
         {
             int index = i;
             var piece = Pieces[i];
-            var probe = new Item_Instance(piece.baseID, piece.nameOverwrite);
+            // a toy piece's probe carries its slot
+            var probe = OutfitUtility.CreatePiece(piece, out _) ?? new Item_Instance(piece.baseID, piece.nameOverwrite);
             Item_Instance matchedProjected = null;
             if (projectedOutfit != null)
             {
                 for (int j = 0; j < projectedOutfit.Count; j++)
-                    if (projectedOutfit[j].BaseID == piece.baseID && projectedOutfit[j].nameOverwrite == piece.nameOverwrite)
+                    if (projectedOutfit[j].BaseID == piece.baseID && projectedOutfit[j].nameOverwrite == piece.nameOverwrite
+                        && (piece.slot == BodyPartEquipSlot.None || projectedOutfit[j].boundEquipSlot == piece.slot))
                     { matchedProjected = projectedOutfit[j]; break; }
             }
-            string tooltip = BuildItemTooltip(probe, true, null, isInherited: false)
+            string tooltip = BuildItemTooltip(probe, true, null, isInherited: false) + SupportedTooltipLine(probe)
                 + "\n" + LocalizeDictionary.QueryThenParse("ui_wardrobe_clickToRemove");
-            var btn = SpawnLinkButton(outfitList, outfitButtons, piece.DisplayName, () =>
+            var btn = SpawnLinkButton(outfitList, outfitButtons, PieceLabel(piece, probe), () =>
             {
                 Pieces.RemoveAt(index);
                 Rebuild();
@@ -502,6 +612,7 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
             if (comp == null || comp.equipSlot == null || comp.equipSlot.Count == 0) continue;
             if (safeMode && comp.equipLayer == BodyEquipLayer.Skin) continue;
             if (selectedLayerFilter != BodyEquipLayer.None && comp.equipLayer != selectedLayerFilter) continue;
+            if (supportedOnly && !IsSupported(probe)) continue;
 
             foreach (var slot in comp.equipSlot)
             {
@@ -536,7 +647,7 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
                 bool alreadyInDraft = Pieces.Any(p => p.baseID == candidate.baseID && p.nameOverwrite == candidate.nameOverwrite);
                 bool canToggle = layerEnabled && canWear;
 
-                string baseTooltip = BuildItemTooltip(probe, canWear, restrictReason, isInherited: false);
+                string baseTooltip = BuildItemTooltip(probe, canWear, restrictReason, isInherited: false) + SupportedTooltipLine(probe);
                 string tooltip = alreadyInDraft
                     ? baseTooltip + "\n" + LocalizeDictionary.QueryThenParse("ui_wardrobe_clickToRemove")
                     : baseTooltip;
@@ -544,7 +655,7 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
                     ? baseTooltip + "\n" + LocalizeDictionary.QueryThenParse("ui_wardrobe_layerDisabled_tooltip")
                     : baseTooltip;
 
-                var btn = SpawnLinkButton(block.itemsContainer, inventoryButtons, candidate.DisplayName,
+                var btn = SpawnLinkButton(block.itemsContainer, inventoryButtons, PieceLabel(candidate, probe),
                     () =>
                     {
                         if (alreadyInDraft)
@@ -590,6 +701,93 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
                 }
             }
         }
+
+        BuildToyGroups();
+    }
+
+    /// <summary>
+    /// Sex toys, one group per slot, independent of the layer overrides: worn from the character's own inventory, else
+    /// borrowed from the outfit's faction inventory, when the outfit is put on (Plan_OutfitSexToys.md). Toys available from
+    /// neither are listed disabled; choosing more pieces of one toy than available is allowed but blocks saving
+    /// (ToyShortageReason).
+    /// </summary>
+    void BuildToyGroups()
+    {
+        if (availableToys == null || availableToys.Count == 0) return;
+        if (selectedLayerFilter != BodyEquipLayer.None && selectedLayerFilter != BodyEquipLayer.Skin) return;
+        var groups = new Dictionary<BodyPartEquipSlot, List<(OutfitPiece piece, Item_Instance probe)>>();
+        foreach (var piece in availableToys)
+        {
+            var probe = OutfitUtility.CreatePiece(piece, out _);
+            var comp = probe?.Comp_Equippable;
+            if (comp == null || comp.equipSlot.Count == 0) continue;
+            if (supportedOnly && !IsSupported(probe)) continue;
+            // grouped under its first slot (the double strap-on: Lower)
+            var slot = comp.equipSlot[0];
+            if (selectedSlotFilter != BodyPartEquipSlot.None && !comp.equipSlot.Contains(selectedSlotFilter)) continue;
+            if (!groups.TryGetValue(slot, out var list)) groups[slot] = list = new List<(OutfitPiece, Item_Instance)>();
+            list.Add((piece, probe));
+        }
+
+        var orderedSlots = new List<BodyPartEquipSlot>(groups.Keys);
+        orderedSlots.Sort((a, b) => ((int)a).CompareTo((int)b));
+        foreach (var slot in orderedSlots)
+        {
+            var block = SpawnGroupBlock(inventoryList, inventoryObjects,
+                LocalizeDictionary.QueryThenParse("ui_wardrobe_toyGroup_header").Replace("$slot$", SlotDisplayName(slot)));
+            foreach (var entry in groups[slot])
+            {
+                var candidate = entry.piece;
+                var probe = entry.probe;
+                string restrictReason = null;
+                bool canWear = probe.Comp_Equippable.CanBeWornBy(character, out restrictReason);
+                // the character's own plus what the outfit's faction can lend
+                int owned = character.Wardrobe.AvailableToyCount(draft.key, OutfitUtility.ToyBaseID(candidate.baseID));
+                bool alreadyInDraft = Pieces.Any(p => p != null && p.Matches(candidate));
+                // an unowned toy can still be taken out of the draft
+                bool canToggle = canWear && (owned > 0 || alreadyInDraft);
+
+                string baseTooltip = BuildItemTooltip(probe, canWear, restrictReason, isInherited: false) + SupportedTooltipLine(probe)
+                    + "\n" + LocalizeDictionary.QueryThenParse("ui_wardrobe_toyOwned").Replace("$owned$", owned.ToString());
+                string tooltip = alreadyInDraft ? baseTooltip + "\n" + LocalizeDictionary.QueryThenParse("ui_wardrobe_clickToRemove") : baseTooltip;
+                string disabledTooltip = owned <= 0
+                    ? baseTooltip + "\n" + LocalizeDictionary.QueryThenParse("ui_wardrobe_toyNotOwned_tooltip")
+                    : baseTooltip;
+
+                var btn = SpawnLinkButton(block.itemsContainer, inventoryButtons, PieceLabel(candidate, probe),
+                    () =>
+                    {
+                        if (alreadyInDraft) Pieces.RemoveAll(p => p != null && p.Matches(candidate));
+                        else AddToyPiece(candidate, probe);
+                        Rebuild();
+                    },
+                    enabled: () => canToggle,
+                    isToggle: true,
+                    selected: alreadyInDraft,
+                    tooltip: tooltip,
+                    disabledTooltip: disabledTooltip);
+
+                if (canToggle && !alreadyInDraft)
+                {
+                    var capturedProbe = probe;
+                    btn.AttachOnHoverEnter(() => ApplyHoverAddPreview(capturedProbe));
+                    btn.AttachOnHoverExit(ClearHoverPreview);
+                }
+            }
+        }
+    }
+
+    /// <summary> add a toy piece, replacing the draft's toy pieces using any of its slots (one toy per slot) </summary>
+    void AddToyPiece(OutfitPiece candidate, Item_Instance probe)
+    {
+        var slots = probe.Comp_Equippable.equipSlot;
+        Pieces.RemoveAll(p =>
+        {
+            if (p == null || !OutfitUtility.IsToyPiece(p)) return false;
+            var other = OutfitUtility.CreatePiece(p, out _)?.Comp_Equippable?.equipSlot;
+            return other != null && other.Any(slots.Contains);
+        });
+        Pieces.Add(candidate.Clone());
     }
 
     void AddOrReplacePiece(OutfitPiece candidate, Item_Instance probe)
@@ -622,7 +820,7 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
         {
             var cell = previewCells[i];
             if (cell.button == null) continue;
-            var key = (cell.partIndex, cell.layer, cell.slot);
+            var key = (cell.cellIndex, cell.layer, cell.slot);
             bool isAdded = hoverAddedSlots.Contains(key);
             bool isConflict = hoverConflictSlots.Contains(key);
 
@@ -653,7 +851,7 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
         {
             var cell = previewCells[i];
             if (cell.button == null) continue;
-            if (hoverConflictSlots.Contains((cell.partIndex, cell.layer, cell.slot)))
+            if (hoverConflictSlots.Contains((cell.cellIndex, cell.layer, cell.slot)))
                 cell.button.Text.color = conflictColor;
         }
     }
@@ -694,8 +892,8 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
             var cell = previewCells[i];
             if (cell.button == null || cell.layer != layer) continue;
 
-            bool hadItem = currentPreview.TryGetProjectedSlot(cell.partIndex, cell.layer, cell.slot, out var oldItem, out _, out _);
-            bool hasItem = nextPreview.TryGetProjectedSlot(cell.partIndex, cell.layer, cell.slot, out var newItem, out _, out _);
+            bool hadItem = currentPreview.TryGetProjectedSlot(cell.cellIndex, cell.layer, cell.slot, out var oldItem, out _, out _);
+            bool hasItem = nextPreview.TryGetProjectedSlot(cell.cellIndex, cell.layer, cell.slot, out var newItem, out _, out _);
             bool same = hadItem == hasItem && (!hadItem || (oldItem.BaseID == newItem.BaseID && oldItem.nameOverwrite == newItem.nameOverwrite));
             if (same) continue;
 
@@ -807,8 +1005,9 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
                     string key = draft.key;
                     draft = source.Clone(); draft.key = key; draft.playerEdited = true;
                     var stock = new HashSet<string>(available.Select(p => p.baseID));
-                    draft.pieces.RemoveAll(p => p == null || !stock.Contains(p.baseID));
-                    foreach (var variant in draft.variants) variant.pieces.RemoveAll(p => p == null || !stock.Contains(p.baseID));
+                    // toy pieces come from this character's own inventory (a shortage shows and blocks saving)
+                    draft.pieces.RemoveAll(p => p == null || (!OutfitUtility.IsToyPiece(p) && !stock.Contains(p.baseID)));
+                    foreach (var variant in draft.variants) variant.pieces.RemoveAll(p => p == null || (!OutfitUtility.IsToyPiece(p) && !stock.Contains(p.baseID)));
                     nameInput.SetTextWithoutNotify(draft.name);
                     variantIndex = -1; showCopies = false;
                     Rebuild();
@@ -907,6 +1106,7 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
                 Rebuild();
                 return;
             case LocaleID: draft.limitToLocaleFaction = !draft.limitToLocaleFaction; break;
+            case InternalID: draft.overrideInternal = !draft.OverridesInternal; Rebuild(); return;
         }
     }
 
@@ -915,6 +1115,8 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
         Pieces.RemoveAll(p =>
         {
             if (p == null) return true;
+            // toy pieces don't belong to the layer overrides (overrideInternal decides)
+            if (OutfitUtility.IsToyPiece(p)) return false;
             var comp = new Item_Instance(p.baseID, p.nameOverwrite).Comp_Equippable;
             return comp != null && comp.equipLayer == layer;
         });
@@ -988,6 +1190,13 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
             if (id == SaveID)
             {
                 string saveNote = LocalizeDictionary.QueryThenParse("ui_wardrobe_save_tooltip");
+                // not enough toys owned for the toy pieces: can't be saved (Plan_OutfitSexToys.md D5)
+                if (!string.IsNullOrEmpty(menu.toyShortage))
+                {
+                    state = ButtonValidator_States.Invalid;
+                    tooltip = menu.toyShortage;
+                    return false;
+                }
                 if (!menu.draftValid)
                 {
                     state = ButtonValidator_States.Conflict;
@@ -1008,6 +1217,11 @@ public class scr_WardrobeEditor : scr_Menu, IPointerClickHandler
             if (id == LocaleID)
             {
                 tooltip = LocalizeDictionary.QueryThenParse("ui_wardrobe_venueOnly_tooltip");
+                return true;
+            }
+            if (id == InternalID)
+            {
+                tooltip = LocalizeDictionary.QueryThenParse("ui_wardrobe_overrideInternal_tooltip");
                 return true;
             }
             if (id == SkinID || id == InnerID || id == OuterID)

@@ -40,6 +40,7 @@ public class COM_IngestItem : COM
         var ingestTemplate = item.GetCompTemplateByID("ItemComponent_Ingestible");
         _isValidItem = item.Tags.Contains("consumable")
             && !item.Tags.Contains("food_meal")
+            && !(ingestBodyTag == "anus" && item.Tags.Contains("noDirectAnusIngest"))
             && (ingestTemplate?.comp_Ingestible?.ingestMethod?.Exists(m => m.bodyTags == ingestBodyTag) ?? false);
     }
 

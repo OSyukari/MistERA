@@ -76,7 +76,8 @@ public class ActionPackage_Sex : ActionPackage
 
         if (ListEP != null)
         {
-            bool isPen = COM_Sex.IsPenetrationCOM(targetscom);
+            // slot-based cavity conflict: any sex act (not only penetration) on an organ whose slot holds a dildo / plug
+            bool occupancyApplies = AutoUndressUtility.OccupancyApplies(targetscom, this);
             var toyCOM = targetscom as COM_SexToy;
             for (int i = 0; i < ListEP.Count; i++)
             {
@@ -91,15 +92,18 @@ public class ActionPackage_Sex : ActionPackage
                         return false;
                     }
                 }
-                else if ((ep.doerInternal != null && ep.doerInternal.IsArtificial && (ep.doerInternal.Owner?.Body == null || !ep.doerInternal.Owner.Body.IsEquipped(ep.doerInternal.sourceItemRef)))
-                    || (ep.receiverInternal != null && ep.receiverInternal.IsArtificial && (ep.receiverInternal.Owner?.Body == null || !ep.receiverInternal.Owner.Body.IsEquipped(ep.receiverInternal.sourceItemRef))))
+                else if (!(this is ActionPackage_ItemSex)
+                    && ((ep.doerInternal != null && ep.doerInternal.IsArtificial && (ep.doerInternal.Owner?.Body == null || !ep.doerInternal.Owner.Body.IsEquipped(ep.doerInternal.sourceItemRef)))
+                    || (ep.receiverInternal != null && ep.receiverInternal.IsArtificial && (ep.receiverInternal.Owner?.Body == null || !ep.receiverInternal.Owner.Body.IsEquipped(ep.receiverInternal.sourceItemRef)))))
                 {
                     tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_deviceRemoved"));
                     isValid = false;
                     return false;
                 }
-                if (isPen && ((ep.doerInternal != null && ep.doerInternal.canBePenetrated && ep.doerInternal.IsOccupiedByEquipment)
-                    || (ep.receiverInternal != null && ep.receiverInternal.canBePenetrated && ep.receiverInternal.IsOccupiedByEquipment)))
+                var itemSex = this as ActionPackage_ItemSex;
+                // an occupying item the act can take off does not block it (AutoUndressUtility)
+                if (occupancyApplies && ((ep.doerInternal != null && AutoUndressUtility.IsSlotOccupied(ep.doerInternal) && (itemSex == null || !itemSex.ExemptsOccupiedOrgan(ep.doerInternal)) && !AutoUndressUtility.CanClearOccupancy(ep.doerInternal, this))
+                    || (ep.receiverInternal != null && AutoUndressUtility.IsSlotOccupied(ep.receiverInternal) && (itemSex == null || !itemSex.ExemptsOccupiedOrgan(ep.receiverInternal)) && !AutoUndressUtility.CanClearOccupancy(ep.receiverInternal, this))))
                 {
                     tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_occupiedByEquipment"));
                     isValid = false;
@@ -108,7 +112,7 @@ public class ActionPackage_Sex : ActionPackage
             }
         }
 
-        if (targetCOM.comTags.Contains("overpenetration") && !targetscom.ValidateActorLength(ref this.tooltip, DoerRefs, receiverRefs))
+        if (targetCOM.comTags.Contains("overpenetration") && !targetscom.ValidateActorLength(ref this.tooltip, DoerRefs, receiverRefs, null, null, this))
         {
             isValid = false;
             return false;

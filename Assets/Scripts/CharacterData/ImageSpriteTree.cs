@@ -86,6 +86,26 @@ public class ImageSpriteEquipSelector
         return false;
     }
 
+    /// <summary>
+    /// Wardrobe editor "supported" check: an item-specific selector (itemTags set) that this item would satisfy once worn -
+    /// tags, layer, and one of its equip / cover slots (the slots Matches reaches it through). Visibility is not checked.
+    /// </summary>
+    public bool MatchesItem(Item_Instance item)
+    {
+        if (itemTags == null || itemTags.Count == 0 || !ItemAllowed(item)) return false;
+        var comp = item.Comp_Equippable;
+        if (comp == null || System.Array.IndexOf(WearLayers, comp.equipLayer) < 0 || !LayerAllowed(comp.equipLayer)) return false;
+        return AnySlotAllowed(comp.equipSlot) || AnySlotAllowed(comp.coverSlot);
+    }
+
+    bool AnySlotAllowed(List<BodyPartEquipSlot> itemSlots)
+    {
+        if (itemSlots == null) return false;
+        for (int i = 0; i < itemSlots.Count; i++)
+            if (itemSlots[i] != BodyPartEquipSlot.None && SlotAllowed(itemSlots[i])) return true;
+        return false;
+    }
+
     bool SlotAllowed(BodyPartEquipSlot slot) { return slots == null || slots.Count == 0 || slots.Contains(slot); }
     bool LayerAllowed(BodyEquipLayer layer) { return layers == null || layers.Count == 0 || layers.Contains(layer); }
 
@@ -133,6 +153,25 @@ public class ImageSpriteEquipSelector
         return score <= 1;
     }
 
+    /// <summary>
+    /// Every body part carrying the slot is covered by its Inner + Outer layers (GetSlotRevealingScore above Skin, equips and
+    /// covers, at least 1 = ShapeReveal or more; SeeThrough / Erotic do not clothe); false when no part carries it.
+    /// </summary>
+    public static bool IsSlotClothed(Character_Body body, BodyPartEquipSlot slot)
+    {
+        var parts = body?.Body;
+        if (parts == null) return false;
+        bool found = false;
+        for (int p = 0; p < parts.Count; p++)
+        {
+            var part = parts[p];
+            if (part?.availableSlots == null || !part.availableSlots.Contains(slot)) continue;
+            found = true;
+            if (part.GetSlotRevealingScore(slot, BodyEquipLayer.Skin) < 1) return false;
+        }
+        return found;
+    }
+
     /// <summary>Some carrier of the slot (body part or organ) is uncovered (existing IsSlotVisible rules).</summary>
     public static bool IsSlotExposed(Character_Body body, BodyPartEquipSlot slot)
     {
@@ -173,6 +212,8 @@ public class ImageSpriteGate
     public List<ImageSpriteEquipSelector> equipExclude = null;
     /// <summary>Every slot must be uncovered; no item needed.</summary>
     [JsonProperty(ItemConverterType = typeof(StringEnumConverter))] public List<BodyPartEquipSlot> exposed = null;
+    /// <summary>Every slot must be clothed: Inner + Outer coverage at least 1 (skin wear does not count, Erotic lowers it).</summary>
+    [JsonProperty(ItemConverterType = typeof(StringEnumConverter))] public List<BodyPartEquipSlot> clothed = null;
 
     public bool Passes(List<string> tags, Character_Trainable c)
     {
@@ -217,6 +258,11 @@ public class ImageSpriteGate
         {
             for (int i = 0; i < exposed.Count; i++)
                 if (body == null || !ImageSpriteEquipSelector.IsSlotExposed(body, exposed[i])) return false;
+        }
+        if (clothed != null)
+        {
+            for (int i = 0; i < clothed.Count; i++)
+                if (body == null || !ImageSpriteEquipSelector.IsSlotClothed(body, clothed[i])) return false;
         }
         return true;
     }

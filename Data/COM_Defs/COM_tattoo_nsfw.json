@@ -2,19 +2,18 @@
     "COMs": {
         "list": [
             {
-                "ID": "com_tattoo_fit_chest_self",
+                "ID": "com_tattoo_fit_chest",
                 "ActionPackageClass": "ActionPackage_Interaction",
-                "displayName": "com_tattoo_fit_chest_self",
+                "displayName": "com_tattoo_fit_chest_onTarget",
                 "hidden": true,
                 "GenerateCOM": {
                     "itemTag": "body_equipment_tattoo_tool",
                     "targetCOMClass": {
                         "$type": "COM_UseTattooTool, Assembly-CSharp",
-                        "ID": "com_tattoo_fit_chest_self",
+                        "ID": "com_tattoo_fit_chest",
                         "ActionPackageClass": "ActionPackage_Interaction",
-                        "displayName": "com_tattoo_fit_chest_self",
+                        "displayName": "com_tattoo_fit_chest_onTarget",
                         "itemFolder": "$itemID$",
-                        "selfOnly": true,
                         "targetSlot": "Torso",
                         "tattooIDs": [
                             "trace_tattoo_rose_chest",
@@ -27,7 +26,8 @@
                             "interaction",
                             "allowedDuringSex",
                             "permission_intimacy_high",
-                            "norepeat"
+                            "norepeat",
+                            "eventHandledComplete"
                         ],
                         "requirements": {
                             "requirement": {
@@ -53,62 +53,47 @@
                                         "treatDoerAsReceiver": true
                                     }
                                 },
-                                "displayName": "com_tattoo_fit_chest_self"
-                            }
-                        ],
-                        "AcceptanceCheck": {
-                            "baseAcceptanceValue": 40
-                        },
-                        "DifficultyCheck": {
-                            "baseD20Check": 0
-                        }
-                    }
-                }
-            },
-            {
-                "ID": "com_tattoo_fit_chest_onTarget",
-                "ActionPackageClass": "ActionPackage_Interaction",
-                "displayName": "com_tattoo_fit_chest_onTarget",
-                "hidden": true,
-                "GenerateCOM": {
-                    "itemTag": "body_equipment_tattoo_tool",
-                    "targetCOMClass": {
-                        "$type": "COM_UseTattooTool, Assembly-CSharp",
-                        "ID": "com_tattoo_fit_chest_onTarget",
-                        "ActionPackageClass": "ActionPackage_Interaction",
-                        "displayName": "com_tattoo_fit_chest_onTarget",
-                        "itemFolder": "$itemID$",
-                        "selfOnly": false,
-                        "targetSlot": "Torso",
-                        "tattooIDs": [
-                            "trace_tattoo_rose_chest",
-                            "trace_tattoo_butterfly_chest",
-                            "trace_tattoo_dragon_chest",
-                            "trace_tattoo_lewd_chest"
-                        ],
-                        "timeScale": 1,
-                        "comTags": [
-                            "interaction",
-                            "allowedDuringSex",
-                            "permission_intimacy_high",
-                            "norepeat"
-                        ],
-                        "requirements": {
-                            "requirement": {
-                                "req_Receivers": {
-                                    "BodyTags": [
-                                        "torso"
+                                "displayName": "com_tattoo_fit_chest_self",
+                                "useBaseDescription": false,
+                                "description_begin": {
+                                    "Entries": [
+                                        {
+                                            "conditions": [
+                                                {
+                                                    "validatePackage": {
+                                                        "existsMaster_NonActor": true
+                                                    }
+                                                }
+                                            ],
+                                            "texts": [
+                                                "com_tattoo_fit_chest_self_begin_ordered_1",
+                                                "com_tattoo_fit_chest_self_begin_ordered_2",
+                                                "com_tattoo_fit_chest_self_begin_ordered_3"
+                                            ]
+                                        },
+                                        {
+                                            "texts": [
+                                                "com_tattoo_fit_chest_self_begin_1",
+                                                "com_tattoo_fit_chest_self_begin_2",
+                                                "com_tattoo_fit_chest_self_begin_3"
+                                            ]
+                                        }
                                     ],
-                                    "requireSlots": [
-                                        "Torso"
+                                    "keepLooking": false
+                                },
+                                "description_remove": {
+                                    "Entries": [
+                                        {
+                                            "texts": [
+                                                "com_tattoo_fit_chest_self_remove_1",
+                                                "com_tattoo_fit_chest_self_remove_2",
+                                                "com_tattoo_fit_chest_self_remove_3"
+                                            ]
+                                        }
                                     ],
-                                    "minRevealingScore": 0,
-                                    "requireAction": false,
-                                    "requireConscious": false
+                                    "keepLooking": false
                                 }
-                            }
-                        },
-                        "variants": [
+                            },
                             {
                                 "requirements": {
                                     "requirement": {
@@ -125,24 +110,95 @@
                         },
                         "DifficultyCheck": {
                             "baseD20Check": 0
+                        },
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isTimestopped",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_tattoo_fit_chest_onTarget_begin_ts_1",
+                                        "com_tattoo_fit_chest_onTarget_begin_ts_2",
+                                        "com_tattoo_fit_chest_onTarget_begin_ts_3"
+                                    ]
+                                },
+                                {
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isUnconscious",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_tattoo_fit_chest_onTarget_begin_uc_1",
+                                        "com_tattoo_fit_chest_onTarget_begin_uc_2",
+                                        "com_tattoo_fit_chest_onTarget_begin_uc_3"
+                                    ]
+                                },
+                                {
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_tattoo_fit_chest_onTarget_begin_ordered_1",
+                                        "com_tattoo_fit_chest_onTarget_begin_ordered_2",
+                                        "com_tattoo_fit_chest_onTarget_begin_ordered_3"
+                                    ]
+                                },
+                                {
+                                    "texts": [
+                                        "com_tattoo_fit_chest_onTarget_begin_1",
+                                        "com_tattoo_fit_chest_onTarget_begin_2",
+                                        "com_tattoo_fit_chest_onTarget_begin_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_tattoo_fit_chest_onTarget_remove_1",
+                                        "com_tattoo_fit_chest_onTarget_remove_2",
+                                        "com_tattoo_fit_chest_onTarget_remove_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
                         }
                     }
                 }
             },
             {
-                "ID": "com_tattoo_fit_arm_self",
+                "ID": "com_tattoo_fit_arm",
                 "ActionPackageClass": "ActionPackage_Interaction",
-                "displayName": "com_tattoo_fit_arm_self",
+                "displayName": "com_tattoo_fit_arm_onTarget",
                 "hidden": true,
                 "GenerateCOM": {
                     "itemTag": "body_equipment_tattoo_tool",
                     "targetCOMClass": {
                         "$type": "COM_UseTattooTool, Assembly-CSharp",
-                        "ID": "com_tattoo_fit_arm_self",
+                        "ID": "com_tattoo_fit_arm",
                         "ActionPackageClass": "ActionPackage_Interaction",
-                        "displayName": "com_tattoo_fit_arm_self",
+                        "displayName": "com_tattoo_fit_arm_onTarget",
                         "itemFolder": "$itemID$",
-                        "selfOnly": true,
                         "targetSlot": "Arm",
                         "tattooIDs": [
                             "trace_tattoo_rose_arm",
@@ -154,7 +210,8 @@
                             "interaction",
                             "allowedDuringSex",
                             "permission_intimacy_high",
-                            "norepeat"
+                            "norepeat",
+                            "eventHandledComplete"
                         ],
                         "requirements": {
                             "requirement": {
@@ -180,61 +237,47 @@
                                         "treatDoerAsReceiver": true
                                     }
                                 },
-                                "displayName": "com_tattoo_fit_arm_self"
-                            }
-                        ],
-                        "AcceptanceCheck": {
-                            "baseAcceptanceValue": 40
-                        },
-                        "DifficultyCheck": {
-                            "baseD20Check": 0
-                        }
-                    }
-                }
-            },
-            {
-                "ID": "com_tattoo_fit_arm_onTarget",
-                "ActionPackageClass": "ActionPackage_Interaction",
-                "displayName": "com_tattoo_fit_arm_onTarget",
-                "hidden": true,
-                "GenerateCOM": {
-                    "itemTag": "body_equipment_tattoo_tool",
-                    "targetCOMClass": {
-                        "$type": "COM_UseTattooTool, Assembly-CSharp",
-                        "ID": "com_tattoo_fit_arm_onTarget",
-                        "ActionPackageClass": "ActionPackage_Interaction",
-                        "displayName": "com_tattoo_fit_arm_onTarget",
-                        "itemFolder": "$itemID$",
-                        "selfOnly": false,
-                        "targetSlot": "Arm",
-                        "tattooIDs": [
-                            "trace_tattoo_rose_arm",
-                            "trace_tattoo_butterfly_arm",
-                            "trace_tattoo_heart_arm"
-                        ],
-                        "timeScale": 1,
-                        "comTags": [
-                            "interaction",
-                            "allowedDuringSex",
-                            "permission_intimacy_high",
-                            "norepeat"
-                        ],
-                        "requirements": {
-                            "requirement": {
-                                "req_Receivers": {
-                                    "BodyTags": [
-                                        "arm"
+                                "displayName": "com_tattoo_fit_arm_self",
+                                "useBaseDescription": false,
+                                "description_begin": {
+                                    "Entries": [
+                                        {
+                                            "conditions": [
+                                                {
+                                                    "validatePackage": {
+                                                        "existsMaster_NonActor": true
+                                                    }
+                                                }
+                                            ],
+                                            "texts": [
+                                                "com_tattoo_fit_arm_self_begin_ordered_1",
+                                                "com_tattoo_fit_arm_self_begin_ordered_2",
+                                                "com_tattoo_fit_arm_self_begin_ordered_3"
+                                            ]
+                                        },
+                                        {
+                                            "texts": [
+                                                "com_tattoo_fit_arm_self_begin_1",
+                                                "com_tattoo_fit_arm_self_begin_2",
+                                                "com_tattoo_fit_arm_self_begin_3"
+                                            ]
+                                        }
                                     ],
-                                    "requireSlots": [
-                                        "Arm"
+                                    "keepLooking": false
+                                },
+                                "description_remove": {
+                                    "Entries": [
+                                        {
+                                            "texts": [
+                                                "com_tattoo_fit_arm_self_remove_1",
+                                                "com_tattoo_fit_arm_self_remove_2",
+                                                "com_tattoo_fit_arm_self_remove_3"
+                                            ]
+                                        }
                                     ],
-                                    "minRevealingScore": 0,
-                                    "requireAction": false,
-                                    "requireConscious": false
+                                    "keepLooking": false
                                 }
-                            }
-                        },
-                        "variants": [
+                            },
                             {
                                 "requirements": {
                                     "requirement": {
@@ -251,24 +294,95 @@
                         },
                         "DifficultyCheck": {
                             "baseD20Check": 0
+                        },
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isTimestopped",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_tattoo_fit_arm_onTarget_begin_ts_1",
+                                        "com_tattoo_fit_arm_onTarget_begin_ts_2",
+                                        "com_tattoo_fit_arm_onTarget_begin_ts_3"
+                                    ]
+                                },
+                                {
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isUnconscious",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_tattoo_fit_arm_onTarget_begin_uc_1",
+                                        "com_tattoo_fit_arm_onTarget_begin_uc_2",
+                                        "com_tattoo_fit_arm_onTarget_begin_uc_3"
+                                    ]
+                                },
+                                {
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_tattoo_fit_arm_onTarget_begin_ordered_1",
+                                        "com_tattoo_fit_arm_onTarget_begin_ordered_2",
+                                        "com_tattoo_fit_arm_onTarget_begin_ordered_3"
+                                    ]
+                                },
+                                {
+                                    "texts": [
+                                        "com_tattoo_fit_arm_onTarget_begin_1",
+                                        "com_tattoo_fit_arm_onTarget_begin_2",
+                                        "com_tattoo_fit_arm_onTarget_begin_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_tattoo_fit_arm_onTarget_remove_1",
+                                        "com_tattoo_fit_arm_onTarget_remove_2",
+                                        "com_tattoo_fit_arm_onTarget_remove_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
                         }
                     }
                 }
             },
             {
-                "ID": "com_tattoo_fit_lower_self",
+                "ID": "com_tattoo_fit_lower",
                 "ActionPackageClass": "ActionPackage_Interaction",
-                "displayName": "com_tattoo_fit_lower_self",
+                "displayName": "com_tattoo_fit_lower_onTarget",
                 "hidden": true,
                 "GenerateCOM": {
                     "itemTag": "body_equipment_tattoo_tool",
                     "targetCOMClass": {
                         "$type": "COM_UseTattooTool, Assembly-CSharp",
-                        "ID": "com_tattoo_fit_lower_self",
+                        "ID": "com_tattoo_fit_lower",
                         "ActionPackageClass": "ActionPackage_Interaction",
-                        "displayName": "com_tattoo_fit_lower_self",
+                        "displayName": "com_tattoo_fit_lower_onTarget",
                         "itemFolder": "$itemID$",
-                        "selfOnly": true,
                         "targetSlot": "Lower",
                         "tattooIDs": [
                             "trace_tattoo_lewd_lower",
@@ -281,7 +395,8 @@
                             "interaction",
                             "allowedDuringSex",
                             "permission_intimacy_high",
-                            "norepeat"
+                            "norepeat",
+                            "eventHandledComplete"
                         ],
                         "requirements": {
                             "requirement": {
@@ -307,62 +422,47 @@
                                         "treatDoerAsReceiver": true
                                     }
                                 },
-                                "displayName": "com_tattoo_fit_lower_self"
-                            }
-                        ],
-                        "AcceptanceCheck": {
-                            "baseAcceptanceValue": 40
-                        },
-                        "DifficultyCheck": {
-                            "baseD20Check": 0
-                        }
-                    }
-                }
-            },
-            {
-                "ID": "com_tattoo_fit_lower_onTarget",
-                "ActionPackageClass": "ActionPackage_Interaction",
-                "displayName": "com_tattoo_fit_lower_onTarget",
-                "hidden": true,
-                "GenerateCOM": {
-                    "itemTag": "body_equipment_tattoo_tool",
-                    "targetCOMClass": {
-                        "$type": "COM_UseTattooTool, Assembly-CSharp",
-                        "ID": "com_tattoo_fit_lower_onTarget",
-                        "ActionPackageClass": "ActionPackage_Interaction",
-                        "displayName": "com_tattoo_fit_lower_onTarget",
-                        "itemFolder": "$itemID$",
-                        "selfOnly": false,
-                        "targetSlot": "Lower",
-                        "tattooIDs": [
-                            "trace_tattoo_lewd_lower",
-                            "trace_tattoo_rose_lower",
-                            "trace_tattoo_dragon_lower",
-                            "trace_tattoo_owner_lower"
-                        ],
-                        "timeScale": 1,
-                        "comTags": [
-                            "interaction",
-                            "allowedDuringSex",
-                            "permission_intimacy_high",
-                            "norepeat"
-                        ],
-                        "requirements": {
-                            "requirement": {
-                                "req_Receivers": {
-                                    "BodyTags": [
-                                        "lower"
+                                "displayName": "com_tattoo_fit_lower_self",
+                                "useBaseDescription": false,
+                                "description_begin": {
+                                    "Entries": [
+                                        {
+                                            "conditions": [
+                                                {
+                                                    "validatePackage": {
+                                                        "existsMaster_NonActor": true
+                                                    }
+                                                }
+                                            ],
+                                            "texts": [
+                                                "com_tattoo_fit_lower_self_begin_ordered_1",
+                                                "com_tattoo_fit_lower_self_begin_ordered_2",
+                                                "com_tattoo_fit_lower_self_begin_ordered_3"
+                                            ]
+                                        },
+                                        {
+                                            "texts": [
+                                                "com_tattoo_fit_lower_self_begin_1",
+                                                "com_tattoo_fit_lower_self_begin_2",
+                                                "com_tattoo_fit_lower_self_begin_3"
+                                            ]
+                                        }
                                     ],
-                                    "requireSlots": [
-                                        "Lower"
+                                    "keepLooking": false
+                                },
+                                "description_remove": {
+                                    "Entries": [
+                                        {
+                                            "texts": [
+                                                "com_tattoo_fit_lower_self_remove_1",
+                                                "com_tattoo_fit_lower_self_remove_2",
+                                                "com_tattoo_fit_lower_self_remove_3"
+                                            ]
+                                        }
                                     ],
-                                    "minRevealingScore": 0,
-                                    "requireAction": false,
-                                    "requireConscious": false
+                                    "keepLooking": false
                                 }
-                            }
-                        },
-                        "variants": [
+                            },
                             {
                                 "requirements": {
                                     "requirement": {
@@ -379,6 +479,78 @@
                         },
                         "DifficultyCheck": {
                             "baseD20Check": 0
+                        },
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isTimestopped",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_tattoo_fit_lower_onTarget_begin_ts_1",
+                                        "com_tattoo_fit_lower_onTarget_begin_ts_2",
+                                        "com_tattoo_fit_lower_onTarget_begin_ts_3"
+                                    ]
+                                },
+                                {
+                                    "conditions": [
+                                        {
+                                            "validateChara": {
+                                                "statID": "isUnconscious",
+                                                "operand": "eq",
+                                                "value": "true",
+                                                "target": "receiver"
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_tattoo_fit_lower_onTarget_begin_uc_1",
+                                        "com_tattoo_fit_lower_onTarget_begin_uc_2",
+                                        "com_tattoo_fit_lower_onTarget_begin_uc_3"
+                                    ]
+                                },
+                                {
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_tattoo_fit_lower_onTarget_begin_ordered_1",
+                                        "com_tattoo_fit_lower_onTarget_begin_ordered_2",
+                                        "com_tattoo_fit_lower_onTarget_begin_ordered_3"
+                                    ]
+                                },
+                                {
+                                    "texts": [
+                                        "com_tattoo_fit_lower_onTarget_begin_1",
+                                        "com_tattoo_fit_lower_onTarget_begin_2",
+                                        "com_tattoo_fit_lower_onTarget_begin_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_tattoo_fit_lower_onTarget_remove_1",
+                                        "com_tattoo_fit_lower_onTarget_remove_2",
+                                        "com_tattoo_fit_lower_onTarget_remove_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
                         }
                     }
                 }
@@ -388,12 +560,84 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "com_tattoo_fit_chest_self": "纹身：胸口（自己）",
-                "com_tattoo_fit_chest_onTarget": "纹身：胸口",
-                "com_tattoo_fit_arm_self": "纹身：手臂（自己）",
-                "com_tattoo_fit_arm_onTarget": "纹身：手臂",
-                "com_tattoo_fit_lower_self": "纹身：小腹（自己）",
-                "com_tattoo_fit_lower_onTarget": "纹身：小腹"
+                "com_tattoo_fit_chest_self": "给自己胸口纹身",
+                "com_tattoo_fit_chest_onTarget": "给$target$胸口纹身",
+                "com_tattoo_fit_arm_self": "给自己手臂纹身",
+                "com_tattoo_fit_arm_onTarget": "给$target$手臂纹身",
+                "com_tattoo_fit_lower_self": "给自己小腹纹身",
+                "com_tattoo_fit_lower_onTarget": "给$target$小腹纹身",
+                "com_tattoo_fit_chest_self_begin_ordered_1": "$doer.firstname$依言拿起$name$，对准了自己的胸口",
+                "com_tattoo_fit_chest_self_begin_ordered_2": "$doer.firstname$照着吩咐握起$name$，准备在自己的胸口上纹身",
+                "com_tattoo_fit_chest_self_begin_ordered_3": "$doer.firstname$应下命令，将$name$贴近自己的胸口",
+                "com_tattoo_fit_chest_self_begin_1": "$doer.firstname$拿起$name$，准备在自己的胸口上纹身",
+                "com_tattoo_fit_chest_self_begin_2": "$doer.firstname$握着$name$，低头对准了自己的胸口",
+                "com_tattoo_fit_chest_self_begin_3": "$doer.firstname$端起$name$，凑近自己的胸口",
+                "com_tattoo_fit_chest_self_remove_1": "$doer.firstname$收起了$name$，停止了对自己胸口的纹身",
+                "com_tattoo_fit_chest_self_remove_2": "$doer.firstname$放下了$name$，没有继续",
+                "com_tattoo_fit_chest_self_remove_3": "$doer.firstname$中止了纹身动作",
+                "com_tattoo_fit_chest_onTarget_begin_ts_1": "$doer.firstname$趁着时间静止，拿起$name$对准了$receiver.firstname$的胸口",
+                "com_tattoo_fit_chest_onTarget_begin_ts_2": "静止的空气里，$doer.firstname$握着$name$贴上$receiver.firstname$的胸口",
+                "com_tattoo_fit_chest_onTarget_begin_ts_3": "$doer.firstname$贴近一动不动的$receiver.firstname$，用$name$在其胸口上准备落针",
+                "com_tattoo_fit_chest_onTarget_begin_uc_1": "$doer.firstname$趁$receiver.firstname$毫无意识，拿起$name$对准其胸口",
+                "com_tattoo_fit_chest_onTarget_begin_uc_2": "$doer.firstname$握着$name$，凑近昏睡中的$receiver.firstname$的胸口",
+                "com_tattoo_fit_chest_onTarget_begin_uc_3": "面对毫无防备的$receiver.firstname$，$doer.firstname$将$name$抵上其胸口",
+                "com_tattoo_fit_chest_onTarget_begin_ordered_1": "$doer.firstname$依言拿起$name$，准备为$receiver.firstname$的胸口纹身",
+                "com_tattoo_fit_chest_onTarget_begin_ordered_2": "$doer.firstname$照着吩咐握起$name$，对准$receiver.firstname$的胸口",
+                "com_tattoo_fit_chest_onTarget_begin_ordered_3": "$doer.firstname$应下命令，将$name$凑近$receiver.firstname$的胸口",
+                "com_tattoo_fit_chest_onTarget_begin_1": "$doer.firstname$拿起$name$，准备在$receiver.firstname$的胸口上纹身",
+                "com_tattoo_fit_chest_onTarget_begin_2": "$doer.firstname$握着$name$凑近$receiver.firstname$的胸口，准备挑选图案",
+                "com_tattoo_fit_chest_onTarget_begin_3": "$doer.firstname$端起$name$，对准了$receiver.firstname$的胸口",
+                "com_tattoo_fit_chest_onTarget_remove_1": "$doer.firstname$收起了$name$，停止了对$receiver.firstname$胸口的纹身",
+                "com_tattoo_fit_chest_onTarget_remove_2": "$doer.firstname$放下了$name$，没有继续落针",
+                "com_tattoo_fit_chest_onTarget_remove_3": "$doer.firstname$中止了对$receiver.firstname$胸口的纹身动作",
+                "com_tattoo_fit_arm_self_begin_ordered_1": "$doer.firstname$依言拿起$name$，对准了自己的手臂",
+                "com_tattoo_fit_arm_self_begin_ordered_2": "$doer.firstname$照着吩咐握起$name$，准备在自己的手臂上纹身",
+                "com_tattoo_fit_arm_self_begin_ordered_3": "$doer.firstname$应下命令，将$name$贴近自己的手臂",
+                "com_tattoo_fit_arm_self_begin_1": "$doer.firstname$拿起$name$，准备在自己的手臂上纹身",
+                "com_tattoo_fit_arm_self_begin_2": "$doer.firstname$握着$name$，低头对准了自己的手臂",
+                "com_tattoo_fit_arm_self_begin_3": "$doer.firstname$端起$name$，凑近自己的手臂",
+                "com_tattoo_fit_arm_self_remove_1": "$doer.firstname$收起了$name$，停止了对自己手臂的纹身",
+                "com_tattoo_fit_arm_self_remove_2": "$doer.firstname$放下了$name$，没有继续",
+                "com_tattoo_fit_arm_self_remove_3": "$doer.firstname$中止了纹身动作",
+                "com_tattoo_fit_arm_onTarget_begin_ts_1": "$doer.firstname$趁着时间静止，拿起$name$对准了$receiver.firstname$的手臂",
+                "com_tattoo_fit_arm_onTarget_begin_ts_2": "静止的空气里，$doer.firstname$握着$name$贴上$receiver.firstname$的手臂",
+                "com_tattoo_fit_arm_onTarget_begin_ts_3": "$doer.firstname$贴近一动不动的$receiver.firstname$，用$name$在其手臂上准备落针",
+                "com_tattoo_fit_arm_onTarget_begin_uc_1": "$doer.firstname$趁$receiver.firstname$毫无意识，拿起$name$对准其手臂",
+                "com_tattoo_fit_arm_onTarget_begin_uc_2": "$doer.firstname$握着$name$，凑近昏睡中的$receiver.firstname$的手臂",
+                "com_tattoo_fit_arm_onTarget_begin_uc_3": "面对毫无防备的$receiver.firstname$，$doer.firstname$将$name$抵上其手臂",
+                "com_tattoo_fit_arm_onTarget_begin_ordered_1": "$doer.firstname$依言拿起$name$，准备为$receiver.firstname$的手臂纹身",
+                "com_tattoo_fit_arm_onTarget_begin_ordered_2": "$doer.firstname$照着吩咐握起$name$，对准$receiver.firstname$的手臂",
+                "com_tattoo_fit_arm_onTarget_begin_ordered_3": "$doer.firstname$应下命令，将$name$凑近$receiver.firstname$的手臂",
+                "com_tattoo_fit_arm_onTarget_begin_1": "$doer.firstname$拿起$name$，准备在$receiver.firstname$的手臂上纹身",
+                "com_tattoo_fit_arm_onTarget_begin_2": "$doer.firstname$握着$name$凑近$receiver.firstname$的手臂，准备挑选图案",
+                "com_tattoo_fit_arm_onTarget_begin_3": "$doer.firstname$端起$name$，对准了$receiver.firstname$的手臂",
+                "com_tattoo_fit_arm_onTarget_remove_1": "$doer.firstname$收起了$name$，停止了对$receiver.firstname$手臂的纹身",
+                "com_tattoo_fit_arm_onTarget_remove_2": "$doer.firstname$放下了$name$，没有继续落针",
+                "com_tattoo_fit_arm_onTarget_remove_3": "$doer.firstname$中止了对$receiver.firstname$手臂的纹身动作",
+                "com_tattoo_fit_lower_self_begin_ordered_1": "$doer.firstname$依言拿起$name$，对准了自己的小腹",
+                "com_tattoo_fit_lower_self_begin_ordered_2": "$doer.firstname$照着吩咐握起$name$，准备在自己的小腹上纹身",
+                "com_tattoo_fit_lower_self_begin_ordered_3": "$doer.firstname$应下命令，将$name$贴近自己的小腹",
+                "com_tattoo_fit_lower_self_begin_1": "$doer.firstname$拿起$name$，准备在自己的小腹上纹身",
+                "com_tattoo_fit_lower_self_begin_2": "$doer.firstname$握着$name$，低头对准了自己的小腹",
+                "com_tattoo_fit_lower_self_begin_3": "$doer.firstname$端起$name$，凑近自己的小腹",
+                "com_tattoo_fit_lower_self_remove_1": "$doer.firstname$收起了$name$，停止了对自己小腹的纹身",
+                "com_tattoo_fit_lower_self_remove_2": "$doer.firstname$放下了$name$，没有继续",
+                "com_tattoo_fit_lower_self_remove_3": "$doer.firstname$中止了纹身动作",
+                "com_tattoo_fit_lower_onTarget_begin_ts_1": "$doer.firstname$趁着时间静止，拿起$name$对准了$receiver.firstname$的小腹",
+                "com_tattoo_fit_lower_onTarget_begin_ts_2": "静止的空气里，$doer.firstname$握着$name$贴上$receiver.firstname$的小腹",
+                "com_tattoo_fit_lower_onTarget_begin_ts_3": "$doer.firstname$贴近一动不动的$receiver.firstname$，用$name$在其小腹上准备落针",
+                "com_tattoo_fit_lower_onTarget_begin_uc_1": "$doer.firstname$趁$receiver.firstname$毫无意识，拿起$name$对准其小腹",
+                "com_tattoo_fit_lower_onTarget_begin_uc_2": "$doer.firstname$握着$name$，凑近昏睡中的$receiver.firstname$的小腹",
+                "com_tattoo_fit_lower_onTarget_begin_uc_3": "面对毫无防备的$receiver.firstname$，$doer.firstname$将$name$抵上其小腹",
+                "com_tattoo_fit_lower_onTarget_begin_ordered_1": "$doer.firstname$依言拿起$name$，准备为$receiver.firstname$的小腹纹身",
+                "com_tattoo_fit_lower_onTarget_begin_ordered_2": "$doer.firstname$照着吩咐握起$name$，对准$receiver.firstname$的小腹",
+                "com_tattoo_fit_lower_onTarget_begin_ordered_3": "$doer.firstname$应下命令，将$name$凑近$receiver.firstname$的小腹",
+                "com_tattoo_fit_lower_onTarget_begin_1": "$doer.firstname$拿起$name$，准备在$receiver.firstname$的小腹上纹身",
+                "com_tattoo_fit_lower_onTarget_begin_2": "$doer.firstname$握着$name$凑近$receiver.firstname$的小腹，准备挑选图案",
+                "com_tattoo_fit_lower_onTarget_begin_3": "$doer.firstname$端起$name$，对准了$receiver.firstname$的小腹",
+                "com_tattoo_fit_lower_onTarget_remove_1": "$doer.firstname$收起了$name$，停止了对$receiver.firstname$小腹的纹身",
+                "com_tattoo_fit_lower_onTarget_remove_2": "$doer.firstname$放下了$name$，没有继续落针",
+                "com_tattoo_fit_lower_onTarget_remove_3": "$doer.firstname$中止了对$receiver.firstname$小腹的纹身动作"
             },
             "en-us": {
                 "com_tattoo_fit_chest_self": "Apply chest tattoo (self)",
@@ -401,7 +645,79 @@
                 "com_tattoo_fit_arm_self": "Apply arm tattoo (self)",
                 "com_tattoo_fit_arm_onTarget": "Apply arm tattoo",
                 "com_tattoo_fit_lower_self": "Apply lower tattoo (self)",
-                "com_tattoo_fit_lower_onTarget": "Apply lower tattoo"
+                "com_tattoo_fit_lower_onTarget": "Apply lower tattoo",
+                "com_tattoo_fit_chest_self_begin_ordered_1": "Following orders, $doer.firstname$ holds $name$ to their own chest",
+                "com_tattoo_fit_chest_self_begin_ordered_2": "As instructed, $doer.firstname$ prepares to tattoo their own chest with $name$",
+                "com_tattoo_fit_chest_self_begin_ordered_3": "$doer.firstname$ obeys and brings $name$ up to their chest",
+                "com_tattoo_fit_chest_self_begin_1": "$doer.firstname$ takes $name$ and prepares to tattoo their own chest",
+                "com_tattoo_fit_chest_self_begin_2": "$doer.firstname$ holds $name$ against their chest",
+                "com_tattoo_fit_chest_self_begin_3": "$doer.firstname$ lines up $name$ on their own chest",
+                "com_tattoo_fit_chest_self_remove_1": "$doer.firstname$ stops tattooing their chest",
+                "com_tattoo_fit_chest_self_remove_2": "$doer.firstname$ puts $name$ aside and stops",
+                "com_tattoo_fit_chest_self_remove_3": "$doer.firstname$ aborts the tattooing",
+                "com_tattoo_fit_chest_onTarget_begin_ts_1": "While time is frozen, $doer.firstname$ holds $name$ to $receiver.firstname$'s chest",
+                "com_tattoo_fit_chest_onTarget_begin_ts_2": "In stopped time, $doer.firstname$ lines up $name$ against $receiver.firstname$'s chest",
+                "com_tattoo_fit_chest_onTarget_begin_ts_3": "$doer.firstname$ leans over the motionless $receiver.firstname$ with $name$ aimed at their chest",
+                "com_tattoo_fit_chest_onTarget_begin_uc_1": "While $receiver.firstname$ is unconscious, $doer.firstname$ holds $name$ to their chest",
+                "com_tattoo_fit_chest_onTarget_begin_uc_2": "$doer.firstname$ brings $name$ up to the unconscious $receiver.firstname$'s chest",
+                "com_tattoo_fit_chest_onTarget_begin_uc_3": "With $receiver.firstname$ out cold, $doer.firstname$ readies $name$ on their chest",
+                "com_tattoo_fit_chest_onTarget_begin_ordered_1": "Following orders, $doer.firstname$ readies $name$ for $receiver.firstname$'s chest",
+                "com_tattoo_fit_chest_onTarget_begin_ordered_2": "As instructed, $doer.firstname$ aims $name$ at $receiver.firstname$'s chest",
+                "com_tattoo_fit_chest_onTarget_begin_ordered_3": "$doer.firstname$ obeys and holds $name$ to $receiver.firstname$'s chest",
+                "com_tattoo_fit_chest_onTarget_begin_1": "$doer.firstname$ takes $name$ and prepares to tattoo $receiver.firstname$'s chest",
+                "com_tattoo_fit_chest_onTarget_begin_2": "$doer.firstname$ holds $name$ near $receiver.firstname$'s chest",
+                "com_tattoo_fit_chest_onTarget_begin_3": "$doer.firstname$ lines up $name$ against $receiver.firstname$'s chest",
+                "com_tattoo_fit_chest_onTarget_remove_1": "$doer.firstname$ stops tattooing $receiver.firstname$'s chest",
+                "com_tattoo_fit_chest_onTarget_remove_2": "$doer.firstname$ sets $name$ aside and stops",
+                "com_tattoo_fit_chest_onTarget_remove_3": "$doer.firstname$ pulls $name$ back from $receiver.firstname$'s chest",
+                "com_tattoo_fit_arm_self_begin_ordered_1": "Following orders, $doer.firstname$ holds $name$ to their own arm",
+                "com_tattoo_fit_arm_self_begin_ordered_2": "As instructed, $doer.firstname$ prepares to tattoo their own arm with $name$",
+                "com_tattoo_fit_arm_self_begin_ordered_3": "$doer.firstname$ obeys and brings $name$ up to their arm",
+                "com_tattoo_fit_arm_self_begin_1": "$doer.firstname$ takes $name$ and prepares to tattoo their own arm",
+                "com_tattoo_fit_arm_self_begin_2": "$doer.firstname$ holds $name$ against their arm",
+                "com_tattoo_fit_arm_self_begin_3": "$doer.firstname$ lines up $name$ on their own arm",
+                "com_tattoo_fit_arm_self_remove_1": "$doer.firstname$ stops tattooing their arm",
+                "com_tattoo_fit_arm_self_remove_2": "$doer.firstname$ puts $name$ aside and stops",
+                "com_tattoo_fit_arm_self_remove_3": "$doer.firstname$ aborts the tattooing",
+                "com_tattoo_fit_arm_onTarget_begin_ts_1": "While time is frozen, $doer.firstname$ holds $name$ to $receiver.firstname$'s arm",
+                "com_tattoo_fit_arm_onTarget_begin_ts_2": "In stopped time, $doer.firstname$ lines up $name$ against $receiver.firstname$'s arm",
+                "com_tattoo_fit_arm_onTarget_begin_ts_3": "$doer.firstname$ leans over the motionless $receiver.firstname$ with $name$ aimed at their arm",
+                "com_tattoo_fit_arm_onTarget_begin_uc_1": "While $receiver.firstname$ is unconscious, $doer.firstname$ holds $name$ to their arm",
+                "com_tattoo_fit_arm_onTarget_begin_uc_2": "$doer.firstname$ brings $name$ up to the unconscious $receiver.firstname$'s arm",
+                "com_tattoo_fit_arm_onTarget_begin_uc_3": "With $receiver.firstname$ out cold, $doer.firstname$ readies $name$ on their arm",
+                "com_tattoo_fit_arm_onTarget_begin_ordered_1": "Following orders, $doer.firstname$ readies $name$ for $receiver.firstname$'s arm",
+                "com_tattoo_fit_arm_onTarget_begin_ordered_2": "As instructed, $doer.firstname$ aims $name$ at $receiver.firstname$'s arm",
+                "com_tattoo_fit_arm_onTarget_begin_ordered_3": "$doer.firstname$ obeys and holds $name$ to $receiver.firstname$'s arm",
+                "com_tattoo_fit_arm_onTarget_begin_1": "$doer.firstname$ takes $name$ and prepares to tattoo $receiver.firstname$'s arm",
+                "com_tattoo_fit_arm_onTarget_begin_2": "$doer.firstname$ holds $name$ near $receiver.firstname$'s arm",
+                "com_tattoo_fit_arm_onTarget_begin_3": "$doer.firstname$ lines up $name$ against $receiver.firstname$'s arm",
+                "com_tattoo_fit_arm_onTarget_remove_1": "$doer.firstname$ stops tattooing $receiver.firstname$'s arm",
+                "com_tattoo_fit_arm_onTarget_remove_2": "$doer.firstname$ sets $name$ aside and stops",
+                "com_tattoo_fit_arm_onTarget_remove_3": "$doer.firstname$ pulls $name$ back from $receiver.firstname$'s arm",
+                "com_tattoo_fit_lower_self_begin_ordered_1": "Following orders, $doer.firstname$ holds $name$ to their own lower belly",
+                "com_tattoo_fit_lower_self_begin_ordered_2": "As instructed, $doer.firstname$ prepares to tattoo their own lower belly with $name$",
+                "com_tattoo_fit_lower_self_begin_ordered_3": "$doer.firstname$ obeys and brings $name$ up to their lower belly",
+                "com_tattoo_fit_lower_self_begin_1": "$doer.firstname$ takes $name$ and prepares to tattoo their own lower belly",
+                "com_tattoo_fit_lower_self_begin_2": "$doer.firstname$ holds $name$ against their lower belly",
+                "com_tattoo_fit_lower_self_begin_3": "$doer.firstname$ lines up $name$ on their own lower belly",
+                "com_tattoo_fit_lower_self_remove_1": "$doer.firstname$ stops tattooing their lower belly",
+                "com_tattoo_fit_lower_self_remove_2": "$doer.firstname$ puts $name$ aside and stops",
+                "com_tattoo_fit_lower_self_remove_3": "$doer.firstname$ aborts the tattooing",
+                "com_tattoo_fit_lower_onTarget_begin_ts_1": "While time is frozen, $doer.firstname$ holds $name$ to $receiver.firstname$'s lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_ts_2": "In stopped time, $doer.firstname$ lines up $name$ against $receiver.firstname$'s lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_ts_3": "$doer.firstname$ leans over the motionless $receiver.firstname$ with $name$ aimed at their lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_uc_1": "While $receiver.firstname$ is unconscious, $doer.firstname$ holds $name$ to their lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_uc_2": "$doer.firstname$ brings $name$ up to the unconscious $receiver.firstname$'s lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_uc_3": "With $receiver.firstname$ out cold, $doer.firstname$ readies $name$ on their lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_ordered_1": "Following orders, $doer.firstname$ readies $name$ for $receiver.firstname$'s lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_ordered_2": "As instructed, $doer.firstname$ aims $name$ at $receiver.firstname$'s lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_ordered_3": "$doer.firstname$ obeys and holds $name$ to $receiver.firstname$'s lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_1": "$doer.firstname$ takes $name$ and prepares to tattoo $receiver.firstname$'s lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_2": "$doer.firstname$ holds $name$ near $receiver.firstname$'s lower belly",
+                "com_tattoo_fit_lower_onTarget_begin_3": "$doer.firstname$ lines up $name$ against $receiver.firstname$'s lower belly",
+                "com_tattoo_fit_lower_onTarget_remove_1": "$doer.firstname$ stops tattooing $receiver.firstname$'s lower belly",
+                "com_tattoo_fit_lower_onTarget_remove_2": "$doer.firstname$ sets $name$ aside and stops",
+                "com_tattoo_fit_lower_onTarget_remove_3": "$doer.firstname$ pulls $name$ back from $receiver.firstname$'s lower belly"
             }
         }
     }

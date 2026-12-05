@@ -278,6 +278,8 @@ public class OutfitEquipmentPreview
         public readonly Dictionary<(BodyEquipLayer layer, BodyPartEquipSlot slot), Item_Instance> covers = new Dictionary<(BodyEquipLayer, BodyPartEquipSlot), Item_Instance>();
         public bool external;
         public int externalIndex = -1;
+        /// <summary> preview grid cell index: parts and their organs in body order (part, its organs, next part...) </summary>
+        public int cellIndex = -1;
         public Holder parent;
         public List<BodyPartEquipSlot> underSlots;
     }
@@ -349,7 +351,7 @@ public class OutfitEquipmentPreview
         int extIdx = 0;
         foreach (var part in character.Body.Body)
         {
-            var h = new Holder { external = true, externalIndex = extIdx++ };
+            var h = new Holder { external = true, externalIndex = extIdx++, cellIndex = holders.Count };
             foreach (var layer in part.equipLayers) foreach (var slot in part.availableSlots)
             {
                 part.TryGetEquip(out var item, layer, slot);
@@ -360,7 +362,7 @@ public class OutfitEquipmentPreview
             holders.Add(h);
             foreach (var organ in part.internals)
             {
-                var inner = new Holder { parent = h, underSlots = organ.Base.coverSlots?.Count > 0 ? organ.Base.coverSlots : part.availableSlots };
+                var inner = new Holder { parent = h, underSlots = organ.Base.coverSlots?.Count > 0 ? organ.Base.coverSlots : part.availableSlots, cellIndex = holders.Count };
                 foreach (var layer in organ.equipLayers) foreach (var slot in organ.availableSlots)
                 {
                     organ.TryGetEquip(out var item, layer, slot);
@@ -486,9 +488,17 @@ public class OutfitEquipmentPreview
         originalItems.Clear();
         originalItems.AddRange(equipped.Keys);
         foreach (var old in originalItems)
+        {
+            // worn sex toys follow overrideInternal, never the layer overrides (Plan_OutfitSexToys.md)
+            if (OutfitUtility.IsSexToy(old))
+            {
+                if (resolved.OverridesInternal) Remove(old);
+                continue;
+            }
             if (old.RefID <= -2 || (resolved.Overrides(old.Comp_Equippable.equipLayer)
                 && Character_Trainable.CanUnequip(old.Comp_Equippable, unequipArmor: true)
                 && holders.Any(h => h.external && h.main.Values.Contains(old)))) Remove(old);
+        }
         if (resolved.pieces != null) foreach (var piece in resolved.pieces)
         {
             var item = OutfitUtility.CreatePiece(piece, out reason);
@@ -528,7 +538,8 @@ public class OutfitEquipmentPreview
         return result;
     }
 
-    public bool TryGetProjectedSlot(int externalPartIndex, BodyEquipLayer layer, BodyPartEquipSlot slot,
+    /// <summary> cellIndex: parts and their organs in body order (part, its organs, next part...), every one counted </summary>
+    public bool TryGetProjectedSlot(int cellIndex, BodyEquipLayer layer, BodyPartEquipSlot slot,
         out Item_Instance item, out bool isCover, out bool isOutfitPiece)
     {
         item = null;
@@ -537,7 +548,7 @@ public class OutfitEquipmentPreview
         for (int i = 0; i < holders.Count; i++)
         {
             var h = holders[i];
-            if (!h.external || h.externalIndex != externalPartIndex) continue;
+            if (h.cellIndex != cellIndex) continue;
             var key = (layer, slot);
             if (h.main.TryGetValue(key, out item) && item != null)
             {
@@ -557,7 +568,7 @@ public class OutfitEquipmentPreview
     }
 
     /// <summary>
-    /// Non-mutating hover preview: computes which external (partIndex, layer, slot) cells would receive candidate
+    /// Non-mutating hover preview: computes which (cellIndex, layer, slot) cells would receive candidate
     /// (addedSlots) and which existing items/cells would be displaced or conflict (replacedItems, conflictSlots).
     /// </summary>
     public void SimulateHoverAdd(Item_Instance candidate,
@@ -571,7 +582,7 @@ public class OutfitEquipmentPreview
         var comp = candidate?.Comp_Equippable;
         if (comp == null || comp.equipSlot == null || comp.equipSlot.Count == 0) return;
 
-        // every main slot on the first external holder carrying it (multi-part items highlight every holder's cell)
+        // every main slot on the first holder carrying it, part or organ (multi-part items highlight every holder's cell)
         slotTargets.Clear();
         seenMainKeys.Clear();
         foreach (var slot in comp.equipSlot)
@@ -580,7 +591,7 @@ public class OutfitEquipmentPreview
             if (!seenMainKeys.Add(key)) continue;
             foreach (var h in holders)
             {
-                if (!h.external || !h.main.ContainsKey(key)) continue;
+                if (!h.main.ContainsKey(key)) continue;
                 slotTargets.Add((h, key));
                 break;
             }
@@ -589,22 +600,23 @@ public class OutfitEquipmentPreview
 
         foreach (var target in slotTargets)
         {
-            addedSlots.Add((target.holder.externalIndex, target.key.layer, target.key.slot));
+            addedSlots.Add((target.holder.cellIndex, target.key.layer, target.key.slot));
             if (target.holder.main.TryGetValue(target.key, out var old) && old != null) replacedItems.Add(old);
         }
 
         if (comp.coverSlot != null && comp.coverSlot.Count > 0)
         {
+            // mirrors PutOn: parts take covers in their cover table, organs in their main table
             var rem = new List<BodyPartEquipSlot>(comp.coverSlot);
             foreach (var h in holders)
             {
-                if (!h.external) continue;
+                var table = h.external ? h.covers : h.main;
                 for (int i = rem.Count - 1; i >= 0; i--)
                 {
                     var key = (comp.equipLayer, rem[i]);
-                    if (!h.covers.ContainsKey(key)) continue;
-                    addedSlots.Add((h.externalIndex, comp.equipLayer, rem[i]));
-                    if (h.covers.TryGetValue(key, out var old) && old != null) replacedItems.Add(old);
+                    if (!table.ContainsKey(key)) continue;
+                    addedSlots.Add((h.cellIndex, comp.equipLayer, rem[i]));
+                    if (table.TryGetValue(key, out var old) && old != null) replacedItems.Add(old);
                     rem.RemoveAt(i);
                 }
             }
@@ -614,13 +626,12 @@ public class OutfitEquipmentPreview
         {
             foreach (var h in holders)
             {
-                if (!h.external) continue;
                 foreach (var kv in h.main)
                     if (kv.Value != null && replacedItems.Contains(kv.Value))
-                        conflictSlots.Add((h.externalIndex, kv.Key.layer, kv.Key.slot));
+                        conflictSlots.Add((h.cellIndex, kv.Key.layer, kv.Key.slot));
                 foreach (var kv in h.covers)
                     if (kv.Value != null && replacedItems.Contains(kv.Value))
-                        conflictSlots.Add((h.externalIndex, kv.Key.layer, kv.Key.slot));
+                        conflictSlots.Add((h.cellIndex, kv.Key.layer, kv.Key.slot));
             }
         }
     }
@@ -632,11 +643,10 @@ public class OutfitEquipmentPreview
         if (existing == null) return;
         foreach (var h in holders)
         {
-            if (!h.external) continue;
             foreach (var kv in h.main)
-                if (kv.Value == existing) removedSlots.Add((h.externalIndex, kv.Key.layer, kv.Key.slot));
+                if (kv.Value == existing) removedSlots.Add((h.cellIndex, kv.Key.layer, kv.Key.slot));
             foreach (var kv in h.covers)
-                if (kv.Value == existing) removedSlots.Add((h.externalIndex, kv.Key.layer, kv.Key.slot));
+                if (kv.Value == existing) removedSlots.Add((h.cellIndex, kv.Key.layer, kv.Key.slot));
         }
     }
 

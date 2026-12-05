@@ -11,7 +11,9 @@
                 "fixclothes_expel_declined": "$self.name$ doesn't spit, leaving it in the mouth.",
                 "fixclothes_expel_mouth": "$self.name$ leans over the sink, spits out what was in the mouth and rinses. $fixMouthMsg$.",
                 "fixclothes_wash": "$self.name$ splashes water on the face. Washed off: $fixWashReport$.",
-                "fixclothes_plain": "$self.name$ straightens their clothes and takes a breather."
+                "fixclothes_plain": "$self.name$ straightens their clothes and takes a breather.",
+                "fixclothes_outfit_question": "$self.name$ is tidied up. Which outfit to change into?",
+                "fixclothes_outfit_changed": "$self.name$ finishes changing and smooths out the hem in front of the mirror."
             }
         }
     }

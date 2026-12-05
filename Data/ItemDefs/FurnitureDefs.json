@@ -68,7 +68,7 @@
             "givesJob":
             [ { "comTags":["furniture","bed"] },
             { "comTags":["furniture","computer"] },
-            { "comID":["com_furniture_changeOutfit"] } ]
+            { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] } ]
         },
         {
             "ID":"furniture_bed_booth_luxury",
@@ -84,8 +84,8 @@
             { "comTags":["furniture","computer"] },
             { "comTags":["furniture","bathroom"] },
             { "comTags":["furniture","shower"] },
-            { "comID":["com_furniture_restroom_fix"] },
-            { "comID":["com_furniture_changeOutfit"] } ]
+            { "comID":["com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] },
+            { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] } ]
         },
         {
             "ID":"furniture_sofa_3",
@@ -226,8 +226,8 @@
             "Tags":["rarity_common","plumbing","allowPrivacy"],
             "givesJob": [
                 { "comTags":["furniture","bathroom"] },
-            { "comID":["com_furniture_restroom_fix"] },
-            { "comID":["com_furniture_changeOutfit"] } ]
+            { "comID":["com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] },
+            { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] } ]
         },
         {
             "ID":"furniture_toilet_shower_set",
@@ -241,8 +241,8 @@
             "givesJob":
             [ { "comTags":["furniture","bathroom"] },
             { "comTags":["furniture","shower"] },
-            { "comID":["com_furniture_restroom_fix"] },
-            { "comID":["com_furniture_changeOutfit"] } ]
+            { "comID":["com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] },
+            { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] } ]
         },
         {
             "ID":"furniture_toilet_stall",
@@ -255,8 +255,8 @@
             "occupancy": { "isRoomDivider": true, "blocksVisibility": true, "allowSexJob": true },
             "givesJob":
             [ { "comTags":["furniture","bathroom"] },
-            { "comID":["com_furniture_restroom_fix"] },
-            { "comID":["com_furniture_changeOutfit"] } ]
+            { "comID":["com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] },
+            { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] } ]
         },
         {
             "ID":"furniture_public_toilet_stall",
@@ -278,7 +278,7 @@
             "value":30000,
             "Tags":["rarity_common","plumbing"],
             "givesJob":
-            [ { "comID":["com_furniture_restroom_fix"] } ]
+            [ { "comID":["com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] } ]
         },
         {
             "ID":"furniture_fitting_room",
@@ -290,7 +290,7 @@
             "_comments_occupancy":"shop fitting room as standalone furniture: a room divider for one, like a toilet stall - entered and left explicitly, hides who is inside. Replaces a separate fitting room (Docs/Furniture/Plan_FurnitureOccupancy.md 2.1)",
             "occupancy": { "isRoomDivider": true, "blocksVisibility": true, "allowSexJob": true },
             "givesJob":
-            [ { "comID":["com_furniture_changeOutfit"] } ]
+            [ { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] } ]
         },
         {
             "ID":"furniture_dresser",
@@ -301,8 +301,8 @@
             "Tags":["rarity_common"],
             "_comment":"bedroom dresser with mirror: freshen up (redress + clean face) and outfit change without walking to the floor toilet. Homes whose rooms lack an in-room bathroom (JP world 2LDK/4LDK)",
             "givesJob":
-            [ { "comID":["com_furniture_restroom_fix"] },
-            { "comID":["com_furniture_changeOutfit"] } ]
+            [ { "comID":["com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] },
+            { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] } ]
         },
         {
             "ID":"furniture_table_1_chair_1",
@@ -479,8 +479,8 @@
             [   { "comTags":["furniture","bed"] },
                 { "comTags":["furniture","food_getmeal"] } ,
                 { "comTags":["furniture","food_meal"] },
-                { "comID":["com_furniture_restroom_fix"] },
-                { "comID":["com_furniture_changeOutfit"] } ]
+                { "comID":["com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] },
+                { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] } ]
         },
         {
             "ID":"furniture_marker_outdoor_path",
@@ -566,7 +566,7 @@
             "furnitureSize":0,
             "value":50000,
             "Tags":["rarity_common"],
-            "givesJob": [ { "comID":["com_furniture_changeOutfit","com_furniture_restroom_fix"] } ]
+            "givesJob": [ { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other", "com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] } ]
         },
         {
             "ID":"furniture_bench",

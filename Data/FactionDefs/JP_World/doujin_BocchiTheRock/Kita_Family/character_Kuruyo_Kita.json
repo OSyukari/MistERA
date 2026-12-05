@@ -35,9 +35,9 @@
       { "ID": "clothing_skin_bra" },
       { "ID": "clothing_skin_panty" },
       { "ID": "clothing_skin_socks" },
-      { "ID": "clothing_jp_gu_chiffon_blouse" },
-      { "ID": "clothing_jp_gu_highwaist_skirt" },
-      { "ID": "clothing_jp_gu_ballet_flats" }
+      { "ID": "clothing_jp_chiffon_blouse" },
+      { "ID": "clothing_jp_highwaist_skirt" },
+      { "ID": "clothing_jp_ballet_flats" }
     ],
     "CharacterCard": "<Kuruyo_Kita>\nIdentity: Kuruyo Kita, an adult woman, Ikuyo Kita's mother and Minoru Kita's wife. She lives with her husband and daughter. Her occupation as a homemaker is a user-approved non-canon adaptation.\nLife: Her daughter's schoolwork, guitar and vocal practice, performance plans and visitors share the family's time and home. She has Ikuyo's school friend Tsuguko Sasaki's contact and asks her about Ikuyo.\nCharacter: The supplied family supplement describes her as the stricter parent, cautious about her daughter's safety and plans after misplaced trust caused Ikuyo trouble. Minoru takes a gentler, more easygoing approach. These family descriptions come from secondary material.\nAppearance: The brown hair, brown eyes, fair skin, average build and body measurements used by this implementation are generic defaults. Detailed original appearance and any previous employment remain unspecified.\n</Kuruyo_Kita>"
   },

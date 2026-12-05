@@ -1,0 +1,223 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_pen_A_self_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_toy_pen_A_self_Begin_self_1",
+                                "pb_com_toy_pen_A_self_Begin_self_2",
+                                "pb_com_toy_pen_A_self_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "pb_com_toy_pen_A_self_Begin_fb_1",
+                                "pb_com_toy_pen_A_self_Begin_fb_2",
+                                "pb_com_toy_pen_A_self_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_pen_A_self_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 进行中",
+                            "responses": [
+                                "pb_com_toy_pen_A_self_Ongoing_self_1",
+                                "pb_com_toy_pen_A_self_Ongoing_self_2",
+                                "pb_com_toy_pen_A_self_Ongoing_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "pb_com_toy_pen_A_self_Ongoing_fb_1",
+                                "pb_com_toy_pen_A_self_Ongoing_fb_2",
+                                "pb_com_toy_pen_A_self_Ongoing_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_pen_A_self",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_toy_pen_A_self_self_1",
+                                "pb_com_toy_pen_A_self_self_2",
+                                "pb_com_toy_pen_A_self_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "pb_com_toy_pen_A_self_fb_1",
+                                "pb_com_toy_pen_A_self_fb_2",
+                                "pb_com_toy_pen_A_self_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_pen_A_self_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "pb_com_toy_pen_A_self_Refuse_self_1",
+                                "pb_com_toy_pen_A_self_Refuse_self_2",
+                                "pb_com_toy_pen_A_self_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "pb_com_toy_pen_A_self_Refuse_fb_1",
+                                "pb_com_toy_pen_A_self_Refuse_fb_2",
+                                "pb_com_toy_pen_A_self_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_pen_A_self_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandClimax",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 高潮",
+                            "responses": [
+                                "pb_com_toy_pen_A_self_Climax_self_1",
+                                "pb_com_toy_pen_A_self_Climax_self_2",
+                                "pb_com_toy_pen_A_self_Climax_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（任何状态）",
+                            "responses": [
+                                "pb_com_toy_pen_A_self_Climax_fb_1",
+                                "pb_com_toy_pen_A_self_Climax_fb_2",
+                                "pb_com_toy_pen_A_self_Climax_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_toy_pen_A_self_Begin_self_1": "“嘶……慢慢往后穴里送，别急。”",
+                "pb_com_toy_pen_A_self_Begin_self_2": "$self$调整着角度缓缓抽动：“还挺刺激的……”",
+                "pb_com_toy_pen_A_self_Begin_self_3": "“唔……力道自己掌控倒是挺顺手。”",
+                "pb_com_toy_pen_A_self_Begin_fb_1": "“嘶……慢慢往后穴里送，别急。”",
+                "pb_com_toy_pen_A_self_Begin_fb_2": "$self$调整着角度缓缓抽动：“还挺刺激的……”",
+                "pb_com_toy_pen_A_self_Begin_fb_3": "“唔……力道自己掌控倒是挺顺手。”",
+                "pb_com_toy_pen_A_self_Ongoing_self_1": "“唔……哈……还真挺有感觉的……”",
+                "pb_com_toy_pen_A_self_Ongoing_self_2": "$self$手腕加快了些节奏，呼吸渐渐急促。",
+                "pb_com_toy_pen_A_self_Ongoing_self_3": "“嘶……再往里顶一点……”",
+                "pb_com_toy_pen_A_self_Ongoing_fb_1": "“唔……哈……还真挺有感觉的……”",
+                "pb_com_toy_pen_A_self_Ongoing_fb_2": "$self$手腕加快了些节奏，呼吸渐渐急促。",
+                "pb_com_toy_pen_A_self_Ongoing_fb_3": "“嘶……再往里顶一点……”",
+                "pb_com_toy_pen_A_self_self_1": "“呼……舒坦多了，出了一身汗。”",
+                "pb_com_toy_pen_A_self_self_2": "$self$缓了缓呼吸，收起手里的动作。",
+                "pb_com_toy_pen_A_self_self_3": "“嗯，效果比预想的好。”",
+                "pb_com_toy_pen_A_self_fb_1": "“呼……舒坦多了，出了一身汗。”",
+                "pb_com_toy_pen_A_self_fb_2": "$self$缓了缓呼吸，收起手里的动作。",
+                "pb_com_toy_pen_A_self_fb_3": "“嗯，效果比预想的好。”",
+                "pb_com_toy_pen_A_self_Refuse_self_1": "“没兴致自己用这个，算了。”",
+                "pb_com_toy_pen_A_self_Refuse_self_2": "$self$把玩具放回一旁：“没那心情。”",
+                "pb_com_toy_pen_A_self_Refuse_self_3": "“免了，不想折腾。”",
+                "pb_com_toy_pen_A_self_Refuse_fb_1": "“没兴致自己用这个，算了。”",
+                "pb_com_toy_pen_A_self_Refuse_fb_2": "$self$把玩具放回一旁：“没那心情。”",
+                "pb_com_toy_pen_A_self_Refuse_fb_3": "“免了，不想折腾。”",
+                "pb_com_toy_pen_A_self_Climax_self_1": "“唔……到了……哈啊——！”",
+                "pb_com_toy_pen_A_self_Climax_self_2": "$self$呼吸一滞，浑身颤抖着迎来了高潮。",
+                "pb_com_toy_pen_A_self_Climax_self_3": "“呼……真够劲儿的……”",
+                "pb_com_toy_pen_A_self_Climax_fb_1": "“唔……到了……哈啊——！”",
+                "pb_com_toy_pen_A_self_Climax_fb_2": "$self$呼吸一滞，浑身颤抖着迎来了高潮。",
+                "pb_com_toy_pen_A_self_Climax_fb_3": "“呼……真够劲儿的……”"
+            }
+        }
+    }
+}

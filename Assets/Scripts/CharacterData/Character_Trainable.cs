@@ -521,14 +521,16 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     public bool hasStatKeyword(string statKeyword)
     {
         if (statKeyword == "") return true;
-        if (this.Race.removeStatsKeyword.Contains(statKeyword) ||
-            this.RaceTemplates.Any(t => t.removeStatsKeyword.Contains(statKeyword)))
-            return false;
+        // plain loops: hot (StatsManager.Mood, willingness checks) - a captured lambda allocated per call
+        var templates = this.RaceTemplates;
+        if (this.Race.removeStatsKeyword.Contains(statKeyword)) return false;
+        for (int i = 0; i < templates.Count; i++)
+            if (templates[i].removeStatsKeyword.Contains(statKeyword)) return false;
 
         // check race prop
-        if (this.Race.addStatsKeyword.Contains(statKeyword)
-            || this.RaceTemplates.Any(t => t.addStatsKeyword.Contains(statKeyword)))
-            return true;
+        if (this.Race.addStatsKeyword.Contains(statKeyword)) return true;
+        for (int i = 0; i < templates.Count; i++)
+            if (templates[i].addStatsKeyword.Contains(statKeyword)) return true;
 
         return false;
     }
@@ -2952,7 +2954,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// <summary>
     /// This check ideally should be more complex.
     /// </summary>
-    [JsonIgnore] public bool isUndressed { get { return canRedress; } }
+    [JsonIgnore] public bool isUndressed { get { return Body != null && HasFittingRedressCandidate(BodyEquipLayer.None); } }
     /// <summary>
     /// Something the character owns and should wear is not worn and fits an empty slot: an unworn inventory clothing
     /// item (layers the active outfit overrides excluded) or an unworn active outfit piece. See GetRedressCandidates.
@@ -2963,6 +2965,14 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     public bool CanRedress(BodyEquipLayer layer)
     {
         if (Body == null) return false;
+        // an outfit toy piece that can get its toy now: only the full Redress fits toys (Character_Wardrobe.FitToyPieces)
+        if (layer == BodyEquipLayer.None && Wardrobe?.HasFittableToyPiece() == true) return true;
+        return HasFittingRedressCandidate(layer);
+    }
+
+    /// <summary> a clothing redress candidate fits an empty slot (no toy pieces - isUndressed reads clothes only) </summary>
+    bool HasFittingRedressCandidate(BodyEquipLayer layer)
+    {
         foreach (var item in GetRedressCandidates(layer))
         {
             if (Body.CanEquipWithoutReplacing(item)) return true;
@@ -3097,9 +3107,11 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     public bool EquipItem(int itemRefID, bool forceEquip = false)
         => RequestEquipItem(itemRefID, forceEquip);
 
+    /// <param name="prep">an outfit fitting (Character_Wardrobe.FitToy): the item's fit event may prepare the toy first
+    /// (EquipmentEventUtility.SetPrepStrings)</param>
     internal bool RequestEquipItem(int itemRefID, bool forceEquip, bool preserveProtected = false,
         BodyInternal_Instance target = null, Func<bool> stillWanted = null, Action<bool> finished = null,
-        Character_Trainable initiator = null)
+        Character_Trainable initiator = null, bool prep = false)
     {
         var item = Body.ResolveEquip(itemRefID);
         var comp = EquipmentEventUtility.NormalizeConfigurableItem(item);
@@ -3109,7 +3121,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             if (Body.IsEquipped(itemRefID)) return false;
             return EquipmentEventUtility.RequestSlotConfiguration(this, initiator, item, (_, chosenOrgan) =>
             {
-                RequestEquipItem(itemRefID, forceEquip, preserveProtected, chosenOrgan, stillWanted, finished, initiator);
+                RequestEquipItem(itemRefID, forceEquip, preserveProtected, chosenOrgan, stillWanted, finished, initiator, prep);
             });
         }
         if (string.IsNullOrEmpty(comp.EquipEventID))
@@ -3120,7 +3132,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 && !Body.IsEquipped(itemRefID) && (stillWanted == null || stillWanted())
                 && (target == null || Body.Internals.Contains(target)),
             () => CommitEquipItem(itemRefID, forceEquip, preserveProtected: true, target: target), finished,
-            initiator: initiator, itemRefID: itemRefID);
+            initiator: initiator, itemRefID: itemRefID, targetOrgan: target, prep: prep);
     }
 
     internal bool CommitEquipItem(int itemRefID, bool forceEquip = false, bool preserveProtected = false,
@@ -3136,6 +3148,8 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 //Stats.RefreshAllStats(true);
                 if (Body.EquipItem(itemRefID, comp.equipCount, forceEquip, preserveProtected, target))
                 {
+                    if (comp.ShowEquipSlotInName && item.boundEquipSlot == BodyPartEquipSlot.None && comp.equipSlot.Count == 1)
+                        item.SetBoundEquipSlot(comp.equipSlot[0]);
                     NotePutOn(itemRefID);
                     Skills.RefreshAvailableSkillChecks();
                     if (comp.statModifiers.Count > 0) this.Stats.RefreshAllStats(true);
@@ -3145,6 +3159,16 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                         scr_UpdateHandler.current?.EventHandler?.SyncDeviceSchedule(this, item, resetTimer: true);
                     }
                     this.PortraitManager.ClearHandlerCache();
+                    // a dildo / plug put in ends the sex acts using the slots it now fills (slot-based, Plan_SexAutoUndress.md);
+                    // the act lists change in the serial callback drain, never from inside the parallel update
+                    if (comp.OccupiesCavity && CurrentJob is Job_Sex_Group scene)
+                    {
+                        var slots = new List<BodyPartEquipSlot>();
+                        Body.CollectOrganSlotsOf(itemRefID, slots);
+                        var handler = scr_UpdateHandler.current;
+                        if (slots.Count > 0 && handler != null && handler.Updating) handler.AddEventCallback(() => scene.EndActsUsingSlots(this, slots));
+                        else if (slots.Count > 0) scene.EndActsUsingSlots(this, slots);
+                    }
                     return true;
                 }
                 else
@@ -4138,8 +4162,8 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         }
         if (CanUnequip(comp, RevealingFilter, unequipArmor))
         {
-            // the organ it was worn on, read before it comes off (a filled condom's discard options)
-            var wornOrgan = comp.singleUse ? Body.GetInternalByEquipRef(itemRefID) : null;
+            // the organ it was worn on, read before it comes off (filled condom discard / inserted bottle liquid transfer)
+            var wornOrgan = (comp.singleUse || instance.Comp_Ingestible != null) ? Body.GetInternalByEquipRef(itemRefID) : null;
             // where it was worn, for the used item's note - read before it comes off
             string wornOn = comp.singleUse && !string.IsNullOrEmpty(comp.UsedItemNote)
                 ? SingleUseEquipUtility.DescribeWornOn(this, itemRefID, wornOrgan) : "";
@@ -4147,15 +4171,20 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             if (Body.UnequipItem(itemRefID))
             {
                 NoteTakenOff(itemRefID);
+                // off after all: a sex scene's auto-undress block on it is lifted (Plan_SexAutoUndress.md)
+                (CurrentJob as Job_Sex_Group)?.ClearAutoUndressBlock(RefID, itemRefID);
                 if (comp.statModifiers.Count > 0) this.Stats.RefreshAllStats(true);
                 if (instance.Comp_Vibrator != null)
                 {
                     this.Stats?.RefreshDeviceHolds();
                     scr_UpdateHandler.current?.EventHandler?.SyncDeviceSchedule(this, instance);
                 }
+                // inserted liquid container (beer can / wine bottle): pour any undigested liquid into the now-unsealed organ
+                if (wornOrgan != null && wornOrgan.canContain && instance.Comp_Ingestible != null && instance.Comp_Ingestible.amount > 0f)
+                    wornOrgan.TransferRemainingLiquidFromEquip(instance);
                 Skills.RefreshAvailableSkillChecks();
                 this.PortraitManager.ClearHandlerCache();
-                // one-time use (condom): used up when it comes off - destroyed, its used variant left on the floor
+                // one-time use (condom / inserted bottle): used up when it comes off - destroyed, its used variant left on the floor
                 if (comp.singleUse && itemRefID >= 0) SingleUseEquipUtility.ConsumeTakenOff(this, instance, comp, wornOrgan, takenOffBySelf, wornOn);
                 return true;
             }
@@ -4255,6 +4284,8 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     {
         if (layer == BodyEquipLayer.None)
         {
+            // the active outfit's sex toy pieces come from the inventory through their own fitting (Plan_OutfitSexToys.md)
+            Wardrobe?.FitToyPieces();
             Redress(BodyEquipLayer.Skin);
             Redress(BodyEquipLayer.Inner);
             Redress(BodyEquipLayer.Outer);
@@ -4428,6 +4459,9 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         var comp = item?.Comp_Equippable;
         if (comp == null || (layer != BodyEquipLayer.None && comp.equipLayer != layer)) return false;
         if (comp.NeedsSlotConfig) return false;
+        // sex toys are never default clothes: worn only when an outfit's toy piece asks (Character_Wardrobe.FitToyPieces)
+        // or fitted by hand / a command / an event (Plan_OutfitSexToys.md)
+        if (OutfitUtility.IsSexToy(item)) return false;
         if (isOutfitPiece && projectedOutfit == null && Wardrobe?.ManagesEquipmentEvent(item.RefID) == true) return false;
         if (projectedOutfit != null) return !projectedOutfit.Overrides(comp.equipLayer);
         if (!isOutfitPiece && Wardrobe != null && Wardrobe.OverridesLayer(comp.equipLayer)) return false;

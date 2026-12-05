@@ -35,9 +35,9 @@
     ],
     "initialInventory": [{ "ID": "clothing_skin_briefs" },
       { "ID": "clothing_skin_socks" },
-      { "ID": "clothing_jp_aoy_dress_shirt" },
-      { "ID": "clothing_jp_aoy_chino_pants" },
-      { "ID": "clothing_jp_aoy_slim_suit" },
+      { "ID": "clothing_jp_dress_shirt" },
+      { "ID": "clothing_jp_chino_pants" },
+      { "ID": "clothing_jp_slim_suit" },
       { "ID": "clothing_inner_shoes" }
     ],
     "CharacterCard": "<Minoru_Kita>\nIdentity: Minoru Kita, an adult man, Ikuyo Kita's father and Kuruyo Kita's husband. He lives with his wife and daughter. His profession as a doctor is a user-approved non-canon adaptation.\nLife: His daughter balances school, singing and guitar with Kessoku Band. The family shares a home where practice, study, sleep and visitors affect one another.\nCharacter: The supplied family supplement describes him as the gentler, more easygoing parent, interested in youth trends. Kuruyo is more cautious about their daughter's safety and plans. These family descriptions come from secondary material.\nAppearance: The brown hair, brown eyes, fair skin, average build and body measurements used by this implementation are generic defaults. Detailed original appearance, medical specialty and workplace history remain unspecified.\n</Minoru_Kita>"

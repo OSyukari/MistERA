@@ -150,7 +150,8 @@ public partial class EvaluationPackage
                 || (Package?.PreviewPermissionGrants == PermissionGrantSource.Request && PermissionService.AcceptsRequest(self, holder, query))))
                 continue;
 
-            string label = definition.missingTooltip != ""
+            // label text only when collected (Modifiers.labels)
+            string label = !result.labels ? "" : definition.missingTooltip != ""
                 ? LocalizeDictionary.QueryThenParse(definition.missingTooltip)
                 : LocalizeDictionary.QueryThenParse("ui_permission_missing").Replace("$permission$", LocalizeDictionary.QueryThenParse(definition.displayName));
             int penalty = 0;
@@ -169,7 +170,7 @@ public partial class EvaluationPackage
                     refuses = false;
                     bool pushedInScene = job is Job_Sex_Group scene && scene.HasPermissionPush(self.RefID, holder.RefID, definition.ID);
                     // preview: say on the tooltip line that the granter will make a demand
-                    if (!permissionRequestsAsked && !Package.isForced && !pushedInScene && !self.Climaxing)
+                    if (result.labels && !permissionRequestsAsked && !Package.isForced && !pushedInScene && !self.Climaxing)
                         label += LocalizeDictionary.QueryThenParse("ui_permission_missing_softEvent");
                     break;
                 default:
@@ -178,13 +179,13 @@ public partial class EvaluationPackage
             }
             if (refuses)
             {
-                result.AddModifier(self.RefID, $"[{label}]", 0);
+                if (result.labels) result.AddModifier(self.RefID, $"[{label}]", 0);
                 result.RateValue = 0;
             }
             else
             {
                 penalty = matched.penalty ?? definition.missingPermissionPenalty ?? 0;
-                result.AddModifier(self.RefID, $"[{label}]", penalty);
+                if (result.labels) result.AddModifier(self.RefID, $"[{label}]", penalty);
                 result.bonus += penalty;
             }
             if (definition.legacyConsent) result.hasPermission = false;
@@ -329,11 +330,49 @@ public partial class EvaluationPackage
         return true;
     }
 
+    // BuildPermissionContext per side, for the current Evaluate: the request check builds it twice (doer -> master, doer ->
+    // receiver) and the response check twice, from identical inputs. Dropped with the tag cache (InvalidateTagCache).
+    [JsonIgnore] HashSet<string> contextOwnerTags_doer, contextComTags_doer, contextOwnerTags_receiver, contextComTags_receiver;
+    [JsonIgnore] Character_Trainable contextGranter_doer, contextGranter_receiver;
+
+    void ClearPermissionContextCache()
+    {
+        contextGranter_doer = null;
+        contextGranter_receiver = null;
+    }
+
     void BuildPermissionContext(bool isDoer, Character_Trainable granter, out HashSet<string> ownerTags, out HashSet<string> comTags)
     {
-        ownerTags = new HashSet<string>(StringComparer.Ordinal);
-        comTags = new HashSet<string>(StringComparer.Ordinal);
+        if (isDoer)
+        {
+            if (contextOwnerTags_doer == null)
+            {
+                contextOwnerTags_doer = new HashSet<string>(StringComparer.Ordinal);
+                contextComTags_doer = new HashSet<string>(StringComparer.Ordinal);
+            }
+            ownerTags = contextOwnerTags_doer;
+            comTags = contextComTags_doer;
+            if (ReferenceEquals(contextGranter_doer, granter)) return;
+            contextGranter_doer = null;
+        }
+        else
+        {
+            if (contextOwnerTags_receiver == null)
+            {
+                contextOwnerTags_receiver = new HashSet<string>(StringComparer.Ordinal);
+                contextComTags_receiver = new HashSet<string>(StringComparer.Ordinal);
+            }
+            ownerTags = contextOwnerTags_receiver;
+            comTags = contextComTags_receiver;
+            if (ReferenceEquals(contextGranter_receiver, granter)) return;
+            contextGranter_receiver = null;
+        }
+        ownerTags.Clear();
+        comTags.Clear();
         foreach (var collector in PermissionContextCollectors) collector(this, isDoer, granter, ownerTags, comTags);
+        // marked built only once complete
+        if (isDoer) contextGranter_doer = granter;
+        else contextGranter_receiver = granter;
     }
 
     /// <summary>
@@ -428,7 +467,13 @@ public partial class EvaluationPackage
     static void CollectPermissionSceneTags(EvaluationPackage ep, bool isDoer, Character_Trainable granter,
         HashSet<string> ownerTags, HashSet<string> comTags)
     {
-        var participants = new HashSet<int>();
+        // comTags is filled by CollectPermissionBaseTags, which runs first: no rule reading a scene tag can match this
+        // command (e.g. a non-sex one) -> the scene tags change nothing, skip the room scan
+        var index = scr_System_Serializer.current?.MasterList?.PermissionDefinitions;
+        if (index == null || !index.SceneTagsMatter(isDoer, comTags)) return;
+
+        var participants = sceneParticipantsScratch;
+        participants.Clear();
         var job = ep.job;
         if (job is Job_Sex_Group)
         {
@@ -439,14 +484,20 @@ public partial class EvaluationPackage
 
         var room = job?.ParentRoom ?? granter.CurrentRoom;
         if (room == null) return;
-        foreach (var c in room.RoomChara)
+        var occupants = room.RoomChara;
+        for (int i = 0; i < occupants.Count; i++)
         {
+            var c = occupants[i];
             if (c == null || participants.Contains(c.RefID) || c == granter) continue;
-            if (c.isSleeping || c.Stats.isConsciousnessUnconscious || c.isTimeStopped) continue;
+            // awake and conscious: cached by the room per occupant (Room_Instance.OccupantCanNotice)
+            if (c.isTimeStopped || !room.OccupantCanNotice(i)) continue;
             // a stall's door hides the scene (room dividers blocking visibility)
             if (!(ep.Package != null ? MapUtility.CanSee(c, ep.Package) : MapUtility.CanSee(c, granter))) continue;
             ownerTags.Add("scene_observed");
             break;
         }
     }
+
+    // CollectPermissionSceneTags' participant set, reused (main thread only)
+    static readonly HashSet<int> sceneParticipantsScratch = new HashSet<int>();
 }

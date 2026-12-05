@@ -183,6 +183,7 @@ public class TA_Renderer
         {
             sb.AppendLine(TA_Text.Get(mode == TA_Mode.Kojo ? "doc.header.howToWriteKojo" : "doc.header.howToWrite"));
             sb.AppendLine();
+            UnitNotesBlock();
             if (mode == TA_Mode.Kojo)
             {
                 var instructions = snap.layers[Target]["info"]?["authoringInstructions"] as JArray;
@@ -198,6 +199,40 @@ public class TA_Renderer
             sb.AppendLine(ModListBlock(snap.shared["modList"] as JArray));
             sb.AppendLine();
         }
+    }
+
+    void UnitNotesBlock()
+    {
+        var unit = (string)snap.shared["unit"];
+        var note = TA_Store.GetUnitNote(unit);
+        if (note == null)
+        {
+            var unitID = (string)snap.shared["unitID"];
+            if (!string.IsNullOrEmpty(unitID) && unitID != unit) note = TA_Store.GetUnitNote(unitID);
+        }
+        if (note == null) return;
+        string context = null, focus = null;
+        if (note is JObject o)
+        {
+            context = ((string)o["context"])?.Trim();
+            focus = ((string)o["focus"])?.Trim();
+        }
+        else if (note.Type == JTokenType.String)
+        {
+            focus = ((string)note)?.Trim();
+        }
+        if (string.IsNullOrEmpty(context) && string.IsNullOrEmpty(focus)) return;
+        sb.AppendLine(TA_Text.Get("doc.header.unitNotesHeader"));
+        if (!string.IsNullOrEmpty(context)) AppendUnitNoteField(TA_Text.Get("doc.header.unitNotesContext"), context);
+        if (!string.IsNullOrEmpty(focus)) AppendUnitNoteField(TA_Text.Get("doc.header.unitNotesFocus"), focus);
+        sb.AppendLine();
+    }
+
+    void AppendUnitNoteField(string label, string text)
+    {
+        var lines = text.Replace("\r", "").Split('\n');
+        sb.AppendLine($"> - **{label}**：{lines[0]}");
+        for (int i = 1; i < lines.Length; i++) sb.AppendLine(">   " + lines[i]);
     }
 
     /// <summary>Loaded data mods, as recorded at extraction ([{id, name, version, folder}]).</summary>

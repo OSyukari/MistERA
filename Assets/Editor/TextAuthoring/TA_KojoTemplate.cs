@@ -153,6 +153,8 @@ public static class TA_KojoTemplate
         /// requireSelfAction / requireTargetAction false (a state the command never allows needs no field).
         /// </summary>
         public bool doerUnaware, receiverUnaware;
+        /// <summary>The player can order the command (TA_CommandCases.CaseFacts.orderable: comTag sex / allowedDuringSex).</summary>
+        public bool orderable;
 
         /// <summary>The speaker of this key can be unable to act: its side, or either side when the role isn't fixed.</summary>
         public bool SpeakerUnaware { get { return side == "doer" ? doerUnaware : side == "receiver" ? receiverUnaware : doerUnaware || receiverUnaware; } }
@@ -902,6 +904,7 @@ public static class TA_KojoTemplate
             case "allDoers": return cmd.allDoers;
             case "doerUnaware": return cmd.doerUnaware;
             case "receiverUnaware": return cmd.receiverUnaware;
+            case "orderable": return cmd.orderable;
         }
         warnings.Add($"{tpl.id} required: unknown fact {w}");
         return false;

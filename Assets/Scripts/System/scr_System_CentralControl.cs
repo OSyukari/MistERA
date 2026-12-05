@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using MistEra.Updates;
 using TMPro;
 using UnityEngine;
@@ -685,7 +686,11 @@ public class scr_System_CentralControl : MonoBehaviour
         else return false;
     }
 
-    public Sprite MakeSprite(string path, Texture2D tex)
+    /// <summary>
+    /// Caches tex under path and returns its sprite. meshType: FullRect skips the alpha outline scan of Tight (slow on large textures);
+    /// UI Images draw a quad either way unless useSpriteMesh is set.
+    /// </summary>
+    public Sprite MakeSprite(string path, Texture2D tex, SpriteMeshType meshType = SpriteMeshType.Tight)
     {
         if (tex == null) return SpriteAsset.transparent;
 
@@ -702,10 +707,52 @@ public class scr_System_CentralControl : MonoBehaviour
         }
 
 
-        if (!this.texSprites.ContainsKey(path)) this.texSprites.Add(path, Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100.0f));
+        if (!this.texSprites.ContainsKey(path)) this.texSprites.Add(path, Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100.0f, 0, meshType));
 
         this.textureUseCounter[path] = PortraitCacheHour;
         return this.texSprites[path];
+    }
+
+    /// <summary>Cached texture (with or without a sprite) for path; refreshes its use counter like GetSprite.</summary>
+    public bool GetTexture(string path, out Texture2D tex)
+    {
+        if (this.textures.TryGetValue(path, out tex) && tex != null)
+        {
+            this.textureUseCounter[path] = PortraitCacheHour;
+            return true;
+        }
+        tex = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Caches a composite source texture and its trim under key, without creating a sprite (the compositor only needs the texture).
+    /// Same lifetime as MakeSprite. Returns the cached texture and trim (tex is destroyed when another one is already cached).
+    /// Trimmed textures must use their own keys: a plain sprite lookup of the image path would show the cut texture misplaced.
+    /// </summary>
+    public Texture2D CacheTexture(string key, Texture2D tex, ref AssetsLoader.CompositeSourceTrim trim)
+    {
+        if (tex == null) return null;
+        if (this.textureUseCounter.Count > 40) OnDayUpdate(1);
+        if (this.textures.TryGetValue(key, out var existing) && existing != null)
+        {
+            if (existing != tex) Destroy(tex);
+            tex = existing;
+            if (this.textureTrims.TryGetValue(key, out var existingTrim)) trim = existingTrim;
+        }
+        else
+        {
+            this.textures[key] = tex;
+            this.textureTrims[key] = trim;
+        }
+        this.textureUseCounter[key] = PortraitCacheHour;
+        return tex;
+    }
+
+    /// <summary>Trim stored by CacheTexture for key; false = none (the texture is the whole image).</summary>
+    public bool TryGetTextureTrim(string key, out AssetsLoader.CompositeSourceTrim trim)
+    {
+        return this.textureTrims.TryGetValue(key, out trim);
     }
     protected void UnloadTextureCacheDefinitive(string key)
     {
@@ -720,6 +767,7 @@ public class scr_System_CentralControl : MonoBehaviour
             Destroy(texture2D);
             textures.Remove(key);
         }
+        textureTrims.Remove(key);
     }
     public void UnloadTextureCache(string path)
     {
@@ -730,6 +778,8 @@ public class scr_System_CentralControl : MonoBehaviour
     Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
     Dictionary<string, int> textureUseCounter = new Dictionary<string, int>();
     Dictionary<string, Sprite> texSprites = new Dictionary<string, Sprite>();
+    /// <summary>Composite source textures cached by CacheTexture: where each sits on its original image.</summary>
+    Dictionary<string, AssetsLoader.CompositeSourceTrim> textureTrims = new Dictionary<string, AssetsLoader.CompositeSourceTrim>();
 
     readonly Dictionary<string, List<PortraitManager.CharaPortrait>[]> globalPortraitHandlers =
         new Dictionary<string, List<PortraitManager.CharaPortrait>[]>(StringComparer.OrdinalIgnoreCase);
@@ -741,17 +791,13 @@ public class scr_System_CentralControl : MonoBehaviour
             || string.IsNullOrEmpty(scr_System_Serializer.current?.GlobalPortraitTemplateJson)) return emptyGlobalPortraitHandlers;
         if (!globalPortraitHandlers.TryGetValue(templateID, out var lists))
         {
-            float tempStart = Time.realtimeSinceStartup; // TEMP debug
             lists = new[] { new List<PortraitManager.CharaPortrait>(), new List<PortraitManager.CharaPortrait>() };
             var template = scr_System_Serializer.current.MasterList.Character_Bases.GetByID(templateID)?.Portrait;
-            var entries = template?.useGlobalHandler;
             FillGlobalPortraitHandlers(template, lists[0]);
             // Variants are shared with the folder cache, which receives new image paths in place.
             if (GeneratedPortraitRegistry.TryGetVersion(templateID, out _))
                 FillGeneratedPortraitHandlers(templateID, lists[1]);
             globalPortraitHandlers.Add(templateID, lists);
-            // TEMP debug: first-time per-template build cost
-            if (LogPrefs.DLog_Portrait_Spine) Debug.Log($"[SpineTEMP] GlobalPortraitHandlers build [{templateID}] took {(Time.realtimeSinceStartup - tempStart) * 1000f:F1}ms global {lists[0].Count} generated {lists[1].Count} useGlobalHandler {(entries == null ? 0 : entries.Count)} frame {Time.frameCount}");
         }
         return generatedAssets ? (GeneratedPortraitRegistry.Enabled ? lists[1] : emptyGlobalPortraitHandlers) : lists[0];
     }
@@ -1251,7 +1297,7 @@ public class scr_System_CentralControl : MonoBehaviour
             return;
         }
 
-        SaveFile save = JsonConvert.DeserializeObject<SaveFile>(File.ReadAllText(path), UtilityEX.SerializerSettings);
+        SaveFile save = SaveFile.Read(path);
 
         // no load browser here: a missing mod refuses the load (hard fail, before anything is wiped),
         // other mod list differences are only logged
@@ -1299,7 +1345,7 @@ public class SaveFileHolder
     public string FilePath = "";
 
     [JsonIgnore] public SaveFile InnerFile{get{
-        return JsonConvert.DeserializeObject<SaveFile>(File.ReadAllText(FilePath), UtilityEX.SerializerSettings);
+        return SaveFile.Read(FilePath);
     }}
 
     /// <summary>
@@ -1316,6 +1362,43 @@ public class SaveFileHolder
 
 public class SaveFile
 {
+    // Includes saves made on the day the shop item IDs were renamed.
+    const int ShopItemIDsRenamedUpToBuild = 20261202;
+    const string GenericJPClothingPrefix = "clothing_jp_";
+    static readonly Dictionary<string, string> RenamedVibratingDildoIDs = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["body_equipment_vibrator"] = "body_equipment_vibrating_dildo",
+        ["body_equipment_vibrator_small"] = "body_equipment_vibrating_dildo_small",
+        ["body_equipment_vibrator_large"] = "body_equipment_vibrating_dildo_large",
+        ["body_equipment_vibrator_vagina"] = "body_equipment_vibrating_dildo_vagina",
+        ["body_equipment_vibrator_anus"] = "body_equipment_vibrating_dildo_anus",
+        ["vibrator_penis_base"] = "vibrating_dildo_penis_base"
+    };
+    static readonly Dictionary<string, HashSet<string>> RenamedShopItems = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal)
+    {
+        [GenericJPClothingPrefix + "dkn_"] = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "sports_bra", "sports_panties", "racerback_tank", "running_shorts", "yoga_leggings", "jersey_top",
+            "compression_shirt", "training_pants", "running_shoes", "sweat_headband", "wrist_bands",
+            "swimsuit_onepiece", "bikini_top", "bikini_bottom", "swim_trunks", "rash_guard", "bathtowel_wrap", "bathtowel_waist"
+        },
+        [GenericJPClothingPrefix + "aoy_"] = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "dress_shirt", "polo_shirt", "slim_suit", "chino_pants", "denim_jeans", "bomber_jacket",
+            "boxer_briefs", "leather_belt", "silk_necktie", "casual_sneakers"
+        },
+        [GenericJPClothingPrefix + "gu_"] = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "offshoulder_onepiece", "floral_longdress", "chiffon_blouse", "highwaist_skirt", "pleated_miniskirt",
+            "skinny_jeans", "cardigan", "ribbon_headband", "ballet_flats", "lace_ankle_socks"
+        },
+        [GenericJPClothingPrefix + "popo_"] = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "lace_babydoll", "crotchless_panty", "garter_belt", "fishnet_stockings", "bunny_leotard",
+            "nurse_costume", "cutout_bodysuit", "opencup_bra", "bell_collar", "thighhigh_heelboots"
+        }
+    };
+
     public string Version;
     public string Language;
     public string SaveDescription;
@@ -1362,10 +1445,91 @@ public class SaveFile
     /// </summary>
     public static bool LoadingSaveAtOrBefore(int build)
     {
-        if (LoadingVersion == null) return false;
-        int dash = LoadingVersion.LastIndexOf('-');
-        if (dash < 0 || !int.TryParse(LoadingVersion.Substring(dash + 1), out int saveBuild)) return true;
-        return saveBuild <= build;
+        return LoadingVersion != null && AtOrBeforeBuild(LoadingVersion, build);
+    }
+
+    static bool AtOrBeforeBuild(string version, int build)
+    {
+        int dash = version.LastIndexOf('-');
+        return dash < 0 || !int.TryParse(version.Substring(dash + 1), out int saveBuild) || saveBuild <= build;
+    }
+
+    internal static SaveFile Read(string path)
+    {
+        string json = File.ReadAllText(path);
+        bool hasLegacyShopItems = RenamedShopItems.Keys.Any(prefix => json.IndexOf(prefix, StringComparison.Ordinal) >= 0);
+        bool hasLegacyVibratingDildoIDs = RenamedVibratingDildoIDs.Keys.Any(id => json.IndexOf("\"" + id + "\"", StringComparison.Ordinal) >= 0);
+        if (hasLegacyShopItems || hasLegacyVibratingDildoIDs)
+        {
+            using (var reader = new JsonTextReader(new StringReader(json)) { DateParseHandling = DateParseHandling.None })
+            {
+                var save = JObject.Load(reader);
+                bool migrateShopItems = hasLegacyShopItems
+                    && AtOrBeforeBuild((string)save.GetValue(nameof(Version), StringComparison.OrdinalIgnoreCase) ?? "", ShopItemIDsRenamedUpToBuild);
+                if ((migrateShopItems || hasLegacyVibratingDildoIDs)
+                    && save.GetValue(nameof(Campaign), StringComparison.OrdinalIgnoreCase) is JObject campaign)
+                {
+                    FixItemIDs(campaign, migrateShopItems);
+                    return save.ToObject<SaveFile>(JsonSerializer.Create(UtilityEX.SerializerSettings));
+                }
+            }
+        }
+        return JsonConvert.DeserializeObject<SaveFile>(json, UtilityEX.SerializerSettings);
+    }
+
+    // Migrate persisted item and component IDs, wardrobe pieces, and retail references before they can be resolved.
+    static void FixItemIDs(JObject campaign, bool migrateShopItems)
+    {
+        string Replacement(string id)
+        {
+            if (id != null && RenamedVibratingDildoIDs.TryGetValue(id, out string replacement))
+                return replacement;
+            return migrateShopItems ? ShopItemReplacement(id) : null;
+        }
+
+        var renamedRetailKeys = new List<JProperty>();
+        foreach (var property in campaign.Descendants().OfType<JProperty>())
+        {
+            switch (property.Name)
+            {
+                case "parentID":
+                case "baseID":
+                case "matchByID":
+                case "retailID":
+                    if (property.Value is JValue value && value.Type == JTokenType.String
+                        && Replacement((string)value) is string replacement)
+                        value.Value = replacement;
+                    break;
+                case "lineages":
+                case "soldByLineage":
+                case "editions":
+                    if (property.Value is JObject records)
+                        renamedRetailKeys.AddRange(records.Properties().Where(key => Replacement(key.Name) != null));
+                    break;
+            }
+        }
+
+        // Rename editions before their enclosing lineage, whose replacement copies the record.
+        renamedRetailKeys.Reverse();
+        foreach (var key in renamedRetailKeys)
+        {
+            string replacement = Replacement(key.Name);
+            var records = (JObject)key.Parent;
+            // Preserve both records if a mod or manually edited save already used the new ID.
+            if (records.Property(replacement) == null) key.Replace(new JProperty(replacement, key.Value));
+        }
+    }
+
+    static string ShopItemReplacement(string id)
+    {
+        if (id == null || !id.StartsWith(GenericJPClothingPrefix, StringComparison.Ordinal)) return null;
+        foreach (var shop in RenamedShopItems)
+        {
+            if (!id.StartsWith(shop.Key, StringComparison.Ordinal)) continue;
+            string suffix = id.Substring(shop.Key.Length);
+            return shop.Value.Contains(suffix) ? GenericJPClothingPrefix + suffix : null;
+        }
+        return null;
     }
 
     public void LoadSave()

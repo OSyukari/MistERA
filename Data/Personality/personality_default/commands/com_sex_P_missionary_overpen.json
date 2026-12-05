@@ -66,7 +66,9 @@
                             },
                             "_comment": "兜底（任何状态）",
                             "responses": [
-                                "com_sex_P_missionary_overpen_Climax_Recv_1"
+                                "com_sex_P_missionary_overpen_Climax_Recv_1",
+                                "com_sex_P_missionary_overpen_Climax_1",
+                                "com_sex_P_missionary_overpen_Climax_2"
                             ]
                         }
                     ],
@@ -392,10 +394,7 @@
                             "responses": [
                                 "com_sex_P_missionary_overpen_Begin_Hostile_1",
                                 "com_sex_P_missionary_overpen_Begin_Hostile_2",
-                                "com_sex_P_missionary_overpen_Begin_Hostile_3",
-                                "com_sex_P_missionary_overpen_Begin_AwakeCase_1",
-                                "com_sex_P_missionary_overpen_Begin_AwakeCase_2",
-                                "com_sex_P_missionary_overpen_Begin_AwakeCase_3"
+                                "com_sex_P_missionary_overpen_Begin_Hostile_3"
                             ]
                         },
                         {
@@ -432,9 +431,9 @@
                             ],
                             "_comment": "施方 开始 com_sex_P_missionary_overpen",
                             "responses": [
-                                "com_sex_P_missionary_overpen_Begin_FE_Partner_1",
-                                "com_sex_P_missionary_overpen_Begin_FE_Partner_2",
-                                "com_sex_P_missionary_overpen_Begin_FE_Partner_3"
+                                "com_sex_P_missionary_overpen_Begin_1",
+                                "com_sex_P_missionary_overpen_Begin_2",
+                                "com_sex_P_missionary_overpen_Begin_3"
                             ]
                         }
                     ],
@@ -750,8 +749,8 @@
                                                     "_comment": "初体验 有允许",
                                                     "responses": [
                                                         "com_sex_P_missionary_overpen_FE_Perm_1",
-                                                        "com_sex_P_missionary_overpen_FE_Perm_2",
-                                                        "com_sex_P_missionary_overpen_FE_Perm_3"
+                                                        "com_sex_P_missionary_overpen_4",
+                                                        "com_sex_P_missionary_overpen_5"
                                                     ]
                                                 },
                                                 {
@@ -908,8 +907,8 @@
                                                     "_comment": "初体验 有允许",
                                                     "responses": [
                                                         "com_sex_P_missionary_overpen_FE_Perm_1",
-                                                        "com_sex_P_missionary_overpen_FE_Perm_2",
-                                                        "com_sex_P_missionary_overpen_FE_Perm_3"
+                                                        "com_sex_P_missionary_overpen_2",
+                                                        "com_sex_P_missionary_overpen_3"
                                                     ]
                                                 },
                                                 {
@@ -983,7 +982,7 @@
                                     ],
                                     "_comment": "受方 结果负面",
                                     "responses": [
-                                        "com_sex_P_missionary_overpen_Fail_1",
+                                        "com_sex_P_missionary_overpen_6",
                                         "com_sex_P_missionary_overpen_Fail_2",
                                         "com_sex_P_missionary_overpen_Fail_3",
                                         "com_sex_P_missionary_overpen_FailCase_1",
@@ -994,7 +993,9 @@
                             ],
                             "_comment": "受方 com_sex_P_missionary_overpen 结果",
                             "responses": [
-                                "com_sex_P_missionary_overpen_Fail_1"
+                                "com_sex_P_missionary_overpen_8",
+                                "com_sex_P_missionary_overpen_9",
+                                "com_sex_P_missionary_overpen_10"
                             ]
                         },
                         {
@@ -1006,7 +1007,9 @@
                                     },
                                     "_comment": "施方 com_sex_P_missionary_overpen 结果正面",
                                     "responses": [
-                                        "com_sex_P_missionary_overpen_1"
+                                        "com_sex_P_missionary_overpen_1",
+                                        "com_sex_P_missionary_overpen_14",
+                                        "com_sex_P_missionary_overpen_15"
                                     ]
                                 },
                                 {
@@ -1022,7 +1025,7 @@
                                     ],
                                     "_comment": "对方初体验",
                                     "responses": [
-                                        "com_sex_P_missionary_overpen_FE_Partner_1",
+                                        "com_sex_P_missionary_overpen_7",
                                         "com_sex_P_missionary_overpen_FE_Partner_2",
                                         "com_sex_P_missionary_overpen_FE_Partner_3"
                                     ]
@@ -1035,9 +1038,9 @@
                             ],
                             "_comment": "施方 com_sex_P_missionary_overpen 结果",
                             "responses": [
-                                "com_sex_P_missionary_overpen_FE_Partner_1",
-                                "com_sex_P_missionary_overpen_FE_Partner_2",
-                                "com_sex_P_missionary_overpen_FE_Partner_3"
+                                "com_sex_P_missionary_overpen_11",
+                                "com_sex_P_missionary_overpen_12",
+                                "com_sex_P_missionary_overpen_13"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1066,7 +1069,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_P_missionary_overpen_Refuse_1"
+                                "com_sex_P_missionary_overpen_Refuse_1",
+                                "com_sex_P_missionary_overpen_Refuse_5",
+                                "com_sex_P_missionary_overpen_Refuse_6"
                             ]
                         },
                         {
@@ -1140,7 +1145,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_P_missionary_overpen_Refuse_2"
+                                "com_sex_P_missionary_overpen_Refuse_2",
+                                "com_sex_P_missionary_overpen_Refuse_3",
+                                "com_sex_P_missionary_overpen_Refuse_4"
                             ]
                         }
                     ],
@@ -1187,7 +1194,9 @@
                             },
                             "_comment": "施方 com_sex_P_missionary_overpen 进行中",
                             "responses": [
-                                "com_sex_P_missionary_overpen_Ongoing_1"
+                                "com_sex_P_missionary_overpen_Ongoing_1",
+                                "com_sex_P_missionary_overpen_Ongoing_2",
+                                "com_sex_P_missionary_overpen_Ongoing_3"
                             ]
                         }
                     ],
@@ -1220,26 +1229,26 @@
                 "com_sex_P_missionary_overpen_Begin_TimestopCase_1": "停滞的时间里，$self$保持着仰卧的定格姿态，对上方一路顶入子宫的侵入物毫无知觉。",
                 "com_sex_P_missionary_overpen_Begin_TimestopCase_2": "$self$静止的眼眸望向空处，哪怕子宫口已被撑开包裹住前端，身体也没有半点颤动。",
                 "com_sex_P_missionary_overpen_Begin_TimestopCase_3": "凝固的空气中只有深处被破开的细微水声，$self$像人偶般维持着时停前的姿势。",
-                "com_sex_P_missionary_overpen_Begin_FE_Sleep_1": "睡梦中的$self$被从正面一路顶进宫口，身子猛地一颤，发出一声短促的呜咽，却没醒过来。",
-                "com_sex_P_missionary_overpen_Begin_FE_Sleep_2": "$self$不安地动了动，无意识地绷直了双腿，小腹在沉睡中本能地抽紧，浑然不知自己的第一次已被捅进最深处。",
-                "com_sex_P_missionary_overpen_Begin_FE_Sleep_3": "初次破瓜便被顶开子宫的血丝顺着结合处渗出，$self$在沉睡中皱起眉头，喉间溢出一声细微的闷哼。",
-                "com_sex_P_missionary_overpen_Begin_Sleep_1": "最深处的宫口被缓缓顶开时，$self$在睡梦中发出一声含糊的嘤咛，眉头微蹙，却没有醒来。",
-                "com_sex_P_missionary_overpen_Begin_Sleep_2": "柱身一路没入子宫的瞬间，$self$的腰无意识地轻轻一颤，深处的软肉本能地包裹上去，呼吸依旧绵长。",
+                "com_sex_P_missionary_overpen_Begin_FE_Sleep_1": "睡梦中的$self$被从正面一路顶进宫口，腰身轻颤，发出一声短促的呜咽，却没醒过来。",
+                "com_sex_P_missionary_overpen_Begin_FE_Sleep_2": "$self$不安地动了动，无意识地并紧了双腿，小腹在沉睡中本能地抽紧，浑然不知自己的第一次已被捅进最深处。",
+                "com_sex_P_missionary_overpen_Begin_FE_Sleep_3": "初次破瓜便被顶开子宫的血丝顺着结合处渗出，$self$在沉睡中偏过头，喉间溢出一声细微的闷哼。",
+                "com_sex_P_missionary_overpen_Begin_Sleep_1": "最深处的宫口被缓缓顶开时，$self$在睡梦中发出一声含糊的嘤咛，侧过脸，却没有醒来。",
+                "com_sex_P_missionary_overpen_Begin_Sleep_2": "柱身一路没入子宫的瞬间，$self$的腰无意识地轻抖了一下，深处的软肉本能地包裹上去，呼吸依旧绵长。",
                 "com_sex_P_missionary_overpen_Begin_Sleep_3": "熟睡的$self$仰面躺着，只是偏过头往枕边蹭了蹭，对直抵子宫深处的侵入毫无察觉。",
-                "com_sex_P_missionary_overpen_Begin_SleepCase_1": "熟睡的$self$在仰卧中双腿被分开一路顶进子宫，在梦里发出一声沉闷的嘤咛，眉头微微蹙起。",
+                "com_sex_P_missionary_overpen_Begin_SleepCase_1": "熟睡的$self$在仰卧中双腿被分开一路顶进子宫，在梦里发出一声沉闷的嘤咛，肩膀轻轻晃了晃。",
                 "com_sex_P_missionary_overpen_Begin_SleepCase_2": "宫口被前端撑开的瞬间，沉睡中的$self$小腹无意识地缩了一下，深处软肉本能地包裹上去。",
                 "com_sex_P_missionary_overpen_Begin_SleepCase_3": "$self$偏着头呼吸微促，对身上已经直抵子宫深处的侵入毫无察觉。",
-                "com_sex_P_missionary_overpen_Begin_Fainted_1": "彻底失去意识的$self$仰面躺着，双腿毫无阻力地被分开，任由$target$从上方将柱身一路捅入子宫。",
+                "com_sex_P_missionary_overpen_Begin_Fainted_1": "彻底失去意识的$self$仰面躺着，被撑开的宫口毫无阻力地吞入整根肉棒。",
                 "com_sex_P_missionary_overpen_Begin_Fainted_2": "$self$人事不省，瘫软的身体随着直抵宫口的力道只被动地晃了晃，没有任何反应。",
                 "com_sex_P_missionary_overpen_Begin_Fainted_3": "昏迷中的$self$呼吸微弱，连最深处的子宫口都被单方面从正面撑开填满，眼帘沉重地合着。",
                 "com_sex_P_missionary_overpen_Begin_Restrained_1": "手脚被缚住无法并拢双腿，$self$只能仰躺着眼睁睁看$target$压上来一路捅入子宫，溢出一声闷哼：\"唔……趁我动不了直接顶到最深处……\"",
                 "com_sex_P_missionary_overpen_Begin_Restrained_2": "$self$挣了一下腕间的束缚，连宫口都已被正面塞满，羞耻得偏过头去：\"哈啊……太深了，先把我的手解开啊……\"",
-                "com_sex_P_missionary_overpen_Begin_Restrained_3": "被固定住的仰卧姿势让小腹深处毫无防备，$self$在被顶入子宫的刺激下腰肢剧颤，呼吸一下子急促起来。",
+                "com_sex_P_missionary_overpen_Begin_Restrained_3": "被固定住的仰卧姿势让小腹深处毫无防备，$self$被顶入子宫时腿根发软，宫口紧缩着溢出一声闷哼。",
                 "com_sex_P_missionary_overpen_Begin_FE_Player_1": "\"我的第一次……连最深处也全部都是你的了……\" 被顶开宫口的那一瞬疼得眼角泛泪，$self$还是仰起脸望着$target$。",
                 "com_sex_P_missionary_overpen_Begin_FE_Player_2": "\"轻点……顶到最里面有点疼……但是你可以继续……\" $self$疼得指尖发颤，却把身上的$target$抱得更紧。",
                 "com_sex_P_missionary_overpen_Begin_FE_Player_3": "温热的血丝顺着腿根滑落，$self$抬手摸了摸$target$的脸颊：\"嗯……能感觉到你一直进到我肚子最深处了……\"",
                 "com_sex_P_missionary_overpen_Begin_FE_Perm_1": "\"等、等一下……我是第一次，怎么直接顶进这么深的地方……\" $self$疼得腰背发僵，眼泪一下子涌了出来。",
-                "com_sex_P_missionary_overpen_Begin_FE_Perm_2": "\"呜……原来第一次……会一直顶进肚子深处吗……\" 初次被贯穿到底的痛楚让$self$抓紧了身下的支点。",
+                "com_sex_P_missionary_overpen_Begin_FE_Perm_2": "\"呜……原来第一次……会一直顶进肚子深处吗……\" 初次被贯穿到底的痛楚让$self$用力抓紧了$target$的手臂。",
                 "com_sex_P_missionary_overpen_Begin_FE_Perm_3": "$self$环住$target$的肩膀急促喘息，等直抵小腹深处的坠痛稍稍缓和才小声开口：\"唔……再等我几秒钟适应这个深度……\"",
                 "com_sex_P_missionary_overpen_Begin_FE_Like_1": "\"这是我的第一次……你怎么一下子顶到那么深的地方……\" $self$疼得轻嘶一声，眼角泛起泪光。",
                 "com_sex_P_missionary_overpen_Begin_FE_Like_2": "\"疼……小腹里面好疼……你慢一点，我可以忍住……\" $self$咬着下唇，搭在$target$背上的手微微发抖。",
@@ -1302,31 +1311,31 @@
                 "com_sex_P_missionary_overpen_RestrainedFail_2": "$self$挣扎着想合拢双腿，被固定住的腰臀却只能承受全部深顶，委屈地偏过头喘息：\"唔……先把束缚解开，顶得太深太难受了……\"",
                 "com_sex_P_missionary_overpen_RestrainedFail_3": "僵硬的仰卧受缚姿势让最深处被撞得生疼，$self$眼角泛起泪花喊停：\"够了……肚子里面被顶得好痛，快停下。\"",
                 "com_sex_P_missionary_overpen_FailPerm_1": "$self$仰躺着捂住发酸的小腹，轻轻推了推$target$的肩膀：\"嗯……顶得太深了，肚子里面有点发胀，稍微浅一点好不好？\"",
-                "com_sex_P_missionary_overpen_FailPerm_2": "$self$被压得有些喘不上气，眉头微蹙：\"……慢一点吧，一直这样往宫口撞着不太舒服。\"",
+                "com_sex_P_missionary_overpen_FailPerm_2": "$self$被压得有些喘不上气，偏过头低声道：\"……慢一点吧，一直这样往宫口撞着不太舒服。\"",
                 "com_sex_P_missionary_overpen_FailPerm_3": "过度深入的顶弄只带来坠胀的不适，$self$叹了口气：\"唔……今天最里面好像还打不开，歇会儿再试吧。\"",
                 "com_sex_P_missionary_overpen_Fail_1": "$self$皱着眉别过脸，宫口被强行顶撞得生疼，身体随着撞击被动晃动：\"……你别往子宫里硬顶……好痛。\"",
                 "com_sex_P_missionary_overpen_Fail_2": "$self$紧抓着身侧，脸色发白，只有强忍坠痛的冷淡：\"……快点完事吧。\"",
                 "com_sex_P_missionary_overpen_Fail_3": "$self$闭上眼不肯看压在身上的$target$，声音沙哑：\"……能不能轻点，肚子里面被撞得太难受了。\"",
                 "com_sex_P_missionary_overpen_FailCase_1": "从上方强行撞击宫口的力道过猛，$self$小腹深处一阵坠痛，连忙抵住$target$的胸口：\"嘶……等一下，压得太深了，肚子里面好疼！\"",
-                "com_sex_P_missionary_overpen_FailCase_2": "$self$被压得喘不过气，深处被反复硬撞的酸胀让她眉头紧锁：\"唔……慢一点，别一味往子宫里硬捅……\"",
+                "com_sex_P_missionary_overpen_FailCase_2": "$self$被压得喘不过气，深处被反复硬撞的酸胀让她咬紧下唇：\"唔……慢一点，别一味往子宫里硬捅……\"",
                 "com_sex_P_missionary_overpen_FailCase_3": "错位的深顶只带来沉闷的痛感，$self$拍了拍$target$的肩膀：\"先停一下，这样硬往最里面撞太难受了。\"",
                 "com_sex_P_missionary_overpen_FE_Timestop_1": "初次被贯通到子宫的小穴混着血丝与湿液，定格的$self$脸上没有任何神情变化。",
                 "com_sex_P_missionary_overpen_FE_Timestop_2": "停滞的时间里，$self$静止的眼眸毫无焦距，任由宫口在毫无知觉的状态下被反复进出。",
                 "com_sex_P_missionary_overpen_FE_Timestop_3": "$self$维持着仰卧的固定姿态，对正在最深处发生的初体验一无所知。",
-                "com_sex_P_missionary_overpen_Timestop_1": "$self$保持着仰卧的定格姿势纹丝不动，只有子宫深处在凝固的时间里被动地被反复撑开。",
+                "com_sex_P_missionary_overpen_Timestop_1": "$self$保持着仰卧的定格姿势一动不动，只有子宫深处在凝固的时间里被动地被反复撑开。",
                 "com_sex_P_missionary_overpen_Timestop_2": "$self$静止的神情与下身直抵宫口的激烈抽插形成鲜明反差，随着$target$的撞击，她连眼睫都没颤动半分。",
                 "com_sex_P_missionary_overpen_Timestop_3": "完全静止的$self$任由柱身在毫无防备的最深处进出，被带出的湿液在停滞的空气中悬在结合处。",
                 "com_sex_P_missionary_overpen_TimestopCase_1": "$self$在凝固的时间里保持着仰卧的姿势，对上方在子宫深处反复进出的动作毫无知觉。",
                 "com_sex_P_missionary_overpen_TimestopCase_2": "结合处渗出的湿液停在定格的腿根上，$self$静止的眉眼没有半分波动。",
                 "com_sex_P_missionary_overpen_TimestopCase_3": "任凭身上的$target$如何用力撞进宫口，$self$被定住的身体都只是被动承受着冲击。",
-                "com_sex_P_missionary_overpen_FE_Sleep_1": "睡梦中的$self$眉头始终没有松开，初次被捅到宫口的地方还在隐隐作痛。",
+                "com_sex_P_missionary_overpen_FE_Sleep_1": "睡梦中的$self$把脸往一侧偏了偏，初次被捅到宫口的地方还在隐隐作痛。",
                 "com_sex_P_missionary_overpen_FE_Sleep_2": "$self$在沉睡中随着直抵深处的抽插无意识地轻哼，破瓜后的软肉在梦里本能地收紧。",
                 "com_sex_P_missionary_overpen_FE_Sleep_3": "熟睡的$self$仰躺着呼吸微促，对子宫初次被反复顶撞的痛楚毫无知觉。",
-                "com_sex_P_missionary_overpen_Sleep_1": "$self$在睡梦中发出无意识的嘤咛，身体随着$target$直抵子宫的动作被动摇晃，眉头因为深处的压迫感微微蹙起。",
+                "com_sex_P_missionary_overpen_Sleep_1": "$self$在睡梦中发出无意识的嘤咛，身体随着$target$直抵子宫的动作被动摇晃，偏过头蹭了蹭肩窝。",
                 "com_sex_P_missionary_overpen_Sleep_2": "$self$没有醒来，温热的宫口在沉睡中本能地收缩包裹着前端，呼吸变得有些温热急促。",
                 "com_sex_P_missionary_overpen_Sleep_3": "$self$发出均匀的呼吸声，完全没察觉到最深处的抽插，只有交合处溢出的湿液顺着腿根滑落。",
                 "com_sex_P_missionary_overpen_SleepCase_1": "熟睡的$self$在上方直抵子宫的撞击下被动地前后晃动，梦里溢出微促的鼻息，却没有醒来。",
-                "com_sex_P_missionary_overpen_SleepCase_2": "宫口在沉睡中本能地收缩包裹着反复闯入的前端，$self$偶尔皱了皱眉，往枕边偏了偏头。",
+                "com_sex_P_missionary_overpen_SleepCase_2": "宫口在沉睡中本能地收缩包裹着反复闯入的前端，$self$在梦里偏了偏头。",
                 "com_sex_P_missionary_overpen_SleepCase_3": "交合处溢出的湿液顺着熟睡的$self$腿根滑落，她的腰肢在梦里无意识地顺着深顶轻轻颤动。",
                 "com_sex_P_missionary_overpen_Fainted_1": "昏迷的$self$仰面躺着一动不动，软绵绵的躯体随着直抵子宫的抽插被动晃动。",
                 "com_sex_P_missionary_overpen_Fainted_2": "$self$依然人事不省，交合处溢出的湿液顺着腿根滑落，沉寂的面容没有半点知觉。",
@@ -1345,14 +1354,39 @@
                 "com_sex_P_missionary_overpen_Refuse_Hostile_3": "$self$后退两步拉开距离，声音冷硬：\"你脑子里只有这种下流的事吗？离我远点！\"",
                 "com_sex_P_missionary_overpen_Refuse_Case_1": "$self$察觉到$target$想直接顶入最深处，连忙并拢双腿把人推开：\"不行，直接顶到子宫太危险了，我不要。\"",
                 "com_sex_P_missionary_overpen_Refuse_Case_2": "$self$伸手抵住$target$的胸口，摇了摇头：\"别乱来，这种深度的做法身体受不了的。\"",
-                "com_sex_P_missionary_overpen_Refuse_Case_3": "$self$侧身避开$target$压下来的动作，皱起眉头：\"停下，我没答应让你这样做。\"",
+                "com_sex_P_missionary_overpen_Refuse_Case_3": "$self$侧身避开$target$压下来的动作，沉下脸：\"停下，我没答应让你这样做。\"",
                 "com_sex_P_missionary_overpen_Ongoing_Player_1": "仰躺着被一路顶进子宫的$self$转头对上旁观的$target$的视线，羞得连忙用手臂遮住脸：\"唔……别在旁边盯着看啊……\"",
                 "com_sex_P_missionary_overpen_Ongoing_Player_2": "双腿大张着被顶到最深处的水声清晰可闻，$self$眼角泛红地瞥了旁观的$target$一眼，声音被撞得发颤：\"哈啊……你、你在那边看够了没有……\"",
                 "com_sex_P_missionary_overpen_Ongoing_Player_3": "察觉到$target$的目光落在自己因深顶而微凸的小腹上，$self$难堪地偏过头去，耳根一直红到了脖颈。",
-                "com_sex_P_missionary_overpen_1": "(unimplemented)",
-                "com_sex_P_missionary_overpen_Ongoing_1": "(unimplemented)",
-                "com_sex_P_missionary_overpen_Refuse_1": "(unimplemented)",
-                "com_sex_P_missionary_overpen_Refuse_2": "(unimplemented)"
+                "com_sex_P_missionary_overpen_1": "宫口随着抽送一次次被顶开又吸紧，$self$低头看着身下泛红的脸颊，大开大合地往最深处撞：\"哈……子宫里面吸得真紧，每次顶到底都舍不得拔出来。\"",
+                "com_sex_P_missionary_overpen_Ongoing_1": "$self$压在身下人上方一下下撞进子宫深处，偏过头冲旁观的$target$扬了扬下巴：\"看清楚了吗？整根都顶进最里面了。\"",
+                "com_sex_P_missionary_overpen_Refuse_1": "$self$停在原地没有动手，转头看向发号施令的$target$：\"要顶进别人子宫这种事，你自己去做吧，我不听使唤。\"",
+                "com_sex_P_missionary_overpen_Refuse_2": "$self$停下压近的动作，看着退开的$target$耸了耸肩：\"行吧，既然怕太深受不了，那就先算了。\"",
+                "com_sex_P_missionary_overpen_2": "\"第一次……原来会直接顶进子宫里吗……\" $self$咬着唇，抱在$target$肩头的手臂还在微微发抖。",
+                "com_sex_P_missionary_overpen_3": "$self$随着温和的深顶慢慢放松下来，脸颊泛起红晕：\"唔……小腹最里面好像没有刚才那么刺痛了……\"",
+                "com_sex_P_missionary_overpen_4": "\"第一次……原来会直接顶进子宫里吗……\" $self$咬着唇，抱在$target$肩头的手臂还在微微发抖。",
+                "com_sex_P_missionary_overpen_5": "$self$随着温和的深顶慢慢放松下来，脸颊泛起红晕：\"唔……小腹最里面好像没有刚才那么刺痛了……\"",
+                "com_sex_P_missionary_overpen_6": "$self$痛苦地别过脸，宫口被强行顶撞得生疼，身体随着撞击被动晃动：\"……你别往子宫里硬顶……好痛。\"",
+                "com_sex_P_missionary_overpen_7": "\"别硬撑……太深的话我就浅一点动。\" 察觉到身下$target$的紧绷与生涩，$self$放轻了往里顶的动作。",
+                "com_sex_P_missionary_overpen_Ongoing_2": "肉体拍击与深处搅动的水声接连响起，$self$抽插的动作丝毫未停，只是瞥了$target$一眼：\"在旁边干站着不觉得可惜吗？\"",
+                "com_sex_P_missionary_overpen_Ongoing_3": "$self$压低腰身顶开紧窄的宫口，听着身下的闷哼对一旁的$target$轻笑：\"顶到最深处的样子，从旁边看得够清楚吧？\"",
+                "com_sex_P_missionary_overpen_8": "$self$痛苦地别过脸，宫口被强行顶撞得生疼，身体随着撞击被动晃动：\"……你别往子宫里硬顶……好痛。\"",
+                "com_sex_P_missionary_overpen_9": "宫口被一次次硬生生顶开，$self$小腹发胀发酸，抬手抵住$target$的胸口：\"够了……别再往最里面撞了……\"",
+                "com_sex_P_missionary_overpen_10": "$self$咬着牙忍住小腹深处的闷痛，往后挪了半寸试图避开直抵子宫的撞击：\"……太深了，快退出来一点。\"",
+                "com_sex_P_missionary_overpen_Refuse_3": "$self$松开撑在$target$身侧的手，往后退了半步：\"不肯直接进最里面就算了，我也不勉强你。\"",
+                "com_sex_P_missionary_overpen_Refuse_4": "\"好吧，那换个浅一点的。\" $self$啧了一声，收起了原本打算硬顶进去的架势。",
+                "com_sex_P_missionary_overpen_Begin_1": "龟头破开紧窄的宫口挤进最深处，$self$俯身看着$target$的眼睛低哼一声：\"里面吸得这么紧……连最深处都吃进去了。\"",
+                "com_sex_P_missionary_overpen_Begin_2": "$self$双手撑在$target$肩侧，感受着子宫口传来的紧致包裹：\"一直顶到最里面……是不是比平时深多了？\"",
+                "com_sex_P_missionary_overpen_Begin_3": "滚烫的深处紧箍着前端不放，$self$喘息着压低腰胯：\"放松点，别把宫口夹得这么紧，我还要再往里送。\"",
+                "com_sex_P_missionary_overpen_11": "$self$稍微放慢了挺腰的动作，感觉前端撞在宫口上的阻力有些生硬：\"……顶得太深了吗？我退出来一点。\"",
+                "com_sex_P_missionary_overpen_12": "\"里面绷得太紧了，硬往最深处撞不太好进。\" $self$停顿了半拍，放轻力道改为浅浅抽送。",
+                "com_sex_P_missionary_overpen_13": "$self$撑起些上半身减轻压下去的重量，调整了一下角度：\"这样不往子宫里硬顶，会好受些吗？\"",
+                "com_sex_P_missionary_overpen_Climax_1": "小腹深处骤然炸开的酸麻让$self$双腿一软，宫口一阵阵抽紧：\"呜……怎么被顶到最里面去了……停不下来……！\"",
+                "com_sex_P_missionary_overpen_Climax_2": "$self$紧抓着$target$的肩膀失神地颤抖，滚烫的爱液顺着结合处涌了出来：\"哈啊……太深了……脑子要被顶坏了……！\"",
+                "com_sex_P_missionary_overpen_14": "$self$把$target$的双腿往胸前压了压，加快了撞击子宫口的节奏：\"就是这里吧？每次顶进最深处，你的腰都在抖。\"",
+                "com_sex_P_missionary_overpen_15": "滚烫紧窄的宫腔把肉棒包裹得严严实实，$self$扣稳$target$的腰狠狠往前一顶：\"别躲，这个角度正好能一下下撞进你最里面。\"",
+                "com_sex_P_missionary_overpen_Refuse_5": "\"抱歉，我没兴趣按你的命令去干这种事。\" $self$冷淡地摇了摇头，直接回绝了$target$。",
+                "com_sex_P_missionary_overpen_Refuse_6": "$self$扫了$target$一眼，干脆地把脸别开：\"别随便对我发号施令，我不做。\""
             }
         }
     }

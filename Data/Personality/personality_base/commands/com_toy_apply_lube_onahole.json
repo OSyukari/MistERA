@@ -1,0 +1,181 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_apply_lube_onahole_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_toy_apply_lube_onahole_Begin_self_1",
+                                "pb_com_toy_apply_lube_onahole_Begin_self_2",
+                                "pb_com_toy_apply_lube_onahole_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "pb_com_toy_apply_lube_onahole_Begin_fb_1",
+                                "pb_com_toy_apply_lube_onahole_Begin_fb_2",
+                                "pb_com_toy_apply_lube_onahole_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_apply_lube_onahole",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_toy_apply_lube_onahole_self_1",
+                                "pb_com_toy_apply_lube_onahole_self_2",
+                                "pb_com_toy_apply_lube_onahole_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "pb_com_toy_apply_lube_onahole_fb_1",
+                                "pb_com_toy_apply_lube_onahole_fb_2",
+                                "pb_com_toy_apply_lube_onahole_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_apply_lube_onahole_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "pb_com_toy_apply_lube_onahole_Refuse_self_1",
+                                "pb_com_toy_apply_lube_onahole_Refuse_self_2",
+                                "pb_com_toy_apply_lube_onahole_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "pb_com_toy_apply_lube_onahole_Refuse_fb_1",
+                                "pb_com_toy_apply_lube_onahole_Refuse_fb_2",
+                                "pb_com_toy_apply_lube_onahole_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_apply_lube_onahole_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandClimax",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 高潮",
+                            "responses": [
+                                "pb_com_toy_apply_lube_onahole_Climax_self_1",
+                                "pb_com_toy_apply_lube_onahole_Climax_self_2",
+                                "pb_com_toy_apply_lube_onahole_Climax_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（任何状态）",
+                            "responses": [
+                                "pb_com_toy_apply_lube_onahole_Climax_fb_1",
+                                "pb_com_toy_apply_lube_onahole_Climax_fb_2",
+                                "pb_com_toy_apply_lube_onahole_Climax_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_toy_apply_lube_onahole_Begin_self_1": "“多涂点润滑液，免得待会儿太涩。”",
+                "pb_com_toy_apply_lube_onahole_Begin_self_2": "$self$挤出一大块，顺手抹匀：“黏糊糊的。”",
+                "pb_com_toy_apply_lube_onahole_Begin_self_3": "“行，涂均匀点再用。”",
+                "pb_com_toy_apply_lube_onahole_Begin_fb_1": "“多涂点润滑液，免得待会儿太涩。”",
+                "pb_com_toy_apply_lube_onahole_Begin_fb_2": "$self$挤出一大块，顺手抹匀：“黏糊糊的。”",
+                "pb_com_toy_apply_lube_onahole_Begin_fb_3": "“行，涂均匀点再用。”",
+                "pb_com_toy_apply_lube_onahole_self_1": "“涂好了，滑得很。”",
+                "pb_com_toy_apply_lube_onahole_self_2": "$self$擦了擦手上的残留：“可以了。”",
+                "pb_com_toy_apply_lube_onahole_self_3": "“搞定，顺滑多了。”",
+                "pb_com_toy_apply_lube_onahole_fb_1": "“涂好了，滑得很。”",
+                "pb_com_toy_apply_lube_onahole_fb_2": "$self$擦了擦手上的残留：“可以了。”",
+                "pb_com_toy_apply_lube_onahole_fb_3": "“搞定，顺滑多了。”",
+                "pb_com_toy_apply_lube_onahole_Refuse_self_1": "“懒得弄，算了吧。”",
+                "pb_com_toy_apply_lube_onahole_Refuse_self_2": "$self$把润滑液放回原处：“不想沾一手。”",
+                "pb_com_toy_apply_lube_onahole_Refuse_self_3": "“免了。”",
+                "pb_com_toy_apply_lube_onahole_Refuse_fb_1": "“懒得弄，算了吧。”",
+                "pb_com_toy_apply_lube_onahole_Refuse_fb_2": "$self$把润滑液放回原处：“不想沾一手。”",
+                "pb_com_toy_apply_lube_onahole_Refuse_fb_3": "“免了。”",
+                "pb_com_toy_apply_lube_onahole_Climax_self_1": "“唔……怎么这时候……哈啊！”",
+                "pb_com_toy_apply_lube_onahole_Climax_self_2": "$self$呼吸一乱，意外地迎来了高潮。",
+                "pb_com_toy_apply_lube_onahole_Climax_self_3": "“啧，手都软了……”",
+                "pb_com_toy_apply_lube_onahole_Climax_fb_1": "“唔……怎么这时候……哈啊！”",
+                "pb_com_toy_apply_lube_onahole_Climax_fb_2": "$self$呼吸一乱，意外地迎来了高潮。",
+                "pb_com_toy_apply_lube_onahole_Climax_fb_3": "“啧，手都软了……”"
+            }
+        }
+    }
+}

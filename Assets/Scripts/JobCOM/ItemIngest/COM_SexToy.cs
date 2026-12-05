@@ -92,6 +92,11 @@ public class COM_SexToy : COM_Sex
         Character_Trainable master = null, I_IsJobGiver jobFaction = null)
     {
         if (targetItem == null) return null;
+        if (job is Job_Sex_Group sexJob)
+        {
+            var active = sexJob.FindActiveInHandToy(targetItem.ID);
+            if (active != null) return active;
+        }
         if (doers != null)
         {
             for (int i = 0; i < doers.Count; i++)
@@ -132,6 +137,7 @@ public class COM_SexToy : COM_Sex
         var item = scr_System_CampaignManager.current?.FindItemInstanceByID(itemRefID);
         if (item == null || item.Comp_BodyInternal == null) return false;
         if (IsItemEquippedByOwner(item, null, doers, receivers)) return false;
+        if (job is Job_Sex_Group sexJob && sexJob.HasActiveInHandToy(itemRefID)) return true;
 
         if (doers != null)
             for (int i = 0; i < doers.Count; i++)
@@ -214,6 +220,15 @@ public class COM_SexToy : COM_Sex
 
     public override string GetDescription_Begin(EvaluationPackage evp, int variantID)
         => Replace(base.GetDescription_Begin(evp, variantID));
+
+    public override string GetDescription_Remove(EvaluationPackage evp, int variantID)
+        => Replace(base.GetDescription_Remove(evp, variantID));
+
+    public override string GetDescription_Ongoing(EvaluationPackage evp, int variantID)
+        => Replace(base.GetDescription_Ongoing(evp, variantID));
+
+    public override string GetDescription_OnComplete(EvaluationPackage evp, int variantID)
+        => Replace(base.GetDescription_OnComplete(evp, variantID));
 
     public override string Replace(string s)
         => targetItem != null ? s.Replace("$name$", targetItem.DisplayName) : s;

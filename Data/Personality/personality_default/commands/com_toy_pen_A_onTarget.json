@@ -1,0 +1,653 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_pen_A_onTarget_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_Begin_timestop_1",
+                                        "com_toy_pen_A_onTarget_Begin_timestop_2",
+                                        "com_toy_pen_A_onTarget_Begin_timestop_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_Begin_sleeping_1",
+                                        "com_toy_pen_A_onTarget_Begin_sleeping_2",
+                                        "com_toy_pen_A_onTarget_Begin_sleeping_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_Begin_unconscious_1",
+                                        "com_toy_pen_A_onTarget_Begin_unconscious_2",
+                                        "com_toy_pen_A_onTarget_Begin_unconscious_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_Begin_rec_res_1",
+                                        "com_toy_pen_A_onTarget_Begin_rec_res_2",
+                                        "com_toy_pen_A_onTarget_Begin_rec_res_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Begin_rec_1",
+                                "com_toy_pen_A_onTarget_Begin_rec_2",
+                                "com_toy_pen_A_onTarget_Begin_rec_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受（兜底）",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Begin_doer_1",
+                                "com_toy_pen_A_onTarget_Begin_doer_2",
+                                "com_toy_pen_A_onTarget_Begin_doer_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Begin_fb_1",
+                                "com_toy_pen_A_onTarget_Begin_fb_2",
+                                "com_toy_pen_A_onTarget_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_pen_A_onTarget_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_Ongoing_timestop_1",
+                                        "com_toy_pen_A_onTarget_Ongoing_timestop_2",
+                                        "com_toy_pen_A_onTarget_Ongoing_timestop_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_Ongoing_sleeping_1",
+                                        "com_toy_pen_A_onTarget_Ongoing_sleeping_2",
+                                        "com_toy_pen_A_onTarget_Ongoing_sleeping_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_Ongoing_unconscious_1",
+                                        "com_toy_pen_A_onTarget_Ongoing_unconscious_2",
+                                        "com_toy_pen_A_onTarget_Ongoing_unconscious_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 进行中",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Ongoing_rec_1",
+                                "com_toy_pen_A_onTarget_Ongoing_rec_2",
+                                "com_toy_pen_A_onTarget_Ongoing_rec_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 进行中（兜底）",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Ongoing_doer_1",
+                                "com_toy_pen_A_onTarget_Ongoing_doer_2",
+                                "com_toy_pen_A_onTarget_Ongoing_doer_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Ongoing_fb_1",
+                                "com_toy_pen_A_onTarget_Ongoing_fb_2",
+                                "com_toy_pen_A_onTarget_Ongoing_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_pen_A_onTarget",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_timestop_1",
+                                        "com_toy_pen_A_onTarget_timestop_2",
+                                        "com_toy_pen_A_onTarget_timestop_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_sleeping_1",
+                                        "com_toy_pen_A_onTarget_sleeping_2",
+                                        "com_toy_pen_A_onTarget_sleeping_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_unconscious_1",
+                                        "com_toy_pen_A_onTarget_unconscious_2",
+                                        "com_toy_pen_A_onTarget_unconscious_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 判定失败",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "受方 ｜ 判定成功",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_rec_ok_1",
+                                        "com_toy_pen_A_onTarget_rec_ok_2",
+                                        "com_toy_pen_A_onTarget_rec_ok_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_toy_pen_A_onTarget_rec_1",
+                                "com_toy_pen_A_onTarget_rec_2",
+                                "com_toy_pen_A_onTarget_rec_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 判定失败（兜底）",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success",
+                                        "requireTargetAction": false
+                                    },
+                                    "_comment": "施方 ｜ 判定成功",
+                                    "responses": [
+                                        "com_toy_pen_A_onTarget_doer_ok_1",
+                                        "com_toy_pen_A_onTarget_doer_ok_2",
+                                        "com_toy_pen_A_onTarget_doer_ok_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_toy_pen_A_onTarget_doer_1",
+                                "com_toy_pen_A_onTarget_doer_2",
+                                "com_toy_pen_A_onTarget_doer_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_fb_1",
+                                "com_toy_pen_A_onTarget_fb_2",
+                                "com_toy_pen_A_onTarget_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_pen_A_onTarget_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Refuse_order_1",
+                                "com_toy_pen_A_onTarget_Refuse_order_2",
+                                "com_toy_pen_A_onTarget_Refuse_order_3"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Refuse_rec_1",
+                                "com_toy_pen_A_onTarget_Refuse_rec_2",
+                                "com_toy_pen_A_onTarget_Refuse_rec_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Refuse_doer_1",
+                                "com_toy_pen_A_onTarget_Refuse_doer_2",
+                                "com_toy_pen_A_onTarget_Refuse_doer_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Refuse_fb_1",
+                                "com_toy_pen_A_onTarget_Refuse_fb_2",
+                                "com_toy_pen_A_onTarget_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_pen_A_onTarget_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandClimax",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "时停中",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Climax_timestop_1",
+                                "com_toy_pen_A_onTarget_Climax_timestop_2",
+                                "com_toy_pen_A_onTarget_Climax_timestop_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "睡眠中",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Climax_sleeping_1",
+                                "com_toy_pen_A_onTarget_Climax_sleeping_2",
+                                "com_toy_pen_A_onTarget_Climax_sleeping_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "昏迷（非睡眠）",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Climax_unconscious_1",
+                                "com_toy_pen_A_onTarget_Climax_unconscious_2",
+                                "com_toy_pen_A_onTarget_Climax_unconscious_3"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 高潮",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Climax_rec_1",
+                                "com_toy_pen_A_onTarget_Climax_rec_2",
+                                "com_toy_pen_A_onTarget_Climax_rec_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 高潮（兜底）",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Climax_doer_1",
+                                "com_toy_pen_A_onTarget_Climax_doer_2",
+                                "com_toy_pen_A_onTarget_Climax_doer_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（任何状态）",
+                            "responses": [
+                                "com_toy_pen_A_onTarget_Climax_fb_1",
+                                "com_toy_pen_A_onTarget_Climax_fb_2",
+                                "com_toy_pen_A_onTarget_Climax_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_toy_pen_A_onTarget_Begin_timestop_1": "静止的空气里，$self$一动不动地任由动作靠近后穴，神情还停在方才那一瞬。",
+                "com_toy_pen_A_onTarget_Begin_timestop_2": "$self$垂着眼毫无知觉，连呼吸都凝固在原处，对后穴即将发生的事一无所知。",
+                "com_toy_pen_A_onTarget_Begin_timestop_3": "时间停滞着，$self$没有任何防备，只任由$target$贴近自己的后穴。",
+                "com_toy_pen_A_onTarget_Begin_sleeping_1": "$self$在睡梦里含糊地咕哝了一声，后穴被触碰时身子轻轻一颤却没有睁眼。",
+                "com_toy_pen_A_onTarget_Begin_sleeping_2": "熟睡中的$self$呼吸平稳，只是被微凉的触感惊得皱了皱眉。",
+                "com_toy_pen_A_onTarget_Begin_sleeping_3": "$self$沉在梦里毫无防备，面对凑近后穴的动作毫无察觉。",
+                "com_toy_pen_A_onTarget_Begin_unconscious_1": "昏迷中的$self$毫无知觉，身子软绵绵地陷在原处任人靠近。",
+                "com_toy_pen_A_onTarget_Begin_unconscious_2": "$self$合着眼皮没有半点反应，对后穴上的触碰全无察觉。",
+                "com_toy_pen_A_onTarget_Begin_unconscious_3": "失去意识的$self$呼吸微弱，无力地任由$target$触碰着后穴。",
+                "com_toy_pen_A_onTarget_Begin_rec_res_1": "$self$手脚被绑着躲不开，颤声喘息：“唔啊……被绑着用玩具捅进后穴……太欺负人了……”",
+                "com_toy_pen_A_onTarget_Begin_rec_res_2": "“不要那么快……我躲不开的……嗯啊！”",
+                "com_toy_pen_A_onTarget_Begin_rec_res_3": "$self$红着眼眶咬住唇，身子随着抽插微微晃动。",
+                "com_toy_pen_A_onTarget_Begin_rec_1": "“唔嗯……！硬邦邦的顶进后穴里了……慢一点，$target$……”",
+                "com_toy_pen_A_onTarget_Begin_rec_2": "$self$轻喘着微微仰头：“用玩具……嗯啊……别捅那么深……”",
+                "com_toy_pen_A_onTarget_Begin_rec_3": "“哈啊……冰凉又滑腻，后穴被撑得好满……”",
+                "com_toy_pen_A_onTarget_Begin_doer_1": "“乖，放松一点，我慢慢帮你送进去。”",
+                "com_toy_pen_A_onTarget_Begin_doer_2": "$self$手腕轻送，低声笑道：“用这个的话，力道更好掌握呢。”",
+                "com_toy_pen_A_onTarget_Begin_doer_3": "“别紧张，$target$，我会注意节奏的。”",
+                "com_toy_pen_A_onTarget_Begin_fb_1": "“唔嗯……！硬邦邦的顶进后穴里了……慢一点，$target$……”",
+                "com_toy_pen_A_onTarget_Begin_fb_2": "$self$轻喘着微微仰头：“用玩具……嗯啊……别捅那么深……”",
+                "com_toy_pen_A_onTarget_Begin_fb_3": "“哈啊……冰凉又滑腻，后穴被撑得好满……”",
+                "com_toy_pen_A_onTarget_Ongoing_timestop_1": "时停仍在持续，$self$保持着凝固的姿态，任由后穴不断承受着抽插。",
+                "com_toy_pen_A_onTarget_Ongoing_timestop_2": "静止的视线没有半点波澜，$self$如人偶般被持续摆弄着后穴。",
+                "com_toy_pen_A_onTarget_Ongoing_timestop_3": "$self$停留在原地纹丝不动，只有后穴在动作中微微晃动。",
+                "com_toy_pen_A_onTarget_Ongoing_sleeping_1": "熟睡中的$self$呼吸渐渐加重，却依旧沉在梦乡里没有苏醒。",
+                "com_toy_pen_A_onTarget_Ongoing_sleeping_2": "$self$在睡梦中无意识地轻哼了声，眉头微蹙，仍未睁开眼。",
+                "com_toy_pen_A_onTarget_Ongoing_sleeping_3": "随着持续的动作，沉睡的$self$身子微微起伏，却始终没有醒来。",
+                "com_toy_pen_A_onTarget_Ongoing_unconscious_1": "昏迷中的$self$依旧毫无反应，只任由身躯随着动作轻轻摇晃。",
+                "com_toy_pen_A_onTarget_Ongoing_unconscious_2": "失去意识的$self$双目紧闭，对后穴持续传来的刺激全无察觉。",
+                "com_toy_pen_A_onTarget_Ongoing_unconscious_3": "$self$无力地软倒着，完全不知自己正被不断摆弄。",
+                "com_toy_pen_A_onTarget_Ongoing_rec_1": "“嗯啊……哈……还在往后穴深处顶……好涨……”",
+                "com_toy_pen_A_onTarget_Ongoing_rec_2": "$self$喘息连连：“太、太快了，慢一点呀……”",
+                "com_toy_pen_A_onTarget_Ongoing_rec_3": "“唔嗯……每次抽出来又顶进去，脑子都要空白了……”",
+                "com_toy_pen_A_onTarget_Ongoing_doer_1": "“里面吸得好紧呢，看来挺有感觉的嘛。”",
+                "com_toy_pen_A_onTarget_Ongoing_doer_2": "$self$保持着节奏抽动：“舒服吗？再加快一点试试？”",
+                "com_toy_pen_A_onTarget_Ongoing_doer_3": "“别憋着，想叫就叫出来吧。”",
+                "com_toy_pen_A_onTarget_Ongoing_fb_1": "“嗯啊……哈……还在往后穴深处顶……好涨……”",
+                "com_toy_pen_A_onTarget_Ongoing_fb_2": "$self$喘息连连：“太、太快了，慢一点呀……”",
+                "com_toy_pen_A_onTarget_Ongoing_fb_3": "“唔嗯……每次抽出来又顶进去，脑子都要空白了……”",
+                "com_toy_pen_A_onTarget_timestop_1": "动作告一段落，$self$依旧定格在原地，对后穴留下的变化毫无所觉。",
+                "com_toy_pen_A_onTarget_timestop_2": "凝固的时间里，$self$连一根手指都未曾动弹，静静承受完了这一切。",
+                "com_toy_pen_A_onTarget_timestop_3": "停滞的空气归于平静，$self$神情如初，仿佛什么都未曾发生过。",
+                "com_toy_pen_A_onTarget_sleeping_1": "动作停下后，熟睡中的$self$轻轻叹了口气，又安稳地睡了过去。",
+                "com_toy_pen_A_onTarget_sleeping_2": "$self$在梦里咂了咂嘴，呼吸重新变得平稳，依旧没有醒来。",
+                "com_toy_pen_A_onTarget_sleeping_3": "沉睡的$self$翻了个微小的身，对刚才发生在后穴上的事一无所知。",
+                "com_toy_pen_A_onTarget_unconscious_1": "一切结束后，昏迷中的$self$仍软软地靠在原处，呼吸微弱而平稳。",
+                "com_toy_pen_A_onTarget_unconscious_2": "失去意识的$self$依旧紧闭双眼，丝毫没有察觉刚才发生了什么。",
+                "com_toy_pen_A_onTarget_unconscious_3": "$self$无力地垂着头，毫无知觉地留在了原地。",
+                "com_toy_pen_A_onTarget_rec_ok_1": "“哈啊……嗯嗯……刚才那几下顶得好舒服，浑身都软了……”",
+                "com_toy_pen_A_onTarget_rec_ok_2": "$self$眼角泛红，喘息着说：“被玩具弄得这么有感觉……好羞人……”",
+                "com_toy_pen_A_onTarget_rec_ok_3": "“唔嗯……后穴里热热的，好充实……”",
+                "com_toy_pen_A_onTarget_rec_1": "“唔……角度有点硌，稍微慢一点好不好……”",
+                "com_toy_pen_A_onTarget_rec_2": "$self$轻喘着皱了皱眉：“感觉还没完全放松下来……”",
+                "com_toy_pen_A_onTarget_rec_3": "“哈啊……太急了啦，差点弄疼我。”",
+                "com_toy_pen_A_onTarget_doer_ok_1": "“看你反应这么好，看来力道正合适呢。”",
+                "com_toy_pen_A_onTarget_doer_ok_2": "$self$轻笑着看着$target$：“都湿成这样了，很舒服吧？”",
+                "com_toy_pen_A_onTarget_doer_ok_3": "“节奏刚好，你夹得可真紧。”",
+                "com_toy_pen_A_onTarget_doer_1": "“嗯？好像角度不太顺手，我调整一下。”",
+                "com_toy_pen_A_onTarget_doer_2": "$self$略微放缓手速：“抱歉，刚才有点急了。”",
+                "com_toy_pen_A_onTarget_doer_3": "“看来还得再放轻一点力道。”",
+                "com_toy_pen_A_onTarget_fb_1": "“哈啊……嗯嗯……刚才那几下顶得好舒服，浑身都软了……”",
+                "com_toy_pen_A_onTarget_fb_2": "$self$眼角泛红，喘息着说：“被玩具弄得这么有感觉……好羞人……”",
+                "com_toy_pen_A_onTarget_fb_3": "“唔嗯……后穴里热热的，好充实……”",
+                "com_toy_pen_A_onTarget_Refuse_order_1": "“让我拿玩具去弄别人？我可不干。”",
+                "com_toy_pen_A_onTarget_Refuse_order_2": "$self$把玩具推回去：“这种命令我拒绝。”",
+                "com_toy_pen_A_onTarget_Refuse_order_3": "“别指使我做这种事。”",
+                "com_toy_pen_A_onTarget_Refuse_rec_1": "“不要！别拿那种东西往我后穴里捅！”",
+                "com_toy_pen_A_onTarget_Refuse_rec_2": "$self$连忙护住身子退开：“拿开，我才不要用玩具！”",
+                "com_toy_pen_A_onTarget_Refuse_rec_3": "“我拒绝，别靠过来！”",
+                "com_toy_pen_A_onTarget_Refuse_doer_1": "“好吧，你不喜欢用玩具那就算了。”",
+                "com_toy_pen_A_onTarget_Refuse_doer_2": "$self$收回手：“不勉强你。”",
+                "com_toy_pen_A_onTarget_Refuse_doer_3": "“行，我把它收起来。”",
+                "com_toy_pen_A_onTarget_Refuse_fb_1": "“不要！别拿那种东西往我后穴里捅！”",
+                "com_toy_pen_A_onTarget_Refuse_fb_2": "$self$连忙护住身子退开：“拿开，我才不要用玩具！”",
+                "com_toy_pen_A_onTarget_Refuse_fb_3": "“我拒绝，别靠过来！”",
+                "com_toy_pen_A_onTarget_Climax_timestop_1": "时间凝固着，$self$毫无知觉，唯有后穴在静止中微不可察地痉挛了一下。",
+                "com_toy_pen_A_onTarget_Climax_timestop_2": "静止的空气里，$self$神情定格在原处，身体却本能地泄出了高潮。",
+                "com_toy_pen_A_onTarget_Climax_timestop_3": "$self$一动不动地停在时停中，对后穴深处涌上的高潮一无所知。",
+                "com_toy_pen_A_onTarget_Climax_sleeping_1": "熟睡中的$self$眉头轻蹙，在梦里发出一声含糊的闷哼，身子微微发颤。",
+                "com_toy_pen_A_onTarget_Climax_sleeping_2": "$self$沉在睡梦里没有睁眼，呼吸骤然急促，双腿不自觉地并紧。",
+                "com_toy_pen_A_onTarget_Climax_sleeping_3": "睡意未散的$self$轻颤着咬住下唇，在无意识中迎来了高潮。",
+                "com_toy_pen_A_onTarget_Climax_unconscious_1": "昏迷中的$self$毫无知觉，唯有身躯在刺激下本能地剧烈抽搐了一下。",
+                "com_toy_pen_A_onTarget_Climax_unconscious_2": "失去意识的$self$眼皮紧闭，后穴却在余韵中无力地痉挛着。",
+                "com_toy_pen_A_onTarget_Climax_unconscious_3": "$self$软绵绵地陷在原处，毫无意识地承受了这阵高潮。",
+                "com_toy_pen_A_onTarget_Climax_rec_1": "“啊、啊啊……！被玩具顶到高潮了……不行了，去了——！”",
+                "com_toy_pen_A_onTarget_Climax_rec_2": "$self$浑身剧烈痉挛，紧紧咬着唇泄出高潮：“唔嗯……脑子一片空白……”",
+                "com_toy_pen_A_onTarget_Climax_rec_3": "“哈啊……后穴一直在抽搐……饶了我吧……”",
+                "com_toy_pen_A_onTarget_Climax_doer_1": "“哈啊……光看着你这样我都受不了了……唔嗯！”",
+                "com_toy_pen_A_onTarget_Climax_doer_2": "$self$手腕一抖，面颊绯红地迎来了高潮。",
+                "com_toy_pen_A_onTarget_Climax_doer_3": "“唔……太兴奋了，竟然跟着一起去了……”",
+                "com_toy_pen_A_onTarget_Climax_fb_1": "“啊、啊啊……！被玩具顶到高潮了……不行了，去了——！”",
+                "com_toy_pen_A_onTarget_Climax_fb_2": "$self$浑身剧烈痉挛，紧紧咬着唇泄出高潮：“唔嗯……脑子一片空白……”",
+                "com_toy_pen_A_onTarget_Climax_fb_3": "“哈啊……后穴一直在抽搐……饶了我吧……”"
+            }
+        }
+    }
+}

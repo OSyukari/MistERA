@@ -1,0 +1,97 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_tattoo_fit_chest_self_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_tattoo_fit_chest_self_Begin_self_1",
+                                "pb_com_tattoo_fit_chest_self_Begin_self_2",
+                                "pb_com_tattoo_fit_chest_self_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "pb_com_tattoo_fit_chest_self_Begin_fb_1",
+                                "pb_com_tattoo_fit_chest_self_Begin_fb_2",
+                                "pb_com_tattoo_fit_chest_self_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_tattoo_fit_chest_self_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "pb_com_tattoo_fit_chest_self_Refuse_self_1",
+                                "pb_com_tattoo_fit_chest_self_Refuse_self_2",
+                                "pb_com_tattoo_fit_chest_self_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "pb_com_tattoo_fit_chest_self_Refuse_fb_1",
+                                "pb_com_tattoo_fit_chest_self_Refuse_fb_2",
+                                "pb_com_tattoo_fit_chest_self_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_tattoo_fit_chest_self_Begin_self_1": "“给自己胸口纹身……手稳住就行。”",
+                "pb_com_tattoo_fit_chest_self_Begin_self_2": "$self$对准位置：“行，挑个顺眼的图案。”",
+                "pb_com_tattoo_fit_chest_self_Begin_self_3": "“点疼不算什么，开始吧。”",
+                "pb_com_tattoo_fit_chest_self_Begin_fb_1": "“给自己胸口纹身……手稳住就行。”",
+                "pb_com_tattoo_fit_chest_self_Begin_fb_2": "$self$对准位置：“行，挑个顺眼的图案。”",
+                "pb_com_tattoo_fit_chest_self_Begin_fb_3": "“点疼不算什么，开始吧。”",
+                "pb_com_tattoo_fit_chest_self_Refuse_self_1": "“不想在自己胸口上留印子，算了。”",
+                "pb_com_tattoo_fit_chest_self_Refuse_self_2": "$self$放下工具：“没必要。”",
+                "pb_com_tattoo_fit_chest_self_Refuse_self_3": "“免了。”",
+                "pb_com_tattoo_fit_chest_self_Refuse_fb_1": "“不想在自己胸口上留印子，算了。”",
+                "pb_com_tattoo_fit_chest_self_Refuse_fb_2": "$self$放下工具：“没必要。”",
+                "pb_com_tattoo_fit_chest_self_Refuse_fb_3": "“免了。”"
+            }
+        }
+    }
+}

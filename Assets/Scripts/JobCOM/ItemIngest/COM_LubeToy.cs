@@ -87,6 +87,11 @@ public class COM_LubeToy : COM
 
     static Item_Instance FindUnequippedToy(string baseID, Job job, List<Character_Trainable> doers, List<Character_Trainable> receivers, Character_Trainable master, I_IsJobGiver jobFaction)
     {
+        if (job is Job_Sex_Group sexJob)
+        {
+            var active = sexJob.FindActiveInHandToy(baseID);
+            if (active != null) return active;
+        }
         if (ShouldUsePlayerToySelection(doers, master, out var cm))
         {
             int selectedRef = cm.GetSelectedToyRef(baseID);
@@ -197,6 +202,7 @@ public class COM_LubeToy : COM
         var toy = FindUnequippedToy(targetItem.ID, job, doers, receivers, master, null);
         var toyOrgan = toy?.Comp_BodyInternal?.GetOrCreateInternal(toy.RefID);
         if (toyOrgan == null) return;
+        if (job is Job_Sex_Group sg) sg.RegisterActiveSexToy(toy, -1);
 
         var removed = lubeInv.RemoveItem(lubeID, 1);
         if (removed == null || removed.Count == 0 || removed[0] == null) return;

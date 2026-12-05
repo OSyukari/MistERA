@@ -11,17 +11,25 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
     public bool consumeInnerItem = false;
     /// <summary>True for carried wearable devices (plug, tail, vibrator): move one unit of the used item itself to the wearer and equip it.</summary>
     public bool moveInnerItem = false;
+    /// <summary>When true, borrowing this item from a non-wearer inventory (room/faction/partner) is only allowed during sex; items owned in the wearer's own inventory remain usable anytime.</summary>
+    public bool sexOnlyWhenBorrowed = false;
+    /// <summary>When true and the item was borrowed during sex (not owned by the wearer), it is not added to the wearer's inventory and is auto-unequipped &amp; returned when sex ends.</summary>
+    public bool autoRemoveOnSexEnd = false;
     string skinKey;
     string fallbackEquipEventID;
     List<string> fittingEvents;
+    bool insertIntoInternal = false;
     bool HasLowerRoute => targetSlot == BodyPartEquipSlot.Lower || !string.IsNullOrEmpty(fallbackFittedItemID);
 
     public override void InitializeChildCOM(COM baseCOM, Item_Base item)
     {
         base.InitializeChildCOM(baseCOM, item);
         skinKey = "Skin||" + targetSlot;
+        insertIntoInternal = item?.itemComps_Template?.Find(c => c.comp_Equippable != null)?.comp_Equippable?.insertIntoInternal == true;
         if (moveInnerItem && fittedItemIDs.Count == 0 && item != null)
             fittedItemIDs.Add(item.ID);
+        if (moveInnerItem && requirements?.requireInventory != null)
+            requirements.requireInventory.allowCharacterInventory = true;
         fittingEvents = new List<string>(fittedItemIDs.Count);
         foreach (var fittedID in fittedItemIDs)
         {
@@ -40,6 +48,31 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
 
     static bool IsPlayer(Character_Trainable actor) => actor == scr_System_CampaignManager.current.Player;
 
+    Item_Instance FindOwnedUnequipped(Character_Trainable wearer)
+    {
+        if (wearer?.Inventory?.Contents == null || InnerItem == null) return null;
+        var contents = wearer.Inventory.Contents;
+        for (int i = 0; i < contents.Count; i++)
+        {
+            var it = contents[i];
+            if (it == null || it.BaseID != InnerItem.ID) continue;
+            if (wearer.Body != null && wearer.Body.IsEquipped(it.RefID)) continue;
+            return it;
+        }
+        return null;
+    }
+
+    internal bool IsOwnedByWearer(Character_Trainable wearer) => FindOwnedUnequipped(wearer) != null;
+
+    internal bool IsOwnedByAnyWearer(List<Character_Trainable> doers, List<Character_Trainable> receivers)
+    {
+        var wearers = selfOnly || receivers == null || receivers.Count == 0 ? doers : receivers;
+        if (wearers == null) return false;
+        for (int i = 0; i < wearers.Count; i++)
+            if (IsOwnedByWearer(wearers[i])) return true;
+        return false;
+    }
+
     protected override bool ValidateCondition(List<string> tooltip, List<Character_Trainable> doers,
         List<Character_Trainable> receivers, COM com, out bool hardlock, COM_Variant variant = null,
         int actorCountMult = 1, I_IsJobGiver jobFaction = null, ActionPackage p = null)
@@ -47,17 +80,25 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
         if (!base.ValidateCondition(tooltip, doers, receivers, com, out hardlock, variant, actorCountMult, jobFaction, p))
             return false;
         if (variant == null) return true;
+        bool inSex = p?.job is Job_Sex_Group || scr_System_CampaignManager.current?.displaySex == true;
         var wearers = selfOnly || receivers == null || receivers.Count == 0 ? doers : receivers;
         foreach (var wearer in wearers)
+        {
+            if (sexOnlyWhenBorrowed && !inSex && !IsOwnedByWearer(wearer)) return false;
             if (!CanApply(wearer)) return false;
+        }
         return true;
     }
 
     protected override bool ValidateCondition(List<string> tooltip, Character_Trainable doer, COM com,
         out bool hardlock, COM_Variant variant = null, I_IsJobGiver jobFaction = null, ActionPackage p = null)
     {
-        return base.ValidateCondition(tooltip, doer, com, out hardlock, variant, jobFaction, p)
-            && (variant == null || !selfOnly || CanApply(doer));
+        if (!base.ValidateCondition(tooltip, doer, com, out hardlock, variant, jobFaction, p))
+            return false;
+        if (variant == null) return true;
+        bool inSex = p?.job is Job_Sex_Group || scr_System_CampaignManager.current?.displaySex == true;
+        if (sexOnlyWhenBorrowed && !inSex && !IsOwnedByWearer(doer)) return false;
+        return CanApply(doer);
     }
 
     bool CanApply(Character_Trainable wearer)
@@ -110,17 +151,26 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
         return null;
     }
 
-    internal void Apply(FactionInventory source, Character_Trainable actor, Character_Trainable wearer)
+    internal void Apply(Inventory source, Character_Trainable actor, Character_Trainable wearer, Job job = null)
     {
         if (actor == null || wearer == null || fittedItemIDs.Count == 0) return;
         var room = actor.CurrentRoom;
         bool StillHere() => room != null && !actor.Deleted && !wearer.Deleted
             && actor.CurrentRoom == room && wearer.CurrentRoom == room;
-        if (!StillHere() || !CanApply(wearer) || source?.GetItem(InnerItem.ID) == null) return;
+        bool ownedByWearer = moveInnerItem && IsOwnedByWearer(wearer);
+        var activeInHand = moveInnerItem && !ownedByWearer && job is Job_Sex_Group activeSexJob
+            ? activeSexJob.FindActiveInHandToy(InnerItem.ID) : null;
+        if (ownedByWearer) source = wearer.Inventory;
+        else if (activeInHand == null && (source == null || source.GetItem(InnerItem.ID) == null))
+        {
+            if (actor.Inventory?.GetItem(InnerItem.ID) != null) source = actor.Inventory;
+        }
+        if (sexOnlyWhenBorrowed && !ownedByWearer && !(job is Job_Sex_Group)) return;
+        if (!StillHere() || !CanApply(wearer) || (activeInHand == null && source?.GetItem(InnerItem.ID) == null)) return;
 
         if (targetSlot == BodyPartEquipSlot.Lower)
         {
-            ApplyLower(source, actor, wearer, StillHere);
+            ApplyLower(source, actor, wearer, job, ownedByWearer, StillHere);
             return;
         }
         bool hasPrimarySlot = false;
@@ -140,16 +190,16 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
             if (options == null)
             {
                 options = new List<Event.EventEntry.Options>();
-                options.Add(TargetOption(first, source, actor, wearer, StillHere));
+                options.Add(TargetOption(first, source, actor, wearer, job, ownedByWearer, StillHere));
             }
-            options.Add(TargetOption(organ, source, actor, wearer, StillHere));
+            options.Add(TargetOption(organ, source, actor, wearer, job, ownedByWearer, StillHere));
         }
         if (options != null) StartChoice(actor, "Equipment_BodyTarget", options);
-        else if (first != null) ApplyToSlot(source, actor, wearer, first, StillHere);
-        else if (HasLowerRoute && !hasPrimarySlot) ApplyLower(source, actor, wearer, StillHere);
+        else if (first != null) ApplyToSlot(source, actor, wearer, first, job, ownedByWearer, StillHere);
+        else if (HasLowerRoute && !hasPrimarySlot) ApplyLower(source, actor, wearer, job, ownedByWearer, StillHere);
     }
 
-    void ApplyLower(FactionInventory source, Character_Trainable actor, Character_Trainable wearer, Func<bool> stillHere)
+    void ApplyLower(Inventory source, Character_Trainable actor, Character_Trainable wearer, Job job, bool ownedByWearer, Func<bool> stillHere)
     {
         var part = FindLowerSlot(wearer);
         if (part == null) return;
@@ -162,16 +212,23 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
             return true;
         }
         RequestFitting(source, actor, wearer, null,
-            targetSlot == BodyPartEquipSlot.Lower ? fittedItemIDs[0] : fallbackFittedItemID, StillValid);
+            targetSlot == BodyPartEquipSlot.Lower ? fittedItemIDs[0] : fallbackFittedItemID, job, ownedByWearer, StillValid);
     }
 
-    Event.EventEntry.Options TargetOption(BodyInternal_Instance organ, FactionInventory source,
-        Character_Trainable actor, Character_Trainable wearer, Func<bool> stillHere)
+    Event.EventEntry.Options TargetOption(BodyInternal_Instance organ, Inventory source,
+        Character_Trainable actor, Character_Trainable wearer, Job job, bool ownedByWearer, Func<bool> stillHere)
     {
+        string organLabel = OrganLabel(organ, wearer);
         return new Event.EventEntry.Options
         {
-            option = OrganLabel(organ, wearer),
-            onSelect = _ => ApplyToSlot(source, actor, wearer, organ, stillHere)
+            option = organLabel,
+            onSelect = ev =>
+            {
+                EquipmentEventUtility.SetOutcome(ev, LocalizeDictionary.QueryThenParse("Equipment_BodyTarget_done")
+                    .Replace("$actor$", actor.FirstName)
+                    .Replace("$part$", organLabel));
+                ApplyToSlot(source, actor, wearer, organ, job, ownedByWearer, stillHere);
+            }
         };
     }
 
@@ -189,10 +246,10 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
         return count > 1 ? $"{organ.DisplayNameFull} {ordinal}" : organ.DisplayNameFull;
     }
 
-    bool IsSlotEmpty(BodyInternal_Instance organ) => organ.GetSkinEquipment(skinKey) == -1;
+    bool IsSlotEmpty(BodyInternal_Instance organ) => (insertIntoInternal && organ.canContain) || organ.GetSkinEquipment(skinKey) == -1;
 
-    void ApplyToSlot(FactionInventory source, Character_Trainable actor, Character_Trainable wearer,
-        BodyInternal_Instance organ, Func<bool> stillHere)
+    void ApplyToSlot(Inventory source, Character_Trainable actor, Character_Trainable wearer,
+        BodyInternal_Instance organ, Job job, bool ownedByWearer, Func<bool> stillHere)
     {
         bool StillValid() => stillHere() && wearer.Body.Internals.Contains(organ) && IsSlotEmpty(organ);
         if (!StillValid()) return;
@@ -203,7 +260,7 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
             foreach (var id in fittedItemIDs)
             {
                 if (ShapeBlockReason(id, wearer, organ) != "") continue;
-                RequestFitting(source, actor, wearer, organ, id, StillValid);
+                RequestFitting(source, actor, wearer, organ, id, job, ownedByWearer, StillValid);
                 return;
             }
             return;
@@ -218,13 +275,30 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
             var shape = scr_System_Serializer.current.GetByNameOrID_Item_Base(id);
             if (shape == null) continue;
             string blocked = ShapeBlockReason(id, wearer, organ);
+            string shapeName = shape.DisplayName;
             var option = new Event.EventEntry.Options
             {
-                option = shape.DisplayName,
+                option = shapeName,
                 // the piercing's own item tooltip (effects included) on hover
                 tooltip = new Item_Instance(id, "").Tooltip,
                 disabledReasonText = blocked,
-                onSelect = _ => RequestFitting(source, actor, wearer, organ, id, StillValid)
+                onSelect = ev =>
+                {
+                    bool inHand = moveInnerItem && !ownedByWearer && job is Job_Sex_Group sgHand
+                        && sgHand.FindActiveInHandToy(InnerItem.ID) != null;
+                    if (!StillValid() || (!inHand && source?.GetItem(InnerItem.ID) == null))
+                    {
+                        EquipmentEventUtility.SetOutcome(ev, LocalizeDictionary.QueryThenParse("Equipment_ActionStale"));
+                        return;
+                    }
+                    string key = actor == wearer ? "Equipment_PiercingShape_self_done" : "Equipment_PiercingShape_done";
+                    EquipmentEventUtility.SetOutcome(ev, LocalizeDictionary.QueryThenParse(key)
+                        .Replace("$actor$", actor.FirstName)
+                        .Replace("$wearer$", wearer.FirstName)
+                        .Replace("$part$", organ.DisplayName)
+                        .Replace("$item$", shapeName));
+                    RequestFitting(source, actor, wearer, organ, id, job, ownedByWearer, StillValid);
+                }
             };
             options.Add(option);
             if (blocked == "")
@@ -260,42 +334,107 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
         return reason.Length > 0 ? reason : LocalizeDictionary.QueryThenParse("Equipment_ShapeNoSlot");
     }
 
-    void RequestFitting(FactionInventory source, Character_Trainable actor, Character_Trainable wearer, BodyInternal_Instance target,
-        string itemID, Func<bool> stillValid)
+    void RequestFitting(Inventory source, Character_Trainable actor, Character_Trainable wearer, BodyInternal_Instance target,
+        string itemID, Job job, bool ownedByWearer, Func<bool> stillValid)
     {
         var definition = scr_System_Serializer.current.GetByNameOrID_Item_Base(itemID);
-        if (definition == null || !stillValid() || source.GetItem(InnerItem.ID) == null) return;
+        bool hasActiveInHand = moveInnerItem && !ownedByWearer && job is Job_Sex_Group sgCheck && sgCheck.FindActiveInHandToy(InnerItem.ID) != null;
+        if (definition == null || !stillValid() || (!hasActiveInHand && source?.GetItem(InnerItem.ID) == null)) return;
         var probe = new Item_Instance(itemID, "");
         var comp = probe.Comp_Equippable;
         if (comp == null || EquipmentEventUtility.IsCoolingDown(wearer, comp.EquipEventID)) return;
         if (comp.RequiresSlotConfig && targetSlot != BodyPartEquipSlot.None)
             probe.SetBoundEquipSlot(targetSlot);
         // the request still matches the world: same people here, target free, the item still in the source
-        bool StillValid() => stillValid() && source.GetItem(InnerItem.ID) != null
+        bool StillValid() => stillValid()
+            && ((moveInnerItem && !ownedByWearer && job is Job_Sex_Group sg2 && sg2.FindActiveInHandToy(InnerItem.ID) != null) || source?.GetItem(InnerItem.ID) != null)
             && (target != null || wearer.Body.CanEquipWithoutReplacing(probe));
+        int committedItemRef = int.MinValue;
         bool Commit()
         {
             if (moveInnerItem)
             {
-                var device = source.RemoveItem(InnerItem.ID, wearer);
+                if (ownedByWearer)
+                {
+                    var owned = FindOwnedUnequipped(wearer);
+                    if (owned == null) return false;
+                    var prevSlot = owned.boundEquipSlot;
+                    var ownedComp = EquipmentEventUtility.NormalizeConfigurableItem(owned);
+                    if (ownedComp != null && ownedComp.RequiresSlotConfig && targetSlot != BodyPartEquipSlot.None)
+                        owned.SetBoundEquipSlot(targetSlot);
+                    if (wearer.CommitEquipItem(owned.RefID, target: target))
+                    {
+                        committedItemRef = owned.RefID;
+                        return true;
+                    }
+                    owned.SetBoundEquipSlot(prevSlot);
+                    return false;
+                }
+                var reusedActive = job is Job_Sex_Group sgReuse ? sgReuse.FindActiveInHandToy(InnerItem.ID) : null;
+                if (reusedActive != null && job is Job_Sex_Group sgEquip)
+                {
+                    bool alreadyBorrowed = sgEquip.IsActiveBorrowedToy(reusedActive.RefID);
+                    bool ownedByParticipant = sgEquip.IsParticipantOwnedToy(reusedActive.RefID);
+                    var prevReusedSlot = reusedActive.boundEquipSlot;
+                    var reusedComp = EquipmentEventUtility.NormalizeConfigurableItem(reusedActive);
+                    if (reusedComp != null && reusedComp.RequiresSlotConfig && targetSlot != BodyPartEquipSlot.None)
+                        reusedActive.SetBoundEquipSlot(targetSlot);
+                    // Register before CommitEquipItem so RefreshEquips triggered by equip already knows this is a temp/borrowed toy
+                    sgEquip.RegisterActiveSexToy(reusedActive, wearer.RefID, (alreadyBorrowed || ownedByParticipant) ? null : source, prevReusedSlot, borrowed: alreadyBorrowed || (!ownedByParticipant && source != null));
+                    if (wearer.CommitEquipItem(reusedActive.RefID, target: target))
+                    {
+                        if (!alreadyBorrowed && !ownedByParticipant && source != null && source.Contains(reusedActive))
+                            source.Remove(reusedActive);
+                        committedItemRef = reusedActive.RefID;
+                        return true;
+                    }
+                    sgEquip.ClearWearerIfFailed(reusedActive.RefID, removeIfNew: false);
+                    reusedActive.SetBoundEquipSlot(prevReusedSlot);
+                    return false;
+                }
+                Item_Instance device = null;
+                if (source is FactionInventory fi) device = fi.RemoveItem(InnerItem.ID, wearer);
+                else
+                {
+                    var taken = source.RemoveItem(InnerItem.ID, 1);
+                    if (taken != null && taken.Count > 0) device = taken[0];
+                }
                 if (device == null) return false;
-                var prevSlot = device.boundEquipSlot;
+                var prevDeviceSlot = device.boundEquipSlot;
                 var deviceComp = EquipmentEventUtility.NormalizeConfigurableItem(device);
                 if (deviceComp != null && deviceComp.RequiresSlotConfig && targetSlot != BodyPartEquipSlot.None)
                     device.SetBoundEquipSlot(targetSlot);
+                bool isTempSexLoan = autoRemoveOnSexEnd && job is Job_Sex_Group;
+                if (isTempSexLoan)
+                    ((Job_Sex_Group)job).RegisterTempSexEquip(wearer, device, source, prevDeviceSlot);
                 if (wearer.CommitEquipItem(device.RefID, target: target))
                 {
-                    if (wearer.Inventory.AddItem(device)) return true;
+                    if (isTempSexLoan)
+                    {
+                        committedItemRef = device.RefID;
+                        return true;
+                    }
+                    if (wearer.Inventory.AddItem(device))
+                    {
+                        committedItemRef = device.RefID;
+                        return true;
+                    }
                     wearer.Body.UnequipItem(device.RefID);
                 }
-                device.SetBoundEquipSlot(prevSlot);
+                if (isTempSexLoan) ((Job_Sex_Group)job).ClearWearerIfFailed(device.RefID, removeIfNew: true);
+                device.SetBoundEquipSlot(prevDeviceSlot);
                 source.AddItem(device);
                 return false;
             }
             Item_Instance consumed = null;
             if (consumeInnerItem)
             {
-                consumed = source.RemoveItem(InnerItem.ID, wearer);
+                if (source is FactionInventory fi) consumed = fi.RemoveItem(InnerItem.ID, wearer);
+                else
+                {
+                    var taken = source.RemoveItem(InnerItem.ID, 1);
+                    if (taken != null && taken.Count > 0) consumed = taken[0];
+                }
                 if (consumed == null) return false;
             }
             var fitted = WorldManager.Instantiate(itemID);
@@ -303,6 +442,7 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
             {
                 if (wearer.Inventory.AddItem(fitted))
                 {
+                    committedItemRef = fitted.RefID;
                     if (consumed != null) scr_System_CampaignManager.current.Unregister(consumed);
                     return true;
                 }
@@ -317,7 +457,7 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
             if (StillValid()) Commit();
         }
         else EquipmentEventUtility.Request(wearer, comp.EquipEventID, true, definition.DisplayName, StillValid, Commit,
-            initiator: actor);
+            initiator: actor, getCommittedItemRef: () => committedItemRef);
     }
 
     static void StartChoice(Character_Trainable actor, string eventID, List<Event.EventEntry.Options> options)

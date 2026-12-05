@@ -32,7 +32,7 @@ public class COM_UseTattooTool : COM_UseItemCOM
         out bool hardlock, COM_Variant variant = null, I_IsJobGiver jobFaction = null, ActionPackage p = null)
     {
         return base.ValidateCondition(tooltip, doer, com, out hardlock, variant, jobFaction, p)
-            && (variant == null || !selfOnly || FindParts(doer).Count > 0);
+            && (variant == null || FindParts(doer).Count > 0);
     }
 
     /// <summary> the wearer's parts that hold traces on targetSlot (two arms) </summary>
@@ -80,10 +80,17 @@ public class COM_UseTattooTool : COM_UseItemCOM
     Event.EventEntry.Options PartOption(Character_Trainable actor, Character_Trainable wearer,
         BodyPart_Instance part, Func<bool> stillHere)
     {
+        string partLabel = PartLabel(actor, wearer, part);
         return new Event.EventEntry.Options
         {
-            option = PartLabel(actor, wearer, part),
-            onSelect = _ => ApplyToPart(actor, wearer, part, stillHere)
+            option = partLabel,
+            onSelect = ev =>
+            {
+                EquipmentEventUtility.SetOutcome(ev, LocalizeDictionary.QueryThenParse("Equipment_BodyTarget_done")
+                    .Replace("$actor$", actor.FirstName)
+                    .Replace("$part$", partLabel));
+                ApplyToPart(actor, wearer, part, stillHere);
+            }
         };
     }
 
@@ -134,12 +141,27 @@ public class COM_UseTattooTool : COM_UseItemCOM
                 ? LocalizeDictionary.QueryThenParse("Equipment_TattooAlreadyThere") : "";
             var probe = new TraceInstance() { traceID = id };
             TraceSource.From(actor).WriteTo(probe);
+            string tattooName = TraceUtility.FormatText(def.DisplayNameKey, probe, part);
             var option = new Event.EventEntry.Options
             {
-                option = TraceUtility.FormatText(def.DisplayNameKey, probe, part),
+                option = tattooName,
                 tooltip = TraceUtility.FormatText(def.TooltipKey, probe, part),
                 disabledReasonText = blocked,
-                onSelect = _ => { if (StillValid()) TraceUtility.Add(part, def, 1, TraceSource.From(actor), targetSlot); }
+                onSelect = ev =>
+                {
+                    if (!StillValid())
+                    {
+                        EquipmentEventUtility.SetOutcome(ev, LocalizeDictionary.QueryThenParse("Equipment_ActionStale"));
+                        return;
+                    }
+                    TraceUtility.Add(part, def, 1, TraceSource.From(actor), targetSlot);
+                    string key = actor == wearer ? "Equipment_TattooAdd_self_done" : "Equipment_TattooAdd_done";
+                    EquipmentEventUtility.SetOutcome(ev, LocalizeDictionary.QueryThenParse(key)
+                        .Replace("$actor$", actor.FirstName)
+                        .Replace("$wearer$", wearer.FirstName)
+                        .Replace("$part$", part.DisplayName)
+                        .Replace("$trace$", tattooName));
+                }
             };
             options.Add(option);
             if (blocked == "")
@@ -152,12 +174,27 @@ public class COM_UseTattooTool : COM_UseItemCOM
         {
             if (t.Base == null || t.Base.tags == null || !t.Base.tags.Contains(TraceUtility.TattooTag)) continue;
             var target = t;
+            string removeTraceName = TraceUtility.GetDisplayName(target, part);
             options.Add(new Event.EventEntry.Options
             {
                 option = LocalizeDictionary.QueryThenParse("Equipment_TattooRemove")
-                    .Replace("$trace$", TraceUtility.GetDisplayName(target, part)),
+                    .Replace("$trace$", removeTraceName),
                 tooltip = LocalizeDictionary.QueryThenParse("Equipment_TattooRemove_tooltip"),
-                onSelect = _ => { if (StillValid()) TraceUtility.Remove(part, target); }
+                onSelect = ev =>
+                {
+                    if (!StillValid())
+                    {
+                        EquipmentEventUtility.SetOutcome(ev, LocalizeDictionary.QueryThenParse("Equipment_ActionStale"));
+                        return;
+                    }
+                    TraceUtility.Remove(part, target);
+                    string key = actor == wearer ? "Equipment_TattooRemove_self_done" : "Equipment_TattooRemove_done";
+                    EquipmentEventUtility.SetOutcome(ev, LocalizeDictionary.QueryThenParse(key)
+                        .Replace("$actor$", actor.FirstName)
+                        .Replace("$wearer$", wearer.FirstName)
+                        .Replace("$part$", part.DisplayName)
+                        .Replace("$trace$", removeTraceName));
+                }
             });
         }
         // one design that fits, nothing to explain and nothing to remove: no question needed

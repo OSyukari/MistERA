@@ -20,7 +20,7 @@
   "narration": [
     { "id": "begin",      "field": "begin",      "required": true, "states": true, "label": "开始旁白（接受后）" },
     { "id": "ongoing",    "field": "ongoing",    "required": true, "when": ["ongoing"], "label": "进行中旁白" },
-    { "id": "onComplete", "field": "onComplete", "required": true, "label": "完成旁白（旁观者看到）" },
+    { "id": "onComplete", "field": "onComplete", "required": true, "when": ["!eventHandledComplete"], "label": "完成旁白（旁观者看到）" },
     { "id": "after",      "field": "after",      "required": true, "onlyIfPresent": true, "label": "结束旁白（成功后）", "_comment": "user 2026-11-18: a command without after narration doesn't get one (no case, no new-entry slot); one that has it is reviewed" },
     { "id": "abort",      "field": "remove",     "required": false, "label": "中止旁白（被替换或停止）" },
     { "id": "ordered",    "field": "begin",      "required": false, "package": { "existsMaster_NonActor": true }, "when": ["orderable"], "label": "第三方下令时的开始旁白" },
@@ -35,11 +35,14 @@
   "kojo": [
     { "id": "begin",   "suffix": "_Begin", "speakers": ["receiver", "doer", "self"], "listenersBySpeaker": { "self": ["player"] }, "outcomes": ["accept"], "when": ["!temporaryAP"], "whenByListener": { "player": ["coDoers"] }, "states": true, "tiers": "relationship", "label": "开始口上", "_comment": "accept only: _Begin is fetched by PackageBegin on the accept path; a refusal prints only the generic refuse narration (LogMessage_Begin_Refuse) and the result kojo. A solo actor says _Begin only to the player acting alongside it in the same package (ActionPackage.LogMessage_Begin injects the player as listener): coDoers. Alone or ordered, it has no listener and no _Begin. A temporary package (temporaryAP: divider moves, activity wait, wait until next hour) never begins with kojo (ActionPackage.PackageBegin / LogMessage_Begin return early)." },
     { "id": "result",  "suffix": "",       "speakers": ["receiver", "doer", "self"], "outcomes": ["accept", "refuse"], "d20": true, "states": true, "tiers": "relationship", "label": "结果口上", "whenByCase": [
+      { "match": { "outcome": "accept" }, "when": ["!eventHandledComplete"] },
       { "match": { "speaker": "self", "listener": "player", "outcome": "refuse" }, "when": ["orderable"] }
     ], "context": [
       { "match": { "speaker": "self", "listener": "player", "outcome": "refuse" }, "who": { "self": "接到指令的 NPC", "target": "下令的玩家", "doer": "NPC（玩家下令）", "situation": "NPC 拒绝执行玩家的指令；玩家不参与动作。" } }
     ] },
-    { "id": "woken",   "suffix": "",       "speakers": ["receiver"], "outcomes": ["accept", "refuse"], "requireState": "sleeping", "selfTags": ["justWokenUp"], "label": "被弄醒后" },
+    { "id": "woken",   "suffix": "",       "speakers": ["receiver"], "outcomes": ["accept", "refuse"], "requireState": "sleeping", "selfTags": ["justWokenUp"], "whenByCase": [
+      { "match": { "outcome": "accept" }, "when": ["!eventHandledComplete"] }
+    ], "label": "被弄醒后" },
     { "id": "ongoing", "suffix": "_Ongoing", "speakers": ["receiver", "doer", "self"], "listeners": ["player", "npc"], "listenersBySpeaker": { "self": ["player"] }, "outcomes": ["accept"], "whenByListener": { "player": ["ongoing", "!temporaryAP"], "npc": ["partnerEnding", "!temporaryAP"] }, "label": "进行中口上", "labelsByListener": { "npc": "结束口上（对另一方）" }, "_comment": "whenByListener requires these command facts for each listener (\"!fact\": must not have it). The player watches an action still in progress; the NPC partner hears a successful finish fallback, independent of duration and never for COM_Sex. A temporary package prints neither (LogMessage_Ongoing / LogMessage_After return early).", "context": [
       { "match": { "listener": "player" }, "who": { "target": "旁观的玩家", "situation": "动作还在进行；玩家在旁观看，不参与。" } },
       { "match": { "listener": "player", "speaker": "receiver" }, "who": { "doer": "施方 NPC" } },
@@ -65,11 +68,13 @@
       { "match": { "speaker": "self" }, "who": { "self": "原参与者 NPC", "doer": "原参与者 NPC" } }
     ] },
     { "id": "orderedBegin",  "suffix": "_Begin", "order": "ordered", "speakers": ["receiver", "doer"], "outcomes": ["accept"], "listeners": ["npc"], "when": ["pair", "orderable", "!temporaryAP"], "required": false, "label": "第三方下令·开始口上" },
-    { "id": "orderedResult", "suffix": "",       "order": "ordered", "speakers": ["receiver", "doer"], "outcomes": ["accept", "refuse"], "d20": true, "listeners": ["npc"], "when": ["pair", "orderable"], "required": false, "label": "第三方下令·结果口上" },
+    { "id": "orderedResult", "suffix": "",       "order": "ordered", "speakers": ["receiver", "doer"], "outcomes": ["accept", "refuse"], "d20": true, "listeners": ["npc"], "when": ["pair", "orderable"], "whenByCase": [
+      { "match": { "outcome": "accept" }, "when": ["!eventHandledComplete"] }
+    ], "required": false, "label": "第三方下令·结果口上" },
     { "id": "orderedRefuse", "suffix": "",       "order": "ordered", "speakers": ["doer"], "outcomes": ["refuseOrder"], "listeners": ["player"], "when": ["pair", "orderable"], "required": false, "label": "拒绝下令的玩家", "context": [
       { "who": { "self": "接到指令的施方 NPC", "target": "下令的玩家", "doer": "施方 NPC（玩家下令）", "receiver": "受方 NPC", "situation": "施方 NPC 拒绝执行玩家的指令；玩家不参与动作。" } }
     ] },
-    { "id": "orderedSelf",   "suffix": "",       "order": "ordered", "speakers": ["self"], "outcomes": ["accept"], "d20": true, "listeners": ["self"], "when": ["solo", "orderable"], "required": false, "label": "玩家下令·独自进行" }
+    { "id": "orderedSelf",   "suffix": "",       "order": "ordered", "speakers": ["self"], "outcomes": ["accept"], "d20": true, "listeners": ["self"], "when": ["solo", "orderable", "!eventHandledComplete"], "required": false, "label": "玩家下令·独自进行" }
   ],
 
   "_comment_kojoContext": "Writer context only. Apply kojoContext in order, then phase.context in order. match supports speaker, listener, outcome, suffix and ordered; omitted fields match any case. who merges self, target, doer, receiver and situation; null removes a field. This does not change runtime conditions.",

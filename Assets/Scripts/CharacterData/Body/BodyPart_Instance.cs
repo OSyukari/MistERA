@@ -741,11 +741,18 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
         return score;
     }
 
+    /// <summary>
+    /// Item refs every coverage score on this thread treats as already taken off - the sex auto-undress plan simulating its
+    /// removals (AutoUndressUtility, Docs/Interactions/Plan_SexAutoUndress.md). Null = none.
+    /// </summary>
+    [ThreadStatic] internal static HashSet<int> SimulatedOff;
+
     private int SlotRevealingBy(BodyPartEquipSlot slot, BodyEquipLayer layer)
     {
         string Tuple = layer.ToString() + "||" + slot.ToString();
-        var item = contentsIndex.TryGetValue(Tuple, out var content) ? ResolveEquip(content) : null;
-        var cover = coversIndex.TryGetValue(Tuple, out var covering) ? ResolveEquip(covering) : null;
+        var off = SimulatedOff;
+        var item = contentsIndex.TryGetValue(Tuple, out var content) && (off == null || !off.Contains(content)) ? ResolveEquip(content) : null;
+        var cover = coversIndex.TryGetValue(Tuple, out var covering) && (off == null || !off.Contains(covering)) ? ResolveEquip(covering) : null;
         return SlotRevealingScore(item, cover);
     }
 

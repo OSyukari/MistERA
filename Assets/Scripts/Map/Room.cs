@@ -153,6 +153,44 @@ public class Room_Instance: IDisposable, I_Disposable
         }
     }
 
+    // OccupantCanNotice cache, parallel to RoomChara: an entry is reused while it holds the same character and that
+    // character's stats did not change since (StatsManager.AnyChangeVersion - status add/remove/severity, stat invalidation)
+    struct NoticeEntry
+    {
+        public Character_Trainable chara;
+        public int statsVersion;
+        public bool debugForceConscious;
+        public bool canNotice;
+    }
+    readonly List<NoticeEntry> _noticeCache = new List<NoticeEntry>();
+
+    /// <summary>
+    /// RoomChara[index] is awake and conscious (can notice what happens in the room - permission scene_observed).
+    /// Lazily cached per occupant; time stop is not included (global, cheap - the caller checks it).
+    /// </summary>
+    public bool OccupantCanNotice(int index)
+    {
+        var occupants = RoomChara;
+        if (index < 0 || index >= occupants.Count) return false;
+        var c = occupants[index];
+        if (c == null) return false;
+        while (_noticeCache.Count < occupants.Count) _noticeCache.Add(default);
+        if (_noticeCache.Count > occupants.Count) _noticeCache.RemoveRange(occupants.Count, _noticeCache.Count - occupants.Count);
+
+        var stats = c.Stats;
+        var entry = _noticeCache[index];
+        if (!ReferenceEquals(entry.chara, c) || entry.statsVersion != stats.AnyChangeVersion || entry.debugForceConscious != stats.DebugForceConscious)
+        {
+            entry.chara = c;
+            entry.canNotice = !c.isSleeping && !stats.isConsciousnessUnconscious;
+            // read after the checks: they may recompute (and bump) the stats they read
+            entry.statsVersion = stats.AnyChangeVersion;
+            entry.debugForceConscious = stats.DebugForceConscious;
+            _noticeCache[index] = entry;
+        }
+        return entry.canNotice;
+    }
+
     List<string> _typetags = new List<string>();
 
     [JsonIgnore]

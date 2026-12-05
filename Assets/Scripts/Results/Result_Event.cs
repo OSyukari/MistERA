@@ -59,6 +59,12 @@ public class Result_Event
     /// </summary>
     public bool playerAsSelf = false;
     /// <summary>
+    /// The first receiver becomes the event's self when there is one, instead of the first doer - commands done TO the
+    /// receiver by a helping doer (com_furniture_restroom_fix_other / com_furniture_changeOutfit_other). Wins over
+    /// playerAsSelf. Doer / receiver / actor targets are unchanged.
+    /// </summary>
+    public bool receiverAsSelf = false;
+    /// <summary>
     /// AP-scoped events (results_AP) only: print the event before or after the command's completion messages
     /// (BeforeCompletion holds the package's logs until the event ends - CompletionLogHold). Default AfterCompletion.
     /// </summary>
@@ -112,6 +118,7 @@ public class Result_Event
             var player = scr_System_CampaignManager.current.Player;
             if (player != null && actorTargets.Contains(player)) self = player;
         }
+        if (receiverAsSelf && receiverTargets.Count > 0 && receiverTargets[0] != null) self = receiverTargets[0];
 
         // immediateInit: false — construct without loading/validating yet, so doer/receiver/actor/standby/
         // participant are all populated into ev.Targets below BEFORE LoadNext runs Validate() (which is what

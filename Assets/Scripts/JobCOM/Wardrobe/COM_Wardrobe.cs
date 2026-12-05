@@ -13,6 +13,8 @@ public class COM_Wardrobe : COM
     public BodyEquipLayer layer = BodyEquipLayer.Outer;
     /// <summary> every layer at once (Undress all / Freshen Up) - layer is then not used by the package </summary>
     public bool allLayers = false;
+    /// <summary> optional item tags (e.g. ["adult_toy", "bottle_insertable"]): single-item wardrobe commands prefer a matching specialized COM_Wardrobe over the default layer command </summary>
+    public List<string> matchItemTags = new List<string>();
 
     /// <summary> layer of the command an item of this equip layer uses </summary>
     public static BodyEquipLayer CommandLayer(BodyEquipLayer itemLayer)
@@ -20,11 +22,24 @@ public class COM_Wardrobe : COM
         return itemLayer == BodyEquipLayer.Skin || itemLayer == BodyEquipLayer.Inner ? itemLayer : BodyEquipLayer.Outer;
     }
 
-    public static COM_Wardrobe Find(bool isRedress, BodyEquipLayer layer, bool allLayers = false)
+    public static COM_Wardrobe Find(bool isRedress, BodyEquipLayer layer, bool allLayers = false, Item_Instance item = null)
     {
         if (!allLayers) layer = CommandLayer(layer);
+        if (!allLayers && item != null && item.Tags != null && item.Tags.Count > 0)
+        {
+            foreach (var w in All)
+            {
+                if (w.isRedress != isRedress || w.allLayers || w.layer != layer) continue;
+                if (w.matchItemTags == null || w.matchItemTags.Count == 0) continue;
+                for (int i = 0; i < w.matchItemTags.Count; i++)
+                {
+                    if (item.Tags.Contains(w.matchItemTags[i])) return w;
+                }
+            }
+        }
         foreach (var w in All)
         {
+            if (w.matchItemTags != null && w.matchItemTags.Count > 0) continue;
             if (w.isRedress == isRedress && w.allLayers == allLayers && (allLayers || w.layer == layer)) return w;
         }
         return null;

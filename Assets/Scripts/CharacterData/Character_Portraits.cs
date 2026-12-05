@@ -518,10 +518,7 @@ public class PortraitManager
     List<string> newstr = new List<string>();
     protected void GetValidPortrait(List<string> keywords, List<string> keywords_target, out CharaPortrait handler, out string portrait, out string icon, scr_CharPortraitBox box = null)
     {
-        // TEMP debug: handler selection timing
-        float tempStart = Time.realtimeSinceStartup;
         GetValidPortraitInner(keywords, keywords_target, out handler, out portrait, out icon, box);
-        if (scr_System_CentralControl.current.LogPrefs.DLog_Portrait_Spine) Debug.Log($"[SpineTEMP] GetValidPortrait owner [{Owner?.CallName}] took {(Time.realtimeSinceStartup - tempStart) * 1000f:F1}ms handler [{handler?.GetType().Name}] #{handler?.GetHashCode()} frame {Time.frameCount}");
     }
 
     /// <param name="anyBox">PeekHandler: no box filter, images of any orientation count</param>
@@ -751,6 +748,24 @@ public class PortraitManager
         }
         Utility.DistinctInPlace(s);
         Utility.DistinctInPlace(s2);
+    }
+
+    /// <summary>
+    /// What gives a worn item a dedicated portrait (wardrobe editor "supported" mark). tags: every valid handler's self context
+    /// keys + legacy ImageSprite layer tags, an item with any of them is supported. selectors: ImageSprite tree item selectors,
+    /// checked per item with ImageSpriteEquipSelector.MatchesItem (slot / layer / tags).
+    /// </summary>
+    public void CollectClothingSupport(HashSet<string> tags, List<ImageSpriteEquipSelector> selectors)
+    {
+        foreach (var portrait in this.ActivePortraits)
+        {
+            if (portrait == null || !portrait.isValid()) continue;
+            var selfKeys = portrait.RequireSelfContextKeys;
+            if (selfKeys != null)
+                for (int i = 0; i < selfKeys.Count; i++)
+                    if (!string.IsNullOrEmpty(selfKeys[i])) tags.Add(selfKeys[i]);
+            if (portrait is CharaPortrait_ImageSprite spriteHandler) spriteHandler.CollectClothingSupport(tags, selectors);
+        }
     }
 
 
@@ -1038,6 +1053,17 @@ public class PortraitManager
     public void DrawIcon(scr_CharIconBox box)
     {
         drawActivityIcon(box);
+    }
+
+    /// <summary>
+    /// path is the cached activity / combat icon. An ImageSprite icon without icon_crop shares its composite key with the
+    /// default-state portrait, so a portrait box must not release it when its portrait moves on (debug state panel steps).
+    /// </summary>
+    public bool IsIconPath(string path)
+    {
+        if (string.IsNullOrEmpty(path)) return false;
+        return (_cache_ActivityIcon != null && path == _cache_ActivityIcon_path)
+            || (_cache_CombatIcon != null && path == _cache_CombatIcon_path);
     }
 
     public class PortraitVariant
@@ -1703,8 +1729,6 @@ public class PortraitManager
 
             if (dataHolder != null && dataHolder.initialized)
                 scr_System_CentralControl.current?.RegisterSpineCache(skeletonJSON_path, dataHolder);
-            // TEMP debug: precache outcome per handler
-            if (scr_System_CentralControl.current.LogPrefs.DLog_Portrait_Spine) Debug.Log($"[SpineTEMP] PreCache {version} {(dataHolder != null && dataHolder.initialized ? "REGISTERED" : "FAILED (not initialized)")} skel [{skeletonJSON_path}] owner [{Owner?.Owner?.CallName}] handler #{GetHashCode()} data #{dataHolder?.GetHashCode()} frame {Time.frameCount}");
         }
 
         public override bool isValid() { return !Disable && AssetsAvailable; }
@@ -2123,6 +2147,115 @@ public class PortraitManager
             }
         }
 
+        /// <summary>
+        /// Every image address this config can draw (default_image, sprites table, layers, tree leaves and their states), for
+        /// the boot-time source cache pass (AssetsLoader.BuildCompositeSourceCachesCoroutine).
+        /// </summary>
+        public void CollectSourceImages(HashSet<string> output)
+        {
+            EnsureExternalConfigLoaded();
+            AddImage(default_image, output);
+            if (sprites != null) foreach (var kv in sprites) AddPieceImage(kv.Value, output);
+            if (layers != null)
+            {
+                for (int l = 0; l < layers.Count; l++)
+                {
+                    var variants = layers[l]?.variants;
+                    if (variants == null) continue;
+                    for (int v = 0; v < variants.Count; v++)
+                    {
+                        var variant = variants[v];
+                        if (variant == null) continue;
+                        AddImage(variant.image, output);
+                        AddPieceImages(variant.pieces, output);
+                    }
+                }
+            }
+            AddTreeImages(tree, output);
+        }
+
+        /// <summary>
+        /// What this config draws dedicated pieces for (PortraitManager.CollectClothingSupport). Tree configs: equip / equipAny
+        /// selectors with itemTags (slot and layer kept, matched per item). Legacy layers configs: layer / layer variant
+        /// tagsMatch as plain tags (sprite_* item tags pass through AppendClothingSummaryTags). Excludes are not variants.
+        /// </summary>
+        public void CollectClothingSupport(HashSet<string> tags, List<ImageSpriteEquipSelector> selectors)
+        {
+            EnsureExternalConfigLoaded();
+            if (tree != null) AddTreeItemSelectors(tree, selectors);
+            else if (layers != null)
+            {
+                for (int l = 0; l < layers.Count; l++)
+                {
+                    var layer = layers[l];
+                    if (layer == null) continue;
+                    AddTags(layer.tagsMatch, tags);
+                    if (layer.variants == null) continue;
+                    for (int v = 0; v < layer.variants.Count; v++)
+                        if (layer.variants[v] != null) AddTags(layer.variants[v].tagsMatch, tags);
+                }
+            }
+        }
+
+        static void AddTreeItemSelectors(ImageSpriteTreeNode node, List<ImageSpriteEquipSelector> output)
+        {
+            if (node == null) return;
+            AddItemSelectors(node.equip, output);
+            AddItemSelectors(node.equipAny, output);
+            if (node.children != null)
+                for (int i = 0; i < node.children.Count; i++) AddTreeItemSelectors(node.children[i], output);
+        }
+
+        static void AddItemSelectors(List<ImageSpriteEquipSelector> selectors, List<ImageSpriteEquipSelector> output)
+        {
+            if (selectors == null) return;
+            for (int i = 0; i < selectors.Count; i++)
+            {
+                var s = selectors[i];
+                if (s != null && s.itemTags != null && s.itemTags.Count > 0 && !output.Contains(s)) output.Add(s);
+            }
+        }
+
+        static void AddTags(List<string> tags, HashSet<string> output)
+        {
+            if (tags == null) return;
+            for (int i = 0; i < tags.Count; i++)
+                if (!string.IsNullOrEmpty(tags[i])) output.Add(tags[i]);
+        }
+
+        static void AddTreeImages(ImageSpriteTreeNode node, HashSet<string> output)
+        {
+            if (node == null) return;
+            AddImage(node.image, output);
+            AddPieceImages(node.pieces, output);
+            if (node.states != null)
+            {
+                foreach (var kv in node.states)
+                {
+                    AddPieceImage(kv.Value, output);
+                    AddPieceImages(kv.Value?.pieces, output);
+                }
+            }
+            if (node.children != null)
+                for (int i = 0; i < node.children.Count; i++) AddTreeImages(node.children[i], output);
+        }
+
+        static void AddPieceImages(List<SpritePiece> pieces, HashSet<string> output)
+        {
+            if (pieces == null) return;
+            for (int i = 0; i < pieces.Count; i++) AddPieceImage(pieces[i], output);
+        }
+
+        static void AddPieceImage(SpritePiece piece, HashSet<string> output)
+        {
+            if (piece != null) AddImage(piece.image, output);
+        }
+
+        static void AddImage(string image, HashSet<string> output)
+        {
+            if (!string.IsNullOrEmpty(image)) output.Add(image);
+        }
+
         public override CharaPortrait Copy()
         {
             var newEntry = new CharaPortrait_ImageSprite();
@@ -2510,12 +2643,25 @@ public class PortraitManager
             if (body != null)
             {
                 // Tattoos expose their region tags. Fresh and dried surface traces share the "cum" definition tag.
-                foreach (var (_, t) in body.GetTraces())
+                foreach (var (holder, t) in body.GetTraces())
                 {
                     var traceTags = t.Base?.tags;
                     if (traceTags == null) continue;
-                    if (traceTags.Contains("cum") && !tags.Contains("trace_cum"))
-                        tags.Add("trace_cum");
+                    if (traceTags.Contains("cum"))
+                    {
+                        if (!tags.Contains("trace_cum")) tags.Add("trace_cum");
+                        if (holder.IsSlotVisible(t.slot))
+                        {
+                            string regionTag = t.slot switch
+                            {
+                                BodyPartEquipSlot.Face => "trace_cum_face",
+                                BodyPartEquipSlot.Torso or BodyPartEquipSlot.Breasts or BodyPartEquipSlot.Nipples => "trace_cum_torso",
+                                BodyPartEquipSlot.Lower or BodyPartEquipSlot.Clitoris => "trace_cum_lower",
+                                _ => null
+                            };
+                            if (regionTag != null && !tags.Contains(regionTag)) tags.Add(regionTag);
+                        }
+                    }
                     for (int ti = 0; ti < traceTags.Count; ti++)
                     {
                         string tt = traceTags[ti];
@@ -2596,12 +2742,15 @@ public class PortraitManager
                 if (stomachCum) tags.Add("stomach_cum");
                 if (vToy) tags.Add("v_toy");
                 if (aToy) tags.Add("a_toy");
+                var vaginalEquipment = body.GetEquippedItemOnOrgan("vagina", BodyPartEquipSlot.Vagina);
+                if (vaginalEquipment?.Tags?.Contains("body_equipment_egg") == true) tags.Add("v_egg");
+                var analEquipment = body.GetEquippedItemOnOrgan("anus", BodyPartEquipSlot.Anus);
+                if (analEquipment?.Tags?.Contains("body_equipment_plug") == true) tags.Add("a_plug");
                 if (wet) tags.Add("wet");
             }
 
             // ── Future / Stubbed sprite state tags ──────────────────────────────
             // Wire these up when the corresponding mechanics/clothing items exist:
-            // - "v_toy" / "a_toy": rotor (跳蛋) / vibrator (振动棒) inserted in vagina/anus (currently checks item tags "toy"/"vibrator"/"dildo"/"plug")
             // - "urination": active urination act/status (放尿 / 湿穴放尿 / 溢精放尿)
             // - "bunny" / "sheer_shirt" / "naked_shirt": special outfit tags (Eirin 兔女郎 / 半透衫 / 裸衬衫)
             // - "bandaid" / "sports_underwear" / "swimsuit": special underwear tags (創口貼 / 运动 / 连体内衣)
@@ -3004,32 +3153,32 @@ public class PortraitManager
                 yield break;
             }
 
-            // Load every unique source image once (reusing CentralControl's sprite/texture cache)
-            var loadedTextures = new Dictionary<string, Texture2D>(StringComparer.OrdinalIgnoreCase);
+            // Load every unique source image once (reusing CentralControl's texture cache). Missing ones all load at the same time;
+            // each is cached on arrival, so the work is kept even when this draw is cancelled. A source may be cut to its visible
+            // part (AssetsLoader.LoadCompositeSourceCoroutine): piece rects stay in original-image pixels and are mapped below.
+            var loadedSources = new Dictionary<string, LoadedSource>(StringComparer.OrdinalIgnoreCase);
+            int pending = 0;
             for (int i = 0; i < pieces.Count; i++)
             {
                 string imgPath = pieces[i].Image;
-                if (string.IsNullOrEmpty(imgPath) || loadedTextures.ContainsKey(imgPath)) continue;
+                if (string.IsNullOrEmpty(imgPath) || loadedSources.ContainsKey(imgPath)) continue;
 
-                if (cc.GetSprite(imgPath, out var srcSprite) && srcSprite != null && srcSprite.texture != null)
+                string sourceKey = SourceKeyPrefix + imgPath;
+                if (cc.GetTexture(sourceKey, out var cachedTex))
                 {
-                    loadedTextures[imgPath] = srcSprite.texture;
+                    if (!cc.TryGetTextureTrim(sourceKey, out var cachedTrim)) cachedTrim = AssetsLoader.CompositeSourceTrim.Untrimmed(cachedTex);
+                    loadedSources[imgPath] = new LoadedSource { Texture = cachedTex, Trim = cachedTrim };
+                    continue;
                 }
-                else
+                loadedSources[imgPath] = default;
+                pending++;
+                cc.StartCoroutine(LoadCompositeSource(imgPath, sourceKey, source =>
                 {
-                    Texture2D loaded = null;
-                    yield return AssetsLoader.LoadTextureCoroutine(imgPath, tex => loaded = tex);
-                    if (loaded != null)
-                    {
-                        var made = cc.MakeSprite(imgPath, loaded);
-                        loadedTextures[imgPath] = made != null ? made.texture : loaded;
-                    }
-                    else
-                    {
-                        loadedTextures[imgPath] = null;
-                    }
-                }
+                    loadedSources[imgPath] = source;
+                    pending--;
+                }));
             }
+            while (pending > 0) yield return null;
 
             var commands = new List<PortraitSpriteCompositor.DrawCommand>(pieces.Count);
             int w = canvasW;
@@ -3043,9 +3192,9 @@ public class PortraitManager
                 for (int i = 0; i < pieces.Count; i++)
                 {
                     var p = pieces[i];
-                    if (!loadedTextures.TryGetValue(p.Image, out var tex) || tex == null) continue;
-                    float pw = p.Dst.width > 0f ? p.Dst.width : (p.Src.width > 0f ? p.Src.width : tex.width);
-                    float ph = p.Dst.height > 0f ? p.Dst.height : (p.Src.height > 0f ? p.Src.height : tex.height);
+                    if (!loadedSources.TryGetValue(p.Image, out var source) || source.Texture == null) continue;
+                    float pw = p.Dst.width > 0f ? p.Dst.width : (p.Src.width > 0f ? p.Src.width : source.Trim.FullWidth);
+                    float ph = p.Dst.height > 0f ? p.Dst.height : (p.Src.height > 0f ? p.Src.height : source.Trim.FullHeight);
                     float px = single ? 0f : p.Dst.x;
                     float py = single ? 0f : p.Dst.y;
                     if (px < minX) minX = px;
@@ -3064,20 +3213,12 @@ public class PortraitManager
                 for (int i = 0; i < pieces.Count; i++)
                 {
                     var p = pieces[i];
-                    if (!loadedTextures.TryGetValue(p.Image, out var tex) || tex == null) continue;
-                    float pw = p.Dst.width > 0f ? p.Dst.width : (p.Src.width > 0f ? p.Src.width : tex.width);
-                    float ph = p.Dst.height > 0f ? p.Dst.height : (p.Src.height > 0f ? p.Src.height : tex.height);
+                    if (!loadedSources.TryGetValue(p.Image, out var source) || source.Texture == null) continue;
+                    float pw = p.Dst.width > 0f ? p.Dst.width : (p.Src.width > 0f ? p.Src.width : source.Trim.FullWidth);
+                    float ph = p.Dst.height > 0f ? p.Dst.height : (p.Src.height > 0f ? p.Src.height : source.Trim.FullHeight);
                     float px = single ? 0f : (p.Dst.x - minX);
                     float py = single ? 0f : (p.Dst.y - minY);
-                    commands.Add(new PortraitSpriteCompositor.DrawCommand
-                    {
-                        Texture = tex,
-                        SrcPixels = p.Src,
-                        DstPixels = new Rect(px, py, pw, ph),
-                        FlipX = p.FlipX,
-                        FlipY = p.FlipY,
-                        Opacity = p.Opacity
-                    });
+                    AddSourceCommand(commands, source, p, new Rect(px, py, pw, ph));
                 }
             }
             else
@@ -3085,26 +3226,84 @@ public class PortraitManager
                 for (int i = 0; i < pieces.Count; i++)
                 {
                     var p = pieces[i];
-                    if (!loadedTextures.TryGetValue(p.Image, out var tex) || tex == null) continue;
+                    if (!loadedSources.TryGetValue(p.Image, out var source) || source.Texture == null) continue;
 
-                    if (w <= 0) w = p.Src.width > 0f ? Mathf.RoundToInt(p.Src.width) : tex.width;
-                    if (h <= 0) h = p.Src.height > 0f ? Mathf.RoundToInt(p.Src.height) : tex.height;
+                    if (w <= 0) w = p.Src.width > 0f ? Mathf.RoundToInt(p.Src.width) : source.Trim.FullWidth;
+                    if (h <= 0) h = p.Src.height > 0f ? Mathf.RoundToInt(p.Src.height) : source.Trim.FullHeight;
 
-                    commands.Add(new PortraitSpriteCompositor.DrawCommand
-                    {
-                        Texture = tex,
-                        SrcPixels = p.Src,
-                        DstPixels = p.Dst,
-                        FlipX = p.FlipX,
-                        FlipY = p.FlipY,
-                        Opacity = p.Opacity
-                    });
+                    // the compositor's own defaults: dst at its x/y (0 when unset), sized like src (the whole image when unset)
+                    float sw = p.Src.width > 0f ? p.Src.width : source.Trim.FullWidth;
+                    float sh = p.Src.height > 0f ? p.Src.height : source.Trim.FullHeight;
+                    var dst = new Rect(p.Dst.x, p.Dst.y, p.Dst.width > 0f ? p.Dst.width : sw, p.Dst.height > 0f ? p.Dst.height : sh);
+                    AddSourceCommand(commands, source, p, dst);
                 }
             }
 
             Texture2D compositeTex = PortraitSpriteCompositor.Composite(w, h, commands, filterMode);
-            Sprite compositeSprite = compositeTex != null ? cc.MakeSprite(cacheKey, compositeTex) : SpriteAsset.transparent;
+            Sprite compositeSprite = compositeTex != null ? cc.MakeSprite(cacheKey, compositeTex, SpriteMeshType.FullRect) : SpriteAsset.transparent;
             onDone?.Invoke(compositeSprite);
+        }
+
+        /// <summary>Composite source textures are cached under their own keys: a cut texture must never reach a plain sprite lookup.</summary>
+        const string SourceKeyPrefix = "imgsprite_src:";
+
+        struct LoadedSource
+        {
+            public Texture2D Texture;
+            public AssetsLoader.CompositeSourceTrim Trim;
+        }
+
+        /// <summary>One composite source: loaded without a sprite and cached by key. onDone always runs (null texture = not drawable).</summary>
+        static IEnumerator LoadCompositeSource(string imgPath, string sourceKey, Action<LoadedSource> onDone)
+        {
+            var loaded = new LoadedSource();
+            try
+            {
+                yield return AssetsLoader.LoadCompositeSourceCoroutine(imgPath, (tex, trim) => { loaded.Texture = tex; loaded.Trim = trim; });
+                // the shared placeholder is drawn but never cached (cache eviction destroys what it holds)
+                if (loaded.Texture != null && loaded.Texture != AssetsLoader.PlaceholderTexture)
+                    loaded.Texture = scr_System_CentralControl.current.CacheTexture(sourceKey, loaded.Texture, ref loaded.Trim);
+            }
+            finally
+            {
+                onDone(loaded);
+            }
+        }
+
+        /// <summary>
+        /// Adds a piece's draw. dst = the piece's full destination as the compositor would place it. A cut source holds only part of its
+        /// image: the source rect (original-image pixels) is clipped to that part and moved to texture pixels, and dst shrinks by the same
+        /// amount (scaled and mirrored like the draw). A piece entirely outside the visible part drew nothing and is skipped.
+        /// </summary>
+        static void AddSourceCommand(List<PortraitSpriteCompositor.DrawCommand> commands, LoadedSource source, ResolvedPiece p, Rect dst)
+        {
+            var tex = source.Texture;
+            var trim = source.Trim;
+            Rect src = p.Src;
+            bool whole = trim.OffsetX == 0 && trim.OffsetY == 0 && trim.FullWidth == tex.width && trim.FullHeight == tex.height;
+            if (!whole)
+            {
+                float sx = p.Src.x, sy = p.Src.y;
+                float sw = p.Src.width > 0f ? p.Src.width : trim.FullWidth;
+                float sh = p.Src.height > 0f ? p.Src.height : trim.FullHeight;
+                float x0 = Mathf.Max(sx, trim.OffsetX), y0 = Mathf.Max(sy, trim.OffsetY);
+                float x1 = Mathf.Min(sx + sw, trim.OffsetX + tex.width), y1 = Mathf.Min(sy + sh, trim.OffsetY + tex.height);
+                if (sw <= 0f || sh <= 0f || x1 <= x0 || y1 <= y0) return;
+                float scaleX = dst.width / sw, scaleY = dst.height / sh;
+                float dx = p.FlipX ? dst.x + (sx + sw - x1) * scaleX : dst.x + (x0 - sx) * scaleX;
+                float dy = p.FlipY ? dst.y + (sy + sh - y1) * scaleY : dst.y + (y0 - sy) * scaleY;
+                src = new Rect(x0 - trim.OffsetX, y0 - trim.OffsetY, x1 - x0, y1 - y0);
+                dst = new Rect(dx, dy, (x1 - x0) * scaleX, (y1 - y0) * scaleY);
+            }
+            commands.Add(new PortraitSpriteCompositor.DrawCommand
+            {
+                Texture = tex,
+                SrcPixels = src,
+                DstPixels = dst,
+                FlipX = p.FlipX,
+                FlipY = p.FlipY,
+                Opacity = p.Opacity
+            });
         }
 
         /// <summary>
@@ -3264,7 +3463,7 @@ public class PortraitManager
                 {
                     var cropRect = new Rect(icon_crop[0], icon_crop[1], icon_crop[2], icon_crop[3]);
                     var croppedTex = PortraitSpriteCompositor.CropTexture(baseSprite.texture, cropRect, UnityFilterMode);
-                    sprite = croppedTex != null ? cc.MakeSprite(pathOverride, croppedTex) : baseSprite;
+                    sprite = croppedTex != null ? cc.MakeSprite(pathOverride, croppedTex, SpriteMeshType.FullRect) : baseSprite;
                 }
                 else
                 {

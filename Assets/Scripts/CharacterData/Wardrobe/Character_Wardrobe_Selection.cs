@@ -176,6 +176,8 @@ public partial class Character_Wardrobe
         foreach (var item in inventory.Contents)
         {
             if (item == null || item.Count <= 0 || item.markForDelete || item.RefID < 0 || result.Any(p => p.baseID == item.BaseID)) continue;
+            // sex toys are never faction-stock pieces: the editor lists them from the owner's inventory (AvailableToyPieces)
+            if (OutfitUtility.IsSexToy(item)) continue;
             var piece = OutfitPiece.FromItem(item);
             if (piece != null) result.Add(piece);
         }
@@ -183,12 +185,45 @@ public partial class Character_Wardrobe
         {
             foreach (var item in Masterlist_Items.Instance.Index.List)
             {
-                if (!item.Tags.Contains("wardrobe_only") || result.Any(p => p.baseID == item.ID)) continue;
+                if (!item.Tags.Contains("wardrobe_only") || result.Any(p => p.baseID == item.ID) || OutfitUtility.IsSexToy(item)) continue;
                 var piece = new OutfitPiece(item.ID);
                 if (OutfitUtility.CanBePiece(piece, out _)) result.Add(piece);
             }
         }
         return result.OrderBy(p => p.DisplayName).ToList();
+    }
+
+    /// <summary>
+    /// Every wearable sex toy as an outfit piece, owned or not (the editor disables the unowned ones): one piece per
+    /// selectable slot for a slot-selectable toy, one for a fixed-slot toy. Preconfigured hidden variants (convertToBaseID)
+    /// are left out - their configurable base covers them. Empty in safe mode.
+    /// </summary>
+    public List<OutfitPiece> AvailableToyPieces()
+    {
+        var result = new List<OutfitPiece>();
+        if (scr_System_CentralControl.current?.isSafeMode == true) return result;
+        foreach (var item in Masterlist_Items.Instance.Index.List)
+        {
+            if (!OutfitUtility.IsSexToy(item) || OutfitUtility.ToyBaseID(item.ID) != item.ID) continue;
+            ItemComponentTemplate_Equippable equip = null;
+            for (int i = 0; i < item.itemComps_Template.Count && equip == null; i++) equip = item.itemComps_Template[i]?.comp_Equippable;
+            if (equip == null) continue;
+            if (equip.requiresSlotConfig)
+            {
+                if (equip.selectableEquipSlots == null) continue;
+                foreach (var slot in equip.selectableEquipSlots)
+                {
+                    var piece = new OutfitPiece(item.ID) { slot = slot };
+                    if (OutfitUtility.CanBePiece(piece, out _)) result.Add(piece);
+                }
+            }
+            else
+            {
+                var piece = new OutfitPiece(item.ID);
+                if (OutfitUtility.CanBePiece(piece, out _)) result.Add(piece);
+            }
+        }
+        return result;
     }
 
     /// <summary>A detached draft. Missing stock is removed only from this draft; cancel never changes the saved outfit.</summary>
@@ -199,10 +234,91 @@ public partial class Character_Wardrobe
         var draft = GetOutfit(key)?.Clone() ?? new OutfitSet { key = key, overrideSkin = false, overrideInner = true, overrideOuter = true };
         draft.playerEdited = true;
         var available = new HashSet<string>(AvailablePieces(key).Select(p => p.baseID));
-        removed += draft.pieces.RemoveAll(p => p == null || !available.Contains(p.baseID));
+        // toy pieces come from the owner's inventory, not the faction stock: kept (a shortage shows in the editor, ToyRequirements)
+        removed += draft.pieces.RemoveAll(p => p == null || (!OutfitUtility.IsToyPiece(p) && !available.Contains(p.baseID)));
         foreach (var v in draft.variants)
-            if (v?.pieces != null) removed += v.pieces.RemoveAll(p => p == null || !available.Contains(p.baseID));
+            if (v?.pieces != null) removed += v.pieces.RemoveAll(p => p == null || (!OutfitUtility.IsToyPiece(p) && !available.Contains(p.baseID)));
         return draft;
+    }
+
+    /// <summary> one toy base an outfit asks for: how many of its toy pieces use it, how many the owner has, how many its faction lends </summary>
+    public struct ToyRequirement
+    {
+        public string toyBaseID;
+        public int required;
+        public int owned;
+        /// <summary> in the outfit key's faction inventory (EditingFaction): borrowed when the owner has none </summary>
+        public int stock;
+    }
+
+    /// <summary>
+    /// The outfit's sex toy pieces (base and every variant) counted per toy base (OutfitUtility.ToyBaseID), with the
+    /// number the owner has in their own inventory (worn ones included) and the number in the outfit key's faction
+    /// inventory. Plan_OutfitSexToys.md D5: required above owned + stock blocks saving.
+    /// </summary>
+    public List<ToyRequirement> ToyRequirements(OutfitSet outfit)
+    {
+        var result = new List<ToyRequirement>();
+        if (outfit == null) return result;
+        var factionInventory = EditingFaction(outfit.key)?.Inventory;
+        void CountPieces(List<OutfitPiece> pieces)
+        {
+            if (pieces == null) return;
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                if (!OutfitUtility.IsToyPiece(pieces[i])) continue;
+                string toyBase = OutfitUtility.ToyBaseID(pieces[i].baseID);
+                int index = result.FindIndex(r => r.toyBaseID == toyBase);
+                if (index < 0) result.Add(new ToyRequirement { toyBaseID = toyBase, required = 1,
+                    owned = ToyCountIn(owner?.Inventory, toyBase), stock = ToyCountIn(factionInventory, toyBase) });
+                else
+                {
+                    var entry = result[index];
+                    entry.required++;
+                    result[index] = entry;
+                }
+            }
+        }
+        CountPieces(outfit.pieces);
+        if (outfit.variants != null)
+            for (int v = 0; v < outfit.variants.Count; v++) CountPieces(outfit.variants[v]?.pieces);
+        return result;
+    }
+
+    /// <summary> toys of this (configurable) base the owner has, and that the outfit key's faction can lend </summary>
+    public int AvailableToyCount(string key, string toyBaseID)
+        => ToyCountIn(owner?.Inventory, toyBaseID) + ToyCountIn(EditingFaction(key)?.Inventory, toyBaseID);
+
+    /// <summary> toys of this (configurable) base in an inventory, stacks counted in full </summary>
+    static int ToyCountIn(Inventory inventory, string toyBaseID)
+    {
+        int count = 0;
+        var contents = inventory?.Contents;
+        if (contents == null) return 0;
+        for (int i = 0; i < contents.Count; i++)
+        {
+            var item = contents[i];
+            if (item == null || item.markForDelete || item.Count <= 0) continue;
+            if (OutfitUtility.IsSexToy(item) && OutfitUtility.ToyBaseID(item.BaseID) == toyBaseID) count += item.Count;
+        }
+        return count;
+    }
+
+    /// <summary> the first toy base the outfit needs more of than the owner has, as a reason line; "" when none </summary>
+    public string ToyShortageReason(OutfitSet outfit)
+    {
+        var requirements = ToyRequirements(outfit);
+        for (int i = 0; i < requirements.Count; i++)
+        {
+            var r = requirements[i];
+            if (r.required <= r.owned + r.stock) continue;
+            return LocalizeDictionary.QueryThenParse("ui_wardrobe_toyShortage")
+                .Replace("$item$", LocalizeDictionary.QueryThenParse(r.toyBaseID))
+                .Replace("$required$", r.required.ToString())
+                .Replace("$owned$", r.owned.ToString())
+                .Replace("$stock$", r.stock.ToString());
+        }
+        return "";
     }
 
     public bool SavePlayerOutfit(OutfitSet draft, out string reason)
@@ -215,8 +331,12 @@ public partial class Character_Wardrobe
         foreach (var piece in pieces)
         {
             if (!OutfitUtility.CanBePiece(piece, out reason)) return false;
+            // toy pieces: fetched from the owner's inventory, counted below
+            if (OutfitUtility.IsToyPiece(piece)) continue;
             if (!available.Contains(piece.baseID)) { reason = piece.DisplayName + " is no longer in the faction inventory. Reopen the editor to remove unavailable pieces."; return false; }
         }
+        reason = ToyShortageReason(draft);
+        if (reason != "") return false;
         var copy = draft.Clone();
         copy.playerEdited = true;
         playerOutfits.RemoveAll(o => o.key == copy.key);

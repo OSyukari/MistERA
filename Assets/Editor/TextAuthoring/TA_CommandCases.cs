@@ -33,11 +33,14 @@ public partial class TA_CommandDocBuilder
         public bool temporaryAP;
         /// <summary>The player can give the act to an NPC (order it): only in sex mode, Job_Sex.isCOMValid (sex / allowedDuringSex).</summary>
         public bool orderable;
+        /// <summary>comTag eventHandledComplete: an event handles the accepted completion outcome, so ActionPackage.LogResultCheck skips description_onComplete and accepted result kojo (refusal kojo still runs).</summary>
+        public bool eventHandledComplete;
         public HashSet<string> Flags()
         {
             var f = new HashSet<string>();
             if (temporaryAP) f.Add("temporaryAP");
             if (orderable) f.Add("orderable");
+            if (eventHandledComplete) f.Add("eventHandledComplete");
             if (pair) f.Add("pair");
             if (solo) f.Add("solo");
             if (coDoers) f.Add("coDoers");
@@ -71,7 +74,8 @@ public partial class TA_CommandDocBuilder
             itemExec = com is COM_EquipSingleUseItem,
             coDoers = CoDoers(),
             temporaryAP = TemporaryAP(com.ActionPackageClass),
-            orderable = com.comTags.Contains("sex") || com.comTags.Contains("allowedDuringSex")
+            orderable = com.comTags.Contains("sex") || com.comTags.Contains("allowedDuringSex"),
+            eventHandledComplete = com.comTags.Contains("eventHandledComplete")
         };
         for (int i = 0; i < com.variants.Count; i++)
         {

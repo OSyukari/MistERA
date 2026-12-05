@@ -161,7 +161,6 @@ public class EventInstance
 
     bool firstInit = true;
     public bool displayOverride = false;
-
     // ── silent run (ExpeditionSilentRunner) ──
     /// <summary>
     /// Runtime only: never visible (beats displayOverride and a player self), never queued in the EventManager. Lines and

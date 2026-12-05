@@ -40,13 +40,14 @@ public enum AP_Status
 /// let job make interaction package
 /// let campaign store all packages and iterate them 
 /// </summary>
-public abstract class ActionPackage
+public abstract partial class ActionPackage
 {
     // Scoped to event execution; packages_previous must not retain the event owner.
     [JsonIgnore] internal EventInstance SourceEvent;
     /// <summary>When set on a device vibration pulse AP, overrides base COM strength and pins the exact fitted organ.</summary>
     [JsonIgnore] internal float devicePulseStrength = 0f;
     [JsonIgnore] internal BodyInternal_Instance devicePulseOrgan = null;
+    [JsonIgnore] internal bool IgnoreRequireExisting = false;
 
     // Explicit event package only; never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool IgnoreStatCost = false;
@@ -64,6 +65,14 @@ public abstract class ActionPackage
     // request phase (EvaluationPackage.RequestMissingPermissions) that event-run packages otherwise skip - granters are
     // asked, grants and [id]_Granted / _Refused kojo as for a player command. Never inherited by child/copied APs or persisted.
     [JsonIgnore] internal bool RequestPermissions = false;
+    // Explicit event package only (ExecuteAPOnSingleChara in an equipping event, EquipmentEventUtility.IsEquipEvent): the
+    // fit already put the device into the organ - its insertion act follows it under clothes, so the requirements'
+    // minRevealingScore is not checked (CharaReqUtility.Validate). Never inherited by child/copied APs or persisted.
+    [JsonIgnore] internal bool IgnoreCoverage = false;
+    // Explicit event package only (a fit event's preparation act, e.g. com_toy_lick_<item>): the exact toy item a COM_SexToy
+    // act uses (EVP_ActOrgans.PickActOrgan) instead of the first unworn one FindUnequippedToy finds. -1 = none.
+    // Never inherited by child/copied APs or persisted.
+    [JsonIgnore] internal int presetToyItemRef = -1;
     [JsonIgnore] internal bool ResolveInEvent = false;
     [JsonIgnore] internal PermissionGrantSource? PreviewPermissionGrants;
     [JsonIgnore] MessageCollect eventRequestMessages;
@@ -576,6 +585,12 @@ public abstract class ActionPackage
             var baseName = COMVariantID >= 0 ? targetCOM.DisplayName(COMVariantID) : targetCOM.DisplayName();
             if (targetCOM.isSleepCOM) return FurnitureOccupancyUtility.DecorateSleepName(this, baseName, ref _sleepNameCache, ref _sleepNameKey);
             if (targetCOM.comTags.Contains(FurnitureOccupancyUtility.Tag_PutDown)) return FurnitureOccupancyUtility.DecoratePutDownName(this, baseName, ref _sleepNameCache, ref _sleepNameKey);
+            if (baseName.Contains("$target$") || baseName.Contains("$targetname$"))
+            {
+                var t = (receiver != null && receiver.Count > 0) ? receiver[0]
+                    : (doer != null && doer.Count > 0 ? doer[0] : null);
+                if (t != null) baseName = baseName.Replace("$target$", t.FirstName).Replace("$targetname$", t.FirstName);
+            }
             return baseName;
         } }
 
@@ -717,13 +732,24 @@ public abstract class ActionPackage
 
     public string nameOverwrite = "";
 
-    protected string DescriptionText(bool isDoer, int charaRef, bool withRoomName = false)
+    protected virtual string DescriptionText(bool isDoer, int charaRef, bool withRoomName = false)
     {
         if (targetCOM == null) return "";
 
         var roomName = this.RoomKey != -1 && withRoomName ? scr_System_CampaignManager.current.Map.GetRoomByRef(RoomKey).DisplayName : "";
 
         string s = COMVariantID >= 0 ? targetCOM.GetVariantDescription(COMVariantID, isDoer, charaRef, roomName, DoerRefs, ReceiverRefs, masterRef) : targetCOM.DisplayName();
+        if (keyReplaceDictionary != null && keyReplaceDictionary.Count > 0)
+        {
+            foreach (var kv in keyReplaceDictionary)
+                if (!string.IsNullOrEmpty(kv.Key)) s = s.Replace(kv.Key, kv.Value ?? "");
+        }
+        if (s.Contains("$target$") || s.Contains("$targetname$"))
+        {
+            var t = (receiver != null && receiver.Count > 0) ? receiver[0]
+                : (doer != null && doer.Count > 0 ? doer[0] : null);
+            if (t != null) s = s.Replace("$target$", t.FirstName).Replace("$targetname$", t.FirstName);
+        }
         bool refused = false;
         bool interrupted = false;
         foreach(var ep in packages)
@@ -848,9 +874,9 @@ public abstract class ActionPackage
             return false;
         } }
 
-    [JsonIgnore] public List<string> doerBodyTags { get { return Variant.requirements.requirement.doerBodyTags; } }
+    [JsonIgnore] public virtual List<string> doerBodyTags { get { return Variant.requirements.requirement.doerBodyTags; } }
 
-    [JsonIgnore] public List<string> receiverBodyTags { get {
+    [JsonIgnore] public virtual List<string> receiverBodyTags { get {
 #if  UNITY_EDITOR
             if (Variant == null) Debug.LogError($"receiverBodyTags Variant == null, targetCOM? {(targetCOM == null ? "null" : targetCOM.ID)} validVariantID? {validVariant}");
             else if (Variant.requirements == null) Debug.LogError("receiverBodyTags Variant.requirements == null");
@@ -1286,6 +1312,13 @@ public abstract class ActionPackage
                 else
                 {   // accept
                     LogAcceptanceCheck(m);
+                    // in a sex scene, the pieces in the act's way come off first (Plan_SexAutoUndress.md) - before a condom
+                    // demand, whose answers need the organ exposed
+                    if (TryStopForAutoUndress(m))
+                    {
+                        Ticked = true;
+                        return true;
+                    }
                     // accepted while a SoftEvent permission is still missing: the granter's demand first, the act resumes from it
                     if (TryStopForDemand())
                     {
@@ -1316,6 +1349,14 @@ public abstract class ActionPackage
             {
                 if (acceptedDemandPendingBegin)
                 {
+                    // resumed after its undress events or a demand: anything put back on meanwhile comes off again; an act
+                    // resumed from undressing still owes the condom demand check it stopped before
+                    if (TryStopForAutoUndress(m) || (autoUndressResumed && TryStopForDemand()))
+                    {
+                        Ticked = true;
+                        return true;
+                    }
+                    autoUndressResumed = false;
                     acceptedDemandPendingBegin = false;
                     internalState = AP_Status.accepted;
                     PackageBegin(m);
@@ -1589,7 +1630,8 @@ public abstract class ActionPackage
     {
         //Debug.Log("ActionPackage Base Evaluate on "+DisplayName);
 
-        validVariant = targetCOM.GetValidVariant(ref this.tooltip, job, this.doer, this.receiver, false, this.job is Job_Furniture ? (int)(this.job as Job_Furniture).ParentInstance.FurnitureBase.furnitureSize : 1, this.Master, this);
+        // strict first, then (sex scenes) valid by taking covering pieces off - ActionPackage_AutoUndress.cs
+        validVariant = GetValidVariantWithAutoUndress(this.job is Job_Furniture ? (int)(this.job as Job_Furniture).ParentInstance.FurnitureBase.furnitureSize : 1);
         variant = null;
 
         if (validVariant >= 0)
@@ -1615,7 +1657,8 @@ public abstract class ActionPackage
             foreach(Character_Trainable c_doer in doer)
             {
                 if (!isValid) break;
-                EvaluationPackage t = new EvaluationPackage(c_doer, null, targetCOM, this);
+                // validation keeps only the rates and tooltip, never the modifier labels
+                EvaluationPackage t = new EvaluationPackage(c_doer, null, targetCOM, this) { collectModifierLabels = false };
                 this.isValid = this.isValid && t.Evaluate();
                 t.ApplyPersonalityMods();
 
@@ -1639,7 +1682,7 @@ public abstract class ActionPackage
                 {
                     if (!isValid) break;
                     if (IsUndisturbedSleeper(c_doer)) continue;
-                    EvaluationPackage t = new EvaluationPackage(c_doer, null, targetCOM, this);
+                    EvaluationPackage t = new EvaluationPackage(c_doer, null, targetCOM, this) { collectModifierLabels = false };
                     this.isValid = this.isValid && t.Evaluate();
                     t.ApplyPersonalityMods();
 
@@ -1675,7 +1718,7 @@ public abstract class ActionPackage
                     {
                         if (!isValid) break;
 
-                        EvaluationPackage t = new EvaluationPackage(c_doer, c_receiver, targetCOM, this);
+                        EvaluationPackage t = new EvaluationPackage(c_doer, c_receiver, targetCOM, this) { collectModifierLabels = false };
                         this.isValid = this.isValid && t.Evaluate();
                         t.ApplyPersonalityMods();
 
@@ -2342,8 +2385,10 @@ public abstract class ActionPackage
             playerDesc.tooltip = this.checkResults_tooltips;
         }
 
+        bool eventHandledComplete = targetCOM != null && targetCOM.comTags != null && targetCOM.comTags.Contains("eventHandledComplete");
+
         desc.message = isPlayerRelatedPackage && playerDesc == null ? $"{this.checkResults_result}" : "";
-        if (targetCOM != null && COMVariantID >= 0)
+        if (targetCOM != null && COMVariantID >= 0 && !(eventHandledComplete && executeSuccessful))
         {
             //desc.message = targetCOM.variants[COMVariantID].GetDescription_OnComplete(targetCOM, this);
             desc.message_excludeRelated = targetCOM.variants[COMVariantID].GetDescription_OnComplete(targetCOM, this);
@@ -2371,6 +2416,7 @@ public abstract class ActionPackage
         bool sexImageOnly = SexImageOnly;
         foreach (var ep in shuffledList)
         {
+            if (eventHandledComplete && ep.Response >= Memory_Response.Accept) continue;
 
             var rel = ep.Receiver == null && kojoTarget != null && ep.Doer != kojoTarget ? ep.Doer.Relationships.FindRelationshipWith(kojoTarget) : null;
             var responses = ep.LogMessage_Kojo(m, rel);
@@ -2396,8 +2442,12 @@ public abstract class ActionPackage
             playerDesc.LoadActors(this.job.GetLogRelevantActors(this));
             m.AddMessage_Results(playerDesc, logging ? RecordingRoom : null);
         }
-        m.AddMessage_Results(desc, logging ? RecordingRoom : null);
-        if (!logging) packageStateChanged = true;
+        if (!eventHandledComplete || desc.isValid)
+        {
+            m.AddMessage_Results(desc, logging ? RecordingRoom : null);
+            if (!logging) packageStateChanged = true;
+        }
+        else if (playerDesc != null && !logging) packageStateChanged = true;
     }
 
     public virtual void LogAcceptanceCheck(MessageCollect m = null)
@@ -3210,7 +3260,7 @@ public abstract class ActionPackage
             var source = targetCOM.requirements.requireInventory?.ResolveFaction(job, doer, receiver, Master)?.Inventory;
             foreach (var pair in ListEP)
                 if (pair.Response >= Memory_Response.Accept)
-                    bodyEquipment.Apply(source, pair.Doer, bodyEquipment.selfOnly ? pair.Doer : pair.Receiver);
+                    bodyEquipment.Apply(source, pair.Doer, bodyEquipment.selfOnly || pair.Receiver == null ? pair.Doer : pair.Receiver, job);
             PackageRepeat = false;
         }
         else if (targetCOM is COM_LubeToy lubeToy)
@@ -3220,12 +3270,19 @@ public abstract class ActionPackage
                     lubeToy.Apply(job, doer, receiver, Master, pair.Doer, lubeToy.selfOnly || pair.Receiver == null ? pair.Doer : pair.Receiver);
             PackageRepeat = false;
         }
+        else if (targetCOM is COM_UseEnema enemaCOM && enemaCOM.InnerItem != null)
+        {
+            foreach (var pair in ListEP)
+                if (pair.Response >= Memory_Response.Accept)
+                    enemaCOM.Apply(job, doer, receiver, Master, pair.Doer, enemaCOM.selfOnly || pair.Receiver == null ? pair.Doer : pair.Receiver);
+            PackageRepeat = false;
+        }
         else if (targetCOM is COM_UseTattooTool tattooCOM && tattooCOM.InnerItem != null)
         {
             var source = targetCOM.requirements.requireInventory?.ResolveFaction(job, doer, receiver, Master)?.Inventory;
             foreach (var pair in ListEP)
                 if (pair.Response >= Memory_Response.Accept)
-                    tattooCOM.Apply(source, pair.Doer, tattooCOM.selfOnly ? pair.Doer : pair.Receiver);
+                    tattooCOM.Apply(source, pair.Doer, tattooCOM.selfOnly || pair.Receiver == null ? pair.Doer : pair.Receiver);
             PackageRepeat = false;
         }
         else if (targetCOM is COM_UseItemCOM && (targetCOM as COM_UseItemCOM).InnerItem != null)
@@ -3763,6 +3820,9 @@ public abstract class ActionPackage
 
         if (exist)
         {
+            // the act's own actors too, like LogResultCheck: a package run outside its job's actor list (an event act -
+            // the fit insertion) would otherwise have none and read as related to everyone (left-aligned)
+            desc.LoadActors(this.actorRefs);
             desc.LoadActors(this.job.GetLogRelevantActors(this));
             desc.message_excludeRelated = desc.message;
             //desc.LoadPortraits(this.actorRefs, true);
@@ -4652,6 +4712,8 @@ public abstract class ActionPackage
             copy.ForceAccept = false;
             copy.SkipPermissions = false;
             copy.RequestPermissions = false;
+            copy.IgnoreCoverage = false;
+            copy.presetToyItemRef = -1;
             copy.roomRefOverride = roomRefOverride;
             copy.activityExecutionRef = activityExecutionRef;
             copy._room = null;

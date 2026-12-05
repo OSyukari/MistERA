@@ -302,6 +302,8 @@ public partial class EvaluationPackage : I_ResultStorage
         _receiverTargetTag = null;
         _doerTargetTag = null;
         _receiverSelfTag = null;
+        // the permission context is built from these tags; Evaluate runs this before its willingness checks
+        ClearPermissionContextCache();
     }
 
     List<string> _doerSelfTag = null;
@@ -555,7 +557,7 @@ public partial class EvaluationPackage : I_ResultStorage
         int value = (int)Math.Truncate(self.Stats.GetStatValue(statID));
         if (value == 0) return;
         result.bonus += value;
-        result.AddModifier(self.RefID, LocalizeDictionary.QueryThenParse("ui_actAcceptance_arousal"), value);
+        if (result.labels) result.AddModifier(self.RefID, LocalizeDictionary.QueryThenParse("ui_actAcceptance_arousal"), value);
     }
 
     void ApplyActAcceptanceModifiers(Modifiers result, bool isDoer, Character_Trainable self, bool isThreat)
@@ -577,7 +579,9 @@ public partial class EvaluationPackage : I_ResultStorage
         if (self != (isDoer ? Doer : Receiver)) return;
 
         var relationship = self.Relationships.FindRelationshipWith(partner);
-        var rows = new List<KeyValuePair<string, int>>();
+        // labelled rows only when labels are collected (Modifiers.labels)
+        var rows = result.labels ? new List<KeyValuePair<string, int>>() : null;
+        int termCount = 0;
         long sum = 0;
         foreach (var term in definition.terms)
         {
@@ -597,17 +601,20 @@ public partial class EvaluationPackage : I_ResultStorage
             int contribution = (int)Math.Truncate(Math.Clamp((double)source * term.scale + term.offset, term.min, term.max));
             sum += contribution;
             if (sum < int.MinValue || sum > int.MaxValue) return;
+            termCount++;
+            if (rows == null) continue;
             var label = LocalizeDictionary.QueryThenParse("ui_actAcceptance_" + term.source)
                 + " [" + LocalizeDictionary.QueryThenParse("ui_actAcceptance_partner") + ": " + partner.FirstName
                 + "; " + source.ToString("0.##") + "]";
             rows.Add(new KeyValuePair<string, int>(label, contribution));
         }
 
-        if (rows.Count == 0) return;
+        if (termCount == 0) return;
         int total = (int)Math.Clamp(sum, definition.totalMin, definition.totalMax);
         long adjustment = (long)total - sum;
         if (adjustment < int.MinValue || adjustment > int.MaxValue) return;
         result.bonus += total;
+        if (rows == null) return;
         foreach (var row in rows) result.AddModifier(self.RefID, row.Key, row.Value);
         if (adjustment != 0)
             result.AddModifier(self.RefID, LocalizeDictionary.QueryThenParse("ui_actAcceptance_cap"), (int)adjustment);
@@ -632,6 +639,7 @@ public partial class EvaluationPackage : I_ResultStorage
         Character_Relationship rel = self.Relationships.FindRelationshipWith(target);
         // Permission sources and expiry are live; never share an initialized parent modifier between evaluations.
         Modifiers mod = new Modifiers(this.targetCOM.ParentCOM != null ? this.targetCOM.ParentCOM : this.targetCOM, isDoer, isThreat);
+        mod.labels = collectModifierLabels;   // Copy() below carries it
 
         if (rel == null)
         {
@@ -663,12 +671,12 @@ public partial class EvaluationPackage : I_ResultStorage
 
         if (Package.targetCOM.TimeScale > Package.Duration + 1)
         {
-            copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_ongoing")}]", 3);
+            if (copy.labels) copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_ongoing")}]", 3);
             copy.bonus += 3;
         }
         if (extraCOMTags.Contains("job") && p.job.FactionOwner != null && self.FactionManager.Factions.Contains(p.job.FactionOwner) && (target == null || target.FactionManager.Factions.Contains(p.job.FactionOwner)))
         {
-            copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_helpingWork")}]", 2);
+            if (copy.labels) copy.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_helpingWork")}]", 2);
             copy.bonus += 2;
         }
 
@@ -678,7 +686,7 @@ public partial class EvaluationPackage : I_ResultStorage
             if (j == null) continue;
             var k = j.GetSkillLevel;
             if (k <= 0) continue;
-            copy.AddModifier(self.RefID, $"[{self.FirstName} {j.DisplayName}]", k);
+            if (copy.labels) copy.AddModifier(self.RefID, $"[{self.FirstName} {j.DisplayName}]", k);
             copy.bonus += k;
         }
 
@@ -876,7 +884,7 @@ public partial class EvaluationPackage : I_ResultStorage
         // so its parts get picked. Only for genuine repeats - an unasked EP of a first round stays unanswered.
         // Evaluate first, as ActionPackage.Request does: an unevaluated EP has request rate 0, which fails the request
         // before the receiver's response/attitude is rolled, leaving their attitude None for this round's DC and effects.
-        if (pairDC && response == Memory_Response.None && Package.repeated)
+        if (response == Memory_Response.None && Package.repeated && Package.requestAccepted)
         {
             // a condom filled during the last round comes off before this one (EVP_ActOrgans)
             TakeOffFilledBeforePenetration(m);
@@ -1350,6 +1358,12 @@ public partial class EvaluationPackage : I_ResultStorage
 
     public List<string> tooltip = new List<string>();
 
+    /// <summary>
+    /// Build the acceptance-check modifier labels (check results, GetCheckPrevalidation / LLM). False for validation-only
+    /// packages (ActionPackage.Evaluate keeps only the rates): rates and bonuses are unchanged, only the label text is skipped.
+    /// </summary>
+    [JsonIgnore] public bool collectModifierLabels = true;
+
     public void NotifyInterrupt()
     {
         this.response = Memory_Response.Interrupted;
@@ -1441,7 +1455,7 @@ public partial class EvaluationPackage : I_ResultStorage
         if (isDoer) forcedResponse_doer = r;
         else forcedResponse_receiver = r;
 
-        if (explanation != "")
+        if (explanation != "" && collectModifierLabels)
         {
             int refID = isDoer ? DoerRef : ReceiverRef;
             modifiers.AddModifier(refID, LocalizeDictionary.QueryThenParse(explanation), 0);
@@ -1493,6 +1507,7 @@ public partial class EvaluationPackage : I_ResultStorage
         if (isDoer) requestRate = ShiftRate(requestRate, value);
         else responseRate = ShiftRate(responseRate, value);
 
+        if (!collectModifierLabels) return;
         int refID = isDoer ? DoerRef : ReceiverRef;
         modifiers.AddModifier(refID, explanation != "" ? LocalizeDictionary.QueryThenParse(explanation) : "", value);
     }
@@ -2119,8 +2134,9 @@ public partial class EvaluationPackage : I_ResultStorage
         var d = doerInternal;
         var r = receiverInternal;
         if (d == null || r == null) return false;
-        if (d.canFuck && r.canBePenetrated && !r.IsOccupiedByEquipment) { penetrator = d; penetrated = r; return true; }
-        if (r.canFuck && d.canBePenetrated && !d.IsOccupiedByEquipment) { penetrator = r; penetrated = d; return true; }
+        var itemSex = p as ActionPackage_ItemSex;
+        if (d.canFuck && r.canBePenetrated && (!r.IsOccupiedByEquipment || (itemSex != null && itemSex.ExemptsOccupiedOrgan(r)))) { penetrator = d; penetrated = r; return true; }
+        if (r.canFuck && d.canBePenetrated && (!d.IsOccupiedByEquipment || (itemSex != null && itemSex.ExemptsOccupiedOrgan(d)))) { penetrator = r; penetrated = d; return true; }
         return false;
     }
 
@@ -2224,7 +2240,8 @@ public partial class EvaluationPackage : I_ResultStorage
         // only a command tagged "penetration" penetrates: the organs alone (any penis on a mouth / nipple) used to make
         // licking balls, paizuri and the condom mouth command penetrate too - the rest only stimulate both organs
         bool penetrates = com.comTags.Contains("penetration") || (com.ParentCOM != null && com.ParentCOM.comTags.Contains("penetration"));
-        if (penetrates && internal_fucker != null && internal_fucked != null && internal_fucker.canFuck && internal_fucked.canBePenetrated && !internal_fucked.IsOccupiedByEquipment)
+        var itemSex = p as ActionPackage_ItemSex;
+        if (penetrates && internal_fucker != null && internal_fucked != null && internal_fucker.canFuck && internal_fucked.canBePenetrated && (!internal_fucked.IsOccupiedByEquipment || (itemSex != null && itemSex.ExemptsOccupiedOrgan(internal_fucked))))
         {
             if (log) Debug.Log("Fuck_3 " + fuckerName + " fucking " + fuckedName);
             history.Add(internal_fucked);
@@ -2336,6 +2353,25 @@ public partial class EvaluationPackage : I_ResultStorage
             s.Add(fucked.DisplayName + " cannot be penetrated, skipping size check");
         }
 
+        if (fucked.canBePenetrated && fucked.canContain)
+        {
+            float insertVol = fucker.ApproxVolume;
+            float effectiveCap = fucked.EffectiveExpansionVolume;
+            if (insertVol > 0f && effectiveCap > 0f)
+            {
+                float projectedVol = fucked.CurrentlyContained + insertVol;
+                if (projectedVol > effectiveCap)
+                {
+                    float overflowRatio = (projectedVol - effectiveCap) / effectiveCap;
+                    float painScale = fucked.Base != null && fucked.Base.volumePainScale > 0f ? fucked.Base.volumePainScale : 1.5f;
+                    float volumePain = baseStrength * Mathf.Clamp(overflowRatio * painScale, 0.25f, 6f);
+                    fuckedPn += volumePain;
+                    expansion += Mathf.Clamp(overflowRatio * 2f, 0.25f, 4f);
+                    s.Add($"Volume overflow: contained [{fucked.CurrentlyContained:F1}] + insert [{insertVol:F1}] = [{projectedVol:F1}] > effectiveCap [{effectiveCap:F1}] (ratio {overflowRatio:F2}) -> extra pain {volumePain:F2}");
+                }
+            }
+        }
+
         float failedDCPain = 0;
         if (pairDCFailed && fucked.canBePenetrated)
         {
@@ -2357,7 +2393,7 @@ public partial class EvaluationPackage : I_ResultStorage
         if (fucked.canBeStimulated) Stimulate(m,isReceiverFucked ? false : true, ref fuckedTags, targetCOM, VariantID, ref fuckedPleasure, fucked, fucker.Owner, fuckedPl, fucker, fuckedPn + failedDCPain, expansion);
         else if (history.Count <= 1 && fucked.Owner != null && fucked.Owner != fucker.Owner)
             UtilityEX.CheckExperienceGainNoStimulate(fucked.Owner, 1, !isReceiverFucked, fuckedTags, isReceiverFucked ? DoerTargetTag : ReceiverTargetTag, m.exp);
-        if (history.Count <= 1 && fucker.HasTraces && fucked.canContain && !fucked.IsLiquidSealed)
+        if (history.Count <= 1 && fucker.HasTraces && fucked.canContain && (!fucked.IsLiquidSealed || (p is ActionPackage_ItemSex itemSexLube && itemSexLube.ExemptsOccupiedOrgan(fucked))))
             TraceUtility.TransferSurfaceLiquidIntoOrgan(fucker, fucked, 0.5f);
         // Double strap-on: stimulate the wearer's occupied organ (e.g. vagina) once per committed penetration round.
         if (fucker.IsArtificial && fucker.sourceItemRef >= 0 && history.Count <= 1 && fucker.Owner?.Body != null)

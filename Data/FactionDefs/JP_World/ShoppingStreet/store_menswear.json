@@ -13,7 +13,7 @@
     "floors": [],
     "mealHours": [],
     "salesCurrency": "currency_JPY",
-    "_comment_salesInventory": "The Yofuku no Ao○ama line (Items/Clothing/Shop_AoyamaMens_mens.json): suits, dress shirts, casual menswear, underwear and accessories.",
+    "_comment_salesInventory": "Generic suits, dress shirts, casual menswear, underwear and accessories are stocked by tag.",
     "salesInventory": [
         {
             "matchByTags": [

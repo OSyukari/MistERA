@@ -160,6 +160,162 @@ public class Job_Sex_Group : Job
         }
     }
 
+    // ---------- sex auto-undress (Docs/Interactions/Plan_SexAutoUndress.md) ----------
+
+    /// <summary>
+    /// A worn item that would not come off for an act in this scene (refused / failed unequip): no act takes it off again
+    /// (AutoUndressUtility.IsRemovable), so the acts needing it show invalid and NPCs stop picking them. Lives and dies with
+    /// the scene. Once the item is off by other means it is in no act's way and the block no longer matters.
+    /// </summary>
+    public class AutoUndressBlock
+    {
+        public int wearerRef = -1;
+        public int itemRefID = -1;
+    }
+    [JsonProperty] List<AutoUndressBlock> autoUndressBlocks = new List<AutoUndressBlock>();
+    readonly object autoUndressLock = new object();
+
+    public bool IsAutoUndressBlocked(int wearerRef, int itemRefID)
+    {
+        lock (autoUndressLock)
+        {
+            for (int i = 0; i < autoUndressBlocks.Count; i++)
+                if (autoUndressBlocks[i].wearerRef == wearerRef && autoUndressBlocks[i].itemRefID == itemRefID) return true;
+            return false;
+        }
+    }
+
+    public void BlockAutoUndress(int wearerRef, int itemRefID)
+    {
+        if (IsAutoUndressBlocked(wearerRef, itemRefID)) return;
+        lock (autoUndressLock) autoUndressBlocks.Add(new AutoUndressBlock { wearerRef = wearerRef, itemRefID = itemRefID });
+    }
+
+    /// <summary>
+    /// The item came off after all (any route - Character_Trainable.CommitUnequipItem): its block is lifted until it gets
+    /// stuck again.
+    /// </summary>
+    public void ClearAutoUndressBlock(int wearerRef, int itemRefID)
+    {
+        lock (autoUndressLock)
+        {
+            for (int i = autoUndressBlocks.Count - 1; i >= 0; i--)
+                if (autoUndressBlocks[i].wearerRef == wearerRef && autoUndressBlocks[i].itemRefID == itemRefID) autoUndressBlocks.RemoveAt(i);
+        }
+    }
+
+    /// <summary>
+    /// Slot-based cavity conflict (AutoUndressUtility): an item occupying a cavity (dildo, plug) was put into slots on
+    /// wearer (Character_Trainable.CommitEquipItem) - every ongoing sex act whose act organ on wearer has one of those
+    /// slots stops; the reverse of an act taking such an item out. Acts on worn toys (COM_EquippedToy) and an item act's
+    /// own organ (ActionPackage_ItemSex.ExemptsOccupiedOrgan) go on; an insert command runs after the item is in.
+    /// </summary>
+    internal void EndActsUsingSlots(Character_Trainable wearer, List<BodyPartEquipSlot> slots)
+    {
+        if (wearer == null || slots == null || slots.Count < 1 || ended) return;
+        var stopped = new List<ActionPackage>();
+        CollectActsUsingSlots(packages_current, wearer, slots, stopped);
+        CollectActsUsingSlots(packages_previous, wearer, slots, stopped);
+        foreach (var ap in stopped) RemovePackage(ap, true);
+    }
+
+    static void CollectActsUsingSlots(List<ActionPackage> list, Character_Trainable wearer, List<BodyPartEquipSlot> slots, List<ActionPackage> result)
+    {
+        for (int i = 0; i < list.Count; i++)
+        {
+            var ap = list[i];
+            if (!(ap is ActionPackage_Sex) || ap.Duration < 0 || result.Contains(ap) || !AutoUndressUtility.OccupancyApplies(ap.targetCOM, ap)) continue;
+            var eps = ap.ListEP;
+            if (eps == null) continue;
+            var itemSex = ap as ActionPackage_ItemSex;
+            foreach (var ep in eps)
+            {
+                if (ep == null) continue;
+                if (!UsesSlots(ep.doerInternal, wearer, slots, itemSex) && !UsesSlots(ep.receiverInternal, wearer, slots, itemSex)) continue;
+                result.Add(ap);
+                break;
+            }
+        }
+    }
+
+    static bool UsesSlots(BodyInternal_Instance organ, Character_Trainable wearer, List<BodyPartEquipSlot> slots, ActionPackage_ItemSex itemSex)
+    {
+        if (organ == null || organ.Owner != wearer || (itemSex != null && itemSex.ExemptsOccupiedOrgan(organ))) return false;
+        var organSlots = organ.availableSlots;
+        for (int i = 0; i < slots.Count; i++) if (organSlots.Contains(slots[i])) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// An accepted act stopped until its pieces' unequip events answer (ActionPackage.TryStopForAutoUndress). Kept in
+    /// memory only, like a stopped condom demand: after a load the act is not resumed (the pieces' events decide as usual).
+    /// </summary>
+    class AutoUndressWait
+    {
+        public List<AutoUndressUtility.Piece> pieces;
+        public List<int> actorRefs;
+        public List<int> doerRefs;
+        public Action resume;
+    }
+    [JsonIgnore] List<AutoUndressWait> autoUndressWaits = new List<AutoUndressWait>();
+
+    internal void WaitForAutoUndress(List<AutoUndressUtility.Piece> pieces, List<int> actorRefs, List<int> doerRefs, Action resume)
+    {
+        lock (autoUndressLock) autoUndressWaits.Add(new AutoUndressWait { pieces = pieces, actorRefs = actorRefs, doerRefs = doerRefs, resume = resume });
+    }
+
+    /// <summary> an act's unequip event finished (EquipmentEventUtility.Request's finished callback): a "no" blocks the item </summary>
+    internal void NoteAutoUndressOutcome(int wearerRef, int itemRefID, bool committed)
+    {
+        if (!committed) BlockAutoUndress(wearerRef, itemRefID);
+    }
+
+    /// <summary> the doer's act waits for its undress events: they are busy with it (NPC act selection) </summary>
+    bool IsWaitingForAutoUndress(int doerRef)
+    {
+        lock (autoUndressLock)
+        {
+            for (int i = 0; i < autoUndressWaits.Count; i++)
+                if (autoUndressWaits[i].doerRefs.Contains(doerRef)) return true;
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Once per update (serial callback drain): every piece off -> the act is re-injected into the running round
+    /// (InjectPackage aligns it to the round's remaining minutes); a piece refused -> blocked, the act dropped; a piece
+    /// still on with no open event and no answer (lost) or an actor gone -> dropped. Open events keep waiting.
+    /// </summary>
+    void ResolveAutoUndressWaits()
+    {
+        List<AutoUndressWait> waits;
+        lock (autoUndressLock)
+        {
+            if (autoUndressWaits.Count == 0) return;
+            waits = new List<AutoUndressWait>(autoUndressWaits);
+        }
+        var campaign = scr_System_CampaignManager.current;
+        foreach (var wait in waits)
+        {
+            bool drop = false, pending = false;
+            foreach (var actor in wait.actorRefs)
+                if (!actorRefID.Contains(actor)) drop = true;
+            foreach (var piece in wait.pieces)
+            {
+                if (drop) break;
+                var wearer = campaign.FindInstanceByID(piece.wearerRef);
+                if (wearer?.Body == null) { drop = true; break; }
+                if (!wearer.Body.IsEquipped(piece.itemRefID)) continue;
+                if (EquipmentEventUtility.IsPending(wearer, piece.itemRefID, false)) { pending = true; continue; }
+                // refused (already blocked by NoteAutoUndressOutcome), or the answer was lost
+                drop = true;
+            }
+            if (!drop && pending) continue;
+            lock (autoUndressLock) autoUndressWaits.Remove(wait);
+            if (!drop) wait.resume?.Invoke();
+        }
+    }
+
     public List<int> rapistActorList = new List<int>();
     List<int> _rapistActorList = new List<int>();
     // Missing entry: legacy inference. Explicit false preserves neutral authored participants.
@@ -686,6 +842,9 @@ public class Job_Sex_Group : Job
         }
         this.allusableCOMs.Clear();
         this.actorJoinTime.Clear();
+        ReturnAllActiveSexToys();
+        // toys cleaned on return (RemoveActor above, then the rest): one line for the whole scene
+        FlushCleanedToys(newList);
         this.actorRefID.Clear();
         this.forceFucking.Clear();
         //this.packages_current.Clear();
@@ -788,8 +947,9 @@ public class Job_Sex_Group : Job
 
         //Debug.LogError("JOBSEX ADDACTOR " + charaRef);
         var c = scr_System_CampaignManager.current.FindInstanceByID(charaRef);
+        SnapshotParticipantToys(c);
         //base.AddActor(charaRef, priorityCOMID); -> this com use different actorlist than base so calling base will cause overflow
-        c.Undress(BodyEquipLayer.None, Revealing.ShapeReveal, true);
+        // no strip on joining: each act takes off what is in its way (Plan_SexAutoUndress.md)
         //c.ChangeCurrentJob(this);
 
         for(var i = packages_previous.Count - 1; !preservePackagesOnJoin && i >= 0; i--)
@@ -836,6 +996,8 @@ public class Job_Sex_Group : Job
             var chara = scr_System_CampaignManager.current.FindInstanceByID(charaRef);
             // leaving the scene (EndJob removes everyone): every worn condom comes off and is discarded, filled or not
             if (chara != null) SingleUseEquipUtility.TakeOffWornContainers(chara);
+            // return any temporary sex-loaned toys worn by this character to their source inventory
+            if (chara != null) ReturnTempSexEquips(chara);
             // the scene ends for her: temporary permissions with everyone still in it expire (EndJob removes everyone in turn)
             if (chara != null)
                 foreach (var other in actorRefID)
@@ -1047,6 +1209,8 @@ public class Job_Sex_Group : Job
                 {
                     if (UtilityEX.DetectConflict(p, packages_current[ii]))
                     {   // leave the conflict package in previous to use for COM text selection purposes.
+                        LogMessage_Begin_Replace(packages_current[ii], null);
+                        packages_current[ii].LoggedBegin = true;
                         packages_current[ii].PackageRepeat = false;
                         packages_current[ii].DisablePackage();
                         MovePackageToPrevious(ii);
@@ -1063,6 +1227,8 @@ public class Job_Sex_Group : Job
                 {
                     if (UtilityEX.DetectConflict(pInteract, packages_current[ii]))
                     {   // leave the conflict package in previous to use for COM text selection purposes.
+                        LogMessage_Begin_Replace(packages_current[ii], null);
+                        packages_current[ii].LoggedBegin = true;
                         packages_current[ii].PackageRepeat = false;
                         packages_current[ii].DisablePackage();
                         MovePackageToPrevious(ii);
@@ -1611,8 +1777,8 @@ public class Job_Sex_Group : Job
         foreach (var com in scr_System_Serializer.current.index_COM.LIST)
         {
             if (!(com is COM_IngestItem ingest) || ingest.ingestBodyTag != orificeTag || !com.comTags.Contains("lubricant")) continue;
-            // the self commands only lube oneself, the on-target ones only someone else
-            if (com.selfOnly != (penetrated == c)) continue;
+            // selfOnly commands only lube oneself; dual-variant commands handle both solo and partner via receivers
+            if (com.selfOnly && penetrated != c) continue;
             var ap = com.MakePackage(this, new List<int>() { c.RefID }, receivers, c.RefID);
             if (ap == null || !ap.Validate()) continue;
             npcLubeAttempted.Add(penetrated.RefID);
@@ -1622,6 +1788,331 @@ public class Job_Sex_Group : Job
         return false;
     }
     [JsonIgnore] readonly HashSet<int> npcLubeAttempted = new HashSet<int>();
+
+    [System.Serializable]
+    class TempSexEquipRecord
+    {
+        public int wearerRef = -1;
+        public int itemRef = -1;
+        public int sourceCharaRef = -1;
+        public string sourceFactionID = "";
+        public BodyPartEquipSlot prevBoundSlot = BodyPartEquipSlot.None;
+        public bool borrowed = false;
+        // Original-state snapshot for permanent participant-owned toys (restored when sex ends)
+        public int originalOwnerRef = -1;
+        public bool wasEquippedOnOwner = false;
+        public int originalOrganIndex = -1;
+        public int prevVibrationLevel = -1;
+    }
+
+    [JsonProperty] List<TempSexEquipRecord> tempSexEquips = new List<TempSexEquipRecord>();
+
+    internal static bool IsTrackableSexToy(Item_Instance item) => OutfitUtility.IsSexToy(item);
+
+    void SnapshotParticipantToys(Character_Trainable c)
+    {
+        if (c == null) return;
+        var seen = new HashSet<int>();
+        void Track(Item_Instance item)
+        {
+            if (item == null || item.RefID < 0 || !IsTrackableSexToy(item) || !seen.Add(item.RefID)) return;
+            for (int i = 0; i < tempSexEquips.Count; i++)
+                if (tempSexEquips[i].itemRef == item.RefID) return;
+            bool worn = c.Body != null && c.Body.IsEquipped(item.RefID);
+            int organIdx = -1;
+            if (worn && c.Body != null)
+            {
+                var organ = c.Body.GetInternalByEquipRef(item.RefID);
+                if (organ != null) organIdx = c.Body.Internals.IndexOf(organ);
+            }
+            tempSexEquips.Add(new TempSexEquipRecord
+            {
+                wearerRef = worn ? c.RefID : -1,
+                itemRef = item.RefID,
+                sourceCharaRef = c.RefID,
+                prevBoundSlot = item.boundEquipSlot,
+                borrowed = false,
+                originalOwnerRef = c.RefID,
+                wasEquippedOnOwner = worn,
+                originalOrganIndex = organIdx,
+                prevVibrationLevel = item.Comp_Vibrator != null ? item.Comp_Vibrator.vibrationLevel : -1
+            });
+        }
+        if (c.Body?.EquippedItemRefs != null)
+            for (int i = 0; i < c.Body.EquippedItemRefs.Count; i++)
+                Track(c.Body.ResolveEquip(c.Body.EquippedItemRefs[i]));
+        if (c.Inventory?.Contents != null)
+            for (int i = 0; i < c.Inventory.Contents.Count; i++)
+                Track(c.Inventory.Contents[i]);
+        if (c.Wardrobe != null)
+            foreach (var piece in c.Wardrobe.ActivePieceItems)
+                Track(piece);
+    }
+
+    internal void RegisterTempSexEquip(Character_Trainable wearer, Item_Instance item, Inventory source, BodyPartEquipSlot prevBoundSlot)
+    {
+        RegisterActiveSexToy(item, wearer != null ? wearer.RefID : -1, source, prevBoundSlot, borrowed: source != null);
+    }
+
+    internal void RegisterActiveSexToy(Item_Instance item, int wearerRef = -1, Inventory source = null, BodyPartEquipSlot prevBoundSlot = BodyPartEquipSlot.None, bool borrowed = false)
+    {
+        if (item == null) return;
+        for (int i = 0; i < tempSexEquips.Count; i++)
+        {
+            if (tempSexEquips[i].itemRef == item.RefID)
+            {
+                if (wearerRef >= 0) tempSexEquips[i].wearerRef = wearerRef;
+                if (borrowed && !tempSexEquips[i].borrowed && tempSexEquips[i].originalOwnerRef < 0)
+                {
+                    tempSexEquips[i].borrowed = true;
+                    tempSexEquips[i].prevBoundSlot = prevBoundSlot;
+                    if (source is CharacterInventory ci0 && ci0.FactionOwner != null) tempSexEquips[i].sourceCharaRef = ci0.FactionOwner.RefID;
+                    else if (source is FactionInventory fi0 && fi0.FactionOwner?.Faction != null) tempSexEquips[i].sourceFactionID = fi0.FactionOwner.Faction.FactionID;
+                }
+                return;
+            }
+        }
+        int srcChara = -1;
+        string srcFaction = "";
+        if (source is CharacterInventory ci && ci.FactionOwner != null) srcChara = ci.FactionOwner.RefID;
+        else if (source is FactionInventory fi && fi.FactionOwner?.Faction != null) srcFaction = fi.FactionOwner.Faction.FactionID;
+        tempSexEquips.Add(new TempSexEquipRecord
+        {
+            wearerRef = wearerRef,
+            itemRef = item.RefID,
+            sourceCharaRef = srcChara,
+            sourceFactionID = srcFaction,
+            prevBoundSlot = prevBoundSlot,
+            borrowed = borrowed,
+            prevVibrationLevel = item.Comp_Vibrator != null ? item.Comp_Vibrator.vibrationLevel : -1
+        });
+    }
+
+    internal List<int> GetActiveSexToyRefs()
+    {
+        var list = new List<int>(tempSexEquips.Count);
+        for (int i = 0; i < tempSexEquips.Count; i++)
+            if (tempSexEquips[i].itemRef >= 0) list.Add(tempSexEquips[i].itemRef);
+        return list;
+    }
+
+    internal bool HasActiveInHandToy(int itemRefID)
+    {
+        var campaign = scr_System_CampaignManager.current;
+        for (int i = 0; i < tempSexEquips.Count; i++)
+        {
+            var rec = tempSexEquips[i];
+            if (rec.itemRef != itemRefID) continue;
+            var wearer = rec.wearerRef >= 0 ? campaign?.FindInstanceByID(rec.wearerRef) : null;
+            if (wearer?.Body != null && wearer.Body.IsEquipped(rec.itemRef)) return false;
+            return true;
+        }
+        return false;
+    }
+
+    internal Item_Instance FindActiveInHandToy(string baseID)
+    {
+        if (string.IsNullOrEmpty(baseID)) return null;
+        var campaign = scr_System_CampaignManager.current;
+        for (int i = 0; i < tempSexEquips.Count; i++)
+        {
+            var rec = tempSexEquips[i];
+            var wearer = rec.wearerRef >= 0 ? campaign?.FindInstanceByID(rec.wearerRef) : null;
+            if (wearer?.Body != null && wearer.Body.IsEquipped(rec.itemRef)) continue;
+            var item = campaign?.FindItemInstanceByID(rec.itemRef);
+            if (item != null && item.BaseID == baseID) return item;
+        }
+        return null;
+    }
+
+    internal bool IsActiveBorrowedToy(int itemRefID)
+    {
+        for (int i = 0; i < tempSexEquips.Count; i++)
+            if (tempSexEquips[i].itemRef == itemRefID && tempSexEquips[i].borrowed) return true;
+        return false;
+    }
+
+    internal bool IsTemporaryOnWearer(int wearerRef, int itemRefID)
+    {
+        for (int i = 0; i < tempSexEquips.Count; i++)
+        {
+            var rec = tempSexEquips[i];
+            if (rec.itemRef != itemRefID) continue;
+            if (rec.borrowed) return true;
+            if (rec.originalOwnerRef >= 0 && rec.originalOwnerRef != wearerRef) return true;
+        }
+        return false;
+    }
+
+    internal void ClearWearerIfFailed(int itemRefID, bool removeIfNew)
+    {
+        for (int i = tempSexEquips.Count - 1; i >= 0; i--)
+        {
+            if (tempSexEquips[i].itemRef != itemRefID) continue;
+            if (removeIfNew && tempSexEquips[i].originalOwnerRef < 0) tempSexEquips.RemoveAt(i);
+            else tempSexEquips[i].wearerRef = -1;
+            return;
+        }
+    }
+
+    internal bool IsParticipantOwnedToy(int itemRefID)
+    {
+        for (int i = 0; i < tempSexEquips.Count; i++)
+            if (tempSexEquips[i].itemRef == itemRefID && tempSexEquips[i].originalOwnerRef >= 0) return true;
+        return false;
+    }
+
+    internal void PutBackActiveSexToy(int itemRefID)
+    {
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return;
+        for (int i = tempSexEquips.Count - 1; i >= 0; i--)
+        {
+            var rec = tempSexEquips[i];
+            if (rec.itemRef != itemRefID) continue;
+            tempSexEquips.RemoveAt(i);
+            ReturnRecord(rec, campaign);
+            if (!ended) FlushCleanedToys(new List<int>(actorRefID));
+            return;
+        }
+    }
+
+    void ReturnRecord(TempSexEquipRecord rec, scr_System_CampaignManager campaign)
+    {
+        var wearer = rec.wearerRef >= 0 ? campaign.FindInstanceByID(rec.wearerRef) : null;
+        var item = campaign.FindItemInstanceByID(rec.itemRef);
+        if (wearer?.Body != null && wearer.Body.IsEquipped(rec.itemRef))
+            wearer.Body.UnequipItem(rec.itemRef);
+        if (item == null) return;
+        if (CleanSexToy(item)) NoteCleanedToy(item);
+
+        // Restore original slot & vibration setting
+        item.SetBoundEquipSlot(rec.prevBoundSlot);
+        if (rec.prevVibrationLevel >= 0 && item.Comp_Vibrator != null)
+            item.Comp_Vibrator.SetLevel(rec.prevVibrationLevel);
+
+        // Permanent participant-owned toy: ensure it is back in owner's inventory and re-equipped if originally worn
+        if (rec.originalOwnerRef >= 0)
+        {
+            var owner = campaign.FindInstanceByID(rec.originalOwnerRef);
+            if (wearer != null && wearer != owner && wearer.Inventory != null && wearer.Inventory.Contains(item))
+                wearer.Inventory.Remove(item);
+            if (owner != null && !owner.Deleted)
+            {
+                if (owner.Inventory != null && !owner.Inventory.Contains(item))
+                    owner.Inventory.AddItem(item);
+                if (rec.wasEquippedOnOwner && owner.Body != null && !owner.Body.IsEquipped(item.RefID))
+                {
+                    BodyInternal_Instance origOrgan = null;
+                    if (rec.originalOrganIndex >= 0 && rec.originalOrganIndex < owner.Body.Internals.Count)
+                        origOrgan = owner.Body.Internals[rec.originalOrganIndex];
+                    owner.CommitEquipItem(item.RefID, target: origOrgan);
+                }
+            }
+            return;
+        }
+
+        if (!rec.borrowed) return;
+        if (wearer?.Inventory != null && wearer.Inventory.Contains(item))
+            wearer.Inventory.Remove(item);
+        Inventory dest = null;
+        if (rec.sourceCharaRef >= 0) dest = campaign.FindInstanceByID(rec.sourceCharaRef)?.Inventory;
+        else if (!string.IsNullOrEmpty(rec.sourceFactionID)) dest = campaign.FindFactionByID(rec.sourceFactionID)?.Inventory;
+        dest ??= ParentRoom?.FactionOwner?.Inventory;
+        if (dest != null)
+        {
+            if (!dest.Contains(item)) dest.AddItem(item);
+        }
+        else if (wearer != null)
+        {
+            SingleUseEquipUtility.DropOnFloor(wearer, item);
+        }
+    }
+
+    void ReturnTempSexEquips(Character_Trainable chara)
+    {
+        if (chara == null || tempSexEquips == null || tempSexEquips.Count == 0) return;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return;
+        for (int i = tempSexEquips.Count - 1; i >= 0; i--)
+        {
+            var rec = tempSexEquips[i];
+            if (rec.wearerRef != chara.RefID && rec.originalOwnerRef != chara.RefID) continue;
+            tempSexEquips.RemoveAt(i);
+            ReturnRecord(rec, campaign);
+        }
+        // EndJob collects every leaving actor's toys into one line
+        if (!ended) FlushCleanedToys(new List<int>() { chara.RefID });
+    }
+
+    /// <summary> names of toys cleaned on return, waiting for the summary line (FlushCleanedToys) </summary>
+    [JsonIgnore] List<string> cleanedToyNames = null;
+
+    /// <summary> empties a toy's artificial organ (contents + traces). True if anything was removed </summary>
+    static bool CleanSexToy(Item_Instance item)
+    {
+        var organ = item?.Comp_BodyInternal?.internalInstance;
+        if (organ == null) return false;
+        bool changed = organ.DiscardContents() > 0;
+        if (organ.HasTraces)
+        {
+            var traces = organ.Traces;
+            for (int t = traces.Count - 1; t >= 0; t--)
+                if (TraceUtility.Remove(organ, traces[t])) changed = true;
+        }
+        if (changed) organ.Owner?.Body?.NotifyInternalsContentChange();
+        return changed;
+    }
+
+    void NoteCleanedToy(Item_Instance item)
+    {
+        if (cleanedToyNames == null) cleanedToyNames = new List<string>();
+        cleanedToyNames.Add(item.DisplayName);
+    }
+
+    /// <summary> adds the "cleaned the used toys" line for the toys noted since the last flush </summary>
+    void FlushCleanedToys(List<int> actors)
+    {
+        if (cleanedToyNames == null || cleanedToyNames.Count == 0) return;
+        string text = LocalizeDictionary.QueryThenParse("sex_end_toys_cleaned")
+            .Replace("$items$", string.Join(LocalizeDictionary.QueryThenParse("trace_clean_separator"), cleanedToyNames));
+        cleanedToyNames = null;
+        var desc = new DescriptionCollector(text);
+        desc.LoadActors(actors);
+        desc.message_excludeRelated = text;
+        this.m.AddMessage_After(desc, ParentRoom);
+    }
+
+    void ReturnAllActiveSexToys()
+    {
+        if (tempSexEquips == null || tempSexEquips.Count == 0) return;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) { tempSexEquips.Clear(); return; }
+        for (int i = tempSexEquips.Count - 1; i >= 0; i--)
+        {
+            var rec = tempSexEquips[i];
+            tempSexEquips.RemoveAt(i);
+            ReturnRecord(rec, campaign);
+        }
+    }
+
+    void ReclaimUnequippedTempSexEquips()
+    {
+        if (tempSexEquips == null || tempSexEquips.Count == 0) return;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return;
+        for (int i = tempSexEquips.Count - 1; i >= 0; i--)
+        {
+            var rec = tempSexEquips[i];
+            if (rec.wearerRef < 0) continue;
+            var chara = campaign.FindInstanceByID(rec.wearerRef);
+            if (chara == null || chara.Body == null || !chara.Body.IsEquipped(rec.itemRef))
+            {
+                // Keep in active sex toys as in-hand so player can re-insert into another slot
+                rec.wearerRef = -1;
+            }
+        }
+    }
 
     public override bool UpdateActorPackage(Character_Trainable c, out string ss)
     {
@@ -1646,6 +2137,7 @@ public class Job_Sex_Group : Job
         {
             if (!c.canAct) ss += "|cannot act|";
             else if (isActorGettingRaped(c.RefID)) ss += "|being raped|";
+            else if (IsWaitingForAutoUndress(c.RefID)) ss += "|act waits for undressing|";
             else if (CollectValidActorAndBodytag(c.RefID, out var validTarget, out var occupiedBodyTags, out var actionCount))
             {
                 // a strong round of one of its ongoing acts (French kiss...), now and then
@@ -1790,6 +2282,7 @@ public class Job_Sex_Group : Job
 
     public override void PostUpdateTime()
     {
+        ReclaimUnequippedTempSexEquips();
         //Debug.Log("PostUpdateTime");
         if (restrictDuration > 0) restrictDuration -= 1;
         forceFucking.Clear();
@@ -1800,6 +2293,11 @@ public class Job_Sex_Group : Job
         // back to their parent act. At the round's end it simply repeats; mid-round (refused at its start) it is injected
         // into the running round, which must happen in the serial callback drain, not in this parallel pass.
         // Resuming removes the parent from this list, so walk it from the end.
+        // acts waiting for their undress events: resolved like the upgrades below, in the serial callback drain
+        bool anyUndressWait;
+        lock (autoUndressLock) anyUndressWait = autoUndressWaits.Count > 0;
+        if (anyUndressWait) scr_UpdateHandler.current.AddEventCallback(ResolveAutoUndressWaits);
+
         bool roundRunning = IsRoundRunning();
         for (int i = packages_completed.Count - 1; i >= 0; i--)
         {

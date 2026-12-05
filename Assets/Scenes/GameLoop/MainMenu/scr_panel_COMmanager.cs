@@ -281,139 +281,343 @@ public class scr_panel_COMmanager : scr_Menu
     List<int> lastToyItemRefs = new List<int>();
     readonly Dictionary<string, int> selectedToyByBaseID = new Dictionary<string, int>();
 
-    public bool HasToySelectionUI => toySelectList != null && prefab_equippedItem != null;
+    public bool HasToySelectionUI => false;
+    bool HasActiveToyRowUI => toySelectList != null && prefab_equippedItem != null;
 
-    public int GetSelectedToyRef(string baseID)
+    public int GetSelectedToyRef(string baseID) => -1;
+
+    public void ToggleSelectedToy(string baseID, int itemRefID) { }
+
+    struct ActiveEquippedToyEntry
     {
-        if (string.IsNullOrEmpty(baseID)) return -1;
-        return selectedToyByBaseID.TryGetValue(baseID, out int refID) ? refID : -1;
+        public int wearerRef;
+        public int itemRef;
+        public string label;
     }
 
-    public void ToggleSelectedToy(string baseID, int itemRefID)
+    List<ActiveEquippedToyEntry> lastActiveToys = new List<ActiveEquippedToyEntry>();
+
+    static bool IsActiveToyItem(Item_Instance item)
     {
-        if (string.IsNullOrEmpty(baseID) || itemRefID < 0) return;
-        if (selectedToyByBaseID.TryGetValue(baseID, out int cur) && cur == itemRefID)
-            selectedToyByBaseID.Remove(baseID);
+        if (item == null || item.RefID < 0) return false;
+        if (item.Comp_Vibrator != null) return true;
+        if (item.Tags == null) return false;
+        return item.Tags.Contains("adult_toy") || item.Tags.Contains("bottle_insertable");
+    }
+
+    static string FormatActiveToyLabel(Character_Trainable wearer, Item_Instance item)
+    {
+        string slotLabel = "";
+        if (item.boundEquipSlot != BodyPartEquipSlot.None)
+        {
+            slotLabel = LocalizeDictionary.QueryThenParse("equip_slot_" + item.boundEquipSlot, "");
+        }
         else
-            selectedToyByBaseID[baseID] = itemRefID;
-        ValidateAll();
+        {
+            var organ = wearer?.Body?.GetInternalByEquipRef(item.RefID);
+            if (organ != null) slotLabel = organ.DisplayName;
+        }
+        string itemName = item.DisplayName;
+        if (!string.IsNullOrEmpty(slotLabel) && itemName.Contains(slotLabel)) slotLabel = "";
+        return $"{wearer.FirstName}{slotLabel}{itemName}";
     }
 
-    static bool IsSelectableHandheldToy(Item_Instance item, Inventory inv, Character_Trainable player, Character_Trainable target)
-    {
-        if (item == null || item.RefID < 0 || item.Comp_BodyInternal == null) return false;
-        if (!item.Tags.Contains("toy_penetrator") && !item.Tags.Contains("toy_onahole")) return false;
-        if (inv is CharacterInventory ci && ci.FactionOwner?.Body != null && ci.FactionOwner.Body.IsEquipped(item.RefID)) return false;
-        if (player?.Body != null && player.Body.IsEquipped(item.RefID)) return false;
-        if (target?.Body != null && target.Body.IsEquipped(item.RefID)) return false;
-        return true;
-    }
-
-    void CollectAccessibleToys(List<Item_Instance> result)
+    void CollectActiveEquippedToys(List<ActiveEquippedToyEntry> result)
     {
         result.Clear();
         var campaign = scr_System_CampaignManager.current;
         var player = campaign?.Player;
         if (player == null) return;
-        var target = campaign.CurrentTarget;
-        var seen = new HashSet<int>();
 
-        void AddFrom(Inventory inv)
+        var actors = new List<Character_Trainable>();
+        void AddActor(Character_Trainable c) { if (c != null && !actors.Contains(c)) actors.Add(c); }
+
+        if (campaign.displaySex && currentSexJob != null)
         {
-            if (inv?.Contents == null) return;
-            var contents = inv.Contents;
-            for (int i = 0; i < contents.Count; i++)
+            AddActor(player);
+            foreach (int id in currentSexJob.actorRefID)
+                AddActor(campaign.FindInstanceByID(id));
+        }
+        else
+        {
+            AddActor(player);
+            if (campaign.CurrentTarget != null && campaign.CurrentTarget != player)
+                AddActor(campaign.CurrentTarget);
+        }
+
+        var equippedSeen = new HashSet<int>();
+        for (int a = 0; a < actors.Count; a++)
+        {
+            var wearer = actors[a];
+            if (wearer?.Body?.EquippedItemRefs == null) continue;
+            var seen = new HashSet<int>();
+            var refs = wearer.Body.EquippedItemRefs;
+            for (int i = 0; i < refs.Count; i++)
             {
-                var item = contents[i];
-                if (!IsSelectableHandheldToy(item, inv, player, target)) continue;
-                if (seen.Add(item.RefID)) result.Add(item);
+                int refID = refs[i];
+                if (refID < 0 || !seen.Add(refID)) continue;
+                var item = wearer.Body.ResolveEquip(refID);
+                if (!IsActiveToyItem(item)) continue;
+                equippedSeen.Add(refID);
+                result.Add(new ActiveEquippedToyEntry
+                {
+                    wearerRef = wearer.RefID,
+                    itemRef = refID,
+                    label = FormatActiveToyLabel(wearer, item)
+                });
             }
         }
 
-        AddFrom(player.Inventory);
-        if (target != null && target != player) AddFrom(target.Inventory);
-        var roomFaction = currentSexJob?.ParentRoom?.FactionOwner ?? player.CurrentRoom?.FactionOwner;
-        AddFrom(roomFaction?.Inventory);
-        if (currentSexJob != null)
+        // Also list any in-hand / pulled-out active sex toys in the current sex scene so they can be re-inserted into another slot
+        if (campaign.displaySex && currentSexJob != null)
         {
-            var factions = currentSexJob.GetValidInventoryFactions(player);
-            if (factions != null)
-                for (int i = 0; i < factions.Count; i++) AddFrom(factions[i]?.Inventory);
+            var activeRefs = currentSexJob.GetActiveSexToyRefs();
+            for (int i = 0; i < activeRefs.Count; i++)
+            {
+                int refID = activeRefs[i];
+                if (equippedSeen.Contains(refID)) continue;
+                var item = campaign.FindItemInstanceByID(refID);
+                if (!IsActiveToyItem(item)) continue;
+                result.Add(new ActiveEquippedToyEntry
+                {
+                    wearerRef = -1,
+                    itemRef = refID,
+                    label = item.DisplayName
+                });
+            }
         }
-        result.Sort((a, b) =>
-        {
-            int c = string.CompareOrdinal(a.BaseID, b.BaseID);
-            return c != 0 ? c : a.RefID.CompareTo(b.RefID);
-        });
     }
 
     void RefreshToySelection(bool onlyIfChanged = false)
     {
-        if (!HasToySelectionUI) return;
+        if (!HasActiveToyRowUI) return;
         if (scr_System_CentralControl.current.isSafeMode)
         {
             if (toySelectBox != null) toySelectBox.gameObject.SetActive(false);
             return;
         }
 
-        var toys = new List<Item_Instance>();
-        CollectAccessibleToys(toys);
+        var entries = new List<ActiveEquippedToyEntry>();
+        CollectActiveEquippedToys(entries);
 
-        // Drop any selected ref that is no longer accessible or was equipped
-        if (selectedToyByBaseID.Count > 0)
-        {
-            var staleKeys = new List<string>();
-            foreach (var kvp in selectedToyByBaseID)
-                if (!toys.Exists(t => t.RefID == kvp.Value)) staleKeys.Add(kvp.Key);
-            for (int i = 0; i < staleKeys.Count; i++) selectedToyByBaseID.Remove(staleKeys[i]);
-        }
-
-        if (onlyIfChanged && toys.Count == lastToyItemRefs.Count)
+        if (onlyIfChanged && entries.Count == lastActiveToys.Count)
         {
             bool same = true;
-            for (int i = 0; i < toys.Count; i++)
-                if (toys[i].RefID != lastToyItemRefs[i]) { same = false; break; }
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (entries[i].wearerRef != lastActiveToys[i].wearerRef
+                    || entries[i].itemRef != lastActiveToys[i].itemRef
+                    || entries[i].label != lastActiveToys[i].label)
+                {
+                    same = false;
+                    break;
+                }
+            }
             if (same)
             {
-                if (toySelectBox != null) toySelectBox.gameObject.SetActive(toys.Count > 0);
+                if (toySelectBox != null) toySelectBox.gameObject.SetActive(entries.Count > 0);
                 return;
             }
         }
 
         foreach (var btnID in managedToySelectButtons) DestroyUndressButton(btnID);
         managedToySelectButtons.Clear();
-        lastToyItemRefs.Clear();
+        lastActiveToys.Clear();
 
-        if (toySelectBox != null) toySelectBox.gameObject.SetActive(toys.Count > 0);
-        if (toys.Count == 0) return;
+        if (toySelectBox != null) toySelectBox.gameObject.SetActive(entries.Count > 0);
+        if (entries.Count == 0) return;
 
-        // Count duplicates per BaseID so multiple items of the same type get #1 / #2 suffixes
-        var counts = new Dictionary<string, int>();
-        for (int i = 0; i < toys.Count; i++)
-            counts[toys[i].BaseID] = counts.TryGetValue(toys[i].BaseID, out int n) ? n + 1 : 1;
-        var seenCount = new Dictionary<string, int>();
-        for (int i = 0; i < toys.Count; i++)
+        for (int i = 0; i < entries.Count; i++)
         {
-            var toy = toys[i];
-            lastToyItemRefs.Add(toy.RefID);
-            int idx = seenCount.TryGetValue(toy.BaseID, out int s) ? s + 1 : 1;
-            seenCount[toy.BaseID] = idx;
-            string label = counts[toy.BaseID] > 1 ? $"{toy.DisplayName} #{idx}" : toy.DisplayName;
-            managedToySelectButtons.Add(MakeToySelectButton(toySelectList, prefab_equippedItem, toy.RefID, toy.BaseID, label));
+            var e = entries[i];
+            lastActiveToys.Add(e);
+            managedToySelectButtons.Add(MakeActiveToyButton(toySelectList, prefab_equippedItem, e.wearerRef, e.itemRef, e.label));
         }
     }
 
-    int MakeToySelectButton(RectTransform parentRect, RectTransform prefab, int itemRefID, string baseID, string label)
+    int MakeActiveToyButton(RectTransform parentRect, RectTransform prefab, int wearerRef, int itemRefID, string label)
     {
         RectTransform r = Instantiate(prefab);
         r.SetParent(parentRect, false);
         scr_SelectableText comp = r.GetComponent<scr_SelectableText>();
-        comp.Initialize(this, new ButtonValidator_selectToy(this, itemRefID, baseID, label, comp));
+        comp.Initialize(this, new ButtonValidator_activeToy(this, wearerRef, itemRefID, label, comp));
         comp.optionID = AssertUniqueHash(comp.GetHashCode());
         buttonsByID.Add(comp.optionID, comp);
         validatorsByID.Add(comp.optionID, comp.Validator);
         comp.Validate();
         return comp.optionID;
+    }
+
+    internal void LoadActiveToyPanel(int wearerRef, int itemRefID, string title)
+    {
+        var campaign = scr_System_CampaignManager.current;
+        var player = campaign?.Player;
+        if (player == null) return;
+
+        void AddChildButton(ButtonValidator validator)
+        {
+            RectTransform r = Instantiate(buttonPrefab_COM);
+            r.SetParent(childCOMPanel.comList, false);
+            scr_SelectableText comp = r.GetComponent<scr_SelectableText>();
+            comp.Initialize(this, validator);
+            comp.optionID = AssertUniqueHash(comp.GetHashCode());
+            buttonsByID.Add(comp.optionID, comp);
+            validatorsByID.Add(comp.optionID, comp.Validator);
+            comp.Validate();
+            if (!childCOMPanel.trackedIDs.Contains(comp.optionID))
+                childCOMPanel.trackedIDs.Add(comp.optionID);
+        }
+
+        // In-hand / unequipped active sex toy: show reconfiguration options (lube / oral / vagina / anus / put back)
+        if (wearerRef < 0)
+        {
+            var inHandItem = campaign.FindItemInstanceByID(itemRefID);
+            if (inHandItem == null || currentSexJob == null) return;
+
+            ResetChildCOMPanel(null);
+            childCOMPanel.title.SetText(title);
+            childCOMPanel.Active = true;
+
+            var doers = SexComDoers != null && SexComDoers.Count > 0 ? new List<int>(SexComDoers) : new List<int> { player.RefID };
+            var receivers = SexComReceivers != null ? new List<int>(SexComReceivers) : new List<int>();
+            var folder = scr_System_Serializer.current.GetByNameOrID_COM(Index_COM.ItemFolderTemplateID + "_" + inHandItem.BaseID) as COM_ItemFolder;
+            if (folder != null)
+            {
+                for (int i = 0; i < folder.childCOMs.Count; i++)
+                {
+                    var childCOM = folder.childCOMs[i];
+                    if (!ValidateCOMByTags(childCOM, out _)) continue;
+                    var childAP = childCOM.MakePackage(currentSexJob, new List<int>(doers), new List<int>(receivers), player.RefID);
+                    if (childAP == null) continue;
+                    if (childCOM is COM_SexToy && childAP.ListEP != null)
+                    {
+                        for (int e = 0; e < childAP.ListEP.Count; e++)
+                            childAP.ListEP[e].sexToyItemRef = itemRefID;
+                    }
+                    AddChildButton(new ButtonValidator_activeToyAction(this, childAP.DisplayName, childAP, null));
+                }
+            }
+
+            if (inHandItem.Comp_Vibrator != null)
+            {
+                string cfgLabel = LocalizeDictionary.QueryThenParse("ui_activeToy_config", "调节震动");
+                AddChildButton(new ButtonValidator_activeToyAction(this, cfgLabel, null, () =>
+                {
+                    if (EquipmentEventUtility.RequestDeviceConfig(player, player, inHandItem))
+                    {
+                        scr_System_CampaignManager.current.ChangeCurrentViewMode(ViewMode.View_Logs);
+                        scr_UpdateHandler.current.EventHandler.Run();
+                        scr_System_CampaignManager.current.NotifyUpdate(false);
+                    }
+                }));
+            }
+
+            if (!currentSexJob.IsParticipantOwnedToy(itemRefID))
+            {
+                string putBackLabel = LocalizeDictionary.QueryThenParse("ui_activeToy_putBack", "放回");
+                AddChildButton(new ButtonValidator_activeToyAction(this, putBackLabel, null, () =>
+                {
+                    currentSexJob?.PutBackActiveSexToy(itemRefID);
+                    RefreshToySelection();
+                    ValidateAll();
+                }));
+            }
+            return;
+        }
+
+        var wearer = campaign.FindInstanceByID(wearerRef);
+        var item = wearer?.Body?.ResolveEquip(itemRefID);
+        if (wearer == null || item == null) return;
+
+        ResetChildCOMPanel(null);
+        childCOMPanel.title.SetText(title);
+        childCOMPanel.Active = true;
+
+        // 1. Remove / pull out
+        {
+            var layer = item.Comp_Equippable != null ? item.Comp_Equippable.equipLayer : BodyEquipLayer.Skin;
+            var removeAP = MakeWardrobePackage(wearer, false, layer, false, itemRefID, -1);
+            if (removeAP != null)
+            {
+                string removeLabel = LocalizeDictionary.QueryThenParse("ui_activeToy_remove", "拔出");
+                AddChildButton(new ButtonValidator_activeToyAction(this, removeLabel, removeAP, null));
+            }
+        }
+
+        // 2. Matching equipped-toy acts (masturbate / thrust / anal beads, etc.)
+        var organ = wearer.Body.GetInternalByEquipRef(itemRefID);
+        if (organ != null && item.Comp_BodyInternal != null && item.Tags != null)
+        {
+            bool inSex = campaign.displaySex && currentSexJob != null && currentSexJob.actorRefID.Contains(wearer.RefID);
+            var doers = inSex && SexComDoers != null && SexComDoers.Count > 0
+                ? new List<int>(SexComDoers)
+                : new List<int> { player.RefID };
+            var receivers = (doers.Count == 1 && doers[0] == wearer.RefID)
+                ? new List<int>()
+                : new List<int> { wearer.RefID };
+            Job targetJob = inSex
+                ? (Job)currentSexJob
+                : (wearer == player
+                    ? campaign.FindJobInstanceByID(campaign.jobRef_playerCOM)
+                    : wearer.InteractionJob);
+
+            if (targetJob != null)
+            {
+                var coms = scr_System_Serializer.current.index_COM.LIST;
+                for (int i = 0; i < coms.Count; i++)
+                {
+                    if (!(coms[i] is COM_EquippedToy eqToy) || eqToy.isEquippedFolder) continue;
+                    bool tagMatch = false;
+                    for (int t = 0; t < eqToy.equippedItemTags.Count; t++)
+                        if (item.Tags.Contains(eqToy.equippedItemTags[t])) { tagMatch = true; break; }
+                    if (!tagMatch) continue;
+                    if (eqToy.targetOrganTags != null && eqToy.targetOrganTags.Count > 0 && !organ.hasAnyTag(eqToy.targetOrganTags)) continue;
+
+                    var actAP = new ActionPackage_ItemSex(targetJob, eqToy, new List<int>(doers), new List<int>(receivers), player.RefID);
+                    actAP.itemSexSourceRef = itemRefID;
+                    actAP.itemSexSourceItem = item;
+                    actAP.itemSexTargetOrgan = organ;
+                    actAP.allowSelfOccupiedOrgan = true;
+                    actAP.requireSourceEquipped = true;
+                    actAP.RefreshDisplayKeys();
+                    AddChildButton(new ButtonValidator_activeToyAction(this, actAP.DisplayName, actAP, null));
+                }
+            }
+        }
+
+        // 3. Vibration config (trigger event and switch to Logs view, same as dialogue button)
+        if (item.Comp_Vibrator != null)
+        {
+            string cfgLabel = LocalizeDictionary.QueryThenParse("ui_activeToy_config", "调节震动");
+            AddChildButton(new ButtonValidator_activeToyAction(this, cfgLabel, null, () =>
+            {
+                if (EquipmentEventUtility.RequestDeviceConfig(wearer, player, item))
+                {
+                    scr_System_CampaignManager.current.ChangeCurrentViewMode(ViewMode.View_Logs);
+                    scr_UpdateHandler.current.EventHandler.Run();
+                    scr_System_CampaignManager.current.NotifyUpdate(false);
+                }
+            }));
+        }
+    }
+
+    internal void SubmitActiveToyPackage(ActionPackage ap, string label)
+    {
+        if (ap == null || ap.job == null) return;
+        if (ap is ActionPackage_Wardrobe wp)
+        {
+            SubmitWardrobePackage(wp, label);
+            return;
+        }
+        scr_System_CentralControl.current.AutoSave();
+        scr_System_CampaignManager.current.LogPlayerPackage(ap.Copy());
+        if (!(ap.job is Job_Sex_Group))
+        {
+            foreach (var actor in ap.actorRefs)
+                scr_System_CampaignManager.current.FindInstanceByID(actor)?.ChangeCurrentJob(ap.job, ap.targetCOM.ID);
+        }
+        ap.job.AddPackage(new List<ActionPackage>() { ap }, true);
+        scr_System_CampaignManager.current.FreeUpdate(-1, label);
     }
     private void RefreshEquips(ref List<int> managedList, Character_Trainable chara, RectTransform gridList)
     {
@@ -423,7 +627,15 @@ public class scr_panel_COMmanager : scr_Menu
 
         if (chara == null) return;
 
-        managedList.AddRange(chara.EquippedItemRefs);
+        var sexJob = currentSexJob ?? (chara.CurrentJob as Job_Sex_Group);
+        foreach (var eqRef in chara.EquippedItemRefs)
+        {
+            if (sexJob != null && sexJob.IsTemporaryOnWearer(chara.RefID, eqRef)) continue;
+            if (eqRef >= 0 && Job_Sex_Group.IsTrackableSexToy(chara.Body?.ResolveEquip(eqRef))
+                && (chara.Inventory == null || !chara.Inventory.Contents.Exists(x => x.RefID == eqRef)))
+                continue;
+            managedList.Add(eqRef);
+        }
         foreach(var i in chara.Inventory.Contents)
         {
             if (i.Equippable) managedList.Add(i.RefID);
@@ -1376,7 +1588,15 @@ public class scr_panel_COMmanager : scr_Menu
             index = 1;
             return scr_System_CampaignManager.current.displaySex || GetCOMFilter(COMFilter.Sex_Touch);
         }
-        if (com.comTags.Contains("sex") && !scr_System_CampaignManager.current.displaySex) 
+        if ((com.comTags.Contains("sex") || com.comTags.Contains("sexOnly")) && !scr_System_CampaignManager.current.displaySex) 
+        {
+            index = 2;
+            return false;
+        }
+        // Use [toy] folder leaves (toy acts, lube, fitting a carried sex toy) only listed during sex, like sexOnly insertion routes
+        if (!scr_System_CampaignManager.current.displaySex
+            && (com is COM_SexToy || com is COM_LubeToy
+                || (com is COM_UseBodyEquipment eqCOM && OutfitUtility.IsSexToy(eqCOM.InnerItem))))
         {
             index = 2;
             return false;
@@ -1417,10 +1637,25 @@ public class scr_panel_COMmanager : scr_Menu
             index = 9;
             return false;
         }
-        if ((com.comTags.Contains("touch") || com.comTags.Contains("massage") || com.comTags.Contains("service")) && scr_System_CampaignManager.current.displaySex && !com.AllowDuringSex)
+        if ((com.comTags.Contains("touch") || com.comTags.Contains("massage") || com.comTags.Contains("service")
+            || com.comTags.Contains("interaction") || com.comTags.Contains("ingestItem"))
+            && scr_System_CampaignManager.current.displaySex && !com.AllowDuringSex)
         {
             index = 10;
             return false;
+        }
+        if (com is COM_ItemFolder && com.childCOMs.Count > 0)
+        {
+            bool anyChildVisible = false;
+            for (int c = 0; c < com.childCOMs.Count; c++)
+            {
+                if (ValidateCOMByTags(com.childCOMs[c], out _)) { anyChildVisible = true; break; }
+            }
+            if (!anyChildVisible)
+            {
+                index = 12;
+                return false;
+            }
         }
         index = 0;
         return true ;
@@ -1487,6 +1722,19 @@ public class scr_panel_COMmanager : scr_Menu
             Debug.LogError($"indexCOM contains key {key}, skipped");
         }
         return -1;
+    }
+
+    /// <summary>
+    /// Hover-tooltip link of a command button: the command's tooltip key, or - when the command fills placeholders in it
+    /// (generated item commands: $name$ = the item) - the filled text itself, which the hover shows as is.
+    /// </summary>
+    static string ResolvedTooltipLink(COM com, string current)
+    {
+        if (com == null) return current;
+        string key = com.tooltipID;
+        string text = LocalizeDictionary.QueryThenParse(key);
+        string resolved = com.Replace(text);
+        return resolved != text ? resolved : key;
     }
 
     private ButtonValidator_validateAP MakeCOMButton(RectTransform parent, RectTransform prefab, ActionPackage ap, bool comRepeat = false, bool hidingOverride = false)
@@ -1777,7 +2025,16 @@ public class scr_panel_COMmanager : scr_Menu
                 }
             }
 
+            // the variant the player would join as a receiver may name the join from the joiner's side (COM_Variant.joinDisplayName)
+            string joinName = "";
+            if (!package.DoerRefs.Contains(0) && package.ReceiverRefs.Contains(0) && package.targetCOM != null
+                && package.COMVariantID >= 0 && package.COMVariantID < package.targetCOM.variants.Count)
+                joinName = package.targetCOM.variants[package.COMVariantID].joinDisplayName;
+
+            text.linkText = ResolvedTooltipLink(package.targetCOM, text.linkText);
             if (package.DoerRefs.Contains(0)) text.SetText(package.ButtonDisplayName);
+            else if (!string.IsNullOrEmpty(joinName) && package.doer.Count > 0)
+                text.SetText(LocalizeDictionary.QueryThenParse(joinName).Replace("$target$", package.doer[0].FirstName));
             else
             {
                 var tempList = new List<string>();
@@ -2019,7 +2276,7 @@ public class scr_panel_COMmanager : scr_Menu
             }
             else if (com != null)
             {
-                if (com.ActionPackageClass == "ActionPackage_Sex" && com is COM_Sex)
+                if ((com.ActionPackageClass == "ActionPackage_Sex" || com.ActionPackageClass == "ActionPackage_ItemSex") && com is COM_Sex)
                 {
                     injectAP = com.MakePackage(job, parent.SexComDoers, parent.SexComReceivers, 0);
                 }
@@ -2108,8 +2365,7 @@ public class scr_panel_COMmanager : scr_Menu
                 package.SetRoom(room);
             }
 
-            if (scr_System_CampaignManager.current.DebugMode) tooltip = $"parentJob {this.job.DisplayName} refID {this.job.RefID}{(this.jobRefID != this.job.RefID ? " -> "+this.jobRefID : "")}\ntags: {String.Join(" ", package.ComTags)}{(package.targetCOM == null?"\n":$"\ncommand AC {package.targetCOM.baseAcceptanceValue}\n")}";
-            else tooltip = "";
+            tooltip = "";
 
             if (!package.IsSexSceneEntry && package is ActionPackage_Sex)
             {
@@ -2126,6 +2382,13 @@ public class scr_panel_COMmanager : scr_Menu
                 display = false;
                 tooltip += "command has GenerateCOM but no currently generated children";
             }
+            else if (!parent.ValidateCOMByTags(com, out var index))
+            {
+                returnVal = false;
+                tooltip += $"package did not pass external validation {index}";
+                //this.text.gameObject.SetActive(false);
+                display = false;
+            }
             else if ((com.GenerateCOM != null || com is COM_ItemFolder) && !job.AnyComPassesFactionOrInventoryCheck(com.childCOMs, package))
             {
                 // Children exist structurally, but none currently pass faction/inventory check (e.g. no
@@ -2133,13 +2396,11 @@ public class scr_panel_COMmanager : scr_Menu
                 // HideWhenInvalid setting (no hidingOverride) rather than forcing a hide.
                 returnVal = false;
                 tooltip += "command has children but none currently pass faction/inventory check";
-            }
-            else if (!parent.ValidateCOMByTags(com, out var index))
-            {
-                returnVal = false;
-                tooltip += $"package did not pass external validation {index}";
-                //this.text.gameObject.SetActive(false);
-                display = false;
+                if (com is COM_ItemFolder && !scr_System_CampaignManager.current.displaySex && com.childCOMs.Count > 0
+                    && com.childCOMs.TrueForAll(c => c.comTags.Contains("sexOnly") || (c is COM_UseBodyEquipment eq && eq.sexOnlyWhenBorrowed)))
+                {
+                    display = false;
+                }
             }
             else
             {
@@ -2150,9 +2411,18 @@ public class scr_panel_COMmanager : scr_Menu
                 }
                 else
                 {
-                    if (!package.IsSexSceneEntry && package is ActionPackage_Sex)
+                    if (!package.IsSexSceneEntry && package is ActionPackage_Sex && !(job is Job_Sex_Group)
+                        && parent.TryOverrideForActiveSex(package, scr_System_CampaignManager.current.FindInstanceByID(job.targetActorRef)))
+                    {
+                        // a sex act from an item folder (Use [toy]) opened on the interaction job: validated in the player's
+                        // sex scene like the folder's other allowedDuringSex leaves, so the scene rules (auto-undress) apply
+                        if (com.childCOMs.Count < 1) ChangeValidatorOverrideReference(parent.currentSexJob, parent.currentSexJob.RefID);
+                    }
+                    else if (!package.IsSexSceneEntry && package is ActionPackage_Sex)
                     {
                         //Debug.Log("package apsex");
+                        // the override's sex job ended: back on the button's own job
+                        if (package.job != job && !(job is Job_Sex_Group)) package.ReEstablishParent(job);
                         if (scr_System_CampaignManager.current.displaySex) package.ResetRequest(parent.SexComDoers, parent.SexComReceivers, 0);// (package as ActionPackage_Sex).ReInitializeCOM(job, com, parent.SexComDoers, parent.SexComReceivers, 0, false);
                         else
                         {
@@ -2246,6 +2516,9 @@ public class scr_panel_COMmanager : scr_Menu
                     {
                         returnVal = returnVal && true;
                         tooltip += package.GetTooltips(LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip"));
+                        // sex scene: what the act takes off first (Plan_SexAutoUndress.md)
+                        var autoUndress = package.AutoUndressPreview;
+                        if (autoUndress.Length > 0) tooltip += "\n" + autoUndress;
 
                         var conflicts = job.GetConflictPackages(package);
 
@@ -2262,6 +2535,15 @@ public class scr_panel_COMmanager : scr_Menu
 
                     if (job.targetActorRef != scr_System_CampaignManager.current.CurrentTargetRef) returnVal = false;
                 }
+            }
+
+            // written after the validation: the job the package was validated in (a sex-scene redirect happens above)
+            if (scr_System_CampaignManager.current.DebugMode)
+            {
+                var pj = package.job ?? job;
+                tooltip = $"parentJob {pj.DisplayName} refID {pj.RefID}{(this.jobRefID != pj.RefID ? " (button job " + this.jobRefID + ")" : "")}"
+                    + $"{(package.AutoUndressPass ? " autoUndress" : "")}\ntags: {String.Join(" ", package.ComTags)}"
+                    + $"{(package.targetCOM == null ? "\n" : $"\ncommand AC {package.targetCOM.baseAcceptanceValue}\n")}" + tooltip;
             }
 
             if (package.IsSexSceneEntry)
@@ -2282,6 +2564,7 @@ public class scr_panel_COMmanager : scr_Menu
             }
 
             bool upgradeMenu = OpensUpgradePanel();
+            text.linkText = package is ActionPackage_ItemSex ? package.ButtonDisplayName : ResolvedTooltipLink(package.targetCOM, text.linkText);
             text.SetText(upgradeMenu ? package.ButtonDisplayName + "+" : package.ButtonDisplayName);
 
             if (!COMRepeat)
@@ -2763,7 +3046,8 @@ public class scr_panel_COMmanager : scr_Menu
     ActionPackage_Wardrobe MakeWardrobePackage(Character_Trainable chara, bool isRedress, BodyEquipLayer layer, bool allLayers, int equipRef, int revealingFilter)
     {
         if (chara == null) return null;
-        var com = COM_Wardrobe.Find(isRedress, layer, allLayers);
+        var item = equipRef != -1 ? chara.Body?.ResolveEquip(equipRef) : null;
+        var com = COM_Wardrobe.Find(isRedress, layer, allLayers, item);
         if (com == null) return null;
 
         var player = scr_System_CampaignManager.current.Player;
@@ -4005,45 +4289,112 @@ public class scr_panel_COMmanager : scr_Menu
         }
     }
 
-    public class ButtonValidator_selectToy : ButtonValidator, I_ButtonClickable
+    public class ButtonValidator_activeToy : ButtonValidator, I_ButtonClickable
     {
         new scr_panel_COMmanager parent;
         scr_SelectableText text;
+        int wearerRef;
         int itemRefID;
-        string baseID;
         string label;
 
-        public ButtonValidator_selectToy(scr_panel_COMmanager parent, int itemRefID, string baseID, string label, scr_SelectableText text) : base(parent)
+        public ButtonValidator_activeToy(scr_panel_COMmanager parent, int wearerRef, int itemRefID, string label, scr_SelectableText text) : base(parent)
         {
             this.parent = parent;
+            this.wearerRef = wearerRef;
             this.itemRefID = itemRefID;
-            this.baseID = baseID ?? "";
             this.label = label ?? "";
             this.text = text;
-            text.isButtonToggle = true;
-            text.useDisabledColorWhenUntoggled = true;
             this.noValidate = true;
         }
 
         public override bool IsButtonValid()
         {
-            var item = scr_System_CampaignManager.current?.FindItemInstanceByID(itemRefID);
-            if (item == null)
+            if (wearerRef < 0)
+            {
+                var inHand = scr_System_CampaignManager.current?.FindItemInstanceByID(itemRefID);
+                if (inHand == null || parent.currentSexJob == null || !parent.currentSexJob.HasActiveInHandToy(itemRefID))
+                {
+                    text.gameObject.SetActive(false);
+                    return false;
+                }
+                text.gameObject.SetActive(true);
+                text.SetText(label);
+                tooltip = inHand.Tooltip;
+                return true;
+            }
+            var wearer = scr_System_CampaignManager.current?.FindInstanceByID(wearerRef);
+            var item = wearer?.Body?.ResolveEquip(itemRefID);
+            if (wearer == null || item == null || !wearer.Body.IsEquipped(itemRefID))
             {
                 text.gameObject.SetActive(false);
                 return false;
             }
             text.gameObject.SetActive(true);
             text.SetText(label);
-            bool selected = parent.GetSelectedToyRef(baseID) == itemRefID;
-            text.Toggle(true, selected);
             tooltip = item.Tooltip;
             return true;
         }
 
         public void OnClickButton()
         {
-            parent.ToggleSelectedToy(baseID, itemRefID);
+            parent.LoadActiveToyPanel(wearerRef, itemRefID, label);
+        }
+    }
+
+    public class ButtonValidator_activeToyAction : ButtonValidator, I_ButtonClickable
+    {
+        new scr_panel_COMmanager parent;
+        string label;
+        ActionPackage ap;
+        Action customAction;
+        scr_SelectableText text;
+
+        public ButtonValidator_activeToyAction(scr_panel_COMmanager parent, string label, ActionPackage ap, Action customAction) : base(parent)
+        {
+            this.parent = parent;
+            this.label = label ?? "";
+            this.ap = ap;
+            this.customAction = customAction;
+        }
+
+        public override bool IsButtonValid()
+        {
+            if (text == null)
+            {
+                foreach (var kv in parent.validatorsByID)
+                    if (kv.Value == this && parent.buttonsByID.TryGetValue(kv.Key, out var t)) { text = t; break; }
+            }
+            text?.SetText(label);
+            if (text != null) text.linkText = label;
+            if (customAction != null)
+            {
+                tooltip = label;
+                return true;
+            }
+            if (ap == null) return false;
+            bool ok = ap.Validate();
+            if (ok)
+            {
+                tooltip = ap.GetTooltips(LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip"));
+            }
+            else
+            {
+                ap.tooltip.RemoveAll(x => string.IsNullOrEmpty(x));
+                tooltip = ap.GetTooltips(LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip_comInvalid"))
+                    .Replace("$tooltips$", string.Join("\n", ap.tooltip));
+            }
+            return ok;
+        }
+
+        public void OnClickButton()
+        {
+            parent.childCOMPanel.Active = false;
+            if (customAction != null)
+            {
+                customAction();
+                return;
+            }
+            parent.SubmitActiveToyPackage(ap, label);
         }
     }
 

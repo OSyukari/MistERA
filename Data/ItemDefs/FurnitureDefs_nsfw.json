@@ -12,8 +12,8 @@
             "occupancy": { "isRoomDivider": true, "blocksVisibility": false, "holdsUnconscious": true, "assignOwnership": true },
             "givesJob":
             [ { "comTags":["furniture","prison"] }, { "comTags":["furniture","bed"] },
-              { "comTags":["furniture","bathroom"] }, { "comID":["com_furniture_restroom_fix"] },
-              { "comID":["com_furniture_changeOutfit"] }]
+              { "comTags":["furniture","bathroom"] }, { "comID":["com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] },
+              { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] }]
         },
         {
             "ID":"furniture_prison_containment_spot_2",
@@ -26,8 +26,8 @@
             "occupancy": { "isRoomDivider": true, "blocksVisibility": false, "holdsUnconscious": true, "assignOwnership": true },
             "givesJob":
             [ { "comTags":["furniture","prison"] }, { "comTags":["furniture","bed"] },
-              { "comTags":["furniture","bathroom"] }, { "comID":["com_furniture_restroom_fix"] },
-              { "comID":["com_furniture_changeOutfit"] }]
+              { "comTags":["furniture","bathroom"] }, { "comID":["com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] },
+              { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] }]
         },
         {
             "ID":"furniture_prison_containment_spot_4",
@@ -40,8 +40,8 @@
             "occupancy": { "isRoomDivider": true, "blocksVisibility": false, "holdsUnconscious": true, "assignOwnership": true },
             "givesJob":
             [ { "comTags":["furniture","prison"] }, { "comTags":["furniture","bed"] },
-              { "comTags":["furniture","bathroom"] }, { "comID":["com_furniture_restroom_fix"] },
-              { "comID":["com_furniture_changeOutfit"] }]
+              { "comTags":["furniture","bathroom"] }, { "comID":["com_furniture_restroom_fix_folder", "com_furniture_restroom_fix", "com_furniture_restroom_fix_other"] },
+              { "comID":["com_furniture_changeOutfit_folder", "com_furniture_changeOutfit", "com_furniture_changeOutfit_other"] }]
         }
     ]
     },

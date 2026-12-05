@@ -850,7 +850,8 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         for (int i = 0; mods != null && i < mods.Count; i++)
         {
             var mod = mods[i];
-            if (mod == null) continue;
+            // an event kojo fetch rule (and its nested mods) never applies to a command
+            if (mod == null || mod.Requirement_KojoFetch != null) continue;
             bool pushed = mod.Requirement_ActionPackage != null;
             if (pushed) path.Add(mod.Requirement_ActionPackage);
             var key = mod.Result_EvaluationPackage?.overrideKojoEventID;

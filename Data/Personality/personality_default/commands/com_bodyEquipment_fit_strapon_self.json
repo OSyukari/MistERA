@@ -1,0 +1,139 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_strapon_self_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_bodyEquipment_fit_strapon_self_Begin_self_1",
+                                "com_bodyEquipment_fit_strapon_self_Begin_self_2",
+                                "com_bodyEquipment_fit_strapon_self_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_bodyEquipment_fit_strapon_self_Begin_fb_1",
+                                "com_bodyEquipment_fit_strapon_self_Begin_fb_2",
+                                "com_bodyEquipment_fit_strapon_self_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_strapon_self",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_bodyEquipment_fit_strapon_self_self_1",
+                                "com_bodyEquipment_fit_strapon_self_self_2",
+                                "com_bodyEquipment_fit_strapon_self_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_bodyEquipment_fit_strapon_self_fb_1",
+                                "com_bodyEquipment_fit_strapon_self_fb_2",
+                                "com_bodyEquipment_fit_strapon_self_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_strapon_self_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "com_bodyEquipment_fit_strapon_self_Refuse_self_1",
+                                "com_bodyEquipment_fit_strapon_self_Refuse_self_2",
+                                "com_bodyEquipment_fit_strapon_self_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "com_bodyEquipment_fit_strapon_self_Refuse_fb_1",
+                                "com_bodyEquipment_fit_strapon_self_Refuse_fb_2",
+                                "com_bodyEquipment_fit_strapon_self_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_bodyEquipment_fit_strapon_self_Begin_self_1": "“系好绑带，调整一下位置……嗯，差不多了。”",
+                "com_bodyEquipment_fit_strapon_self_Begin_self_2": "$self$低头扣紧腰间的带子，嘴角微扬：“戴上这个还真有种不一样的感觉呢。”",
+                "com_bodyEquipment_fit_strapon_self_Begin_self_3": "“呼，拉紧一点才不会松掉。”",
+                "com_bodyEquipment_fit_strapon_self_Begin_fb_1": "“系好绑带，调整一下位置……嗯，差不多了。”",
+                "com_bodyEquipment_fit_strapon_self_Begin_fb_2": "$self$低头扣紧腰间的带子，嘴角微扬：“戴上这个还真有种不一样的感觉呢。”",
+                "com_bodyEquipment_fit_strapon_self_Begin_fb_3": "“呼，拉紧一点才不会松掉。”",
+                "com_bodyEquipment_fit_strapon_self_self_1": "“嗯，戴得很稳，一点也不晃。”",
+                "com_bodyEquipment_fit_strapon_self_self_2": "$self$低头看了看，轻轻一笑：“好了，准备就绪。”",
+                "com_bodyEquipment_fit_strapon_self_self_3": "“比想象中要服帖呢。”",
+                "com_bodyEquipment_fit_strapon_self_fb_1": "“嗯，戴得很稳，一点也不晃。”",
+                "com_bodyEquipment_fit_strapon_self_fb_2": "$self$低头看了看，轻轻一笑：“好了，准备就绪。”",
+                "com_bodyEquipment_fit_strapon_self_fb_3": "“比想象中要服帖呢。”",
+                "com_bodyEquipment_fit_strapon_self_Refuse_self_1": "“让我自己戴这个？还是算了吧。”",
+                "com_bodyEquipment_fit_strapon_self_Refuse_self_2": "$self$把穿戴具放回一旁：“不太习惯。”",
+                "com_bodyEquipment_fit_strapon_self_Refuse_self_3": "“不了，我不想戴。”",
+                "com_bodyEquipment_fit_strapon_self_Refuse_fb_1": "“让我自己戴这个？还是算了吧。”",
+                "com_bodyEquipment_fit_strapon_self_Refuse_fb_2": "$self$把穿戴具放回一旁：“不太习惯。”",
+                "com_bodyEquipment_fit_strapon_self_Refuse_fb_3": "“不了，我不想戴。”"
+            }
+        }
+    }
+}

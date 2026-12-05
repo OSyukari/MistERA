@@ -70,8 +70,8 @@
         "initialInventory": [
       { "ID": "clothing_skin_bra" },
       { "ID": "clothing_skin_panty" },
-      { "ID": "clothing_jp_gu_lace_ankle_socks" },
-      { "ID": "clothing_jp_gu_offshoulder_onepiece" },
+      { "ID": "clothing_jp_lace_ankle_socks" },
+      { "ID": "clothing_jp_offshoulder_onepiece" },
       { "ID": "clothing_jp_aoy_casual_sneakers" }
     ],
         "_comment_defaultHairstyle": "Semi-long wavy brown hair worn down (portrait; source doc mentioned a ponytail but the portrait shows it loose).",

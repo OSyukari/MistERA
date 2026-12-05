@@ -1,0 +1,97 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_nipple_self_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_nipple_self_Begin_self_1",
+                                "pb_com_bodyEquipment_fit_nipple_self_Begin_self_2",
+                                "pb_com_bodyEquipment_fit_nipple_self_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_nipple_self_Begin_fb_1",
+                                "pb_com_bodyEquipment_fit_nipple_self_Begin_fb_2",
+                                "pb_com_bodyEquipment_fit_nipple_self_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_nipple_self_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_nipple_self_Refuse_self_1",
+                                "pb_com_bodyEquipment_fit_nipple_self_Refuse_self_2",
+                                "pb_com_bodyEquipment_fit_nipple_self_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_nipple_self_Refuse_fb_1",
+                                "pb_com_bodyEquipment_fit_nipple_self_Refuse_fb_2",
+                                "pb_com_bodyEquipment_fit_nipple_self_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_bodyEquipment_fit_nipple_self_Begin_self_1": "“啧，自己往乳头上戴还真不太好对准。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Begin_self_2": "$self$深吸一口气：“行吧，忍一下就完事。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Begin_self_3": "“手稳住……扣上就行。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Begin_fb_1": "“啧，自己往乳头上戴还真不太好对准。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Begin_fb_2": "$self$深吸一口气：“行吧，忍一下就完事。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Begin_fb_3": "“手稳住……扣上就行。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Refuse_self_1": "“往自己乳头上戴这个？还是免了吧。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Refuse_self_2": "$self$把工具放回原处：“我可没这爱好。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Refuse_self_3": "“算了，不想折腾自己。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Refuse_fb_1": "“往自己乳头上戴这个？还是免了吧。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Refuse_fb_2": "$self$把工具放回原处：“我可没这爱好。”",
+                "pb_com_bodyEquipment_fit_nipple_self_Refuse_fb_3": "“算了，不想折腾自己。”"
+            }
+        }
+    }
+}

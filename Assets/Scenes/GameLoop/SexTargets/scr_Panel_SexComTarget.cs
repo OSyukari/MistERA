@@ -978,6 +978,7 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         {
             this.row = row;
             this.dir = dir;
+            this.noValidate = true;
         }
 
         public override bool IsButtonValid()

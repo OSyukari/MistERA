@@ -43,6 +43,20 @@ public class PersonalityAcceptanceMod
     }
     public RequireActionPackage_Quick Requirement_ActionPackage = null;
 
+    // kojo fetch requirement: the node applies to an event's kojo fetch (EventUtility GetKojoEntry /
+    // GetKojoEntryFromAppendStrings) of one of kojoIDs instead of a command's acceptance check - only its
+    // Result_EvaluationPackage.overrideKojoEventID is read there (Character_Personality.FindKojoFetchOverride)
+    public class RequireKojoFetch
+    {
+        public List<string> kojoIDs = new List<string>();
+
+        public bool Validate(string kojoID)
+        {
+            return kojoID != null && kojoIDs != null && kojoIDs.Contains(kojoID);
+        }
+    }
+    public RequireKojoFetch Requirement_KojoFetch = null;
+
 
     // kojovariable requirement
     public enum KojoRelScope { Self_Self, Self_Target, Target_Self, Target_Target }
@@ -61,16 +75,30 @@ public class PersonalityAcceptanceMod
 
 
     // PersonalityAcceptanceMod will have a validation call with ActionPackage and Character_Trainable as parameters,
-    // and with these it should have everything needed to call validations on each component
-    public bool Validate(Character_Trainable self, Character_Trainable target, EvaluationPackage ep, ref List<string> tooltip, out bool hardlock)
+    // and with these it should have everything needed to call validations on each component.
+    // kojoFetchID set = an event kojo fetch context (no ep): command-scoped nodes (Requirement_ActionPackage) never pass,
+    // kojo fetch nodes (Requirement_KojoFetch) pass only for their kojo IDs and never in a command's acceptance check
+    public bool Validate(Character_Trainable self, Character_Trainable target, EvaluationPackage ep, ref List<string> tooltip, out bool hardlock, string kojoFetchID = null)
     {
         hardlock = false;
+
+        if (kojoFetchID == null)
+        {
+            if (Requirement_KojoFetch != null) return false;
+        }
+        else
+        {
+            if (Requirement_ActionPackage != null) return false;
+            if (Requirement_KojoFetch != null && !Requirement_KojoFetch.Validate(kojoFetchID)) return false;
+        }
 
         if (Requirement_ActionPackage != null && !Requirement_ActionPackage.Validate(self, ep)) return false;
         if (SelfReq != null && !CharaReqUtility.Validate(SelfReq, ref tooltip, self, out hardlock)) return false;
         if (TargetReq != null && !CharaReqUtility.Validate(TargetReq, ref tooltip, target, out hardlock)) return false;
 
-        if (RequireFaction != null && RequireFaction.isValid && ep.Package.job != null && !RequireFaction.Validate(ep.Package.job.FactionOwner, out var factionTooltip))
+        // no job (or no ep: a kojo fetch) - no faction to check, as before
+        var job = ep?.Package?.job;
+        if (RequireFaction != null && RequireFaction.isValid && job != null && !RequireFaction.Validate(job.FactionOwner, out var factionTooltip))
         {
             if (tooltip != null && factionTooltip != "") tooltip.Add(factionTooltip);
             return false;

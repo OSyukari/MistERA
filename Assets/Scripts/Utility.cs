@@ -521,6 +521,7 @@ public static class UtilityEX
         if (a.targetCOM != b.targetCOM) return false;
         if ((a.targetCOM != null ? a.targetCOM.ID : "") != (b.targetCOM != null ? b.targetCOM.ID : "")) return false;
         if (!Utility.ListEquals(a.DoerRefs, b.DoerRefs)) return false;
+        if (a is ActionPackage_ItemSex ia && b is ActionPackage_ItemSex ib && ia.itemSexSourceRef != ib.itemSexSourceRef) return false;
         return true;
     }
 
@@ -668,11 +669,74 @@ public static class UtilityEX
     }
 
 
+    static void ExtractTargetItem(ActionPackage p, out int itemRef, out string itemBaseID)
+    {
+        itemRef = -1;
+        itemBaseID = null;
+        if (p == null) return;
+        if (p is ActionPackage_ItemSex itemSex)
+        {
+            itemRef = itemSex.itemSexSourceRef;
+            itemBaseID = itemSex.itemSexSourceItem?.BaseID
+                ?? (itemRef >= 0 ? scr_System_CampaignManager.current?.FindItemInstanceByID(itemRef)?.BaseID : null);
+            return;
+        }
+        if (p is ActionPackage_Wardrobe wp && wp.EquipRef >= 0)
+        {
+            itemRef = wp.EquipRef;
+            itemBaseID = scr_System_CampaignManager.current?.FindItemInstanceByID(itemRef)?.BaseID;
+            return;
+        }
+        if (p.targetCOM is COM_SexToy sexToy)
+        {
+            itemBaseID = sexToy.InnerItem?.ID;
+            if (p.ListEP != null)
+            {
+                for (int i = 0; i < p.ListEP.Count; i++)
+                {
+                    if (p.ListEP[i] != null && p.ListEP[i].sexToyItemRef >= 0)
+                    {
+                        itemRef = p.ListEP[i].sexToyItemRef;
+                        break;
+                    }
+                }
+            }
+            if (itemRef < 0 && !string.IsNullOrEmpty(itemBaseID) && p.job is Job_Sex_Group sg)
+                itemRef = sg.FindActiveInHandToy(itemBaseID)?.RefID ?? -1;
+            return;
+        }
+        if (p.targetCOM is COM_UseBodyEquipment eq && eq.moveInnerItem && eq.InnerItem != null)
+        {
+            itemBaseID = eq.InnerItem.ID;
+            if (p.job is Job_Sex_Group sg)
+                itemRef = sg.FindActiveInHandToy(itemBaseID)?.RefID ?? -1;
+            return;
+        }
+        if (p.targetCOM is COM_LubeToy lube && !lube.applyToWornOrgan && lube.InnerItem != null)
+        {
+            itemBaseID = lube.InnerItem.ID;
+            if (p.job is Job_Sex_Group sg)
+                itemRef = sg.FindActiveInHandToy(itemBaseID)?.RefID ?? -1;
+        }
+    }
+
+    static bool SharesTargetItem(ActionPackage a, ActionPackage b)
+    {
+        ExtractTargetItem(a, out int refA, out string baseA);
+        ExtractTargetItem(b, out int refB, out string baseB);
+        if (refA >= 0 && refB >= 0) return refA == refB;
+        if ((refA >= 0 || refB >= 0) && !string.IsNullOrEmpty(baseA) && baseA == baseB)
+            return a.job != null && b.job != null && a.job.RefID == b.job.RefID;
+        return false;
+    }
+
     public static bool DetectConflict(ActionPackage a, ActionPackage b)
     {
         // An invitation is not a body action and must not interrupt the destination scene before acceptance.
         if ((a.job is Job_Sex_Group aScene && b.PreservesSexScene(aScene))
             || (b.job is Job_Sex_Group bScene && a.PreservesSexScene(bScene))) return false;
+        // Two different packages operating on the same item instance (e.g. oral insert -> vaginal insert / lube / remove) conflict.
+        if (!ArePackagesEqual(a, b) && SharesTargetItem(a, b)) return true;
         if (a is ActionPackage_Sex || b is ActionPackage_Sex)
         {
             if (a is ActionPackage_Sex) return DetectConflict2(a as ActionPackage_Sex,b);

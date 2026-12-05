@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using System;
 using Unity;
@@ -401,7 +401,11 @@ public class CharacterInventory : Inventory
         if (item.Comp_Weapon != null) _combatActions = null;
         bool had = contentRefs.Contains(item.RefID);
         base.Remove(item);
-        if (had && ownerCache != null) ownerCache.OnInventoryItemLost(item);
+        if (had)
+        {
+            if (item.boundEquipSlot != BodyPartEquipSlot.None) item.SetBoundEquipSlot(BodyPartEquipSlot.None);
+            if (ownerCache != null) ownerCache.OnInventoryItemLost(item);
+        }
     }
 
     private Character_Trainable ownerCache = null;

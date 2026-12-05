@@ -11,7 +11,7 @@ using Newtonsoft.Json.Linq;
 /// (OnFirstExperience_&lt;class&gt;, DisruptSleep …) never showed. Each leaf variant carries the same path, condition text,
 /// comment, keys, lines and target as a unit's kojo slot (TA_DocBuilderBase.KojoVariant), so the viewer's Kojo tab
 /// merges both and marks entries no unit uses. `tree` keeps the nested branch structure for the tree view (T1).
-/// Written by Extract / Update store (play mode).
+/// Written by Update store (play mode).
 /// </summary>
 public class TA_KojoIndex : TA_DocBuilderBase
 {
@@ -21,12 +21,19 @@ public class TA_KojoIndex : TA_DocBuilderBase
     public static string Write(TA_SourceIndex sourceIndex)
     {
         var b = new TA_KojoIndex { index = sourceIndex };
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        usageReused = usageRead = 0;
         var o = b.Build(out int entries, out int variants, out int findings);
+        double build = watch.Elapsed.TotalSeconds;
+        watch.Restart();
         Directory.CreateDirectory(TA_Store.Root);
         File.WriteAllText(FilePath, o.ToString(Formatting.None), new UTF8Encoding(false));
         var warn = TA_KojoTemplate.warnings.Count > 0 ? "\n  Kojo template warnings: " + string.Join("; ", TA_KojoTemplate.warnings) : "";
-        return $"Kojo index: {entries} entries, {variants} variants, {findings} finding(s) -> {FilePath}{warn}";
+        return $"Kojo index: {entries} entries, {variants} variants, {findings} finding(s) -> {FilePath}{warn}\n"
+            + $"  kojo index time: entries {b.entriesTime:0.0}s · usage {b.usageTime:0.0}s ({usageReused} snapshot file(s) cached, {usageRead} read) · rest {build - b.entriesTime - b.usageTime:0.0}s · write {watch.Elapsed.TotalSeconds:0.0}s";
     }
+
+    double entriesTime, usageTime;
 
     JObject Build(out int entryCount, out int variantCount, out int findingCount)
     {
@@ -38,6 +45,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
         // T4–T7: kojo templates (Templates/kojo/*.json), re-read every run
         TA_KojoTemplate.Load();
         var commands = CommandBases();
+        var watch = System.Diagnostics.Stopwatch.StartNew();
         var all = scr_System_Serializer.current.MasterList.Character_Personalities.list;
         for (int pi = 0; all != null && pi < all.Count; pi++)
         {
@@ -91,7 +99,10 @@ public class TA_KojoIndex : TA_DocBuilderBase
             f["target"] = TargetId((string)f["targetKey"]);
         }
         findingCount = findings.Count;
+        entriesTime = watch.Elapsed.TotalSeconds;
+        watch.Restart();
         Usage(out var usage, out var looked, out var kojoCases, out var people);
+        usageTime = watch.Elapsed.TotalSeconds;
         return new JObject
         {
             ["builtAt"] = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), ["entries"] = list, ["findings"] = new JArray(findings),
@@ -120,27 +131,25 @@ public class TA_KojoIndex : TA_DocBuilderBase
         var index = TA_Store.LoadIndex();
         var units = TA_Store.Units(index);
         var dir = Path.Combine(TA_Store.Root, "units");
+        // after a domain reload the static cache is empty: start from the one on disk
+        if (!usageCacheLoaded) LoadUsageCache();
         if (units != null)
             foreach (var p in units.Properties())
             {
                 var unit = p.Name;
-                var shared = Read(Path.Combine(dir, unit + ".json"));
+                var shared = Read(Path.Combine(dir, unit + ".json"), false);
                 var pids = TA_Store.Personalities((JObject)p.Value);
                 var unitCases = new JArray();
                 var caseKeys = new HashSet<string>();
                 if (shared?["cases"] is JArray cases)
                     for (int i = 0; i < cases.Count; i++)
                     {
-                        if (!(cases[i] is JObject c) || (string)c["layer"] != "kojo") continue;
-                        var key = (string)c["key"];
+                        // [key, branchIn targets, Kojo tab row JSON] (Project)
+                        if (!(cases[i] is JArray c) || c.Count < 3) continue;
+                        var key = (string)c[0];
                         if (!string.IsNullOrEmpty(key)) { keys.Add(key); caseKeys.Add(key); }
-                        if (c["branchIn"] is JObject bi) foreach (var b in bi.Properties()) if (b.Value.Type == JTokenType.String) keys.Add((string)b.Value);
-                        // what the Kojo tab's case search shows and counts (kojoCaseRows)
-                        unitCases.Add(new JObject
-                        {
-                            ["id"] = c["id"], ["phase"] = c["phase"], ["label"] = c["label"], ["text"] = c["text"], ["key"] = c["key"],
-                            ["needs"] = c["needs"], ["required"] = c["required"], ["cov"] = c["cov"], ["requiredFor"] = c["requiredFor"]
-                        });
+                        if (c[1] is JArray bi) for (int b = 0; b < bi.Count; b++) keys.Add((string)bi[b]);
+                        unitCases.Add(new JRaw((string)c[2]));
                     }
                 if (unitCases.Count > 0) kojoCases.Add(new JObject { ["unit"] = unit, ["pids"] = new JArray(pids.ToArray()), ["cases"] = unitCases });
                 if (shared?["ops"] is JArray ops)
@@ -164,7 +173,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
                     }
                 for (int k = 0; k < pids.Count; k++)
                 {
-                    var layer = Read(Path.Combine(dir, unit, TA_Store.Safe(pids[k]) + ".json"));
+                    var layer = Read(Path.Combine(dir, unit, TA_Store.Safe(pids[k]) + ".json"), true);
                     if (layer == null) continue;
                     if (layer["lookups"] is JArray lookups)
                         for (int i = 0; i < lookups.Count; i++)
@@ -174,21 +183,21 @@ public class TA_KojoIndex : TA_DocBuilderBase
                             if (!string.IsNullOrEmpty(entry)) keys.Add(entry);
                             if (!string.IsNullOrEmpty(key)) keys.Add(key);
                         }
-                    if (!(layer["slots"] is JObject slots)) continue;
-                    foreach (var sp in slots.Properties())
+                    if (!(layer["kojo"] is JArray kojo)) continue;
+                    for (int ki = 0; ki < kojo.Count; ki++)
                     {
-                        if (!(sp.Value is JObject s) || (string)s["kind"] != "kojo") continue;
-                        var tk = (string)s["targetKey"];
-                        if (string.IsNullOrEmpty(tk)) continue;
-                        var entry = (string)s["entry"];
+                        // [handle, targetKey, entry, inherited, roles, slot JSON] (Project)
+                        if (!(kojo[ki] is JArray ks) || ks.Count < 6) continue;
+                        var tk = (string)ks[1];
+                        var entry = (string)ks[2];
                         if (!string.IsNullOrEmpty(entry)) keys.Add(entry);
                         if (!(usage[tk] is JObject u))
                         {
-                            u = new JObject { ["slot"] = s, ["by"] = new JArray(), ["roles"] = new JArray() };
+                            u = new JObject { ["slot"] = new JRaw((string)ks[5]), ["by"] = new JArray(), ["roles"] = new JArray() };
                             usage[tk] = u;
                         }
-                        ((JArray)u["by"]).Add(new JArray(unit, pids[k], sp.Name, (bool?)s["inherited"] ?? false));
-                        if (s["roles"] is JArray roles)
+                        ((JArray)u["by"]).Add(new JArray(unit, pids[k], (string)ks[0], (bool?)ks[3] ?? false));
+                        if (ks[4] is JArray roles)
                         {
                             var have = (JArray)u["roles"];
                             for (int r = 0; r < roles.Count; r++)
@@ -201,6 +210,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
                     }
                 }
             }
+        if (PruneUsageCache() || usageRead > 0) SaveUsageCache();
         var sorted = new List<string>(keys);
         sorted.Sort(string.CompareOrdinal);
         looked = new JArray(sorted.ToArray());
@@ -223,11 +233,171 @@ public class TA_KojoIndex : TA_DocBuilderBase
         }
     }
 
-    static JObject Read(string path)
+    /// <summary>
+    /// What Usage reads of a snapshot file (shared: kojo cases + kojo position ops; layer: lookups + kojo slots), kept per
+    /// file write time + size, so only snapshots written since are read again. Static, and saved to Store/usage_cache.json
+    /// so a domain reload (script compile, entering play mode) doesn't throw it away. Cached tokens are only read (adding
+    /// one elsewhere clones it).
+    /// </summary>
+    class UsageFile
     {
-        if (!File.Exists(path)) return null;
-        try { return TA_Changes.ParseJson(File.ReadAllText(path)); }
-        catch (Exception) { return null; }
+        public long stamp, size;
+        public JObject data;
+        public bool used;
+    }
+
+    /// <summary>Bump when Project's shape changes: an older usage_cache.json is then ignored.</summary>
+    const int UsageCacheVersion = 2;
+    static string UsageCachePath { get { return Path.Combine(TA_Store.Root, "usage_cache.json"); } }
+    static bool usageCacheLoaded;
+
+    /// <summary>Keyed by the snapshot path relative to the store root ('/' separators).</summary>
+    static readonly Dictionary<string, UsageFile> usageCache = new Dictionary<string, UsageFile>(StringComparer.OrdinalIgnoreCase);
+    static readonly HashSet<string> sharedProps = new HashSet<string> { "cases", "ops" };
+    static readonly HashSet<string> layerProps = new HashSet<string> { "lookups", "slots" };
+
+    /// <summary>Snapshot files Usage reused / read in the last Write.</summary>
+    static int usageReused, usageRead;
+
+    static JObject Read(string path, bool layer)
+    {
+        var info = new FileInfo(path);
+        if (!info.Exists) return null;
+        long stamp = info.LastWriteTimeUtc.Ticks, size = info.Length;
+        var key = path.Substring(TA_Store.Root.Length).TrimStart('\\', '/').Replace('\\', '/');
+        if (usageCache.TryGetValue(key, out var c) && c.stamp == stamp && c.size == size) { c.used = true; usageReused++; return c.data; }
+        JObject data;
+        try { data = Project(TA_Store.ReadRootProperties(path, layer ? layerProps : sharedProps), layer); }
+        catch (Exception) { usageCache.Remove(key); return null; }
+        usageCache[key] = new UsageFile { stamp = stamp, size = size, data = data, used = true };
+        usageRead++;
+        return data;
+    }
+
+    /// <summary>
+    /// Only the parts Usage looks at, so the cache stays small. A layer's kojo slots become `kojo` rows [handle,
+    /// targetKey, entry, inherited, roles, slot JSON]: the slot is kept as one string (written back verbatim as the
+    /// usage `slot`), so the saved cache loads as a few large strings instead of thousands of small tokens.
+    /// </summary>
+    static JObject Project(JObject o, bool layer)
+    {
+        var p = new JObject();
+        if (layer)
+        {
+            if (o["lookups"] is JArray lookups)
+            {
+                var a = new JArray();
+                for (int i = 0; i < lookups.Count; i++)
+                    a.Add(new JObject { ["entry"] = lookups[i]?["entry"], ["key"] = lookups[i]?["key"] });
+                p["lookups"] = a;
+            }
+            if (o["slots"] is JObject slots)
+            {
+                var a = new JArray();
+                foreach (var sp in slots.Properties())
+                {
+                    if (!(sp.Value is JObject so) || (string)so["kind"] != "kojo") continue;
+                    var tk = (string)so["targetKey"];
+                    if (string.IsNullOrEmpty(tk)) continue;
+                    a.Add(new JArray(sp.Name, tk, so["entry"] ?? JValue.CreateNull(), so["inherited"] ?? JValue.CreateNull(),
+                        so["roles"] ?? JValue.CreateNull(), so.ToString(Formatting.None)));
+                }
+                p["kojo"] = a;
+            }
+            return p;
+        }
+        if (o["cases"] is JArray cases)
+        {
+            // kojo cases as [key, branchIn targets, row JSON]: the row is what the Kojo tab's case search shows and counts
+            // (kojoCaseRows), kept as one string like a kojo slot
+            var a = new JArray();
+            for (int i = 0; i < cases.Count; i++)
+            {
+                if (!(cases[i] is JObject c) || (string)c["layer"] != "kojo") continue;
+                var bi = new JArray();
+                if (c["branchIn"] is JObject bo) foreach (var b in bo.Properties()) if (b.Value.Type == JTokenType.String) bi.Add((string)b.Value);
+                var row = new JObject
+                {
+                    ["id"] = c["id"], ["phase"] = c["phase"], ["label"] = c["label"], ["text"] = c["text"], ["key"] = c["key"],
+                    ["needs"] = c["needs"], ["required"] = c["required"], ["cov"] = c["cov"], ["requiredFor"] = c["requiredFor"]
+                };
+                a.Add(new JArray(c["key"] ?? JValue.CreateNull(), bi, row.ToString(Formatting.None)));
+            }
+            p["cases"] = a;
+        }
+        if (o["ops"] is JArray ops)
+        {
+            var a = new JArray();
+            for (int i = 0; i < ops.Count; i++)
+            {
+                if (!(ops[i] is JObject op) || op["kp"] == null || op["kp"].Type == JTokenType.Null) continue;
+                var k = new JObject { ["kp"] = op["kp"] };
+                if (op["cov"] != null) k["cov"] = op["cov"];
+                if (op["key"] != null) k["key"] = op["key"];
+                a.Add(k);
+            }
+            p["ops"] = a;
+        }
+        return p;
+    }
+
+    /// <summary>Drops cache entries for snapshot files the last Usage didn't read (removed units / layers); true if any.</summary>
+    static bool PruneUsageCache()
+    {
+        var gone = new List<string>();
+        foreach (var kv in usageCache) { if (!kv.Value.used) gone.Add(kv.Key); kv.Value.used = false; }
+        for (int i = 0; i < gone.Count; i++) usageCache.Remove(gone[i]);
+        return gone.Count > 0;
+    }
+
+    /// <summary>Store/usage_cache.json: {version, files: {path: {t, n, d}}}; a missing, older or unreadable file = empty cache.</summary>
+    static void LoadUsageCache()
+    {
+        usageCacheLoaded = true;
+        if (!File.Exists(UsageCachePath)) return;
+        try
+        {
+            JObject o;
+            using (var sr = new StreamReader(UsageCachePath, Encoding.UTF8))
+            using (var reader = new JsonTextReader(sr) { DateParseHandling = DateParseHandling.None })
+                o = JObject.Load(reader);
+            if ((int?)o["version"] != UsageCacheVersion || !(o["files"] is JObject files)) return;
+            foreach (var p in files.Properties())
+            {
+                if (!(p.Value is JObject e) || !(e["d"] is JObject d)) continue;
+                usageCache[p.Name] = new UsageFile { stamp = (long?)e["t"] ?? 0, size = (long?)e["n"] ?? 0, data = d };
+            }
+        }
+        catch (Exception) { usageCache.Clear(); }
+    }
+
+    /// <summary>Streams the cache to disk (the cached tokens keep their parents; no clone into a new tree).</summary>
+    static void SaveUsageCache()
+    {
+        Directory.CreateDirectory(TA_Store.Root);
+        using (var sw = new StreamWriter(UsageCachePath, false, new UTF8Encoding(false)))
+        using (var w = new JsonTextWriter(sw) { Formatting = Formatting.None })
+        {
+            w.WriteStartObject();
+            w.WritePropertyName("version");
+            w.WriteValue(UsageCacheVersion);
+            w.WritePropertyName("files");
+            w.WriteStartObject();
+            foreach (var kv in usageCache)
+            {
+                w.WritePropertyName(kv.Key);
+                w.WriteStartObject();
+                w.WritePropertyName("t");
+                w.WriteValue(kv.Value.stamp);
+                w.WritePropertyName("n");
+                w.WriteValue(kv.Value.size);
+                w.WritePropertyName("d");
+                kv.Value.data.WriteTo(w);
+                w.WriteEndObject();
+            }
+            w.WriteEndObject();
+            w.WriteEndObject();
+        }
     }
 
     /// <summary>A plain key through the personality's fallback chain (Character_Personality.GetKOJOMessage, selfEventCall).</summary>
@@ -372,7 +542,8 @@ public class TA_KojoIndex : TA_DocBuilderBase
         for (int i = 0; mods != null && i < mods.Count; i++)
         {
             var mod = mods[i];
-            if (mod == null) continue;
+            // an event kojo fetch rule (and its nested mods) never applies to a command
+            if (mod == null || mod.Requirement_KojoFetch != null) continue;
             bool pushed = mod.Requirement_ActionPackage != null;
             if (pushed) path.Add(mod.Requirement_ActionPackage);
             var key = mod.Result_EvaluationPackage?.overrideKojoEventID;
@@ -429,6 +600,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
         if (ck.participants == null) ck.participants = label;
         else if (!(", " + ck.participants + ",").Contains(", " + label + ",")) ck.participants += ", " + label;
         if (com.HasAutoDC) ck.d20 = true;
+        if (com.comTags.Contains("sex") || com.comTags.Contains("allowedDuringSex")) ck.orderable = true;
         if (req == null) return;
         bool du = CanBeUnaware(req.req_Doers, "doer");
         if (du) ck.doerUnaware = true;
@@ -471,7 +643,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
             if (!bases.TryGetValue(key.Substring(0, key.Length - s.Length), out var b)) continue;
             return new TA_KojoTemplate.CommandKey { baseKey = b.baseKey, suffix = s, pair = b.pair, solo = b.solo, d20 = b.d20,
                 mutual = b.mutual, allDoers = b.allDoers, participants = b.participants,
-                doerUnaware = b.doerUnaware, receiverUnaware = b.receiverUnaware };
+                doerUnaware = b.doerUnaware, receiverUnaware = b.receiverUnaware, orderable = b.orderable };
         }
         return null;
     }

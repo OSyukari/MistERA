@@ -1030,6 +1030,12 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
   
     protected virtual bool ValidateCondition(List<string> _tooltip, List<Character_Trainable> doerRefs, List<Character_Trainable> receiverRefs, COM com, out bool hardlock, COM_Variant variant = null, int actorCountMult = 1, I_IsJobGiver jobFaction = null, ActionPackage p = null)
     {
+        if (com != null && com.comTags.Contains("sexOnly") && p?.job is not Job_Sex_Group
+            && scr_System_CampaignManager.current?.displaySex != true)
+        {
+            hardlock = false;
+            return false;
+        }
         bool value1 = requirements.requirement.Validate(ref _tooltip, doerRefs, receiverRefs, out hardlock, null, actorCountMult, jobFaction, p);
         bool value2 = variant == null ? true : variant.requirements.requirement.Validate(ref _tooltip, doerRefs, receiverRefs, out hardlock, com.requirements.requirement, actorCountMult, jobFaction, p);
         // if (!doerRefIDs.Contains(0)) Debug.Log("ValidateCondition com["+com.displayName+"] value["+value1+"] variant["+(variant == null? "-":variant.displayName)+"] value["+value2+"] doers["+String.Join(",",doerRefIDs)+ "] receivers[" + String.Join(",", receiverRefIDs) + "] ");
@@ -1039,9 +1045,25 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
         }
         return value1 && value2;
     }
+    /// <summary>
+    /// Sex auto-undress (AutoUndressUtility.BuildPlan): re-runs this command's and p's variant's requirement checks so the
+    /// coverage gate (CharaReqUtility -> AutoUndressUtility.TryClearCoverage) collects its pieces into
+    /// p.AutoUndressCollector. The validation result itself is not used.
+    /// </summary>
+    internal void CollectAutoUndress(List<Character_Trainable> doers, List<Character_Trainable> receivers, ActionPackage p)
+    {
+        var scratch = new List<string>();
+        ValidateCondition(scratch, doers, receivers, this, out _, VariantAt(p.COMVariantID), 1, p.job?.FactionOwner, p);
+    }
+
     protected virtual bool ValidateCondition(List<string> _tooltip, Character_Trainable doerRefs, COM com, out bool hardlock, COM_Variant variant = null, I_IsJobGiver jobFaction = null, ActionPackage p = null)
     {
         hardlock = false;
+        if (com != null && com.comTags.Contains("sexOnly") && p?.job is not Job_Sex_Group
+            && scr_System_CampaignManager.current?.displaySex != true)
+        {
+            return false;
+        }
         bool value1 = requirements.requirement.Validate(ref _tooltip, doerRefs, out hardlock, null, jobFaction, p);
         bool value2 = variant == null ? true : variant.requirements.requirement.Validate(ref _tooltip, doerRefs, out hardlock, com.requirements.requirement, jobFaction, p);
         // if (!doerRefIDs.Contains(0)) Debug.Log("ValidateCondition com["+com.displayName+"] value["+value1+"] variant["+(variant == null? "-":variant.displayName)+"] value["+value2+"] doers["+String.Join(",",doerRefIDs)+ "] receivers[" + String.Join(",", receiverRefIDs) + "] ");
@@ -1106,7 +1128,7 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
         int index = -1;
         var jobFaction = sourceJob?.FactionOwner;
         //if (receiverRefIDs == null || receiverRefIDs.Count < 1) receiverRefIDs = doerRefIDs;
-        if (!requirements.requireExisting.ValidateCondition(null, doerRefIDs, this))
+        if ((p == null || !p.IgnoreRequireExisting) && !requirements.requireExisting.ValidateCondition(null, doerRefIDs, this))
         {
             return -1;
         }
@@ -1138,7 +1160,7 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
         foreach (COM_Variant var in variants)
         {
             //s.Clear();
-            if (!requirements.requireExisting.ValidateCondition(null, doerRefIDs, this, var)) continue;
+            if ((p == null || !p.IgnoreRequireExisting) && !requirements.requireExisting.ValidateCondition(null, doerRefIDs, this, var)) continue;
             if (!ValidateCondition(null, doerRefIDs, this, out hardlock, var, jobFaction, p)) continue;
             if (excludeRequireExisting && var.requirements.requireExisting.isValid
                 && !requirements.requireExisting.AlternativeHolds(doerRefIDs, this, var)) continue;
@@ -1247,7 +1269,7 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
             return -1;
         }
         var jobFaction = sourceJob?.FactionOwner;
-        if (!requirements.requireExisting.ValidateCondition(tooltip, doerRefIDs, receiverRefIDs, this))
+        if ((p == null || !p.IgnoreRequireExisting) && !requirements.requireExisting.ValidateCondition(tooltip, doerRefIDs, receiverRefIDs, this))
         {
             return -2;
         }
@@ -1345,7 +1367,7 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
                 s2.Add($"{DisplayName(i)}: {tooltips2Inv}");
                 continue;
             }
-            if (!requirements.requireExisting.ValidateCondition(s, doerRefIDs, receiverRefIDs, this, var))
+            if ((p == null || !p.IgnoreRequireExisting) && !requirements.requireExisting.ValidateCondition(s, doerRefIDs, receiverRefIDs, this, var))
             {
                 s2.Add($"{DisplayName(i)}: {String.Join("|", s)}");
                 continue;
@@ -1515,6 +1537,12 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
         public string description_receiver_n_1 = "";
         public string description_receiver_n_n = "";
         public string displayName = "";
+        /// <summary>
+        /// Optional label of the join button when the player would join this variant as a receiver, replacing
+        /// "与$target$" + displayName; $target$ = the first doer. E.g. an assisted Change Outfit (doer = the one changing)
+        /// reads 帮$target$更换服装 to the joining helper.
+        /// </summary>
+        public string joinDisplayName = "";
 
         public bool joinsExistingSexScene = false;
 
@@ -1897,6 +1925,10 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
             case "ActionPackage_Sex":
                 returnValue = new ActionPackage_Sex(job, this, doers, receivers, masterRef);
                 break;
+            case "ActionPackage_ItemSex":
+                returnValue = new ActionPackage_ItemSex(job, this, doers, receivers, masterRef);
+                if (this is COM_EquippedToy eqFolder) eqFolder.BindFolderPackage(returnValue, doers, receivers);
+                break;
             case "ActionPackage_ProductionOrder":
                 Job_Furniture jFurn = job as Job_Furniture;
                 if (jFurn == null) break;
@@ -1952,6 +1984,8 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
 
     public List<ActionPackage> MakePackages(Job job, List<int> doers, List<int> receivers, int masterRef)
     {
+        if (this is COM_EquippedToy eqToy && !eqToy.isEquippedFolder)
+            return eqToy.MakeEquippedPackages(job, doers, receivers, masterRef);
         List<ActionPackage> returnValues = new List<ActionPackage>();
         if (this.GenerateAP != null && this.GenerateAP.itemTag != null && this.GenerateAP.targetAPClass != null)
         {
@@ -2017,6 +2051,10 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
                     break;
                 case "ActionPackage_Sex":
                     returnValue = new ActionPackage_Sex(job, this, doers, receivers, masterRef);
+                    if (returnValue != null) returnValues.Add(returnValue);
+                    break;
+                case "ActionPackage_ItemSex":
+                    returnValue = new ActionPackage_ItemSex(job, this, doers, receivers, masterRef);
                     if (returnValue != null) returnValues.Add(returnValue);
                     break;
                 case "ActionPackage_ProductionOrder":

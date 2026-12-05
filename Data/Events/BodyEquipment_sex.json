@@ -25,8 +25,19 @@
                             {
                                 "option": "equipment commit",
                                 "Results": [
-                                    { "Type": "ExecuteCallback", "arguments": ["equipmentCommit"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "outcome"] }
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "outcome"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
@@ -38,13 +49,114 @@
                             {
                                 "option": "fitting failed",
                                 "Results": [
-                                    { "Type": "ExistCallbackID", "arguments": ["equipmentFailed"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "failed"] }
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentFailed"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failed"
+                                        ]
+                                    }
                                 ]
                             },
                             {
-                                "option": "fitted or stale",
-                                "Results": [{ "Type": "EventEnd" }]
+                                "option": "fitted",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentCommitted"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "onCommitted"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "stale",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "onCommitted",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "$deviceInsertCOM_self$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "equipmentInitiator",
+                                            "self",
+                                            "$deviceInsertCOM_onTarget$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "non-insertion device",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -55,11 +167,30 @@
                             {
                                 "option": "failure cooldown",
                                 "Results": [
-                                    { "Type": "AddCooldown", "arguments": ["Equipment_FitPiercing", "self", ""] },
-                                    { "Type": "EventEnd" }
+                                    {
+                                        "Type": "AddCooldown",
+                                        "arguments": [
+                                            "Equipment_FitPiercing",
+                                            "self",
+                                            ""
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failedLine"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "failedLine",
+                        "line": "Equipment_FitFailed_line",
+                        "isLast": true
                     }
                 ]
             },
@@ -86,13 +217,35 @@
                             {
                                 "option": "player initiator",
                                 "target_chara_conditions": {
-                                    "equipmentInitiator": [{ "parameters": ["isPlayer"] }]
+                                    "equipmentInitiator": [
+                                        {
+                                            "parameters": [
+                                                "isPlayer"
+                                            ]
+                                        }
+                                    ]
                                 },
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "playerChoice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "playerChoice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "wearer decides",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "confirmWearer"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "confirmWearer"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -104,13 +257,32 @@
                             {
                                 "option": "owned item",
                                 "Results": [
-                                    { "Type": "ExistCallbackID", "arguments": ["equipmentDiscard"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "confirmPlayerOwned"] }
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentDiscard"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "confirmPlayerOwned"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "outfit piece",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "confirmPlayer"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "confirmPlayer"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -123,15 +295,39 @@
                             {
                                 "option": "Equipment_PiercingKeep",
                                 "isDefaultCancel": true,
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepPiercing"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "keepPiercing"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_PiercingRemove",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removePiercing"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removePiercing"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_PiercingDiscard",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "discardPiercing"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "discardPiercing"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -144,11 +340,27 @@
                             {
                                 "option": "Equipment_PiercingKeep",
                                 "isDefaultCancel": true,
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepPiercing"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "keepPiercing"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_PiercingRemove",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removePiercing"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removePiercing"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -161,12 +373,28 @@
                             {
                                 "option": "Equipment_PiercingRemove",
                                 "isDefaultAccept": true,
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removePiercing"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removePiercing"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_PiercingKeep",
                                 "isDefaultCancel": true,
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepPiercing"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "keepPiercing"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -177,8 +405,19 @@
                             {
                                 "option": "equipment commit",
                                 "Results": [
-                                    { "Type": "ExecuteCallback", "arguments": ["equipmentCommit"] },
-                                    { "Type": "EventEnd" }
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removedLine"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
@@ -190,8 +429,19 @@
                             {
                                 "option": "equipment discard",
                                 "Results": [
-                                    { "Type": "ExecuteCallback", "arguments": ["equipmentDiscard"] },
-                                    { "Type": "EventEnd" }
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentDiscard"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "discardedLine"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
@@ -203,11 +453,43 @@
                             {
                                 "option": "cool down removal",
                                 "Results": [
-                                    { "Type": "AddCooldown", "arguments": ["Equipment_RemovePiercing", "self", "", "60"] },
-                                    { "Type": "EventEnd" }
+                                    {
+                                        "Type": "AddCooldown",
+                                        "arguments": [
+                                            "Equipment_RemovePiercing",
+                                            "self",
+                                            "",
+                                            "60"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "keptLine"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "removedLine",
+                        "line": "Equipment_PiercingRemove_done",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "discardedLine",
+                        "line": "Equipment_PiercingDiscard_done",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "keptLine",
+                        "line": "Equipment_PiercingKeep_done",
+                        "isLast": true
                     }
                 ]
             },
@@ -234,8 +516,19 @@
                             {
                                 "option": "equipment commit",
                                 "Results": [
-                                    { "Type": "ExecuteCallback", "arguments": ["equipmentCommit"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "outcome"] }
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "outcome"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
@@ -247,13 +540,114 @@
                             {
                                 "option": "fitting failed",
                                 "Results": [
-                                    { "Type": "ExistCallbackID", "arguments": ["equipmentFailed"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "failed"] }
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentFailed"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failed"
+                                        ]
+                                    }
                                 ]
                             },
                             {
-                                "option": "fitted or stale",
-                                "Results": [{ "Type": "EventEnd" }]
+                                "option": "fitted",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentCommitted"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "onCommitted"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "stale",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "onCommitted",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "$deviceInsertCOM_self$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "equipmentInitiator",
+                                            "self",
+                                            "$deviceInsertCOM_onTarget$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "non-insertion device",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -264,11 +658,30 @@
                             {
                                 "option": "failure cooldown",
                                 "Results": [
-                                    { "Type": "AddCooldown", "arguments": ["Equipment_FitPasty", "self", ""] },
-                                    { "Type": "EventEnd" }
+                                    {
+                                        "Type": "AddCooldown",
+                                        "arguments": [
+                                            "Equipment_FitPasty",
+                                            "self",
+                                            ""
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failedLine"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "failedLine",
+                        "line": "Equipment_FitFailed_line",
+                        "isLast": true
                     }
                 ]
             },
@@ -331,7 +744,11 @@
                         "loadOptionsKey": "equipmentOptions",
                         "loadOptionsResults": [
                             {
-                                "Type": "EventEnd"
+                                "Type": "JumpToLabel",
+                                "arguments": [
+                                    "",
+                                    "done"
+                                ]
                             }
                         ],
                         "options": [
@@ -340,11 +757,27 @@
                                 "isDefaultCancel": true,
                                 "Results": [
                                     {
-                                        "Type": "EventEnd"
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "cancel"
+                                        ]
                                     }
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "done",
+                        "line": "Equipment_Outcome_line",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "cancel",
+                        "line": "Equipment_BodyTarget_cancel",
+                        "isLast": true
                     }
                 ]
             },
@@ -369,7 +802,11 @@
                         "loadOptionsKey": "equipmentOptions",
                         "loadOptionsResults": [
                             {
-                                "Type": "EventEnd"
+                                "Type": "JumpToLabel",
+                                "arguments": [
+                                    "",
+                                    "done"
+                                ]
                             }
                         ],
                         "options": [
@@ -378,11 +815,27 @@
                                 "isDefaultCancel": true,
                                 "Results": [
                                     {
-                                        "Type": "EventEnd"
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "cancel"
+                                        ]
                                     }
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "done",
+                        "line": "Equipment_Outcome_line",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "cancel",
+                        "line": "Equipment_PiercingShape_cancel",
+                        "isLast": true
                     }
                 ]
             },
@@ -407,7 +860,11 @@
                         "loadOptionsKey": "equipmentOptions",
                         "loadOptionsResults": [
                             {
-                                "Type": "EventEnd"
+                                "Type": "JumpToLabel",
+                                "arguments": [
+                                    "",
+                                    "done"
+                                ]
                             }
                         ],
                         "options": [
@@ -416,11 +873,27 @@
                                 "isDefaultCancel": true,
                                 "Results": [
                                     {
-                                        "Type": "EventEnd"
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "cancel"
+                                        ]
                                     }
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "done",
+                        "line": "Equipment_Outcome_line",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "cancel",
+                        "line": "Equipment_TattooDesign_cancel",
+                        "isLast": true
                     }
                 ]
             },
@@ -447,8 +920,19 @@
                             {
                                 "option": "equipment commit",
                                 "Results": [
-                                    { "Type": "ExecuteCallback", "arguments": ["equipmentCommit"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "outcome"] }
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "outcome"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
@@ -460,13 +944,114 @@
                             {
                                 "option": "fitting failed",
                                 "Results": [
-                                    { "Type": "ExistCallbackID", "arguments": ["equipmentFailed"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "failed"] }
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentFailed"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failed"
+                                        ]
+                                    }
                                 ]
                             },
                             {
-                                "option": "fitted or stale",
-                                "Results": [{ "Type": "EventEnd" }]
+                                "option": "fitted",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentCommitted"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "onCommitted"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "stale",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "onCommitted",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "$deviceInsertCOM_self$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "equipmentInitiator",
+                                            "self",
+                                            "$deviceInsertCOM_onTarget$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "non-insertion device",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -477,11 +1062,1071 @@
                             {
                                 "option": "failure cooldown",
                                 "Results": [
-                                    { "Type": "AddCooldown", "arguments": ["Equipment_FitDevice", "self", ""] },
-                                    { "Type": "EventEnd" }
+                                    {
+                                        "Type": "AddCooldown",
+                                        "arguments": [
+                                            "Equipment_FitDevice",
+                                            "self",
+                                            ""
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failedLine"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "failedLine",
+                        "line": "Equipment_FitFailed_line",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_FitDildo",
+                "_comment": "Equipment_FitDevice for dildos / vibrating dildos. prep (outfit fitting only, AppendStrings equipmentPrep - EquipmentEventUtility.SetPrepStrings): lick 3 times when the target organ or toy needs lube (equipmentNeedsLube, measured once), then blowjob once as flavour. Docs/Wardrobe/Plan_OutfitSexToys.md",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 60,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "prep: lick",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "equipmentPrep"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "equipmentNeedsLube"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "com_toy_lick_$equipmentItemID$",
+                                            "3",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "prepBlowjob"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "no lick",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "prepBlowjob"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "prepBlowjob",
+                        "options": [
+                            {
+                                "option": "prep: blowjob",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "equipmentPrep"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "com_toy_blowjob_$equipmentItemID$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "commit"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "no blowjob",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "commit"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "commit",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "outcome"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outcome",
+                        "options": [
+                            {
+                                "option": "fitting failed",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentFailed"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failed"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fitted",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentCommitted"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "onCommitted"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "stale",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "onCommitted",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "$deviceInsertCOM_self$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "equipmentInitiator",
+                                            "self",
+                                            "$deviceInsertCOM_onTarget$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "non-insertion device",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "failed",
+                        "options": [
+                            {
+                                "option": "failure cooldown",
+                                "Results": [
+                                    {
+                                        "Type": "AddCooldown",
+                                        "arguments": [
+                                            "Equipment_FitDildo",
+                                            "self",
+                                            ""
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failedLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "failedLine",
+                        "line": "Equipment_FitFailed_line",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_FitPlug",
+                "_comment": "Equipment_FitDevice for anal plugs / tails. prep (outfit fitting only, AppendStrings equipmentPrep): lick 2 times when the target organ or toy needs lube (equipmentNeedsLube, measured once). Docs/Wardrobe/Plan_OutfitSexToys.md",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 60,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "prep: lick",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "equipmentPrep"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "equipmentNeedsLube"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "com_toy_lick_$equipmentItemID$",
+                                            "2",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "commit"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "no prep",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "commit"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "commit",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "outcome"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outcome",
+                        "options": [
+                            {
+                                "option": "fitting failed",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentFailed"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failed"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fitted",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentCommitted"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "onCommitted"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "stale",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "onCommitted",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "$deviceInsertCOM_self$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "equipmentInitiator",
+                                            "self",
+                                            "$deviceInsertCOM_onTarget$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "non-insertion device",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "failed",
+                        "options": [
+                            {
+                                "option": "failure cooldown",
+                                "Results": [
+                                    {
+                                        "Type": "AddCooldown",
+                                        "arguments": [
+                                            "Equipment_FitPlug",
+                                            "self",
+                                            ""
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failedLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "failedLine",
+                        "line": "Equipment_FitFailed_line",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_FitEgg",
+                "_comment": "Equipment_FitDevice for eggs. prep (outfit fitting only, AppendStrings equipmentPrep): lick once when the target organ or toy needs lube (equipmentNeedsLube, measured once). Docs/Wardrobe/Plan_OutfitSexToys.md",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 60,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "prep: lick",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "equipmentPrep"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "equipmentNeedsLube"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "com_toy_lick_$equipmentItemID$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "commit"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "no prep",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "commit"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "commit",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "outcome"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outcome",
+                        "options": [
+                            {
+                                "option": "fitting failed",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentFailed"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failed"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fitted",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentCommitted"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "onCommitted"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "stale",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "onCommitted",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "$deviceInsertCOM_self$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "equipmentInitiator",
+                                            "self",
+                                            "$deviceInsertCOM_onTarget$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "non-insertion device",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "failed",
+                        "options": [
+                            {
+                                "option": "failure cooldown",
+                                "Results": [
+                                    {
+                                        "Type": "AddCooldown",
+                                        "arguments": [
+                                            "Equipment_FitEgg",
+                                            "self",
+                                            ""
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failedLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "failedLine",
+                        "line": "Equipment_FitFailed_line",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_FitStrapon",
+                "_comment": "Equipment_FitDevice for strap-ons. prep (outfit fitting only, AppendStrings equipmentPrep): lick 2 times when the target organ or toy needs lube (equipmentNeedsLube, measured once). Docs/Wardrobe/Plan_OutfitSexToys.md",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 60,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "prep: lick",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "equipmentPrep"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "equipmentNeedsLube"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "com_toy_lick_$equipmentItemID$",
+                                            "2",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "commit"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "no prep",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "commit"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "commit",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "outcome"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outcome",
+                        "options": [
+                            {
+                                "option": "fitting failed",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentFailed"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failed"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fitted",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentCommitted"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "onCommitted"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "stale",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "onCommitted",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "$deviceInsertCOM_self$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "equipmentInitiator",
+                                            "self",
+                                            "$deviceInsertCOM_onTarget$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "non-insertion device",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "failed",
+                        "options": [
+                            {
+                                "option": "failure cooldown",
+                                "Results": [
+                                    {
+                                        "Type": "AddCooldown",
+                                        "arguments": [
+                                            "Equipment_FitStrapon",
+                                            "self",
+                                            ""
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failedLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "failedLine",
+                        "line": "Equipment_FitFailed_line",
+                        "isLast": true
                     }
                 ]
             },
@@ -508,13 +2153,35 @@
                             {
                                 "option": "player initiator",
                                 "target_chara_conditions": {
-                                    "equipmentInitiator": [{ "parameters": ["isPlayer"] }]
+                                    "equipmentInitiator": [
+                                        {
+                                            "parameters": [
+                                                "isPlayer"
+                                            ]
+                                        }
+                                    ]
                                 },
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "playerChoice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "playerChoice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "wearer decides",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "confirmWearer"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "confirmWearer"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -525,13 +2192,32 @@
                             {
                                 "option": "owned item with location faction",
                                 "Results": [
-                                    { "Type": "ExistCallbackID", "arguments": ["equipmentTransferToLocation"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "playerOwnedBranch"] }
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentTransferToLocation"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "playerOwnedBranch"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "outfit piece or no location faction",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "playerUnownedBranch"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "playerUnownedBranch"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -542,13 +2228,32 @@
                             {
                                 "option": "has config",
                                 "Results": [
-                                    { "Type": "ExistCallbackID", "arguments": ["equipmentConfig"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "confirmPlayerOwnedConfig"] }
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentConfig"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "confirmPlayerOwnedConfig"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "no config",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "confirmPlayerOwned"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "confirmPlayerOwned"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -559,13 +2264,32 @@
                             {
                                 "option": "has config",
                                 "Results": [
-                                    { "Type": "ExistCallbackID", "arguments": ["equipmentConfig"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "confirmPlayerConfig"] }
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentConfig"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "confirmPlayerConfig"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "no config",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "confirmPlayer"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "confirmPlayer"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -578,19 +2302,51 @@
                             {
                                 "option": "Equipment_DeviceKeep",
                                 "isDefaultCancel": true,
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "keepDevice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_DeviceRemove",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removeDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removeDevice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_DeviceStore",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "storeDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "storeDevice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_DeviceConfig",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "configDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "configDevice"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -603,15 +2359,39 @@
                             {
                                 "option": "Equipment_DeviceKeep",
                                 "isDefaultCancel": true,
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "keepDevice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_DeviceRemove",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removeDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removeDevice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_DeviceStore",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "storeDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "storeDevice"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -624,15 +2404,39 @@
                             {
                                 "option": "Equipment_DeviceKeep",
                                 "isDefaultCancel": true,
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "keepDevice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_DeviceRemove",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removeDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removeDevice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_DeviceConfig",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "configDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "configDevice"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -645,11 +2449,27 @@
                             {
                                 "option": "Equipment_DeviceKeep",
                                 "isDefaultCancel": true,
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "keepDevice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_DeviceRemove",
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removeDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removeDevice"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -662,12 +2482,28 @@
                             {
                                 "option": "Equipment_DeviceRemove",
                                 "isDefaultAccept": true,
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "removeDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removeDevice"
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "option": "Equipment_DeviceKeep",
                                 "isDefaultCancel": true,
-                                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "keepDevice"] }]
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "keepDevice"
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -678,8 +2514,19 @@
                             {
                                 "option": "equipment commit",
                                 "Results": [
-                                    { "Type": "ExecuteCallback", "arguments": ["equipmentCommit"] },
-                                    { "Type": "EventEnd" }
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removedLine"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
@@ -691,8 +2538,19 @@
                             {
                                 "option": "equipment transfer to location",
                                 "Results": [
-                                    { "Type": "ExecuteCallback", "arguments": ["equipmentTransferToLocation"] },
-                                    { "Type": "EventEnd" }
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentTransferToLocation"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "storedLine"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
@@ -704,8 +2562,15 @@
                             {
                                 "option": "open device config",
                                 "Results": [
-                                    { "Type": "ExecuteCallback", "arguments": ["equipmentConfig"] },
-                                    { "Type": "EventEnd" }
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentConfig"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "EventEnd"
+                                    }
                                 ]
                             }
                         ]
@@ -717,11 +2582,34 @@
                             {
                                 "option": "cool down removal",
                                 "Results": [
-                                    { "Type": "AddCooldown", "arguments": ["Equipment_RemoveDevice", "self", "", "60"] },
-                                    { "Type": "EventEnd" }
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "keptLine"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "removedLine",
+                        "line": "Equipment_DeviceRemove_done",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "storedLine",
+                        "line": "Equipment_DeviceStore_done",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "keptLine",
+                        "line": "Equipment_DeviceKeep_done",
+                        "isLast": true
                     }
                 ]
             },
@@ -746,7 +2634,11 @@
                         "loadOptionsKey": "equipmentOptions",
                         "loadOptionsResults": [
                             {
-                                "Type": "EventEnd"
+                                "Type": "JumpToLabel",
+                                "arguments": [
+                                    "",
+                                    "done"
+                                ]
                             }
                         ],
                         "options": [
@@ -755,11 +2647,27 @@
                                 "isDefaultCancel": true,
                                 "Results": [
                                     {
-                                        "Type": "EventEnd"
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "cancel"
+                                        ]
                                     }
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "done",
+                        "line": "Equipment_Outcome_line",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "cancel",
+                        "line": "Equipment_SelectEquipSlot_cancel",
+                        "isLast": true
                     }
                 ]
             },
@@ -784,7 +2692,11 @@
                         "loadOptionsKey": "equipmentOptions",
                         "loadOptionsResults": [
                             {
-                                "Type": "EventEnd"
+                                "Type": "JumpToLabel",
+                                "arguments": [
+                                    "",
+                                    "done"
+                                ]
                             }
                         ],
                         "options": [
@@ -793,11 +2705,27 @@
                                 "isDefaultCancel": true,
                                 "Results": [
                                     {
-                                        "Type": "EventEnd"
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "cancel"
+                                        ]
                                     }
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "done",
+                        "line": "Equipment_Outcome_line",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "cancel",
+                        "line": "Equipment_ConfigDevice_cancel",
+                        "isLast": true
                     }
                 ]
             },
@@ -823,9 +2751,1363 @@
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "line": "Equipment_VibrationPulse_desc",
                         "Results": [
-                            { "Type": "ExecuteAPOnSingleChara", "arguments": ["self", "none", "$deviceVibrateCOM$", "1", "true", "true", "skip", "full"] },
-                            { "Type": "EventEnd" }
+                            {
+                                "Type": "ExecuteAPOnSingleChara",
+                                "arguments": [
+                                    "self",
+                                    "none",
+                                    "$deviceVibrateCOM$",
+                                    "1",
+                                    "true",
+                                    "true",
+                                    "skip",
+                                    "full"
+                                ]
+                            },
+                            {
+                                "Type": "EventEnd"
+                            }
                         ]
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_FitBottle",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 60,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "outcome"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outcome",
+                        "options": [
+                            {
+                                "option": "fitting failed",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentFailed"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failed"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fitted",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentCommitted"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "onCommitted"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "stale",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "onCommitted",
+                        "options": [
+                            {
+                                "option": "solo bottle insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "$deviceInsertCOM_self$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "liquidForcedLine"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair bottle insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "equipmentInitiator",
+                                            "self",
+                                            "$deviceInsertCOM_onTarget$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "liquidForcedLine"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "liquidForcedLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "liquidForcedLine",
+                        "line": "Equipment_BottleLiquidForced_line",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "failed",
+                        "options": [
+                            {
+                                "option": "failure cooldown",
+                                "Results": [
+                                    {
+                                        "Type": "AddCooldown",
+                                        "arguments": [
+                                            "Equipment_FitBottle",
+                                            "self",
+                                            ""
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failedLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "failedLine",
+                        "line": "Equipment_FitFailed_line",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_RemoveBottle",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 0,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removedLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "removedLine",
+                        "line": "Equipment_BottleRemove_done",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_EnemaLiquid",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": true,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "question": "Equipment_EnemaLiquid",
+                        "npcDecides": false,
+                        "loadOptionsKey": "equipmentOptions",
+                        "loadOptionsResults": [
+                            {
+                                "Type": "JumpToLabel",
+                                "arguments": [
+                                    "",
+                                    "done"
+                                ]
+                            }
+                        ],
+                        "options": [
+                            {
+                                "option": "Equipment_Cancel",
+                                "isDefaultCancel": true,
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "cancel"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "done",
+                        "line": "Equipment_Outcome_line",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "cancel",
+                        "line": "Equipment_EnemaLiquid_cancel",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_AdministerEnema",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 0,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "solo enema insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "$deviceInsertCOM_self$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "injectLine"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair enema insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "equipmentInitiator",
+                                            "self",
+                                            "$deviceInsertCOM_onTarget$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "injectLine"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "injectLine",
+                        "line": "Equipment_EnemaInject_line",
+                        "Results": [
+                            {
+                                "Type": "ExecuteCallback",
+                                "arguments": [
+                                    "enemaInject"
+                                ]
+                            },
+                            {
+                                "Type": "JumpToLabel",
+                                "arguments": [
+                                    "",
+                                    "withdrawLine"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "withdrawLine",
+                        "line": "Equipment_EnemaWithdraw_line",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_FitBeads",
+                "_comment": "prep (outfit fitting only, AppendStrings equipmentPrep - EquipmentEventUtility.SetPrepStrings): blowjob on the beads once, as flavour. Docs/Wardrobe/Plan_OutfitSexToys.md",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 60,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "prep: blowjob",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "equipmentPrep"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "com_toy_blowjob_$equipmentItemID$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "commit"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "no prep",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "commit"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "commit",
+                        "options": [
+                            {
+                                "option": "equipment commit",
+                                "Results": [
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "outcome"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outcome",
+                        "options": [
+                            {
+                                "option": "fitting failed",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentFailed"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failed"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fitted",
+                                "Results": [
+                                    {
+                                        "Type": "ExistCallbackID",
+                                        "arguments": [
+                                            "equipmentCommitted"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "SetSelfKojoVariable",
+                                        "arguments": [
+                                            "self",
+                                            "false",
+                                            "anal_beads_depth",
+                                            "1"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "runInsertAP"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "stale",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "runInsertAP",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "self",
+                                            "none",
+                                            "$deviceInsertCOM_self$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "end"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExecuteAPOnSingleChara",
+                                        "arguments": [
+                                            "equipmentInitiator",
+                                            "self",
+                                            "$deviceInsertCOM_onTarget$",
+                                            "1",
+                                            "true",
+                                            "true",
+                                            "skip",
+                                            "full"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "end"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "end"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "end",
+                        "options": [
+                            {
+                                "option": "end",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "failed",
+                        "options": [
+                            {
+                                "option": "failure cooldown",
+                                "Results": [
+                                    {
+                                        "Type": "AddCooldown",
+                                        "arguments": [
+                                            "Equipment_FitBeads",
+                                            "self",
+                                            ""
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "failedLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "failedLine",
+                        "line": "Equipment_FitFailed_line",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_RemoveBeads",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 0,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "remove beads",
+                                "Results": [
+                                    {
+                                        "Type": "ExecuteCallback",
+                                        "arguments": [
+                                            "equipmentCommit"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "RemoveSelfKojoVariable",
+                                        "arguments": [
+                                            "self",
+                                            "false",
+                                            "anal_beads_depth"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "removedLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "removedLine",
+                        "line": "Equipment_DeviceRemove_done",
+                        "isLast": true
+                    }
+                ]
+            },
+            {
+                "ID": "Equipment_UseAnalBeads",
+                "SelfValidator": {
+                    "chara_conditions": [
+                        {
+                            "parameters": [
+                                "exists"
+                            ]
+                        }
+                    ]
+                },
+                "allowDuplicate": true,
+                "cooldownRestrictSelf": false,
+                "cooldownRestrictTarget": false,
+                "manualCooldown": true,
+                "cooldownTime": 0,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "player initiator",
+                                "target_chara_conditions": {
+                                    "equipmentInitiator": [
+                                        {
+                                            "parameters": [
+                                                "isPlayer"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "playerChoice"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "npc auto",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "autoBranch"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "playerChoice",
+                        "question": "Equipment_UseAnalBeads_question",
+                        "npcDecides": false,
+                        "options": [
+                            {
+                                "option": "Equipment_AnalBeads_opt_auto",
+                                "isDefaultCancel": true,
+                                "isDefaultAccept": true,
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "autoBranch"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "Equipment_AnalBeads_opt_push",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "tryPush"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "Equipment_AnalBeads_opt_pull",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "pullStart"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "autoBranch",
+                        "options": [
+                            {
+                                "option": "auto push",
+                                "self_chara_conditions": [
+                                    {
+                                        "requireKojoVariable": {
+                                            "isDailyVariable": false,
+                                            "variableID": "anal_beads_depth",
+                                            "operand": "lt",
+                                            "value": 5
+                                        },
+                                        "relationshipTargetKey": "self"
+                                    }
+                                ],
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "pushedLine"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "auto pull",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "pullStart"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "tryPush",
+                        "options": [
+                            {
+                                "option": "can push deeper",
+                                "self_chara_conditions": [
+                                    {
+                                        "requireKojoVariable": {
+                                            "isDailyVariable": false,
+                                            "variableID": "anal_beads_depth",
+                                            "operand": "lt",
+                                            "value": 5
+                                        },
+                                        "relationshipTargetKey": "self"
+                                    }
+                                ],
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "pushedLine"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "already max depth",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "maxLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "pushedLine",
+                        "line": "Equipment_AnalBeads_push_done",
+                        "Results": [
+                            {
+                                "Type": "ModSelfKojoVariable",
+                                "arguments": [
+                                    "self",
+                                    "false",
+                                    "anal_beads_depth",
+                                    "1"
+                                ]
+                            }
+                        ],
+                        "nextEntryLabel": "runPushAP"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "runPushAP",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "runPushAP_self"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "runPushAP_pair"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "runPushAP_self",
+                        "line": "",
+                        "Results": [
+                            {
+                                "Type": "ExecuteAPOnSingleChara",
+                                "arguments": [
+                                    "self",
+                                    "none",
+                                    "$deviceInsertCOM_self$",
+                                    "1",
+                                    "true",
+                                    "true",
+                                    "skip",
+                                    "full"
+                                ]
+                            }
+                        ],
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "runPushAP_pair",
+                        "line": "",
+                        "Results": [
+                            {
+                                "Type": "ExecuteAPOnSingleChara",
+                                "arguments": [
+                                    "equipmentInitiator",
+                                    "self",
+                                    "$deviceInsertCOM_onTarget$",
+                                    "1",
+                                    "true",
+                                    "true",
+                                    "skip",
+                                    "full"
+                                ]
+                            }
+                        ],
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "maxLine",
+                        "line": "Equipment_AnalBeads_push_max",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "pullStart",
+                        "line": "Equipment_AnalBeads_pull_out",
+                        "Results": [
+                            {
+                                "Type": "BeginAPExperienceBatch",
+                                "arguments": []
+                            }
+                        ],
+                        "nextEntryLabel": "pullLoop"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "pullLoop",
+                        "options": [
+                            {
+                                "option": "pull one bead",
+                                "self_chara_conditions": [
+                                    {
+                                        "requireKojoVariable": {
+                                            "isDailyVariable": false,
+                                            "variableID": "anal_beads_depth",
+                                            "operand": "gt",
+                                            "value": 0
+                                        },
+                                        "relationshipTargetKey": "self"
+                                    }
+                                ],
+                                "Results": [
+                                    {
+                                        "Type": "ModSelfKojoVariable",
+                                        "arguments": [
+                                            "self",
+                                            "false",
+                                            "anal_beads_depth",
+                                            "-1"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "runPullAP"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "all pulled out",
+                                "Results": [
+                                    {
+                                        "Type": "EndAPExperienceBatch",
+                                        "arguments": []
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "reinsertLine"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "runPullAP",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "runPullAP_self"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "runPullAP_pair"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "pullLoop"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "runPullAP_self",
+                        "line": "",
+                        "Results": [
+                            {
+                                "Type": "ExecuteAPOnSingleChara",
+                                "arguments": [
+                                    "self",
+                                    "none",
+                                    "$deviceInsertCOM_self$",
+                                    "1",
+                                    "true",
+                                    "true",
+                                    "skip",
+                                    "full"
+                                ]
+                            }
+                        ],
+                        "nextEntryLabel": "pullLoop"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "runPullAP_pair",
+                        "line": "",
+                        "Results": [
+                            {
+                                "Type": "ExecuteAPOnSingleChara",
+                                "arguments": [
+                                    "equipmentInitiator",
+                                    "self",
+                                    "$deviceInsertCOM_onTarget$",
+                                    "1",
+                                    "true",
+                                    "true",
+                                    "skip",
+                                    "full"
+                                ]
+                            }
+                        ],
+                        "nextEntryLabel": "pullLoop"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "reinsertLine",
+                        "line": "Equipment_AnalBeads_reinsert_done",
+                        "Results": [
+                            {
+                                "Type": "SetSelfKojoVariable",
+                                "arguments": [
+                                    "self",
+                                    "false",
+                                    "anal_beads_depth",
+                                    "1"
+                                ]
+                            }
+                        ],
+                        "nextEntryLabel": "runReinsertAP"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "runReinsertAP",
+                        "options": [
+                            {
+                                "option": "solo insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_self"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "runReinsertAP_self"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "pair insertion AP",
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "deviceInsertCOM_onTarget"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "runReinsertAP_pair"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback",
+                                "Results": [
+                                    {
+                                        "Type": "EventEnd"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "runReinsertAP_self",
+                        "line": "",
+                        "Results": [
+                            {
+                                "Type": "ExecuteAPOnSingleChara",
+                                "arguments": [
+                                    "self",
+                                    "none",
+                                    "$deviceInsertCOM_self$",
+                                    "1",
+                                    "true",
+                                    "true",
+                                    "skip",
+                                    "full"
+                                ]
+                            }
+                        ],
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "runReinsertAP_pair",
+                        "line": "",
+                        "Results": [
+                            {
+                                "Type": "ExecuteAPOnSingleChara",
+                                "arguments": [
+                                    "equipmentInitiator",
+                                    "self",
+                                    "$deviceInsertCOM_onTarget$",
+                                    "1",
+                                    "true",
+                                    "true",
+                                    "skip",
+                                    "full"
+                                ]
+                            }
+                        ],
+                        "isLast": true
                     }
                 ]
             }
@@ -853,7 +4135,7 @@
                 "Equipment_SlotOccupied": "该部位已有装备。",
                 "Equipment_DeviceRemovalQuestion": "要取下$item$吗？",
                 "Equipment_DeviceKeep": "不取下",
-                "Equipment_DeviceKeep_tooltip": "保持佩戴，一小时内不会再次请求取下。",
+                "Equipment_DeviceKeep_tooltip": "保持佩戴。",
                 "Equipment_DeviceRemove": "取下",
                 "Equipment_DeviceRemove_tooltip": "取下后仍留在原主物品栏中，之后可以再戴上。",
                 "Equipment_DeviceStore": "从物品栏移出",
@@ -864,12 +4146,63 @@
                 "Equipment_ConfigCurrentMark": "（当前）",
                 "Equipment_ConfigAlreadySelected": "已是当前档位。",
                 "Equipment_VibrationPulse_desc": "$organ$上的$item$发出一阵震动（$level$）。",
-                "ui_COM_occupiedByEquipment": "目标部位被装备占据，无法插入。",
+                "ui_COM_occupiedByEquipment": "目标部位被装备占据。",
                 "ui_COM_deviceRemoved": "穿戴的器具已被取下。",
                 "ui_COM_toyUnavailable": "没有可用的未装备器具。",
+                "ui_sex_autoUndressPiece": "$name$的$item$",
+                "ui_sex_autoUndressPreview": "会先脱下：$items$",
+                "ui_sex_autoUndressMayRefuse": "可能拒绝脱下：$items$",
+                "ui_sex_autoUndressLog": "$doer$脱下了$name$的$item$。",
+                "ui_sex_autoUndressFailed": "$items$脱不下来，行为中止。",
+                "ui_sex_autoUndressBlocked": "$name$：$items$无法脱下",
+                "ui_sex_autoUndressStale": "挡住的装备已无法脱下，行为中止。",
                 "ui_COM_selectToyFirst": "请先在器具栏选择一个$name$。",
-                "comManager_header_toySelect": "可用器具",
-                "ui_ingest_blockedBySeal": "$name$的部位被堵住了，无法使用$item$。"
+                "comManager_header_toySelect": "使用中的性玩具",
+                "ui_ingest_blockedBySeal": "$name$的部位被堵住了，无法使用$item$。",
+                "Equipment_Outcome_line": "$equipmentOutcome$",
+                "Equipment_ActionStale": "目标状态已发生变化，操作未能完成。",
+                "Equipment_FitFailed_line": "未能为$self.firstname$装备$item$。",
+                "Equipment_BodyTarget_done": "$actor$选中了$part$。",
+                "Equipment_BodyTarget_cancel": "$self.firstname$收回了手，取消了部位选择。",
+                "Equipment_PiercingShape_done": "$actor$选中了$item$，准备戴在$wearer$的$part$上。",
+                "Equipment_PiercingShape_self_done": "$actor$选中了$item$，准备戴在自己的$part$上。",
+                "Equipment_PiercingShape_cancel": "$self.firstname$收起了穿饰工具，取消了佩戴。",
+                "Equipment_TattooAdd_done": "$actor$在$wearer$的$part$上纹上了$trace$。",
+                "Equipment_TattooAdd_self_done": "$actor$在自己的$part$上纹上了$trace$。",
+                "Equipment_TattooRemove_done": "$actor$洗掉了$wearer$$part$上的$trace$。",
+                "Equipment_TattooRemove_self_done": "$actor$洗掉了自己$part$上的$trace$。",
+                "Equipment_TattooDesign_cancel": "$self.firstname$收起了纹身工具，没有动手。",
+                "Equipment_SelectEquipSlot_done": "$actor$决定将$item$装备在$wearer$的$part$上。",
+                "Equipment_SelectEquipSlot_self_done": "$actor$决定将$item$装备在自己的$part$上。",
+                "Equipment_SelectEquipSlot_cancel": "$self.firstname$取消了$item$的装备位置选择。",
+                "Equipment_ConfigDevice_done": "$actor$将$wearer$身上的$item$调至$level$。",
+                "Equipment_ConfigDevice_self_done": "$actor$将$item$调至$level$。",
+                "Equipment_ConfigDevice_cancel": "$self.firstname$没有调整$item$的震动等级。",
+                "Equipment_PiercingRemove_done": "已取下$self.firstname$身上的$item$。",
+                "Equipment_PiercingDiscard_done": "已取下$self.firstname$身上的$item$并从衣柜中移除。",
+                "Equipment_PiercingKeep_done": "决定暂时保留$self.firstname$身上的$item$。",
+                "Equipment_DeviceRemove_done": "已取下$self.firstname$身上的$item$。",
+                "Equipment_DeviceStore_done": "已取下$self.firstname$身上的$item$并移入$locationFaction$的库存。",
+                "Equipment_DeviceKeep_done": "决定暂时保留$self.firstname$身上的$item$。",
+                "Equipment_BottleLiquidForced_line": "$item$堵在$self.firstname$的体内，里面的液体缓缓灌入深处并开始被吸收。",
+                "Equipment_BottleRemove_done": "$item$被从$self.firstname$体内抽了出来，残余的液体留在深处，空容器掉落在地上。",
+                "Equipment_EnemaLiquid": "选择要注入的液体",
+                "Equipment_EnemaLiquid_done": "$actor$吸取了$liquid$，准备注入$wearer$的$part$。",
+                "Equipment_EnemaLiquid_self_done": "$actor$吸取了$liquid$，准备注入自己的$part$。",
+                "Equipment_EnemaLiquid_cancel": "$self.firstname$收起了灌肠针筒，取消了注入。",
+                "Equipment_EnemaInject_line": "推动针筒活塞，$liquid$顺着管口被缓缓推入$self.firstname$的$organ$深处。",
+                "Equipment_EnemaWithdraw_line": "注入完成后，$item$被从$self.firstname$的$organ$中缓缓抽出。",
+                "Equipment_AnalBeads_push_done": "又一颗$item$的珠体撑开穴口滑入$organ$深处。",
+                "Equipment_AnalBeads_push_max": "$item$已经全部推入$organ$最深处，无法再继续推入。",
+                "Equipment_AnalBeads_pull_out": "串联的$item$珠体接连啵啵作响地从$organ$中被全部拉出！",
+                "Equipment_AnalBeads_reinsert_done": "拉出后，$item$的第一颗珠子被重新按回$organ$固定。",
+                "Equipment_UseAnalBeads_question": "要如何操作$self.firstname$的$item$？",
+                "Equipment_AnalBeads_opt_auto": "自动（能推则推，推满拉出）",
+                "Equipment_AnalBeads_opt_push": "推入更深",
+                "Equipment_AnalBeads_opt_pull": "全部拉出并重新塞入",
+                "ui_activeToy_remove": "拔出",
+                "ui_activeToy_config": "调节震动",
+                "ui_activeToy_putBack": "放回"
             },
             "en-us": {
                 "Equipment_BodyTarget": "Choose the body part",
@@ -891,7 +4224,7 @@
                 "Equipment_SlotOccupied": "That slot is already occupied.",
                 "Equipment_DeviceRemovalQuestion": "Remove $item$?",
                 "Equipment_DeviceKeep": "Don't unequip",
-                "Equipment_DeviceKeep_tooltip": "Stays on; no removal is requested again for an hour.",
+                "Equipment_DeviceKeep_tooltip": "Leave it equipped.",
                 "Equipment_DeviceRemove": "Take it off",
                 "Equipment_DeviceRemove_tooltip": "Taken off, it stays in its owner's inventory and can be put back on later.",
                 "Equipment_DeviceStore": "Remove from inventory",
@@ -902,12 +4235,63 @@
                 "Equipment_ConfigCurrentMark": " (Current)",
                 "Equipment_ConfigAlreadySelected": "Already at this level.",
                 "Equipment_VibrationPulse_desc": "The $item$ on $organ$ vibrates ($level$).",
-                "ui_COM_occupiedByEquipment": "The target cavity is occupied by equipment.",
+                "ui_COM_occupiedByEquipment": "The target spot is occupied by equipment.",
                 "ui_COM_deviceRemoved": "The equipped device is no longer worn.",
                 "ui_COM_toyUnavailable": "No unequipped toy is available.",
+                "ui_sex_autoUndressPiece": "$name$'s $item$",
+                "ui_sex_autoUndressPreview": "Takes off first: $items$",
+                "ui_sex_autoUndressMayRefuse": "May refuse to come off: $items$",
+                "ui_sex_autoUndressLog": "$doer$ takes off $name$'s $item$.",
+                "ui_sex_autoUndressFailed": "$items$ won't come off; the act is aborted.",
+                "ui_sex_autoUndressBlocked": "$name$: $items$ can't be taken off",
+                "ui_sex_autoUndressStale": "Something in the way can no longer be taken off; the act is aborted.",
                 "ui_COM_selectToyFirst": "Select a $name$ in the toy bar first.",
-                "comManager_header_toySelect": "Toys",
-                "ui_ingest_blockedBySeal": "$name$'s cavity is sealed; $item$ could not be applied."
+                "comManager_header_toySelect": "Active Toys",
+                "ui_ingest_blockedBySeal": "$name$'s cavity is sealed; $item$ could not be applied.",
+                "Equipment_Outcome_line": "$equipmentOutcome$",
+                "Equipment_ActionStale": "The target is no longer valid; the action could not be completed.",
+                "Equipment_FitFailed_line": "Failed to equip $item$ on $self.firstname$.",
+                "Equipment_BodyTarget_done": "$actor$ selects $part$.",
+                "Equipment_BodyTarget_cancel": "$self.firstname$ pulls back and cancels selecting a body part.",
+                "Equipment_PiercingShape_done": "$actor$ chooses $item$ to fit on $wearer$'s $part$.",
+                "Equipment_PiercingShape_self_done": "$actor$ chooses $item$ to fit on their own $part$.",
+                "Equipment_PiercingShape_cancel": "$self.firstname$ puts the piercing tool away and cancels.",
+                "Equipment_TattooAdd_done": "$actor$ inks $trace$ onto $wearer$'s $part$.",
+                "Equipment_TattooAdd_self_done": "$actor$ inks $trace$ onto their own $part$.",
+                "Equipment_TattooRemove_done": "$actor$ washes $trace$ off $wearer$'s $part$.",
+                "Equipment_TattooRemove_self_done": "$actor$ washes $trace$ off their own $part$.",
+                "Equipment_TattooDesign_cancel": "$self.firstname$ puts the tattoo tool away without making a mark.",
+                "Equipment_SelectEquipSlot_done": "$actor$ chooses to equip $item$ on $wearer$'s $part$.",
+                "Equipment_SelectEquipSlot_self_done": "$actor$ chooses to equip $item$ on their own $part$.",
+                "Equipment_SelectEquipSlot_cancel": "$self.firstname$ cancels choosing a slot for $item$.",
+                "Equipment_ConfigDevice_done": "$actor$ sets $wearer$'s $item$ to $level$.",
+                "Equipment_ConfigDevice_self_done": "$actor$ sets $item$ to $level$.",
+                "Equipment_ConfigDevice_cancel": "$self.firstname$ leaves $item$'s vibration level unchanged.",
+                "Equipment_PiercingRemove_done": "$item$ has been taken off $self.firstname$.",
+                "Equipment_PiercingDiscard_done": "$item$ has been taken off $self.firstname$ and removed from their wardrobe.",
+                "Equipment_PiercingKeep_done": "$self.firstname$ keeps wearing $item$.",
+                "Equipment_DeviceRemove_done": "$item$ has been taken off $self.firstname$.",
+                "Equipment_DeviceStore_done": "$item$ has been taken off $self.firstname$ and transferred to $locationFaction$'s inventory.",
+                "Equipment_DeviceKeep_done": "$self.firstname$ keeps wearing $item$.",
+                "Equipment_BottleLiquidForced_line": "With $item$ plugged inside $self.firstname$, its liquid slowly forces inward and begins absorbing.",
+                "Equipment_BottleRemove_done": "$item$ is pulled out of $self.firstname$; any remaining liquid stays inside while the empty container drops to the floor.",
+                "Equipment_EnemaLiquid": "Choose a liquid to inject",
+                "Equipment_EnemaLiquid_done": "$actor$ draws $liquid$ into the syringe for $wearer$'s $part$.",
+                "Equipment_EnemaLiquid_self_done": "$actor$ draws $liquid$ into the syringe for their own $part$.",
+                "Equipment_EnemaLiquid_cancel": "$self.firstname$ sets the enema syringe aside and cancels.",
+                "Equipment_EnemaInject_line": "Pressing the plunger slowly forces $liquid$ deep into $self.firstname$'s $organ$.",
+                "Equipment_EnemaWithdraw_line": "Once empty, $item$ is gently withdrawn from $self.firstname$'s $organ$.",
+                "Equipment_AnalBeads_push_done": "Another bead of $item$ stretches the rim and slips deeper into $organ$.",
+                "Equipment_AnalBeads_push_max": "$item$ is already pushed all the way into $organ$.",
+                "Equipment_AnalBeads_pull_out": "The string of $item$ pops all the way out of $organ$, bead after bead!",
+                "Equipment_AnalBeads_reinsert_done": "Immediately afterward, the first bead of $item$ is pressed back into $organ$.",
+                "Equipment_UseAnalBeads_question": "How to work $self.firstname$'s $item$?",
+                "Equipment_AnalBeads_opt_auto": "Auto (push if possible, else pull out)",
+                "Equipment_AnalBeads_opt_push": "Insert Deeper",
+                "Equipment_AnalBeads_opt_pull": "Pull All Out & Re-insert",
+                "ui_activeToy_remove": "Remove",
+                "ui_activeToy_config": "Adjust Vibration",
+                "ui_activeToy_putBack": "Put Back"
             }
         }
     }

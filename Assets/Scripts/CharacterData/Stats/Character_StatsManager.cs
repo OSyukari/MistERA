@@ -1190,6 +1190,20 @@ public class StatsManager : I_StatsManager
                     _hasAnyDeviceHold = true;
                 }
             }
+            var inserted = organ.insertedItemRefs;
+            if (inserted != null)
+            {
+                for (int r = 0; r < inserted.Count; r++)
+                {
+                    var item = Owner.Body.ResolveEquip(inserted[r]);
+                    var vib = item?.Comp_Vibrator;
+                    if (vib == null || !vib.HoldsDecay) continue;
+                    _deviceHoldCounts ??= new Dictionary<string, int>();
+                    _deviceHoldCounts.TryGetValue(statusID, out int count);
+                    _deviceHoldCounts[statusID] = count + 1;
+                    _hasAnyDeviceHold = true;
+                }
+            }
         }
     }
 

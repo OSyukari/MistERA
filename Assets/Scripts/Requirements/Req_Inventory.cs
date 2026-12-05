@@ -33,6 +33,8 @@ public class Requirement_Inventory
     public bool checkReceiver = true;
     public bool checkDoer = true;
     public bool checkMaster = true;
+    /// <summary>When true, also accepts the item being held in a participating character's personal Inventory.</summary>
+    public bool allowCharacterInventory = false;
 
     public static List<I_IsJobGiver> GetActorAccessibleFactions(Character_Trainable actor)
     {
@@ -100,9 +102,31 @@ public class Requirement_Inventory
         return null;
     }
 
+    bool HasInCharacterInventory(List<Character_Trainable> doers, List<Character_Trainable> receivers, Character_Trainable master)
+    {
+        if (!allowCharacterInventory || !isValid) return false;
+        int need = Math.Max(1, requiredCount);
+        bool CheckList(List<Character_Trainable> list)
+        {
+            if (list == null) return false;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var c = list[i];
+                if (c?.Inventory != null && c.Inventory.GetItemCount(inventoryItemBaseID) >= need) return true;
+            }
+            return false;
+        }
+        if (checkReceiver && CheckList(receivers)) return true;
+        if (checkDoer && CheckList(doers)) return true;
+        if (checkMaster && master?.Inventory != null && master.Inventory.GetItemCount(inventoryItemBaseID) >= need) return true;
+        return false;
+    }
+
     public bool Validate(Job job, List<Character_Trainable> doers, List<Character_Trainable> receivers, Character_Trainable master, out string tooltip)
     {
-        if (ResolveFaction(job, doers, receivers, master) != null)
+        if (ResolveFaction(job, doers, receivers, master) != null
+            || HasInCharacterInventory(doers, receivers, master)
+            || (allowCharacterInventory && job is Job_Sex_Group sexJob && sexJob.FindActiveInHandToy(inventoryItemBaseID) != null))
         {
             tooltip = "";
             return true;

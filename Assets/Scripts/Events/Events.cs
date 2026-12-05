@@ -1767,7 +1767,25 @@ public class Event : I_SerializationCallbackReceiver
             /// Like PopFirstTarget, but removes a random non-null character from owner.Targets[queueKey] and binds it as
             /// singleton owner.Targets[destKey] (random 1:1 pairing: pop twice). False (and clears destKey) when empty.
             /// </summary>
-            PopRandomTarget
+            PopRandomTarget,
+            /// <summary>
+            /// [string storeKey, string targetKey, string selectedKey] <br/>
+            /// Change Outfit (Docs/Wardrobe/Plan_FreshenUpChangeOutfit.md §5): for the first character of targetKey, one option
+            /// per outfit in their wardrobe (Character_Wardrobe.GetEntries with an outfit, plus the default clothes), stored in
+            /// EventInstance.StoredOptions[storeKey] (load with a question's loadOptionsKey). The outfit the schedule wants
+            /// now comes first and is the isDefaultAccept (npcDecides picks it); the worn one is marked; an outfit with a piece
+            /// the character can't wear is disabled. Picking one sets AppendStrings[selectedKey] = its key. Always true;
+            /// branch on ExistStoredOptions.
+            /// </summary>
+            ListWardrobeOutfits,
+            /// <summary>
+            /// [string targetKey, string selectedKey, optional string chooserKey] <br/>
+            /// Puts the outfit picked through ListWardrobeOutfits (AppendStrings[selectedKey]) on the first character of
+            /// targetKey. The wanted option ("#wanted"): Character_Wardrobe.ApplyWanted (an existing assignment stays). The
+            /// player: ApplyOutfit (never auto-changed, so nothing to hold it). An NPC with the player among chooserKey:
+            /// AssignOutfit (held until the schedule block ends) then ApplyWanted. True only when the worn clothes changed.
+            /// </summary>
+            ApplySelectedOutfit
 
         }
     }

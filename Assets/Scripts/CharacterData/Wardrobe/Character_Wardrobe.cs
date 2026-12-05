@@ -90,6 +90,33 @@ public partial class Character_Wardrobe
     [JsonProperty] List<BodyEquipLayer> activeOverrideLayers = null;
 
     [JsonIgnore] Dictionary<int, Item_Instance> virtualItems = new Dictionary<int, Item_Instance>();
+
+    /// <summary> a sex toy piece of the active outfit and the inventory item worn for it (Plan_OutfitSexToys.md) </summary>
+    public class ActiveToyPiece
+    {
+        public OutfitPiece piece;
+        /// <summary> the owner's inventory item fitted (or being fitted) for the piece; -1 = none yet (none owned, retried on Redress) </summary>
+        public int itemRef = -1;
+        [JsonIgnore] Item_Instance probe;
+        /// <summary> unregistered stand-in carrying the piece's slot (OutfitUtility.CreatePiece), for slot checks; built once </summary>
+        [JsonIgnore] internal Item_Instance Probe => probe ??= OutfitUtility.CreatePiece(piece, out _);
+    }
+    /// <summary> toy pieces of the active outfit: never virtual items - fetched from the owner's inventory (FitToyPieces) </summary>
+    [JsonProperty] List<ActiveToyPiece> activeToyPieces = new List<ActiveToyPiece>();
+    /// <summary>
+    /// The faction whose inventory the active outfit's toy pieces may borrow from when the owner has none: the active key's
+    /// EditingFaction (the home for personal / activity outfits, the employer for uniforms), read live - never cached, so
+    /// an outfit put on before (or a home that changed since) still borrows from the right place.
+    /// </summary>
+    Manageable ToySourceFaction => string.IsNullOrEmpty(activeKey) ? null : EditingFaction(activeKey);
+
+    /// <summary> a toy borrowed from a faction inventory for a toy piece: returned there once it is off and no piece wants it </summary>
+    public class BorrowedToy
+    {
+        public int itemRef = -1;
+        public string factionID = "";
+    }
+    [JsonProperty] List<BorrowedToy> borrowedToys = new List<BorrowedToy>();
     [JsonProperty] Dictionary<int, bool> equipmentEventPieces;
     [JsonIgnore] HashSet<int> pendingEquipmentEvents;
 
@@ -191,6 +218,10 @@ public partial class Character_Wardrobe
         if (knownKeys == null) knownKeys = new List<string>();
         if (outfits == null) outfits = new List<OutfitSet>();
         if (activePieces == null) activePieces = new Dictionary<int, OutfitPiece>();
+        if (activeToyPieces == null) activeToyPieces = new List<ActiveToyPiece>();
+        activeToyPieces.RemoveAll(x => x == null || x.piece == null);
+        if (borrowedToys == null) borrowedToys = new List<BorrowedToy>();
+        borrowedToys.RemoveAll(x => x == null);
         if (equipmentEventPieces != null)
         {
             // every event piece is an active piece; a save that lost one (edited / older build) would throw on lookup
@@ -630,6 +661,15 @@ public partial class Character_Wardrobe
     OutfitSet GetWantedOutfit(out bool keepCurrent, out bool canPutOnHere, out int? visitStart, out string visitFaction)
     {
         keepCurrent = false;
+        // the player picked this for the current schedule block (Character_Wardrobe_Assignment): wins over the schedule, put on anywhere
+        if (TryGetAssignedOutfit(out var assigned))
+        {
+            visitStart = null;
+            visitFaction = null;
+            canPutOnHere = true;
+            keepCurrent = MatchesActive(assigned, null, null) && !activeOutdated;
+            return assigned;
+        }
         var scheduled = GetScheduledOutfit(out var giver, out visitStart);
         visitFaction = visitStart.HasValue ? giver?.FactionID : null;
         if (scheduled == null)
@@ -760,6 +800,7 @@ public partial class Character_Wardrobe
         lastVisit = visit;
         lastWalkInOutfit = walkInOutfit;
         lastDay = day;
+        CheckAssignment(jobFaction);
         InvalidateWanted();
     }
 
@@ -836,13 +877,16 @@ public partial class Character_Wardrobe
     public void PrepareForSleep()
     {
         if (owner == null || owner.Body == null || IsPlayer) return;
+        // going to bed ends a player-picked outfit: next time the original one is worn
+        ClearAssignment();
         var active = ActiveOutfit;
         if (active != null && active.sleepKeepLayers != null && active.sleepKeepLayers.Count > 0)
         {
             if (scr_System_CentralControl.current.isSafeMode) return;
             foreach (var layer in new[] { BodyEquipLayer.Outer, BodyEquipLayer.Inner, BodyEquipLayer.Skin })
             {
-                if (!active.sleepKeepLayers.Contains(layer)) owner.Undress(layer, Revealing.Erotic, true, false);
+                // toys follow the toy rules (overrideInternal on an outfit change), never a layer strip
+                if (!active.sleepKeepLayers.Contains(layer)) owner.Undress(layer, Revealing.Erotic, true, false, keepTags: OutfitUtility.ToyTags);
             }
             return;
         }
@@ -916,6 +960,8 @@ public partial class Character_Wardrobe
         if (!string.IsNullOrEmpty(previousActiveKey) && previousActiveKey != newActiveKey)
             ClearRandomSelectionForPoolKey(previousActiveKey);
 
+        var toyPieces = new List<OutfitPiece>();
+
         if (worn != null)
         {
             activeOverrideLayers = new List<BodyEquipLayer>();
@@ -923,7 +969,8 @@ public partial class Character_Wardrobe
             {
                 if (!worn.Overrides(layer)) continue;
                 activeOverrideLayers.Add(layer);
-                owner.Undress(layer, Revealing.Erotic, true, false, skipWardrobeEventPieces: true);
+                // toys are never taken off by a layer override: overrideInternal decides (ReconcileToyPieces)
+                owner.Undress(layer, Revealing.Erotic, true, false, keepTags: OutfitUtility.ToyTags, skipWardrobeEventPieces: true);
             }
 
             activeKey = target.key;
@@ -938,6 +985,11 @@ public partial class Character_Wardrobe
                 {
                     var piece = worn.pieces[i];
                     if (piece == null) continue;
+                    if (OutfitUtility.IsToyPiece(piece))
+                    {
+                        toyPieces.Add(piece);
+                        continue;
+                    }
                     int existingID = -1;
                     if (equipmentEventPieces != null)
                     {
@@ -984,6 +1036,9 @@ public partial class Character_Wardrobe
             }
         }
 
+        // the default clothes (no outfit) take toys out like #inventory does
+        ReconcileToyPieces(toyPieces, worn == null || worn.OverridesInternal);
+
         ApplyEquipmentChanges();
 
         // active pieces / override layers changed - not all of it goes through an equip
@@ -1028,5 +1083,270 @@ public partial class Character_Wardrobe
             }
         }
 
+    }
+
+    // ---------------- sex toy pieces (Docs/Wardrobe/Plan_OutfitSexToys.md) ---------------- //
+
+    bool IsToyClaimed(int itemRef, ActiveToyPiece except)
+    {
+        for (int i = 0; i < activeToyPieces.Count; i++)
+            if (activeToyPieces[i] != except && activeToyPieces[i].itemRef == itemRef) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Outfit change (ApplyOutfit): the new outfit's toy pieces replace the old ones. Every worn toy the owner owns: one
+    /// matching a new piece is kept for it (no refit); one in a slot a new piece wants - or any when overrideInternal - is
+    /// taken off through its unequip event (the event decides: a locked / event-owned device may stay on). The rest stay on
+    /// as ordinary inventory items. Pieces without a toy are fitted by FitToyPieces (Redress).
+    /// </summary>
+    void ReconcileToyPieces(List<OutfitPiece> pieces, bool overrideInternal)
+    {
+        activeToyPieces.Clear();
+        for (int i = 0; i < pieces.Count; i++) activeToyPieces.Add(new ActiveToyPiece { piece = pieces[i].Clone() });
+        var body = owner.Body;
+        var inventory = owner.Inventory;
+        if (body == null || inventory == null) return;
+
+        var refs = new List<int>(body.EquippedItemRefs);
+        var seen = new HashSet<int>();
+        List<Item_Instance> leftover = null;
+        for (int r = 0; r < refs.Count; r++)
+        {
+            if (refs[r] < 0 || !seen.Add(refs[r])) continue;
+            var item = scr_System_CampaignManager.current.FindItemInstanceByID(refs[r]);
+            if (item == null || !OutfitUtility.IsSexToy(item) || !inventory.Contains(item)) continue;
+            ActiveToyPiece keeper = null;
+            for (int p = 0; p < activeToyPieces.Count; p++)
+            {
+                var state = activeToyPieces[p];
+                if (state.itemRef < 0 && OutfitUtility.ToyMatchesPiece(item, state.piece, worn: true)) { keeper = state; break; }
+            }
+            if (keeper != null) keeper.itemRef = item.RefID;
+            else (leftover ??= new List<Item_Instance>()).Add(item);
+        }
+        if (leftover != null)
+        {
+            for (int i = 0; i < leftover.Count; i++)
+            {
+                var item = leftover[i];
+                // a borrowed toy goes back to its faction once it is off (the event may take its time)
+                if (overrideInternal || OccupiesWantedToySlot(item))
+                    owner.RequestUnequipItem(item.RefID, unequipArmor: true, finished: _ => ReturnBorrowedToys());
+            }
+        }
+        ReturnBorrowedToys();
+    }
+
+    /// <summary>
+    /// Borrowed toys (BorrowedToy) that are off and wanted by no toy piece go back to their faction's inventory - kept by
+    /// the owner if that faction is gone. Lost ones (no longer in the owner's inventory) are forgotten. Not during a sex
+    /// scene (the scene moves its toys itself).
+    /// </summary>
+    void ReturnBorrowedToys()
+    {
+        if (borrowedToys == null || borrowedToys.Count == 0 || owner?.Body == null || owner.Inventory == null) return;
+        if (owner.CurrentJob is Job_Sex_Group) return;
+        var campaign = scr_System_CampaignManager.current;
+        for (int i = borrowedToys.Count - 1; i >= 0; i--)
+        {
+            var record = borrowedToys[i];
+            var item = campaign.FindItemInstanceByID(record.itemRef);
+            if (item == null || !owner.Inventory.Contains(item)) { borrowedToys.RemoveAt(i); continue; }
+            if (owner.Body.IsEquipped(item.RefID) || IsToyClaimed(item.RefID, null)
+                || EquipmentEventUtility.IsPending(owner, item.RefID, true)) continue;
+            borrowedToys.RemoveAt(i);
+            var faction = campaign.FindFactionByID(record.factionID);
+            if (faction?.Inventory == null) continue;
+            owner.Inventory.Remove(item);
+            faction.Inventory.AddItem(item);
+        }
+    }
+
+    /// <summary> the worn toy sits in a slot a toy piece still without its toy wants </summary>
+    bool OccupiesWantedToySlot(Item_Instance item)
+    {
+        var slots = item.Comp_Equippable?.equipSlot;
+        if (slots == null || slots.Count == 0) return false;
+        for (int p = 0; p < activeToyPieces.Count; p++)
+        {
+            var state = activeToyPieces[p];
+            if (state.itemRef >= 0) continue;
+            var wanted = state.Probe?.Comp_Equippable?.equipSlot;
+            if (wanted == null) continue;
+            for (int s = 0; s < slots.Count; s++)
+                if (wanted.Contains(slots[s])) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Redress (Character_Trainable.Redress): return borrowed toys no longer used, then fit the active outfit's toy pieces
+    /// that have no toy on. A piece whose toy is gone (sold, lost) or came off is without a toy again, silently. The toy
+    /// comes from the owner's own inventory, else is borrowed from the outfit's faction inventory (ToySourceFaction) -
+    /// one split off a stack - and is fitted through its equip event. None found: retried at the next Redress.
+    /// Not during a sex scene (the scene handles its toys); no fitting in safe mode.
+    /// </summary>
+    internal void FitToyPieces()
+    {
+        if (owner?.Body == null || owner.Inventory == null || owner.CurrentJob is Job_Sex_Group) return;
+        ReturnBorrowedToys();
+        if (activeToyPieces == null || activeToyPieces.Count == 0 || scr_System_CentralControl.current.isSafeMode) return;
+        for (int p = 0; p < activeToyPieces.Count; p++)
+        {
+            var state = activeToyPieces[p];
+            if (HasToy(state)) continue;
+            state.itemRef = -1;
+            var toy = FindToyFor(state, out var source);
+            if (toy != null) FitToy(state, toy, source);
+        }
+    }
+
+    /// <summary> the piece's toy is still the owner's and worn, or its fitting is under way </summary>
+    bool HasToy(ActiveToyPiece state)
+    {
+        if (state.itemRef < 0) return false;
+        var current = scr_System_CampaignManager.current.FindItemInstanceByID(state.itemRef);
+        return current != null && owner.Inventory.Contains(current)
+            && (owner.Body.IsEquipped(current.RefID) || EquipmentEventUtility.IsPending(owner, current.RefID, true));
+    }
+
+    /// <summary>
+    /// Character_Trainable.CanRedress(None): a toy piece without its toy could get one now - a toy is available (own or the
+    /// outfit faction's), its fit event isn't cooling down and the slot is free. Makes NPCs take the redress job, whose
+    /// Redress runs FitToyPieces; without it a piece left empty at the outfit change (slot still busy, no toy yet) would
+    /// wait for an unrelated Redress.
+    /// </summary>
+    internal bool HasFittableToyPiece()
+    {
+        if (owner?.Body == null || owner.Inventory == null || activeToyPieces == null || activeToyPieces.Count == 0) return false;
+        if (scr_System_CentralControl.current.isSafeMode || owner.CurrentJob is Job_Sex_Group) return false;
+        for (int p = 0; p < activeToyPieces.Count; p++)
+        {
+            var state = activeToyPieces[p];
+            if (HasToy(state)) continue;
+            var toy = FindToyFor(state, out _);
+            if (toy == null) continue;
+            // worn where the piece wants it (fitted by hand): Redress only records it
+            if (owner.Body.IsEquipped(toy.RefID)) return true;
+            var probe = state.Probe;
+            var comp = toy.Comp_Equippable;
+            if (probe == null || comp == null || EquipmentEventUtility.IsCoolingDown(owner, comp.EquipEventID)) continue;
+            if (CanFitToy(probe, ToyTargetOrgan(probe))) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// The organ a one-slot toy goes into (dildo / egg / plug in Vagina / Anus...), picked the way the player's slot choice
+    /// picks it (EquipmentEventUtility.RequestSlotConfiguration): the first own organ offering the slot, preferring a free
+    /// one. The fit event finds the organ through it (EquipmentEventUtility.GetEventEquipmentOrgan) and runs the insertion
+    /// act into it. Null: a multi-slot toy (double strap-on) or no organ offers the slot - EquipItem places it.
+    /// </summary>
+    BodyInternal_Instance ToyTargetOrgan(Item_Instance item)
+    {
+        var comp = item?.Comp_Equippable;
+        if (comp == null || comp.equipSlot.Count != 1) return null;
+        var slot = comp.equipSlot[0];
+        string skinKey = comp.equipLayer + "||" + slot;
+        BodyInternal_Instance occupied = null;
+        var internals = owner.Body.Internals;
+        for (int i = 0; i < internals.Count; i++)
+        {
+            var organ = internals[i];
+            if (organ.IsArtificial || !organ.availableSlots.Contains(slot)) continue;
+            if ((comp.InsertIntoInternal && organ.canContain) || organ.GetSkinEquipment(skinKey) == -1) return organ;
+            if (occupied == null) occupied = organ;
+        }
+        return occupied;
+    }
+
+    /// <summary> the toy goes on without displacing anything: into organ when it has one, else wherever EquipItem puts it </summary>
+    bool CanFitToy(Item_Instance item, BodyInternal_Instance organ)
+    {
+        if (organ == null) return owner.Body.CanEquipWithoutReplacing(item);
+        return item.Comp_Equippable.CanBeWornBy(owner, out _, explain: false) && organ.PreviewEquip(item, out bool replaces) && !replaces;
+    }
+
+    /// <summary>
+    /// A toy for the piece: from the owner's inventory - one already worn where it wants (fitted by hand) first, then a
+    /// single one, then a stack - else from the outfit's faction inventory (source = the inventory it is in).
+    /// </summary>
+    Item_Instance FindToyFor(ActiveToyPiece state, out Inventory source)
+    {
+        source = owner.Inventory;
+        var own = FindToyIn(owner.Inventory, state, checkWorn: true);
+        if (own != null) return own;
+        source = ToySourceFaction?.Inventory;
+        return source != null ? FindToyIn(source, state, checkWorn: false) : null;
+    }
+
+    Item_Instance FindToyIn(Inventory inventory, ActiveToyPiece state, bool checkWorn)
+    {
+        var body = owner.Body;
+        Item_Instance single = null, stack = null;
+        var contents = inventory.Contents;
+        for (int i = 0; i < contents.Count; i++)
+        {
+            var item = contents[i];
+            if (item == null || item.Count <= 0 || item.markForDelete || item.RefID < 0) continue;
+            bool worn = checkWorn && body.IsEquipped(item.RefID);
+            if (!OutfitUtility.ToyMatchesPiece(item, state.piece, worn) || IsToyClaimed(item.RefID, state)) continue;
+            if (worn) return item;
+            if (item.Count == 1) { if (single == null) single = item; }
+            else if (stack == null) stack = item;
+        }
+        return single ?? stack;
+    }
+
+    /// <param name="source"> the inventory the toy is in: the owner's, or a faction's (borrowed - moved to the owner until returned) </param>
+    void FitToy(ActiveToyPiece state, Item_Instance item, Inventory source)
+    {
+        var body = owner.Body;
+        if (body.IsEquipped(item.RefID)) { state.itemRef = item.RefID; return; }
+        // a preconfigured variant (_vagina / _anus) becomes its configurable base first, so it can take the piece's slot
+        var comp = EquipmentEventUtility.NormalizeConfigurableItem(item);
+        if (comp == null) return;
+        bool setSlot = comp.RequiresSlotConfig && state.piece.slot != BodyPartEquipSlot.None;
+        var previousSlot = item.boundEquipSlot;
+        if (setSlot) item.SetBoundEquipSlot(state.piece.slot);
+        // into the organ explicitly, like the player's fitting: the fit event's insertion act needs to find it there
+        var organ = ToyTargetOrgan(item);
+        bool fits = CanFitToy(item, organ);
+        if (setSlot) item.SetBoundEquipSlot(previousSlot);
+        if (!fits) return;
+
+        // one toy per piece: a stack gives one away (toys never merge back - ItemComponent_BodyInternal.canMergeWith)
+        bool borrowed = source != owner.Inventory;
+        if (item.Count > 1)
+        {
+            var one = source.Split(item, 1);
+            if (one == null) return;
+            owner.Inventory.AddItem(one);
+            item = one;
+            previousSlot = BodyPartEquipSlot.None;
+        }
+        else if (borrowed)
+        {
+            source.Remove(item);
+            owner.Inventory.AddItem(item);
+        }
+        // the equip event needs it in the owner's inventory; ReturnBorrowedToys gives it back once it is off and unwanted
+        if (borrowed) borrowedToys.Add(new BorrowedToy { itemRef = item.RefID, factionID = ToySourceFaction?.FactionID ?? "" });
+        if (setSlot) item.SetBoundEquipSlot(state.piece.slot);
+
+        int refID = item.RefID;
+        var fitted = item;
+        var restoreSlot = previousSlot;
+        state.itemRef = refID;
+        bool StillWanted() => activeToyPieces.Contains(state) && state.itemRef == refID;
+        void Finished(bool committed)
+        {
+            if (committed || body.IsEquipped(refID)) return;
+            if (state.itemRef == refID) state.itemRef = -1;
+            if (setSlot) fitted.SetBoundEquipSlot(restoreSlot);
+        }
+        // prep: the toy's own fit event may lick / deepthroat it first (its data, Plan_OutfitSexToys.md)
+        if (!owner.RequestEquipItem(refID, true, target: organ, stillWanted: StillWanted, finished: Finished, prep: true)) Finished(false);
     }
 }

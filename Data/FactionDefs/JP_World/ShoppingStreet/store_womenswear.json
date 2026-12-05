@@ -13,14 +13,16 @@
     "floors": [],
     "mealHours": [],
     "salesCurrency": "currency_JPY",
-    "_comment_salesInventory": "The G○ line (Items/Clothing/Shop_GU_womens.json): dresses, blouses, skirts, jeans, cardigans and accessories.",
+    "_comment_salesInventory": "Common womenswear is stocked by tag. The basic bra and panties are stocked by ID.",
     "salesInventory": [
         {
             "matchByTags": [
                 "womenswear",
                 "rarity_common"
             ]
-        }
+        },
+        { "matchByID": "clothing_skin_bra" },
+        { "matchByID": "clothing_skin_panty" }
     ],
     "workModules": [],
     "managerBaseIDs": [

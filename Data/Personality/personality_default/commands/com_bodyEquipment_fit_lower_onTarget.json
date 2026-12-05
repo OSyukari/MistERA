@@ -1,0 +1,392 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_lower_onTarget_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_timestop_1",
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_timestop_2",
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_timestop_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_sleeping_1",
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_sleeping_2",
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_sleeping_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_unconscious_1",
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_unconscious_2",
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_unconscious_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_rec_res_1",
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_rec_res_2",
+                                        "com_bodyEquipment_fit_lower_onTarget_Begin_rec_res_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_bodyEquipment_fit_lower_onTarget_Begin_rec_1",
+                                "com_bodyEquipment_fit_lower_onTarget_Begin_rec_2",
+                                "com_bodyEquipment_fit_lower_onTarget_Begin_rec_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受（兜底）",
+                            "responses": [
+                                "com_bodyEquipment_fit_lower_onTarget_Begin_doer_1",
+                                "com_bodyEquipment_fit_lower_onTarget_Begin_doer_2",
+                                "com_bodyEquipment_fit_lower_onTarget_Begin_doer_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_bodyEquipment_fit_lower_onTarget_Begin_fb_1",
+                                "com_bodyEquipment_fit_lower_onTarget_Begin_fb_2",
+                                "com_bodyEquipment_fit_lower_onTarget_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_lower_onTarget",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_lower_onTarget_timestop_1",
+                                        "com_bodyEquipment_fit_lower_onTarget_timestop_2",
+                                        "com_bodyEquipment_fit_lower_onTarget_timestop_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_lower_onTarget_sleeping_1",
+                                        "com_bodyEquipment_fit_lower_onTarget_sleeping_2",
+                                        "com_bodyEquipment_fit_lower_onTarget_sleeping_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_lower_onTarget_unconscious_1",
+                                        "com_bodyEquipment_fit_lower_onTarget_unconscious_2",
+                                        "com_bodyEquipment_fit_lower_onTarget_unconscious_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_lower_onTarget_rec_res_1",
+                                        "com_bodyEquipment_fit_lower_onTarget_rec_res_2",
+                                        "com_bodyEquipment_fit_lower_onTarget_rec_res_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_bodyEquipment_fit_lower_onTarget_rec_1",
+                                "com_bodyEquipment_fit_lower_onTarget_rec_2",
+                                "com_bodyEquipment_fit_lower_onTarget_rec_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受（兜底）",
+                            "responses": [
+                                "com_bodyEquipment_fit_lower_onTarget_doer_1",
+                                "com_bodyEquipment_fit_lower_onTarget_doer_2",
+                                "com_bodyEquipment_fit_lower_onTarget_doer_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_bodyEquipment_fit_lower_onTarget_fb_1",
+                                "com_bodyEquipment_fit_lower_onTarget_fb_2",
+                                "com_bodyEquipment_fit_lower_onTarget_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_lower_onTarget_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_order_1",
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_order_2",
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_order_3"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "responses": [
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_rec_1",
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_rec_2",
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_rec_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_doer_1",
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_doer_2",
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_doer_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_fb_1",
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_fb_2",
+                                "com_bodyEquipment_fit_lower_onTarget_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_bodyEquipment_fit_lower_onTarget_Begin_timestop_1": "静止的空气里，$self$一动不动地任由动作靠近私处，神情还停在方才那一瞬。",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_timestop_2": "$self$垂着眼毫无知觉，连呼吸都凝固在原处，对私处即将发生的事一无所知。",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_timestop_3": "时间停滞着，$self$没有任何防备，只任由$target$贴近自己的私处。",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_sleeping_1": "$self$在睡梦里含糊地咕哝了一声，私处被触碰时身子轻轻一颤却没有睁眼。",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_sleeping_2": "熟睡中的$self$呼吸平稳，只是被微凉的触感惊得皱了皱眉。",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_sleeping_3": "$self$沉在梦里毫无防备，面对凑近私处的动作毫无察觉。",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_unconscious_1": "昏迷中的$self$毫无知觉，身子软绵绵地陷在原处任人靠近。",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_unconscious_2": "$self$合着眼皮没有半点反应，对私处上的触碰全无察觉。",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_unconscious_3": "失去意识的$self$呼吸微弱，无力地任由$target$触碰着私处。",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_rec_res_1": "$self$被束缚着躲不开，只能低声抗议：“别随便往我私处上贴东西啦……”",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_rec_res_2": "“呜……手被绑着，你贴的时候轻一点……”",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_rec_res_3": "$self$红着脸扭了扭身子，却挣脱不开。",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_rec_1": "“黏糊糊的……你贴平整点啊，$target$。”",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_rec_2": "$self$红着脸微微仰起头：“只贴这么一小块，感觉反而更羞人了……”",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_rec_3": "“轻点按，别把皮肤扯疼了。”",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_doer_1": "“别动，$target$，我帮你把边角按平。”",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_doer_2": "$self$撕开背胶贴上去：“这样就不会松掉了。”",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_doer_3": "“稍微抬一下身子，马上就贴好了。”",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_fb_1": "“黏糊糊的……你贴平整点啊，$target$。”",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_fb_2": "$self$红着脸微微仰起头：“只贴这么一小块，感觉反而更羞人了……”",
+                "com_bodyEquipment_fit_lower_onTarget_Begin_fb_3": "“轻点按，别把皮肤扯疼了。”",
+                "com_bodyEquipment_fit_lower_onTarget_timestop_1": "动作告一段落，$self$依旧定格在原地，对私处留下的变化毫无所觉。",
+                "com_bodyEquipment_fit_lower_onTarget_timestop_2": "凝固的时间里，$self$连一根手指都未曾动弹，静静承受完了这一切。",
+                "com_bodyEquipment_fit_lower_onTarget_timestop_3": "停滞的空气归于平静，$self$神情如初，仿佛什么都未曾发生过。",
+                "com_bodyEquipment_fit_lower_onTarget_sleeping_1": "动作停下后，熟睡中的$self$轻轻叹了口气，又安稳地睡了过去。",
+                "com_bodyEquipment_fit_lower_onTarget_sleeping_2": "$self$在梦里咂了咂嘴，呼吸重新变得平稳，依旧没有醒来。",
+                "com_bodyEquipment_fit_lower_onTarget_sleeping_3": "沉睡的$self$翻了个微小的身，对刚才发生在私处上的事一无所知。",
+                "com_bodyEquipment_fit_lower_onTarget_unconscious_1": "一切结束后，昏迷中的$self$仍软软地靠在原处，呼吸微弱而平稳。",
+                "com_bodyEquipment_fit_lower_onTarget_unconscious_2": "失去意识的$self$依旧紧闭双眼，丝毫没有察觉刚才发生了什么。",
+                "com_bodyEquipment_fit_lower_onTarget_unconscious_3": "$self$无力地垂着头，毫无知觉地留在了原地。",
+                "com_bodyEquipment_fit_lower_onTarget_rec_res_1": "$self$红着脸小声嘟囔：“贴成这样……反而更让人在意了……”",
+                "com_bodyEquipment_fit_lower_onTarget_rec_res_2": "“呜，动弹不得就被贴上了，真拿你没办法。”",
+                "com_bodyEquipment_fit_lower_onTarget_rec_res_3": "$self$别开眼神，不敢低头去看。",
+                "com_bodyEquipment_fit_lower_onTarget_rec_1": "“贴得很牢呢……就是感觉有点紧绷绷的。”",
+                "com_bodyEquipment_fit_lower_onTarget_rec_2": "$self$低头瞄了一眼，脸颊发烫：“好吧，勉强算是遮住了。”",
+                "com_bodyEquipment_fit_lower_onTarget_rec_3": "“唔，撕下来的时候不会很疼吧……”",
+                "com_bodyEquipment_fit_lower_onTarget_doer_1": "“贴好了，边角都服服帖帖的。”",
+                "com_bodyEquipment_fit_lower_onTarget_doer_2": "$self$拍了拍手：“嗯，位置刚刚好。”",
+                "com_bodyEquipment_fit_lower_onTarget_doer_3": "“搞定，应该不会轻易掉下来。”",
+                "com_bodyEquipment_fit_lower_onTarget_fb_1": "“贴得很牢呢……就是感觉有点紧绷绷的。”",
+                "com_bodyEquipment_fit_lower_onTarget_fb_2": "$self$低头瞄了一眼，脸颊发烫：“好吧，勉强算是遮住了。”",
+                "com_bodyEquipment_fit_lower_onTarget_fb_3": "“唔，撕下来的时候不会很疼吧……”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_order_1": "“让我去贴这种东西？还是你自己动手吧。”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_order_2": "$self$摇了摇头：“我不想做这种事。”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_order_3": "“免了，这也太难为情了。”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_rec_1": "“不要啦，干嘛往我私处上贴这个！”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_rec_2": "$self$护住身子退开一步：“我不要贴，黏在皮肤上怪难受的。”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_rec_3": "“拿开啦，才不要贴这种东西！”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_doer_1": "“好吧，不想贴就不贴。”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_doer_2": "$self$收回手：“那我把它收起来了。”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_doer_3": "“行，听你的。”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_fb_1": "“不要啦，干嘛往我私处上贴这个！”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_fb_2": "$self$护住身子退开一步：“我不要贴，黏在皮肤上怪难受的。”",
+                "com_bodyEquipment_fit_lower_onTarget_Refuse_fb_3": "“拿开啦，才不要贴这种东西！”"
+            }
+        }
+    }
+}

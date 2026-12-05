@@ -287,6 +287,38 @@ public class Character_Personality
     }
 
     /// <summary>
+    /// Event kojo fetch counterpart of a command's overrideKojoEventID: the first node (AcceptanceMods, then
+    /// memberTypeMods / memberTypeMods2 / activityMods, nested under passing parents, same holders as
+    /// CollectApplicableAcceptanceMods) whose Requirement_KojoFetch names kojoID, that validates for self/target and
+    /// has a Result_EvaluationPackage.overrideKojoEventID. Empty when none - the fetch keeps kojoID.
+    /// </summary>
+    public string FindKojoFetchOverride(Character_Trainable self, Character_Trainable target, string kojoID, List<PersonalityAcceptanceMod> memberTypeMods = null, List<PersonalityAcceptanceMod> memberTypeMods2 = null, List<PersonalityAcceptanceMod> activityMods = null)
+    {
+        var found = FindKojoFetchOverride(AcceptanceMods, self, target, kojoID);
+        if (found == "") found = FindKojoFetchOverride(memberTypeMods, self, target, kojoID);
+        if (found == "") found = FindKojoFetchOverride(memberTypeMods2, self, target, kojoID);
+        if (found == "") found = FindKojoFetchOverride(activityMods, self, target, kojoID);
+        return found;
+    }
+
+    private static string FindKojoFetchOverride(List<PersonalityAcceptanceMod> mods, Character_Trainable self, Character_Trainable target, string kojoID)
+    {
+        if (mods == null) return "";
+        List<string> tooltip = null;
+        for (int i = 0; i < mods.Count; i++)
+        {
+            var node = mods[i];
+            if (node == null || !node.Validate(self, target, null, ref tooltip, out _, kojoID)) continue;
+            // only a node that names this kojo redirects it; a passing branch node without the requirement just opens its children
+            var key = node.Requirement_KojoFetch != null ? node.Result_EvaluationPackage?.overrideKojoEventID : null;
+            if (!string.IsNullOrEmpty(key)) return key;
+            var nested = FindKojoFetchOverride(node.AcceptanceMods, self, target, kojoID);
+            if (nested != "") return nested;
+        }
+        return "";
+    }
+
+    /// <summary>
     /// Default dialogue event ID -> event IDs played instead when this personality's character is the one talked to
     /// (tab_dialogue.Button_DialogueEvent via EventUtility.ResolveDialogueOverride). Tried in order, the first valid one
     /// runs; none valid -> the default event. A list here replaces the fallback personality's list for that event.

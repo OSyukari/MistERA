@@ -48,6 +48,14 @@ public class ActionPackage_Redress : ActionPackage
 
     [JsonProperty] new protected bool toggleRepeat = false;
 
+    /// <summary> undress / redress never repeat (the hiding field above does not stop the base setter) </summary>
+    [JsonIgnore]
+    public override bool PackageRepeat
+    {
+        get { return false; }
+        set { }
+    }
+
     protected override bool PreEvaluate()
     {
         isValid = true;

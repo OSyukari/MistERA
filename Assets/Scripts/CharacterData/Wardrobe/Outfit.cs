@@ -15,6 +15,12 @@ public class OutfitPiece
     public string nameOverwrite = "";
     public string organID = "";
     public int organIndex;
+    /// <summary>
+    /// Sex toy pieces only (OutfitUtility.IsToyPiece): the chosen slot of a slot-selectable toy (egg on Vagina / Clitoris...);
+    /// None for a fixed-slot toy and for clothing. A toy piece is never a virtual item - it is fetched from the wearer's
+    /// inventory (Character_Wardrobe toy pieces, Plan_OutfitSexToys.md).
+    /// </summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public BodyPartEquipSlot slot = BodyPartEquipSlot.None;
 
     public OutfitPiece() { }
     public OutfitPiece(string baseID, string nameOverwrite = "")
@@ -32,16 +38,23 @@ public class OutfitPiece
         {
             if (_name == null)
             {
-                _name = nameOverwrite != "" ? LocalizeDictionary.QueryThenParse(nameOverwrite) : LocalizeDictionary.QueryThenParse(baseID);
+                if (slot != BodyPartEquipSlot.None && scr_System_Serializer.current.GetByNameOrID_Item_Base(baseID) != null)
+                {
+                    // a slot-selectable toy is named with its slot, like the worn item ("阴道跳蛋")
+                    var probe = new Item_Instance(baseID, nameOverwrite);
+                    probe.SetBoundEquipSlot(slot);
+                    _name = probe.DisplayName;
+                }
+                else _name = nameOverwrite != "" ? LocalizeDictionary.QueryThenParse(nameOverwrite) : LocalizeDictionary.QueryThenParse(baseID);
             }
             return _name;
         }
     }
 
-    public OutfitPiece Clone() => new OutfitPiece(baseID, nameOverwrite) { organID = organID, organIndex = organIndex };
+    public OutfitPiece Clone() => new OutfitPiece(baseID, nameOverwrite) { organID = organID, organIndex = organIndex, slot = slot };
 
     internal bool Matches(OutfitPiece other) => other != null && baseID == other.baseID
-        && nameOverwrite == other.nameOverwrite && organID == other.organID && organIndex == other.organIndex;
+        && nameOverwrite == other.nameOverwrite && organID == other.organID && organIndex == other.organIndex && slot == other.slot;
 
     internal BodyInternal_Instance GetOrgan(Character_Body body)
     {
@@ -90,6 +103,13 @@ public class OutfitSet
     public bool overrideSkin = false;
     public bool overrideInner = false;
     public bool overrideOuter = false;
+
+    /// <summary>
+    /// Worn sex toys not asked for by this outfit's toy pieces come off when it is put on (true) or stay on (false).
+    /// The layer overrides never touch toys. Null (not set, older saves) = the key's default: OutfitUtility.DefaultOverrideInternal.
+    /// </summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] public bool? overrideInternal = null;
+    [JsonIgnore] public bool OverridesInternal => overrideInternal ?? OutfitUtility.DefaultOverrideInternal(key);
 
     /// <summary>
     /// true: only put on while standing in a room of the job giver the key belongs to (changing at the workplace);
@@ -209,6 +229,7 @@ public class OutfitSet
         copy.overrideSkin = overrideSkin;
         copy.overrideInner = overrideInner;
         copy.overrideOuter = overrideOuter;
+        copy.overrideInternal = overrideInternal;
         copy.limitToLocaleFaction = limitToLocaleFaction;
         if (sleepKeepLayers != null) copy.sleepKeepLayers.AddRange(sleepKeepLayers);
         if (restKeepLayers != null) copy.restKeepLayers.AddRange(restKeepLayers);
@@ -490,6 +511,92 @@ public static class OutfitUtility
     /// </summary>
     public static bool CanBePiece(OutfitPiece piece, out string reason) => CreatePiece(piece, out reason) != null;
 
+    // ---------------- sex toys (Docs/Wardrobe/Plan_OutfitSexToys.md) ---------------- //
+
+    /// <summary> the toy tags, as Character_Trainable.Undress keepTags (layer overrides never take toys off) </summary>
+    public static readonly List<string> ToyTags = new List<string> { "adult_toy", "bottle_insertable" };
+
+    /// <summary> the item is a sex toy: a vibrator, or tagged adult_toy / bottle_insertable </summary>
+    public static bool IsSexToy(Item_Instance item)
+    {
+        if (item == null) return false;
+        if (item.Comp_Vibrator != null) return true;
+        var tags = item.Tags;
+        return tags != null && (tags.Contains("adult_toy") || tags.Contains("bottle_insertable"));
+    }
+
+    public static bool IsSexToy(Item_Base itemBase)
+    {
+        if (itemBase == null) return false;
+        if (itemBase.Tags != null && (itemBase.Tags.Contains("adult_toy") || itemBase.Tags.Contains("bottle_insertable"))) return true;
+        if (itemBase.itemComps_Template != null)
+            for (int i = 0; i < itemBase.itemComps_Template.Count; i++)
+                if (itemBase.itemComps_Template[i]?.comp_Vibrator != null) return true;
+        return false;
+    }
+
+    public static bool IsToyPiece(OutfitPiece piece)
+        => piece != null && !string.IsNullOrEmpty(piece.baseID) && IsSexToy(scr_System_Serializer.current.GetByNameOrID_Item_Base(piece.baseID));
+
+    /// <summary>
+    /// The base a toy counts as: a preconfigured hidden variant (convertToBaseID, e.g. _vibrating_dildo_vagina) counts as its
+    /// configurable base, the way EquipmentEventUtility.NormalizeConfigurableItem rebases it when it is worn.
+    /// </summary>
+    public static string ToyBaseID(string baseID)
+    {
+        var itemBase = scr_System_Serializer.current.GetByNameOrID_Item_Base(baseID);
+        if (itemBase?.itemComps_Template != null)
+            for (int i = 0; i < itemBase.itemComps_Template.Count; i++)
+            {
+                var convert = itemBase.itemComps_Template[i]?.comp_Equippable?.convertToBaseID;
+                if (!string.IsNullOrEmpty(convert)) return convert;
+            }
+        return baseID ?? "";
+    }
+
+    /// <summary> the slot a toy item / piece is set to (bound slot; a preconfigured variant's fixed slot); None for a fixed-slot toy </summary>
+    public static BodyPartEquipSlot ToySlot(Item_Instance item)
+    {
+        var comp = item?.Comp_Equippable;
+        if (comp == null) return BodyPartEquipSlot.None;
+        if (item.boundEquipSlot != BodyPartEquipSlot.None) return item.boundEquipSlot;
+        // an unconverted preconfigured variant: its own slot, the one NormalizeConfigurableItem binds
+        if (!string.IsNullOrEmpty(comp.ConvertToBaseID) && comp.equipSlot.Count > 0) return comp.equipSlot[0];
+        return BodyPartEquipSlot.None;
+    }
+
+    /// <summary>
+    /// The toy item serves this toy piece: same (configurable) base; a worn one also in the piece's slot (an unworn one is
+    /// set to the piece's slot when fitted).
+    /// </summary>
+    public static bool ToyMatchesPiece(Item_Instance item, OutfitPiece piece, bool worn)
+    {
+        if (item == null || piece == null) return false;
+        if (ToyBaseID(item.BaseID) != ToyBaseID(piece.baseID)) return false;
+        return !worn || piece.slot == BodyPartEquipSlot.None || ToySlot(item) == piece.slot;
+    }
+
+    /// <summary>
+    /// The default of OutfitSet.overrideInternal by key: the own private / resting outfits (and the plain default clothes,
+    /// #inventory) take toys out; work, activity, visit and party outfits leave worn toys alone.
+    /// </summary>
+    public static bool DefaultOverrideInternal(string key)
+    {
+        switch (key)
+        {
+            case null:
+            case "":
+            case Key_Default:
+            case Key_Home:
+            case Key_HomeTemp:
+            case Key_Sleep:
+            case Key_SleepTemp:
+            case Key_Inventory:
+                return true;
+        }
+        return false;
+    }
+
     internal static Item_Instance CreatePiece(OutfitPiece piece, out string reason)
     {
         reason = "";
@@ -498,7 +605,8 @@ public static class OutfitUtility
             reason = "no base id";
             return null;
         }
-        if (scr_System_Serializer.current.GetByNameOrID_Item_Base(piece.baseID) == null)
+        var itemBase = scr_System_Serializer.current.GetByNameOrID_Item_Base(piece.baseID);
+        if (itemBase == null)
         {
             reason = $"base item [{piece.baseID}] not found";
             return null;
@@ -508,6 +616,27 @@ public static class OutfitUtility
         {
             reason = $"[{piece.baseID}] is not equippable";
             return null;
+        }
+        // a sex toy keeps per-instance state (cavity, vibration): its piece is only a reference, the worn toy is fetched
+        // from the wearer's inventory - the probe stands in for previews / validation only
+        if (IsSexToy(itemBase))
+        {
+            var comp = probe.Comp_Equippable;
+            if (comp.RequiresSlotConfig)
+            {
+                if (piece.slot == BodyPartEquipSlot.None || comp.SelectableEquipSlots == null || !comp.SelectableEquipSlots.Contains(piece.slot))
+                {
+                    reason = $"[{piece.baseID}] needs a slot of its selectable slots";
+                    return null;
+                }
+                probe.SetBoundEquipSlot(piece.slot);
+            }
+            else if (piece.slot != BodyPartEquipSlot.None)
+            {
+                reason = $"[{piece.baseID}] has a fixed slot";
+                return null;
+            }
+            return probe;
         }
         if (probe.HasInstanceState)
         {
@@ -558,6 +687,8 @@ public static class OutfitUtility
     /// <summary> unregistered item for a piece, carrying the virtual slot id as its RefID; null if the piece is invalid </summary>
     public static Item_Instance BuildVirtualItem(OutfitPiece piece, int virtualID)
     {
+        // toy pieces are worn from the inventory (Character_Wardrobe toy pieces), never as a virtual item
+        if (IsToyPiece(piece)) return null;
         var item = CreatePiece(piece, out var reason);
         if (item == null)
         {

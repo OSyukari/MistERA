@@ -37,8 +37,8 @@
       { "ID": "clothing_skin_panty" },
       { "ID": "clothing_skin_socks" },
       { "ID": "clothing_inner_shirt" },
-      { "ID": "clothing_jp_aoy_denim_jeans" },
-      { "ID": "clothing_jp_aoy_bomber_jacket" },
+      { "ID": "clothing_jp_denim_jeans" },
+      { "ID": "clothing_jp_bomber_jacket" },
       { "ID": "clothing_inner_boots" }
     ],
     "defaultHairstyle": { "hairstyleID": "hairstyle_straight_long", "slotSelection": { "front": "hair_front_side_swept" } },

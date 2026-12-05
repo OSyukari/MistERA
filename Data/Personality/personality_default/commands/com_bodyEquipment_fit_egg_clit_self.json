@@ -1,0 +1,139 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_egg_clit_self_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_bodyEquipment_fit_egg_clit_self_Begin_self_1",
+                                "com_bodyEquipment_fit_egg_clit_self_Begin_self_2",
+                                "com_bodyEquipment_fit_egg_clit_self_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_bodyEquipment_fit_egg_clit_self_Begin_fb_1",
+                                "com_bodyEquipment_fit_egg_clit_self_Begin_fb_2",
+                                "com_bodyEquipment_fit_egg_clit_self_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_egg_clit_self",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_bodyEquipment_fit_egg_clit_self_self_1",
+                                "com_bodyEquipment_fit_egg_clit_self_self_2",
+                                "com_bodyEquipment_fit_egg_clit_self_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_bodyEquipment_fit_egg_clit_self_fb_1",
+                                "com_bodyEquipment_fit_egg_clit_self_fb_2",
+                                "com_bodyEquipment_fit_egg_clit_self_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_egg_clit_self_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "com_bodyEquipment_fit_egg_clit_self_Refuse_self_1",
+                                "com_bodyEquipment_fit_egg_clit_self_Refuse_self_2",
+                                "com_bodyEquipment_fit_egg_clit_self_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "com_bodyEquipment_fit_egg_clit_self_Refuse_fb_1",
+                                "com_bodyEquipment_fit_egg_clit_self_Refuse_fb_2",
+                                "com_bodyEquipment_fit_egg_clit_self_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_bodyEquipment_fit_egg_clit_self_Begin_self_1": "“嗯……轻轻贴在阴蒂上就好。”",
+                "com_bodyEquipment_fit_egg_clit_self_Begin_self_2": "$self$低头仔细固定着，耳根发烫：“这样应该不会掉吧。”",
+                "com_bodyEquipment_fit_egg_clit_self_Begin_self_3": "“碰到的瞬间就有点发麻了……”",
+                "com_bodyEquipment_fit_egg_clit_self_Begin_fb_1": "“嗯……轻轻贴在阴蒂上就好。”",
+                "com_bodyEquipment_fit_egg_clit_self_Begin_fb_2": "$self$低头仔细固定着，耳根发烫：“这样应该不会掉吧。”",
+                "com_bodyEquipment_fit_egg_clit_self_Begin_fb_3": "“碰到的瞬间就有点发麻了……”",
+                "com_bodyEquipment_fit_egg_clit_self_self_1": "“嗯，贴得很牢，感觉好微妙啊。”",
+                "com_bodyEquipment_fit_egg_clit_self_self_2": "$self$轻轻吸了口气：“接下来只要不乱动就行了吧……”",
+                "com_bodyEquipment_fit_egg_clit_self_self_3": "“好了，已经固定在阴蒂上了。”",
+                "com_bodyEquipment_fit_egg_clit_self_fb_1": "“嗯，贴得很牢，感觉好微妙啊。”",
+                "com_bodyEquipment_fit_egg_clit_self_fb_2": "$self$轻轻吸了口气：“接下来只要不乱动就行了吧……”",
+                "com_bodyEquipment_fit_egg_clit_self_fb_3": "“好了，已经固定在阴蒂上了。”",
+                "com_bodyEquipment_fit_egg_clit_self_Refuse_self_1": "“自己往阴蒂上贴跳蛋？还是算了吧。”",
+                "com_bodyEquipment_fit_egg_clit_self_Refuse_self_2": "$self$把跳蛋放回一边：“太羞耻了。”",
+                "com_bodyEquipment_fit_egg_clit_self_Refuse_self_3": "“不了，我可不想折腾自己。”",
+                "com_bodyEquipment_fit_egg_clit_self_Refuse_fb_1": "“自己往阴蒂上贴跳蛋？还是算了吧。”",
+                "com_bodyEquipment_fit_egg_clit_self_Refuse_fb_2": "$self$把跳蛋放回一边：“太羞耻了。”",
+                "com_bodyEquipment_fit_egg_clit_self_Refuse_fb_3": "“不了，我可不想折腾自己。”"
+            }
+        }
+    }
+}

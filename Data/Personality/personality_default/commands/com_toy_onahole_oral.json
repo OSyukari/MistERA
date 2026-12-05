@@ -1,0 +1,181 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_onahole_oral_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_toy_onahole_oral_Begin_self_1",
+                                "com_toy_onahole_oral_Begin_self_2",
+                                "com_toy_onahole_oral_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_toy_onahole_oral_Begin_fb_1",
+                                "com_toy_onahole_oral_Begin_fb_2",
+                                "com_toy_onahole_oral_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_onahole_oral",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_toy_onahole_oral_self_1",
+                                "com_toy_onahole_oral_self_2",
+                                "com_toy_onahole_oral_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_toy_onahole_oral_fb_1",
+                                "com_toy_onahole_oral_fb_2",
+                                "com_toy_onahole_oral_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_onahole_oral_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "com_toy_onahole_oral_Refuse_self_1",
+                                "com_toy_onahole_oral_Refuse_self_2",
+                                "com_toy_onahole_oral_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "com_toy_onahole_oral_Refuse_fb_1",
+                                "com_toy_onahole_oral_Refuse_fb_2",
+                                "com_toy_onahole_oral_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_onahole_oral_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandClimax",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 高潮",
+                            "responses": [
+                                "com_toy_onahole_oral_Climax_self_1",
+                                "com_toy_onahole_oral_Climax_self_2",
+                                "com_toy_onahole_oral_Climax_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（任何状态）",
+                            "responses": [
+                                "com_toy_onahole_oral_Climax_fb_1",
+                                "com_toy_onahole_oral_Climax_fb_2",
+                                "com_toy_onahole_oral_Climax_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_toy_onahole_oral_Begin_self_1": "“唔……用唾液润滑吗……好羞人啊。”",
+                "com_toy_onahole_oral_Begin_self_2": "$self$红着脸凑近器具，轻轻舔湿了入口。",
+                "com_toy_onahole_oral_Begin_self_3": "“嗯……再多舔几下，这样待会儿才顺滑吧。”",
+                "com_toy_onahole_oral_Begin_fb_1": "“唔……用唾液润滑吗……好羞人啊。”",
+                "com_toy_onahole_oral_Begin_fb_2": "$self$红着脸凑近器具，轻轻舔湿了入口。",
+                "com_toy_onahole_oral_Begin_fb_3": "“嗯……再多舔几下，这样待会儿才顺滑吧。”",
+                "com_toy_onahole_oral_self_1": "“哈……里面应该够湿润了，别一直盯着我看啦。”",
+                "com_toy_onahole_oral_self_2": "$self$擦了擦嘴角，耳根通红：“弄好了。”",
+                "com_toy_onahole_oral_self_3": "“湿漉漉的……真让人不好意思。”",
+                "com_toy_onahole_oral_fb_1": "“哈……里面应该够湿润了，别一直盯着我看啦。”",
+                "com_toy_onahole_oral_fb_2": "$self$擦了擦嘴角，耳根通红：“弄好了。”",
+                "com_toy_onahole_oral_fb_3": "“湿漉漉的……真让人不好意思。”",
+                "com_toy_onahole_oral_Refuse_self_1": "“让我去舔那种东西？太脏了，才不要呢！”",
+                "com_toy_onahole_oral_Refuse_self_2": "$self$皱着眉把器具推开：“绝对不行！”",
+                "com_toy_onahole_oral_Refuse_self_3": "“怎么可能做这么羞耻的事，我拒绝！”",
+                "com_toy_onahole_oral_Refuse_fb_1": "“让我去舔那种东西？太脏了，才不要呢！”",
+                "com_toy_onahole_oral_Refuse_fb_2": "$self$皱着眉把器具推开：“绝对不行！”",
+                "com_toy_onahole_oral_Refuse_fb_3": "“怎么可能做这么羞耻的事，我拒绝！”",
+                "com_toy_onahole_oral_Climax_self_1": "“唔嗯……光是舔着就这么羞耻……啊、竟然去了……”",
+                "com_toy_onahole_oral_Climax_self_2": "$self$双腿发软，满脸通红地迎来了高潮。",
+                "com_toy_onahole_oral_Climax_self_3": "“哈啊……我怎么这么没用啊……”",
+                "com_toy_onahole_oral_Climax_fb_1": "“唔嗯……光是舔着就这么羞耻……啊、竟然去了……”",
+                "com_toy_onahole_oral_Climax_fb_2": "$self$双腿发软，满脸通红地迎来了高潮。",
+                "com_toy_onahole_oral_Climax_fb_3": "“哈啊……我怎么这么没用啊……”"
+            }
+        }
+    }
+}

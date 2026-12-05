@@ -1,0 +1,343 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_device_vibrate_C_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "时停中",
+                            "responses": [
+                                "com_device_vibrate_C_Begin_timestop_1",
+                                "com_device_vibrate_C_Begin_timestop_2",
+                                "com_device_vibrate_C_Begin_timestop_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "睡眠中",
+                            "responses": [
+                                "com_device_vibrate_C_Begin_sleeping_1",
+                                "com_device_vibrate_C_Begin_sleeping_2",
+                                "com_device_vibrate_C_Begin_sleeping_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "昏迷（非睡眠）",
+                            "responses": [
+                                "com_device_vibrate_C_Begin_unconscious_1",
+                                "com_device_vibrate_C_Begin_unconscious_2",
+                                "com_device_vibrate_C_Begin_unconscious_3"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_device_vibrate_C_Begin_self_1",
+                                "com_device_vibrate_C_Begin_self_2",
+                                "com_device_vibrate_C_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_device_vibrate_C_Begin_fb_1",
+                                "com_device_vibrate_C_Begin_fb_2",
+                                "com_device_vibrate_C_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_device_vibrate_C",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "时停中",
+                            "responses": [
+                                "com_device_vibrate_C_timestop_1",
+                                "com_device_vibrate_C_timestop_2",
+                                "com_device_vibrate_C_timestop_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "睡眠中",
+                            "responses": [
+                                "com_device_vibrate_C_sleeping_1",
+                                "com_device_vibrate_C_sleeping_2",
+                                "com_device_vibrate_C_sleeping_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "昏迷（非睡眠）",
+                            "responses": [
+                                "com_device_vibrate_C_unconscious_1",
+                                "com_device_vibrate_C_unconscious_2",
+                                "com_device_vibrate_C_unconscious_3"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_device_vibrate_C_self_1",
+                                "com_device_vibrate_C_self_2",
+                                "com_device_vibrate_C_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_device_vibrate_C_fb_1",
+                                "com_device_vibrate_C_fb_2",
+                                "com_device_vibrate_C_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_device_vibrate_C_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "com_device_vibrate_C_Refuse_self_1",
+                                "com_device_vibrate_C_Refuse_self_2",
+                                "com_device_vibrate_C_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "com_device_vibrate_C_Refuse_fb_1",
+                                "com_device_vibrate_C_Refuse_fb_2",
+                                "com_device_vibrate_C_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_device_vibrate_C_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandClimax",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "时停中",
+                            "responses": [
+                                "com_device_vibrate_C_Climax_timestop_1",
+                                "com_device_vibrate_C_Climax_timestop_2",
+                                "com_device_vibrate_C_Climax_timestop_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "睡眠中",
+                            "responses": [
+                                "com_device_vibrate_C_Climax_sleeping_1",
+                                "com_device_vibrate_C_Climax_sleeping_2",
+                                "com_device_vibrate_C_Climax_sleeping_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "昏迷（非睡眠）",
+                            "responses": [
+                                "com_device_vibrate_C_Climax_unconscious_1",
+                                "com_device_vibrate_C_Climax_unconscious_2",
+                                "com_device_vibrate_C_Climax_unconscious_3"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 高潮",
+                            "responses": [
+                                "com_device_vibrate_C_Climax_self_1",
+                                "com_device_vibrate_C_Climax_self_2",
+                                "com_device_vibrate_C_Climax_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（任何状态）",
+                            "responses": [
+                                "com_device_vibrate_C_Climax_fb_1",
+                                "com_device_vibrate_C_Climax_fb_2",
+                                "com_device_vibrate_C_Climax_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_device_vibrate_C_Begin_timestop_1": "静止的空气里，$self$一动不动地任由动作靠近阴蒂，神情还停在方才那一瞬。",
+                "com_device_vibrate_C_Begin_timestop_2": "$self$垂着眼毫无知觉，连呼吸都凝固在原处，对阴蒂即将发生的事一无所知。",
+                "com_device_vibrate_C_Begin_timestop_3": "时间停滞着，$self$没有任何防备，只任由$target$贴近自己的阴蒂。",
+                "com_device_vibrate_C_Begin_sleeping_1": "$self$在睡梦里含糊地咕哝了一声，阴蒂被触碰时身子轻轻一颤却没有睁眼。",
+                "com_device_vibrate_C_Begin_sleeping_2": "熟睡中的$self$呼吸平稳，只是被微凉的触感惊得皱了皱眉。",
+                "com_device_vibrate_C_Begin_sleeping_3": "$self$沉在梦里毫无防备，面对凑近阴蒂的动作毫无察觉。",
+                "com_device_vibrate_C_Begin_unconscious_1": "昏迷中的$self$毫无知觉，身子软绵绵地陷在原处任人靠近。",
+                "com_device_vibrate_C_Begin_unconscious_2": "$self$合着眼皮没有半点反应，对阴蒂上的触碰全无察觉。",
+                "com_device_vibrate_C_Begin_unconscious_3": "失去意识的$self$呼吸微弱，无力地任由$target$触碰着阴蒂。",
+                "com_device_vibrate_C_Begin_self_1": "“唔嗯……！阴蒂突然震起来了……好麻……”",
+                "com_device_vibrate_C_Begin_self_2": "$self$猛地吸了口气，双腿微夹：“呀……怎么又开始震了……”",
+                "com_device_vibrate_C_Begin_self_3": "“哈啊……嗡嗡地传进身子里，快站不稳了……”",
+                "com_device_vibrate_C_Begin_fb_1": "“唔嗯……！阴蒂突然震起来了……好麻……”",
+                "com_device_vibrate_C_Begin_fb_2": "$self$猛地吸了口气，双腿微夹：“呀……怎么又开始震了……”",
+                "com_device_vibrate_C_Begin_fb_3": "“哈啊……嗡嗡地传进身子里，快站不稳了……”",
+                "com_device_vibrate_C_timestop_1": "动作告一段落，$self$依旧定格在原地，对阴蒂留下的变化毫无所觉。",
+                "com_device_vibrate_C_timestop_2": "凝固的时间里，$self$连一根手指都未曾动弹，静静承受完了这一切。",
+                "com_device_vibrate_C_timestop_3": "停滞的空气归于平静，$self$神情如初，仿佛什么都未曾发生过。",
+                "com_device_vibrate_C_sleeping_1": "动作停下后，熟睡中的$self$轻轻叹了口气，又安稳地睡了过去。",
+                "com_device_vibrate_C_sleeping_2": "$self$在梦里咂了咂嘴，呼吸重新变得平稳，依旧没有醒来。",
+                "com_device_vibrate_C_sleeping_3": "沉睡的$self$翻了个微小的身，对刚才发生在阴蒂上的事一无所知。",
+                "com_device_vibrate_C_unconscious_1": "一切结束后，昏迷中的$self$仍软软地靠在原处，呼吸微弱而平稳。",
+                "com_device_vibrate_C_unconscious_2": "失去意识的$self$依旧紧闭双眼，丝毫没有察觉刚才发生了什么。",
+                "com_device_vibrate_C_unconscious_3": "$self$无力地垂着头，毫无知觉地留在了原地。",
+                "com_device_vibrate_C_self_1": "“哈……呼……刚才那一阵震得人浑身发软……”",
+                "com_device_vibrate_C_self_2": "$self$脸颊潮红，轻轻喘着气：“阴蒂还在发麻呢……”",
+                "com_device_vibrate_C_self_3": "“唔……余韵还没散，好难熬啊……”",
+                "com_device_vibrate_C_fb_1": "“哈……呼……刚才那一阵震得人浑身发软……”",
+                "com_device_vibrate_C_fb_2": "$self$脸颊潮红，轻轻喘着气：“阴蒂还在发麻呢……”",
+                "com_device_vibrate_C_fb_3": "“唔……余韵还没散，好难熬啊……”",
+                "com_device_vibrate_C_Refuse_self_1": "“呜……不要再震了……”",
+                "com_device_vibrate_C_Refuse_self_2": "$self$咬着唇强忍着异样。",
+                "com_device_vibrate_C_Refuse_self_3": "“不行，再这样下去要受不了了……”",
+                "com_device_vibrate_C_Refuse_fb_1": "“呜……不要再震了……”",
+                "com_device_vibrate_C_Refuse_fb_2": "$self$咬着唇强忍着异样。",
+                "com_device_vibrate_C_Refuse_fb_3": "“不行，再这样下去要受不了了……”",
+                "com_device_vibrate_C_Climax_timestop_1": "时间凝固着，$self$毫无知觉，唯有阴蒂在静止中微不可察地痉挛了一下。",
+                "com_device_vibrate_C_Climax_timestop_2": "静止的空气里，$self$神情定格在原处，身体却本能地泄出了高潮。",
+                "com_device_vibrate_C_Climax_timestop_3": "$self$一动不动地停在时停中，对阴蒂深处涌上的高潮一无所知。",
+                "com_device_vibrate_C_Climax_sleeping_1": "熟睡中的$self$眉头轻蹙，在梦里发出一声含糊的闷哼，身子微微发颤。",
+                "com_device_vibrate_C_Climax_sleeping_2": "$self$沉在睡梦里没有睁眼，呼吸骤然急促，双腿不自觉地并紧。",
+                "com_device_vibrate_C_Climax_sleeping_3": "睡意未散的$self$轻颤着咬住下唇，在无意识中迎来了高潮。",
+                "com_device_vibrate_C_Climax_unconscious_1": "昏迷中的$self$毫无知觉，唯有身躯在刺激下本能地剧烈抽搐了一下。",
+                "com_device_vibrate_C_Climax_unconscious_2": "失去意识的$self$眼皮紧闭，阴蒂却在余韵中无力地痉挛着。",
+                "com_device_vibrate_C_Climax_unconscious_3": "$self$软绵绵地陷在原处，毫无意识地承受了这阵高潮。",
+                "com_device_vibrate_C_Climax_self_1": "“不行了……震得太厉害了……啊、要去了——！”",
+                "com_device_vibrate_C_Climax_self_2": "$self$浑身剧烈一颤，捂住嘴发出压抑的娇喘：“唔嗯……高潮了……”",
+                "com_device_vibrate_C_Climax_self_3": "“阴蒂麻得受不了了……哈啊……去了……！”",
+                "com_device_vibrate_C_Climax_fb_1": "“不行了……震得太厉害了……啊、要去了——！”",
+                "com_device_vibrate_C_Climax_fb_2": "$self$浑身剧烈一颤，捂住嘴发出压抑的娇喘：“唔嗯……高潮了……”",
+                "com_device_vibrate_C_Climax_fb_3": "“阴蒂麻得受不了了……哈啊……去了……！”"
+            }
+        }
+    }
+}

@@ -79,7 +79,8 @@
                 "trace_tattoo_owner_lower_tooltip": "A tattoo marking ownership, inked by $name$ ($race$).",
                 "trace_clean_removed": "$trace$ on the $location$",
                 "trace_clean_dried": "$trace$ on the $location$ (dried onto the skin after wiping)",
-                "trace_clean_separator": ", "
+                "trace_clean_separator": ", ",
+                "sex_end_toys_cleaned": "Cleaned the used toys: $items$"
             }
         }
     }

@@ -1,0 +1,223 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_onahole_self_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_toy_onahole_self_Begin_self_1",
+                                "com_toy_onahole_self_Begin_self_2",
+                                "com_toy_onahole_self_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_toy_onahole_self_Begin_fb_1",
+                                "com_toy_onahole_self_Begin_fb_2",
+                                "com_toy_onahole_self_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_onahole_self_Ongoing",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 进行中",
+                            "responses": [
+                                "com_toy_onahole_self_Ongoing_self_1",
+                                "com_toy_onahole_self_Ongoing_self_2",
+                                "com_toy_onahole_self_Ongoing_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_toy_onahole_self_Ongoing_fb_1",
+                                "com_toy_onahole_self_Ongoing_fb_2",
+                                "com_toy_onahole_self_Ongoing_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_onahole_self",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_toy_onahole_self_self_1",
+                                "com_toy_onahole_self_self_2",
+                                "com_toy_onahole_self_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_toy_onahole_self_fb_1",
+                                "com_toy_onahole_self_fb_2",
+                                "com_toy_onahole_self_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_onahole_self_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "com_toy_onahole_self_Refuse_self_1",
+                                "com_toy_onahole_self_Refuse_self_2",
+                                "com_toy_onahole_self_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "com_toy_onahole_self_Refuse_fb_1",
+                                "com_toy_onahole_self_Refuse_fb_2",
+                                "com_toy_onahole_self_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_onahole_self_Climax",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandClimax",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 高潮",
+                            "responses": [
+                                "com_toy_onahole_self_Climax_self_1",
+                                "com_toy_onahole_self_Climax_self_2",
+                                "com_toy_onahole_self_Climax_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（任何状态）",
+                            "responses": [
+                                "com_toy_onahole_self_Climax_fb_1",
+                                "com_toy_onahole_self_Climax_fb_2",
+                                "com_toy_onahole_self_Climax_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_toy_onahole_self_Begin_self_1": "“唔……套进去好紧实，软绵绵的……”",
+                "com_toy_onahole_self_Begin_self_2": "$self$咬着唇开始上下套弄：“嗯……这样摩擦起来好舒服……”",
+                "com_toy_onahole_self_Begin_self_3": "“哈啊……比用手还要包裹得紧呢……”",
+                "com_toy_onahole_self_Begin_fb_1": "“唔……套进去好紧实，软绵绵的……”",
+                "com_toy_onahole_self_Begin_fb_2": "$self$咬着唇开始上下套弄：“嗯……这样摩擦起来好舒服……”",
+                "com_toy_onahole_self_Begin_fb_3": "“哈啊……比用手还要包裹得紧呢……”",
+                "com_toy_onahole_self_Ongoing_self_1": "“哈啊……嗯……越撸越顺滑了……”",
+                "com_toy_onahole_self_Ongoing_self_2": "$self$呼吸凌乱，手里加快了套弄的速度。",
+                "com_toy_onahole_self_Ongoing_self_3": "“唔……好紧、好舒服……”",
+                "com_toy_onahole_self_Ongoing_fb_1": "“哈啊……嗯……越撸越顺滑了……”",
+                "com_toy_onahole_self_Ongoing_fb_2": "$self$呼吸凌乱，手里加快了套弄的速度。",
+                "com_toy_onahole_self_Ongoing_fb_3": "“唔……好紧、好舒服……”",
+                "com_toy_onahole_self_self_1": "“哈啊……呼……用这个自慰也太舒服了吧……”",
+                "com_toy_onahole_self_self_2": "$self$缓了缓呼吸，脸颊微烫。",
+                "com_toy_onahole_self_self_3": "“嗯……感觉浑身都轻松了不少。”",
+                "com_toy_onahole_self_fb_1": "“哈啊……呼……用这个自慰也太舒服了吧……”",
+                "com_toy_onahole_self_fb_2": "$self$缓了缓呼吸，脸颊微烫。",
+                "com_toy_onahole_self_fb_3": "“嗯……感觉浑身都轻松了不少。”",
+                "com_toy_onahole_self_Refuse_self_1": "“现在不想用这个自慰，算了吧。”",
+                "com_toy_onahole_self_Refuse_self_2": "$self$把器具放回一边：“没兴致。”",
+                "com_toy_onahole_self_Refuse_self_3": "“不了，还是算了。”",
+                "com_toy_onahole_self_Refuse_fb_1": "“现在不想用这个自慰，算了吧。”",
+                "com_toy_onahole_self_Refuse_fb_2": "$self$把器具放回一边：“没兴致。”",
+                "com_toy_onahole_self_Refuse_fb_3": "“不了，还是算了。”",
+                "com_toy_onahole_self_Climax_self_1": "“啊……要去了……全、全射进去了——！”",
+                "com_toy_onahole_self_Climax_self_2": "$self$紧握着器具浑身发颤，迎来了强烈的高潮。",
+                "com_toy_onahole_self_Climax_self_3": "“哈啊……呼……太舒服了……”",
+                "com_toy_onahole_self_Climax_fb_1": "“啊……要去了……全、全射进去了——！”",
+                "com_toy_onahole_self_Climax_fb_2": "$self$紧握着器具浑身发颤，迎来了强烈的高潮。",
+                "com_toy_onahole_self_Climax_fb_3": "“哈啊……呼……太舒服了……”"
+            }
+        }
+    }
+}

@@ -71,9 +71,9 @@
         "Entries": {
             "zh-cn": {
                 "clothing_neon_costume_dress": "角色扮演连衣裙",
-                "clothing_neon_costume_dress_tooltip": "店售角色扮演服饰，可通过衣柜穿戴。",
+                "clothing_neon_costume_dress_tooltip": "修身的角色扮演连衣裙。",
                 "clothing_neon_harness": "皮革束带装",
-                "clothing_neon_harness_tooltip": "装饰性皮革束带，可通过衣柜穿戴，不附带拘束或权限效果。",
+                "clothing_neon_harness_tooltip": "由数条皮革带组成的上身配饰。",
                 "item_neon_novelty_vibrator": "包装好的按摩棒",
                 "item_neon_novelty_vibrator_tooltip": "成人用品店的零售商品。目前仅为物品，尚无使用指令。"
             }

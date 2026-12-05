@@ -192,8 +192,8 @@
                             "outfit": {
                                 "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
                                 "pieces": [
-                                    { "baseID": "clothing_jp_dkn_racerback_tank" },
-                                    { "baseID": "clothing_jp_dkn_running_shorts" }
+                                    { "baseID": "clothing_jp_racerback_tank" },
+                                    { "baseID": "clothing_jp_running_shorts" }
                                 ]
                             },
                             "conditionalOutfits": [
@@ -205,9 +205,9 @@
                                     "outfit": {
                                         "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
                                         "pieces": [
-                                            { "baseID": "clothing_jp_dkn_sports_bra" },
-                                            { "baseID": "clothing_jp_dkn_racerback_tank" },
-                                            { "baseID": "clothing_jp_dkn_yoga_leggings" }
+                                            { "baseID": "clothing_jp_sports_bra" },
+                                            { "baseID": "clothing_jp_racerback_tank" },
+                                            { "baseID": "clothing_jp_yoga_leggings" }
                                         ]
                                     }
                                 },
@@ -219,8 +219,8 @@
                                     "outfit": {
                                         "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
                                         "pieces": [
-                                            { "baseID": "clothing_jp_dkn_jersey_top" },
-                                            { "baseID": "clothing_jp_dkn_running_shorts" }
+                                            { "baseID": "clothing_jp_jersey_top" },
+                                            { "baseID": "clothing_jp_running_shorts" }
                                         ]
                                     }
                                 }
@@ -251,8 +251,8 @@
                             "outfit": {
                                 "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
                                 "pieces": [
-                                    { "baseID": "clothing_jp_dkn_racerback_tank" },
-                                    { "baseID": "clothing_jp_dkn_running_shorts" }
+                                    { "baseID": "clothing_jp_racerback_tank" },
+                                    { "baseID": "clothing_jp_running_shorts" }
                                 ]
                             },
                             "conditionalOutfits": [
@@ -264,9 +264,9 @@
                                     "outfit": {
                                         "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
                                         "pieces": [
-                                            { "baseID": "clothing_jp_dkn_sports_bra" },
-                                            { "baseID": "clothing_jp_dkn_racerback_tank" },
-                                            { "baseID": "clothing_jp_dkn_yoga_leggings" }
+                                            { "baseID": "clothing_jp_sports_bra" },
+                                            { "baseID": "clothing_jp_racerback_tank" },
+                                            { "baseID": "clothing_jp_yoga_leggings" }
                                         ]
                                     }
                                 },
@@ -278,8 +278,8 @@
                                     "outfit": {
                                         "overrideSkin": false, "overrideInner": true, "overrideOuter": true,
                                         "pieces": [
-                                            { "baseID": "clothing_jp_dkn_jersey_top" },
-                                            { "baseID": "clothing_jp_dkn_running_shorts" }
+                                            { "baseID": "clothing_jp_jersey_top" },
+                                            { "baseID": "clothing_jp_running_shorts" }
                                         ]
                                     }
                                 }
@@ -307,8 +307,8 @@
                             "outfit": {
                                 "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
                                 "pieces": [
-                                    { "baseID": "clothing_jp_dkn_swim_trunks" },
-                                    { "baseID": "clothing_jp_dkn_rash_guard" }
+                                    { "baseID": "clothing_jp_swim_trunks" },
+                                    { "baseID": "clothing_jp_rash_guard" }
                                 ]
                             },
                             "conditionalOutfits": [
@@ -320,7 +320,7 @@
                                     "outfit": {
                                         "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
                                         "pieces": [
-                                            { "baseID": "clothing_jp_dkn_swimsuit_onepiece" }
+                                            { "baseID": "clothing_jp_swimsuit_onepiece" }
                                         ]
                                     }
                                 },
@@ -332,7 +332,7 @@
                                     "outfit": {
                                         "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
                                         "pieces": [
-                                            { "baseID": "clothing_jp_dkn_swim_trunks" }
+                                            { "baseID": "clothing_jp_swim_trunks" }
                                         ]
                                     }
                                 }
@@ -380,7 +380,7 @@
                             "outfit": {
                                 "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
                                 "pieces": [
-                                    { "baseID": "clothing_jp_dkn_bathtowel_wrap" }
+                                    { "baseID": "clothing_jp_bathtowel_wrap" }
                                 ]
                             },
                             "conditionalOutfits": [
@@ -392,7 +392,7 @@
                                     "outfit": {
                                         "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
                                         "pieces": [
-                                            { "baseID": "clothing_jp_dkn_bathtowel_wrap" }
+                                            { "baseID": "clothing_jp_bathtowel_wrap" }
                                         ]
                                     }
                                 },
@@ -404,7 +404,7 @@
                                     "outfit": {
                                         "overrideSkin": true, "overrideInner": true, "overrideOuter": true,
                                         "pieces": [
-                                            { "baseID": "clothing_jp_dkn_bathtowel_waist" }
+                                            { "baseID": "clothing_jp_bathtowel_waist" }
                                         ]
                                     }
                                 }

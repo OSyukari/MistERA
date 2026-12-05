@@ -460,7 +460,8 @@
                 "trace_tattoo_owner_lower_tooltip": "标记所有权的纹身，由$name$（$race$）纹上。",
                 "trace_clean_removed": "$location$上的$trace$",
                 "trace_clean_dried": "$location$上的$trace$（擦过后干在了皮肤上）",
-                "trace_clean_separator": "、"
+                "trace_clean_separator": "、",
+                "sex_end_toys_cleaned": "清理了用过的玩具：$items$"
             }
         }
     }

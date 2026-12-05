@@ -38,10 +38,10 @@
     }
   ],
 
-  "_comment_required": "pair: the receiver declining, the doer declining a third party's order, and the doer reacting to the receiver's refusal (EvaluationPackage.LogMessage_Kojo: after a receiver refusal the doer still fetches `_Refuse`, no refusal context) - without their own branch both doer cases fall through to the generic fallback, whose lines are written as the receiver's refusal.",
+  "_comment_required": "pair: the receiver declining, the doer declining a third party's order (only orderable commands - comTag sex / allowedDuringSex; the player can't order the rest, v45), and the doer reacting to the receiver's refusal (EvaluationPackage.LogMessage_Kojo: after a receiver refusal the doer still fetches `_Refuse`, no refusal context) - without their own branch both doer cases fall through to the generic fallback, whose lines are written as the receiver's refusal.",
   "required": [
     { "path": ["receiver"], "when": ["pair"] },
-    { "path": ["declinedOrder"], "when": ["pair"] },
+    { "path": ["declinedOrder"], "when": ["pair", "orderable"] },
     { "path": ["doer"], "when": ["pair"], "label": "施方被拒绝（受方拒绝后施方的反应）" }
   ]
 }

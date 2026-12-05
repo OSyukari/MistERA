@@ -23,6 +23,7 @@
             "id":"clothing_skin_bra",
             "promptTags":["bra"],
             "Tags":["underwear"],
+            "value":1500,
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Equippable",
@@ -39,6 +40,7 @@
             "id":"clothing_skin_panty",
             "promptTags":["panties"],
             "Tags":["underwear"],
+            "value":700,
             "itemComps_Template":[
                 {
                     "compType":"ItemComponent_Equippable",

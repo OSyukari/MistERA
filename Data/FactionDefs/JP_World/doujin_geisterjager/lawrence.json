@@ -45,8 +45,8 @@
     ],
     "initialInventory": [{ "ID": "clothing_skin_briefs" },
       { "ID": "clothing_skin_socks" },
-      { "ID": "clothing_jp_aoy_dress_shirt" },
-      { "ID": "clothing_jp_aoy_chino_pants" },
+      { "ID": "clothing_jp_dress_shirt" },
+      { "ID": "clothing_jp_chino_pants" },
       { "ID": "clothing_outer_longcoat" },
       { "ID": "clothing_inner_boots" }
     ],

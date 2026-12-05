@@ -1,10 +1,31 @@
 {
-    "_comment": "com_furniture_restroom_fix's result event, self = the doer (Docs/Body/Plan_InternalFluidFlow.md §7). Always runs: optional spit-out of the mouth's contents (NPC auto-accepts via npcDecides, the player chooses), then the face is always washed (every temporary trace on the head off). Every step has its own line; nothing done -> a plain 'freshened up and took a breather' line. Lines stay location-neutral: the COM runs at restrooms and at bedroom dressers (furniture_dresser).",
+    "_comment": "Fix Clothes / Change Outfit result event (Docs/Wardrobe/Plan_FreshenUpChangeOutfit.md §5), self = the doer = the one being fixed / changed; receiver = helpers. Entry labels: 'fix' (com_furniture_restroom_fix: clean up, then redress what is worn) and 'change' (com_furniture_changeOutfit: clean up, then pick an outfit - the player when they are self or a helper, else the NPC takes the wanted one). Clean-up (Docs/Body/Plan_InternalFluidFlow.md §7): optional spit-out of the mouth's contents (NPC auto-accepts via npcDecides, the player chooses), then the face is always washed. Every step has its own line; nothing done -> a plain 'freshened up and took a breather' line. Lines stay location-neutral: the COMs run at restrooms, bedroom dressers (furniture_dresser) and changing spots.",
     "Events": {
         "list": [
             {
                 "ID": "com_furniture_restroom_fix_clean",
+                "_comment": "old ID (mods / in-flight saves): the Fix Clothes flow",
                 "events": [
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "alias", "line": "", "nextEventID": "com_furniture_freshen_event", "nextEntryLabel": "fix" }
+                ]
+            },
+            {
+                "ID": "com_furniture_freshen_event",
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "fix",
+                        "options": [
+                            { "option": "fix clothes", "Results": [{ "Type": "SetAppendString", "arguments": ["freshen_mode", "fix"] }, { "Type": "JumpToLabel", "arguments": ["", "expel_gate"] }] }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "change",
+                        "options": [
+                            { "option": "change outfit", "Results": [{ "Type": "SetAppendString", "arguments": ["freshen_mode", "change"] }, { "Type": "JumpToLabel", "arguments": ["", "expel_gate"] }] }
+                        ]
+                    },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "expel_gate",
@@ -44,14 +65,68 @@
                         "label": "wash",
                         "options": [
                             { "option": "face washed", "Results": [{ "Type": "WashTraces", "arguments": ["self", "fixWashReport", "head"] }, { "Type": "JumpToLabel", "arguments": ["", "wash_line"] }] },
-                            { "option": "nothing to wash", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "result"] }] }
+                            { "option": "nothing to wash", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "after_cleanup"] }] }
                         ]
                     },
-                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "wash_line", "line": "fixclothes_wash", "nextEntryLabel": "result" },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "wash_line", "line": "fixclothes_wash", "nextEntryLabel": "after_cleanup" },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "after_cleanup",
+                        "options": [
+                            { "option": "change outfit", "Results": [{ "Type": "AppendStringEquals", "arguments": ["freshen_mode", "change"] }, { "Type": "JumpToLabel", "arguments": ["", "outfit_chooser"] }] },
+                            { "option": "fix clothes", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "redress"] }] }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "_comment": "redress what is worn: own unworn clothes (and the active outfit's taken-off pieces) back into empty slots - no line of its own, the result's lines cover it",
+                        "label": "redress",
+                        "options": [
+                            { "option": "redress", "Results": [{ "Type": "Redress", "arguments": ["self"] }, { "Type": "JumpToLabel", "arguments": ["", "result"] }] }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "_comment": "the player picks when they are self or a helper; NPCs only: no question at all - straight to the wanted outfit (#wanted = EventExecutors_Wardrobe.WantedKey)",
+                        "label": "outfit_chooser",
+                        "options": [
+                            { "option": "player picks", "Results": [{ "Type": "FilterTargets", "arguments": ["actor", "freshen_player", "player"] }, { "Type": "JumpToLabel", "arguments": ["", "outfit_list"] }] },
+                            { "option": "npc only", "Results": [{ "Type": "SetAppendString", "arguments": ["freshen_outfit", "#wanted"] }, { "Type": "JumpToLabel", "arguments": ["", "outfit_apply"] }] }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outfit_list",
+                        "options": [
+                            { "option": "has outfits", "Results": [{ "Type": "ListWardrobeOutfits", "arguments": ["freshen_outfits", "self", "freshen_outfit"] }, { "Type": "ExistStoredOptions", "arguments": ["freshen_outfits"] }, { "Type": "JumpToLabel", "arguments": ["", "outfit_question"] }] },
+                            { "option": "no wardrobe", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "redress"] }] }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "outfit_question", "question": "fixclothes_outfit_question",
+                        "loadOptionsKey": "freshen_outfits",
+                        "loadOptionsResults": [{ "Type": "JumpToLabel", "arguments": ["", "outfit_apply"] }],
+                        "options": []
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "outfit_apply",
+                        "options": [
+                            { "option": "changed", "Results": [{ "Type": "ApplySelectedOutfit", "arguments": ["self", "freshen_outfit", "actor"] }, { "Type": "JumpToLabel", "arguments": ["", "outfit_line"] }] },
+                            { "option": "unchanged", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "result"] }] }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "outfit_line", "line": "fixclothes_outfit_changed", "nextEntryLabel": "result",
+                        "Results": [{ "Type": "SetAppendString", "arguments": ["freshen_changed", "true"] }]
+                    },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "result",
                         "options": [
+                            { "option": "changed outfit", "Results": [{ "Type": "ExistAppendStrings", "arguments": ["freshen_changed"] }, { "Type": "JumpToLabel", "arguments": ["", "end"] }] },
                             { "option": "spat out", "Results": [{ "Type": "ExistAppendStrings", "arguments": ["deflateMemory"] }, { "Type": "JumpToLabel", "arguments": ["", "end"] }] },
                             { "option": "washed", "Results": [{ "Type": "ExistAppendStrings", "arguments": ["fixWashReport"] }, { "Type": "JumpToLabel", "arguments": ["", "end"] }] },
                             { "option": "nothing happened", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "plain"] }] }
@@ -79,7 +154,9 @@
                 "fixclothes_expel_declined": "$self.name$没有吐，任由嘴里的东西留着。",
                 "fixclothes_expel_mouth": "$self.name$把嘴里的东西吐了出来，又擦干净了嘴角。$fixMouthMsg$。",
                 "fixclothes_wash": "$self.name$仔细地把脸清理干净，去掉了$fixWashReport$。",
-                "fixclothes_plain": "$self.name$整理好仪容，顺便歇了口气。"
+                "fixclothes_plain": "$self.name$整理好仪容，顺便歇了口气。",
+                "fixclothes_outfit_question": "$self.name$整理好了仪容。要换上哪一套衣服？",
+                "fixclothes_outfit_changed": "$self.name$换好了衣服，对着镜子把衣角拉平。"
             }
         }
     }

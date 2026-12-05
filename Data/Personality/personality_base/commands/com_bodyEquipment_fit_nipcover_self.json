@@ -1,0 +1,139 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_nipcover_self_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_nipcover_self_Begin_self_1",
+                                "pb_com_bodyEquipment_fit_nipcover_self_Begin_self_2",
+                                "pb_com_bodyEquipment_fit_nipcover_self_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_nipcover_self_Begin_fb_1",
+                                "pb_com_bodyEquipment_fit_nipcover_self_Begin_fb_2",
+                                "pb_com_bodyEquipment_fit_nipcover_self_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_nipcover_self",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_nipcover_self_self_1",
+                                "pb_com_bodyEquipment_fit_nipcover_self_self_2",
+                                "pb_com_bodyEquipment_fit_nipcover_self_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_nipcover_self_fb_1",
+                                "pb_com_bodyEquipment_fit_nipcover_self_fb_2",
+                                "pb_com_bodyEquipment_fit_nipcover_self_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_nipcover_self_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_self_1",
+                                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_self_2",
+                                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_fb_1",
+                                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_fb_2",
+                                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_bodyEquipment_fit_nipcover_self_Begin_self_1": "“行吧，对准贴上去就行。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Begin_self_2": "$self$按平边角：“别贴歪了。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Begin_self_3": "“稍微有点紧，不过还行。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Begin_fb_1": "“行吧，对准贴上去就行。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Begin_fb_2": "$self$按平边角：“别贴歪了。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Begin_fb_3": "“稍微有点紧，不过还行。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_self_1": "“贴稳了，凑合吧。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_self_2": "$self$按了按边角：“还算平整。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_self_3": "“行了，就这样。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_fb_1": "“贴稳了，凑合吧。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_fb_2": "$self$按了按边角：“还算平整。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_fb_3": "“行了，就这样。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_self_1": "“不想往自己身上贴这玩意儿，算了。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_self_2": "$self$放下东西：“没必要。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_self_3": "“免了，怪不舒服的。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_fb_1": "“不想往自己身上贴这玩意儿，算了。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_fb_2": "$self$放下东西：“没必要。”",
+                "pb_com_bodyEquipment_fit_nipcover_self_Refuse_fb_3": "“免了，怪不舒服的。”"
+            }
+        }
+    }
+}

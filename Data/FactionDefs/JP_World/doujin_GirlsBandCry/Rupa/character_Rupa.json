@@ -61,7 +61,23 @@
       },
       {
         "baseID": "GirlsBandCry_Char_Tomo_Ebizuka",
-        "initialPersonalRelationship": "relationship_housemate"
+        "initialPersonalRelationship": "relationship_bff"
+      },
+      {
+        "baseID": "BocchiRock_Char_Hitori_Gotoh",
+        "initialPersonalRelationship": "relationship_friend"
+      },
+      {
+        "baseID": "BocchiRock_Char_Nijika_Ijichi",
+        "initialPersonalRelationship": "relationship_friend"
+      },
+      {
+        "baseID": "BocchiRock_Char_Ryo_Yamada",
+        "initialPersonalRelationship": "relationship_friend"
+      },
+      {
+        "baseID": "BocchiRock_Char_Ikuyo_Kita",
+        "initialPersonalRelationship": "relationship_friend"
       }
     ],
       "promptProfile": {
@@ -73,8 +89,8 @@
       { "ID": "clothing_skin_bra" },
       { "ID": "clothing_skin_panty" },
       { "ID": "clothing_skin_socks" },
-      { "ID": "clothing_jp_gu_chiffon_blouse" },
-      { "ID": "clothing_jp_aoy_denim_jeans" },
+      { "ID": "clothing_jp_chiffon_blouse" },
+      { "ID": "clothing_jp_denim_jeans" },
       { "ID": "clothing_inner_boots" }
     ],
     "defaultHairstyle": {

@@ -68,7 +68,9 @@
                             },
                             "_comment": "兜底（任何状态）",
                             "responses": [
-                                "com_sex_P_cowgirl_A_force_Climax_Recv_1"
+                                "com_sex_P_cowgirl_A_force_Climax_1",
+                                "com_sex_P_cowgirl_A_force_Climax_2",
+                                "com_sex_P_cowgirl_A_force_Climax_3"
                             ]
                         }
                     ],
@@ -449,9 +451,9 @@
                             ],
                             "_comment": "施方 开始 com_sex_P_cowgirl_A_force",
                             "responses": [
-                                "com_sex_P_cowgirl_A_force_Begin_FE_Partner_1",
-                                "com_sex_P_cowgirl_A_force_Begin_FE_Partner_2",
-                                "com_sex_P_cowgirl_A_force_Begin_FE_Partner_3"
+                                "com_sex_P_cowgirl_A_force_Begin_1",
+                                "com_sex_P_cowgirl_A_force_Begin_2",
+                                "com_sex_P_cowgirl_A_force_Begin_3"
                             ]
                         }
                     ],
@@ -1033,7 +1035,9 @@
                             ],
                             "_comment": "受方 com_sex_P_cowgirl_A_force 结果",
                             "responses": [
-                                "com_sex_P_cowgirl_A_force_Fail_1"
+                                "com_sex_P_cowgirl_A_force_2",
+                                "com_sex_P_cowgirl_A_force_3",
+                                "com_sex_P_cowgirl_A_force_4"
                             ]
                         },
                         {
@@ -1045,7 +1049,9 @@
                                     },
                                     "_comment": "施方 com_sex_P_cowgirl_A_force 结果正面",
                                     "responses": [
-                                        "com_sex_P_cowgirl_A_force_1"
+                                        "com_sex_P_cowgirl_A_force_1",
+                                        "com_sex_P_cowgirl_A_force_5",
+                                        "com_sex_P_cowgirl_A_force_6"
                                     ]
                                 },
                                 {
@@ -1076,9 +1082,9 @@
                             ],
                             "_comment": "施方 com_sex_P_cowgirl_A_force 结果",
                             "responses": [
-                                "com_sex_P_cowgirl_A_force_FE_Partner_1",
-                                "com_sex_P_cowgirl_A_force_FE_Partner_2",
-                                "com_sex_P_cowgirl_A_force_FE_Partner_3"
+                                "com_sex_P_cowgirl_A_force_7",
+                                "com_sex_P_cowgirl_A_force_8",
+                                "com_sex_P_cowgirl_A_force_9"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1107,7 +1113,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_P_cowgirl_A_force_Refuse_1"
+                                "com_sex_P_cowgirl_A_force_Refuse_1",
+                                "com_sex_P_cowgirl_A_force_Refuse_5",
+                                "com_sex_P_cowgirl_A_force_Refuse_6"
                             ]
                         },
                         {
@@ -1181,7 +1189,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_P_cowgirl_A_force_Refuse_2"
+                                "com_sex_P_cowgirl_A_force_Refuse_2",
+                                "com_sex_P_cowgirl_A_force_Refuse_3",
+                                "com_sex_P_cowgirl_A_force_Refuse_4"
                             ]
                         }
                     ],
@@ -1213,9 +1223,9 @@
                             ],
                             "_comment": "受方 com_sex_P_cowgirl_A_force 进行中",
                             "responses": [
-                                "com_sex_P_cowgirl_A_force_Ongoing_Player_1",
-                                "com_sex_P_cowgirl_A_force_Ongoing_Player_2",
-                                "com_sex_P_cowgirl_A_force_Ongoing_Player_3"
+                                "com_sex_P_cowgirl_A_force_Ongoing_4",
+                                "com_sex_P_cowgirl_A_force_Ongoing_5",
+                                "com_sex_P_cowgirl_A_force_Ongoing_6"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -1228,7 +1238,9 @@
                             },
                             "_comment": "施方 com_sex_P_cowgirl_A_force 进行中",
                             "responses": [
-                                "com_sex_P_cowgirl_A_force_Ongoing_1"
+                                "com_sex_P_cowgirl_A_force_Ongoing_1",
+                                "com_sex_P_cowgirl_A_force_Ongoing_2",
+                                "com_sex_P_cowgirl_A_force_Ongoing_3"
                             ]
                         }
                     ],
@@ -1392,10 +1404,33 @@
                 "com_sex_P_cowgirl_A_force_Ongoing_Player_1": "被骑在身下一路吞进后穴深处研磨的$self$转头看见一旁注视的$target$，耳根微热地移开视线：\"唔……别在旁边一直盯着看啊……\"",
                 "com_sex_P_cowgirl_A_force_Ongoing_Player_2": "上方压着腰摇晃的声响让$self$无处遮掩，只能喘着气朝旁观的$target$投去窘迫的一瞥：\"哈……你在那边看够了没有……\"",
                 "com_sex_P_cowgirl_A_force_Ongoing_Player_3": "察觉到$target$的目光落在两人紧密相连的腿间，$self$扶着身上人的腰，呼吸在旁观视线下变得更加粗重。",
-                "com_sex_P_cowgirl_A_force_1": "(unimplemented)",
-                "com_sex_P_cowgirl_A_force_Ongoing_1": "(unimplemented)",
-                "com_sex_P_cowgirl_A_force_Refuse_1": "(unimplemented)",
-                "com_sex_P_cowgirl_A_force_Refuse_2": "(unimplemented)"
+                "com_sex_P_cowgirl_A_force_1": "$self$扶着$target$的胸口加快了摇腰的幅度，每次蹭过结肠深处都引得全身一阵酥麻：\"哈啊……就是那里……磨得受不了了……\"",
+                "com_sex_P_cowgirl_A_force_Ongoing_1": "跨坐在上面摇腰研磨的$self$余光扫到一旁的$target$，耳尖微红地咬住下唇：\"唔……别在旁边一直盯着看啊……\"",
+                "com_sex_P_cowgirl_A_force_Refuse_1": "$self$抱起双臂站在原地，冷淡地看向发号施令的$target$：\"用后面玩弄这么深的姿势，我可不打算听你的去坐。\"",
+                "com_sex_P_cowgirl_A_force_Refuse_2": "被$target$推开后，$self$顺势退到一旁坐好：\"行吧，你不喜欢后面这样就算了。\"",
+                "com_sex_P_cowgirl_A_force_2": "$self$托住$target$的胯部稳住节奏，感受着上方后穴一次次吞到结肠深处的紧窄挤压，低声喘了口气：\"……嗯，慢一点摇。\"",
+                "com_sex_P_cowgirl_A_force_3": "肠壁深处传来的紧致包裹让$self$呼吸发沉，搭在$target$腰侧的手微微收紧：\"……后面绞得太紧了。\"",
+                "com_sex_P_cowgirl_A_force_4": "$self$仰躺着调整呼吸，顺着$target$起落的弧度往上迎了半寸：\"……别光往最深处硬磨，换个节奏。\"",
+                "com_sex_P_cowgirl_A_force_5": "肠壁深处被反复顶弄研磨，$self$呼吸越来越乱，主动压低腰身贴得更紧：\"嗯……好烫……别停下来……\"",
+                "com_sex_P_cowgirl_A_force_6": "$self$额角沁出薄汗，随着一次次精准的搅动发出甜腻的喘息：\"唔嗯……太刺激了……要被你顶坏了……\"",
+                "com_sex_P_cowgirl_A_force_Climax_1": "结肠深处骤然绞紧的吸力击溃了忍耐，$self$扣紧$target$的腰往下按实，闷哼着射进深处：\"唔……！后面最里面夹得太紧了……射进去了……！\"",
+                "com_sex_P_cowgirl_A_force_Climax_2": "$self$双手扶住$target$的臀部，在上方针对肠壁深处的剧烈收缩中搏动着登上了顶峰：\"哈啊……！全灌进去了……！\"",
+                "com_sex_P_cowgirl_A_force_Climax_3": "一阵紧过一阵的痉挛从结合处传来，$self$仰起脖子长喘一声，把滚烫的精液尽数释放在深处：\"嗯……！被你用后面磨得忍不了了……！\"",
+                "com_sex_P_cowgirl_A_force_Begin_1": "刚坐下去就顶到结肠弯折的敏感处，$self$撑在$target$胸口微怔了一下：\"唔……怎么刚进来就顶到这么深的地方……\"",
+                "com_sex_P_cowgirl_A_force_Begin_2": "$self$低头看着身下的$target$，后穴深处传来的强烈胀意让她轻轻抽了口气：\"等、等一下……你往上顶得太重了。\"",
+                "com_sex_P_cowgirl_A_force_Begin_3": "粗硬的前端紧紧抵着肠壁深处，$self$扶稳$target$的肩膀稳住重心：\"……先别动，让我缓口气。\"",
+                "com_sex_P_cowgirl_A_force_Refuse_3": "$self$看着$target$抗拒的神情，皱了皱眉还是停了下来：\"……那就换个温和点的姿势吧。\"",
+                "com_sex_P_cowgirl_A_force_Refuse_4": "$self$收回扶在$target$肩上的手，叹了口气：\"既然你不愿意，我也不会硬坐上去。\"",
+                "com_sex_P_cowgirl_A_force_Refuse_5": "$self$往后退开半步，语气里透着明显的不耐：\"别随便指挥我做这种事，自己找别人去。\"",
+                "com_sex_P_cowgirl_A_force_Refuse_6": "$self$皱起眉摇了摇头：\"我不喜欢被当成表演工具，这个命令我拒绝。\"",
+                "com_sex_P_cowgirl_A_force_Ongoing_2": "结合处黏腻的水声在房间里清晰可闻，$self$扶着身下人的肩膀喘息：\"……你在那边看够了没有……哈啊……\"",
+                "com_sex_P_cowgirl_A_force_Ongoing_3": "$self$注意到$target$落在两人交合处的视线，下意识加快了研磨的动作，偏过头去不肯对视。",
+                "com_sex_P_cowgirl_A_force_Ongoing_4": "仰躺着承受上方后穴深处研磨的$self$瞥见旁观的$target$，喉间溢出一声压抑的低喘：\"……别光在旁边看着。\"",
+                "com_sex_P_cowgirl_A_force_Ongoing_5": "$self$双手扶着上方人的腰胯，在$target$的注视下呼吸越发沉重，眼神有些躲闪。",
+                "com_sex_P_cowgirl_A_force_Ongoing_6": "结肠深处反复收缩带来的紧致包裹感让$self$无暇避讳旁边的$target$，只微微偏过头继续往上迎合。",
+                "com_sex_P_cowgirl_A_force_7": "\"别光往那一点撞……稍微慢一点。\" 察觉到身下$target$顶弄的力道太重，$self$扶住对方的肩膀稳住重心。",
+                "com_sex_P_cowgirl_A_force_8": "$self$撑起身子稍稍抬高半寸，喘了口气缓和结肠深处的酸胀：\"……刺激太强了，先缓一下再动。\"",
+                "com_sex_P_cowgirl_A_force_9": "$self$低头看了看两人相连的位置，顺着$target$的动作重新调整磨蹭的角度：\"嗯……就这样慢慢摇，别硬顶。\""
             }
         }
     }

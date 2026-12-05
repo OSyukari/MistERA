@@ -1,0 +1,97 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_tattoo_fit_lower_self_Begin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "com_tattoo_fit_lower_self_Begin_self_1",
+                                "com_tattoo_fit_lower_self_Begin_self_2",
+                                "com_tattoo_fit_lower_self_Begin_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底（接受，任何状态）",
+                            "responses": [
+                                "com_tattoo_fit_lower_self_Begin_fb_1",
+                                "com_tattoo_fit_lower_self_Begin_fb_2",
+                                "com_tattoo_fit_lower_self_Begin_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_tattoo_fit_lower_self_Refuse",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "responses": [
+                                "com_tattoo_fit_lower_self_Refuse_self_1",
+                                "com_tattoo_fit_lower_self_Refuse_self_2",
+                                "com_tattoo_fit_lower_self_Refuse_self_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底（拒绝）",
+                            "responses": [
+                                "com_tattoo_fit_lower_self_Refuse_fb_1",
+                                "com_tattoo_fit_lower_self_Refuse_fb_2",
+                                "com_tattoo_fit_lower_self_Refuse_fb_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_tattoo_fit_lower_self_Begin_self_1": "“给自己小腹纹身……手可得拿稳了才行。”",
+                "com_tattoo_fit_lower_self_Begin_self_2": "$self$深吸一口气对准小腹：“嗯，挑个喜欢的图案吧。”",
+                "com_tattoo_fit_lower_self_Begin_self_3": "“有点紧张呢，慢慢来就好。”",
+                "com_tattoo_fit_lower_self_Begin_fb_1": "“给自己小腹纹身……手可得拿稳了才行。”",
+                "com_tattoo_fit_lower_self_Begin_fb_2": "$self$深吸一口气对准小腹：“嗯，挑个喜欢的图案吧。”",
+                "com_tattoo_fit_lower_self_Begin_fb_3": "“有点紧张呢，慢慢来就好。”",
+                "com_tattoo_fit_lower_self_Refuse_self_1": "“要在自己小腹上纹身？还是再想想吧。”",
+                "com_tattoo_fit_lower_self_Refuse_self_2": "$self$放下了工具：“现在不想留印记。”",
+                "com_tattoo_fit_lower_self_Refuse_self_3": "“算了，万一后悔就麻烦了。”",
+                "com_tattoo_fit_lower_self_Refuse_fb_1": "“要在自己小腹上纹身？还是再想想吧。”",
+                "com_tattoo_fit_lower_self_Refuse_fb_2": "$self$放下了工具：“现在不想留印记。”",
+                "com_tattoo_fit_lower_self_Refuse_fb_3": "“算了，万一后悔就麻烦了。”"
+            }
+        }
+    }
+}

@@ -9,22 +9,23 @@ public class COM_Sex : COM
             || (com.ParentCOM != null && com.ParentCOM.comTags.Contains("penetration")));
 
     /// <summary>
-    /// True if actor has no penetrable organ matching bodyTags (e.g. penis/hand side), or at least one matching
-    /// penetrable organ is not occupied by equipment. Zero allocation.
+    /// Slot-based cavity conflict (AutoUndressUtility): true if actor has no organ matching bodyTags, or at least one
+    /// matching organ has no occupiesCavity item in its slots. No allocation unless something on the body occupies.
     /// </summary>
-    internal static bool HasUnoccupiedPenetrableOrgan(Character_Trainable actor, List<string> bodyTags)
+    /// <param name="p">in a sex scene, an organ whose occupying items can all come off counts as unoccupied</param>
+    internal static bool HasUnoccupiedPenetrableOrgan(Character_Trainable actor, List<string> bodyTags, BodyInternal_Instance exemptOrgan = null, ActionPackage p = null)
     {
         if (actor?.Body == null || bodyTags == null || bodyTags.Count < 1) return true;
         var internals = actor.Body.Internals;
-        bool sawPenetrable = false;
+        bool sawOrgan = false;
         for (int i = 0; i < internals.Count; i++)
         {
             var organ = internals[i];
-            if (!organ.canBePenetrated || !organ.hasAnyTag(bodyTags)) continue;
-            sawPenetrable = true;
-            if (!organ.IsOccupiedByEquipment) return true;
+            if (!organ.hasAnyTag(bodyTags)) continue;
+            sawOrgan = true;
+            if (organ == exemptOrgan || !AutoUndressUtility.IsSlotOccupied(organ) || AutoUndressUtility.CanClearOccupancy(organ, p)) return true;
         }
-        return !sawPenetrable;
+        return !sawOrgan;
     }
 
     protected override bool ValidateCondition(List<string> tooltip, List<Character_Trainable> doers,
@@ -33,12 +34,13 @@ public class COM_Sex : COM
     {
         if (!base.ValidateCondition(tooltip, doers, receivers, com, out hardlock, variant, actorCountMult, jobFaction, p))
             return false;
-        if (!IsPenetrationCOM(com)) return true;
+        if (!AutoUndressUtility.OccupancyApplies(com, p)) return true;
+        var exemptOrgan = p is ActionPackage_ItemSex itemSex && itemSex.allowSelfOccupiedOrgan ? itemSex.itemSexTargetOrgan : null;
         var doerTags = com.GetDoerActTags();
         if (doers != null && doerTags != null && doerTags.Count > 0)
         {
             for (int i = 0; i < doers.Count; i++)
-                if (!HasUnoccupiedPenetrableOrgan(doers[i], doerTags))
+                if (!HasUnoccupiedPenetrableOrgan(doers[i], doerTags, exemptOrgan, p))
                 {
                     if (tooltip != null && !scr_UpdateHandler.current.Updating)
                         tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_occupiedByEquipment"));
@@ -50,7 +52,7 @@ public class COM_Sex : COM
         if (recvSide != null && recvTags != null && recvTags.Count > 0)
         {
             for (int i = 0; i < recvSide.Count; i++)
-                if (!HasUnoccupiedPenetrableOrgan(recvSide[i], recvTags))
+                if (!HasUnoccupiedPenetrableOrgan(recvSide[i], recvTags, exemptOrgan, p))
                 {
                     if (tooltip != null && !scr_UpdateHandler.current.Updating)
                         tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_occupiedByEquipment"));
@@ -65,9 +67,10 @@ public class COM_Sex : COM
     {
         if (!base.ValidateCondition(tooltip, doer, com, out hardlock, variant, jobFaction, p))
             return false;
-        if (!IsPenetrationCOM(com)) return true;
-        if (!HasUnoccupiedPenetrableOrgan(doer, com.GetDoerActTags())
-            || !HasUnoccupiedPenetrableOrgan(doer, com.GetReceiverActTags(variant != null && variant.setForce)))
+        if (!AutoUndressUtility.OccupancyApplies(com, p)) return true;
+        var exemptOrgan = p is ActionPackage_ItemSex itemSex && itemSex.allowSelfOccupiedOrgan ? itemSex.itemSexTargetOrgan : null;
+        if (!HasUnoccupiedPenetrableOrgan(doer, com.GetDoerActTags(), exemptOrgan, p)
+            || !HasUnoccupiedPenetrableOrgan(doer, com.GetReceiverActTags(variant != null && variant.setForce), exemptOrgan, p))
         {
             if (tooltip != null && !scr_UpdateHandler.current.Updating)
                 tooltip.Add(LocalizeDictionary.QueryThenParse("ui_COM_occupiedByEquipment"));
@@ -82,7 +85,8 @@ public class COM_Sex : COM
 
     }
 
-    public bool ValidateActorLength(ref List<string> tooltip, List<int> doerRefIDs, List<int> receiverRefIDs, List<string> doerTag = null, List<string> receiverTag = null)
+    /// <param name="p">in a sex scene, an occupied organ whose occupying items can all come off counts (AutoUndressUtility)</param>
+    public bool ValidateActorLength(ref List<string> tooltip, List<int> doerRefIDs, List<int> receiverRefIDs, List<string> doerTag = null, List<string> receiverTag = null, ActionPackage p = null)
     {
         int minDoer = -1, maxReceiver = -1;
         float minDoerLength = 99f, maxReceiverLength = 0f;
@@ -105,7 +109,7 @@ public class COM_Sex : COM
                         minDoer = id;
                     }
                 }
-                else if (doer.canBePenetrated && !doer.IsOccupiedByEquipment)
+                else if (doer.canBePenetrated && (!AutoUndressUtility.IsSlotOccupied(doer) || AutoUndressUtility.CanClearOccupancy(doer, p)))
                 {
                     if (doer.CurrentDepth > maxReceiverLength)
                     {
@@ -135,7 +139,7 @@ public class COM_Sex : COM
                         minDoer = id;
                     }
                 }
-                else if (receiver.canBePenetrated && !receiver.IsOccupiedByEquipment)
+                else if (receiver.canBePenetrated && (!AutoUndressUtility.IsSlotOccupied(receiver) || AutoUndressUtility.CanClearOccupancy(receiver, p)))
                 {
                     if (receiver.CurrentDepth > maxReceiverLength)
                     {

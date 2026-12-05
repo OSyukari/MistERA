@@ -30,7 +30,9 @@
                             },
                             "_comment": "施方兜底（受方无法行动时也成立）",
                             "responses": [
-                                "com_sex_tribadism_Climax_1"
+                                "com_sex_tribadism_Climax_1",
+                                "com_sex_tribadism_Climax_2",
+                                "com_sex_tribadism_Climax_3"
                             ]
                         }
                     ],
@@ -150,7 +152,9 @@
                             },
                             "_comment": "施方 开始 com_sex_tribadism",
                             "responses": [
-                                "com_sex_tribadism_Begin_1"
+                                "com_sex_tribadism_Begin_1",
+                                "com_sex_tribadism_Begin_2",
+                                "com_sex_tribadism_Begin_3"
                             ]
                         }
                     ],
@@ -310,7 +314,9 @@
                             ],
                             "_comment": "受方 com_sex_tribadism 结果",
                             "responses": [
-                                "com_sex_tribadism_FailCase_1"
+                                "com_sex_tribadism_7",
+                                "com_sex_tribadism_8",
+                                "com_sex_tribadism_9"
                             ]
                         },
                         {
@@ -320,7 +326,9 @@
                             },
                             "_comment": "施方 com_sex_tribadism 结果",
                             "responses": [
-                                "com_sex_tribadism_1"
+                                "com_sex_tribadism_1",
+                                "com_sex_tribadism_5",
+                                "com_sex_tribadism_6"
                             ],
                             "variants": [
                                 {
@@ -329,7 +337,9 @@
                                     },
                                     "_comment": "施方 com_sex_tribadism 结果正面",
                                     "responses": [
-                                        "com_sex_tribadism_2"
+                                        "com_sex_tribadism_2",
+                                        "com_sex_tribadism_3",
+                                        "com_sex_tribadism_4"
                                     ]
                                 }
                             ]
@@ -355,7 +365,7 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "com_sex_tribadism_Ongoing_Player_1",
+                                        "com_sex_tribadism_Ongoing_7",
                                         "com_sex_tribadism_Ongoing_Player_2",
                                         "com_sex_tribadism_Ongoing_Player_3"
                                     ]
@@ -363,9 +373,9 @@
                             ],
                             "_comment": "受方 com_sex_tribadism 进行中",
                             "responses": [
-                                "com_sex_tribadism_Ongoing_Player_1",
-                                "com_sex_tribadism_Ongoing_Player_2",
-                                "com_sex_tribadism_Ongoing_Player_3"
+                                "com_sex_tribadism_Ongoing_2",
+                                "com_sex_tribadism_Ongoing_3",
+                                "com_sex_tribadism_Ongoing_4"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -378,7 +388,9 @@
                             },
                             "_comment": "施方 com_sex_tribadism 进行中",
                             "responses": [
-                                "com_sex_tribadism_Ongoing_1"
+                                "com_sex_tribadism_Ongoing_1",
+                                "com_sex_tribadism_Ongoing_5",
+                                "com_sex_tribadism_Ongoing_6"
                             ]
                         }
                     ],
@@ -400,7 +412,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_tribadism_Refuse_1"
+                                "com_sex_tribadism_Refuse_1",
+                                "com_sex_tribadism_Refuse_3",
+                                "com_sex_tribadism_Refuse_4"
                             ]
                         },
                         {
@@ -443,7 +457,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_tribadism_Refuse_2"
+                                "com_sex_tribadism_Refuse_2",
+                                "com_sex_tribadism_Refuse_5",
+                                "com_sex_tribadism_Refuse_6"
                             ]
                         }
                     ],
@@ -457,7 +473,7 @@
             "zh-cn": {
                 "com_sex_tribadism_Climax_RecvCase_1": "敏感的软肉被狠狠碾过的瞬间，$self$猛地绷紧脚背，抱紧$target$在剧烈的颤抖中达到了高潮：\"啊……！那里不行……去了……！\"",
                 "com_sex_tribadism_Climax_RecvCase_2": "$self$腰肢高高挺起，贴合处涌出滚烫的爱液，在黏腻的摩擦中失神地喘息着登上了顶峰：\"嗯啊……！太烫了……一起去了……！\"",
-                "com_sex_tribadism_Climax_RecvCase_3": "一阵紧过一阵的酥麻从交合处炸开，$self$把脸埋在$target$肩头，浑身瘫软地抽搐着：\"唔嗯……！被磨得……一点力气都没有了……！\"",
+                "com_sex_tribadism_Climax_RecvCase_3": "一阵紧过一阵的酥麻从交合处炸开，$self$把脸埋在$target$肩头，在急促的抽气声里迎来了高潮：\"唔嗯……！太深了……到了……！\"",
                 "com_sex_tribadism_Begin_TimestopCase_1": "停滞的时间里，$self$被分开双腿贴上摩挲，定格在脸上的神情没有半分变化。",
                 "com_sex_tribadism_Begin_TimestopCase_2": "$self$像人偶一样保持着时停前的姿态，对腿间正被紧紧挤压磨蹭的触感一无所知。",
                 "com_sex_tribadism_Begin_TimestopCase_3": "静止的空气里只有两具身体贴合摩擦的细响，$self$连眼睫都停在原处纹丝不动。",
@@ -489,7 +505,7 @@
                 "com_sex_tribadism_FailCase_2": "$self$大腿酸得发紧，却始终没找准舒服的角度，无奈地叹了口气：\"等一下……节奏全乱了，歇会儿再试吧。\"",
                 "com_sex_tribadism_FailCase_3": "过度用力的挤压只带来酸胀的不适，$self$推了推$target$的肩膀：\"唔……太重了，这样磨根本提不起兴致。\"",
                 "com_sex_tribadism_TimestopCase_1": "$self$在凝固的时间里保持着被分开双腿的姿势，对腿间反复的顶磨毫无知觉。",
-                "com_sex_tribadism_TimestopCase_2": "贴合处溢出的湿意停留在定格的皮肤上，$self$静止的眼眸里没有一丝波澜。",
+                "com_sex_tribadism_TimestopCase_2": "贴合处溢出的湿意停留在定格的皮肤上，$self$静止的眼眸里一片空茫。",
                 "com_sex_tribadism_TimestopCase_3": "任凭$target$如何用力摩挲，$self$被定住的身体都只是被动承受着挤压，神情依旧停在原处。",
                 "com_sex_tribadism_SleepCase_1": "熟睡的$self$在持续的摩擦中呼吸变得湿热，腿根无意识地轻轻抽动，却没有从梦里醒来。",
                 "com_sex_tribadism_SleepCase_2": "粘腻的水声在贴合处响着，$self$在睡梦中发出细碎的鼻音，微湿的软肉本能地顺着挤压轻轻收缩。",
@@ -506,13 +522,34 @@
                 "com_sex_tribadism_Refuse_Case_1": "$self$合拢双腿往后退开，伸手挡住贴过来的$target$：\"等等，我现在没心情做这种事。\"",
                 "com_sex_tribadism_Refuse_Case_2": "$self$偏过身避开$target$压过来的动作，脸颊微热地摇了摇头：\"别闹了，这种姿势太奇怪了，我不干。\"",
                 "com_sex_tribadism_Refuse_Case_3": "$self$按住$target$的肩膀把人推开半步，皱起眉头：\"停下，我没答应要和你这样磨。\"",
-                "com_sex_tribadism_1": "(unimplemented)",
-                "com_sex_tribadism_2": "(unimplemented)",
-                "com_sex_tribadism_Begin_1": "(unimplemented)",
-                "com_sex_tribadism_Ongoing_1": "(unimplemented)",
-                "com_sex_tribadism_Refuse_1": "(unimplemented)",
-                "com_sex_tribadism_Climax_1": "(unimplemented)",
-                "com_sex_tribadism_Refuse_2": "(unimplemented)"
+                "com_sex_tribadism_1": "$self$放缓了腰胯的动作，低头喘了口气，感受着腿间黏湿的热度：\"呼……力道有点没控制好，还好吗？\"",
+                "com_sex_tribadism_2": "$self$顺着湿滑的触感加快了胯部的起伏，每次阴蒂相撞都引得自己呼吸一沉：\"哈啊……这里磨得太舒服了……\"",
+                "com_sex_tribadism_Begin_1": "$self$扶住$target$的胯侧找准角度，感受着腿间传来的温热湿意，呼吸微微发沉：\"……贴紧一点，别乱动。\"",
+                "com_sex_tribadism_Ongoing_1": "$self$正埋头调整着腰胯的弧度，余光扫见一旁站着的$target$，动作微微一顿，耳尖泛红：\"你……就打算一直在旁边看着吗？\"",
+                "com_sex_tribadism_Refuse_1": "$self$站着没动，皱眉看向发号施令的$target$：\"我不想和别人做这种事，别拿我当乐子。\"",
+                "com_sex_tribadism_Climax_1": "在持续的挤压摩擦中快感骤然冲顶，$self$腰背猛地弓起，咬住嘴唇闷哼着在高潮里颤抖起来：\"唔……！要、要去了……！\"",
+                "com_sex_tribadism_Refuse_2": "被$target$推开后，$self$停下动作，拉了拉微乱的衣角：\"行吧，既然你不愿意就算了。\"",
+                "com_sex_tribadism_Begin_2": "敏感处刚一相抵就泛起一阵酥麻，$self$垂下眼盯着两人交叠的腿根，试探着加重了力道：\"嗯……感觉到了吗？\"",
+                "com_sex_tribadism_Begin_3": "$self$挺起腰把软肉更实实地压过去，唇边逸出一声短促的轻叹：\"比想象中还要烫……\"",
+                "com_sex_tribadism_Climax_2": "$self$下身猛地一紧，滚烫的爱液顺着交合处涌出，她扶着腿侧剧烈喘息着攀上顶峰：\"哈啊……！太刺激了……！\"",
+                "com_sex_tribadism_Climax_3": "阴蒂传来的剧烈麻意瞬间席卷全身，$self$弓着身子在顶点轻颤了几下，随后急促地喘着气缓过神来：\"嗯啊……刚才那下太狠了……\"",
+                "com_sex_tribadism_Refuse_3": "$self$抱起双臂偏过头，语气里带着明显的不悦：\"别随便指挥我做这种奇怪的姿势。\"",
+                "com_sex_tribadism_Refuse_4": "$self$往后退了一步拉开距离，冷淡地看着$target$：\"没兴趣，换个人吧。\"",
+                "com_sex_tribadism_Ongoing_2": "被压在身下不断顶磨的$self$转头看向旁边的$target$，声音带着颤音：\"唔……别这样盯着看啊，太难为情了……\"",
+                "com_sex_tribadism_Ongoing_3": "$self$在对方持续的摩擦下腰肢发软，视线飘向一旁的$target$，眼神有些躲闪：\"哈啊……看够了就别一直瞧着这边……\"",
+                "com_sex_tribadism_Ongoing_4": "敏感处被反复碾磨的触感让$self$无暇他顾，只得偏过头避开$target$的目光，从喉咙里溢出一声压抑的轻哼。",
+                "com_sex_tribadism_Ongoing_5": "腿间交叠摩擦的黏腻声响不断传来，$self$顾不上避讳旁观的$target$，只喘着气加快了动作：\"别光站着看……哈啊……\"",
+                "com_sex_tribadism_Ongoing_6": "$self$察觉到$target$投来的视线，下意识咬了咬唇，却没有停下胯间来回蹭动的节奏。",
+                "com_sex_tribadism_3": "黏腻的水声在腿间响个不停，$self$按稳$target$的腰配合着节奏，声音带上了几分哑意：\"嗯……就是这个角度，别松开……\"",
+                "com_sex_tribadism_4": "$self$额角沁出薄汗，下身传来的快感让她主动挺腰贴得更紧：\"唔……越来越热了，这样根本停不下来……\"",
+                "com_sex_tribadism_5": "腿根传来一阵酸胀，$self$扶着$target$的腰稍稍退开半寸调整姿势：\"……刚才那下好像蹭歪了，再换个角度。\"",
+                "com_sex_tribadism_6": "$self$舔了舔有些发干的嘴唇，顺着$target$的动作重新找回节奏：\"嗯……慢慢来，别太急。\"",
+                "com_sex_tribadism_7": "$self$喘匀了刚才紧绷的一口气，被磨得发烫的下身还残存着余韵，顺势扶了扶$target$的腰。",
+                "com_sex_tribadism_8": "黏腻的湿意顺着腿根滑落，$self$微微偏过头避开$target$的视线，呼吸还有些乱：\"……先缓一下，腿根有点酸。\"",
+                "com_sex_tribadism_9": "$self$低头看了一眼两人贴合的地方，指尖在身侧轻轻蜷了蜷：\"刚才是……算了，还行。\"",
+                "com_sex_tribadism_Ongoing_7": "正被贴着腿间摩挲的$self$转头对上旁观的$target$的视线，羞得赶紧把脸侧过去：\"唔……别在旁边盯着看我们这样啊……\"",
+                "com_sex_tribadism_Refuse_5": "$self$往后退开半步，有些遗憾地收回手：\"好吧好吧，不勉强你。\"",
+                "com_sex_tribadism_Refuse_6": "$self$看着$target$抗拒的神情，皱了皱眉还是顺势停了下来：\"……那就先这样，我不碰你就是了。\""
             }
         }
     }

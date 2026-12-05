@@ -534,7 +534,7 @@
                 "id":"consumable_alcohol_beer",
                 "displayName":"Beer",
                 "tooltip":"Beer can, barely gets one drunk. (1 hour to filter out)",
-                "Tags":["consumable","industrial","rarity_common","do_not_sell"],
+                "Tags":["consumable","industrial","rarity_common","do_not_sell","bottle_insertable","noDirectAnusIngest"],
                 "value":100,
                 "itemComps_Template":[
                     {
@@ -561,14 +561,46 @@
                             ],
                             "amount":30
                         }
+                    },
+                    {
+                        "compType":"ItemComponent_Equippable",
+                        "comp_Equippable":{
+                            "requiresSlotConfig":true,
+                            "selectableEquipSlots":["Vagina","Anus"],
+                            "showEquipSlotInName":true,
+                            "boundDisplayName":"consumable_alcohol_beer_inserted",
+                            "equipLayer":"Skin",
+                            "revealing":"SeeThrough",
+                            "occupiesCavity":true,
+                            "sealsLiquid":true,
+                            "singleUse":true,
+                            "usedItemID":"consumable_alcohol_beer_used",
+                            "equipEventID":"Equipment_FitBottle",
+                            "unequipEventID":"Equipment_RemoveBottle"
+                        }
+                    },
+                    {
+                        "compType":"ItemComponent_BodyInternal",
+                        "comp_BodyInternal":{
+                            "internalBaseID":"beer_can_penis_base",
+                            "attachWhenEquipped":false,
+                            "fixedSize":20,
+                            "fixedDepth":12,
+                            "fixedPhysicalVolume":350
+                        }
                     }
                 ]
+            },
+            {
+                "id":"consumable_alcohol_beer_used",
+                "Tags":["trash","nsfw"],
+                "cleanlinessMod":-1
             },
             {
                 "id":"consumable_alcohol_wine",
                 "displayName":"Wine",
                 "tooltip":"Wine. One glass can make most people tipsy.",
-                "Tags":["consumable","industrial","rarity_common"],
+                "Tags":["consumable","industrial","rarity_common","bottle_insertable","noDirectAnusIngest"],
                 "value":160,
                 "itemComps_Template":[
                     {
@@ -595,8 +627,39 @@
                             ],
                             "amount":30
                         }
+                    },
+                    {
+                        "compType":"ItemComponent_Equippable",
+                        "comp_Equippable":{
+                            "requiresSlotConfig":true,
+                            "selectableEquipSlots":["Vagina","Anus"],
+                            "showEquipSlotInName":true,
+                            "boundDisplayName":"consumable_alcohol_wine_inserted",
+                            "equipLayer":"Skin",
+                            "revealing":"SeeThrough",
+                            "occupiesCavity":true,
+                            "sealsLiquid":true,
+                            "singleUse":true,
+                            "usedItemID":"consumable_alcohol_wine_used",
+                            "equipEventID":"Equipment_FitBottle",
+                            "unequipEventID":"Equipment_RemoveBottle"
+                        }
+                    },
+                    {
+                        "compType":"ItemComponent_BodyInternal",
+                        "comp_BodyInternal":{
+                            "internalBaseID":"wine_bottle_penis_base",
+                            "attachWhenEquipped":false,
+                            "fixedSize":10,
+                            "fixedDepth":14
+                        }
                     }
                 ]
+            },
+            {
+                "id":"consumable_alcohol_wine_used",
+                "Tags":["trash","nsfw"],
+                "cleanlinessMod":-1
             },
             {
                 "id":"raw_rice",

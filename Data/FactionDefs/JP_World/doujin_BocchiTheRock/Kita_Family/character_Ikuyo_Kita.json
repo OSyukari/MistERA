@@ -32,14 +32,19 @@
       { "baseID": "BocchiRock_Char_Kuruyo_Kita", "initialBiologicalRelationship": "relationship_parent", "initialBiologicalRelationship_isA": false, "initialPersonalRelationship": "relationship_housemate" },
       { "baseID": "BocchiRock_Char_Hitori_Gotoh", "initialPersonalRelationship": "relationship_friend" },
       { "baseID": "BocchiRock_Char_Nijika_Ijichi", "initialPersonalRelationship": "relationship_friend" },
-      { "baseID": "BocchiRock_Char_Ryo_Yamada", "initialPersonalRelationship": "relationship_friend" }
+      { "baseID": "BocchiRock_Char_Ryo_Yamada", "initialPersonalRelationship": "relationship_friend" },
+      { "baseID": "GirlsBandCry_Char_Nina_Iseri", "initialPersonalRelationship": "relationship_friend" },
+      { "baseID": "GirlsBandCry_Char_Momoka_Kawaragi", "initialPersonalRelationship": "relationship_friend" },
+      { "baseID": "GirlsBandCry_Char_Subaru_Awa", "initialPersonalRelationship": "relationship_friend" },
+      { "baseID": "GirlsBandCry_Char_Tomo_Ebizuka", "initialPersonalRelationship": "relationship_friend" },
+      { "baseID": "GirlsBandCry_Char_Rupa", "initialPersonalRelationship": "relationship_friend" }
     ],
     "initialInventory": [
       { "ID": "clothing_skin_bra" },
       { "ID": "clothing_skin_panty" },
-      { "ID": "clothing_jp_gu_lace_ankle_socks" },
-      { "ID": "clothing_jp_gu_offshoulder_onepiece" },
-      { "ID": "clothing_jp_gu_ballet_flats" }
+      { "ID": "clothing_jp_lace_ankle_socks" },
+      { "ID": "clothing_jp_offshoulder_onepiece" },
+      { "ID": "clothing_jp_ballet_flats" }
     ],
     "defaultHairstyle": { "hairstyleID": "hairstyle_straight_long", "slotSelection": { "front": "hair_front_side_swept" } },
     "CharacterCard": "<Ikuyo_Kita>\nIdentity: Ikuyo Kita, 16-17-year-old third-year Shuka High student; Kessoku Band lead vocalist and rhythm guitarist.\nCurrent timeline: Performs through the Mikakunin Riot era. Lives with her parents, Kuruyo Kita and Minoru Kita; her mother is cautious about her safety and plans, while her father is more easygoing and follows youth trends. In this user-approved non-canon adaptation, Minoru is a doctor and Kuruyo is a homemaker.\nCharacter: Cheerful, socially fearless, observant, and generous with people. Her bright public confidence covers insecurity about being ordinary beside gifted musicians. She initially ran from the band rather than admit she could not play, then chose to own the mistake and steadily improve. She is especially attentive to Hitori's limits, even when her attempts to draw Hitori out misfire. She dislikes being called by her given name and strongly prefers Kita.\nAppearance: Red hair with grown-out bangs and bright chartreuse eyes.\n</Ikuyo_Kita>",

@@ -813,11 +813,15 @@ public class Memory_Entry
         {
             returnVal += cache_score_2;
 
-            if (cache_score_2 > 0) s1 = LocalizeDictionary.QueryThenParse("comLogs_causes_previousLogs_positive").Replace("$amount$", (cache_score_2).ToString("+0;-#")).Replace("$linkTooltip$", "comLogs_tooltip_goodOutcome");
-            else if (cache_score_2 < 0) s1 = LocalizeDictionary.QueryThenParse("comLogs_causes_previousLogs_negative").Replace("$amount$", (cache_score_2).ToString("+0;-#")).Replace("$linkTooltip$", "comLogs_tooltip_badOutcome");
+            // labels only when collected (validation-only evaluations skip them - Modifiers.labels)
+            if (modifiers.labels)
+            {
+                if (cache_score_2 > 0) s1 = LocalizeDictionary.QueryThenParse("comLogs_causes_previousLogs_positive").Replace("$amount$", (cache_score_2).ToString("+0;-#")).Replace("$linkTooltip$", "comLogs_tooltip_goodOutcome");
+                else if (cache_score_2 < 0) s1 = LocalizeDictionary.QueryThenParse("comLogs_causes_previousLogs_negative").Replace("$amount$", (cache_score_2).ToString("+0;-#")).Replace("$linkTooltip$", "comLogs_tooltip_badOutcome");
 
-            if (addNumber) modifiers.AddModifier(ownerRef, s1, cache_score_2);
-            else modifiers.AddModifier(ownerRef, s1, 0);
+                if (addNumber) modifiers.AddModifier(ownerRef, s1, cache_score_2);
+                else modifiers.AddModifier(ownerRef, s1, 0);
+            }
         }
 
         if (cache_refuseCount > (cache_acceptCount+1))
@@ -825,10 +829,13 @@ public class Memory_Entry
             var difference = -(cache_refuseCount - cache_acceptCount + 1);
             returnVal += difference;
 
-            s2 = LocalizeDictionary.QueryThenParse("comLogs_causes_previousLogs_negative").Replace("$amount$", (difference).ToString("+0;-#")).Replace("$linkTooltip$", "comLogs_tooltip_repeatedRefusal");
+            if (modifiers.labels)
+            {
+                s2 = LocalizeDictionary.QueryThenParse("comLogs_causes_previousLogs_negative").Replace("$amount$", (difference).ToString("+0;-#")).Replace("$linkTooltip$", "comLogs_tooltip_repeatedRefusal");
 
-            if (addNumber) modifiers.AddModifier(ownerRef, s2, difference);
-            else modifiers.AddModifier(ownerRef, s2, 0);
+                if (addNumber) modifiers.AddModifier(ownerRef, s2, difference);
+                else modifiers.AddModifier(ownerRef, s2, 0);
+            }
         }
 
         return returnVal;

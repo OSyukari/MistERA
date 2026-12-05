@@ -110,6 +110,29 @@ public static class TA_Store
         return s;
     }
 
+    /// <summary>
+    /// The named properties of a JSON file's root object, streamed: the others are skipped without being built (no date
+    /// conversion, as TA_Changes.ParseJson).
+    /// </summary>
+    public static JObject ReadRootProperties(string path, HashSet<string> names)
+    {
+        var o = new JObject();
+        using (var sr = new StreamReader(path, Encoding.UTF8))
+        using (var reader = new JsonTextReader(sr) { DateParseHandling = DateParseHandling.None })
+        {
+            if (!reader.Read() || reader.TokenType != JsonToken.StartObject) throw new JsonException("not a JSON object");
+            int left = names.Count;
+            while (left > 0 && reader.Read() && reader.TokenType == JsonToken.PropertyName)
+            {
+                var name = (string)reader.Value;
+                if (!reader.Read()) break;
+                if (names.Contains(name)) { o[name] = JToken.ReadFrom(reader); left--; }
+                else reader.Skip();
+            }
+        }
+        return o;
+    }
+
     // ---------------------------------------------------------------- hashes
 
     static readonly string[] textFields = { "texts", "keys", "keySources" };
@@ -161,15 +184,27 @@ public static class TA_Store
         if (slots == null) return;
         foreach (var prop in slots.Properties())
         {
-            var o = (JObject)prop.Value.DeepClone();
-            var texts = o["texts"];
-            for (int i = 0; i < textFields.Length; i++) o.Remove(textFields[i]);
+            var o = (JObject)prop.Value;
             into[prop.Name] = new JObject
             {
-                ["s"] = TA_DocBuilderBase.Sha1Hex(Str(o)),
-                ["t"] = TA_DocBuilderBase.Sha1Hex(Str(texts))
+                ["s"] = TA_DocBuilderBase.Sha1Hex(StrWithoutText(o)),
+                ["t"] = TA_DocBuilderBase.Sha1Hex(Str(o["texts"]))
             };
         }
+    }
+
+    /// <summary>Str(o) as if texts/keys/keySources were removed, without cloning the slot (same string as before).</summary>
+    static string StrWithoutText(JObject o)
+    {
+        var sw = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+        using (var w = new JsonTextWriter(sw) { Formatting = Formatting.None })
+        {
+            w.WriteStartObject();
+            foreach (var p in o.Properties())
+                if (Array.IndexOf(textFields, p.Name) < 0) p.WriteTo(w);
+            w.WriteEndObject();
+        }
+        return sw.ToString();
     }
 
     static string Str(JToken t) { return t == null ? "" : t.ToString(Formatting.None); }
@@ -199,10 +234,11 @@ public static class TA_Store
     /// Saves a fresh extraction and updates its row: status extracted when new or the structure changed, outdated
     /// cleared, the kojo unimplemented flag recounted. Returns a one-line log.
     /// </summary>
-    public static string Commit(JObject index, TA_Snapshot s)
+    public static string Commit(JObject index, TA_Snapshot s, JObject hashes = null)
     {
         var unit = (string)s.shared["unit"];
-        var hashes = Hashes(s);
+        // hashes: already computed for this snapshot (Update store's scan)
+        if (hashes == null) hashes = Hashes(s);
         s.shared["hashes"] = hashes;
         var row = Row(index, unit);
         string log;
@@ -298,6 +334,39 @@ public static class TA_Store
         if (!(row["tasks"] is JArray tasks)) { tasks = new JArray(); row["tasks"] = tasks; }
         tasks.Add(taskFolder);
         if (newStatus != null) row["status"] = newStatus;
+    }
+
+    // ---------------------------------------------------------------- unit notes (Store/unit_notes.json)
+
+    static JObject unitNotesCache;
+    static DateTime unitNotesStamp;
+
+    public static string UnitNotesPath { get { return Path.Combine(Root, "unit_notes.json"); } }
+
+    /// <summary>
+    /// Per-unit authoring notes edited in store_viewer.html (Store/unit_notes.json):
+    /// { "&lt;unit&gt;": { "context": "...", "focus": "..." } } (or a plain string).
+    /// Reloaded automatically when the file's mtime changes.
+    /// </summary>
+    public static JObject LoadUnitNotes()
+    {
+        var path = UnitNotesPath;
+        if (!File.Exists(path)) { unitNotesCache = null; unitNotesStamp = DateTime.MinValue; return new JObject(); }
+        var stamp = File.GetLastWriteTimeUtc(path);
+        if (unitNotesCache == null || stamp != unitNotesStamp)
+        {
+            unitNotesStamp = stamp;
+            try { unitNotesCache = JObject.Parse(File.ReadAllText(path, Encoding.UTF8)); }
+            catch (Exception e) { Debug.LogWarning("TA_Store: unit_notes.json unreadable: " + e.Message); unitNotesCache = new JObject(); }
+        }
+        return unitNotesCache;
+    }
+
+    /// <summary>Returns the unit's note token (JObject {context, focus} or JValue string), or null if absent.</summary>
+    public static JToken GetUnitNote(string unit)
+    {
+        if (string.IsNullOrEmpty(unit)) return null;
+        return LoadUnitNotes()[unit];
     }
 
     // ---------------------------------------------------------------- names

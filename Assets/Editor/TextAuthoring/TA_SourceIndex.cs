@@ -100,6 +100,34 @@ public class TA_SourceIndex
         }
     }
 
+    /// <summary>
+    /// One scanned file as Build last saw it (write time + size): its parsed root and index entries, or its text for a
+    /// patch file, or nothing when the prefilter skipped it. Static: the editor keeps it across play sessions (no domain
+    /// reload on entering play mode), so a Build re-reads only files written since. Roots are only read, never changed.
+    /// </summary>
+    class CachedFile
+    {
+        public long stamp, size;
+        public bool patch;
+        public string text;                 // patch file
+        public JToken root;                 // indexed file (null = skipped by the prefilter)
+        public List<Contribution> entries;
+    }
+
+    struct Contribution
+    {
+        public byte table;
+        public string key, path;
+    }
+
+    static readonly Dictionary<string, CachedFile> buildCache = new Dictionary<string, CachedFile>(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Files the last Build reused from the cache / read and parsed.</summary>
+    public int reusedFiles, readFiles;
+
+    /// <summary>Collects IndexFile's entries for the cache while a file is indexed; null otherwise.</summary>
+    List<Contribution> recording;
+
     void ScanFolder(string root, string modID, string aboutPath, string assetPacksPath, string patchesPath = null)
     {
         string[] files;
@@ -111,29 +139,74 @@ public class TA_SourceIndex
             var f = files[i].Replace('\\', '/');
             if (f.IndexOf("forbidCopy", StringComparison.OrdinalIgnoreCase) >= 0) continue;
             if (InFolder(f, aboutPath) || InFolder(f, assetPacksPath)) continue;
+            bool patch = InFolder(f, patchesPath);
+            var info = new FileInfo(f);
+            long stamp = info.Exists ? info.LastWriteTimeUtc.Ticks : 0, size = info.Exists ? info.Length : -1;
+            var rel = Rel(f);
+
+            if (buildCache.TryGetValue(f, out var c) && c.stamp == stamp && c.size == size && c.patch == patch)
+            {
+                reusedFiles++;
+                if (patch) { patchFiles.Add((rel, modID, c.text)); continue; }
+                if (c.root == null || !scanned.Add(rel)) continue;
+                fileCache[rel] = c.root;
+                for (int k = 0; k < c.entries.Count; k++) Add(Table(c.entries[k].table), c.entries[k].key, rel, c.entries[k].path, modID);
+                continue;
+            }
+
             string text;
             try { text = File.ReadAllText(f); }
-            catch (Exception e) { errors.Add($"read {f}: {e.Message}"); continue; }
+            catch (Exception e) { errors.Add($"read {f}: {e.Message}"); buildCache.Remove(f); continue; }
+            readFiles++;
 
-            if (InFolder(f, patchesPath))
+            if (patch)
             {
-                patchFiles.Add((Rel(f), modID, text));
+                patchFiles.Add((rel, modID, text));
+                buildCache[f] = new CachedFile { stamp = stamp, size = size, patch = true, text = text };
                 continue;
             }
             // cheap prefilter: only files that can hold a def type we index
             if (text.IndexOf("\"COMs\"", StringComparison.Ordinal) < 0
                 && text.IndexOf("\"Character_Personalities\"", StringComparison.Ordinal) < 0
                 && text.IndexOf("\"Events\"", StringComparison.Ordinal) < 0
-                && text.IndexOf("\"Dictionary\"", StringComparison.Ordinal) < 0) continue;
+                && text.IndexOf("\"Dictionary\"", StringComparison.Ordinal) < 0)
+            {
+                buildCache[f] = new CachedFile { stamp = stamp, size = size };
+                continue;
+            }
 
             JToken root2;
             try { root2 = JToken.Parse(text); }
-            catch (Exception e) { errors.Add($"parse {Rel(f)}: {e.Message}"); continue; }
-            var rel = Rel(f);
+            catch (Exception e) { errors.Add($"parse {rel}: {e.Message}"); buildCache.Remove(f); continue; }
             if (!scanned.Add(rel)) continue;
             fileCache[rel] = root2;
-            IndexFile(root2 as JObject, rel, modID);
+            var entries = new List<Contribution>();
+            recording = entries;
+            try { IndexFile(root2 as JObject, rel, modID); }
+            finally { recording = null; }
+            buildCache[f] = new CachedFile { stamp = stamp, size = size, root = root2, entries = entries };
         }
+    }
+
+    Dictionary<string, List<TA_SourceRef>> Table(byte t)
+    {
+        switch (t)
+        {
+            case 0: return coms;
+            case 1: return events;
+            case 2: return kojoEntries;
+            case 3: return dictZh;
+            default: return dictDefault;
+        }
+    }
+
+    byte TableID(Dictionary<string, List<TA_SourceRef>> table)
+    {
+        if (table == coms) return 0;
+        if (table == events) return 1;
+        if (table == kojoEntries) return 2;
+        if (table == dictZh) return 3;
+        return 4;
     }
 
     static bool InFolder(string file, string folder)
@@ -213,8 +286,9 @@ public class TA_SourceIndex
         return t != null && t.Type == JTokenType.String ? (string)t : "";
     }
 
-    static void Add(Dictionary<string, List<TA_SourceRef>> into, string key, string file, string path, string modID)
+    void Add(Dictionary<string, List<TA_SourceRef>> into, string key, string file, string path, string modID)
     {
+        if (recording != null) recording.Add(new Contribution { table = TableID(into), key = key, path = path });
         if (!into.TryGetValue(key, out var refs)) { refs = new List<TA_SourceRef>(); into[key] = refs; }
         refs.Add(new TA_SourceRef { file = file, jsonPath = path, modID = modID });
     }

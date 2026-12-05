@@ -648,6 +648,52 @@ public class BodyInternal_Instance : I_TraceHolder
 
 
         delete.Clear();
+
+        // Digest liquid held inside equipped cavity containers (e.g. inserted beer can / wine bottle) without
+        // moving the liquid into Contains (avoids double-counting bottle + liquid volume) and without deleting the bottle.
+        if (contentsIndex != null && Owner?.Body != null && totalMinutes > 0)
+        {
+            foreach (var pair in contentsIndex)
+            {
+                if (pair.Value == -1) continue;
+                var equip = Owner.Body.ResolveEquip(pair.Value);
+                var comp = equip?.Comp_Ingestible;
+                if (comp == null || comp.amount <= 0f) continue;
+                var methods = comp.ingestMethod.FindAll(x => this.hasTag(x.bodyTags));
+                if (methods.Count < 1) continue;
+
+                float amount = methods[0].digestSpeed;
+                int digestMinutes = totalMinutes;
+                if (ContainedRefs_Delays.TryGetValue(equip.RefID, out var delayVal) && delayVal > 0)
+                {
+                    int timeTick = Math.Min(totalMinutes, delayVal);
+                    ContainedRefs_Delays[equip.RefID] -= timeTick;
+                    digestMinutes = totalMinutes - timeTick;
+                }
+                if (amount < 0 && comp.amount > 0) digestMinutes = Math.Min(digestMinutes, (int)Math.Ceiling(comp.amount / -amount));
+                if (digestMinutes > 0)
+                {
+                    comp.amount = Math.Max(0f, comp.amount + amount * digestMinutes);
+                    foreach (var method in methods)
+                        Digest(method, digestMinutes, amount);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// On unequipping an inserted liquid container (beer can / wine bottle), transfers any undigested liquid into this
+    /// organ so it remains inside to digest or expel now that the seal is removed.
+    /// </summary>
+    public void TransferRemainingLiquidFromEquip(Item_Instance equipItem)
+    {
+        var comp = equipItem?.Comp_Ingestible;
+        if (!canContain || comp == null || comp.amount <= 0.001f) return;
+        float remaining = comp.amount;
+        comp.amount = 0f;
+        ContainedRefs_Delays.Remove(equipItem.RefID);
+        var liquid = SplitIngestible(equipItem, remaining);
+        if (liquid != null) Ingest(liquid);
     }
 
     private void Digest(ItemComponentTemplate_Ingestible.Ingestible_IngestMethod method, int minutes, float amount)
@@ -1360,7 +1406,7 @@ public class BodyInternal_Instance : I_TraceHolder
     {
         if (fullDeflate ? !canFullyDeflate : !canDeflate) return false;
         var contents = Contains;
-        float expellableTotal = 0f, nonExpellableTotal = 0f;
+        float expellableTotal = 0f, nonExpellableTotal = InsertedItemsVolume;
         foreach (var item in contents)
         {
             var ing = item.Comp_Ingestible;
@@ -1396,7 +1442,7 @@ public class BodyInternal_Instance : I_TraceHolder
     {
         var contents = this.Contains;
 
-        float expellableTotal = 0f, nonExpellableTotal = 0f;
+        float expellableTotal = 0f, nonExpellableTotal = InsertedItemsVolume;
         for (int i = 0; i < contents.Count; i++)
         {
             var item = contents[i];
@@ -1481,13 +1527,68 @@ public class BodyInternal_Instance : I_TraceHolder
         }
     }
 
+    /// <summary>
+    /// Approximated physical volume (ml / cm^3) of this organ or insertable toy from circumference (CurrentSize, cm)
+    /// and length (CurrentDepth, cm): (C^2 / (4*pi)) * L * shapeFactor, or Base.fixedPhysicalVolume when set.
+    /// </summary>
+    [JsonIgnore]
+    public float ApproxVolume
+    {
+        get
+        {
+            if (Base != null && Base.fixedPhysicalVolume > 0f) return Base.fixedPhysicalVolume;
+            float c = CurrentSize;
+            float l = CurrentDepth;
+            if (c <= 0f || l <= 0f) return 0f;
+            float shape = Base != null && Base.volumeShapeFactor > 0f ? Base.volumeShapeFactor : 0.85f;
+            return (c * c / (4f * Mathf.PI)) * l * shape;
+        }
+    }
+
+    /// <summary>
+    /// Effective expansion volume (ml / cm^3) for penetration volume-overflow pain: the larger of MaxCapacity and the
+    /// cavity's own stretched geometric cylinder volume, so normal penetration into an empty cavity does not trigger
+    /// false overflow pain while pre-filled cavities or bulky objects do.
+    /// </summary>
+    [JsonIgnore]
+    public float EffectiveExpansionVolume
+    {
+        get
+        {
+            float c = CurrentSize;
+            float l = CurrentDepth;
+            float geometric = c > 0f && l > 0f ? (c * c / (4f * Mathf.PI)) * l : 0f;
+            return Mathf.Max(MaxCapacity, geometric);
+        }
+    }
+
     [JsonIgnore]
     public float CurrentlyContained
     {
         get
         {
-            float sum = 0;
-            foreach (var i in Contains) sum += i.Comp_Ingestible.amount;
+            float sum = InsertedItemsVolume;
+            foreach (var i in Contains)
+            {
+                if (i?.Comp_Ingestible != null) sum += i.Comp_Ingestible.amount;
+            }
+            return sum;
+        }
+    }
+
+    /// <summary>Total approximated physical volume (ml) of non-slot items inserted inside this organ (e.g. vibrating eggs).</summary>
+    [JsonIgnore]
+    public float InsertedItemsVolume
+    {
+        get
+        {
+            if (insertedItemRefs == null || insertedItemRefs.Count == 0 || Owner?.Body == null) return 0f;
+            float sum = 0f;
+            for (int i = 0; i < insertedItemRefs.Count; i++)
+            {
+                var item = Owner.Body.ResolveEquip(insertedItemRefs[i]);
+                if (item?.Comp_BodyInternal != null) sum += item.Comp_BodyInternal.ApproxVolume;
+            }
             return sum;
         }
     }
@@ -2033,7 +2134,8 @@ public class BodyInternal_Instance : I_TraceHolder
         var slots = Base.coverSlots != null && Base.coverSlots.Count > 0 ? Base.coverSlots : Parent.availableSlots;
         int score = Parent.GetRevealingScore(layer, slots);
         if (layer == BodyEquipLayer.None && contentsIndex != null
-            && contentsIndex.TryGetValue("Skin||Nipples", out int coverID) && coverID != -1)
+            && contentsIndex.TryGetValue("Skin||Nipples", out int coverID) && coverID != -1
+            && (BodyPart_Instance.SimulatedOff == null || !BodyPart_Instance.SimulatedOff.Contains(coverID)))
         {
             var cover = Owner.Body.ResolveEquip(coverID)?.Comp_Equippable;
             if (cover?.CoversNipple == true) score += (int)cover.revealing;
@@ -2077,16 +2179,33 @@ public class BodyInternal_Instance : I_TraceHolder
         return any;
     }
 
-    [JsonIgnore] public List<int> EquippedRefIDs { get { if (contentsIndex == null) return new List<int>();
-            var v = contentsIndex.Values.ToList();
+    [JsonIgnore] public List<int> EquippedRefIDs
+    {
+        get
+        {
+            var v = contentsIndex == null ? new List<int>() : contentsIndex.Values.ToList();
             v.RemoveAll(x => x == -1);
+            if (insertedItemRefs != null && insertedItemRefs.Count > 0)
+            {
+                for (int i = 0; i < insertedItemRefs.Count; i++)
+                    if (insertedItemRefs[i] != -1 && !v.Contains(insertedItemRefs[i])) v.Add(insertedItemRefs[i]);
+            }
             return v;
-        } }
+        }
+    }
 
     //List<Item_Instance> equippedItems;
     [JsonProperty] Dictionary<string, int> contentsIndex = new Dictionary<string, int>();
+    /// <summary>Item RefIDs inserted inside this cavity without occupying its Skin equip slot (e.g. multiple vibrating eggs). Omitted from saves when null/empty.</summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    internal List<int> insertedItemRefs = null;
 
-    internal bool IsEquipped(int id) => id != -1 && contentsIndex != null && contentsIndex.ContainsValue(id);
+    internal bool IsEquipped(int id)
+        => id != -1 && ((contentsIndex != null && contentsIndex.ContainsValue(id))
+            || (insertedItemRefs != null && insertedItemRefs.Contains(id)));
+
+    bool UsesInternalInsert(ItemComponent_Equippable comp)
+        => comp != null && comp.InsertIntoInternal && canContain;
 
     // ---- organ-scoped stats (ItemComponentTemplate_Equippable.organ_stat_modifiers) ---- //
 
@@ -2114,6 +2233,39 @@ public class BodyInternal_Instance : I_TraceHolder
         {
             if (_organStatsDirty) RebuildOrganStats();
             return _isOccupiedByEquipment;
+        }
+    }
+
+    /// <summary>
+    /// Slot-based cavity conflict (Plan_SexAutoUndress.md): adds the occupiesCavity items worn on this organ in any of
+    /// slots (its slot keys, every layer) - once each. Nothing when nothing here occupies (cached IsOccupiedByEquipment).
+    /// </summary>
+    internal void CollectOccupyingItemsInSlots(List<BodyPartEquipSlot> slots, List<int> result)
+    {
+        if (contentsIndex == null || Owner?.Body == null || slots == null || equipLayers == null || !IsOccupiedByEquipment) return;
+        foreach (BodyEquipLayer layer in equipLayers)
+        {
+            foreach (var slot in slots)
+            {
+                if (!availableSlots.Contains(slot)) continue;
+                if (!contentsIndex.TryGetValue(layer.ToString() + "||" + slot.ToString(), out int id) || id == -1 || result.Contains(id)) continue;
+                var comp = Owner.Body.ResolveEquip(id)?.Comp_Equippable;
+                if (comp != null && comp.OccupiesCavity) result.Add(id);
+            }
+        }
+    }
+
+    /// <summary> the slots of this organ an item is worn in (its slot keys holding itemRefID) - once each </summary>
+    internal void CollectSlotsOf(int itemRefID, List<BodyPartEquipSlot> result)
+    {
+        if (contentsIndex == null || equipLayers == null || itemRefID == -1) return;
+        foreach (BodyEquipLayer layer in equipLayers)
+        {
+            foreach (var slot in availableSlots)
+            {
+                if (result.Contains(slot)) continue;
+                if (contentsIndex.TryGetValue(layer.ToString() + "||" + slot.ToString(), out int id) && id == itemRefID) result.Add(slot);
+            }
         }
     }
 
@@ -2244,6 +2396,19 @@ public class BodyInternal_Instance : I_TraceHolder
     public bool EquipItem(Item_Instance item, ref List<BodyPartEquipSlot> slots, bool forceEquip = false, bool preserveProtected = false)
     {
         var comp = item.Comp_Equippable;
+        if (UsesInternalInsert(comp))
+        {
+            bool matches = false;
+            foreach (var slot in comp.equipSlot)
+                if (availableSlots.Contains(slot)) { matches = true; break; }
+            if (!matches) return false;
+            insertedItemRefs ??= new List<int>(2);
+            if (!insertedItemRefs.Contains(item.RefID)) insertedItemRefs.Add(item.RefID);
+            _organStatsDirty = true;
+            Parent?.ClearEquipCache();
+            Owner?.Body?.ClearEquipCaches();
+            return true;
+        }
         bool equipped = false;
         EnsureSlotKeys();
 
@@ -2303,6 +2468,12 @@ public class BodyInternal_Instance : I_TraceHolder
         replaces = false;
         var comp = item.Comp_Equippable;
         if (comp == null || contentsIndex == null) return false;
+        if (UsesInternalInsert(comp))
+        {
+            foreach (var slot in comp.equipSlot)
+                if (availableSlots.Contains(slot)) return true;
+            return false;
+        }
         EnsureSlotKeys();
         if (preserveProtected && !Owner.Body.CanFitOutfitMainSlots(item, contentsIndex)) return false;
         bool equipped = false, unequip = false, displaces = false;
@@ -2354,6 +2525,19 @@ public class BodyInternal_Instance : I_TraceHolder
     public bool EquipItem(Item_Instance item, bool forceEquip = false, bool preserveProtected = false)
     {
         var comp = item.Comp_Equippable;
+        if (UsesInternalInsert(comp))
+        {
+            bool matches = false;
+            foreach (var slot in comp.equipSlot)
+                if (availableSlots.Contains(slot)) { matches = true; break; }
+            if (!matches) return false;
+            insertedItemRefs ??= new List<int>(2);
+            if (!insertedItemRefs.Contains(item.RefID)) insertedItemRefs.Add(item.RefID);
+            _organStatsDirty = true;
+            Parent?.ClearEquipCache();
+            Owner?.Body?.ClearEquipCaches();
+            return true;
+        }
         bool equipped = false;
         bool unequip = false;
         EnsureSlotKeys();
@@ -2475,6 +2659,12 @@ public class BodyInternal_Instance : I_TraceHolder
         foreach (string i in removeList)
         {
             contentsIndex[i] = -1;
+        }
+
+        if (insertedItemRefs != null && insertedItemRefs.Remove(itemRefID))
+        {
+            returnVal = true;
+            if (insertedItemRefs.Count == 0) insertedItemRefs = null;
         }
 
         if (returnVal) _organStatsDirty = true;

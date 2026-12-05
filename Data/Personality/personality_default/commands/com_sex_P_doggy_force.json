@@ -66,7 +66,9 @@
                             },
                             "_comment": "兜底（任何状态）",
                             "responses": [
-                                "com_sex_P_doggy_force_Climax_Recv_1"
+                                "com_sex_P_doggy_force_Climax_Recv_1",
+                                "com_sex_P_doggy_force_Climax_1",
+                                "com_sex_P_doggy_force_Climax_2"
                             ]
                         }
                     ],
@@ -265,7 +267,7 @@
                                                     "_comment": "初体验 玩家专用 有允许",
                                                     "responses": [
                                                         "com_sex_P_doggy_force_Begin_FE_Player_1",
-                                                        "com_sex_P_doggy_force_Begin_FE_Player_2",
+                                                        "com_sex_P_doggy_force_Begin_4",
                                                         "com_sex_P_doggy_force_Begin_FE_Player_3"
                                                     ]
                                                 }
@@ -282,7 +284,7 @@
                                             "_comment": "初体验 玩家专用",
                                             "responses": [
                                                 "com_sex_P_doggy_force_Begin_FE_Player_1",
-                                                "com_sex_P_doggy_force_Begin_FE_Player_2",
+                                                "com_sex_P_doggy_force_Begin_5",
                                                 "com_sex_P_doggy_force_Begin_FE_Player_3"
                                             ]
                                         },
@@ -392,10 +394,7 @@
                             "responses": [
                                 "com_sex_P_doggy_force_Begin_Hostile_1",
                                 "com_sex_P_doggy_force_Begin_Hostile_2",
-                                "com_sex_P_doggy_force_Begin_Hostile_3",
-                                "com_sex_P_doggy_force_Begin_AwakeCase_1",
-                                "com_sex_P_doggy_force_Begin_AwakeCase_2",
-                                "com_sex_P_doggy_force_Begin_AwakeCase_3"
+                                "com_sex_P_doggy_force_Begin_Hostile_3"
                             ]
                         },
                         {
@@ -432,9 +431,9 @@
                             ],
                             "_comment": "施方 开始 com_sex_P_doggy_force",
                             "responses": [
-                                "com_sex_P_doggy_force_Begin_FE_Partner_1",
-                                "com_sex_P_doggy_force_Begin_FE_Partner_2",
-                                "com_sex_P_doggy_force_Begin_FE_Partner_3"
+                                "com_sex_P_doggy_force_Begin_1",
+                                "com_sex_P_doggy_force_Begin_2",
+                                "com_sex_P_doggy_force_Begin_3"
                             ]
                         }
                     ],
@@ -785,7 +784,7 @@
                                             "_comment": "初体验 未允许 敌意",
                                             "responses": [
                                                 "com_sex_P_doggy_force_FE_Hostile_1",
-                                                "com_sex_P_doggy_force_FE_Hostile_2",
+                                                "com_sex_P_doggy_force_6",
                                                 "com_sex_P_doggy_force_FE_Hostile_3"
                                             ]
                                         },
@@ -943,7 +942,7 @@
                                             "_comment": "初体验 未允许 敌意",
                                             "responses": [
                                                 "com_sex_P_doggy_force_FE_Hostile_1",
-                                                "com_sex_P_doggy_force_FE_Hostile_2",
+                                                "com_sex_P_doggy_force_3",
                                                 "com_sex_P_doggy_force_FE_Hostile_3"
                                             ]
                                         },
@@ -983,7 +982,7 @@
                                     ],
                                     "_comment": "受方 结果负面",
                                     "responses": [
-                                        "com_sex_P_doggy_force_Fail_1",
+                                        "com_sex_P_doggy_force_2",
                                         "com_sex_P_doggy_force_Fail_2",
                                         "com_sex_P_doggy_force_Fail_3",
                                         "com_sex_P_doggy_force_FailCase_1",
@@ -994,7 +993,9 @@
                             ],
                             "_comment": "受方 com_sex_P_doggy_force 结果",
                             "responses": [
-                                "com_sex_P_doggy_force_Fail_1"
+                                "com_sex_P_doggy_force_7",
+                                "com_sex_P_doggy_force_8",
+                                "com_sex_P_doggy_force_9"
                             ]
                         },
                         {
@@ -1006,7 +1007,9 @@
                                     },
                                     "_comment": "施方 com_sex_P_doggy_force 结果正面",
                                     "responses": [
-                                        "com_sex_P_doggy_force_1"
+                                        "com_sex_P_doggy_force_1",
+                                        "com_sex_P_doggy_force_4",
+                                        "com_sex_P_doggy_force_5"
                                     ]
                                 },
                                 {
@@ -1035,9 +1038,9 @@
                             ],
                             "_comment": "施方 com_sex_P_doggy_force 结果",
                             "responses": [
-                                "com_sex_P_doggy_force_FE_Partner_1",
-                                "com_sex_P_doggy_force_FE_Partner_2",
-                                "com_sex_P_doggy_force_FE_Partner_3"
+                                "com_sex_P_doggy_force_10",
+                                "com_sex_P_doggy_force_11",
+                                "com_sex_P_doggy_force_12"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1066,7 +1069,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_P_doggy_force_Refuse_1"
+                                "com_sex_P_doggy_force_Refuse_1",
+                                "com_sex_P_doggy_force_Refuse_5",
+                                "com_sex_P_doggy_force_Refuse_6"
                             ]
                         },
                         {
@@ -1140,7 +1145,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_P_doggy_force_Refuse_2"
+                                "com_sex_P_doggy_force_Refuse_2",
+                                "com_sex_P_doggy_force_Refuse_3",
+                                "com_sex_P_doggy_force_Refuse_4"
                             ]
                         }
                     ],
@@ -1187,7 +1194,9 @@
                             },
                             "_comment": "施方 com_sex_P_doggy_force 进行中",
                             "responses": [
-                                "com_sex_P_doggy_force_Ongoing_1"
+                                "com_sex_P_doggy_force_Ongoing_1",
+                                "com_sex_P_doggy_force_Ongoing_2",
+                                "com_sex_P_doggy_force_Ongoing_3"
                             ]
                         }
                     ],
@@ -1206,30 +1215,30 @@
                 "com_sex_P_doggy_force_Climax_Perm_2": "$self$侧头回望身后的$target$，小穴在绝顶中一阵阵抽紧，把体内的柱身箍得结结实实：\"好准……从后面被磨得去了……哈啊……！\"",
                 "com_sex_P_doggy_force_Climax_Perm_3": "滚烫的爱液顺着交合处涌出，$self$双臂一软趴倒下去，只剩臀部还被扶着轻轻抽搐：\"嗯啊……！那块地方要被你顶坏了……！\"",
                 "com_sex_P_doggy_force_Climax_Recv_1": "$self$拼命咬着牙想忍住，脚趾却紧紧蜷起，身体违背心意在针对弱点的顶磨中迎来了高潮：\"不要……别一直顶那里……怎么会……啊……！\"",
-                "com_sex_P_doggy_force_Climax_Recv_2": "$self$眼泪夺眶而出，把脸埋进臂弯，内壁却不受控地剧烈收缩着登上了顶峰：\"明明讨厌这样被按着的……身体却被磨得停不下来……！\"",
+                "com_sex_P_doggy_force_Climax_Recv_2": "$self$泪水顺着脸颊滑落，把脸埋进臂弯，内壁却不受控地剧烈收缩着登上了顶峰：\"明明讨厌这样被按着的……身体却被磨得停不下来……！\"",
                 "com_sex_P_doggy_force_Climax_Recv_3": "屈辱与从敏感点炸开的酥麻一同袭来，$self$双腿发软地塌下腰，在失神的哆嗦中呜咽出声：\"呜……好丢人……快放开我……！\"",
                 "com_sex_P_doggy_force_Climax_RecvCase_1": "内壁最敏感的那块软肉被从后方狠狠碾过的瞬间，$self$仰起脖子，塌下腰在剧烈的痉挛中迎来了高潮：\"啊……！那里不行……去了……！\"",
                 "com_sex_P_doggy_force_Climax_RecvCase_2": "$self$双臂发软地伏倒下去，小穴一阵紧过一阵地吸紧体内的柱身，失神地喘息着登上了顶峰：\"嗯啊……！从后面一直磨那一点……脑子都一片空白了……！\"",
                 "com_sex_P_doggy_force_Climax_RecvCase_3": "灭顶的酥麻从敏感点炸开，$self$腿根剧烈打颤，滚烫的爱液顺着结合处涌出：\"唔嗯……！太刺激了……整个人都要散架了……！\"",
-                "com_sex_P_doggy_force_Begin_FE_Timestop_1": "处女膜在凝固的时间里无声破开，前端直抵深处那块软肉，$self$保持着趴伏的姿势纹丝不动，鲜红缓缓渗出。",
+                "com_sex_P_doggy_force_Begin_FE_Timestop_1": "处女膜在凝固的时间里无声破开，前端直抵深处那块软肉，$self$定格在趴伏的姿势里，鲜红缓缓渗出。",
                 "com_sex_P_doggy_force_Begin_FE_Timestop_2": "$self$定格的神情没有任何变化，对自己的第一次正从身后被顶住敏感处夺走一无所知。",
                 "com_sex_P_doggy_force_Begin_FE_Timestop_3": "从未接纳过异物的小穴在静止中被从后方撑开顶住G点，$self$定格的腰背没有半分颤栗。",
                 "com_sex_P_doggy_force_Begin_Timestop_1": "从后方被撑开的小穴深处那块软肉被动贴合着前端，$self$的眼神停在半空，毫无知觉。",
-                "com_sex_P_doggy_force_Begin_Timestop_2": "抵住敏感点时，$self$垂在身侧的手还定格在原处，静止的空气里只有交合处微湿的细响。",
+                "com_sex_P_doggy_force_Begin_Timestop_2": "抵住敏感点时，$self$撑在身前的手还定格在原处，静止的空气里只有交合处微湿的细响。",
                 "com_sex_P_doggy_force_Begin_Timestop_3": "停滞的时间里，$self$保持着被摆出的后背位姿势，对体内敏感处已被顶住的事实一无所知。",
                 "com_sex_P_doggy_force_Begin_TimestopCase_1": "停滞的时间里，$self$保持着跪趴的定格姿态，对身后捅入并抵住敏感软肉的侵入物毫无知觉。",
                 "com_sex_P_doggy_force_Begin_TimestopCase_2": "$self$静止的眼眸望向空处，哪怕内壁深处那一点已被从后方紧紧顶住，身体也没有半点颤动。",
                 "com_sex_P_doggy_force_Begin_TimestopCase_3": "凝固的空气中只有软肉被挤压的细微水声，$self$像人偶般维持着时停前的姿势。",
-                "com_sex_P_doggy_force_Begin_FE_Sleep_1": "睡梦中的$self$被从后方破开并顶住内壁深处的敏感软肉，身子猛地一颤，血丝顺着结合处淌了下来。",
+                "com_sex_P_doggy_force_Begin_FE_Sleep_1": "睡梦中的$self$被从后方破开并顶住内壁深处的敏感软肉，腰往后缩了半寸，血丝顺着结合处淌了下来。",
                 "com_sex_P_doggy_force_Begin_FE_Sleep_2": "$self$不安地往前缩了缩腰，无意识地夹紧腿根，毫不知情自己的第一次正被顶着敏感点夺走。",
-                "com_sex_P_doggy_force_Begin_FE_Sleep_3": "初次破瓜便被抵住前壁软肉的酸痛让熟睡的$self$皱起眉头，把脸往枕边埋得更深，喉间漏出一声细微的呜咽。",
+                "com_sex_P_doggy_force_Begin_FE_Sleep_3": "初次破瓜便被抵住前壁软肉的酸痛让熟睡的$self$在梦里偏过头，把脸往臂弯里埋得更深，喉间漏出一声细微的呜咽。",
                 "com_sex_P_doggy_force_Begin_Sleep_1": "内壁深处的软肉从后方被前端抵住时，$self$只是在睡梦中把脸往臂弯里埋了埋，没有醒来。",
-                "com_sex_P_doggy_force_Begin_Sleep_2": "敏感点被顶住的瞬间，$self$在梦里皱了皱眉，喉咙里哼出一声含糊的鼻音，温热的内壁本能地收拢包裹。",
+                "com_sex_P_doggy_force_Begin_Sleep_2": "敏感点被顶住的瞬间，$self$在梦里偏了偏头，喉咙里哼出一声含糊的鼻音，温热的内壁本能地收拢包裹。",
                 "com_sex_P_doggy_force_Begin_Sleep_3": "熟睡的$self$维持着跪趴的姿势，随着身后的侵入轻轻晃了晃，呼吸依旧绵长平稳。",
                 "com_sex_P_doggy_force_Begin_SleepCase_1": "熟睡的$self$在跪趴姿势下被从后方顶住内壁软肉，在梦里发出一声含糊的嘤咛，腰肢无意识地颤了一下。",
                 "com_sex_P_doggy_force_Begin_SleepCase_2": "敏感点被前端抵住的瞬间，沉睡中的$self$小穴本能地收拢包裹上去，呼吸变得微促。",
                 "com_sex_P_doggy_force_Begin_SleepCase_3": "$self$把脸埋在枕间沉睡着，对身后已经精准抵住敏感处的侵入毫无察觉。",
-                "com_sex_P_doggy_force_Begin_Fainted_1": "彻底失去意识的$self$软绵绵地趴伏着，任由$target$扶起臀部从后方将柱身捅入并抵住深处软肉。",
+                "com_sex_P_doggy_force_Begin_Fainted_1": "彻底失去意识的$self$软绵绵地伏着，被撑开的小穴毫无抵抗地任由前端抵住深处软肉。",
                 "com_sex_P_doggy_force_Begin_Fainted_2": "$self$人事不省，被摆成跪趴的身体随着后方顶入的力道被动往前滑了半寸，没有任何反应。",
                 "com_sex_P_doggy_force_Begin_Fainted_3": "昏迷中的$self$呼吸微弱，闭合的小穴与敏感内壁被单方面从背后撑开贴合，眼帘沉重地合着。",
                 "com_sex_P_doggy_force_Begin_Restrained_1": "双手被缚住无法挪动分毫，$self$只能跪趴着承受从后方精准抵住敏感软肉的刺激，溢出一声闷哼：\"唔……趁我被绑着专门顶那里……\"",
@@ -1246,16 +1255,16 @@
                 "com_sex_P_doggy_force_Begin_FE_Like_3": "看不到身后动作的不安混着破瓜的疼痛与酥麻，$self$红着眼眶往前缩了缩腰：\"等、等等……先别往那一点上压啊……\"",
                 "com_sex_P_doggy_force_Begin_FE_Hostile_1": "\"不……别从后面……我还是第一次，别顶着里面乱磨……！\" $self$疼得发出呜咽，想往前爬开却被按在原地。",
                 "com_sex_P_doggy_force_Begin_FE_Hostile_2": "\"……我记住你了。\" 落红顺着腿根淌下来，$self$咬紧牙关攥紧了拳头。",
-                "com_sex_P_doggy_force_Begin_FE_Hostile_3": "从背后被强行破开并顶住敏感处的剧痛让$self$眼泪夺眶而出，她撑着膝盖拼命挣扎：\"唔……滚出去……别碰我……！\"",
+                "com_sex_P_doggy_force_Begin_FE_Hostile_3": "从背后被强行破开并顶住敏感处的剧痛让$self$泪水顺着脸颊滑落，她撑着膝盖拼命挣扎：\"唔……滚出去……别碰我……！\"",
                 "com_sex_P_doggy_force_Begin_Perm_1": "$self$顺从地塌下腰背，迎合着从后方精准顶住敏感软肉的柱身：\"嗯……从后面一下子就顶到最舒服的地方了……\"",
                 "com_sex_P_doggy_force_Begin_Perm_2": "$self$侧过头往后看了一眼，把臀部微微抬高方便对方顶紧那一点：\"轻点哦……这个角度正好磨在上面呢。\"",
-                "com_sex_P_doggy_force_Begin_Perm_3": "内壁软肉被从背后抵住的瞬间，$self$舒服地喟叹出声，手指抓紧了身前的支点：\"哈啊……那块地方被你顶得发麻了。\"",
-                "com_sex_P_doggy_force_Begin_Like_1": "$self$撑在原处没敢乱动，敏感处被直接抵住的酸麻让她浑身一颤：\"等、等等……从后面怎么正好顶在那种地方……\"",
+                "com_sex_P_doggy_force_Begin_Perm_3": "内壁软肉被从背后抵住的瞬间，$self$舒服地喟叹出声，撑在身前的双臂一软伏低下去：\"哈啊……那块地方被你顶得发麻了。\"",
+                "com_sex_P_doggy_force_Begin_Like_1": "$self$撑在原处没敢乱动，敏感处被直接抵住的酸麻让她脚趾蜷起：\"等、等等……从后面怎么正好顶在那种地方……\"",
                 "com_sex_P_doggy_force_Begin_Like_2": "$self$脸颊涨得通红，羞耻得不敢回头，腰却在那阵酥麻中软了下去：\"一进来就顶那里……太犯规了……\"",
                 "com_sex_P_doggy_force_Begin_Like_3": "身后传来的热意与顶在弱点上的触感让$self$轻喘出声，她把滚烫的脸埋进臂弯：\"唔……既然是你，这次就随你吧……\"",
                 "com_sex_P_doggy_force_Begin_Hostile_1": "$self$发着抖咬住嘴唇，被迫跪趴着承受直抵敏感处的侵入：\"我知道了……我听话就是了……别故意顶那里……\"",
                 "com_sex_P_doggy_force_Begin_Hostile_2": "$self$紧闭双眼，眼泪顺着眼角滑落，屈辱地伏着身子任由摆布：\"做完这个就可以了吧……求你快点结束……\"",
-                "com_sex_P_doggy_force_Begin_Hostile_3": "看不到身后的恐惧让$self$肩膀紧绷，内壁软肉被强行抵住时溢出一声压抑的闷哼：\"唔……别往那边按……\"",
+                "com_sex_P_doggy_force_Begin_Hostile_3": "看不到身后的恐惧让$self$肩膀发沉，内壁软肉被强行抵住时溢出一声压抑的闷哼：\"唔……别往那边按……\"",
                 "com_sex_P_doggy_force_Begin_AwakeCase_1": "从后方顶入的前端径直抵在内壁深处那块敏感软肉上，$self$腰背一颤，撑着的手臂顿时软了半分：\"唔……从后面一下就顶住最敏感的地方了……\"",
                 "com_sex_P_doggy_force_Begin_AwakeCase_2": "$self$跪趴着塌下腰，感受着前壁软肉被滚烫前端按压的酥麻，呼吸急促起来：\"哈啊……这个角度正好压在上面……慢一点磨哦……\"",
                 "com_sex_P_doggy_force_Begin_AwakeCase_3": "最敏感的一点被从背后严密抵住，$self$抓紧身前的支点，喉间溢出一声甜腻的轻哼。",
@@ -1278,7 +1287,7 @@
                 "com_sex_P_doggy_force_WokenPlayerPerm_2": "$self$在睡意中发出软绵绵的鼻音，顺势把臀部往后迎了迎：\"哈……刚醒就被你弄得腿软……随你喜欢吧……\"",
                 "com_sex_P_doggy_force_WokenPlayerPerm_3": "$self$懒洋洋地趴在枕上没起来，任由身后的人继续顶磨：\"唔……还困着呢，轻一点蹭那里哦……\"",
                 "com_sex_P_doggy_force_WokenPlayerLike_1": "$self$被内壁深处的酥麻唤醒，回头看清是$target$后红着脸又把头埋了回去：\"……是你？怎么趁我睡着从后面一直顶那种地方……\"",
-                "com_sex_P_doggy_force_WokenPlayerLike_2": "$self$刚醒的身子被针对弱点的刮蹭弄得一阵发软，羞赧地抓紧了身下的支点：\"呀……！等一下……还没清醒就被磨得没力气了……\"",
+                "com_sex_P_doggy_force_WokenPlayerLike_2": "$self$刚醒的身子被针对弱点的刮蹭弄得一阵发软，羞赧地撑在身前抓紧了臂弯：\"呀……！等一下……还没清醒就被磨得没力气了……\"",
                 "com_sex_P_doggy_force_WokenPlayerLike_3": "迷糊中从那一点涌上来的热意让$self$漏出一声轻喘，她没有挣扎，只是小声抱怨：\"唔……至少等我醒透了再弄那里啊……\"",
                 "com_sex_P_doggy_force_WokenPlayerHostile_1": "$self$在敏感处被顶磨的刺激中惊醒，发觉自己正被从身后按着侵犯，吓得不敢动弹：\"我不乱动……我听话……求你轻点……\"",
                 "com_sex_P_doggy_force_WokenPlayerHostile_2": "$self$把脸埋进臂弯无声呜咽，在恐惧中放弃了挣扎：\"呜……只要不反抗，就不会动手打我了吧……\"",
@@ -1301,14 +1310,14 @@
                 "com_sex_P_doggy_force_RestrainedFail_1": "手臂被绑住没法调整姿势，$self$被身后一味硬顶内壁的动作磨得生疼：\"嘶……等一下，我躲不开，别光往一个地方硬撞！\"",
                 "com_sex_P_doggy_force_RestrainedFail_2": "$self$挣扎着想稳住重心，被固定住的腰臀却只能承受错位的刮蹭，委屈地偏过头喘息：\"唔……先把束缚解开，这样硬磨太难受了……\"",
                 "com_sex_P_doggy_force_RestrainedFail_3": "僵硬的跪趴受缚姿势让内壁被磨得火辣辣地痛，$self$眼角泛起泪花喊停：\"够了……角度不对，里面撞得好疼。\"",
-                "com_sex_P_doggy_force_FailPerm_1": "$self$皱着眉往前缩了缩腰，额角渗出冷汗：\"停一下……别光盯着一个地方硬磨，里面都磨痛了……\"",
+                "com_sex_P_doggy_force_FailPerm_1": "$self$咬着唇往前缩了缩腰，额角渗出冷汗：\"停一下……别光盯着一个地方硬磨，里面都磨痛了……\"",
                 "com_sex_P_doggy_force_FailPerm_2": "$self$有气无力地随着撞击被动晃动，膝盖和手腕都撑得发酸：\"……你只顾着自己在后面乱顶，位置都偏了。\"",
                 "com_sex_P_doggy_force_FailPerm_3": "杂乱的摩擦始终没对准舒服的点，$self$回头看了$target$一眼，轻轻叹了口气：\"唔……慢一点吧，这样干磨着不太舒服。\"",
                 "com_sex_P_doggy_force_Fail_1": "$self$痛苦地皱起眉，每次被从背后硬顶内壁都难受得想往前躲：\"快停下……把这东西拿出去……\"",
                 "com_sex_P_doggy_force_Fail_2": "$self$的身子随着粗暴的顶磨被动晃动，眼神空洞地盯着前方：\"随便你吧……反正你也只当我是发泄的工具。\"",
-                "com_sex_P_doggy_force_Fail_3": "同一处内壁被粗糙刮蹭的刺痛让$self$屈辱地咬紧牙关，指甲抠着身前，一声不吭地盼着结束。",
+                "com_sex_P_doggy_force_Fail_3": "同一处内壁被粗糙刮蹭的刺痛让$self$屈辱地咬紧牙关，指甲抠进掌心，一声不吭地盼着结束。",
                 "com_sex_P_doggy_force_FailCase_1": "从背后硬往内壁同一处撞击的力道过猛，$self$被磨得火辣辣地发疼，连忙往前缩腰：\"嘶……等一下，别光盯着一个地方硬顶，里面都磨痛了！\"",
-                "com_sex_P_doggy_force_FailCase_2": "$self$撑着身子的手臂直打颤，错位的刮蹭让她难受得皱起眉：\"唔……位置偏了，这样干磨着一点都不舒服……\"",
+                "com_sex_P_doggy_force_FailCase_2": "$self$撑着身子的手臂直打颤，错位的刮蹭让她难受得偏过头：\"唔……位置偏了，这样干磨着一点都不舒服……\"",
                 "com_sex_P_doggy_force_FailCase_3": "杂乱的抽插始终没对准角度，$self$回头看向$target$叹了口气：\"先停一下，节奏全乱了，歇会儿再动吧。\"",
                 "com_sex_P_doggy_force_FE_Timestop_1": "血丝混着爱液从身后的结合处溢出，定格的$self$没有任何反应。",
                 "com_sex_P_doggy_force_FE_Timestop_2": "初次被侵入的小穴在停滞的时间里被反复摩擦深处软肉，$self$静止的眼眸毫无焦距。",
@@ -1319,14 +1328,14 @@
                 "com_sex_P_doggy_force_TimestopCase_1": "$self$在凝固的时间里保持着跪趴的姿势，对身后在敏感软肉上反复顶磨的动作毫无知觉。",
                 "com_sex_P_doggy_force_TimestopCase_2": "结合处渗出的湿液停在定格的腿根上，$self$静止的眉眼没有半分波动。",
                 "com_sex_P_doggy_force_TimestopCase_3": "任凭身后的$target$如何压着腰刮蹭那一点，$self$被定住的身体都只是被动承受着冲击。",
-                "com_sex_P_doggy_force_FE_Sleep_1": "睡梦中的$self$眉头紧蹙着，初次被撑开的地方还在隐隐渗血。",
+                "com_sex_P_doggy_force_FE_Sleep_1": "睡梦中的$self$把脸往臂弯里偏了偏，初次被撑开的地方还在隐隐渗血。",
                 "com_sex_P_doggy_force_FE_Sleep_2": "$self$在沉睡中随着针对敏感软肉的顶磨无意识地轻哼，破瓜后的小穴在梦里本能地收紧。",
                 "com_sex_P_doggy_force_FE_Sleep_3": "熟睡的$self$趴在原处呼吸微促，对身后初次被反复摩擦G点的刺激毫无知觉。",
                 "com_sex_P_doggy_force_Sleep_1": "$self$发出均匀的呼吸声，对身后针对敏感点的顶磨毫无察觉，身子随着撞击的节奏被动地前后轻晃。",
                 "com_sex_P_doggy_force_Sleep_2": "$self$睡得很沉，偶尔因内壁软肉被蹭过而发出含糊的梦呓，温热的小穴在睡梦中本能地收缩着。",
-                "com_sex_P_doggy_force_Sleep_3": "$self$眉头轻蹙又舒展开，熟睡的身体在持续的研磨下溢出微热的鼻息，却没有醒来。",
+                "com_sex_P_doggy_force_Sleep_3": "$self$熟睡的身体在持续的研磨下溢出微热的鼻息，被顶得晃了晃，却没有醒来。",
                 "com_sex_P_doggy_force_SleepCase_1": "熟睡的$self$在身后针对敏感软肉的顶磨下被动地前后晃动，梦里溢出微促的鼻息，却没有醒来。",
-                "com_sex_P_doggy_force_SleepCase_2": "内壁在沉睡中随着每一次刮蹭本能地收缩包裹，$self$偶尔皱了皱眉，把脸埋在臂弯里。",
+                "com_sex_P_doggy_force_SleepCase_2": "内壁在沉睡中随着每一次刮蹭本能地收缩包裹，$self$在梦里偏了偏头，把脸埋在臂弯里。",
                 "com_sex_P_doggy_force_SleepCase_3": "交合处被磨出的湿液顺着熟睡的$self$腿根滑落，她的腰肢在梦里无意识地顺着研磨轻轻颤动。",
                 "com_sex_P_doggy_force_Fainted_1": "昏迷的$self$维持着被扶住腰的趴伏姿势，软绵绵的躯体随着身后针对深处软肉的抽插被动晃动。",
                 "com_sex_P_doggy_force_Fainted_2": "$self$依然人事不省，交合处溢出的湿液顺着大腿根滑下，沉寂的面容没有半点知觉。",
@@ -1345,14 +1354,38 @@
                 "com_sex_P_doggy_force_Refuse_Hostile_3": "$self$板起脸转过身挡开$target$，声音冷硬：\"再敢从背后动手动脚，我绝不客气。\"",
                 "com_sex_P_doggy_force_Refuse_Case_1": "$self$并拢双腿往前挪开半步，避开$target$贴过来的动作：\"不行，我现在没心情从后面做这种事。\"",
                 "com_sex_P_doggy_force_Refuse_Case_2": "$self$转回身挡住$target$，摇了摇头：\"别闹了，今天腰酸得很，不想让你从后面折腾。\"",
-                "com_sex_P_doggy_force_Refuse_Case_3": "$self$拍开$target$扶在腰上的手，皱眉后退半步：\"停下，我没答应让你这样做。\"",
+                "com_sex_P_doggy_force_Refuse_Case_3": "$self$拍开$target$扶在腰上的手，沉下脸后退半步：\"停下，我没答应让你这样做。\"",
                 "com_sex_P_doggy_force_Ongoing_Player_1": "跪趴着被从后方追着敏感点顶磨的$self$抬头对上旁观的$target$的视线，羞得连忙把脸埋进臂弯：\"唔……别在前面盯着我看啊……\"",
                 "com_sex_P_doggy_force_Ongoing_Player_2": "身后腻人的水声与拍击声清晰可闻，$self$眼角泛红地望向旁观的$target$，声音被撞得断断续续：\"哈啊……你、你在旁边看够了没有……\"",
                 "com_sex_P_doggy_force_Ongoing_Player_3": "察觉到$target$正看着自己每次被顶到弱点时腰肢乱颤的模样，$self$难堪地咬住下唇，耳根一直红到了脖颈。",
-                "com_sex_P_doggy_force_1": "(unimplemented)",
-                "com_sex_P_doggy_force_Ongoing_1": "(unimplemented)",
-                "com_sex_P_doggy_force_Refuse_1": "(unimplemented)",
-                "com_sex_P_doggy_force_Refuse_2": "(unimplemented)"
+                "com_sex_P_doggy_force_1": "每次顶过那块敏感软肉，小穴都会猛地收缩着涌出爱液，$self$按稳$target$的腰加快了研磨节奏：\"哈……这里被磨得一缩一缩的，舒服坏了吧？\"",
+                "com_sex_P_doggy_force_Ongoing_1": "$self$压着身前的腰胯一下下顶磨敏感软肉，偏过头冲旁观的$target$挑了挑眉：\"看见了吗？只要专门磨这里，里面就会收得这么紧。\"",
+                "com_sex_P_doggy_force_Refuse_1": "$self$停在原地没有动手，转头看向发号施令的$target$：\"这种专门欺负里面敏感点的事，你自己去做吧，我不听使唤。\"",
+                "com_sex_P_doggy_force_Refuse_2": "$self$停下凑近的动作，看着退开的$target$耸了耸肩：\"行吧，既然受不了这么刺激的，那就先算了。\"",
+                "com_sex_P_doggy_force_2": "$self$痛苦地偏过头，每次被从背后硬顶内壁都难受得想往前躲：\"快停下……把这东西拿出去……\"",
+                "com_sex_P_doggy_force_3": "\"……快点结束。\" $self$盯着身前不肯回头，只有发抖的手指攥紧了拳头。",
+                "com_sex_P_doggy_force_4": "$self$盯着身前颤抖的腰臀，特意把龟头压在敏感点上短促地顶弄：\"别躲，从后面每次撞这里你都叫得这么甜。\"",
+                "com_sex_P_doggy_force_5": "湿滑的穴肉把肉棒吸得死紧，$self$顺势挺腰狠狠刮过那一点：\"里面全湿透了，就这么喜欢被顶着这里磨吗？\"",
+                "com_sex_P_doggy_force_Climax_1": "敏感软肉被反复碾磨后骤然炸开酥麻，$self$双臂一软伏倒下去，小穴一阵阵抽紧：\"呜……那里不行……停不下来了……！\"",
+                "com_sex_P_doggy_force_Climax_2": "$self$紧抓着身前失神地颤抖，滚烫的爱液顺着结合处涌了出来：\"哈啊……全被磨化了……要去了……！\"",
+                "com_sex_P_doggy_force_6": "\"……快点结束。\" $self$盯着身前不肯回头，只有发抖的手指攥紧了拳头。",
+                "com_sex_P_doggy_force_Begin_1": "龟头刚抵住那块微微鼓起的软肉，$self$便感觉到身前的腰猛地塌了下去：\"就是这里吧？一顶到就夹得这么紧。\"",
+                "com_sex_P_doggy_force_Begin_2": "$self$扣稳$target$的腰胯，让前端顺着敏感软肉的弧度碾了过去：\"忍着点，从后面正好能专门磨到你里面这里。\"",
+                "com_sex_P_doggy_force_Begin_3": "湿热的内壁随着刺激一阵阵收紧，$self$低笑一声沉下腰：\"才刚开始顶到这里，里面就渗出这么多水了。\"",
+                "com_sex_P_doggy_force_Refuse_3": "$self$松开原本伸向$target$腰侧的手，往后退了半步：\"你不肯让我从后面顶那里就算了，我也不硬来。\"",
+                "com_sex_P_doggy_force_Refuse_4": "\"好吧，那换个温和点的。\" $self$啧了一声，收起了原本打算从后面欺负敏感点的架势。",
+                "com_sex_P_doggy_force_Begin_4": "\"我是第一次……你、你先别顶那里……\" $self$疼得往前颤了一下，撑在身前的手指用力握紧。",
+                "com_sex_P_doggy_force_Refuse_5": "\"抱歉，我没兴趣按你的命令去折腾别人。\" $self$冷淡地摇了摇头，直接回绝了$target$。",
+                "com_sex_P_doggy_force_Refuse_6": "$self$扫了$target$一眼，干脆地把脸别开：\"别随便对我发号施令，我不做。\"",
+                "com_sex_P_doggy_force_7": "$self$痛苦地偏过头，每次被从背后硬顶内壁都难受得想往前躲：\"快停下……把这东西拿出去……\"",
+                "com_sex_P_doggy_force_8": "内壁同一处被反复硬磨得生疼，$self$撑在身前的手臂直打颤：\"够了……别一直死顶那个地方……\"",
+                "com_sex_P_doggy_force_9": "$self$咬着牙忍住火辣辣的摩擦感，往前挪了半寸试图避开错位的顶撞：\"……节奏全乱了，这样弄一点都不舒服。\"",
+                "com_sex_P_doggy_force_10": "$self$稍微放慢了研磨的动作，察觉到身前有些生涩的抵触：\"……顶到那里太刺激了吗？我换个角度。\"",
+                "com_sex_P_doggy_force_11": "\"别绷得那么紧，一直顶同一个地方怕你受不了。\" $self$停顿了半拍，放轻力道改为平缓地抽送。",
+                "com_sex_P_doggy_force_12": "$self$松开些扣在$target$腰上的手，改为浅浅地试探：\"这样轻一点磨，会好受些吗？\"",
+                "com_sex_P_doggy_force_Begin_5": "\"我是第一次……你、你先别顶那里……\" $self$疼得往前颤了一下，撑在身前的手指用力握紧。",
+                "com_sex_P_doggy_force_Ongoing_2": "肉体拍击与湿腻的水声接连响起，$self$针对弱点的抽插丝毫未停，只是瞥了$target$一眼：\"在旁边看着不心痒吗？\"",
+                "com_sex_P_doggy_force_Ongoing_3": "$self$按稳臀瓣狠狠顶了进去，听着身下的闷哼对一旁的$target$轻笑：\"从后面顶着敏感点磨的样子，看得够清楚吧？\""
             }
         }
     }

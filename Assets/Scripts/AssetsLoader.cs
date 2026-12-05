@@ -3,7 +3,6 @@ using System.Collections;
 using UnityEngine.Networking;
 using System.IO;
 using WebP;
-using System.Linq;
 using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -250,6 +249,469 @@ public class AssetsLoader
             }
 
             onComplete?.Invoke(tex);
+        }
+    }
+
+    /// <summary>
+    /// Where a composite source texture sits on its original image (top-left pixels). A trimmed texture holds only the visible part:
+    /// original pixel (x, y) is texture pixel (x - OffsetX, y - OffsetY). Untrimmed: offset 0, full size = texture size.
+    /// </summary>
+    public struct CompositeSourceTrim
+    {
+        public int OffsetX, OffsetY, FullWidth, FullHeight;
+
+        public static CompositeSourceTrim Untrimmed(Texture2D tex)
+        {
+            return new CompositeSourceTrim { FullWidth = tex != null ? tex.width : 0, FullHeight = tex != null ? tex.height : 0 };
+        }
+    }
+
+    /// <summary>
+    /// Source image for GPU compositing (CharaPortrait_ImageSprite): no mipmaps, no CPU copy, and no Resources lookup (a path with a
+    /// file extension never matches a Resources asset). PNG / JPG files on disk only; anything else goes through LoadTextureCoroutine
+    /// untrimmed.
+    /// First load: decode, cut to the visible (alpha > 0) bounds plus 1 transparent pixel, and keep the cut raw pixels with their offset
+    /// in the "&lt;path&gt;.texcache" sidecar. Later loads read only the cut pixels (no decode). The sidecar is rebuilt when the source
+    /// file's size or last-write-time changes.
+    /// </summary>
+    public static IEnumerator LoadCompositeSourceCoroutine(string path, System.Action<Texture2D, CompositeSourceTrim> onComplete)
+    {
+        string extension = string.IsNullOrEmpty(path) ? "" : Path.GetExtension(path).ToLowerInvariant();
+        bool decodable = extension == ".png" || extension == ".jpg" || extension == ".jpeg";
+        string fullPath = decodable ? scr_System_Serializer.current.GetFullPath(path) : path;
+        if (!decodable || fullPath == path || !File.Exists(fullPath))
+        {
+            yield return LoadUntrimmedSourceCoroutine(path, onComplete);
+            yield break;
+        }
+
+        string cachePath = fullPath + ".texcache";
+        if (File.Exists(cachePath))
+        {
+            byte[] cacheBytes = null;
+            yield return ReadContentFileCoroutine(cachePath, b => cacheBytes = b);
+            if (cacheBytes != null && TryCreateFromTrimCache(fullPath, cacheBytes, out Texture2D cachedTex, out CompositeSourceTrim cachedTrim))
+            {
+                onComplete?.Invoke(cachedTex, cachedTrim);
+                yield break;
+            }
+        }
+
+        byte[] bytes = null;
+        yield return ReadContentFileCoroutine(fullPath, b => bytes = b);
+        if (bytes == null)
+        {
+            onComplete?.Invoke(PlaceholderTexture, CompositeSourceTrim.Untrimmed(PlaceholderTexture));
+            yield break;
+        }
+
+        var decoded = DecodeForCut(bytes, out RawSource raw, out Texture2D full);
+        if (decoded == DecodeResult.Failed)
+        {
+            // wrong extension for its content: the full loader sniffs the format
+            yield return LoadUntrimmedSourceCoroutine(path, onComplete);
+            yield break;
+        }
+        if (decoded == DecodeResult.Uncuttable)
+        {
+            full.Apply(false, true);
+            onComplete?.Invoke(full, CompositeSourceTrim.Untrimmed(full));
+            yield break;
+        }
+
+        // bounds scan and cut off the main thread (raw rows are bottom-up)
+        TextureFormat format = raw.Format;
+        var cut = Task.Run(() => CutToVisible(raw.Data, raw.Width, raw.Height, raw.BytesPerPixel, raw.AlphaOffset));
+        while (!cut.IsCompleted) yield return null;
+        if (cut.IsFaulted || cut.Result == null)
+        {
+            Debug.LogWarning($"AssetsLoader composite source cut failed for [{fullPath}]: {cut.Exception?.GetBaseException().Message}");
+            onComplete?.Invoke(PlaceholderTexture, CompositeSourceTrim.Untrimmed(PlaceholderTexture));
+            yield break;
+        }
+        var result = cut.Result;
+
+        var tex = new Texture2D(result.Width, result.Height, format, false);
+        tex.name = Path.GetFileNameWithoutExtension(path);
+        tex.LoadRawTextureData(result.Data);
+        tex.Apply(false, true);
+
+        // admission and tracking happen on this frame, so an update can never start replacing files between them
+        if (ContentIOOpen)
+        {
+            var srcInfo = new FileInfo(fullPath);
+            long srcSize = srcInfo.Length;
+            long srcWriteTicks = srcInfo.LastWriteTimeUtc.Ticks;
+            TrackCacheWrite(Task.Run(() => WriteTrimCache(cachePath, srcSize, srcWriteTicks, result, format)));
+        }
+        onComplete?.Invoke(tex, result.Trim);
+    }
+
+    static IEnumerator LoadUntrimmedSourceCoroutine(string path, System.Action<Texture2D, CompositeSourceTrim> onComplete)
+    {
+        Texture2D tex = null;
+        yield return LoadTextureCoroutine(path, t => tex = t);
+        onComplete?.Invoke(tex, CompositeSourceTrim.Untrimmed(tex));
+    }
+
+    enum DecodeResult { Failed, Uncuttable, Ok }
+
+    /// <summary>Decoded pixels ready for CutToVisible: tightly packed bottom-up rows.</summary>
+    struct RawSource
+    {
+        public byte[] Data;
+        public int Width, Height, BytesPerPixel, AlphaOffset;
+        public TextureFormat Format;
+    }
+
+    /// <summary>
+    /// Main thread PNG / JPG decode. Ok = raw holds the pixels (the texture is already destroyed). Uncuttable = decoded into a
+    /// format without a known pixel layout: full is the readable texture, for an untrimmed draw. Failed = not decodable.
+    /// </summary>
+    static DecodeResult DecodeForCut(byte[] bytes, out RawSource raw, out Texture2D full)
+    {
+        raw = default;
+        full = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        if (!full.LoadImage(bytes, false))
+        {
+            UnityEngine.Object.Destroy(full);
+            full = null;
+            return DecodeResult.Failed;
+        }
+
+        switch (full.format)
+        {
+            case TextureFormat.RGBA32: raw.BytesPerPixel = 4; raw.AlphaOffset = 3; break;
+            case TextureFormat.ARGB32: raw.BytesPerPixel = 4; raw.AlphaOffset = 0; break;
+            case TextureFormat.RGB24: raw.BytesPerPixel = 3; raw.AlphaOffset = -1; break; // no alpha: kept whole, still cached raw
+            default: return DecodeResult.Uncuttable;
+        }
+        raw.Data = full.GetRawTextureData();
+        raw.Width = full.width;
+        raw.Height = full.height;
+        raw.Format = full.format;
+        UnityEngine.Object.Destroy(full);
+        full = null;
+        return DecodeResult.Ok;
+    }
+
+    /// <summary>
+    /// Boot pass (scr_System_Serializer.BootSequence): makes sure every PNG / JPG composite source has a current .texcache, so no
+    /// draw decodes one. Current sidecars are checked by header only, off the main thread; missing or stale ones are decoded
+    /// here (main thread) and cut + written on worker threads while the next one decodes. Same output as a draw-time cache miss.
+    /// onProgress(done, total) counts the sources that needed building.
+    /// </summary>
+    public static IEnumerator BuildCompositeSourceCachesCoroutine(IEnumerable<string> paths, System.Action<int, int> onProgress)
+    {
+        var fullPaths = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var path in paths)
+        {
+            string extension = string.IsNullOrEmpty(path) ? "" : Path.GetExtension(path).ToLowerInvariant();
+            if (extension != ".png" && extension != ".jpg" && extension != ".jpeg") continue;
+            string fullPath = scr_System_Serializer.current.GetFullPath(path);
+            // unresolved address: the draw falls back to the uncut loader, nothing to cache
+            if (fullPath == path || !seen.Add(fullPath)) continue;
+            fullPaths.Add(fullPath);
+        }
+        if (fullPaths.Count == 0 || !ContentIOOpen) yield break;
+
+        // header check reads every sidecar: tracked like a cache write so an update waits for it
+        var check = Task.Run(() =>
+        {
+            var stale = new List<string>();
+            for (int i = 0; i < fullPaths.Count; i++)
+                if (File.Exists(fullPaths[i]) && !IsTrimCacheCurrent(fullPaths[i])) stale.Add(fullPaths[i]);
+            return stale;
+        });
+        TrackCacheWrite(check);
+        while (!check.IsCompleted) yield return null;
+        if (check.IsFaulted)
+        {
+            Debug.LogWarning($"AssetsLoader composite source cache check failed: {check.Exception?.GetBaseException().Message}");
+            yield break;
+        }
+        var toBuild = check.Result;
+        int total = toBuild.Count;
+        if (total == 0) yield break;
+        Debug.Log($"AssetsLoader building {total}/{fullPaths.Count} composite source caches");
+
+        int maxInFlight = Math.Max(2, Environment.ProcessorCount - 1);
+        var inFlight = new List<Task>(maxInFlight);
+        Task<SourceRead> next = StartSourceRead(toBuild[0]);
+        float lastYield = Time.realtimeSinceStartup;
+        for (int i = 0; i < total; i++)
+        {
+            onProgress?.Invoke(i, total);
+            if (next == null) break; // an update holds the gate: the rest are built on their first draw
+            while (!next.IsCompleted) yield return null;
+            var read = next.IsFaulted ? null : next.Result;
+            // read the following file while this one decodes
+            next = i + 1 < total ? StartSourceRead(toBuild[i + 1]) : null;
+            if (read == null || read.Bytes == null) continue;
+
+            var decoded = DecodeForCut(read.Bytes, out RawSource raw, out Texture2D full);
+            if (decoded != DecodeResult.Ok)
+            {
+                if (full != null) UnityEngine.Object.Destroy(full);
+                continue;
+            }
+
+            for (int t = inFlight.Count - 1; t >= 0; t--) if (inFlight[t].IsCompleted) inFlight.RemoveAt(t);
+            while (inFlight.Count >= maxInFlight)
+            {
+                yield return null;
+                for (int t = inFlight.Count - 1; t >= 0; t--) if (inFlight[t].IsCompleted) inFlight.RemoveAt(t);
+            }
+            if (!ContentIOOpen) break;
+            string cachePath = read.FullPath + ".texcache";
+            var write = Task.Run(() =>
+            {
+                var cut = CutToVisible(raw.Data, raw.Width, raw.Height, raw.BytesPerPixel, raw.AlphaOffset);
+                WriteTrimCache(cachePath, read.Size, read.WriteTicks, cut, raw.Format);
+            });
+            TrackCacheWrite(write);
+            inFlight.Add(write);
+
+            if (Time.realtimeSinceStartup - lastYield >= 0.016f)
+            {
+                yield return null;
+                lastYield = Time.realtimeSinceStartup;
+            }
+        }
+        while (inFlight.Count > 0)
+        {
+            yield return null;
+            for (int t = inFlight.Count - 1; t >= 0; t--)
+            {
+                if (!inFlight[t].IsCompleted) continue;
+                if (inFlight[t].IsFaulted) Debug.LogWarning($"AssetsLoader composite source cache build failed: {inFlight[t].Exception?.GetBaseException().Message}");
+                inFlight.RemoveAt(t);
+            }
+        }
+        onProgress?.Invoke(total, total);
+    }
+
+    sealed class SourceRead
+    {
+        public string FullPath;
+        public byte[] Bytes;
+        public long Size, WriteTicks;
+    }
+
+    /// <summary>Source file read on a worker thread (with the size / write time its sidecar records); null while an update holds the gate.</summary>
+    static Task<SourceRead> StartSourceRead(string fullPath)
+    {
+        if (!ContentIOOpen) return null;
+        var read = Task.Run(() =>
+        {
+            var result = new SourceRead { FullPath = fullPath };
+            try
+            {
+                var info = new FileInfo(fullPath);
+                result.Size = info.Length;
+                result.WriteTicks = info.LastWriteTimeUtc.Ticks;
+                result.Bytes = File.ReadAllBytes(fullPath);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"AssetsLoader composite source read failed for [{fullPath}]: {e.Message}");
+                result.Bytes = null;
+            }
+            return result;
+        });
+        TrackCacheWrite(read);
+        return read;
+    }
+
+    /// <summary>The sidecar is a complete TRM1 cache of the source's current size and write time (header and length only; thread safe).</summary>
+    static bool IsTrimCacheCurrent(string fullPath)
+    {
+        string cachePath = fullPath + ".texcache";
+        try
+        {
+            if (!File.Exists(cachePath)) return false;
+            var header = new byte[TrimCacheHeaderSize];
+            long cacheLength;
+            using (var fs = new FileStream(cachePath, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                cacheLength = fs.Length;
+                if (cacheLength < TrimCacheHeaderSize) return false;
+                int got = 0;
+                while (got < header.Length)
+                {
+                    int n = fs.Read(header, got, header.Length - got);
+                    if (n <= 0) return false;
+                    got += n;
+                }
+            }
+            if (BitConverter.ToInt32(header, 0) != TrimCacheMagic) return false;
+            var srcInfo = new FileInfo(fullPath);
+            if (BitConverter.ToInt64(header, 4) != srcInfo.Length || BitConverter.ToInt64(header, 12) != srcInfo.LastWriteTimeUtc.Ticks) return false;
+            return cacheLength - TrimCacheHeaderSize == BitConverter.ToInt32(header, 48);
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
+    sealed class CutResult
+    {
+        public byte[] Data;
+        public int Width, Height;
+        public CompositeSourceTrim Trim;
+    }
+
+    /// <summary>
+    /// Copies the visible bounds (alpha != 0, padded by 1 pixel so edge sampling matches the whole image) out of tightly packed
+    /// bottom-up raw rows. alphaOffset &lt; 0 = no alpha channel, whole image. A fully transparent image keeps one transparent pixel.
+    /// </summary>
+    static CutResult CutToVisible(byte[] raw, int fullW, int fullH, int bytesPerPixel, int alphaOffset)
+    {
+        int stride = fullW * bytesPerPixel;
+        int minX = 0, maxX = fullW - 1, minRow = 0, maxRow = fullH - 1;
+        if (alphaOffset >= 0)
+        {
+            minX = fullW; maxX = -1; minRow = fullH; maxRow = -1;
+            for (int row = 0; row < fullH; row++)
+            {
+                int rowStart = row * stride + alphaOffset;
+                int first = -1;
+                for (int x = 0; x < fullW; x++)
+                {
+                    if (raw[rowStart + x * bytesPerPixel] != 0) { first = x; break; }
+                }
+                if (first < 0) continue;
+                int last = first;
+                for (int x = fullW - 1; x > first; x--)
+                {
+                    if (raw[rowStart + x * bytesPerPixel] != 0) { last = x; break; }
+                }
+                if (first < minX) minX = first;
+                if (last > maxX) maxX = last;
+                if (row < minRow) minRow = row;
+                maxRow = row;
+            }
+            if (maxX < 0)
+            {
+                minX = maxX = 0;
+                minRow = maxRow = 0;
+            }
+            else
+            {
+                minX = Math.Max(0, minX - 1);
+                maxX = Math.Min(fullW - 1, maxX + 1);
+                minRow = Math.Max(0, minRow - 1);
+                maxRow = Math.Min(fullH - 1, maxRow + 1);
+            }
+        }
+
+        int w = maxX - minX + 1;
+        int h = maxRow - minRow + 1;
+        int rowBytes = w * bytesPerPixel;
+        var data = new byte[rowBytes * h];
+        for (int r = 0; r < h; r++)
+            Buffer.BlockCopy(raw, (minRow + r) * stride + minX * bytesPerPixel, data, r * rowBytes, rowBytes);
+
+        return new CutResult
+        {
+            Data = data,
+            Width = w,
+            Height = h,
+            // top row of the cut, counted from the image top
+            Trim = new CompositeSourceTrim { OffsetX = minX, OffsetY = fullH - 1 - maxRow, FullWidth = fullW, FullHeight = fullH }
+        };
+    }
+
+    private const int TrimCacheMagic = 0x314D5254; // "TRM1"
+    /// <summary>magic, source size, source write ticks, full width, full height, offset x, offset y, width, height, format, data length</summary>
+    private const int TrimCacheHeaderSize = 4 + 8 + 8 + 4 * 8;
+
+    static void WriteTrimCache(string cachePath, long srcSize, long srcWriteTicks, CutResult cut, TextureFormat format)
+    {
+        try
+        {
+            using var fs = new FileStream(cachePath, FileMode.Create, FileAccess.Write);
+            using var bw = new BinaryWriter(fs);
+            bw.Write(TrimCacheMagic);
+            bw.Write(srcSize);
+            bw.Write(srcWriteTicks);
+            bw.Write(cut.Trim.FullWidth);
+            bw.Write(cut.Trim.FullHeight);
+            bw.Write(cut.Trim.OffsetX);
+            bw.Write(cut.Trim.OffsetY);
+            bw.Write(cut.Width);
+            bw.Write(cut.Height);
+            bw.Write((int)format);
+            bw.Write(cut.Data.Length);
+            bw.Write(cut.Data);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"AssetsLoader composite texture cache write failed for [{cachePath}]: {e.Message}");
+        }
+    }
+
+    /// <summary>Whole file through a tracked UnityWebRequest (off the main thread); null when unreadable or an update holds the gate.</summary>
+    private static IEnumerator ReadContentFileCoroutine(string fullPath, System.Action<byte[]> onComplete)
+    {
+        using (UnityWebRequest uwr = UnityWebRequest.Get($"file://{fullPath}"))
+        {
+            // an update is replacing content files: treat as a failed load
+            if (!TryTrackContentRead(uwr))
+            {
+                onComplete?.Invoke(null);
+                yield break;
+            }
+            yield return uwr.SendWebRequest();
+
+            if (uwr.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError($"Error loading file: [{uwr.error}] on [{fullPath}]");
+                onComplete?.Invoke(null);
+                yield break;
+            }
+            onComplete?.Invoke(uwr.downloadHandler.data);
+        }
+    }
+
+    /// <summary>
+    /// Non-readable cut texture and its trim from a whole TRM1 .texcache file already in memory. False when the sidecar is stale,
+    /// malformed, or another kind (e.g. an older uncut cache, or a spine atlas cache): the caller rebuilds it.
+    /// </summary>
+    private static bool TryCreateFromTrimCache(string fullPath, byte[] cache, out Texture2D tex, out CompositeSourceTrim trim)
+    {
+        tex = null;
+        trim = default;
+        try
+        {
+            if (cache.Length < TrimCacheHeaderSize || BitConverter.ToInt32(cache, 0) != TrimCacheMagic) return false;
+            var srcInfo = new FileInfo(fullPath);
+            if (BitConverter.ToInt64(cache, 4) != srcInfo.Length || BitConverter.ToInt64(cache, 12) != srcInfo.LastWriteTimeUtc.Ticks) return false;
+            trim.FullWidth = BitConverter.ToInt32(cache, 20);
+            trim.FullHeight = BitConverter.ToInt32(cache, 24);
+            trim.OffsetX = BitConverter.ToInt32(cache, 28);
+            trim.OffsetY = BitConverter.ToInt32(cache, 32);
+            int width = BitConverter.ToInt32(cache, 36);
+            int height = BitConverter.ToInt32(cache, 40);
+            var format = (TextureFormat)BitConverter.ToInt32(cache, 44);
+            int dataLen = BitConverter.ToInt32(cache, 48);
+            if (width <= 0 || height <= 0 || dataLen <= 0 || cache.Length - TrimCacheHeaderSize != dataLen) return false;
+
+            tex = new Texture2D(width, height, format, false);
+            tex.name = Path.GetFileNameWithoutExtension(fullPath);
+            tex.SetPixelData(cache, 0, TrimCacheHeaderSize);
+            tex.Apply(false, true);
+            return true;
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"AssetsLoader composite texture cache read failed for [{fullPath}.texcache]: {e.Message}");
+            if (tex != null) UnityEngine.Object.Destroy(tex);
+            tex = null;
+            trim = default;
+            return false;
         }
     }
 

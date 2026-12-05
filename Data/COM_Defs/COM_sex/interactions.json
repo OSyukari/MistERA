@@ -45,9 +45,9 @@
                     "description_receiver_n_1":"comDescription_n_1_receiver_passive",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_9"]},
-                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_10"]},
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_11"]},
+                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_19"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_13"]},
                         {"texts":["com_interaction_initiateSex_description_begin_1"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_1"]}] },
@@ -62,9 +62,9 @@
                     "description_receiver_n_1":"comDescription_n_1_receiver_passive",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_9"]},
-                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_10"]},
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_9"]},
+                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_5"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_8"]},
                         {"texts":["com_interaction_initiateSex_description_begin_2"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_2"]}] },
@@ -81,7 +81,7 @@
                     "displayName":"com_interaction_initiateSex_displayName_3",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_6"]},
                         {"texts":["com_interaction_initiateSex_description_begin_3"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_3"]}] },
@@ -98,7 +98,7 @@
                     "displayName":"com_interaction_initiateSex_displayName_4",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_14"]},
                         {"texts":["com_interaction_initiateSex_description_begin_4"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_4"]}] },
@@ -117,9 +117,9 @@
                     "description_receiver_n_1":"comDescription_n_n_receiver_passive",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_9"]},
-                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_10"]},
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_16"]},
+                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_24"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_20"]},
                         {"texts":["com_interaction_initiateSex_description_begin_5"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_5"]}] },
@@ -134,9 +134,9 @@
                     "description_receiver_n_1":"comDescription_n_n_receiver_passive",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_9"]},
-                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_10"]},
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_17"]},
+                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_15"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_1"]},
                         {"texts":["com_interaction_initiateSex_description_begin_6"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_6"]}] },
@@ -153,7 +153,7 @@
                     "displayName":"com_interaction_initiateSex_displayName_7",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_22"]},
                         {"texts":["com_interaction_initiateSex_description_begin_7"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_7"]}] },
@@ -170,7 +170,7 @@
                     "displayName":"com_interaction_initiateSex_displayName_8",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_23"]},
                         {"texts":["com_interaction_initiateSex_description_begin_8"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_8"]}] },
@@ -190,12 +190,12 @@
                     "description_receiver_n_1":"com_interaction_initiateSex_request_join_receiver",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_9"]},
-                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_10"]},
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_2"]},
+                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_4"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_21"]},
                         {"texts":["com_interaction_initiateSex_description_begin_join"]}
                     ] },
-                    "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_begin_join"]}] },
+                    "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_ongoing_1"]}] },
                     "description_onComplete":{ "Entries":[{"texts":["com_interaction_initiateSex_description_onComplete_join"]}] },
                     "description_remove":{ "Entries":[{"texts":["com_interaction_initiateSex_description_remove_join"]}] }
                 },
@@ -212,9 +212,9 @@
                     "description_receiver_n_1":"comDescription_n_1_receiver_passive",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_9"]},
-                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_description_begin_10"]},
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_7"]},
+                        {"conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}], "texts":["com_interaction_initiateSex_begin_12"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_10"]},
                         {"texts":["com_interaction_initiateSex_description_begin_join_2"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_join_2"]}] },
@@ -232,7 +232,7 @@
                     "displayName":"com_interaction_initiateSex_displayName_join_3",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_3"]},
                         {"texts":["com_interaction_initiateSex_description_begin_join_3"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_join_3"]}] },
@@ -250,7 +250,7 @@
                     "displayName":"com_interaction_initiateSex_displayName_join_4",
                     "useBaseDescription":false,
                     "description_begin":{ "Entries":[
-                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_description_begin_11"]},
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_initiateSex_begin_18"]},
                         {"texts":["com_interaction_initiateSex_description_begin_join_4"]}
                     ] },
                     "description_ongoing":{ "Entries":[{"texts":["com_interaction_initiateSex_description_ongoing_join_4"]}] },
@@ -415,20 +415,20 @@
                 "com_interaction_initiateSex_request_join_doer": "向$receivers$提出加入当前性交的请求",
                 "com_interaction_initiateSex_request_join_receiver": "收到$doers$提出的加入当前性交的请求",
                 "com_interaction_initiateSex_description_begin_join": "$doer.firstname$向$receiver.firstname$请求加入当前的性交",
-                "com_interaction_initiateSex_description_onComplete_join": "$doer.firstname$和$receiver.firstname$加入了当前的性交",
+                "com_interaction_initiateSex_description_onComplete_join": "$doer.firstname$加入了$receiver.firstname$当前的性交",
                 "com_interaction_initiateSex_description_remove_join": "$doer.firstname$收回了加入当前性交的请求",
                 "com_interaction_initiateSex_displayName_join_2": "强行拉入当前性交",
                 "com_interaction_initiateSex_displayName_join_3": "时停拉入当前性交",
                 "com_interaction_initiateSex_displayName_join_4": "睡眠拉入当前性交",
-                "com_interaction_initiateSex_description_begin_join_2": "$doer.firstname$不顾$receiver.firstname$的挣扎，将其按倒在地强奸",
-                "com_interaction_initiateSex_description_ongoing_join_2": "$doer.firstname$把$receiver.firstname$压在身下强奸",
-                "com_interaction_initiateSex_description_onComplete_join_2": "$doer.firstname$把$receiver.firstname$压在身下强奸了",
-                "com_interaction_initiateSex_description_begin_join_3": "$doer.firstname$在停住的时间里把$receiver.firstname$按倒，对其强奸了起来",
-                "com_interaction_initiateSex_description_ongoing_join_3": "$doer.firstname$在停住的时间里压着$receiver.firstname$强奸",
-                "com_interaction_initiateSex_description_onComplete_join_3": "$doer.firstname$在停住的时间里把$receiver.firstname$按倒强奸了",
-                "com_interaction_initiateSex_description_begin_join_4": "$doer.firstname$把熟睡中的$receiver.firstname$翻过身，对其强奸了起来",
-                "com_interaction_initiateSex_description_ongoing_join_4": "$doer.firstname$正在强奸熟睡中的$receiver.firstname$",
-                "com_interaction_initiateSex_description_onComplete_join_4": "$doer.firstname$强奸了熟睡中的$receiver.firstname$",
+                "com_interaction_initiateSex_description_begin_join_2": "$doer.firstname$开始把$receiver.firstname$强行拉入当前的性交",
+                "com_interaction_initiateSex_description_ongoing_join_2": "$doer.firstname$正在把$receiver.firstname$强行拉入当前的性交",
+                "com_interaction_initiateSex_description_onComplete_join_2": "$doer.firstname$把$receiver.firstname$强行拉入了当前的性交",
+                "com_interaction_initiateSex_description_begin_join_3": "$doer.firstname$在停住的时间里开始把$receiver.firstname$拉入当前的性交",
+                "com_interaction_initiateSex_description_ongoing_join_3": "$doer.firstname$在停住的时间里正把$receiver.firstname$拉入当前的性交",
+                "com_interaction_initiateSex_description_onComplete_join_3": "$doer.firstname$在停住的时间里把$receiver.firstname$拉入了当前的性交",
+                "com_interaction_initiateSex_description_begin_join_4": "$doer.firstname$开始把熟睡中的$receiver.firstname$拉入当前的性交",
+                "com_interaction_initiateSex_description_ongoing_join_4": "$doer.firstname$正在把熟睡中的$receiver.firstname$拉入当前的性交",
+                "com_interaction_initiateSex_description_onComplete_join_4": "$doer.firstname$把熟睡中的$receiver.firstname$拉入了当前的性交",
 
 
                 "com_interaction_endOngoingSex": "结束性交",
@@ -454,11 +454,11 @@
                 "com_interaction_initiateSex_description_begin_1": "$doer.firstname$尝试推倒$receiver.firstname$",
                 "com_interaction_initiateSex_description_ongoing_1": "$doer.firstname$正在尝试推倒$receiver.firstname$",
 
-                "com_interaction_initiateSex_description_begin_0": "$doer.firstname$把自己的衣服解开，开始动手自慰",
+                "com_interaction_initiateSex_description_begin_0": "$doer.firstname$开始动手自慰了起来",
                 "com_interaction_initiateSex_description_ongoing_0": "$doer.firstname$自慰的动作一直没有停",
                 "com_interaction_initiateSex_description_onComplete_0": "$doer.firstname$自慰了一番",
 
-                "com_interaction_initiateSex_description_begin_2": "$doer.firstname$不顾$receiver.firstname$的挣扎，强行将其压倒在地",
+                "com_interaction_initiateSex_description_begin_2": "$doer.firstname$开始强奸$receiver.firstname$",
                 "com_interaction_initiateSex_description_ongoing_2": "$doer.firstname$正在强奸$receiver.firstname$",
                 "com_interaction_initiateSex_description_onComplete_2": "$doer.firstname$强奸了$receiver.firstname$",
 
@@ -466,33 +466,58 @@
                 "com_interaction_initiateSex_description_ongoing_3": "$doer.firstname$在停住的时间里强奸着$receiver.firstname$",
                 "com_interaction_initiateSex_description_onComplete_3": "$doer.firstname$在停住的时间里强奸了$receiver.firstname$",
 
-                "com_interaction_initiateSex_description_begin_4": "$doer.firstname$悄悄靠近了熟睡中的$receiver.firstname$",
-                "com_interaction_initiateSex_description_ongoing_4": "$doer.firstname$正在侵犯熟睡中的$receiver.firstname$",
-                "com_interaction_initiateSex_description_onComplete_4": "$doer.firstname$侵犯了熟睡中的$receiver.firstname$",
+                "com_interaction_initiateSex_description_begin_4": "$doer.firstname$开始强奸熟睡中的$receiver.firstname$",
+                "com_interaction_initiateSex_description_ongoing_4": "$doer.firstname$正在强奸熟睡中的$receiver.firstname$",
+                "com_interaction_initiateSex_description_onComplete_4": "$doer.firstname$强奸了熟睡中的$receiver.firstname$",
 
                 "com_interaction_initiateSex_description_begin_5": "$doer.firstname$和$receiver.firstname$开始了群交",
                 "com_interaction_initiateSex_description_ongoing_5": "$doer.firstname$正与$receiver.firstname$进行着群交",
                 "com_interaction_initiateSex_description_onComplete_5": "$doer.firstname$与$receiver.firstname$进入了群交",
 
-                "com_interaction_initiateSex_description_begin_6": "$doer.firstname$把$receiver.firstname$按倒在地，强行轮奸了起来",
+                "com_interaction_initiateSex_description_begin_6": "$doer.firstname$开始强行轮奸$receiver.firstname$",
                 "com_interaction_initiateSex_description_ongoing_6": "$doer.firstname$正在轮奸$receiver.firstname$",
                 "com_interaction_initiateSex_description_onComplete_6": "$doer.firstname$轮奸了$receiver.firstname$",
 
-                "com_interaction_initiateSex_description_begin_7": "$doer.firstname$在停住的时间里按住$receiver.firstname$，对其轮奸了起来",
+                "com_interaction_initiateSex_description_begin_7": "$doer.firstname$在停住的时间里开始轮奸$receiver.firstname$",
                 "com_interaction_initiateSex_description_ongoing_7": "$doer.firstname$在停住的时间里轮奸着$receiver.firstname$",
                 "com_interaction_initiateSex_description_onComplete_7": "$doer.firstname$在停住的时间里轮奸了$receiver.firstname$",
 
-                "com_interaction_initiateSex_description_begin_8": "$doer.firstname$把熟睡中的$receiver.firstname$翻过身，对其轮奸了起来",
+                "com_interaction_initiateSex_description_begin_8": "$doer.firstname$开始轮奸熟睡中的$receiver.firstname$",
                 "com_interaction_initiateSex_description_ongoing_8": "$doer.firstname$正在轮奸熟睡中的$receiver.firstname$",
                 "com_interaction_initiateSex_description_onComplete_8": "$doer.firstname$轮奸了熟睡中的$receiver.firstname$",
 
                 "com_interaction_initiateSex_description_begin_9": "$receiver.firstname$被定在原处一直没有动过",
                 "com_interaction_initiateSex_description_begin_10": "$receiver.firstname$躺在原处一直没有醒过来",
                 "com_interaction_initiateSex_description_begin_11": "$doer.firstname$照着吩咐对$receiver.firstname$动起手来",
-                "com_interaction_endOngoingSex_description_begin_1": "$receiver.firstname$被定格在原处，姿势没有变过",
-                "com_interaction_endOngoingSex_description_begin_2": "$receiver.firstname$合着眼躺在那儿，一直没有动静",
-                "com_interaction_endOngoingSex_description_begin_3": "$doer.firstname$依照吩咐停住了手上的动作",
-                "com_interaction_endOngoingSex_description_onComplete_1": "$doer.firstname$停下了正在进行的性行为"
+                "com_interaction_endOngoingSex_description_begin_1": "$doer.firstname$在停住的时间里停下了对$receiver.firstname$的性行为",
+                "com_interaction_endOngoingSex_description_begin_2": "$doer.firstname$停下了对失去意识的$receiver.firstname$的性行为",
+                "com_interaction_endOngoingSex_description_begin_3": "$doer.firstname$依照吩咐停下了正在进行的性行为",
+                "com_interaction_endOngoingSex_description_onComplete_1": "$doer.firstname$停下了正在进行的性行为",
+                "com_interaction_initiateSex_begin_1": "$doer.firstname$依照吩咐开始轮奸$receiver.firstname$",
+                "com_interaction_initiateSex_begin_2": "$doer.firstname$在停住的时间里开始加入$receiver.firstname$当前的性交",
+                "com_interaction_initiateSex_begin_3": "$doer.firstname$依照吩咐在停住的时间里开始把$receiver.firstname$拉入当前的性交",
+                "com_interaction_initiateSex_begin_4": "$doer.firstname$开始加入失去意识的$receiver.firstname$当前的性交",
+                "com_interaction_initiateSex_begin_5": "$doer.firstname$开始强奸失去意识的$receiver.firstname$",
+                "com_interaction_initiateSex_begin_6": "$doer.firstname$依照吩咐在停住的时间里开始强奸$receiver.firstname$",
+                "com_interaction_initiateSex_begin_7": "$doer.firstname$在停住的时间里开始把$receiver.firstname$强行拉入当前的性交",
+                "com_interaction_initiateSex_begin_8": "$doer.firstname$依照吩咐开始强奸$receiver.firstname$",
+                "com_interaction_initiateSex_begin_9": "$doer.firstname$在停住的时间里开始强奸$receiver.firstname$",
+                "com_interaction_initiateSex_begin_10": "$doer.firstname$依照吩咐开始把$receiver.firstname$强行拉入当前的性交",
+                "com_interaction_initiateSex_begin_11": "$doer.firstname$在停住的时间里开始推倒$receiver.firstname$",
+                "com_interaction_initiateSex_begin_12": "$doer.firstname$开始把失去意识的$receiver.firstname$强行拉入当前的性交",
+                "com_interaction_initiateSex_begin_13": "$doer.firstname$依照吩咐开始推倒$receiver.firstname$",
+                "com_interaction_initiateSex_begin_14": "$doer.firstname$依照吩咐开始强奸熟睡中的$receiver.firstname$",
+                "com_interaction_initiateSex_begin_15": "$doer.firstname$开始轮奸失去意识的$receiver.firstname$",
+                "com_interaction_initiateSex_begin_16": "$doer.firstname$在停住的时间里与$receiver.firstname$开始群交",
+                "com_interaction_initiateSex_ongoing_1": "$doer.firstname$正在向$receiver.firstname$请求加入当前的性交",
+                "com_interaction_initiateSex_begin_17": "$doer.firstname$在停住的时间里开始轮奸$receiver.firstname$",
+                "com_interaction_initiateSex_begin_18": "$doer.firstname$依照吩咐开始把熟睡中的$receiver.firstname$拉入当前的性交",
+                "com_interaction_initiateSex_begin_19": "$doer.firstname$开始推倒失去意识的$receiver.firstname$",
+                "com_interaction_initiateSex_begin_20": "$doer.firstname$依照吩咐与$receiver.firstname$开始群交",
+                "com_interaction_initiateSex_begin_21": "$doer.firstname$依照吩咐向$receiver.firstname$请求加入当前的性交",
+                "com_interaction_initiateSex_begin_22": "$doer.firstname$依照吩咐在停住的时间里开始轮奸$receiver.firstname$",
+                "com_interaction_initiateSex_begin_23": "$doer.firstname$依照吩咐开始轮奸熟睡中的$receiver.firstname$",
+                "com_interaction_initiateSex_begin_24": "$doer.firstname$与失去意识的$receiver.firstname$开始群交"
 
 
             },

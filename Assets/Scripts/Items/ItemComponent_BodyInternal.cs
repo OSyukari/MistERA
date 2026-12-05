@@ -9,8 +9,11 @@ public class ItemComponentTemplate_BodyInternal : I_ItemComponentTemplate_Comp
     public float fixedSize = 0f;
     public float fixedDepth = 0f;
     public float fixedVolume = 0f;
-    /// <summary>When true (strap-on), attaches the artificial organ to the host body part while equipped; false for handheld-only use (e.g. vibrator inserted in a cavity).</summary>
-    public bool attachWhenEquipped = true;
+    /// <summary>Optional fixed physical volume in ml (> 0 overrides geometric approximation from size/depth).</summary>
+    public float fixedPhysicalVolume = 0f;
+    /// <summary>When true (strap-on), attaches the artificial organ to the host body part while equipped, so the wearer counts as
+    /// having that organ; false (default) for handheld / inserted toys (e.g. dildo or vibrator inserted in a cavity).</summary>
+    public bool attachWhenEquipped = false;
     /// <summary>When true (double strap-on), penetrating a target also stimulates the wearer's organ occupied by this item.</summary>
     public bool stimulatesWearerOrgan = false;
     /// <summary>Strength multiplier for wearer-side stimulation when stimulatesWearerOrgan is true.</summary>
@@ -128,9 +131,29 @@ public class ItemComponent_BodyInternal : ItemComponent_Base
     public override bool canMergeWith(ItemComponent_Base other) => false;
 
     [JsonIgnore] public string InternalBaseID => CompTemplate?.comp_BodyInternal?.internalBaseID ?? "";
-    [JsonIgnore] public bool AttachWhenEquipped => CompTemplate?.comp_BodyInternal?.attachWhenEquipped ?? true;
+    [JsonIgnore] public bool AttachWhenEquipped => CompTemplate?.comp_BodyInternal?.attachWhenEquipped ?? false;
     [JsonIgnore] public bool StimulatesWearerOrgan => CompTemplate?.comp_BodyInternal?.stimulatesWearerOrgan ?? false;
     [JsonIgnore] public float WearerStimulationRatio => CompTemplate?.comp_BodyInternal?.wearerStimulationRatio ?? 1f;
+
+    /// <summary>Approximated physical volume (ml / cm^3) without forcing lazy instantiation of internalInstance.</summary>
+    [JsonIgnore]
+    public float ApproxVolume
+    {
+        get
+        {
+            var tpl = CompTemplate?.comp_BodyInternal;
+            if (tpl != null && tpl.fixedPhysicalVolume > 0f) return tpl.fixedPhysicalVolume;
+            if (internalInstance != null) return internalInstance.ApproxVolume;
+            if (tpl == null) return 0f;
+            var baseDef = scr_System_Serializer.current?.GetByNameOrID_BodyInternal_Base(tpl.internalBaseID);
+            if (baseDef != null && baseDef.fixedPhysicalVolume > 0f) return baseDef.fixedPhysicalVolume;
+            float c = tpl.fixedSize > 0f ? tpl.fixedSize : (baseDef?.fixedSize ?? 0f);
+            float l = tpl.fixedDepth > 0f ? tpl.fixedDepth : (baseDef?.fixedDepth ?? 0f);
+            if (c <= 0f || l <= 0f) return 0f;
+            float shape = baseDef != null && baseDef.volumeShapeFactor > 0f ? baseDef.volumeShapeFactor : 0.85f;
+            return (c * c / (4f * Mathf.PI)) * l * shape;
+        }
+    }
 
     /// <summary>
     /// Lazily initializes and returns the item-owned artificial BodyInternal_Instance.

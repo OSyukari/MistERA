@@ -1582,7 +1582,12 @@ public static class EventUtility
             Debug.LogError($"Event {owner.Name} questionbox {block.Name} not visible to player! calling default cancel");
 #endif
             var def = block.Default;
-            if (def == null) return;
+            // only loaded options (loadOptionsKey): pick like an NPC would - the default accept
+            if (def == null)
+            {
+                NpcDecide(owner, block);
+                return;
+            }
             Execute(owner, def, true);
         }
 
@@ -1676,6 +1681,22 @@ public static class EventUtility
 
         if (executed) owner.Notify(EventStatus.running);
         else owner.Notify(EventStatus.reset);
+    }
+
+    /// <summary>
+    /// The kojo ID an event kojo fetch looks up for self -> target: the AcceptanceMod overrideKojoEventID of a node with
+    /// Requirement_KojoFetch naming kojoID (personality, active / locale member type, current activity - the holders a
+    /// command's EvaluationPackage.ApplyPersonalityMods uses), else kojoID.
+    /// </summary>
+    static string ResolveKojoFetchID(Character_Trainable self, Character_Trainable target, string kojoID)
+    {
+        var personality = self?.Relationships?.Personality;
+        if (personality == null || string.IsNullOrEmpty(kojoID)) return kojoID;
+        var fm = self.FactionManager;
+        var active = fm?.CurrentActiveMemberType;
+        var locale = fm != null && fm.CurrentLocaleMemberType != active ? fm.CurrentLocaleMemberType : null;
+        var overrideID = personality.FindKojoFetchOverride(self, target, kojoID, active?.AcceptanceMods, locale?.AcceptanceMods, fm?.CurrentActiveActivity?.AcceptanceMods);
+        return overrideID == "" ? kojoID : overrideID;
     }
 
     /// <summary>
@@ -2845,13 +2866,22 @@ public static class EventUtility
         if (!string.IsNullOrEmpty(comID) && comID.Length > 2 && comID[0] == '$' && comID[comID.Length - 1] == '$'
             && owner.AppendStrings.TryGetValue(comID.Substring(1, comID.Length - 2), out var resolvedComIDs) && resolvedComIDs.Count > 0)
             comID = resolvedComIDs[0];
+        // tokens inside an ID (a fit event's com_toy_lick_$equipmentItemID$): each from AppendStrings
+        if (!string.IsNullOrEmpty(comID) && comID.IndexOf('$') >= 0)
+            foreach (var kvp in owner.AppendStrings)
+                if (kvp.Value.Count > 0) comID = comID.Replace($"${kvp.Key}$", kvp.Value[0]);
         var com = scr_System_Serializer.current.MasterList.COMs.GetByID(comID);
         if (job == null) return Fail("missing interaction job");
         if (job.ParentRoom == null) return Fail("missing job room");
         if (com == null) return Fail("missing COM");
         bool sceneEntry = com.comTags.Contains("initSex");
         bool isDevicePulse = owner.Parameters.ContainsKey(EquipmentEventUtility.VibrationLevelParam);
-        bool skipJobSwap = sceneEntry || isDevicePulse;
+        bool isItemSex = com.ActionPackageClass == "ActionPackage_ItemSex";
+        bool isEquipEvent = owner.Parameters.ContainsKey(EquipmentEventUtility.ItemParam);
+        // a device fit's insertion act reads like a played act: its begin narration, seen as the player sees acts
+        // (the completion line is left out - the begin line already says it)
+        bool isFitEvent = EquipmentEventUtility.IsEquipEvent(owner);
+        bool skipJobSwap = sceneEntry || isDevicePulse || isItemSex || isEquipEvent;
 
         var campaign = scr_System_CampaignManager.current;
         var collector = owner.EntryResultsSilentActive ? owner.message
@@ -2888,7 +2918,8 @@ public static class EventUtility
             if (!collector.exp.HasNonNumericMessages && collector.MessageCount == 0) return;
             // silent: everything collected (EXP, climax kojo, first-experience line + kojo) goes into the log entry's tooltip
             if (owner.silent) owner.SilentSink?.Capture(collector);
-            else owner.FlushCollectLogsWithExperience(collector, owner.Self, owner.CurrentUISpec.Clone());
+            // a fit act's lines from the player's side, like any act the player watches (the NPC's own side is its kojo only)
+            else owner.FlushCollectLogsWithExperience(collector, isFitEvent ? campaign.Player : owner.Self, owner.CurrentUISpec.Clone());
         }
 
         try
@@ -2916,6 +2947,8 @@ public static class EventUtility
                 ap.ForceAccept = forceAccept || (resolveInEvent && iteration > 0);
                 // set before Validate: every evaluation of this package (validation, ForceExecute1, execution) skips the rules
                 ap.SkipPermissions = permissionMode == PermissionModeSkip;
+                // a fit event's insertion act: the device is already in the organ, under whatever is worn over it
+                ap.IgnoreCoverage = EquipmentEventUtility.IsEquipEvent(owner);
                 // asked in ForceExecute1 (inside InjectPackageAndExecute), its kojo into this collector
                 ap.RequestPermissions = permissionMode == PermissionModeRequest && (!resolveInEvent || iteration == 0);
                 ap.ResolveInEvent = firstEventRound;
@@ -2924,6 +2957,25 @@ public static class EventUtility
                 {
                     ap.devicePulseOrgan = EquipmentEventUtility.GetEventEquipmentOrgan(owner);
                     ap.devicePulseStrength = EquipmentEventUtility.GetEventEquipmentItem(owner)?.Comp_Vibrator?.CurrentLevelDef?.strength ?? 0f;
+                }
+                if (ap is ActionPackage_ItemSex itemSexAP)
+                {
+                    var eqItem = EquipmentEventUtility.GetEventEquipmentItem(owner);
+                    itemSexAP.itemSexSourceItem = eqItem;
+                    itemSexAP.itemSexSourceRef = eqItem != null ? eqItem.RefID : -1;
+                    itemSexAP.itemSexTargetOrgan = EquipmentEventUtility.GetEventEquipmentOrgan(owner);
+                    itemSexAP.allowSelfOccupiedOrgan = eqItem != null && owner.Self?.Body != null && owner.Self.Body.IsEquipped(eqItem.RefID);
+                }
+                else if (isFitEvent && ap.targetCOM is COM_SexToy)
+                {
+                    // a fit event's preparation act (lick / deepthroat the toy): this exact toy, not the first one found
+                    var eqItem = EquipmentEventUtility.GetEventEquipmentItem(owner);
+                    ap.presetToyItemRef = eqItem != null ? eqItem.RefID : -1;
+                }
+                else if (isEquipEvent && !isDevicePulse)
+                {
+                    ap.devicePulseOrgan = EquipmentEventUtility.GetEventEquipmentOrgan(owner);
+                    ap.IgnoreRequireExisting = true;
                 }
                 if (!ap.Validate()) return Fail("validation failed: " + (ap.tooltip == null ? "<null tooltip>" : string.Join(" | ", ap.tooltip)), true);
                 // before injection: ForceExecute1 rebuilds the EPs, so this round already runs with the permissions held
@@ -2944,6 +2996,8 @@ public static class EventUtility
                     }
                     injected++;
                     bool injectedOk = job.InjectPackageAndExecute(ap, roundCollector);
+                    // the event path never runs PackageBegin: a fit act writes its begin narration here
+                    if (injectedOk && isFitEvent) ap.LogMessage_Begin(roundCollector);
                     if (!owner.EntryResultsSilentActive)
                     {
                         // Keep round 0's AC/permissions/refusal lines and accumulate EXP + climax/first-exp across every round.
@@ -2979,6 +3033,8 @@ public static class EventUtility
                     ap.SkipPermissions = false;
                     ap.RequestPermissions = false;
                     ap.ResolveInEvent = false;
+                    ap.IgnoreRequireExisting = false;
+                    ap.presetToyItemRef = -1;
                     try
                     {
                         foreach (var actor in participants)
@@ -3244,7 +3300,7 @@ public static class EventUtility
                         {
                             texts_debug?.Add($"fetching kojo self {rel.Owner.FirstName} targe {rel.Target.FirstName} ID {exec.arguments[2]}");
                         }
-                        var kol = new KojoCollector(i, exec.arguments[2]);
+                        var kol = new KojoCollector(i, ResolveKojoFetchID(i, randtarget, exec.arguments[2]));
                         kol.LoadRel(rel);
                         kol = i.Relationships.GetKOJOMessage_Suffix(kol, null);
                         if (kol != null)
@@ -3296,7 +3352,7 @@ public static class EventUtility
                     {
                         var randtarget = Utility.GetRandomElement(targetlist);
                         var rel = i.Relationships.FindRelationshipWith(randtarget);
-                        var kol = new KojoCollector(i, request);
+                        var kol = new KojoCollector(i, ResolveKojoFetchID(i, randtarget, request));
                         kol.LoadRel(rel);
                         kol = i.Relationships.GetKOJOMessage_Suffix(kol, null);
                         if (kol != null)
@@ -5673,6 +5729,10 @@ public static class EventUtility
                 return EventExecutors_Expedition.ApplyPartyOutfit(owner, exec);
             case Event.EventEntry.ExecutionType.RevertPartyOutfit:
                 return EventExecutors_Expedition.RevertPartyOutfit(owner, exec.arguments);
+            case Event.EventEntry.ExecutionType.ListWardrobeOutfits:
+                return EventExecutors_Wardrobe.ListWardrobeOutfits(owner, exec.arguments);
+            case Event.EventEntry.ExecutionType.ApplySelectedOutfit:
+                return EventExecutors_Wardrobe.ApplySelectedOutfit(owner, exec.arguments);
             case Event.EventEntry.ExecutionType.HourIn:
                 return EventExecutors_Expedition.HourIn(exec.arguments);
             case Event.EventEntry.ExecutionType.ClassifyDay:

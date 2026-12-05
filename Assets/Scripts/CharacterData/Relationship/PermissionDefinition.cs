@@ -329,8 +329,52 @@ public class Index_PermissionDefinitions : I_IndexMergeable, I_IndexHasID, I_Rem
         RegisterAllID(null);
     }
 
+    /// <summary>Owner context tags collected by EvaluationPackage.CollectPermissionSceneTags.</summary>
+    public static readonly string[] SceneContextTags = { "scene_group", "scene_observed" };
+    // rules that require or exclude a scene context tag, rebuilt with the ID index
+    private readonly List<PermissionRule> sceneRules = new List<PermissionRule>();
+
+    /// <summary>
+    /// Some rule reading a scene context tag can match a check with these COM tags (side and COM conditions only -
+    /// owner tags are not known yet). Otherwise the scene tags cannot change any permission result and need no room scan.
+    /// </summary>
+    public bool SceneTagsMatter(bool isDoer, ICollection<string> comTags)
+    {
+        for (int i = 0; i < sceneRules.Count; i++)
+        {
+            var rule = sceneRules[i];
+            if (isDoer ? !rule.applyToDoer : !rule.applyToReceiver) continue;
+            bool possible = true;
+            foreach (var tag in rule.RequiredCOMTags) if (!comTags.Contains(tag)) { possible = false; break; }
+            if (!possible) continue;
+            foreach (var tag in rule.ExcludeCOMTags) if (comTags.Contains(tag)) { possible = false; break; }
+            if (possible) return true;
+        }
+        return false;
+    }
+
+    static bool ReadsSceneTag(List<string> tags)
+    {
+        if (tags == null) return false;
+        for (int i = 0; i < SceneContextTags.Length; i++) if (tags.Contains(SceneContextTags[i])) return true;
+        return false;
+    }
+
+    void RegisterSceneRules()
+    {
+        sceneRules.Clear();
+        if (list == null) return;
+        foreach (var definition in list)
+        {
+            if (definition?.rules == null) continue;
+            foreach (var rule in definition.rules)
+                if (rule != null && (ReadsSceneTag(rule.RequiredOwnerTags) || ReadsSceneTag(rule.ExcludeOwnerTags))) sceneRules.Add(rule);
+        }
+    }
+
     public void RegisterAllID(List<string> messages)
     {
+        RegisterSceneRules();
         ID_Dictionary.Clear();
         var seen = new HashSet<string>(StringComparer.Ordinal);
         if (list != null)

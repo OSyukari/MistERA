@@ -13,7 +13,7 @@
     "floors": [],
     "mealHours": [],
     "salesCurrency": "currency_JPY",
-    "_comment_salesInventory": "The DECATHL○N line (Items/Clothing/Shop_Decathlon_sports.json): sportswear (exercise commands' clothingFit) and swimwear (com_furniture_swim); plus sports furniture (packed furniture tagged sports_equipment - only sold here, the furniture store excludes it).",
+    "_comment_salesInventory": "Generic sportswear, swimwear and bath towels are stocked by tag, along with packed sports furniture.",
     "salesInventory": [
         {
             "matchByTags": [

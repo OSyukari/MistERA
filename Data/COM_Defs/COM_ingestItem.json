@@ -8,10 +8,17 @@
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_useItem_displayName",
                 "hidden": true,
-                "comTags": ["interaction", "ingestItem", "allowedDuringSex"],
+                "comTags": [
+                    "interaction",
+                    "ingestItem",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 }
             },
@@ -21,10 +28,17 @@
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_equipItem_displayName",
                 "hidden": true,
-                "comTags": ["interaction", "ingestItem", "allowedDuringSex"],
+                "comTags": [
+                    "interaction",
+                    "ingestItem",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 }
             },
@@ -35,58 +49,25 @@
                 "displayName": "com_useItem_displayName",
                 "hidden": true,
                 "HideWhenInvalid": true,
-                "categoryTags": ["com_category_service"],
-                "comTags": ["sex", "toy", "allowedDuringSex"],
+                "categoryTags": [
+                    "com_category_service"
+                ],
+                "comTags": [
+                    "sex",
+                    "toy",
+                    "allowedDuringSex"
+                ],
                 "requirements": {
                     "requirement": {
-                        "req_Receivers": { "requireConscious": false, "requireAction": false }
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
                     }
                 }
             },
             {
-                "ID": "com_furniture_ingestStomach_self",
-                "kojoParticipants": "SoloOnly",
-                "ActionPackageClass": "ActionPackage_Interaction",
-                "displayName": "com_furniture_ingestStomach_self",
-                "hidden": true,
-                "GenerateCOM": {
-                    "itemTag": "consumable",
-                    "targetCOMClass": {
-                        "$type": "COM_IngestItem, Assembly-CSharp",
-                        "ID": "com_furniture_ingestStomach_self",
-                        "ActionPackageClass": "ActionPackage_Interaction",
-                        "displayName": "com_furniture_ingestStomach_self",
-                        "itemFolder": "$itemID$",
-                        "selfOnly": true,
-                        "ingestBodyTag": "stomach",
-                        "timeScale": 5,
-                        "comTags": ["interaction", "ingestItem", "allowedDuringSex"],
-                        "requirements": {
-                            "requirement": {
-                                "req_Receivers": { "requireConscious": false, "requireAction": false }
-                            }
-                        },
-                        "variants": [
-                            {
-                                "requirements": { "requirement": { "doerCount": 1, "receiverCount": 0, "treatDoerAsReceiver": true } },
-                                "displayName": "com_furniture_ingestStomach_self"
-                            }
-                        ],
-                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
-                        "DifficultyCheck": { "baseD20Check": 0 },
-                        "description_begin": { "Entries":[
-                            { "conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_furniture_ingestStomach_begin_ordered_1", "com_furniture_ingestStomach_begin_ordered_2", "com_furniture_ingestStomach_begin_ordered_3"] },
-                            { "texts":["com_furniture_ingestStomach_begin_1", "com_furniture_ingestStomach_begin_2", "com_furniture_ingestStomach_begin_3"] }
-                        ], "keepLooking": false },
-                        "description_ongoing": { "Entries":[{"texts":["com_furniture_ingestStomach_ongoing_1", "com_furniture_ingestStomach_ongoing_2", "com_furniture_ingestStomach_ongoing_3"]}], "keepLooking": false },
-                        "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_furniture_ingestStomach_onComplete_1", "com_furniture_ingestStomach_onComplete_2", "com_furniture_ingestStomach_onComplete_3"]}] },
-                        "description_remove": { "Entries":[{"texts":["com_furniture_ingestStomach_remove_1", "com_furniture_ingestStomach_remove_2", "com_furniture_ingestStomach_remove_3"]}], "keepLooking": false }
-                    }
-                }
-            },
-            {
-                "ID": "com_furniture_ingestStomach_onTarget",
-                "kojoParticipants": "PairDistinct",
+                "ID": "com_furniture_ingestStomach",
                 "ActionPackageClass": "ActionPackage_Interaction",
                 "displayName": "com_furniture_ingestStomach_onTarget",
                 "hidden": true,
@@ -94,34 +75,177 @@
                     "itemTag": "consumable",
                     "targetCOMClass": {
                         "$type": "COM_IngestItem, Assembly-CSharp",
-                        "ID": "com_furniture_ingestStomach_onTarget",
-                        "kojoParticipants": "PairDistinct",
+                        "ID": "com_furniture_ingestStomach",
                         "ActionPackageClass": "ActionPackage_Interaction",
                         "displayName": "com_furniture_ingestStomach_onTarget",
                         "itemFolder": "$itemID$",
                         "ingestBodyTag": "stomach",
                         "timeScale": 5,
-                        "comTags": ["interaction", "ingestItem", "allowedDuringSex"],
+                        "comTags": [
+                            "interaction",
+                            "ingestItem",
+                            "allowedDuringSex"
+                        ],
                         "requirements": {
                             "requirement": {
-                                "req_Receivers": { "requireConscious": false, "requireAction": false }
+                                "req_Receivers": {
+                                    "requireConscious": false,
+                                    "requireAction": false
+                                }
                             }
                         },
                         "variants": [
                             {
-                                "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1 } },
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 0,
+                                        "treatDoerAsReceiver": true
+                                    }
+                                },
+                                "displayName": "com_furniture_ingestStomach_self",
+                                "useBaseDescription": false,
+                                "description_begin": {
+                                    "Entries": [
+                                        {
+                                            "conditions": [
+                                                {
+                                                    "validatePackage": {
+                                                        "existsMaster_NonActor": true
+                                                    }
+                                                }
+                                            ],
+                                            "texts": [
+                                                "com_furniture_ingestStomach_begin_ordered_1",
+                                                "com_furniture_ingestStomach_begin_ordered_2",
+                                                "com_furniture_ingestStomach_begin_ordered_3"
+                                            ]
+                                        },
+                                        {
+                                            "texts": [
+                                                "com_furniture_ingestStomach_begin_1",
+                                                "com_furniture_ingestStomach_begin_2",
+                                                "com_furniture_ingestStomach_begin_3"
+                                            ]
+                                        }
+                                    ],
+                                    "keepLooking": false
+                                },
+                                "description_remove": {
+                                    "Entries": [
+                                        {
+                                            "texts": [
+                                                "com_furniture_ingestStomach_remove_1",
+                                                "com_furniture_ingestStomach_remove_2",
+                                                "com_furniture_ingestStomach_remove_3"
+                                            ]
+                                        }
+                                    ],
+                                    "keepLooking": false
+                                },
+                                "description_ongoing": {
+                                    "Entries": [
+                                        {
+                                            "texts": [
+                                                "com_furniture_ingestStomach_ongoing_1",
+                                                "com_furniture_ingestStomach_ongoing_2",
+                                                "com_furniture_ingestStomach_ongoing_3"
+                                            ]
+                                        }
+                                    ],
+                                    "keepLooking": false
+                                },
+                                "description_onComplete": {
+                                    "Entries": [
+                                        {
+                                            "keepLooking": true,
+                                            "texts": [
+                                                "com_furniture_ingestStomach_onComplete_1",
+                                                "com_furniture_ingestStomach_onComplete_2",
+                                                "com_furniture_ingestStomach_onComplete_3"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "requirements": {
+                                    "requirement": {
+                                        "doerCount": 1,
+                                        "receiverCount": 1
+                                    }
+                                },
                                 "displayName": "com_furniture_ingestStomach_onTarget"
                             }
                         ],
-                        "AcceptanceCheck": { "baseAcceptanceValue": 40 },
-                        "DifficultyCheck": { "baseD20Check": 0 },
-                        "description_begin": { "Entries":[
-                            { "conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_furniture_ingestStomach_begin_administer_ordered_1", "com_furniture_ingestStomach_begin_administer_ordered_2", "com_furniture_ingestStomach_begin_administer_ordered_3"] },
-                            { "texts":["com_furniture_ingestStomach_begin_administer", "com_furniture_ingestStomach_begin_administer_1", "com_furniture_ingestStomach_begin_administer_2"] }
-                        ], "keepLooking": false },
-                        "description_ongoing": { "Entries":[{"texts":["com_furniture_ingestStomach_ongoing_administer", "com_furniture_ingestStomach_ongoing_administer_1", "com_furniture_ingestStomach_ongoing_administer_2"]}], "keepLooking": false },
-                        "description_onComplete": { "Entries":[{"keepLooking": true, "texts":["com_furniture_ingestStomach_onComplete_administer", "com_furniture_ingestStomach_onComplete_administer_1", "com_furniture_ingestStomach_onComplete_administer_2"]}] },
-                        "description_remove": { "Entries":[{"texts":["com_furniture_ingestStomach_remove_administer_1", "com_furniture_ingestStomach_remove_administer_2", "com_furniture_ingestStomach_remove_administer_3"]}], "keepLooking": false }
+                        "AcceptanceCheck": {
+                            "baseAcceptanceValue": 40
+                        },
+                        "DifficultyCheck": {
+                            "baseD20Check": 0
+                        },
+                        "description_begin": {
+                            "Entries": [
+                                {
+                                    "conditions": [
+                                        {
+                                            "validatePackage": {
+                                                "existsMaster_NonActor": true
+                                            }
+                                        }
+                                    ],
+                                    "texts": [
+                                        "com_furniture_ingestStomach_begin_administer_ordered_1",
+                                        "com_furniture_ingestStomach_begin_administer_ordered_2",
+                                        "com_furniture_ingestStomach_begin_administer_ordered_3"
+                                    ]
+                                },
+                                {
+                                    "texts": [
+                                        "com_furniture_ingestStomach_begin_administer",
+                                        "com_furniture_ingestStomach_begin_administer_1",
+                                        "com_furniture_ingestStomach_begin_administer_2"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_ongoing": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_furniture_ingestStomach_ongoing_administer",
+                                        "com_furniture_ingestStomach_ongoing_administer_1",
+                                        "com_furniture_ingestStomach_ongoing_administer_2"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        },
+                        "description_onComplete": {
+                            "Entries": [
+                                {
+                                    "keepLooking": true,
+                                    "texts": [
+                                        "com_furniture_ingestStomach_onComplete_administer",
+                                        "com_furniture_ingestStomach_onComplete_administer_1",
+                                        "com_furniture_ingestStomach_onComplete_administer_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description_remove": {
+                            "Entries": [
+                                {
+                                    "texts": [
+                                        "com_furniture_ingestStomach_remove_administer_1",
+                                        "com_furniture_ingestStomach_remove_administer_2",
+                                        "com_furniture_ingestStomach_remove_administer_3"
+                                    ]
+                                }
+                            ],
+                            "keepLooking": false
+                        }
                     }
                 }
             }
@@ -132,8 +256,8 @@
             "zh-cn": {
                 "com_useItem_displayName": "使用$name$",
                 "com_equipItem_displayName": "装备$name$",
-                "com_furniture_ingestStomach_self": "服用",
-                "com_furniture_ingestStomach_onTarget": "喂对方服用",
+                "com_furniture_ingestStomach_self": "自己服用",
+                "com_furniture_ingestStomach_onTarget": "喂$target$服用",
                 "com_furniture_ingestStomach_begin_ordered_1": "$doer.firstname$依言把$name$送到自己嘴边",
                 "com_furniture_ingestStomach_begin_ordered_2": "$doer.firstname$照做把$name$举到唇边",
                 "com_furniture_ingestStomach_begin_ordered_3": "$doer.firstname$应下吩咐把$name$抵住嘴唇",

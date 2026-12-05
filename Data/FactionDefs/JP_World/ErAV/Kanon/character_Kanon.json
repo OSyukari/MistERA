@@ -116,7 +116,7 @@
                 "key": "jp_high_school|membertype_jp_high_school_student",
                 "pieces": [
                     { "baseID": "clothing_inner_necktie", "nameOverwrite": "ErAV_Kanon_school_ribbon" },
-                    { "baseID": "clothing_jp_gu_pleated_miniskirt", "nameOverwrite": "ErAV_Kanon_school_skirt" },
+                    { "baseID": "clothing_jp_pleated_miniskirt", "nameOverwrite": "ErAV_Kanon_school_skirt" },
                     { "baseID": "clothing_inner_shoes", "nameOverwrite": "ErAV_Kanon_loafers" }
                 ],
                 "overrideSkin": false,
@@ -195,9 +195,9 @@
                     "slotSelection": { "front": "hair_front_side_swept", "side": "hair_side_loose" }
                 },
                 "variants": [
-                    { "group": "wear", "requireTags_any": ["summer"], "pieces": [ { "baseID": "clothing_inner_shirt", "nameOverwrite": "ErAV_Kanon_jinbei_top" }, { "baseID": "clothing_jp_dkn_running_shorts", "nameOverwrite": "ErAV_Kanon_jinbei_shorts" } ] },
-                    { "group": "wear", "pieces": [ { "baseID": "clothing_jp_gu_floral_longdress" } ] },
-                    { "group": "warm", "requireTags_any": ["winter"], "pieces": [ { "baseID": "clothing_jp_gu_cardigan" } ] }
+                    { "group": "wear", "requireTags_any": ["summer"], "pieces": [ { "baseID": "clothing_inner_shirt", "nameOverwrite": "ErAV_Kanon_jinbei_top" }, { "baseID": "clothing_jp_running_shorts", "nameOverwrite": "ErAV_Kanon_jinbei_shorts" } ] },
+                    { "group": "wear", "pieces": [ { "baseID": "clothing_jp_floral_longdress" } ] },
+                    { "group": "warm", "requireTags_any": ["winter"], "pieces": [ { "baseID": "clothing_jp_cardigan" } ] }
                 ]
             },
             {
@@ -214,7 +214,7 @@
                     "slotSelection": { "front": "hair_front_straight_bangs", "side": "hair_side_loose" }
                 },
                 "variants": [
-                    { "group": "pajama", "requireTags_any": ["summer"], "pieces": [ { "baseID": "clothing_jp_dkn_racerback_tank", "nameOverwrite": "ErAV_Kanon_camisole" }, { "baseID": "clothing_jp_dkn_running_shorts", "nameOverwrite": "ErAV_Kanon_pajama_shorts" } ] },
+                    { "group": "pajama", "requireTags_any": ["summer"], "pieces": [ { "baseID": "clothing_jp_racerback_tank", "nameOverwrite": "ErAV_Kanon_camisole" }, { "baseID": "clothing_jp_running_shorts", "nameOverwrite": "ErAV_Kanon_pajama_shorts" } ] },
                     { "group": "pajama", "pieces": [ { "baseID": "clothing_inner_shirt", "nameOverwrite": "ErAV_Kanon_pajama_top" }, { "baseID": "clothing_inner_pants", "nameOverwrite": "ErAV_Kanon_pajama_pants" } ] }
                 ]
             },

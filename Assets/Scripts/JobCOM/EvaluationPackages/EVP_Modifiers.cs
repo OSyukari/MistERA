@@ -48,6 +48,11 @@ public partial class EvaluationPackage
         public int attitudeRate_pos = 0;
         public int attitudeRate_neg = 0;
         bool injectedCOMTags = false;
+        /// <summary>
+        /// Collect the modifier labels (check-result / LLM text). Off for validation-only evaluations
+        /// (EvaluationPackage.collectModifierLabels) - only the bonus and rate are needed there; build label strings behind it.
+        /// </summary>
+        [Newtonsoft.Json.JsonIgnore] public bool labels = true;
 
         public void Reset(List<string> extraCOMTags = null, bool clearParent = true)
         {
@@ -85,10 +90,12 @@ public partial class EvaluationPackage
             newmod.RecentRefusalPenalty = RecentRefusalPenalty;
             newmod.attitudeRate_neg = attitudeRate_neg;
             newmod.attitudeRate_pos = attitudeRate_pos;
+            newmod.labels = labels;
             return newmod;
         }
         public void MergeModifiers(Modifiers m)
         {
+            if (!labels) return;
             foreach (var kvp_i in m.modifiers)
             {
                 foreach (var j in kvp_i.Value) AddModifier(kvp_i.Key, j.Key, j.Value);
@@ -115,6 +122,7 @@ public partial class EvaluationPackage
 
         void AddModifierParent(int charaRef, string key, int count)
         {
+            if (!labels) return;
             if (!modifiers_parent.ContainsKey(charaRef)) modifiers_parent.Add(charaRef, new Dictionary<string, int>());
 
             if (modifiers_parent[charaRef].ContainsKey(key)) modifiers_parent[charaRef][key] += count;
@@ -123,6 +131,7 @@ public partial class EvaluationPackage
 
         public void AddModifier(int charaRef, string key, int count)
         {
+            if (!labels) return;
             if (!modifiers.ContainsKey(charaRef)) modifiers.Add(charaRef, new Dictionary<string, int>());
 
             if (modifiers[charaRef].ContainsKey(key)) modifiers[charaRef][key] += count;
@@ -216,7 +225,7 @@ public partial class EvaluationPackage
 
             if (!injectedCOMTags) UtilityEX.GetCOMTags(rel.Owner, rel.Target, targetCOM, ref extraCOMTags);
 
-            switch (self.Relationships.CurrentPride)
+            if (labels) switch (self.Relationships.CurrentPride)
             {
                 case PrideLevel.Medium:
                     AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("com_rel_tooltip_pride_medium")}]", 0);
@@ -247,7 +256,7 @@ public partial class EvaluationPackage
 
             if (self.Stats.isConsciousnessReduced)
             {
-                AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_reduced_consciousness")}]", +1);
+                if (labels) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_reduced_consciousness")}]", +1);
                 bonus += 1;
                 hasPermission = true;
             }
@@ -265,14 +274,14 @@ public partial class EvaluationPackage
                         var held = pb.GetHeldPermission(rel);
                         if (held != "")
                         {
-                            AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse($"com_rel_tooltip_permission_{COM.PermissionBonus.TooltipSuffix(held)}")}]", pb.bonus);
+                            if (labels) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse($"com_rel_tooltip_permission_{COM.PermissionBonus.TooltipSuffix(held)}")}]", pb.bonus);
                             bonus += pb.bonus;
                             minRate = Math.Max(minRate, pb.minRate);
                         }
                         else
                         {
                             // named after the last listed permission (eg. "contact not allowed" for [Follow, Intimacy_Low])
-                            AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse($"com_rel_tooltip_nopermission_{COM.PermissionBonus.TooltipSuffix(pb.permissions[pb.permissions.Count - 1])}")}]", 0);
+                            if (labels) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse($"com_rel_tooltip_nopermission_{COM.PermissionBonus.TooltipSuffix(pb.permissions[pb.permissions.Count - 1])}")}]", 0);
                             hasPermission = false;
                         }
                     }
@@ -299,37 +308,26 @@ public partial class EvaluationPackage
             if (isThreat)
             {
                 modvalue *= 2;
-                if (modvalue != 0) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("com_rel_tooltip_pressure")}]", modvalue);
+                if (labels && modvalue != 0) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("com_rel_tooltip_pressure")}]", modvalue);
             }
             else
             {
-                if (modvalue != 0) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("com_rel_tooltip_obedience")}]", modvalue);
+                if (labels && modvalue != 0) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("com_rel_tooltip_obedience")}]", modvalue);
             }
 
             bonus += modvalue;
 
 
-            if (self.Stats.Mood != null)
+            // read once: the getter runs hasStatKeyword each time
+            var mood = self.Stats.Mood;
+            if (mood != null)
             {
-                var mood = self.Stats.Mood;
-                var sev = self.Stats.Mood.Severity;
+                var sev = mood.Severity;
                 if (Math.Abs(sev) >= 1)
                 {
                     AddModifier(self.RefID, "Mood", (int)sev);
                     bonus += (int)sev;
                 }
-
-                var tooltip = String.Join("\n", mood.ModString);
-                if (mood.BaseRef.DeferredTooltipStatusEXID != "")
-                {
-                    var deferred = self.Stats.GetStatusEXByStringMatch(mood.BaseRef.DeferredTooltipStatusEXID);
-                    if (deferred != null)
-                    {
-                        tooltip += $"\n\n{deferred.SeverityDisplayName}({deferred.Severity.ToString(deferred.BaseRef.stringFormat)})\n{String.Join("\n", deferred.ModString)}";
-                    }
-                }
-
-                //Debug.Log($"validating {self.FirstName}'s Mood values {sev} at tick {scr_System_Time.current.getCurrentTime().ToShortTimeString()}:\n{tooltip}");
             }
 
             if (self.Stats.Lust != null)
@@ -373,7 +371,7 @@ public partial class EvaluationPackage
             if (!isThreat && blacklistMatch > 0)
             {
                 //Debug.LogError($"blacklist match {blacklistMatch}");
-                AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_repeatRefusal")}]", -2 * blacklistMatch);
+                if (labels) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_repeatRefusal")}]", -2 * blacklistMatch);
                 bonus -= 2 * blacklistMatch;
             }
             RecentRefusalPenalty = blacklistMatch;
@@ -397,7 +395,7 @@ public partial class EvaluationPackage
             }
             else if (self.isImprisoned)
             {
-                AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_imprisoned")}]", 5);
+                if (labels) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_imprisoned")}]", 5);
                 bonus += 5;
             }
             float consciousness = self.Stats.Consciousness.Severity;
@@ -416,7 +414,7 @@ public partial class EvaluationPackage
                 else if (self.isTimeStopped)
                 {
                     //mod.Clear();
-                    AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_timestopped")}]", 0);
+                    if (labels) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_timestopped")}]", 0);
                     _responseRate = !isDoer ? 100 : 0;
                 }
                 else if (self.Climaxing)
@@ -428,7 +426,7 @@ public partial class EvaluationPackage
                 else if (self.Stats.isConsciousnessUnconscious)
                 {
                     //mod.Clear();
-                    AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_unconscious")} {self.Stats.Consciousness.Severity} {self.Stats.isConsciousnessUnconscious}]", 0);
+                    if (labels) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_unconscious")} {self.Stats.Consciousness.Severity} {self.Stats.isConsciousnessUnconscious}]", 0);
 
                     if (!isDoer && !targetCOM.requirements.requirement.req_Receivers.requireConscious) _responseRate = 100;
                     else if (isDoer && !targetCOM.requirements.requirement.req_Doers.requireConscious) _responseRate = 100;
@@ -437,12 +435,12 @@ public partial class EvaluationPackage
                 else if (self.isRestrained)
                 {
                     //mod.Clear();
-                    AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_restrained")}]", 0);
+                    if (labels) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_restrained")}]", 0);
                     _responseRate = 100;
                 }
                 else if (self.cannotRefuse)
                 {
-                    AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_cannotRefuse")}]", 0);
+                    if (labels) AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("comLogs_causes_cannotRefuse")}]", 0);
                     _responseRate = 100;
                 }
                 else
@@ -474,11 +472,11 @@ public partial class EvaluationPackage
                 float average = 50f;
 
                 bool forced = isThreat;
-                int mood = self.Stats.Mood == null ? 0 : (int)self.Stats.Mood.Severity;
+                int moodSeverity = mood == null ? 0 : (int)mood.Severity;
 
 
-                if (!forced && mood > 0) average += (rel.Goodwill / 10 - rel.Badwill / 20);
-                else if (forced || mood < 0) average += (rel.Goodwill / 20 - rel.Badwill / 10);
+                if (!forced && moodSeverity > 0) average += (rel.Goodwill / 10 - rel.Badwill / 20);
+                else if (forced || moodSeverity < 0) average += (rel.Goodwill / 20 - rel.Badwill / 10);
                 else average += (rel.Goodwill / 20 - rel.Badwill / 20);
 
                 if (!hasPermission) average -= 10;

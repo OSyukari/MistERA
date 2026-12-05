@@ -142,5 +142,11 @@ public class BodyInternal_Base
     public bool isArtificial = false;
     /// <summary>Optional fixed dimensions (> 0 overrides height/weight ratio scaling when initializing an artificial or fixed-size organ).</summary>
     public float fixedSize = 0f, fixedDepth = 0f, fixedVolume = 0f;
+    /// <summary>Shape multiplier for physical volume approximation: (C^2 / (4*pi)) * L * volumeShapeFactor (0.85 tapered, 1.0 cylinder, 0.67 ellipsoid).</summary>
+    public float volumeShapeFactor = 0.85f;
+    /// <summary>Optional fixed physical volume in ml (> 0 overrides the geometric approximation, e.g. 350 ml beer can).</summary>
+    public float fixedPhysicalVolume = 0f;
+    /// <summary>Multiplier for extra pain when (CurrentlyContained + inserted volume) exceeds EffectiveExpansionVolume during penetration.</summary>
+    public float volumePainScale = 1.5f;
 }
 

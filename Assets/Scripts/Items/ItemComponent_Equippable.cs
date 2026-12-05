@@ -14,6 +14,8 @@ public class ItemComponentTemplate_Equippable : I_ItemComponentTemplate_Comp
     public string unequipEventID = "";
     /// <summary>Blocks penetration of the occupied organ while preserving expansion, storage, and external touch.</summary>
     public bool occupiesCavity = false;
+    /// <summary>When true, fitting onto a container organ (Vagina/Anus) inserts into BodyInternal_Instance.insertedItemRefs instead of occupying the Skin slot, allowing multiple items with zero slot conflict.</summary>
+    public bool insertIntoInternal = false;
     /// <summary>Seals the occupied organ's opening against liquid crossing outward or entering from outside.</summary>
     public bool sealsLiquid = false;
     /// <summary>Optional share (0..1) of existing cum in the occupied organ pushed inward (directionIn) on insertion.</summary>
@@ -27,13 +29,26 @@ public class ItemComponentTemplate_Equippable : I_ItemComponentTemplate_Comp
     public List<SlotVisibilityThreshold> concealWhenSlots = new List<SlotVisibilityThreshold>();
     /// <summary>True for multi-part devices (vibrator, egg) that must be configured to a slot before NPCs auto-equip them.</summary>
     public bool requiresSlotConfig = false;
+    /// <summary>When true (or when requiresSlotConfig is true), prefixes Item_Instance.DisplayName with the item's boundEquipSlot.</summary>
+    public bool showEquipSlotInName = false;
+    /// <summary>Optional alternate localization key/name used as the item part of DisplayName when boundEquipSlot is set (e.g. 罐装啤酒 -> 肛门罐装啤酒瓶).</summary>
+    public string boundDisplayName = "";
     /// <summary>Allowed organ slots when configuring this device (e.g. ["Vagina", "Anus"]).</summary>
     public List<BodyPartEquipSlot> selectableEquipSlots = new List<BodyPartEquipSlot>();
     /// <summary>
-    /// Optional baseID for preconfigured NPC/wardrobe variants (e.g. body_equipment_vibrator_vagina -> body_equipment_vibrator):
+    /// Optional baseID for converting a preconfigured NPC/wardrobe variant to its configurable base:
     /// real inventory instances silently rebase to this configurable item while keeping their slot bound.
     /// </summary>
     public string convertToBaseID = "";
+    /// <summary>Optional per-slot COM ID override executed by the equip event instead of com_device_insert_V/A_* (e.g. fingering / nipple play for vibrating egg).</summary>
+    public Dictionary<BodyPartEquipSlot, InsertCOMOverride> insertCOMOverrides = new Dictionary<BodyPartEquipSlot, InsertCOMOverride>();
+
+    [Serializable]
+    public class InsertCOMOverride
+    {
+        public string self = "";
+        public string onTarget = "";
+    }
     public int equipCount = 1;
     public List<string> equipTags = new List<string>();
     public List<Stat_Modifier> stat_modifiers = new List<Stat_Modifier>();
@@ -284,10 +299,25 @@ public class ItemComponent_Equippable : ItemComponent_Base
 
     [JsonIgnore] public BodyPartEquipSlot BoundEquipSlot => _ownerInstance != null ? _ownerInstance.boundEquipSlot : BodyPartEquipSlot.None;
     [JsonIgnore] public bool RequiresSlotConfig => CompTemplate.comp_Equippable.requiresSlotConfig;
+    [JsonIgnore] public bool ShowEquipSlotInName => RequiresSlotConfig || CompTemplate.comp_Equippable.showEquipSlotInName;
+    [JsonIgnore] public string BoundDisplayName => CompTemplate.comp_Equippable.boundDisplayName;
+
+    public bool TryGetInsertCOMOverride(BodyPartEquipSlot slot, bool solo, out string comID)
+    {
+        comID = null;
+        var map = CompTemplate?.comp_Equippable?.insertCOMOverrides;
+        if (map == null || map.Count == 0 || slot == BodyPartEquipSlot.None) return false;
+        if (!map.TryGetValue(slot, out var entry) || entry == null) return false;
+        string chosen = solo ? entry.self : entry.onTarget;
+        if (string.IsNullOrEmpty(chosen)) return false;
+        comID = chosen;
+        return true;
+    }
     [JsonIgnore] public bool NeedsSlotConfig => RequiresSlotConfig && BoundEquipSlot == BodyPartEquipSlot.None;
     [JsonIgnore] public List<BodyPartEquipSlot> SelectableEquipSlots => CompTemplate.comp_Equippable.selectableEquipSlots;
     [JsonIgnore] public string ConvertToBaseID => CompTemplate.comp_Equippable.convertToBaseID;
     [JsonIgnore] public bool OccupiesCavity => CompTemplate.comp_Equippable.occupiesCavity;
+    [JsonIgnore] public bool InsertIntoInternal => CompTemplate.comp_Equippable.insertIntoInternal;
     [JsonIgnore] public bool SealsLiquid => CompTemplate.comp_Equippable.sealsLiquid;
     [JsonIgnore] public float PushLiquidInwardRatio => CompTemplate.comp_Equippable.pushLiquidInwardRatio;
     [JsonIgnore] public bool AlwaysVisible => CompTemplate.comp_Equippable.alwaysVisible;

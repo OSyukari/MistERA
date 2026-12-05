@@ -1009,6 +1009,19 @@ public class Character_Body
     bool PreviewEquipMain(Item_Instance item, out bool resolvable, out bool replaces, bool preserveProtected = false)
     {
         replaces = false;
+        var eqComp = item?.Comp_Equippable;
+        if (eqComp != null && eqComp.InsertIntoInternal && eqComp.equipSlot.Count == 1)
+        {
+            var slot = eqComp.equipSlot[0];
+            foreach (var organ in Internals)
+            {
+                if (organ.canContain && organ.availableSlots.Contains(slot))
+                {
+                    resolvable = true;
+                    return true;
+                }
+            }
+        }
         resolvable = TryResolveMainSlots(item, out var keys, out var candidates);
         if (!resolvable) return false;
         bool fits = false;
@@ -1098,6 +1111,18 @@ public class Character_Body
         
         //Debug.Log($"Equipping {item.DisplayName} on {Owner.FirstName} with slots [{String.Join("|", comp.equipSlot)}]");
         bool equipped = false;
+        if (target == null && comp.InsertIntoInternal && comp.equipSlot.Count == 1)
+        {
+            var slot = comp.equipSlot[0];
+            foreach (var organ in Internals)
+            {
+                if (!organ.IsArtificial && organ.canContain && organ.availableSlots.Contains(slot))
+                {
+                    target = organ;
+                    break;
+                }
+            }
+        }
         if (target != null && comp.equipSlot.Count <= 1)
         {
             if (!Internals.Contains(target) || target.IsArtificial || !target.PreviewEquip(item, out bool replaces) || replaces) return false;
@@ -1489,6 +1514,24 @@ public class Character_Body
         return false;
     }
 
+    /// <summary>
+    /// Slot-based cavity conflict (Plan_SexAutoUndress.md): the occupiesCavity items worn in any of slots, on any organ of
+    /// this body - once each.
+    /// </summary>
+    internal void CollectOccupyingItemsInSlots(List<BodyPartEquipSlot> slots, List<int> result)
+    {
+        if (slots == null || slots.Count < 1) return;
+        var organs = Internals;
+        for (int i = 0; i < organs.Count; i++) organs[i].CollectOccupyingItemsInSlots(slots, result);
+    }
+
+    /// <summary> the organ slots an item is worn in on this body (e.g. a double strap-on: Vagina), once each </summary>
+    internal void CollectOrganSlotsOf(int itemRefID, List<BodyPartEquipSlot> result)
+    {
+        var organs = Internals;
+        for (int i = 0; i < organs.Count; i++) organs[i].CollectSlotsOf(itemRefID, result);
+    }
+
     /// <summary>The organ this item is equipped on (an organ slot such as Penis), or null.</summary>
     public BodyInternal_Instance GetInternalByEquipRef(int itemRefID)
     {
@@ -1872,7 +1915,8 @@ public class Character_Body
 
                             exp.PrependClimaxMSG(Owner.RefID, LocalizeDictionary.QueryThenParse("experience_sex_cumtainer_prepend"));
 
-                            container.Parent.Owner.Body.NotifyInternalsContentChange();
+                            // handheld toys (onahole) have no Parent part, only an acting owner
+                            container.Owner?.Body?.NotifyInternalsContentChange();
                             string key = "ui_entry_memory_description_cum_";
                             // ADDLOG CUM FOR RECEIVER
                             List<string> containerTags = new List<string>(container.Base.tags) { };

@@ -116,7 +116,6 @@ GROUPS = {
         "commands/com_recording_edit.json",
         "commands/com_recording_end.json",
         "commands/com_recording_replay.json",
-        "commands/com_useItem_condom.json",
         "commands/com_useItem_consumable_alcohol_beer.json",
         "commands/com_useItem_consumable_alcohol_wine.json",
         "commands/com_useItem_consumable_drug_rapedrug.json",

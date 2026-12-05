@@ -70,7 +70,9 @@
                             },
                             "_comment": "兜底（任何状态）",
                             "responses": [
-                                "com_sex_oral_P_Force_deep_Climax_Recv_1"
+                                "com_sex_oral_P_Force_deep_Climax_1",
+                                "com_sex_oral_P_Force_deep_Climax_2",
+                                "com_sex_oral_P_Force_deep_Climax_3"
                             ]
                         }
                     ],
@@ -461,9 +463,9 @@
                             ],
                             "_comment": "施方 开始 com_sex_oral_P_Force_deep",
                             "responses": [
-                                "com_sex_oral_P_Force_deep_Begin_FE_Partner_1",
-                                "com_sex_oral_P_Force_deep_Begin_FE_Partner_2",
-                                "com_sex_oral_P_Force_deep_Begin_FE_Partner_3"
+                                "com_sex_oral_P_Force_deep_Begin_1",
+                                "com_sex_oral_P_Force_deep_Begin_2",
+                                "com_sex_oral_P_Force_deep_Begin_3"
                             ]
                         }
                     ],
@@ -1065,7 +1067,9 @@
                             ],
                             "_comment": "受方 com_sex_oral_P_Force_deep 结果",
                             "responses": [
-                                "com_sex_oral_P_Force_deep_Fail_1"
+                                "com_sex_oral_P_Force_deep_7",
+                                "com_sex_oral_P_Force_deep_8",
+                                "com_sex_oral_P_Force_deep_9"
                             ]
                         },
                         {
@@ -1077,7 +1081,9 @@
                                     },
                                     "_comment": "施方 com_sex_oral_P_Force_deep 结果正面",
                                     "responses": [
-                                        "com_sex_oral_P_Force_deep_1"
+                                        "com_sex_oral_P_Force_deep_1",
+                                        "com_sex_oral_P_Force_deep_5",
+                                        "com_sex_oral_P_Force_deep_6"
                                     ]
                                 },
                                 {
@@ -1110,9 +1116,9 @@
                             ],
                             "_comment": "施方 com_sex_oral_P_Force_deep 结果",
                             "responses": [
-                                "com_sex_oral_P_Force_deep_FE_Partner_1",
-                                "com_sex_oral_P_Force_deep_FE_Partner_2",
-                                "com_sex_oral_P_Force_deep_FE_Partner_3"
+                                "com_sex_oral_P_Force_deep_2",
+                                "com_sex_oral_P_Force_deep_3",
+                                "com_sex_oral_P_Force_deep_4"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1141,7 +1147,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_sex_oral_P_Force_deep_Refuse_1"
+                                "com_sex_oral_P_Force_deep_Refuse_1",
+                                "com_sex_oral_P_Force_deep_Refuse_3",
+                                "com_sex_oral_P_Force_deep_Refuse_4"
                             ]
                         },
                         {
@@ -1215,7 +1223,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_sex_oral_P_Force_deep_Refuse_2"
+                                "com_sex_oral_P_Force_deep_Refuse_2",
+                                "com_sex_oral_P_Force_deep_Refuse_5",
+                                "com_sex_oral_P_Force_deep_Refuse_6"
                             ]
                         }
                     ],
@@ -1247,9 +1257,9 @@
                             ],
                             "_comment": "受方 com_sex_oral_P_Force_deep 进行中",
                             "responses": [
-                                "com_sex_oral_P_Force_deep_Ongoing_Player_1",
-                                "com_sex_oral_P_Force_deep_Ongoing_Player_2",
-                                "com_sex_oral_P_Force_deep_Ongoing_Player_3"
+                                "com_sex_oral_P_Force_deep_Ongoing_2",
+                                "com_sex_oral_P_Force_deep_Ongoing_3",
+                                "com_sex_oral_P_Force_deep_Ongoing_4"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -1262,7 +1272,9 @@
                             },
                             "_comment": "施方 com_sex_oral_P_Force_deep 进行中",
                             "responses": [
-                                "com_sex_oral_P_Force_deep_Ongoing_1"
+                                "com_sex_oral_P_Force_deep_Ongoing_1",
+                                "com_sex_oral_P_Force_deep_Ongoing_5",
+                                "com_sex_oral_P_Force_deep_Ongoing_6"
                             ]
                         }
                     ],
@@ -1424,10 +1436,33 @@
                 "com_sex_oral_P_Force_deep_Ongoing_Player_1": "被按着头深喉吞吐的$self$余光瞥见一旁看着的$target$，羞耻得耳根通红，含着泪移开视线：\"唔……别在旁边盯着看啊……\"",
                 "com_sex_oral_P_Force_deep_Ongoing_Player_2": "$self$连咽喉都被塞得满满当当，呛出泪水的眼睛望向旁观的$target$，鼻腔里漏出断续的呜咽：\"呜……唔……\"",
                 "com_sex_oral_P_Force_deep_Ongoing_Player_3": "察觉到$target$正看着自己整根吞入的狼狈模样，$self$难堪地闭紧眼，只能被动承受着眼前的深顶。",
-                "com_sex_oral_P_Force_deep_1": "(unimplemented)",
-                "com_sex_oral_P_Force_deep_Ongoing_1": "(unimplemented)",
-                "com_sex_oral_P_Force_deep_Refuse_1": "(unimplemented)",
-                "com_sex_oral_P_Force_deep_Refuse_2": "(unimplemented)"
+                "com_sex_oral_P_Force_deep_1": "咽喉深处配合着吞咽的蠕动感传来，$self$扣住$target$的后脑加快了顶弄的幅度：\"哈……就是这样，别松劲。\"",
+                "com_sex_oral_P_Force_deep_Ongoing_1": "$self$一边按着对方的后脑保持深顶的节奏，一边偏过头瞥了旁观的$target$一眼：\"在旁边看够了吗？\"",
+                "com_sex_oral_P_Force_deep_Refuse_1": "$self$冷冷瞥了一眼发号施令的$target$：\"这种强人所难的事，我可不打算照做。\"",
+                "com_sex_oral_P_Force_deep_Refuse_2": "被$target$偏头躲开后，$self$松开手退后半步：\"行，你不想吞那就不强迫你。\"",
+                "com_sex_oral_P_Force_deep_Begin_1": "感受到咽喉深处瞬间绷紧的挤压感，$self$按着$target$后脑的手微顿了一下：\"……吸得这么紧，用鼻子换气。\"",
+                "com_sex_oral_P_Force_deep_Begin_2": "$self$低头看着嘴唇被撑到极限的$target$，放慢半分力道稳住节奏：\"别咬牙，把嗓子眼放松。\"",
+                "com_sex_oral_P_Force_deep_Begin_3": "温热的喉肉一路裹到根部，$self$呼出一口浊气，指腹摩挲着$target$的耳后：\"……全吞进去了，别乱动。\"",
+                "com_sex_oral_P_Force_deep_2": "\"放轻松，别把牙关咬那么死。\" 察觉到$target$咽喉突然绷紧，$self$稍稍退开半寸让她喘息。",
+                "com_sex_oral_P_Force_deep_3": "$self$按着$target$的后脑放缓了抽插的频率，低声道：\"顺着节奏用鼻子换气，别硬憋着。\"",
+                "com_sex_oral_P_Force_deep_4": "$self$拭去$target$眼角被顶出来的泪水，稳住腰胯继续顶入：\"……缓过来了吗？那就继续。\"",
+                "com_sex_oral_P_Force_deep_5": "$self$低头看着嘴角不断溢出涎水的$target$，满意地揉了揉对方的头顶：\"吞得越来越顺了……再来几下。\"",
+                "com_sex_oral_P_Force_deep_6": "温热湿滑的喉道随着每次深顶紧缩包裹，$self$呼吸逐渐变沉：\"嗯……里面太暖了，真舒服。\"",
+                "com_sex_oral_P_Force_deep_Climax_1": "咽喉被顶到底的窒息感与快感同时撞上来，$self$扣紧$target$的裤腿弓起背，在剧烈的颤抖中达到了高潮：\"唔嗯……！要去了……！\"",
+                "com_sex_oral_P_Force_deep_Climax_2": "$self$喉咙深处猛地一缩，眼角泛起泪光，整个人随着顶弄的余波轻颤着攀上顶点：\"哈啊……！太深了……！\"",
+                "com_sex_oral_P_Force_deep_Climax_3": "压抑的呜咽从堵满的喉道里挤出，$self$呼吸骤乱，在$target$的动作中一阵阵抽紧迎来了高潮：\"嗯……！受不了了……！\"",
+                "com_sex_oral_P_Force_deep_Ongoing_2": "喉咙被整根顶住的$self$抬眼对上旁观的$target$，嘴里说不出话，只能难堪地把脸侧开些许。",
+                "com_sex_oral_P_Force_deep_Ongoing_3": "$self$下巴挂着来不及吞咽的涎水，听到一旁$target$的动静后耳根一热，喉间溢出一声含混的呜咽。",
+                "com_sex_oral_P_Force_deep_Ongoing_4": "在$target$的注视下被动吞吐着，$self$指尖抓紧了身侧的衣角，呼吸又乱了几分。",
+                "com_sex_oral_P_Force_deep_Ongoing_5": "嘴里传来的黏腻水声不断，$self$没有理会站在一旁的$target$，自顾自地继续挺腰往喉咙深处送。",
+                "com_sex_oral_P_Force_deep_Ongoing_6": "$self$注意到$target$的视线，手上的动作反而稳稳压下几分：\"想看就站近点看吧。\"",
+                "com_sex_oral_P_Force_deep_Refuse_3": "$self$站着没动，直接回绝了$target$：\"别拿我当工具使唤，换个人吧。\"",
+                "com_sex_oral_P_Force_deep_Refuse_4": "$self$皱起眉往后退开一步：\"我没兴趣硬按着别人做这种事，你自己另找人。\"",
+                "com_sex_oral_P_Force_deep_7": "$self$趁着抽退的间隙用鼻子急促换了口气，发酸的咽喉还在一下下抽紧，嘴角挂着来不及咽下的涎水。",
+                "com_sex_oral_P_Force_deep_8": "喉道被反复撑开后余留着发麻的胀感，$self$扶住$target$的腿稳住呼吸，眼神有些发飘：\"唔……稍微缓一下……\"",
+                "com_sex_oral_P_Force_deep_9": "$self$抬手抹去唇边溢出的津液，嗓子带着些许沙哑低声道：\"……换个节奏吧，一直顶这么深有点累。\"",
+                "com_sex_oral_P_Force_deep_Refuse_5": "$self$看着$target$抗拒的神情，皱眉收拢了衣襟：\"……算了，换别的方式吧。\"",
+                "com_sex_oral_P_Force_deep_Refuse_6": "$self$叹了口气，把伸出去的手收了回来：\"不愿意就直说，我不会硬按着你。\""
             }
         }
     }

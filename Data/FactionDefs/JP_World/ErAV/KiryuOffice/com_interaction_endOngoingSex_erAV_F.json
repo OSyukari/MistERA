@@ -5,6 +5,7 @@
                 "ID": "personality_default",
                 "Entry": {
                     "ID": "com_interaction_endOngoingSex_erAV_F",
+                    "template": "interaction", "templateNote": "event-fetched kojo (SexScene_EndSummary override, Requirement_KojoFetch): no EP - consent / attitude axes never pass, branch on status / target / relationship",
                     "variants": [
                         {
                             "requirement": {
@@ -63,7 +64,8 @@
                         },
                         {
                             "requirement": {
-                                "requireSelfAttitudeGTE": "Like"
+                                "requireTargetAction": false,
+                                "requireRelationshipTypes": [ "relationship_couple", "relationship_marriage", "relationship_fwb" ]
                             },
                             "extraSelfPortraitTags": [
                                 "sex",
@@ -73,7 +75,7 @@
                                 "relaxed",
                                 "affectionate"
                             ],
-                            "_comment": "2.1 女演员 监督 好感/恋人关系 意犹未尽",
+                            "_comment": "关系：亲密 - 女演员 监督 好感/恋人关系 意犹未尽",
                             "responses": [
                                 "com_interaction_endOngoingSex_erAV_F_Warm_1",
                                 "com_interaction_endOngoingSex_erAV_F_Warm_2",
@@ -81,6 +83,12 @@
                                 "com_interaction_endOngoingSex_erAV_F_Warm_4"
                             ]
                         },
+                        { "_comment": "关系：友好", "requirement": { "requireTargetAction": false, "requireRelationshipTypes": [ "relationship_friend", "relationship_bff", "relationship_housemate" ] }, "extraSelfPortraitTags": [ "sex", "receiver" ], "responses": [ "com_interaction_endOngoingSex_erAV_F_friendly_1" ] },
+                        { "_comment": "关系：敌对", "requirement": { "requireTargetAction": false, "requireRelationshipTypes": [ "relationship_enemy", "relationship_rival", "relationship_bully:A" ] }, "extraSelfPortraitTags": [ "sex", "receiver" ], "responses": [ "com_interaction_endOngoingSex_erAV_F_hostile_1" ] },
+                        { "_comment": "关系：受害方", "requirement": { "requireTargetAction": false, "requireRelationshipTypes": [ "relationship_bully:B", "relationship_prisoner:B", "relationship_slave:B" ] }, "extraSelfPortraitTags": [ "sex", "receiver" ], "responses": [ "com_interaction_endOngoingSex_erAV_F_victim_1" ] },
+                        { "_comment": "关系：居上位", "requirement": { "requireTargetAction": false, "requireRelationshipTypes": [ "relationship_parent:A", "relationship_stepparent:A", "relationship_family_guardian:A", "relationship_slave:A", "relationship_servant:A", "relationship_subordinate:A", "relationship_prisoner:A", "relationship_mentor:A", "relationship_ba_teacher_student:A", "relationship_erav_filmstudio_director_actor:A" ] }, "extraSelfPortraitTags": [ "sex", "receiver" ], "responses": [ "com_interaction_endOngoingSex_erAV_F_authorityOver_1" ] },
+                        { "_comment": "关系：居下位", "requirement": { "requireTargetAction": false, "requireRelationshipTypes": [ "relationship_parent:B", "relationship_stepparent:B", "relationship_family_guardian:B", "relationship_servant:B", "relationship_subordinate:B", "relationship_mentor:B", "relationship_ba_teacher_student:B", "relationship_erav_filmstudio_director_actor:B" ] }, "extraSelfPortraitTags": [ "sex", "receiver" ], "responses": [ "com_interaction_endOngoingSex_erAV_F_underAuthority_1" ] },
+                        { "_comment": "关系：家人", "requirement": { "requireTargetAction": false, "requireRelationshipTypes": [ "relationship_parent", "relationship_sibling", "relationship_stepparent", "relationship_family", "relationship_family_guardian" ] }, "extraSelfPortraitTags": [ "sex", "receiver" ], "responses": [ "com_interaction_endOngoingSex_erAV_F_family_1" ] },
                         {
                             "extraSelfPortraitTags": [
                                 "sex",
@@ -89,7 +97,7 @@
                                 "professional",
                                 "blush"
                             ],
-                            "_comment": "2.2 女演员 监督 普通同事关系 收工归位",
+                            "_comment": "兜底（任何人、任何状态）- 女演员 监督 普通同事关系 收工归位",
                             "responses": [
                                 "com_interaction_endOngoingSex_erAV_F_Dutiful_1",
                                 "com_interaction_endOngoingSex_erAV_F_Dutiful_2",
@@ -97,7 +105,9 @@
                                 "com_interaction_endOngoingSex_erAV_F_Dutiful_4"
                             ],
                             "requirement": {
-                                "requireSelfAction": false
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
                             }
                         }
                     ]
@@ -121,7 +131,13 @@
                 "com_interaction_endOngoingSex_erAV_F_sleeping_1": "熟睡中的$self$呼吸渐渐平复，在梦里微微蜷了蜷身子，对刚才的事毫无记忆。",
                 "com_interaction_endOngoingSex_erAV_F_sleeping_2": "$self$依旧沉沉睡着，只是无意识地发出一声含糊的呓语，并未醒来。",
                 "com_interaction_endOngoingSex_erAV_F_unconscious_1": "昏迷中的$self$毫无动静，只是软软地躺在原地，完全不知道刚刚发生了什么。",
-                "com_interaction_endOngoingSex_erAV_F_unconscious_2": "失去意识的$self$双目紧闭，在一切结束后依旧没有任何回应。"
+                "com_interaction_endOngoingSex_erAV_F_unconscious_2": "失去意识的$self$双目紧闭，在一切结束后依旧没有任何回应。",
+                "com_interaction_endOngoingSex_erAV_F_friendly_1": "(unimplemented)",
+                "com_interaction_endOngoingSex_erAV_F_hostile_1": "(unimplemented)",
+                "com_interaction_endOngoingSex_erAV_F_victim_1": "(unimplemented)",
+                "com_interaction_endOngoingSex_erAV_F_authorityOver_1": "(unimplemented)",
+                "com_interaction_endOngoingSex_erAV_F_underAuthority_1": "(unimplemented)",
+                "com_interaction_endOngoingSex_erAV_F_family_1": "(unimplemented)"
             },
             "en-us": {
                 "com_interaction_endOngoingSex_erAV_F_Warm_1": "$self$ still lingers in Director $target$'s arms, refusing to get up, her fingers idly tracing the director's chest.\n\n\"Done already?\" she mock-pouts, then breaks into a smile. \"If the director ever wants an extra take... I'm always available.\"",

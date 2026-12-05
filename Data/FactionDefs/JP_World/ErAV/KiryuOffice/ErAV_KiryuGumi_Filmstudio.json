@@ -206,11 +206,18 @@
                         "Result_EvaluationPackage": { "overrideResponse": "Accept", "overrideResponseExplanation": "erav_filmstudio_actor_accept_reason", "overrideKojoEventID": "com_interaction_initiateSex_erAV_F" }
                     },
                     {
-                        "_comment": "女演员 · 承受方：监督结束性行为时，允许结束并触发女演员反应口上",
+                        "_comment": "女演员 · 承受方：监督结束性行为时，允许结束（反应口上由结束总结播放，见下条）",
                         "SelfReq": { "requireConscious": true, "requireFemale": true },
                         "Requirement_ActionPackage": { "targetComID": "com_interaction_endOngoingSex", "isDoer": false },
                         "TargetReq": { "requireMemberType": ["membertype_erav_kiryu_filmstudio_director"], "requireMemberTypeScope": "Any" },
-                        "Result_EvaluationPackage": { "overrideResponse": "Accept", "overrideResponseExplanation": "erav_filmstudio_actor_accept_reason", "overrideKojoEventID": "com_interaction_endOngoingSex_erAV_F" }
+                        "Result_EvaluationPackage": { "overrideResponse": "Accept", "overrideResponseExplanation": "erav_filmstudio_actor_accept_reason" }
+                    },
+                    {
+                        "_comment": "女演员：与监督的性爱结束总结，口上改用女演员反应口上（不分总结结果）",
+                        "SelfReq": { "requireFemale": true },
+                        "Requirement_KojoFetch": { "kojoIDs": ["SexScene_EndSummary_Kojo_relieved", "SexScene_EndSummary_Kojo_forcedAftermath", "SexScene_EndSummary_Kojo_forcedAftermathClimax", "SexScene_EndSummary_Kojo_painful", "SexScene_EndSummary_Kojo_satisfiedRough", "SexScene_EndSummary_Kojo_satisfied", "SexScene_EndSummary_Kojo_sore", "SexScene_EndSummary_Kojo_contentNonpenetrative", "SexScene_EndSummary_Kojo_unsatisfied", "SexScene_EndSummary_Kojo_neutral"] },
+                        "TargetReq": { "requireMemberType": ["membertype_erav_kiryu_filmstudio_director"], "requireMemberTypeScope": "Any" },
+                        "Result_EvaluationPackage": { "overrideKojoEventID": "com_interaction_endOngoingSex_erAV_F" }
                     },
                     {
                         "_comment": "男演员 · 承受方：被触摸/被侍奉时不会拒绝（与女演员一致）",
@@ -244,11 +251,18 @@
                         "Result_EvaluationPackage": { "overrideResponse": "Accept", "overrideResponseExplanation": "erav_filmstudio_actor_accept_reason", "overrideKojoEventID": "com_interaction_initiateSex_erAV_M" }
                     },
                     {
-                        "_comment": "男演员 · 承受方：监督结束性行为时，允许结束并触发男演员反应口上（与女演员一致）",
+                        "_comment": "男演员 · 承受方：监督结束性行为时，允许结束（反应口上由结束总结播放，见下条）",
                         "SelfReq": { "requireConscious": true, "requireMale": true },
                         "Requirement_ActionPackage": { "targetComID": "com_interaction_endOngoingSex", "isDoer": false },
                         "TargetReq": { "requireMemberType": ["membertype_erav_kiryu_filmstudio_director"], "requireMemberTypeScope": "Any" },
-                        "Result_EvaluationPackage": { "overrideResponse": "Accept", "overrideResponseExplanation": "erav_filmstudio_actor_accept_reason", "overrideKojoEventID": "com_interaction_endOngoingSex_erAV_M" }
+                        "Result_EvaluationPackage": { "overrideResponse": "Accept", "overrideResponseExplanation": "erav_filmstudio_actor_accept_reason" }
+                    },
+                    {
+                        "_comment": "男演员：与监督的性爱结束总结，口上改用男演员反应口上（不分总结结果）",
+                        "SelfReq": { "requireMale": true },
+                        "Requirement_KojoFetch": { "kojoIDs": ["SexScene_EndSummary_Kojo_relieved", "SexScene_EndSummary_Kojo_forcedAftermath", "SexScene_EndSummary_Kojo_forcedAftermathClimax", "SexScene_EndSummary_Kojo_painful", "SexScene_EndSummary_Kojo_satisfiedRough", "SexScene_EndSummary_Kojo_satisfied", "SexScene_EndSummary_Kojo_sore", "SexScene_EndSummary_Kojo_contentNonpenetrative", "SexScene_EndSummary_Kojo_unsatisfied", "SexScene_EndSummary_Kojo_neutral"] },
+                        "TargetReq": { "requireMemberType": ["membertype_erav_kiryu_filmstudio_director"], "requireMemberTypeScope": "Any" },
+                        "Result_EvaluationPackage": { "overrideKojoEventID": "com_interaction_endOngoingSex_erAV_M" }
                     },
                     {
                         "_comment": "演员（男女通用）：接受监督的同行邀请",
