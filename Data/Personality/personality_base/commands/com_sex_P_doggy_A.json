@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Climax_1"
+                                "pb_com_sex_P_doggy_A_Climax_1",
+                                "pb_com_sex_P_doggy_A_Climax_17",
+                                "pb_com_sex_P_doggy_A_Climax_18"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Climax_2"
+                                "pb_com_sex_P_doggy_A_Climax_2",
+                                "pb_com_sex_P_doggy_A_Climax_7",
+                                "pb_com_sex_P_doggy_A_Climax_8"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Climax_3"
+                                "pb_com_sex_P_doggy_A_Climax_3",
+                                "pb_com_sex_P_doggy_A_Climax_15",
+                                "pb_com_sex_P_doggy_A_Climax_16"
                             ]
                         },
                         {
                             "requireSelfDoer": true,
                             "_comment": "攻方 后背位A 高潮",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Climax_4"
+                                "pb_com_sex_P_doggy_A_Climax_4",
+                                "pb_com_sex_P_doggy_A_Climax_11",
+                                "pb_com_sex_P_doggy_A_Climax_12"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -87,7 +95,9 @@
                                     ],
                                     "_comment": "2.4.1 受方 被后背位A 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Climax_6"
+                                        "pb_com_sex_P_doggy_A_Climax_6",
+                                        "pb_com_sex_P_doggy_A_Climax_9",
+                                        "pb_com_sex_P_doggy_A_Climax_10"
                                     ]
                                 }
                             ],
@@ -100,7 +110,9 @@
                             ],
                             "_comment": "2.4.2 受方 被后背位A 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Climax_5"
+                                "pb_com_sex_P_doggy_A_Climax_5",
+                                "pb_com_sex_P_doggy_A_Climax_13",
+                                "pb_com_sex_P_doggy_A_Climax_14"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -149,12 +161,16 @@
                                             ],
                                             "_comment": "初体验 开始后背位A 时停中",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_Begin_2"
+                                                "pb_com_sex_P_doggy_A_Begin_2",
+                                                "pb_com_sex_P_doggy_A_Begin_33",
+                                                "pb_com_sex_P_doggy_A_Begin_34"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Begin_1"
+                                        "pb_com_sex_P_doggy_A_Begin_1",
+                                        "pb_com_sex_P_doggy_A_Begin_21",
+                                        "pb_com_sex_P_doggy_A_Begin_22"
                                     ],
                                     "extraSelfPortraitTags": [
                                         "sex",
@@ -201,12 +217,16 @@
                                             ],
                                             "_comment": "初体验 开始后背位A 睡眠中",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_Begin_4"
+                                                "pb_com_sex_P_doggy_A_Begin_4",
+                                                "pb_com_sex_P_doggy_A_Begin_47",
+                                                "pb_com_sex_P_doggy_A_Begin_48"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Begin_3"
+                                        "pb_com_sex_P_doggy_A_Begin_3",
+                                        "pb_com_sex_P_doggy_A_Begin_43",
+                                        "pb_com_sex_P_doggy_A_Begin_44"
                                     ],
                                     "extraSelfPortraitTags": [
                                         "sex",
@@ -238,7 +258,9 @@
                                     },
                                     "_comment": "开始 昏迷（非睡眠）",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Begin_5"
+                                        "pb_com_sex_P_doggy_A_Begin_5",
+                                        "pb_com_sex_P_doggy_A_Begin_29",
+                                        "pb_com_sex_P_doggy_A_Begin_30"
                                     ]
                                 }
                             ]
@@ -259,7 +281,9 @@
                                     },
                                     "_comment": "开始 被束缚",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Begin_7"
+                                        "pb_com_sex_P_doggy_A_Begin_7",
+                                        "pb_com_sex_P_doggy_A_Begin_35",
+                                        "pb_com_sex_P_doggy_A_Begin_36"
                                     ]
                                 },
                                 {
@@ -291,12 +315,16 @@
                                                     ],
                                                     "_comment": "初体验 玩家专用 开始后背位A 有允许",
                                                     "responses": [
-                                                        "pb_com_sex_P_doggy_A_Begin_10"
+                                                        "pb_com_sex_P_doggy_A_Begin_10",
+                                                        "pb_com_sex_P_doggy_A_Begin_23",
+                                                        "pb_com_sex_P_doggy_A_Begin_24"
                                                     ]
                                                 }
                                             ],
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_Begin_9"
+                                                "pb_com_sex_P_doggy_A_Begin_9",
+                                                "pb_com_sex_P_doggy_A_Begin_25",
+                                                "pb_com_sex_P_doggy_A_Begin_26"
                                             ]
                                         },
                                         {
@@ -314,7 +342,9 @@
                                             ],
                                             "_comment": "初体验 开始后背位A 有允许",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_Begin_11"
+                                                "pb_com_sex_P_doggy_A_Begin_11",
+                                                "pb_com_sex_P_doggy_A_Begin_19",
+                                                "pb_com_sex_P_doggy_A_Begin_20"
                                             ]
                                         },
                                         {
@@ -333,7 +363,9 @@
                                             ],
                                             "_comment": "初体验 开始后背位A 未允许 好意",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_Begin_12"
+                                                "pb_com_sex_P_doggy_A_Begin_12",
+                                                "pb_com_sex_P_doggy_A_Begin_31",
+                                                "pb_com_sex_P_doggy_A_Begin_32"
                                             ]
                                         }
                                     ],
@@ -349,7 +381,9 @@
                                     ],
                                     "_comment": "初体验 开始后背位A 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Begin_8"
+                                        "pb_com_sex_P_doggy_A_Begin_8",
+                                        "pb_com_sex_P_doggy_A_Begin_17",
+                                        "pb_com_sex_P_doggy_A_Begin_18"
                                     ]
                                 },
                                 {
@@ -367,7 +401,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被后背位A 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Begin_13"
+                                        "pb_com_sex_P_doggy_A_Begin_13",
+                                        "pb_com_sex_P_doggy_A_Begin_45",
+                                        "pb_com_sex_P_doggy_A_Begin_46"
                                     ]
                                 },
                                 {
@@ -383,7 +419,9 @@
                                     ],
                                     "_comment": "2.2.1 开始被后背位A 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Begin_14"
+                                        "pb_com_sex_P_doggy_A_Begin_14",
+                                        "pb_com_sex_P_doggy_A_Begin_37",
+                                        "pb_com_sex_P_doggy_A_Begin_38"
                                     ]
                                 }
                             ],
@@ -399,7 +437,9 @@
                             ],
                             "_comment": "2.2.2 开始被后背位A 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Begin_6"
+                                "pb_com_sex_P_doggy_A_Begin_6",
+                                "pb_com_sex_P_doggy_A_Begin_41",
+                                "pb_com_sex_P_doggy_A_Begin_42"
                             ]
                         },
                         {
@@ -425,12 +465,16 @@
                                     ],
                                     "_comment": "对方初体验 开始后背位A（插入的一方）",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Begin_16"
+                                        "pb_com_sex_P_doggy_A_Begin_16",
+                                        "pb_com_sex_P_doggy_A_Begin_27",
+                                        "pb_com_sex_P_doggy_A_Begin_28"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Begin_15"
+                                "pb_com_sex_P_doggy_A_Begin_15",
+                                "pb_com_sex_P_doggy_A_Begin_39",
+                                "pb_com_sex_P_doggy_A_Begin_40"
                             ]
                         }
                     ],
@@ -474,7 +518,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被后背位A 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_1"
+                                        "pb_com_sex_P_doggy_A_1",
+                                        "pb_com_sex_P_doggy_A_85",
+                                        "pb_com_sex_P_doggy_A_86"
                                     ],
                                     "variants": [
                                         {
@@ -493,7 +539,9 @@
                                             ],
                                             "_comment": "初体验 时停中 后背位A",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_2"
+                                                "pb_com_sex_P_doggy_A_2",
+                                                "pb_com_sex_P_doggy_A_83",
+                                                "pb_com_sex_P_doggy_A_84"
                                             ]
                                         }
                                     ]
@@ -523,7 +571,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被后背位A 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_3"
+                                        "pb_com_sex_P_doggy_A_3",
+                                        "pb_com_sex_P_doggy_A_65",
+                                        "pb_com_sex_P_doggy_A_66"
                                     ],
                                     "variants": [
                                         {
@@ -542,7 +592,9 @@
                                             ],
                                             "_comment": "初体验 睡眠中 后背位A",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_4"
+                                                "pb_com_sex_P_doggy_A_4",
+                                                "pb_com_sex_P_doggy_A_67",
+                                                "pb_com_sex_P_doggy_A_68"
                                             ]
                                         },
                                         {
@@ -562,7 +614,9 @@
                                             ],
                                             "_comment": "初体验 睡眠中 后背位A",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_5"
+                                                "pb_com_sex_P_doggy_A_5",
+                                                "pb_com_sex_P_doggy_A_63",
+                                                "pb_com_sex_P_doggy_A_64"
                                             ]
                                         }
                                     ]
@@ -587,7 +641,9 @@
                                     },
                                     "_comment": "受方 昏迷（非睡眠）",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_6"
+                                        "pb_com_sex_P_doggy_A_6",
+                                        "pb_com_sex_P_doggy_A_97",
+                                        "pb_com_sex_P_doggy_A_98"
                                     ]
                                 }
                             ]
@@ -599,7 +655,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_7"
+                                "pb_com_sex_P_doggy_A_7",
+                                "pb_com_sex_P_doggy_A_61",
+                                "pb_com_sex_P_doggy_A_62"
                             ],
                             "variants": [
                                 {
@@ -608,7 +666,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_8"
+                                        "pb_com_sex_P_doggy_A_8",
+                                        "pb_com_sex_P_doggy_A_57",
+                                        "pb_com_sex_P_doggy_A_58"
                                     ],
                                     "variants": [
                                         {
@@ -625,7 +685,9 @@
                                             ],
                                             "_comment": "对方初体验 后背位A（插入的一方）",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_9"
+                                                "pb_com_sex_P_doggy_A_9",
+                                                "pb_com_sex_P_doggy_A_73",
+                                                "pb_com_sex_P_doggy_A_74"
                                             ]
                                         }
                                     ]
@@ -644,7 +706,9 @@
                                     ],
                                     "_comment": "对方初体验 后背位A（插入的一方）",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_10"
+                                        "pb_com_sex_P_doggy_A_10",
+                                        "pb_com_sex_P_doggy_A_43",
+                                        "pb_com_sex_P_doggy_A_44"
                                     ]
                                 }
                             ]
@@ -678,7 +742,9 @@
                                             },
                                             "_comment": "受方（被束缚） 判定成功",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_13"
+                                                "pb_com_sex_P_doggy_A_13",
+                                                "pb_com_sex_P_doggy_A_55",
+                                                "pb_com_sex_P_doggy_A_56"
                                             ]
                                         },
                                         {
@@ -708,13 +774,17 @@
                                                             ],
                                                             "_comment": "初体验 玩家专用 后背位A 有允许",
                                                             "responses": [
-                                                                "pb_com_sex_P_doggy_A_16"
+                                                                "pb_com_sex_P_doggy_A_16",
+                                                                "pb_com_sex_P_doggy_A_107",
+                                                                "pb_com_sex_P_doggy_A_108"
                                                             ]
                                                         }
                                                     ],
                                                     "_comment": "玩家专用（无允许兜底）",
                                                     "responses": [
-                                                        "pb_com_sex_P_doggy_A_15"
+                                                        "pb_com_sex_P_doggy_A_15",
+                                                        "pb_com_sex_P_doggy_A_99",
+                                                        "pb_com_sex_P_doggy_A_100"
                                                     ]
                                                 },
                                                 {
@@ -731,7 +801,9 @@
                                                     ],
                                                     "_comment": "初体验 后背位A 有允许（还在适应）",
                                                     "responses": [
-                                                        "pb_com_sex_P_doggy_A_17"
+                                                        "pb_com_sex_P_doggy_A_17",
+                                                        "pb_com_sex_P_doggy_A_41",
+                                                        "pb_com_sex_P_doggy_A_42"
                                                     ]
                                                 },
                                                 {
@@ -749,7 +821,9 @@
                                                     ],
                                                     "_comment": "初体验 后背位A 未允许 好意（还在适应）",
                                                     "responses": [
-                                                        "pb_com_sex_P_doggy_A_18"
+                                                        "pb_com_sex_P_doggy_A_18",
+                                                        "pb_com_sex_P_doggy_A_47",
+                                                        "pb_com_sex_P_doggy_A_48"
                                                     ]
                                                 }
                                             ],
@@ -764,7 +838,9 @@
                                             ],
                                             "_comment": "初体验 后背位A 未允许 敌意",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_14"
+                                                "pb_com_sex_P_doggy_A_14",
+                                                "pb_com_sex_P_doggy_A_95",
+                                                "pb_com_sex_P_doggy_A_96"
                                             ]
                                         },
                                         {
@@ -797,7 +873,9 @@
                                                             ],
                                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 被后背位A 有允许 口上文",
                                                             "responses": [
-                                                                "pb_com_sex_P_doggy_A_21"
+                                                                "pb_com_sex_P_doggy_A_21",
+                                                                "pb_com_sex_P_doggy_A_51",
+                                                                "pb_com_sex_P_doggy_A_52"
                                                             ]
                                                         },
                                                         {
@@ -816,7 +894,9 @@
                                                             ],
                                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 被后背位A 无允许 好意 口上文",
                                                             "responses": [
-                                                                "pb_com_sex_P_doggy_A_22"
+                                                                "pb_com_sex_P_doggy_A_22",
+                                                                "pb_com_sex_P_doggy_A_59",
+                                                                "pb_com_sex_P_doggy_A_60"
                                                             ]
                                                         }
                                                     ],
@@ -830,12 +910,16 @@
                                                         "submissive"
                                                     ],
                                                     "responses": [
-                                                        "pb_com_sex_P_doggy_A_20"
+                                                        "pb_com_sex_P_doggy_A_20",
+                                                        "pb_com_sex_P_doggy_A_81",
+                                                        "pb_com_sex_P_doggy_A_82"
                                                     ]
                                                 }
                                             ],
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_19"
+                                                "pb_com_sex_P_doggy_A_19",
+                                                "pb_com_sex_P_doggy_A_75",
+                                                "pb_com_sex_P_doggy_A_76"
                                             ]
                                         },
                                         {
@@ -853,7 +937,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被后背位A 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_23"
+                                                "pb_com_sex_P_doggy_A_23",
+                                                "pb_com_sex_P_doggy_A_71",
+                                                "pb_com_sex_P_doggy_A_72"
                                             ]
                                         }
                                     ],
@@ -870,7 +956,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_12"
+                                        "pb_com_sex_P_doggy_A_12",
+                                        "pb_com_sex_P_doggy_A_45",
+                                        "pb_com_sex_P_doggy_A_46"
                                     ]
                                 },
                                 {
@@ -892,18 +980,24 @@
                                                     },
                                                     "_comment": "受方（被束缚） 判定失败",
                                                     "responses": [
-                                                        "pb_com_sex_P_doggy_A_26"
+                                                        "pb_com_sex_P_doggy_A_26",
+                                                        "pb_com_sex_P_doggy_A_79",
+                                                        "pb_com_sex_P_doggy_A_80"
                                                     ]
                                                 }
                                             ],
                                             "_comment": "受方（被束缚）",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_25"
+                                                "pb_com_sex_P_doggy_A_25",
+                                                "pb_com_sex_P_doggy_A_105",
+                                                "pb_com_sex_P_doggy_A_106"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_24"
+                                        "pb_com_sex_P_doggy_A_24",
+                                        "pb_com_sex_P_doggy_A_37",
+                                        "pb_com_sex_P_doggy_A_38"
                                     ]
                                 },
                                 {
@@ -935,7 +1029,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 被后背位A 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_P_doggy_A_29"
+                                                        "pb_com_sex_P_doggy_A_29",
+                                                        "pb_com_sex_P_doggy_A_49",
+                                                        "pb_com_sex_P_doggy_A_50"
                                                     ]
                                                 },
                                                 {
@@ -954,7 +1050,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 被后背位A 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_P_doggy_A_30"
+                                                        "pb_com_sex_P_doggy_A_30",
+                                                        "pb_com_sex_P_doggy_A_53",
+                                                        "pb_com_sex_P_doggy_A_54"
                                                     ]
                                                 }
                                             ],
@@ -968,13 +1066,17 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_28"
+                                                "pb_com_sex_P_doggy_A_28",
+                                                "pb_com_sex_P_doggy_A_69",
+                                                "pb_com_sex_P_doggy_A_70"
                                             ]
                                         }
                                     ],
                                     "_comment": "受方 刚睡醒",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_27"
+                                        "pb_com_sex_P_doggy_A_27",
+                                        "pb_com_sex_P_doggy_A_91",
+                                        "pb_com_sex_P_doggy_A_92"
                                     ]
                                 },
                                 {
@@ -1004,13 +1106,17 @@
                                                     ],
                                                     "_comment": "初体验 玩家专用 后背位A 有允许",
                                                     "responses": [
-                                                        "pb_com_sex_P_doggy_A_33"
+                                                        "pb_com_sex_P_doggy_A_33",
+                                                        "pb_com_sex_P_doggy_A_101",
+                                                        "pb_com_sex_P_doggy_A_102"
                                                     ]
                                                 }
                                             ],
                                             "_comment": "玩家专用（无允许兜底）",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_32"
+                                                "pb_com_sex_P_doggy_A_32",
+                                                "pb_com_sex_P_doggy_A_93",
+                                                "pb_com_sex_P_doggy_A_94"
                                             ]
                                         },
                                         {
@@ -1027,7 +1133,9 @@
                                             ],
                                             "_comment": "初体验 后背位A 有允许（还在适应）",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_34"
+                                                "pb_com_sex_P_doggy_A_34",
+                                                "pb_com_sex_P_doggy_A_77",
+                                                "pb_com_sex_P_doggy_A_78"
                                             ]
                                         },
                                         {
@@ -1045,7 +1153,9 @@
                                             ],
                                             "_comment": "初体验 后背位A 未允许 好意（还在适应）",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_35"
+                                                "pb_com_sex_P_doggy_A_35",
+                                                "pb_com_sex_P_doggy_A_89",
+                                                "pb_com_sex_P_doggy_A_90"
                                             ]
                                         }
                                     ],
@@ -1060,7 +1170,9 @@
                                     ],
                                     "_comment": "初体验 后背位A 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_31"
+                                        "pb_com_sex_P_doggy_A_31",
+                                        "pb_com_sex_P_doggy_A_87",
+                                        "pb_com_sex_P_doggy_A_88"
                                     ]
                                 },
                                 {
@@ -1079,7 +1191,9 @@
                                     ],
                                     "_comment": "2.1.4 ($self$) 被后背位A 结果负面 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_36"
+                                        "pb_com_sex_P_doggy_A_36",
+                                        "pb_com_sex_P_doggy_A_103",
+                                        "pb_com_sex_P_doggy_A_104"
                                     ]
                                 }
                             ],
@@ -1099,7 +1213,9 @@
                             ],
                             "_comment": "2.2.6 ($self$) 被后背位A 结果负面 未允许 口上文",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_11"
+                                "pb_com_sex_P_doggy_A_11",
+                                "pb_com_sex_P_doggy_A_39",
+                                "pb_com_sex_P_doggy_A_40"
                             ]
                         }
                     ],
@@ -1125,7 +1241,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Refuse_1"
+                                "pb_com_sex_P_doggy_A_Refuse_1",
+                                "pb_com_sex_P_doggy_A_Refuse_10",
+                                "pb_com_sex_P_doggy_A_Refuse_11"
                             ]
                         },
                         {
@@ -1178,13 +1296,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被后背位A 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_P_doggy_A_Refuse_4"
+                                                "pb_com_sex_P_doggy_A_Refuse_4",
+                                                "pb_com_sex_P_doggy_A_Refuse_8",
+                                                "pb_com_sex_P_doggy_A_Refuse_9"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被后背位A 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Refuse_3"
+                                        "pb_com_sex_P_doggy_A_Refuse_3",
+                                        "pb_com_sex_P_doggy_A_Refuse_12",
+                                        "pb_com_sex_P_doggy_A_Refuse_13"
                                     ]
                                 },
                                 {
@@ -1204,7 +1326,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被后背位A 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Refuse_5"
+                                        "pb_com_sex_P_doggy_A_Refuse_5",
+                                        "pb_com_sex_P_doggy_A_Refuse_20",
+                                        "pb_com_sex_P_doggy_A_Refuse_21"
                                     ]
                                 },
                                 {
@@ -1223,12 +1347,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被后背位A 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Refuse_6"
+                                        "pb_com_sex_P_doggy_A_Refuse_6",
+                                        "pb_com_sex_P_doggy_A_Refuse_18",
+                                        "pb_com_sex_P_doggy_A_Refuse_19"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Refuse_2"
+                                "pb_com_sex_P_doggy_A_Refuse_2",
+                                "pb_com_sex_P_doggy_A_Refuse_14",
+                                "pb_com_sex_P_doggy_A_Refuse_15"
                             ]
                         },
                         {
@@ -1239,7 +1367,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Refuse_7"
+                                "pb_com_sex_P_doggy_A_Refuse_7",
+                                "pb_com_sex_P_doggy_A_Refuse_16",
+                                "pb_com_sex_P_doggy_A_Refuse_17"
                             ]
                         }
                     ],
@@ -1258,7 +1388,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 com_sex_P_doggy_A 进行中",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Ongoing_1"
+                                "pb_com_sex_P_doggy_A_Ongoing_1",
+                                "pb_com_sex_P_doggy_A_Ongoing_6",
+                                "pb_com_sex_P_doggy_A_Ongoing_7"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1268,7 +1400,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "TODO Receiver 进行中",
                             "responses": [
-                                "pb_com_sex_P_doggy_A_Ongoing_2"
+                                "pb_com_sex_P_doggy_A_Ongoing_2",
+                                "pb_com_sex_P_doggy_A_Ongoing_4",
+                                "pb_com_sex_P_doggy_A_Ongoing_5"
                             ],
                             "variants": [
                                 {
@@ -1277,7 +1411,9 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_sex_P_doggy_A_Ongoing_3"
+                                        "pb_com_sex_P_doggy_A_Ongoing_3",
+                                        "pb_com_sex_P_doggy_A_Ongoing_8",
+                                        "pb_com_sex_P_doggy_A_Ongoing_9"
                                     ]
                                 }
                             ],
@@ -1294,74 +1430,210 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_P_doggy_A_Climax_1": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Climax_2": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Climax_3": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Climax_4": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Climax_5": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Climax_6": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_1": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_2": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_3": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_4": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_5": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_6": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_7": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_8": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_9": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_10": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_11": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_12": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_13": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_14": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_15": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Begin_16": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_1": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_2": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_3": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_4": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_5": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_6": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_7": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_8": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_9": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_10": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_11": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_12": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_13": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_14": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_15": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_16": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_17": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_18": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_19": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_20": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_21": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_22": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_23": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_24": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_25": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_26": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_27": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_28": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_29": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_30": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_31": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_32": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_33": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_34": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_35": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_36": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Refuse_1": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Refuse_2": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Refuse_3": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Refuse_4": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Refuse_5": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Refuse_6": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Refuse_7": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_P_doggy_A_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_P_doggy_A_Climax_1": "哪怕身体在停滞的时间里被动攀上了高潮，$self$的脸上依然空洞静默，连睫毛都没晃动一下。",
+                "pb_com_sex_P_doggy_A_Climax_2": "“嗯啊……”$self$在睡梦中发出一声绵软的叹息，随着高潮的余波舒展了身体，睡颜安稳而放松。",
+                "pb_com_sex_P_doggy_A_Climax_3": "昏迷中的$self$毫无意识地随着高潮轻轻抽搐了一下，嘴角漏出一声极轻的气音，随即又没了动静。",
+                "pb_com_sex_P_doggy_A_Climax_4": "“唔……要射了，里面别夹得这么紧……！”$self$双手抓紧$target$的腰，重重往深处顶了几下后喘息着释放出来。",
+                "pb_com_sex_P_doggy_A_Climax_5": "“唔、不要……怎么用后面也会去……！”$self$羞耻得整张脸通红，高潮的余韵散去后他咬牙喘着气，气恼地别开脸。",
+                "pb_com_sex_P_doggy_A_Climax_6": "“啊、哈啊……要去了，后面要被顶坏了……！※”$self$仰起脖子长长地呼出一口气，整个人酥软地趴在原地喘息。",
+                "pb_com_sex_P_doggy_A_Begin_1": "静止的时间把$self$锁在原地，他一动不动地趴在那里，表情空洞得像个木偶。",
+                "pb_com_sex_P_doggy_A_Begin_2": "停滞的时间里，$self$像尊空壳人偶般被定在原地，连第一次被破开后穴的疼意都没来得及传进脑海。",
+                "pb_com_sex_P_doggy_A_Begin_3": "“嗯……”$self$在睡梦里轻哼了一声，呼吸平稳地落在枕头上，身体懒洋洋地任人摆弄。",
+                "pb_com_sex_P_doggy_A_Begin_4": "“唔……”睡梦中的$self$眉头拧紧，无意识地往后缩了缩腰，却没能醒过来。",
+                "pb_com_sex_P_doggy_A_Begin_5": "失去意识的$self$沉沉地伏在原地，只有后穴顺着生理本能抽缩了一下，咽喉里却发不出半点声音。",
+                "pb_com_sex_P_doggy_A_Begin_6": "“呃……！你别碰我，给我出去！”$self$疼得声音直颤，眼泪控制不住地涌出来，拼命想挣开身后的钳制。",
+                "pb_com_sex_P_doggy_A_Begin_7": "“唔！等、等一下，放开我……”$self$挣了挣被绑住的手腕，根本躲不开身后的侵入。",
+                "pb_com_sex_P_doggy_A_Begin_8": "“滚开……好疼！快拔出去！”$self$声音发抖地嘶喊起来，眼里全是惊恐与痛楚，整个人都在发颤。",
+                "pb_com_sex_P_doggy_A_Begin_9": "“疼……！”$self$猛地倒抽一口气，下意识往前挪了半寸想躲开，“那里根本不是用来……！”",
+                "pb_com_sex_P_doggy_A_Begin_10": "“呜……好胀，慢点……”$self$脸颊发烫，眼角渗出一点泪花，还是强撑着没躲开，“如果是你的话，我可以忍住。”",
+                "pb_com_sex_P_doggy_A_Begin_11": "“唔……好痛，里面被撑得好满……”$self$泛红着脸咬紧下唇，眼角挂着泪花却老实趴着没乱动。",
+                "pb_com_sex_P_doggy_A_Begin_12": "“痛、痛死了……我明明没答应要用后面啊！”$self$脸红到耳根，眼泪在眼眶里打转，手却只是虚虚往后推了推。",
+                "pb_com_sex_P_doggy_A_Begin_13": "“嗯……”$self$闭上眼睛，顺从地塌下腰迎合着背后的进入，脸颊泛起一层温热的红晕。",
+                "pb_com_sex_P_doggy_A_Begin_14": "“喂，我还没说可以插后面呢……”$self$耳根发红，嘴上抱怨着，腰却没怎么用力躲。",
+                "pb_com_sex_P_doggy_A_Begin_15": "“别乱动，扶好前面，我要进去了。”$self$按住$target$的腰侧，缓缓顶进后穴。",
+                "pb_com_sex_P_doggy_A_Begin_16": "“唔……里面好紧，这是你第一次用后面吧？”$self$动作顿了顿，低头看着结合处有些惊讶。",
+                "pb_com_sex_P_doggy_A_1": "$self$神情木然地定在原地，任由身后的肉棒在后穴里进出，连衣角垂落的弧度都没变过。",
+                "pb_com_sex_P_doggy_A_2": "停滞的时间里，$self$依旧保持着毫无生气的表情，对身后第一次被抽插的后穴一无所知。",
+                "pb_com_sex_P_doggy_A_3": "“嗯呼……”$self$在睡梦里发出舒服的鼻音，随着背后的抽插轻轻往前晃动。",
+                "pb_com_sex_P_doggy_A_4": "“唔……”熟睡中的$self$在痛意中皱起眉头，呼吸变得粗重，却依然没从梦里挣脱。",
+                "pb_com_sex_P_doggy_A_5": "睡着了的$self$脸上满是难受的神色，随着身后的顶撞闷哼一声，手指无力地攥了攥。",
+                "pb_com_sex_P_doggy_A_6": "昏迷中的$self$毫无知觉地塌在那里，每次被顶得往前滑出半寸，又被腰上的手拉回来。",
+                "pb_com_sex_P_doggy_A_7": "“别乱动，这姿势本来就不太好找准角度。”$self$稳住$target$的腰，调整着胯部重新顶进去。",
+                "pb_com_sex_P_doggy_A_8": "“里面吸得真紧……$target$，这个角度舒服吗？”$self$沉着腰一下下往深处顶去，喘息渐热。",
+                "pb_com_sex_P_doggy_A_9": "“慢慢松开了呢，感觉怎么样？”$self$俯下身贴近$target$的后背，一边抽插一边低声问道。",
+                "pb_com_sex_P_doggy_A_10": "“这么紧可不太好动啊……”$self$皱起眉放慢了动作，试着等$target$的后穴再适应一点。",
+                "pb_com_sex_P_doggy_A_11": "$self$紧紧咬住嘴唇，回头狠狠瞪了身后一眼，眼里满是厌恶与委屈，却硬是一声不吭。",
+                "pb_com_sex_P_doggy_A_12": "“唔、怎么会……明明我都没同意用后面，居然这么有感觉……”$self$又惊又羞，脸颊烫得厉害。",
+                "pb_com_sex_P_doggy_A_13": "“唔嗯……别顶那么深……”被绑住手脚的$self$挣扎不开，反倒被后穴涌上来的快感弄得喘息连连。",
+                "pb_com_sex_P_doggy_A_14": "“呜……疼、好疼！混蛋快停下！”$self$哭得喘不上气，哪怕身体渐渐适应了尺寸，屈辱感还是让他泪流不止。",
+                "pb_com_sex_P_doggy_A_15": "“呜……好胀，怎么感觉越来越深了……”$self$本来还在忍疼，后穴却慢慢泛起一阵陌生的热意。",
+                "pb_com_sex_P_doggy_A_16": "“疼还是有点疼……但你顶到里面的时候，好像没那么难受了。”$self$红着脸回头看你，呼吸又热又乱。",
+                "pb_com_sex_P_doggy_A_17": "“唔……好像没刚才那么疼了……”$self$红着脸喘了口气，努力放松着紧绷的臀肉去适应身后的抽插。",
+                "pb_com_sex_P_doggy_A_18": "“疼死了……可你别突然停下又顶进来，怪难受的。”$self$红着脸别开视线，声音又小又别扭。",
+                "pb_com_sex_P_doggy_A_19": "“唔……醒来就在做这种事吗……”$self$晃了晃昏沉的脑袋，在逐渐清晰的感官里低喘了一声。",
+                "pb_com_sex_P_doggy_A_20": "“啊……！什么时候……别、别碰我……”$self$刚醒过来就撞上身后的抽插，吓得肩膀缩成一团，却不敢大力反抗。",
+                "pb_com_sex_P_doggy_A_21": "“唔……醒来就发现你在后面动啊……”$self$带着浓重的鼻音轻笑了一声，懒洋洋地回头望向你。",
+                "pb_com_sex_P_doggy_A_22": "“哈啊……你这人真是不挑时间，我才刚醒……”$self$迷糊地抱怨了一句，嘴角却忍不住弯起来，没真的推开你。",
+                "pb_com_sex_P_doggy_A_23": "“嗯哈……就是那里，再深一点也没关系♡”$self$舒坦地眯起眼睛，放松腰背迎接着每一记顶撞。",
+                "pb_com_sex_P_doggy_A_24": "“唔……不对，顶歪了……”$self$皱起眉往前挪了半寸，只觉得后穴又干又涩。",
+                "pb_com_sex_P_doggy_A_25": "“呃……放开我，这样一直硌着里面根本不舒服！”$self$扭动着肩膀想摆脱束缚，却只换来更沉的压迫感。",
+                "pb_com_sex_P_doggy_A_26": "“唔……不行，动弹不得还这么硬顶，好难受……”$self$挣了挣手腕上的束缚，后穴传来的只有阵阵胀痛。",
+                "pb_com_sex_P_doggy_A_27": "“唔……谁在后面……”$self$迷迷糊糊地睁开眼，后穴传来的顶撞让他瞬间清醒了大半。",
+                "pb_com_sex_P_doggy_A_28": "“唔……别、别再往里顶了，我刚醒……”$self$惊恐地伏低肩膀，不敢大声反抗，只能小声求饶。",
+                "pb_com_sex_P_doggy_A_29": "“唔……等我彻底醒过来行不行，现在这样昏昏沉沉的……”$self$打了个哈欠，懒洋洋地回头朝你笑了笑。",
+                "pb_com_sex_P_doggy_A_30": "“喂，趁我睡觉偷跑就算了，怎么醒了还不停……”$self$嘴角带着点无奈的笑意，声音哑哑地嘟囔了一句。",
+                "pb_com_sex_P_doggy_A_31": "“好疼……混蛋，快给我拔出去！”$self$眼泪顺着脸颊往下淌，疼得连骂人的声音都在发抖。",
+                "pb_com_sex_P_doggy_A_32": "“疼……你能不能别撞那么重，里面都快磨破了！”$self$紧抓着身下的布料，疼得直吸冷气。",
+                "pb_com_sex_P_doggy_A_33": "“唔……还是好撑，第一次用后面果然有点吃力……”$self$脸颊发烫，回头朝你挤出一个柔和的笑。",
+                "pb_com_sex_P_doggy_A_34": "“唔……好疼，可我明明已经答应了……”$self$红着脸咬紧嘴唇，尽量控制自己不要往前躲。",
+                "pb_com_sex_P_doggy_A_35": "“疼……我又没说可以用后面，你动作能不能轻点啊……”$self$又羞又痛，耳根烧得厉害。",
+                "pb_com_sex_P_doggy_A_36": "“唔……好痛，你今天怎么这么毛躁……”$self$皱起眉偏过头，语气里带着几分失望和不满。",
+                "pb_com_sex_P_doggy_A_Refuse_1": "“这种事让我去做？抱歉，我可没兴趣听你这么摆布。”$self$冷淡地看了你一眼，直接回绝了指令。",
+                "pb_com_sex_P_doggy_A_Refuse_2": "“滚开，别拿这种恶心的要求来恶心我。”$self$冷着脸站直身子，眼神里满是反感。",
+                "pb_com_sex_P_doggy_A_Refuse_3": "“你趁我刚睡醒想干嘛啊？”$self$皱起眉警觉地翻身坐起，一脸嫌弃地护住身后。",
+                "pb_com_sex_P_doggy_A_Refuse_4": "“唔……抱歉，我才刚醒过来，脑袋还是晕的，后面实在受不了。”$self$揉了揉眼睛，带着歉意往后退了半步。",
+                "pb_com_sex_P_doggy_A_Refuse_5": "“抱歉啊，今天状态不太对，用后面总觉得会很累。”$self$苦笑了一下，有些不好意思地摇摇头。",
+                "pb_com_sex_P_doggy_A_Refuse_6": "“等一下，突然说要用后面也太难为情了吧……”$self$红着脸摆了摆手，有些困扰地笑了笑。",
+                "pb_com_sex_P_doggy_A_Refuse_7": "“切，不愿意就算了，我也懒得勉强。”$self$耸了耸肩，有些扫兴地收回了手。",
+                "pb_com_sex_P_doggy_A_Ongoing_1": "$self$一边顶弄着身前的人，一边偏过头瞥向旁观的$target$：“怎么，站在旁边看得还满意吗？”",
+                "pb_com_sex_P_doggy_A_Ongoing_2": "$self$在晃动中余光瞥见一旁站着的$target$，顿时把脸埋进臂弯里，连耳根都烧红了。",
+                "pb_com_sex_P_doggy_A_Ongoing_3": "“唔、别一直站在旁边看着啊……”$self$偏过头撞见你的视线，脸颊一红，有些羞耻地别开了眼。",
+                "pb_com_sex_P_doggy_A_Begin_17": "被强行撕开的剧痛让$self$瞬间白了脸，眼泪顺着鼻梁往下掉，嘴里挤出破碎的喘息：“不要……停下来……”",
+                "pb_com_sex_P_doggy_A_Begin_18": "$self$抓着身下的东西拼命往前爬，却被卡住腰动弹不得，只能带着哭腔绝望地喘气。",
+                "pb_com_sex_P_doggy_A_37": "$self$没好气地回头瞥了一眼：“你就不能挑个舒服点的角度吗？这样弄得我怪疼的。”",
+                "pb_com_sex_P_doggy_A_38": "“哈啊……”没有半点快感的抽插让$self$兴致索然，只是闷声趴着应付。",
+                "pb_com_sex_P_doggy_A_39": "“滚开……别再碰我了！”$self$气得声音发颤，泪水在眼眶里打转，厌恶地扭动腰身想甩开对方。",
+                "pb_com_sex_P_doggy_A_40": "$self$鼓着腮帮子把脸埋进手臂里，气闷又难受地别开视线，彻底不想理会身后的动作。",
+                "pb_com_sex_P_doggy_A_Refuse_8": "$self$迷糊地眨了眨眼，声音还有些哑：“就算我之前答应过，刚睡醒就来这个也太勉强了吧。”",
+                "pb_com_sex_P_doggy_A_Refuse_9": "“呃……等我彻底清醒再说行吗？”$self$有些困扰地拉好衣服，躲开了身后的靠近。",
+                "pb_com_sex_P_doggy_A_41": "$self$忍着隐隐的刺痛小声道：“再给我一点时间适应……你保持这个节奏就好。”",
+                "pb_com_sex_P_doggy_A_42": "“呃啊……好胀……”$self$偏过脸去擦了把汗，后穴慢慢软化下来，开始吞吐着背后的动作。",
+                "pb_com_sex_P_doggy_A_Climax_7": "熟睡中的$self$微张着嘴轻喘了几下，后穴一阵阵抽紧，人却依旧沉在梦乡里没有醒来。",
+                "pb_com_sex_P_doggy_A_Climax_8": "$self$脸颊透着温热的红晕，在睡梦里舒服地蹭了蹭枕头，喉咙里漏出满足的低吟。",
+                "pb_com_sex_P_doggy_A_Refuse_10": "$self$皱起眉头摇了摇头：“别开玩笑了，我不会按你说的去碰那个人的。”",
+                "pb_com_sex_P_doggy_A_Refuse_11": "“要上你自己去上，别指使我干这种事。”$self$语气不耐地摆手拒绝，站着没动。",
+                "pb_com_sex_P_doggy_A_43": "$self$抽送得有些费力，低头看着$target$的脊背喘了口气：“第一次果然还是太生涩了，别绷着腰。”",
+                "pb_com_sex_P_doggy_A_44": "“唔……”肉棒被紧紧箍住的阻塞感让$self$有些吃力，只能小幅度地一点点往里磨。",
+                "pb_com_sex_P_doggy_A_45": "$self$捂住嘴想压下嘴角漏出的呻吟，眼尾却泛着藏不住的愉悦与潮红：“别、别太得意了啊……”",
+                "pb_com_sex_P_doggy_A_46": "“哈啊……奇怪，今天后面怎么这么敏感……”$self$惊讶地吸了口气，腰肢不自觉地随着抽插轻晃。",
+                "pb_com_sex_P_doggy_A_47": "$self$手指抠着床面，在酸痛和陌生的快意之间有些无所适从：“唔……后面怎么会有这种感觉……”",
+                "pb_com_sex_P_doggy_A_48": "“别看我后面……真丢人。”$self$耳尖通红地缩了缩脖子，身体却比刚才配合了不少。",
+                "pb_com_sex_P_doggy_A_49": "$self$眯着眼睛撑在原地，声音里还带着刚醒的鼻音：“你下手倒是快，我人还没清醒呢。”",
+                "pb_com_sex_P_doggy_A_50": "“嗯……有点胀，慢点……”$self$泛着红晕把脸埋回枕面，任由你在身后继续动作。",
+                "pb_com_sex_P_doggy_A_Climax_9": "“唔嗯……好深，去了……！”$self$双手抓紧身下的布料，在快感的浪潮平息后红着脸回头喘气。",
+                "pb_com_sex_P_doggy_A_Climax_10": "$self$发出几声短促而沙哑的呻吟，高潮过后他伏在原地缓了几秒，才带着潮红转过头来。",
+                "pb_com_sex_P_doggy_A_Begin_19": "$self$手掌抵着地面微微发抖，声音带着哭腔：“等等、先停一下让我缓口气……第一次实在是太紧了。”",
+                "pb_com_sex_P_doggy_A_Begin_20": "“呃啊……”痛楚让$self$肩膀直抖，他还是听话地松开腰背，小声嘀咕，“别太用力，会坏掉的。”",
+                "pb_com_sex_P_doggy_A_Begin_21": "四周没有半点声响，$self$连呼吸都停在半途，任由身后的动作落下也毫无反应。",
+                "pb_com_sex_P_doggy_A_Begin_22": "$self$眼神呆滞地望着前方，被定住的躯体安安静静地承受着来自背后的进入。",
+                "pb_com_sex_P_doggy_A_Begin_23": "$self$手指抓紧身前的支撑物，痛得吸了口气，却小声朝身后说：“第一次……你轻一点，别一下子全进来。”",
+                "pb_com_sex_P_doggy_A_Begin_24": "“嗯呃……”被撑开的痛感让$self$眼眶红了一圈，他偏过头看你一眼，声音发颤却没拒绝，“继续吧，我没事的。”",
+                "pb_com_sex_P_doggy_A_51": "$self$半睁着惺忪的睡眼，声音又哑又软：“趁我刚醒就这么欺负人……好吧，你继续。”",
+                "pb_com_sex_P_doggy_A_52": "“嗯……好舒服……”睡意还没散干净，$self$红着脸往后蹭了蹭，迷迷糊糊地迎合起你的节奏。",
+                "pb_com_sex_P_doggy_A_Begin_25": "$self$手肘撑不住地往下一沉，脸埋进臂弯里闷声喘着：“慢、慢一点，我还没准备好……”",
+                "pb_com_sex_P_doggy_A_Begin_26": "“唔呃……”初次被破开的异物感让$self$整条脊背都紧绷起来，他咬住牙关才没叫出声。",
+                "pb_com_sex_P_doggy_A_53": "$self$睡眼惺忪地偏过头看你，脸颊微红：“好歹让我缓口气的工夫吧。”",
+                "pb_com_sex_P_doggy_A_54": "“唔嗯……”被刚醒的倦意裹着，$self$没力气推开你，只软绵绵地应着身后的推挤。",
+                "pb_com_sex_P_doggy_A_Refuse_12": "$self$睡意全无，气恼地瞪了你一眼：“大清早的能不能别发神经，离我远点。”",
+                "pb_com_sex_P_doggy_A_Refuse_13": "“别碰我！”$self$惊疑不定地往床角缩了缩，刚醒的脑袋混着怒气让他语气很冲。",
+                "pb_com_sex_P_doggy_A_Begin_27": "$self$扶稳$target$的腰，呼吸稍微沉了些：“居然这么窄……你先放松，我慢慢来。”",
+                "pb_com_sex_P_doggy_A_Begin_28": "“好紧致……”$self$挑了下眉，按着$target$的胯部试探着往里又送了半寸。",
+                "pb_com_sex_P_doggy_A_55": "$self$咬着嘴唇克制不住地发抖，束缚让他在每次撞击下只能被动塌下腰去承受。",
+                "pb_com_sex_P_doggy_A_56": "“呃、啊……不行，动不了还被你这样弄……”$self$脸颊泛红，呼吸越来越乱，后穴渐渐开始迎合起来。",
+                "pb_com_sex_P_doggy_A_Begin_29": "$self$的脑袋歪向一侧，昏迷中的躯体软绵绵地随着身后的推挤往前晃了晃。",
+                "pb_com_sex_P_doggy_A_Begin_30": "哪怕背后正被强行顶开，$self$也毫无知觉，唯有紧贴着地面的指尖无意识地弹动了一下。",
+                "pb_com_sex_P_doggy_A_57": "$self$大掌按在$target$的臀肉上揉捏了几下，随着律动低笑道：“后面吃得这么顺，看来不用我收着力气了。”",
+                "pb_com_sex_P_doggy_A_58": "“哈啊……就是这样别夹太紧……”$self$享受地眯起眼，顺畅地在后穴里来回抽送。",
+                "pb_com_sex_P_doggy_A_59": "$self$揉了揉眼睛，带着刚睡醒的慵懒喘息道：“连问都没问就插进来了……真拿你没办法。”",
+                "pb_com_sex_P_doggy_A_60": "“唔嗯……”泛着潮红的脸贴在枕边，$self$软绵绵地应着你的动作，嗓音还带着点哑。",
+                "pb_com_sex_P_doggy_A_61": "$self$低头喘了口气，抽插的节奏显得有些生硬：“你腰太僵了，放松一点。”",
+                "pb_com_sex_P_doggy_A_62": "“唔……”没能完全顶进最深处让$self$有些不耐，手掌用力按了按$target$的胯骨。",
+                "pb_com_sex_P_doggy_A_63": "“嗯……疼……”$self$闭着眼睛嘟囔了半句，身体本能地想往前躲，又沉沉跌回原地。",
+                "pb_com_sex_P_doggy_A_64": "梦境被身后的痛感搅乱，$self$不安地扭了扭脖子，呼吸急促而凌乱。",
+                "pb_com_sex_P_doggy_A_65": "$self$脸颊贴在臂弯里睡得安稳，后穴却诚实地收紧含住了顶进来的肉棒。",
+                "pb_com_sex_P_doggy_A_66": "呼吸均匀而温热，$self$嘴角带着点松弛的弧度，在睡梦中顺从地吃下每一次撞击。",
+                "pb_com_sex_P_doggy_A_Begin_31": "$self$羞耻得把半张脸埋在手臂里，声音又闷又颤：“第一次就用这种地方……你稍微顾及一下我的感受好不好。”",
+                "pb_com_sex_P_doggy_A_Begin_32": "“唔……不行，太胀了……”$self$难堪地夹紧双腿，可后穴还是被硬生生挤开，痛得他眼角直掉泪。",
+                "pb_com_sex_P_doggy_A_Begin_33": "$self$眼神空洞地直视前方，静止的身体对身后的入侵毫无知觉，甚至连睫毛都没有颤动半分。",
+                "pb_com_sex_P_doggy_A_Begin_34": "时间凝固在这一瞬，$self$保持着趴伏的姿势一动不动，只剩下被撑开的紧涩感停在原地。",
+                "pb_com_sex_P_doggy_A_Ongoing_4": "“别、别看这边……”$self$含糊地喘息着朝旁观的$target$喊了一声，可身后的抽插根本停不下来。",
+                "pb_com_sex_P_doggy_A_Ongoing_5": "$self$羞耻得缩起肩膀，只能尽量别过头去避开$target$的目光，闷声承受着身后的动作。",
+                "pb_com_sex_P_doggy_A_Refuse_14": "$self$毫不客气地拍开伸过来的手，语气生硬：“少做梦了，我不可能让你碰那里的。”",
+                "pb_com_sex_P_doggy_A_Refuse_15": "“离我远点。”$self$沉下脸盯着你，浑身上下都写着抗拒与厌恶。",
+                "pb_com_sex_P_doggy_A_67": "初次被抽送的刺痛让$self$在睡梦里发出一声短促的痛哼，腰背无意识地绷紧。",
+                "pb_com_sex_P_doggy_A_68": "$self$双眸紧闭，额头渗出一点薄汗，嘴唇动了动却只吐出含糊的呓语。",
+                "pb_com_sex_P_doggy_A_Begin_35": "被缚住的$self$只能趴着硬生生吃下这一记，后背绷成一道弧线，咬牙忍住嗓子眼里的闷哼。",
+                "pb_com_sex_P_doggy_A_Begin_36": "“别从后面……混蛋！”$self$扭动着肩膀想回头，却被腰上的力道牢牢按住动弹不得。",
+                "pb_com_sex_P_doggy_A_Refuse_16": "$self$皱起眉停下动作：“既然你这么抗拒，那就算了吧。”",
+                "pb_com_sex_P_doggy_A_Refuse_17": "“行吧，你说了算。”$self$叹了口气，顺手整理了一下衣摆，没再继续贴上去。",
+                "pb_com_sex_P_doggy_A_69": "$self$刚脱离睡梦就感受到身后的抽插，吓得呼吸发紧，顺从地缩着身子不敢乱动。",
+                "pb_com_sex_P_doggy_A_70": "“疼……”刚醒的脑子一片混乱，$self$咬着嘴唇发抖，生怕动作大一点会惹怒你。",
+                "pb_com_sex_P_doggy_A_71": "$self$回头露出一个带着满足的笑，声音微喘：“从后面进来果然很棒……继续吧。”",
+                "pb_com_sex_P_doggy_A_72": "“唔嗯……好喜欢被你这样顶着……”$self$主动抬高腰臀，让后穴更顺畅地吞吐着那根肉棒。",
+                "pb_com_sex_P_doggy_A_Ongoing_6": "“别光看着啊，随时欢迎你也过来凑个热闹。”$self$冲$target$挑了挑眉，胯下的动作却半点没停。",
+                "pb_com_sex_P_doggy_A_Ongoing_7": "$self$似乎察觉到了$target$的视线，反而故意加重了腰上的力道，冲着旁观的方向哼笑一声。",
+                "pb_com_sex_P_doggy_A_Refuse_18": "$self$叹了口气，往旁边挪开半步：“就算关系不错，这种事我也还没做好心理准备啊。”",
+                "pb_com_sex_P_doggy_A_Refuse_19": "“别闹了，换个正常点的方式吧。”$self$耳尖微红地避开视线，委婉地挡住了你的手。",
+                "pb_com_sex_P_doggy_A_73": "$self$顺着渐渐软化的后穴加快了节奏，语气带着几分满足：“看来你比想象中更能适应嘛。”",
+                "pb_com_sex_P_doggy_A_74": "“唔……第一次就这么会咬人……”$self$喉间溢出一声低喘，双手捏紧了$target$的腰侧。",
+                "pb_com_sex_P_doggy_A_Begin_37": "$self$别开脸不看身后，被撑开的感觉让他呼吸有些乱：“真是的，每次都这么急着进来。”",
+                "pb_com_sex_P_doggy_A_Begin_38": "“唔……算了，既然都已经进来了……”$self$脸颊微红，小声嘟囔了一句，还是配合地放松了后穴。",
+                "pb_com_sex_P_doggy_A_Ongoing_8": "被顶弄得喘息不止的$self$朝你的方向伸出手，声音发颤：“你、你就这么看着不管吗……”",
+                "pb_com_sex_P_doggy_A_Ongoing_9": "“哈啊……别看了……”$self$忍着身后的抽插，咬住嘴唇不想在你面前发出太丢人的声音。",
+                "pb_com_sex_P_doggy_A_Climax_11": "$self$低吼一声抵在$target$背后，随着一阵强烈的快感把精液全数灌进了后穴深处。",
+                "pb_com_sex_P_doggy_A_Climax_12": "“哈啊……！”射精后的余韵让$self$俯身缓了两秒，这才呼出一口浊气微微退开半寸。",
+                "pb_com_sex_P_doggy_A_75": "$self$半眯着眼睛还没完全回神，身体却已经先一步跟着背后的力道晃动起来。",
+                "pb_com_sex_P_doggy_A_76": "“哈啊……等一下，让我先清醒一点……”$self$嗓音沙哑地哼了一声，腰窝却诚实地软了下来。",
+                "pb_com_sex_P_doggy_A_Begin_39": "$self$俯身贴近$target$的背，低声嘱咐了一句：“稍微放松点，别夹得那么紧。”",
+                "pb_com_sex_P_doggy_A_Begin_40": "“唔……抓稳了。”$self$稳住重心，借着后背位的姿势把肉棒送了进去。",
+                "pb_com_sex_P_doggy_A_77": "$self$额头上渗出细汗，小声喘着气：“再慢一点……里面还是太紧了，撑得难受。”",
+                "pb_com_sex_P_doggy_A_78": "“呃……呼……”$self$强忍着第一次的胀痛，靠着深呼吸一点点放软腰背。",
+                "pb_com_sex_P_doggy_A_79": "被绑住趴在原地的$self$喘着粗气，声音里带着几分烦躁：“你根本没找对地方吧……别乱撞了！”",
+                "pb_com_sex_P_doggy_A_80": "$self$咬着牙闷哼一声，被束缚的焦躁混着背后的钝痛让他整个人都绷得很紧。",
+                "pb_com_sex_P_doggy_A_Begin_41": "$self$浑身发抖，趴在那里喘着粗气，语气里带着明显的恐惧和厌恶：“别用那里……住手！”",
+                "pb_com_sex_P_doggy_A_Begin_42": "“唔呃……”被硬顶进去的痛感让$self$咬紧了嘴唇，恨不得马上推开背后的人却无能为力。",
+                "pb_com_sex_P_doggy_A_81": "$self$声音发抖地咽了口唾沫，僵着脖子回头看了你一眼又慌忙转回去：“我才刚醒……你轻点行不行……”",
+                "pb_com_sex_P_doggy_A_82": "“唔……”清醒过来的恐惧让$self$发不出大声，只能顺从地伏低身子，任由你摆布。",
+                "pb_com_sex_P_doggy_A_Begin_43": "熟睡中的$self$神情放松，只在后穴被顶开时嘴唇微张，吐出一口温热的喘息。",
+                "pb_com_sex_P_doggy_A_Begin_44": "$self$睡得很沉，肩膀随着身后的力道微微往前一倾，又很快顺从地塌回原地。",
+                "pb_com_sex_P_doggy_A_83": "$self$空洞的视线落在前方某处，被撑开的紧窄穴口哪怕泛红也不见他露出半点痛色。",
+                "pb_com_sex_P_doggy_A_84": "时间静止的躯壳如人偶般承受着背后的撞击，没有喘息，也没有半点挣扎。",
+                "pb_com_sex_P_doggy_A_Climax_13": "“呃啊……混蛋……”身体不受控制地迎来高潮，$self$在余韵中浑身发软，却还是不甘心地瞪了身后一眼。",
+                "pb_com_sex_P_doggy_A_Climax_14": "$self$难堪地用胳膊挡住脸，闷声忍过那阵剧烈的快感后，喘息着把腰往回缩了缩。",
+                "pb_com_sex_P_doggy_A_85": "四下安静无声，$self$像具没有灵魂的木偶，趴在那里无声承受着每一次顶入。",
+                "pb_com_sex_P_doggy_A_86": "被定住的时间里，$self$目光空茫地望着虚空，对身后的动作没有任何反应。",
+                "pb_com_sex_P_doggy_A_Begin_45": "$self$偏过头朝身后看了一眼，嘴角带着点纵容的笑意：“进来吧，别急着动太快。”",
+                "pb_com_sex_P_doggy_A_Begin_46": "“唔嗯，好深……”$self$舒服地呼出一口长气，主动把臀部往后挪了挪，让那根东西贴得更紧。",
+                "pb_com_sex_P_doggy_A_87": "撕裂般的痛感让$self$抽泣起来，只能无力地用手掌拍打地面：“不要了……求你停下……”",
+                "pb_com_sex_P_doggy_A_88": "“呜呃……！”$self$哭喊着往前挣扎，后穴被强行撑开的剧痛几乎让他喘不过气。",
+                "pb_com_sex_P_doggy_A_Climax_15": "哪怕后穴在剧烈痉挛中绞紧，$self$依然沉沉昏睡着，对外界和身体的反应全无知觉。",
+                "pb_com_sex_P_doggy_A_Climax_16": "$self$瘫软的肩膀绷紧了一瞬又垂落下去，失去意识的面容上没有半点波澜。",
+                "pb_com_sex_P_doggy_A_89": "$self$别过脸去不让人看自己的表情，手指却紧张地攥皱了身下的被单：“唔……好怪的感觉……”",
+                "pb_com_sex_P_doggy_A_90": "“别、别一直盯着看，很丢人的……”$self$忍着胀痛小声嘀咕，身体还是僵硬地承受着。",
+                "pb_com_sex_P_doggy_A_91": "$self$嗓子还有些干哑，撑着身子缓了好几秒才反应过来自己在被做什么。",
+                "pb_com_sex_P_doggy_A_92": "“等、等等，我才刚醒啊……”$self$声音发懵地喘了口气，身子跟着背后的力道晃了晃。",
+                "pb_com_sex_P_doggy_A_93": "$self$把脸埋在臂弯里闷声喘息，第一次被这样对待的异物感让他浑身发酸。",
+                "pb_com_sex_P_doggy_A_94": "“唔……不行，太胀了，慢一点啊……”$self$咬紧牙关，后穴因为疼痛本能地收紧。",
+                "pb_com_sex_P_doggy_A_Climax_17": "时间静止的躯壳在痉挛中绞紧了后穴，$self$却像尊人偶般毫无察觉，沉默地定在原地。",
+                "pb_com_sex_P_doggy_A_Climax_18": "没有半声喘息溢出，$self$呆滞地望着前方，只有体内的本能反应在静止中悄然收紧。",
+                "pb_com_sex_P_doggy_A_Begin_47": "陌生的胀痛在睡意里钻进来，$self$从鼻腔里漏出一声含糊的闷哼，手指抓皱了身下的床单。",
+                "pb_com_sex_P_doggy_A_Begin_48": "$self$仍沉在睡梦里，只是紧闭的眼皮底下不安地动了动，嘴里发出低低的痛哼。",
+                "pb_com_sex_P_doggy_A_95": "$self$一边掉眼泪一边含糊地骂着，却在剧烈的顶撞里被逼出一声变了调的呜咽。",
+                "pb_com_sex_P_doggy_A_96": "“滚出去……唔啊！”疼痛中混进的诡异麻痒让$self$更加慌乱，哭腔里满是抗拒。",
+                "pb_com_sex_P_doggy_A_97": "$self$垂着头毫无反应，只有被撑开的后穴在抽插下本能地缩紧又松开。",
+                "pb_com_sex_P_doggy_A_98": "咽喉里偶有一两声极轻的气音随着撞击溢出来，但$self$的意识依然沉在黑暗里。",
+                "pb_com_sex_P_doggy_A_99": "$self$把额头抵在手臂上喘着气，声音发虚：“别、别老往一个地方撞啊……”",
+                "pb_com_sex_P_doggy_A_100": "“呃唔……”明明没答应过这种事，身体却在痛感退去后逐渐软了下来，连呼吸都跟着对方的节奏乱掉。",
+                "pb_com_sex_P_doggy_A_101": "$self$忍着胀痛轻轻呼了口气，小声说：“没关系，你不用停，我再习惯一会儿就好。”",
+                "pb_com_sex_P_doggy_A_102": "“呃啊……轻点顶嘛……”$self$眼角泛红地埋下头，嘴里却还是纵容地顺着你的节奏。",
+                "pb_com_sex_P_doggy_A_103": "$self$兴致全无地趴在那里，忍着生涩的摩擦感叹了口气：“角度不对，换个方式或者慢点吧。”",
+                "pb_com_sex_P_doggy_A_104": "“呃……算了，你到底行不行啊？”$self$忍着疼痛抱怨了一句，眼神有些无奈地往后瞥了瞥。",
+                "pb_com_sex_P_doggy_A_105": "$self$偏过头喘了口气，眼里写满不耐和疲惫：“手被绑着怎么可能放松得下来啊……”",
+                "pb_com_sex_P_doggy_A_106": "“停一下……唔……”后穴被生涩地顶撞着，无法动弹的$self$只能皱起眉硬忍。",
+                "pb_com_sex_P_doggy_A_Refuse_20": "$self$轻叹了口气，转过身看着你：“这次就算了吧，我实在提不起劲来。”",
+                "pb_com_sex_P_doggy_A_Refuse_21": "“唔……换个别的姿势行不行？现在实在不想被从后面弄。”$self$疲惫地揉了揉后颈，语气还算温和。",
+                "pb_com_sex_P_doggy_A_107": "$self$攥紧身下的布料，在疼痛与陌生的酸胀里轻喘：“你慢点蹭……唔，那里好奇怪……”",
+                "pb_com_sex_P_doggy_A_108": "“嗯……如果是你的话，再深一点我也能撑住。”$self$眼角泛红却带着笑，主动把腰往下沉了沉。"
             },
             "en-us": {}
         }

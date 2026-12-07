@@ -35,7 +35,7 @@
                         "refkeys": [ "kanade" ],
                         "baseScope": "CurrentTarget",
                         "chara_conditions": [
-                            { "parameters": [ "isActorBaseID", "ErAV_Kanade" ] },
+                            { "parameters": [ "isActorBaseID", "ErAV_Companion" ] },
                             { "parameters": [ "isActiveFaction", "ErAV_miyama_Household" ] },
                             {
                                 "relationshipTargetKey": "self",

@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_legs_P_Climax_1"
+                                "pb_com_sex_legs_P_Climax_1",
+                                "pb_com_sex_legs_P_Climax_17",
+                                "pb_com_sex_legs_P_Climax_18"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_legs_P_Climax_2"
+                                "pb_com_sex_legs_P_Climax_2",
+                                "pb_com_sex_legs_P_Climax_13",
+                                "pb_com_sex_legs_P_Climax_14"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_legs_P_Climax_3"
+                                "pb_com_sex_legs_P_Climax_3",
+                                "pb_com_sex_legs_P_Climax_11",
+                                "pb_com_sex_legs_P_Climax_12"
                             ]
                         },
                         {
                             "requireSelfReceiver": true,
                             "_comment": "受方 被足交 高潮",
                             "responses": [
-                                "pb_com_sex_legs_P_Climax_4"
+                                "pb_com_sex_legs_P_Climax_4",
+                                "pb_com_sex_legs_P_Climax_9",
+                                "pb_com_sex_legs_P_Climax_10"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -86,7 +94,9 @@
                                     ],
                                     "_comment": "2.4.1 攻方 足交 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_legs_P_Climax_6"
+                                        "pb_com_sex_legs_P_Climax_6",
+                                        "pb_com_sex_legs_P_Climax_15",
+                                        "pb_com_sex_legs_P_Climax_16"
                                     ]
                                 }
                             ],
@@ -98,7 +108,9 @@
                             ],
                             "_comment": "2.4.2 攻方 足交 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_legs_P_Climax_5"
+                                "pb_com_sex_legs_P_Climax_5",
+                                "pb_com_sex_legs_P_Climax_7",
+                                "pb_com_sex_legs_P_Climax_8"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -134,7 +146,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_sex_legs_P_Begin_1"
+                                "pb_com_sex_legs_P_Begin_1",
+                                "pb_com_sex_legs_P_Begin_21",
+                                "pb_com_sex_legs_P_Begin_22"
                             ]
                         },
                         {
@@ -153,7 +167,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_sex_legs_P_Begin_2"
+                                "pb_com_sex_legs_P_Begin_2",
+                                "pb_com_sex_legs_P_Begin_17",
+                                "pb_com_sex_legs_P_Begin_18"
                             ]
                         },
                         {
@@ -173,7 +189,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_legs_P_Begin_3"
+                                        "pb_com_sex_legs_P_Begin_3",
+                                        "pb_com_sex_legs_P_Begin_13",
+                                        "pb_com_sex_legs_P_Begin_14"
                                     ]
                                 }
                             ]
@@ -188,12 +206,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_legs_P_Begin_5"
+                                        "pb_com_sex_legs_P_Begin_5",
+                                        "pb_com_sex_legs_P_Begin_11",
+                                        "pb_com_sex_legs_P_Begin_12"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_legs_P_Begin_4"
+                                "pb_com_sex_legs_P_Begin_4",
+                                "pb_com_sex_legs_P_Begin_19",
+                                "pb_com_sex_legs_P_Begin_20"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -208,7 +230,9 @@
                             },
                             "_comment": "2.2.2 开始足交 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_sex_legs_P_Begin_6"
+                                "pb_com_sex_legs_P_Begin_6",
+                                "pb_com_sex_legs_P_Begin_15",
+                                "pb_com_sex_legs_P_Begin_16"
                             ],
                             "variants": [
                                 {
@@ -225,7 +249,9 @@
                                     ],
                                     "_comment": "2.1.1 开始足交 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_legs_P_Begin_7"
+                                        "pb_com_sex_legs_P_Begin_7",
+                                        "pb_com_sex_legs_P_Begin_9",
+                                        "pb_com_sex_legs_P_Begin_10"
                                     ]
                                 },
                                 {
@@ -240,7 +266,9 @@
                                     ],
                                     "_comment": "2.2.1 开始足交 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_legs_P_Begin_8"
+                                        "pb_com_sex_legs_P_Begin_8",
+                                        "pb_com_sex_legs_P_Begin_23",
+                                        "pb_com_sex_legs_P_Begin_24"
                                     ]
                                 }
                             ],
@@ -284,7 +312,9 @@
                             ],
                             "_comment": "2.3.1 时停中 足交 口上文",
                             "responses": [
-                                "pb_com_sex_legs_P_1"
+                                "pb_com_sex_legs_P_1",
+                                "pb_com_sex_legs_P_25",
+                                "pb_com_sex_legs_P_26"
                             ]
                         },
                         {
@@ -303,7 +333,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 足交 口上文",
                             "responses": [
-                                "pb_com_sex_legs_P_2"
+                                "pb_com_sex_legs_P_2",
+                                "pb_com_sex_legs_P_43",
+                                "pb_com_sex_legs_P_44"
                             ]
                         },
                         {
@@ -323,7 +355,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_legs_P_3"
+                                        "pb_com_sex_legs_P_3",
+                                        "pb_com_sex_legs_P_31",
+                                        "pb_com_sex_legs_P_32"
                                     ]
                                 }
                             ]
@@ -343,12 +377,16 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_legs_P_6"
+                                                "pb_com_sex_legs_P_6",
+                                                "pb_com_sex_legs_P_41",
+                                                "pb_com_sex_legs_P_42"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_legs_P_5"
+                                        "pb_com_sex_legs_P_5",
+                                        "pb_com_sex_legs_P_33",
+                                        "pb_com_sex_legs_P_34"
                                     ]
                                 },
                                 {
@@ -363,12 +401,16 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_legs_P_8"
+                                                "pb_com_sex_legs_P_8",
+                                                "pb_com_sex_legs_P_49",
+                                                "pb_com_sex_legs_P_50"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_legs_P_7"
+                                        "pb_com_sex_legs_P_7",
+                                        "pb_com_sex_legs_P_27",
+                                        "pb_com_sex_legs_P_28"
                                     ]
                                 },
                                 {
@@ -378,12 +420,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_legs_P_9"
+                                        "pb_com_sex_legs_P_9",
+                                        "pb_com_sex_legs_P_29",
+                                        "pb_com_sex_legs_P_30"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_legs_P_4"
+                                "pb_com_sex_legs_P_4",
+                                "pb_com_sex_legs_P_37",
+                                "pb_com_sex_legs_P_38"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -398,7 +444,9 @@
                             },
                             "_comment": "施方 com_sex_legs_P 结果",
                             "responses": [
-                                "pb_com_sex_legs_P_10"
+                                "pb_com_sex_legs_P_10",
+                                "pb_com_sex_legs_P_45",
+                                "pb_com_sex_legs_P_46"
                             ],
                             "variants": [
                                 {
@@ -438,7 +486,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 足交 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_legs_P_13"
+                                                        "pb_com_sex_legs_P_13",
+                                                        "pb_com_sex_legs_P_21",
+                                                        "pb_com_sex_legs_P_22"
                                                     ]
                                                 },
                                                 {
@@ -456,7 +506,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 足交 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_legs_P_14"
+                                                        "pb_com_sex_legs_P_14",
+                                                        "pb_com_sex_legs_P_55",
+                                                        "pb_com_sex_legs_P_56"
                                                     ]
                                                 }
                                             ],
@@ -469,7 +521,9 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_legs_P_12"
+                                                "pb_com_sex_legs_P_12",
+                                                "pb_com_sex_legs_P_39",
+                                                "pb_com_sex_legs_P_40"
                                             ]
                                         },
                                         {
@@ -486,7 +540,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 足交 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_legs_P_15"
+                                                "pb_com_sex_legs_P_15",
+                                                "pb_com_sex_legs_P_23",
+                                                "pb_com_sex_legs_P_24"
                                             ]
                                         }
                                     ],
@@ -502,7 +558,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_legs_P_11"
+                                        "pb_com_sex_legs_P_11",
+                                        "pb_com_sex_legs_P_57",
+                                        "pb_com_sex_legs_P_58"
                                     ]
                                 },
                                 {
@@ -511,7 +569,9 @@
                                     },
                                     "_comment": "2.2.6 ($self$) 足交 结果负面 未允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_legs_P_16"
+                                        "pb_com_sex_legs_P_16",
+                                        "pb_com_sex_legs_P_59",
+                                        "pb_com_sex_legs_P_60"
                                     ],
                                     "extraSelfPortraitTags": [
                                         "sex",
@@ -542,7 +602,9 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 足交 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_legs_P_17"
+                                                "pb_com_sex_legs_P_17",
+                                                "pb_com_sex_legs_P_53",
+                                                "pb_com_sex_legs_P_54"
                                             ]
                                         }
                                     ]
@@ -571,7 +633,9 @@
                                             ],
                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 足交 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_legs_P_19"
+                                                "pb_com_sex_legs_P_19",
+                                                "pb_com_sex_legs_P_51",
+                                                "pb_com_sex_legs_P_52"
                                             ]
                                         },
                                         {
@@ -589,7 +653,9 @@
                                             ],
                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 足交 无允许 好意 口上文",
                                             "responses": [
-                                                "pb_com_sex_legs_P_20"
+                                                "pb_com_sex_legs_P_20",
+                                                "pb_com_sex_legs_P_35",
+                                                "pb_com_sex_legs_P_36"
                                             ]
                                         }
                                     ],
@@ -602,7 +668,9 @@
                                         "submissive"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_legs_P_18"
+                                        "pb_com_sex_legs_P_18",
+                                        "pb_com_sex_legs_P_47",
+                                        "pb_com_sex_legs_P_48"
                                     ]
                                 }
                             ]
@@ -626,7 +694,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_legs_P_Refuse_1"
+                                "pb_com_sex_legs_P_Refuse_1",
+                                "pb_com_sex_legs_P_Refuse_10",
+                                "pb_com_sex_legs_P_Refuse_11"
                             ]
                         },
                         {
@@ -679,13 +749,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 足交 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_legs_P_Refuse_4"
+                                                "pb_com_sex_legs_P_Refuse_4",
+                                                "pb_com_sex_legs_P_Refuse_18",
+                                                "pb_com_sex_legs_P_Refuse_19"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 足交 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_legs_P_Refuse_3"
+                                        "pb_com_sex_legs_P_Refuse_3",
+                                        "pb_com_sex_legs_P_Refuse_20",
+                                        "pb_com_sex_legs_P_Refuse_21"
                                     ]
                                 },
                                 {
@@ -705,7 +779,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 足交 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_legs_P_Refuse_5"
+                                        "pb_com_sex_legs_P_Refuse_5",
+                                        "pb_com_sex_legs_P_Refuse_16",
+                                        "pb_com_sex_legs_P_Refuse_17"
                                     ]
                                 },
                                 {
@@ -724,12 +800,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 足交 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_legs_P_Refuse_6"
+                                        "pb_com_sex_legs_P_Refuse_6",
+                                        "pb_com_sex_legs_P_Refuse_8",
+                                        "pb_com_sex_legs_P_Refuse_9"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_legs_P_Refuse_2"
+                                "pb_com_sex_legs_P_Refuse_2",
+                                "pb_com_sex_legs_P_Refuse_14",
+                                "pb_com_sex_legs_P_Refuse_15"
                             ]
                         },
                         {
@@ -740,7 +820,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_legs_P_Refuse_7"
+                                "pb_com_sex_legs_P_Refuse_7",
+                                "pb_com_sex_legs_P_Refuse_12",
+                                "pb_com_sex_legs_P_Refuse_13"
                             ]
                         }
                     ],
@@ -763,12 +845,16 @@
                                         "targetBaseID": "PLAYER"
                                     },
                                     "responses": [
-                                        "pb_com_sex_legs_P_Ongoing_2"
+                                        "pb_com_sex_legs_P_Ongoing_2",
+                                        "pb_com_sex_legs_P_Ongoing_8",
+                                        "pb_com_sex_legs_P_Ongoing_9"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_legs_P_Ongoing_1"
+                                "pb_com_sex_legs_P_Ongoing_1",
+                                "pb_com_sex_legs_P_Ongoing_4",
+                                "pb_com_sex_legs_P_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -782,7 +868,9 @@
                             },
                             "_comment": "施方 com_sex_legs_P 进行中",
                             "responses": [
-                                "pb_com_sex_legs_P_Ongoing_3"
+                                "pb_com_sex_legs_P_Ongoing_3",
+                                "pb_com_sex_legs_P_Ongoing_6",
+                                "pb_com_sex_legs_P_Ongoing_7"
                             ]
                         }
                     ],
@@ -794,50 +882,138 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_legs_P_Climax_1": "(unimplemented)",
-                "pb_com_sex_legs_P_Climax_2": "(unimplemented)",
-                "pb_com_sex_legs_P_Climax_3": "(unimplemented)",
-                "pb_com_sex_legs_P_Climax_4": "(unimplemented)",
-                "pb_com_sex_legs_P_Climax_5": "(unimplemented)",
-                "pb_com_sex_legs_P_Climax_6": "(unimplemented)",
-                "pb_com_sex_legs_P_Begin_1": "(unimplemented)",
-                "pb_com_sex_legs_P_Begin_2": "(unimplemented)",
-                "pb_com_sex_legs_P_Begin_3": "(unimplemented)",
-                "pb_com_sex_legs_P_Begin_4": "(unimplemented)",
-                "pb_com_sex_legs_P_Begin_5": "(unimplemented)",
-                "pb_com_sex_legs_P_Begin_6": "(unimplemented)",
-                "pb_com_sex_legs_P_Begin_7": "(unimplemented)",
-                "pb_com_sex_legs_P_Begin_8": "(unimplemented)",
-                "pb_com_sex_legs_P_1": "(unimplemented)",
-                "pb_com_sex_legs_P_2": "(unimplemented)",
-                "pb_com_sex_legs_P_3": "(unimplemented)",
-                "pb_com_sex_legs_P_4": "(unimplemented)",
-                "pb_com_sex_legs_P_5": "(unimplemented)",
-                "pb_com_sex_legs_P_6": "(unimplemented)",
-                "pb_com_sex_legs_P_7": "(unimplemented)",
-                "pb_com_sex_legs_P_8": "(unimplemented)",
-                "pb_com_sex_legs_P_9": "(unimplemented)",
-                "pb_com_sex_legs_P_10": "(unimplemented)",
-                "pb_com_sex_legs_P_11": "(unimplemented)",
-                "pb_com_sex_legs_P_12": "(unimplemented)",
-                "pb_com_sex_legs_P_13": "(unimplemented)",
-                "pb_com_sex_legs_P_14": "(unimplemented)",
-                "pb_com_sex_legs_P_15": "(unimplemented)",
-                "pb_com_sex_legs_P_16": "(unimplemented)",
-                "pb_com_sex_legs_P_17": "(unimplemented)",
-                "pb_com_sex_legs_P_18": "(unimplemented)",
-                "pb_com_sex_legs_P_19": "(unimplemented)",
-                "pb_com_sex_legs_P_20": "(unimplemented)",
-                "pb_com_sex_legs_P_Refuse_1": "(unimplemented)",
-                "pb_com_sex_legs_P_Refuse_2": "(unimplemented)",
-                "pb_com_sex_legs_P_Refuse_3": "(unimplemented)",
-                "pb_com_sex_legs_P_Refuse_4": "(unimplemented)",
-                "pb_com_sex_legs_P_Refuse_5": "(unimplemented)",
-                "pb_com_sex_legs_P_Refuse_6": "(unimplemented)",
-                "pb_com_sex_legs_P_Refuse_7": "(unimplemented)",
-                "pb_com_sex_legs_P_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_legs_P_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_legs_P_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_legs_P_Climax_1": "$self$保持着凝固的神情，胯间的肉棒却在静止的时间里擅自抽搐着迎来高潮。",
+                "pb_com_sex_legs_P_Climax_2": "睡梦里的$self$突然猛地拱了一下腰，眉头紧蹙着发出一声沉闷的鼻音，整个人在睡意中泄了出来。",
+                "pb_com_sex_legs_P_Climax_3": "昏迷中的$self$毫无意识，胯部却受生理本能驱使猛地一挺，在无声无息中攀上了高潮。",
+                "pb_com_sex_legs_P_Climax_4": "$self$的腰猛地弓起来，嗓音发哑地喊了一声：\"不行、要射在你脚上了……！\"",
+                "pb_com_sex_legs_P_Climax_5": "$self$没料到光是用脚搓弄也会被反过来勾到顶点，腿根猛地一紧：\"唔、怎么会……！\"",
+                "pb_com_sex_legs_P_Climax_6": "$self$被你高潮时的抽动带得脚尖也跟着发颤，忍不住低喘了一声：\"唔……你也太敏感了吧，弄得我也……！\"",
+                "pb_com_sex_legs_P_Begin_1": "$self$整个人定在原地，眼神空洞地停在半空，对脚底的触碰毫无知觉。",
+                "pb_com_sex_legs_P_Begin_2": "$self$还在熟睡中，只是眉头轻轻皱了一下，含混地咕哝了半句梦话。",
+                "pb_com_sex_legs_P_Begin_3": "$self$彻底失去了意识，整个人瘫软在原地，对脚掌贴上来的触感全无反应。",
+                "pb_com_sex_legs_P_Begin_4": "$self$往后靠了靠，低头看着你的动作：\"脚心这么凉，一上来就夹得这么紧？\"",
+                "pb_com_sex_legs_P_Begin_5": "$self$试着挪了挪胯，却被束缚扯住，只能任由那双脚踩在肉棒上搓弄。",
+                "pb_com_sex_legs_P_Begin_6": "$self$强忍着眼眶里的湿意，脚踝发颤地贴上你的胯间：\"这样……行了吧？\"",
+                "pb_com_sex_legs_P_Begin_7": "$self$垂下眼看着你腿间的反应，嘴角带了点笑意：\"我就这样用脚踩着，你可别一下子就交待了。\"",
+                "pb_com_sex_legs_P_Begin_8": "$self$脸颊微红，脚下的动作还有点生疏：\"这姿势怪别扭的……你别一直盯着我看。\"",
+                "pb_com_sex_legs_P_1": "$self$依旧定在静止的时间里，只有胯间的肉棒随着双足的揉搓慢慢充血变硬。",
+                "pb_com_sex_legs_P_2": "睡梦中的$self$鼻翼轻轻扇动，双足传来的摩擦让他在睡意里无意识地挺了挺腰。",
+                "pb_com_sex_legs_P_3": "昏迷中的$self$意识全无，胯间的肉棒却在反复搓弄下本能地充血胀硬。",
+                "pb_com_sex_legs_P_4": "$self$靠在原地任由双足在腿间起伏，呼吸随着那份温热又柔韧的触感逐渐变重。",
+                "pb_com_sex_legs_P_5": "$self$皱起眉往后缩了半寸：\"你这力道差点意思，蹭得有点生疼。\"",
+                "pb_com_sex_legs_P_6": "被绑着的$self$被脚底生硬的力道蹭得吃痛，忍不住拧着眉嘶了一声：\"你到底会不会用脚啊……\"",
+                "pb_com_sex_legs_P_7": "脚心和脚趾配合着上下套弄，$self$忍不住仰起头，从喉咙里挤出一声低喘。",
+                "pb_com_sex_legs_P_8": "双手被绑住反而让感官全集中在了胯间，$self$咬着牙喘气，肉棒在脚心包裹里越胀越大。",
+                "pb_com_sex_legs_P_9": "$self$刚从睡意里醒过来，嗓子还哑着，低头看见胯间的双脚时整个人愣了半拍：\"……你趁我睡着干嘛呢？\"",
+                "pb_com_sex_legs_P_10": "$self$低头看着被双足夹在中间的肉棒，脚心跟着柱身的跳动微微调整着力道。",
+                "pb_com_sex_legs_P_11": "感觉到脚底下的肉棒越来越硬，$self$忍不住惊讶地挑了挑眉，耳根跟着红了：\"没想到用脚也能让你变成这样……\"",
+                "pb_com_sex_legs_P_12": "$self$刚醒过来就被迫照做，战战兢兢地盯着你的反应：\"这、这样踩着可以吗……\"",
+                "pb_com_sex_legs_P_13": "$self$半睁着眼，懒洋洋地用脚心顺着肉棒的柱身打转：\"刚醒就精力这么足……你这样我待会儿还得洗脚。\"",
+                "pb_com_sex_legs_P_14": "$self$脸上还带着睡醒后的薄红，含糊地笑了声：\"真是拿你没办法，刚睁眼就陪你弄这个。\"",
+                "pb_com_sex_legs_P_15": "$self$看着龟头渗出的清液在脚心涂开，心情颇好地勾了勾脚趾：\"滑溜溜的，这下踩起来顺手多了。\"",
+                "pb_com_sex_legs_P_16": "$self$烦躁地把脚收回来一点，瞪了你一眼：\"根本夹不住，有完没完啊？\"",
+                "pb_com_sex_legs_P_17": "$self$停下来活动了一下发酸的脚踝，有点失望地撇撇嘴：\"脚底太滑了老是踩偏，换只手来吧？\"",
+                "pb_com_sex_legs_P_18": "$self$刚清醒过来，吓得连呼吸都放轻了，只能僵硬地用脚踩着你的胯间：\"我……我有在动了。\"",
+                "pb_com_sex_legs_P_19": "$self$揉了揉眼睛，随口笑了一声：\"一大早的就拿这个折腾我，脚都还没踩稳呢。\"",
+                "pb_com_sex_legs_P_20": "$self$迷糊地抬起脚贴上去，脸颊微红地笑了笑：\"睡意还没散呢，轻点儿折腾我行吗？\"",
+                "pb_com_sex_legs_P_Refuse_1": "$self$冷冷地看着下令的你：\"让我用脚去侍奉别人？你想看这种戏自己上啊。\"",
+                "pb_com_sex_legs_P_Refuse_2": "$self$冷下脸拍开凑过来的脚：\"少拿这种下作的动作恶心我。\"",
+                "pb_com_sex_legs_P_Refuse_3": "$self$刚睁眼就看见脚伸了过来，脸色一下子沉下来：\"你趁我睡着想干嘛？拿开。\"",
+                "pb_com_sex_legs_P_Refuse_4": "$self$揉了揉眼睛坐起来，看着你的脚皱起眉：\"刚醒就来这个……先让我缓会儿吧。\"",
+                "pb_com_sex_legs_P_Refuse_5": "$self$干笑了一声，有点窘迫地抬手挡了挡：\"用脚就算了……我这会儿实在没那个兴致。\"",
+                "pb_com_sex_legs_P_Refuse_6": "$self$耳根有点红，尴尬地笑了笑：\"用脚什么的还是太怪了，换个正常点的方式好不好？\"",
+                "pb_com_sex_legs_P_Refuse_7": "被拒绝后$self$把抬起的腿收了回去，耸耸肩：\"行吧，你不喜欢用脚那就算了。\"",
+                "pb_com_sex_legs_P_Ongoing_1": "$self$在旁人的注视下被双足踩弄着胯间，喉咙里溢出一声压抑的低喘，整个人都有些不自在。",
+                "pb_com_sex_legs_P_Ongoing_2": "被双足夹住揉搓的感觉原本就够呛了，一想到你还在旁边看着，$self$的脸瞬间烧了起来：\"别、别一直盯着这边看啊……\"",
+                "pb_com_sex_legs_P_Ongoing_3": "$self$注意到了旁边的视线，却没停下脚上的动作，只是朝你扬了扬下巴：\"看够了没有？\"",
+                "pb_com_sex_legs_P_Begin_9": "\"喜欢我这样用脚心贴上去吗？\" $self$的脚趾轻轻勾住那根发烫的肉棒试了试温度。",
+                "pb_com_sex_legs_P_Begin_10": "$self$脸上泛着薄红，放慢了脚下的动作：\"不舒服的话记得开口。\"",
+                "pb_com_sex_legs_P_Begin_11": "\"手都动不了，你还拿脚这么折腾我……\"",
+                "pb_com_sex_legs_P_Begin_12": "被绑住的身体没法避开，$self$闷哼一声，把头偏到一边咬住下唇。",
+                "pb_com_sex_legs_P_Refuse_8": "\"唔……我知道你是好意，但拿脚踩那里我还是有点接受不了。\"",
+                "pb_com_sex_legs_P_Refuse_9": "$self$叹了口气，顺势扶住你的脚腕轻轻推开：\"别拿这个试探我了，怪难为情的。\"",
+                "pb_com_sex_legs_P_21": "\"唔，还算合你心意吧？\" $self$带着刚睡醒的鼻音笑了笑，脚趾灵活地夹住龟头又磨了两下。",
+                "pb_com_sex_legs_P_22": "$self$打了个小哈欠，脚下的节奏却丝毫没乱，把你胯间的肉棒搓得越发滚烫。",
+                "pb_com_sex_legs_P_23": "\"看你这副样子，脚底这样磨得挺舒服吧？\" $self$轻松地笑着，顺势加快了上下滑动的频率。",
+                "pb_com_sex_legs_P_24": "$self$的脚背微微弓起，稳稳夹住你发烫的肉棒有节奏地套弄，眉眼间满是得意和纵容。",
+                "pb_com_sex_legs_P_25": "凝固的脸庞上没有任何表情，被脚掌夹住的部位却诚实地分泌出清亮的黏液。",
+                "pb_com_sex_legs_P_26": "时间没有流动，$self$保持着原本的站姿或坐姿一动不动，任凭双足在胯间肆意踩弄。",
+                "pb_com_sex_legs_P_Refuse_10": "\"免谈，别把这种命令随便往我头上塞。\" $self$干脆地转过身，完全不打算听你的吩咐。",
+                "pb_com_sex_legs_P_Refuse_11": "$self$皱起眉摇了摇头：\"这种事我做不来，你找别人去吧。\"",
+                "pb_com_sex_legs_P_27": "\"……对，就是这个节奏，别停。\"",
+                "pb_com_sex_legs_P_28": "$self$的手指抓紧了身下的布料，被双足夹紧揉搓的肉棒彻底充血胀硬，龟头渗出清亮的黏液。",
+                "pb_com_sex_legs_P_29": "迷糊间传来的摩擦感让$self$彻底清醒过来，他撑起半边身子，喘着气看向踩在自己腿间的那双脚。",
+                "pb_com_sex_legs_P_30": "\"唔……刚醒就来这套，你也不让人喘口气。\"",
+                "pb_com_sex_legs_P_Begin_13": "昏迷中的$self$毫无防备地敞开着身体，只有胸口还在微弱地起伏。",
+                "pb_com_sex_legs_P_Begin_14": "$self$沉沉地昏睡着，任由双足贴上胯间，连半点挣扎的动作都没有。",
+                "pb_com_sex_legs_P_Refuse_12": "\"这么嫌弃啊？\" $self$啧了一声，顺势放下脚踝，脸色有点挂不住。",
+                "pb_com_sex_legs_P_Refuse_13": "$self$把脚缩回原地，没再勉强：\"既然你不愿意，我也懒得费这个劲。\"",
+                "pb_com_sex_legs_P_Climax_7": "强烈的快感顺着小腿一路冲上来，$self$咬紧牙关忍住喘息，身体却控制不住地抖了起来。",
+                "pb_com_sex_legs_P_Climax_8": "\"别、别看我……！\" $self$偏过头避开视线，在高潮的余波里把脚缩了缩。",
+                "pb_com_sex_legs_P_Begin_15": "\"别催……我已经在按你说的做了。\" $self$低着头不敢看你，脚底的动作又僵又慢。",
+                "pb_com_sex_legs_P_Begin_16": "$self$咬着牙发出一声压抑的抽气，被迫抬起腿用脚心蹭向那根灼热的肉棒。",
+                "pb_com_sex_legs_P_Refuse_14": "\"把你的脚拿远点，我可没兴趣让你这么踩着玩。\"",
+                "pb_com_sex_legs_P_Refuse_15": "$self$皱紧眉头往后退了一步，语气生硬：\"别碰我，滚开。\"",
+                "pb_com_sex_legs_P_Refuse_16": "\"别闹了，\" $self$叹了口气，脸颊有点发烫地移开视线，\"今天有点累，换别的吧。\"",
+                "pb_com_sex_legs_P_Refuse_17": "$self$摇摇头避开你的动作：\"虽然平时无所谓，但现在真提不起劲。\"",
+                "pb_com_sex_legs_P_31": "$self$瘫软着没有半点声响，只有脚掌离开又压上时带出一点湿滑的黏液。",
+                "pb_com_sex_legs_P_32": "无论双足怎么用力踩弄，$self$始终沉在昏迷里，唯有生理反应在诚实运作。",
+                "pb_com_sex_legs_P_Climax_9": "快感顺着脊椎冲上来，$self$的胯部剧烈一抖，整个人绷紧着迎来高潮。",
+                "pb_com_sex_legs_P_Climax_10": "\"……唔、受不了了……！\"",
+                "pb_com_sex_legs_P_Begin_17": "睡梦里的$self$呼吸平稳，身体却随着脚掌的触碰无意识地往后缩了半寸。",
+                "pb_com_sex_legs_P_Begin_18": "$self$闭着眼睛沉在睡意里，嘴角动了动，没有醒过来的迹象。",
+                "pb_com_sex_legs_P_33": "脚底的节奏一直没踩准位置，$self$的肉棒刚硬起来一点又慢慢软了下去。",
+                "pb_com_sex_legs_P_34": "\"……算了，你脚踝是不是太僵了，根本没搓到地方。\"",
+                "pb_com_sex_legs_P_Begin_19": "$self$的腰顺着那股力道轻轻抬了半寸，被脚掌贴住的肉棒很快跟着发热发硬。",
+                "pb_com_sex_legs_P_Begin_20": "\"……别光用脚尖蹭，按实一点。\"",
+                "pb_com_sex_legs_P_35": "\"真是败给你了……\" $self$打了个哈欠，顺着你的意思用脚心夹住肉棒揉了几下。",
+                "pb_com_sex_legs_P_36": "$self$眼皮还有些沉，却还是配合地调整了脚掌的角度。",
+                "pb_com_sex_legs_P_Climax_11": "肉棒在脚心夹弄下剧烈抽动起来，$self$的身体瘫软在原处，连眉头都没能皱一下。",
+                "pb_com_sex_legs_P_Climax_12": "意识依然是一片空白，$self$仅凭身体的反射被硬生生推到了顶点。",
+                "pb_com_sex_legs_P_Ongoing_4": "\"……有人在看着呢，能轻点吗……\" $self$朝旁边看了一眼，腿根绷得更紧了。",
+                "pb_com_sex_legs_P_Ongoing_5": "$self$索性闭上眼睛不管旁边的视线，只管忍着脚底传来的阵阵摩擦。",
+                "pb_com_sex_legs_P_Climax_13": "\"唔嗯……\" $self$翻了个身想避开过头的刺激，身体却已经控制不住地迎来高潮。",
+                "pb_com_sex_legs_P_Climax_14": "即使还在熟睡，积攒的快感还是把$self$推上了顶点，他的腿根跟着剧烈一颤。",
+                "pb_com_sex_legs_P_Begin_21": "时间静止着，$self$维持着原本的姿势一动不动，连呼吸都停在那一刻。",
+                "pb_com_sex_legs_P_Begin_22": "$self$像人偶一样被定格在原处，任凭双足贴上胯间也没有任何反应。",
+                "pb_com_sex_legs_P_Ongoing_6": "\"别光站着看啊，要不你也来搭把手？\" $self$一边用脚夹弄着那根肉棒，一边斜眼瞥向旁观的你。",
+                "pb_com_sex_legs_P_Ongoing_7": "$self$索性大方地放任你看着，脚底踩得更起劲了些。",
+                "pb_com_sex_legs_P_37": "\"脚心贴上来的时候还真有点受不了……\" $self$低头盯着被双足夹住的肉棒，嘴角微不可察地抽了一下。",
+                "pb_com_sex_legs_P_38": "被脚掌压住揉搓的触感带着说不清的羞耻，$self$偏过头去，没好意思一直盯着看。",
+                "pb_com_sex_legs_P_Ongoing_8": "$self$想用胳膊挡住脸，胯间的肉棒却偏偏在这种视线里硬得更厉害了。",
+                "pb_com_sex_legs_P_Ongoing_9": "\"唔……你再看下去我真的要忍不住了……\" $self$咬着牙偏过头，避开你直勾勾的目光。",
+                "pb_com_sex_legs_P_39": "\"求你别再凶我了，我有在认真用脚给你弄……\" $self$缩着肩膀，生怕力道不对又惹恼你。",
+                "pb_com_sex_legs_P_40": "$self$惊魂未定地喘着气，只能顺从地用脚心把你的肉棒夹紧揉搓。",
+                "pb_com_sex_legs_P_41": "束缚让$self$躲也躲不开，只能硬挨着那点别扭又磨人的踩踏，兴致全被搅散了。",
+                "pb_com_sex_legs_P_42": "\"行了行了，别瞎蹭了，手都绑着还要被你这么折腾。\"",
+                "pb_com_sex_legs_P_43": "\"唔……别压着……\" $self$闭着眼睛呢喃了一声，胯下却硬得发烫。",
+                "pb_com_sex_legs_P_44": "$self$的呼吸变得比刚才重了些，整个人却依然陷在深眠里没有醒来。",
+                "pb_com_sex_legs_P_45": "\"感觉怎么样？这力道应该不算重吧。\" $self$试探着放慢了一点脚下的动作。",
+                "pb_com_sex_legs_P_46": "$self$稳住脚踝继续上下搓弄，指尖撑在身侧保持着平衡。",
+                "pb_com_sex_legs_P_47": "\"别生气，我刚醒动作慢了点……\" $self$缩着脖子低声求饶，脚下不敢停顿。",
+                "pb_com_sex_legs_P_48": "$self$怯生生地瞥了你一眼，颤着手脚继续完成你要求的事。",
+                "pb_com_sex_legs_P_49": "\"唔……你故意的吧，绑着我用脚这么踩……\" $self$的腰挣不开束缚，只能随着节奏轻轻发抖。",
+                "pb_com_sex_legs_P_50": "脚趾灵活地勾住龟头打转，被制住的$self$根本躲不开，很快被刺激得喘出声来。",
+                "pb_com_sex_legs_P_Refuse_18": "\"唔……抱歉，我现在脑子还昏着，实在没法陪你用脚闹。\"",
+                "pb_com_sex_legs_P_Refuse_19": "$self$往后挪了半步避开你的脚尖，叹了口气：\"刚睡醒哪受得了这个，换个时间行吗？\"",
+                "pb_com_sex_legs_P_51": "\"唔……别催，我再醒醒神。\" $self$懒散地靠着，用脚掌慢吞吞地摩挲你的肉棒。",
+                "pb_com_sex_legs_P_52": "$self$带着刚睡醒的倦意眨了眨眼，脚底倒是老实地贴着你胯间来回揉动。",
+                "pb_com_sex_legs_P_53": "\"唔……感觉你好像不太吃这一套啊。\" $self$试着换了个角度，脚心还是没能顺利夹稳。",
+                "pb_com_sex_legs_P_54": "$self$被小腿抽筋似的感觉弄得皱起眉：\"算了算了，用脚弄得我腿都酸了，没意思。\"",
+                "pb_com_sex_legs_P_Begin_23": "\"既然你想试试的话……那我轻轻踩着总行了吧？\"",
+                "pb_com_sex_legs_P_Begin_24": "$self$咬了咬下唇，试着用脚掌贴紧你滚烫的肉棒，语气带着几分不自在。",
+                "pb_com_sex_legs_P_Refuse_20": "\"滚开，大清早拿脚往我身上招呼算什么意思？\" $self$一把推开你的脚踝，拉过被子挡住自己。",
+                "pb_com_sex_legs_P_Refuse_21": "$self$清醒过来后盯着你的脚，语气里全是火气：\"没经过我同意就别乱碰。\"",
+                "pb_com_sex_legs_P_55": "\"力道还行吧？我这会儿手脚都还没完全使上劲呢。\" $self$眯着眼靠在后头，脚底却稳稳地套弄着。",
+                "pb_com_sex_legs_P_56": "被刚睡醒的热气烘着，$self$耳根微红地加快了一点脚下的速度。",
+                "pb_com_sex_legs_P_Climax_15": "滚烫的反应顺着脚心传上来，$self$夹紧双足狠狠一抖，整个人也跟着攀上了顶峰。",
+                "pb_com_sex_legs_P_Climax_16": "\"哈啊……等一下、我脚软了……！\" $self$仰起头喘着气，脚趾在高潮里无力地蜷紧。",
+                "pb_com_sex_legs_P_57": "\"唔……原来你喜欢这种感觉啊。\" $self$有点害羞地避开视线，脚下的动作却越发熟练起来。",
+                "pb_com_sex_legs_P_58": "黏液把脚心和柱身润得湿滑，$self$自己也被这阵摩擦勾起了热意，呼吸不知不觉乱了半拍。",
+                "pb_com_sex_legs_P_Climax_17": "时间仍未恢复流动，$self$眼神空茫地望着前方，身体在无声中达到了顶峰。",
+                "pb_com_sex_legs_P_Climax_18": "连一声喘息都没能发出，$self$维持着原本的姿势，任由高潮的余震在静止的躯体里散开。",
+                "pb_com_sex_legs_P_59": "\"我都说我不会用脚弄了，还非要我这么做……\" $self$低着头小声嘀咕，语气里满是委屈和厌烦。",
+                "pb_com_sex_legs_P_60": "$self$紧抿着嘴不说话，只把脚胡乱往你腿间蹭了两下，满脸写着不情愿。"
             },
             "en-us": {}
         }

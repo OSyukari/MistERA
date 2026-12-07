@@ -21,7 +21,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_touch_hug_Begin_3"
+                                "pb_com_touch_hug_Begin_3",
+                                "pb_com_touch_hug_Begin_19",
+                                "pb_com_touch_hug_Begin_20"
                             ]
                         },
                         {
@@ -37,7 +39,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_touch_hug_Begin_4"
+                                "pb_com_touch_hug_Begin_4",
+                                "pb_com_touch_hug_Begin_13",
+                                "pb_com_touch_hug_Begin_14"
                             ]
                         },
                         {
@@ -58,7 +62,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_hug_Begin_5"
+                                        "pb_com_touch_hug_Begin_5",
+                                        "pb_com_touch_hug_Begin_21",
+                                        "pb_com_touch_hug_Begin_22"
                                     ]
                                 }
                             ]
@@ -74,7 +80,9 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_hug_Begin_7"
+                                        "pb_com_touch_hug_Begin_7",
+                                        "pb_com_touch_hug_Begin_25",
+                                        "pb_com_touch_hug_Begin_26"
                                     ]
                                 },
                                 {
@@ -88,7 +96,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被拥抱 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_hug_Begin_8"
+                                        "pb_com_touch_hug_Begin_8",
+                                        "pb_com_touch_hug_Begin_11",
+                                        "pb_com_touch_hug_Begin_12"
                                     ]
                                 },
                                 {
@@ -100,13 +110,17 @@
                                     ],
                                     "_comment": "2.2.1 开始被拥抱 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_touch_hug_Begin_9"
+                                        "pb_com_touch_hug_Begin_9",
+                                        "pb_com_touch_hug_Begin_23",
+                                        "pb_com_touch_hug_Begin_24"
                                     ]
                                 }
                             ],
                             "_comment": "2.2.2 开始被拥抱 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_touch_hug_Begin_6"
+                                "pb_com_touch_hug_Begin_6",
+                                "pb_com_touch_hug_Begin_17",
+                                "pb_com_touch_hug_Begin_18"
                             ],
                             "extraSelfPortraitTags": [
                                 "fear",
@@ -125,7 +139,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_hug_Begin_10"
+                                "pb_com_touch_hug_Begin_10",
+                                "pb_com_touch_hug_Begin_15",
+                                "pb_com_touch_hug_Begin_16"
                             ]
                         }
                     ],
@@ -152,7 +168,9 @@
                             ],
                             "_comment": "2.3.1 时停中 被拥抱 口上文",
                             "responses": [
-                                "pb_com_touch_hug_5"
+                                "pb_com_touch_hug_5",
+                                "pb_com_touch_hug_35",
+                                "pb_com_touch_hug_36"
                             ],
                             "variants": [
                                 {
@@ -168,7 +186,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被拥抱 口上文",
                                     "responses": [
-                                        "pb_com_touch_hug_6"
+                                        "pb_com_touch_hug_6",
+                                        "pb_com_touch_hug_29",
+                                        "pb_com_touch_hug_30"
                                     ]
                                 }
                             ]
@@ -186,7 +206,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 被拥抱 口上文",
                             "responses": [
-                                "pb_com_touch_hug_7"
+                                "pb_com_touch_hug_7",
+                                "pb_com_touch_hug_39",
+                                "pb_com_touch_hug_40"
                             ],
                             "variants": [
                                 {
@@ -200,7 +222,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被拥抱 口上文",
                                     "responses": [
-                                        "pb_com_touch_hug_8"
+                                        "pb_com_touch_hug_8",
+                                        "pb_com_touch_hug_33",
+                                        "pb_com_touch_hug_34"
                                     ]
                                 }
                             ]
@@ -222,7 +246,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_touch_hug_9"
+                                        "pb_com_touch_hug_9",
+                                        "pb_com_touch_hug_23",
+                                        "pb_com_touch_hug_24"
                                     ]
                                 }
                             ]
@@ -250,7 +276,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_hug_12"
+                                                "pb_com_touch_hug_12",
+                                                "pb_com_touch_hug_49",
+                                                "pb_com_touch_hug_50"
                                             ]
                                         },
                                         {
@@ -260,7 +288,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_hug_13"
+                                                "pb_com_touch_hug_13",
+                                                "pb_com_touch_hug_25",
+                                                "pb_com_touch_hug_26"
                                             ]
                                         },
                                         {
@@ -274,7 +304,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被拥抱 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_hug_14"
+                                                "pb_com_touch_hug_14",
+                                                "pb_com_touch_hug_51",
+                                                "pb_com_touch_hug_52"
                                             ]
                                         }
                                     ],
@@ -287,7 +319,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_touch_hug_11"
+                                        "pb_com_touch_hug_11",
+                                        "pb_com_touch_hug_41",
+                                        "pb_com_touch_hug_42"
                                     ]
                                 },
                                 {
@@ -303,7 +337,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_hug_16"
+                                                "pb_com_touch_hug_16",
+                                                "pb_com_touch_hug_47",
+                                                "pb_com_touch_hug_48"
                                             ]
                                         },
                                         {
@@ -318,12 +354,16 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被拥抱 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_hug_17"
+                                                "pb_com_touch_hug_17",
+                                                "pb_com_touch_hug_45",
+                                                "pb_com_touch_hug_46"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_touch_hug_15"
+                                        "pb_com_touch_hug_15",
+                                        "pb_com_touch_hug_27",
+                                        "pb_com_touch_hug_28"
                                     ]
                                 },
                                 {
@@ -333,12 +373,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_touch_hug_18"
+                                        "pb_com_touch_hug_18",
+                                        "pb_com_touch_hug_43",
+                                        "pb_com_touch_hug_44"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_touch_hug_10"
+                                "pb_com_touch_hug_10",
+                                "pb_com_touch_hug_21",
+                                "pb_com_touch_hug_22"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -353,7 +397,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_hug_19"
+                                "pb_com_touch_hug_19",
+                                "pb_com_touch_hug_37",
+                                "pb_com_touch_hug_38"
                             ],
                             "variants": [
                                 {
@@ -362,7 +408,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_touch_hug_20"
+                                        "pb_com_touch_hug_20",
+                                        "pb_com_touch_hug_31",
+                                        "pb_com_touch_hug_32"
                                     ]
                                 }
                             ]
@@ -383,7 +431,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_touch_hug_Refuse_1"
+                                "pb_com_touch_hug_Refuse_1",
+                                "pb_com_touch_hug_Refuse_14",
+                                "pb_com_touch_hug_Refuse_15"
                             ]
                         },
                         {
@@ -410,7 +460,9 @@
                                     },
                                     "useActiveTags": false,
                                     "responses": [
-                                        "pb_com_touch_hug_Refuse_2"
+                                        "pb_com_touch_hug_Refuse_2",
+                                        "pb_com_touch_hug_Refuse_12",
+                                        "pb_com_touch_hug_Refuse_13"
                                     ]
                                 },
                                 {
@@ -430,7 +482,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被拥抱 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_hug_Refuse_3"
+                                        "pb_com_touch_hug_Refuse_3",
+                                        "pb_com_touch_hug_Refuse_10",
+                                        "pb_com_touch_hug_Refuse_11"
                                     ]
                                 },
                                 {
@@ -449,7 +503,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被拥抱 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_touch_hug_Refuse_4"
+                                        "pb_com_touch_hug_Refuse_4",
+                                        "pb_com_touch_hug_Refuse_6",
+                                        "pb_com_touch_hug_Refuse_7"
                                     ]
                                 }
                             ],
@@ -468,7 +524,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_touch_hug_Refuse_5"
+                                "pb_com_touch_hug_Refuse_5",
+                                "pb_com_touch_hug_Refuse_8",
+                                "pb_com_touch_hug_Refuse_9"
                             ]
                         }
                     ],
@@ -490,13 +548,17 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_touch_hug_Ongoing_2"
+                                        "pb_com_touch_hug_Ongoing_2",
+                                        "pb_com_touch_hug_Ongoing_6",
+                                        "pb_com_touch_hug_Ongoing_7"
                                     ]
                                 }
                             ],
                             "_comment": "受方 → NPC ｜ 结束",
                             "responses": [
-                                "pb_com_touch_hug_Ongoing_1"
+                                "pb_com_touch_hug_Ongoing_1",
+                                "pb_com_touch_hug_Ongoing_4",
+                                "pb_com_touch_hug_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -511,7 +573,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_hug_Ongoing_3"
+                                "pb_com_touch_hug_Ongoing_3",
+                                "pb_com_touch_hug_Ongoing_8",
+                                "pb_com_touch_hug_Ongoing_9"
                             ]
                         }
                     ]
@@ -522,42 +586,106 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_touch_hug_Begin_3": "(unimplemented)",
-                "pb_com_touch_hug_Begin_4": "(unimplemented)",
-                "pb_com_touch_hug_Begin_5": "(unimplemented)",
-                "pb_com_touch_hug_Begin_6": "(unimplemented)",
-                "pb_com_touch_hug_Begin_7": "(unimplemented)",
-                "pb_com_touch_hug_Begin_8": "(unimplemented)",
-                "pb_com_touch_hug_Begin_9": "(unimplemented)",
-                "pb_com_touch_hug_Begin_10": "(unimplemented)",
-                "pb_com_touch_hug_5": "(unimplemented)",
-                "pb_com_touch_hug_6": "(unimplemented)",
-                "pb_com_touch_hug_7": "(unimplemented)",
-                "pb_com_touch_hug_8": "(unimplemented)",
-                "pb_com_touch_hug_9": "(unimplemented)",
-                "pb_com_touch_hug_10": "(unimplemented)",
-                "pb_com_touch_hug_11": "(unimplemented)",
-                "pb_com_touch_hug_12": "(unimplemented)",
-                "pb_com_touch_hug_13": "(unimplemented)",
-                "pb_com_touch_hug_14": "(unimplemented)",
-                "pb_com_touch_hug_15": "(unimplemented)",
-                "pb_com_touch_hug_16": "(unimplemented)",
-                "pb_com_touch_hug_17": "(unimplemented)",
-                "pb_com_touch_hug_18": "(unimplemented)",
-                "pb_com_touch_hug_19": "(unimplemented)",
-                "pb_com_touch_hug_20": "(unimplemented)",
-                "pb_com_touch_hug_Refuse_1": "(unimplemented)",
-                "pb_com_touch_hug_Refuse_rec_1": "$self$侧身避开了$target$张开的手臂。\n\"别抱过来，我现在不想碰。\"",
-                "pb_com_touch_hug_Refuse_rec_2": "$self$抬手抵住$target$的胸口，拉开距离。\n\"抱歉，还是别这样了。\"",
-                "pb_com_touch_hug_Refuse_fb_1": "$self$往后退开半步，冷冷摇头。\n\"别靠近我。\"",
-                "pb_com_touch_hug_Refuse_fb_2": "$self$别过脸去，拒人于千里之外。\n\"现在不行。\"",
-                "pb_com_touch_hug_Refuse_2": "(unimplemented)",
-                "pb_com_touch_hug_Refuse_3": "(unimplemented)",
-                "pb_com_touch_hug_Refuse_4": "(unimplemented)",
-                "pb_com_touch_hug_Refuse_5": "(unimplemented)",
-                "pb_com_touch_hug_Ongoing_1": "(unimplemented)",
-                "pb_com_touch_hug_Ongoing_2": "(unimplemented)",
-                "pb_com_touch_hug_Ongoing_3": "(unimplemented)"
+                "pb_com_touch_hug_Begin_3": "$self$停在原地，连眨眼都没有，只留下一具没有反应的躯壳。",
+                "pb_com_touch_hug_Begin_4": "$self$在睡梦里含糊地唔了一声，身子跟着往暖处挪了半寸。",
+                "pb_com_touch_hug_Begin_5": "$self$彻底失去意识，整个人沉沉地往下坠，全靠对方的手臂撑着才没滑下去。",
+                "pb_com_touch_hug_Begin_6": "$self$的肩膀瞬间绷紧，声音发颤：\"别、别碰我……你到底想干什么？\"",
+                "pb_com_touch_hug_Begin_7": "$self$被绑着没法退开，只能拧过肩头，咬着牙低声道：\"……放手。\"",
+                "pb_com_touch_hug_Begin_8": "$self$轻轻闭上眼，顺势把重心靠过去：\"……再靠紧一点也没关系。\"",
+                "pb_com_touch_hug_Begin_9": "$self$吓了一跳，脸很快热起来：\"喂、突然干嘛啊……好歹提前说一声。\"",
+                "pb_com_touch_hug_Begin_10": "$self$收拢手臂，低声在$target$耳边道：\"别动，让我抱一会儿。\"",
+                "pb_com_touch_hug_5": "在停滞的时间里，$self$的肩背完全没有受力后的调整，只静静贴在对方怀中。",
+                "pb_com_touch_hug_6": "时间依旧静止，$self$像尊木偶般任由对方抱在怀里，没有半点回应。",
+                "pb_com_touch_hug_7": "$self$睡得很沉，任由对方抱着自己，连睫毛都没颤一下。",
+                "pb_com_touch_hug_8": "$self$在睡梦里轻轻蹭了蹭肩头，像是找到了舒服的位置，很快又安静下来。",
+                "pb_com_touch_hug_9": "$self$仍旧没有转醒，重量沉甸甸地压在对方臂弯里。",
+                "pb_com_touch_hug_10": "$self$站着没动，等这阵拥抱过去才开口：\"……抱够了吗？\"",
+                "pb_com_touch_hug_11": "被抱得结结实实，$self$耳尖红透，小声道：\"……行了行了，心跳都被你听见了。\"",
+                "pb_com_touch_hug_12": "挣不开束缚，$self$干脆停下力气，偏过头低声叹气：\"……随你便吧。\"",
+                "pb_com_touch_hug_13": "$self$刚醒过来，脑袋还懵着，迷糊地眨了眨眼：\"……嗯？怎么抱着我？\"",
+                "pb_com_touch_hug_14": "$self$回抱住$target$的腰，把脸埋进颈窝深吸了口气：\"……这样待着真舒服。\"",
+                "pb_com_touch_hug_15": "$self$趁机往后一仰挣开手臂，皱着眉拍了拍衣服：\"离远点，别乱贴过来。\"",
+                "pb_com_touch_hug_16": "束缚磨得皮肤生疼，这下拥抱反倒更憋闷，$self$皱眉道：\"别压过来，喘不上气了。\"",
+                "pb_com_touch_hug_17": "$self$被撞得闷哼一声，揉了揉肩头：\"……力度太大了，差点磕到骨头。\"",
+                "pb_com_touch_hug_18": "$self$迷迷糊糊睁开眼，被突然抱住弄得一愣：\"……发生什么事了？\"",
+                "pb_com_touch_hug_19": "$self$稍微松开半寸，尴尬地咳了一声：\"……好像卡到肩膀了。\"",
+                "pb_com_touch_hug_20": "$self$手掌顺着$target$的后背往下按实了些，唇角带着笑意：\"你身上真暖和。\"",
+                "pb_com_touch_hug_Refuse_1": "$self$皱起眉看向$target$，直接摆手：\"这种事我可不干，要抱你自己去。\"",
+                "pb_com_touch_hug_Refuse_rec_1": "$self$侧身避开$target$伸来的手臂，沉下脸：\"别抱过来，我现在不想让人碰。\"",
+                "pb_com_touch_hug_Refuse_rec_2": "$self$抬手抵住$target$的肩头拉开距离：\"抱歉，还是保持点距离吧。\"",
+                "pb_com_touch_hug_Refuse_fb_1": "$self$往后退开半步，厌烦地撇嘴：\"离我远点，别动手动脚。\"",
+                "pb_com_touch_hug_Refuse_fb_2": "$self$猛地甩开手，皱眉瞪向$target$：\"谁准你抱上来的？\"",
+                "pb_com_touch_hug_Refuse_2": "$self$刚睁眼就往后缩了缩，含糊摆手：\"等等，我现在脑子乱得很，别抱过来。\"",
+                "pb_com_touch_hug_Refuse_3": "$self$不好意思地笑了笑，轻轻按住$target$的肩膀：\"抱歉，现在有点累，下次再抱吧。\"",
+                "pb_com_touch_hug_Refuse_4": "$self$有点尴尬地往后退了半步，干笑两声：\"别、别突然这样，怪让人不自在的。\"",
+                "pb_com_touch_hug_Refuse_5": "$self$停住伸出的手，收回来插回兜里：\"……行，当我没问。\"",
+                "pb_com_touch_hug_Ongoing_1": "$self$靠在对方肩窝处，呼出的气慢慢变得温热：\"……手挺稳的嘛。\"",
+                "pb_com_touch_hug_Ongoing_2": "$self$被抱在怀里，余光瞥见$target$正看着这边，脸颊一下子热起来。",
+                "pb_com_touch_hug_Ongoing_3": "$self$手臂没松，指腹在对方的肩背上轻轻按了按：\"……这样挺好。\"",
+                "pb_com_touch_hug_Refuse_6": "$self$抬手挡了一下，无奈道：\"我知道你是好意，不过还是算了。\"",
+                "pb_com_touch_hug_Refuse_7": "$self$耳根微热，轻声道：\"现在不太合适，别贴这么近。\"",
+                "pb_com_touch_hug_Begin_11": "察觉到$target$的体温贴上来，$self$耳根泛红，呼出的气慢慢软了下来。",
+                "pb_com_touch_hug_Begin_12": "$self$抬手搭上$target$的后背，低声含笑道：\"怎么突然抱过来……挺暖和的。\"",
+                "pb_com_touch_hug_Ongoing_4": "$self$任由对方的体温渗进衣料，紧绷的肩线一点点松开。",
+                "pb_com_touch_hug_Ongoing_5": "$self$轻轻偏头避开对方的呼吸，喉咙里滚出一声低低的轻叹。",
+                "pb_com_touch_hug_21": "$self$双手插在兜里没抬起来，只是平淡地看着$target$：\"有话直接说就行。\"",
+                "pb_com_touch_hug_22": "被抱住的几秒里$self$一直挺直着背，直到拉开一点空隙才松了口气：\"下次先打个招呼。\"",
+                "pb_com_touch_hug_Begin_13": "$self$没有醒，只把下巴轻轻抵在肩窝附近，呼吸平缓。",
+                "pb_com_touch_hug_Begin_14": "熟睡中的$self$眉心松着，像只当这是床被子似的任人靠着。",
+                "pb_com_touch_hug_23": "任凭这个拥抱持续了片刻，$self$始终没有半点反应。",
+                "pb_com_touch_hug_24": "$self$意识全无，脸色发白，呼吸微弱得几乎感觉不到。",
+                "pb_com_touch_hug_Begin_15": "贴近$target$时$self$放轻了力道：\"这样不会太紧吧？\"",
+                "pb_com_touch_hug_Begin_16": "$self$把下巴轻轻抵在$target$肩上，呼出一口长气：\"……总算靠过来了。\"",
+                "pb_com_touch_hug_25": "睡意还没散干净，$self$懒洋洋地把额头靠在$target$肩上：\"再让我缓两秒……\"",
+                "pb_com_touch_hug_26": "$self$揉了揉眼睛，顺着这个拥抱伸了个懒腰：\"刚醒就这么粘人啊。\"",
+                "pb_com_touch_hug_Begin_17": "贴近的体温让$self$后背发凉，整个人止不住地抖，手抵在中间想撑开一点空隙。",
+                "pb_com_touch_hug_Begin_18": "$self$呼吸急促地缩起脖子，视线慌乱地避开$target$：\"放开我……\"",
+                "pb_com_touch_hug_Ongoing_6": "$self$偏过头避开$target$的视线，小声嘀咕：\"……你看什么呢。\"",
+                "pb_com_touch_hug_Ongoing_7": "$self$在对方臂弯里稍微动了动，冲$target$那边局促地扯了扯嘴角。",
+                "pb_com_touch_hug_27": "别扭的姿势让两人都差点失衡，$self$扶住旁边稳住身形：\"毛手毛脚的干什么。\"",
+                "pb_com_touch_hug_28": "$self$侧身滑出臂弯，脸色不太好看：\"没看出来我不乐意吗？\"",
+                "pb_com_touch_hug_Refuse_8": "扑了个空，$self$有些讪讪地摸了摸鼻子：\"不愿意就算了。\"",
+                "pb_com_touch_hug_Refuse_9": "$self$往后退开半步，勉强扯出个笑：\"是我太唐突了。\"",
+                "pb_com_touch_hug_Begin_19": "时间凝住的缘故，$self$没有半点挣动，呼吸也像被按下了暂停。",
+                "pb_com_touch_hug_Begin_20": "$self$维持着被碰触前的姿势，眼神空着，对贴近的温度毫无察觉。",
+                "pb_com_touch_hug_Refuse_10": "$self$叹了口气，偏开一点身子：\"不是讨厌你……只是这会儿不太方便。\"",
+                "pb_com_touch_hug_Refuse_11": "$self$脸微红着摇了摇头：\"别在这里突然抱过来，待会儿再说。\"",
+                "pb_com_touch_hug_29": "$self$的胸口停在半途，连肌肤上的温度都没来得及传开。",
+                "pb_com_touch_hug_30": "$self$直直望着前方空处，对这个拥抱一无所知。",
+                "pb_com_touch_hug_31": "感受到怀里传来的热度，$self$收紧臂弯，低声问：\"舒服吗？\"",
+                "pb_com_touch_hug_32": "$self$靠在$target$颈侧轻声呼吸，语气放得很柔：\"再多待一会儿吧。\"",
+                "pb_com_touch_hug_Refuse_12": "$self$揉着太阳穴避开$target$的手臂：\"刚醒别闹，让我先坐稳。\"",
+                "pb_com_touch_hug_Refuse_13": "睡意还没褪，$self$侧过身挡开这一抱：\"……过会儿再说。\"",
+                "pb_com_touch_hug_33": "温暖贴着身体，$self$嘴里嘟囔了句听不清的梦话，呼吸依旧绵长。",
+                "pb_com_touch_hug_34": "$self$没有睁眼，只是无意识地往怀里缩了缩，整个人彻底放松下来。",
+                "pb_com_touch_hug_35": "$self$保持着原本的神色，像什么都没发生过一样安静。",
+                "pb_com_touch_hug_36": "周围没有流动的风声，$self$也一动不动地停在那个抱姿里。",
+                "pb_com_touch_hug_37": "抱起来比想象中别扭，$self$调整着手臂的位置：\"等一下，姿势有点怪。\"",
+                "pb_com_touch_hug_38": "$self$没能抱稳，只好顺势拍了拍$target$的后背先收了手：\"失手了，抱歉。\"",
+                "pb_com_touch_hug_Begin_21": "昏迷中的$self$没有半点回应，连手指都软软垂着。",
+                "pb_com_touch_hug_Begin_22": "$self$的头无力地歪向一侧，胸口只有很浅的起伏。",
+                "pb_com_touch_hug_39": "鼻息均匀地拂过衣领，$self$在温暖里舒展开紧绷的眉眼。",
+                "pb_com_touch_hug_40": "$self$半梦半醒间往对方身侧靠了靠，随即又沉沉睡去。",
+                "pb_com_touch_hug_Ongoing_8": "$self$低声吐出一口气，把人稳稳圈在怀里，没急着分开。",
+                "pb_com_touch_hug_Ongoing_9": "$self$贴着对方耳侧低语了半句，肩头随之放沉下来。",
+                "pb_com_touch_hug_Begin_23": "$self$本来想退开，手抬到一半又放了下去，小声嘀咕：\"……算了，就一下啊。\"",
+                "pb_com_touch_hug_Begin_24": "被这么突然圈住，$self$脖子都红了，偏开视线道：\"你贴太近了，热。\"",
+                "pb_com_touch_hug_41": "隔着衣料传来的热意让$self$呼吸乱了半拍，手举在半空不知该往哪儿放：\"你这人怎么抱上就不撒手了……\"",
+                "pb_com_touch_hug_42": "$self$别开脸，嘴角却没忍住翘起来一点：\"……手感有那么好吗，抱这么紧。\"",
+                "pb_com_touch_hug_43": "刚睡醒的脑子转不过弯，$self$含糊地推了推$target$的肩膀：\"等下，我还没清醒呢。\"",
+                "pb_com_touch_hug_44": "$self$打了个哈欠，声音哑哑的：\"一大早的……先让我喘口气。\"",
+                "pb_com_touch_hug_45": "抱姿别扭得让人施展不开，$self$叹了口气，略带失望地拍拍$target$：\"算了，还是先松手吧。\"",
+                "pb_com_touch_hug_46": "$self$歪着头避开$target$的下巴，语气有点嫌弃：\"你这抱得也太敷衍了。\"",
+                "pb_com_touch_hug_47": "$self$被卡在别扭的角度里，动又动不了，语气烦躁：\"你能不能先把我解开？\"",
+                "pb_com_touch_hug_48": "$self$忍着不适扭了扭肩膀：\"抱成这样，是想勒死我吗。\"",
+                "pb_com_touch_hug_49": "$self$被抱紧时身体还是紧的，过了一会儿才慢慢松下来，声音发哑：\"……别勒太紧。\"",
+                "pb_com_touch_hug_50": "动弹不了反而让$self$没处可躲，只能硬着头皮承受贴上来的体温。",
+                "pb_com_touch_hug_Refuse_14": "$self$站在原地没动，语气冷淡：\"别拿我当跑腿的，我不打算碰人家。\"",
+                "pb_com_touch_hug_Refuse_15": "$self$嗤笑一声，抱着胳膊回绝$target$：\"想什么呢，我可没兴趣听你使唤。\"",
+                "pb_com_touch_hug_Begin_25": "身上动弹不得，$self$把下巴收紧，闷声道：\"趁人之危算什么本事。\"",
+                "pb_com_touch_hug_Begin_26": "$self$试着往后撤了半寸却被束缚拽住，只能硬邦邦地受着这一下贴近。",
+                "pb_com_touch_hug_51": "贴合的胸膛传来彼此的心跳，$self$笑了一声，手掌顺着$target$的后背轻轻摩挲：\"别急着松开。\"",
+                "pb_com_touch_hug_52": "$self$全身都松弛下来，下巴搁在$target$肩头，声音带着笑意：\"你身上好暖。\""
             },
             "en-us": {}
         }

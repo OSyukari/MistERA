@@ -236,7 +236,7 @@
                 "erav_debt_paid_kanon_first": "「这个月的利息，收到了。」\n「说实话，我没指望你头回就能凑齐。……看来没看错人。保持下去。」",
                 "erav_debt_paid_kanon_resumed": "「利息收到了。」\n「上个月的事，你心里有数。这个月能付上，就别再断了——我希望下次也能收到同样的数字。」",
                 "erav_debt_paid_kanon_routine": "「本月利息已入账。下个月照旧。」",
-                "erav_debt_paid_kanon_milestone1": "「顺带说句。算上这次，你交到桐生组手上的钱已经过了三百万。」\n「组里有人开始记住宫间这个名字了。是好事。」",
+                "erav_debt_paid_kanon_milestone1": "「顺带说句。算上这次，你交到桐生组手上的钱已经过了三百万。」\n「组里有人开始记住$self.name$这个名字了。是好事。」",
                 "erav_debt_paid_kanon_milestone2": "「你付给桐生组的钱，到今天已经过了五百万。」\n「能按时把钱送到的人，组里向来看得起。往后有些事，可以拿到台面上谈了。」",
                 "erav_debt_paid_kanon_milestone3": "「累计过了千万。」\n「到这个份上，你已经不只是欠债的人，而是桐生组的生意伙伴。有需要的话，来事务所找我。」"
             }

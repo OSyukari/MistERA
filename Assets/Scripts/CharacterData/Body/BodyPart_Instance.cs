@@ -259,6 +259,10 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
     public BodyInternal_Instance GetInternalByEquipRef(int equipRef)
     {
         foreach (BodyInternal_Instance i in internals) if (i.IsEquipped(equipRef)) return i;
+        // a condom on a worn strap-on
+        if (artificialInternals != null)
+            for (int i = 0; i < artificialInternals.Count; i++)
+                if (artificialInternals[i] != null && artificialInternals[i].IsEquipped(equipRef)) return artificialInternals[i];
         return null;
     }
     public BodyInternal_Instance GetRandInternalWithTagsLoose(List<string> tags)
@@ -614,6 +618,10 @@ public class BodyPart_Instance : I_CombatItem, I_TraceHolder
 
         // an organ item can also cover this part (crotch pasty: Clitoris + cover Lower) - clear the organ slots too
         foreach (BodyInternal_Instance i in this.internals) returnVal = i.UnequipItem(itemRefID) || returnVal;
+        // a condom on a worn strap-on
+        if (artificialInternals != null)
+            for (int i = 0; i < artificialInternals.Count; i++)
+                if (artificialInternals[i] != null) returnVal = artificialInternals[i].UnequipItem(itemRefID) || returnVal;
         if (returnVal) ClearEquipCache();
         return returnVal;
     }

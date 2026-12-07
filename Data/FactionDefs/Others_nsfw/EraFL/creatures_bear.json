@@ -40,8 +40,6 @@
     "middleName": "",
     "lastName": "",
     "nameDisplayFormat": "chara_fullname_firstToLast",
-    "origin": "charOrigin_none",
     "race": "creature_beastRace_bear",
-    "raceTemplate": "humanRaceAddon_standard",
-    "startingGift": "charOriginGift_none"
+    "raceTemplate": "humanRaceAddon_standard"
 }

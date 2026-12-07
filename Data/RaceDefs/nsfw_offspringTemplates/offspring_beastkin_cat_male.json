@@ -23,8 +23,6 @@
     "middleName": "",
     "lastName": "",
     "nameDisplayFormat": "chara_fullname_firstToLast",
-    "origin": "charOrigin_none",
     "race": "humanRace_beastkin_cat",
-    "raceTemplate": "humanRaceAddon_standard",
-    "startingGift": "charOriginGift_none"
+    "raceTemplate": "humanRaceAddon_standard"
 }

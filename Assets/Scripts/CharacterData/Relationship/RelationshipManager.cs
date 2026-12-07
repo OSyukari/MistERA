@@ -156,7 +156,9 @@ public class RelationshipManager
     }
     public void DailyRefresh(List<Manageable.DailyReportHandler.MiscMessageEntry> messages)
     {
+        bool hadDailyVars = this.kojoVariables_Daily.Count > 0;
         this.kojoVariables_Daily.Clear();
+        if (hadDailyVars) QuestOverrideService.NotifyDailyVariablesCleared();
         float total = 0;
         List<string> tooltips = new List<string>();
         if (Owner.isImprisoned)
@@ -196,12 +198,17 @@ public class RelationshipManager
         var targetList = isDaily ? kojoVariables_Daily : kojoVariables_Permanent;
         var key = rel.Target.RefID.ToString() + "||" + varID;
         targetList[key] = value;
+        QuestOverrideService.NotifyKojoVariableChanged(varID);
     }
     public bool RemoveKojoVariable(bool isDaily, Character_Relationship rel, string varID, out int value)
     {
         var targetList = isDaily ? kojoVariables_Daily : kojoVariables_Permanent;
         var key = rel.Target.RefID.ToString() + "||" + varID;
-        if (targetList.Remove(key, out value)) return true;
+        if (targetList.Remove(key, out value))
+        {
+            QuestOverrideService.NotifyKojoVariableChanged(varID);
+            return true;
+        }
         return false;
     }
     public void ModKojoVariable(bool isDaily, Character_Relationship rel, string varID, int value)
@@ -210,6 +217,7 @@ public class RelationshipManager
         var key = rel.Target.RefID.ToString() + "||" + varID;
         if (!targetList.ContainsKey(key)) targetList.Add(key, value);
         else targetList[key] += value;
+        QuestOverrideService.NotifyKojoVariableChanged(varID);
     }
 
     [JsonProperty] protected Dictionary<string, Character_Relationship> relationships_generic = new Dictionary<string, Character_Relationship>();

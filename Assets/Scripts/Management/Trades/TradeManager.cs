@@ -692,12 +692,14 @@ public class TradeManager
         {
             if (existing.owed == null) existing.owed = new ItemEntry(principal);
             else existing.owed.itemCount += principal == null ? 0 : principal.itemCount;
+            QuestOverrideService.NotifyDebtChanged(owner?.FactionID, lenderFactionID);
             return existing;
         }
 
         var debt = new Obligation_Debt(lenderFactionID, principal, debtClassID, paymentAmount);
         Obligations.Add(debt);
         NotifyTargetOfObligation(debt);
+        QuestOverrideService.NotifyDebtChanged(owner?.FactionID, lenderFactionID);
         return debt;
     }
 
@@ -713,6 +715,7 @@ public class TradeManager
         if (debt == null || !Obligations.Contains(debt)) return false;
         if (debt.owed == null || amount == null) return false;
         debt.owed.itemCount = Math.Max(0, debt.owed.itemCount - amount.itemCount);
+        QuestOverrideService.NotifyDebtChanged(owner?.FactionID, debt.targetFactionID);
         return true;
     }
 

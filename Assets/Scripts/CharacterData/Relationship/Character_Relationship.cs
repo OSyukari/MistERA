@@ -744,6 +744,14 @@ public class Character_Relationship
         this.isA_Personal = isA;
         OnRelationshioChange();
     }
+
+    public void ChangeBiologicalRelationship(string newID, bool isA = false)
+    {
+        relationshipTypeID_Bio = newID;
+        _Relationship_Bio = null;
+        this.isA_Bio = isA;
+        OnRelationshioChange();
+    }
     [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     string relationshipTypeID_Bio = "";

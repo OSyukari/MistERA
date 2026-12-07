@@ -12,10 +12,14 @@ public abstract class Character_SerializableBase
     public string baseID = "";
     public string title = "";
     public string firstName = "Jane", middleName = "", lastName = "Doe", nameDisplayFormat = "chara_fullname_firstToLast";
-    public string origin = "charOrigin_EmissaryoftheTower", race = "humanRace_human", raceTemplate = "humanRaceAddon_Magician", startingGift = "charOriginGift_none";
+    public string race = "humanRace_human", raceTemplate = "humanRaceAddon_Magician";
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public DateTime birthday;
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public List<string> raceTemplates = null;
     public bool playable = false;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public List<string> tags = new List<string>();
     public PortraitManager Portrait = null;
     /// <summary>
     /// Not listed as an option in the change-portrait-set menu (scr_canvas_changeportrait). Characters can still reset to their own template.

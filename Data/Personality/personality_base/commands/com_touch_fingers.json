@@ -21,7 +21,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_touch_fingers_Begin_3"
+                                "pb_com_touch_fingers_Begin_3",
+                                "pb_com_touch_fingers_Begin_15",
+                                "pb_com_touch_fingers_Begin_16"
                             ]
                         },
                         {
@@ -37,7 +39,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_touch_fingers_Begin_4"
+                                "pb_com_touch_fingers_Begin_4",
+                                "pb_com_touch_fingers_Begin_25",
+                                "pb_com_touch_fingers_Begin_26"
                             ]
                         },
                         {
@@ -58,7 +62,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_fingers_Begin_5"
+                                        "pb_com_touch_fingers_Begin_5",
+                                        "pb_com_touch_fingers_Begin_23",
+                                        "pb_com_touch_fingers_Begin_24"
                                     ]
                                 }
                             ]
@@ -74,7 +80,9 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_fingers_Begin_7"
+                                        "pb_com_touch_fingers_Begin_7",
+                                        "pb_com_touch_fingers_Begin_17",
+                                        "pb_com_touch_fingers_Begin_18"
                                     ]
                                 },
                                 {
@@ -88,7 +96,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被撫摸手指 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_fingers_Begin_8"
+                                        "pb_com_touch_fingers_Begin_8",
+                                        "pb_com_touch_fingers_Begin_21",
+                                        "pb_com_touch_fingers_Begin_22"
                                     ]
                                 },
                                 {
@@ -100,13 +110,17 @@
                                     ],
                                     "_comment": "2.2.1 开始被撫摸手指 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_touch_fingers_Begin_9"
+                                        "pb_com_touch_fingers_Begin_9",
+                                        "pb_com_touch_fingers_Begin_11",
+                                        "pb_com_touch_fingers_Begin_12"
                                     ]
                                 }
                             ],
                             "_comment": "2.2.2 开始被撫摸手指 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_touch_fingers_Begin_6"
+                                "pb_com_touch_fingers_Begin_6",
+                                "pb_com_touch_fingers_Begin_13",
+                                "pb_com_touch_fingers_Begin_14"
                             ],
                             "extraSelfPortraitTags": [
                                 "fear",
@@ -125,7 +139,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_fingers_Begin_10"
+                                "pb_com_touch_fingers_Begin_10",
+                                "pb_com_touch_fingers_Begin_19",
+                                "pb_com_touch_fingers_Begin_20"
                             ]
                         }
                     ],
@@ -152,7 +168,9 @@
                             ],
                             "_comment": "2.3.1 时停中 被撫摸手指 口上文",
                             "responses": [
-                                "pb_com_touch_fingers_5"
+                                "pb_com_touch_fingers_5",
+                                "pb_com_touch_fingers_43",
+                                "pb_com_touch_fingers_44"
                             ],
                             "variants": [
                                 {
@@ -168,7 +186,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被撫摸手指 口上文",
                                     "responses": [
-                                        "pb_com_touch_fingers_6"
+                                        "pb_com_touch_fingers_6",
+                                        "pb_com_touch_fingers_51",
+                                        "pb_com_touch_fingers_52"
                                     ]
                                 }
                             ]
@@ -186,7 +206,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 被撫摸手指 口上文",
                             "responses": [
-                                "pb_com_touch_fingers_7"
+                                "pb_com_touch_fingers_7",
+                                "pb_com_touch_fingers_31",
+                                "pb_com_touch_fingers_32"
                             ],
                             "variants": [
                                 {
@@ -200,7 +222,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被撫摸手指 口上文",
                                     "responses": [
-                                        "pb_com_touch_fingers_8"
+                                        "pb_com_touch_fingers_8",
+                                        "pb_com_touch_fingers_45",
+                                        "pb_com_touch_fingers_46"
                                     ]
                                 }
                             ]
@@ -222,7 +246,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_touch_fingers_9"
+                                        "pb_com_touch_fingers_9",
+                                        "pb_com_touch_fingers_39",
+                                        "pb_com_touch_fingers_40"
                                     ]
                                 }
                             ]
@@ -250,7 +276,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_fingers_12"
+                                                "pb_com_touch_fingers_12",
+                                                "pb_com_touch_fingers_25",
+                                                "pb_com_touch_fingers_26"
                                             ]
                                         },
                                         {
@@ -260,7 +288,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_fingers_13"
+                                                "pb_com_touch_fingers_13",
+                                                "pb_com_touch_fingers_29",
+                                                "pb_com_touch_fingers_30"
                                             ]
                                         },
                                         {
@@ -274,7 +304,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被撫摸手指 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_fingers_14"
+                                                "pb_com_touch_fingers_14",
+                                                "pb_com_touch_fingers_47",
+                                                "pb_com_touch_fingers_48"
                                             ]
                                         }
                                     ],
@@ -287,7 +319,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_touch_fingers_11"
+                                        "pb_com_touch_fingers_11",
+                                        "pb_com_touch_fingers_35",
+                                        "pb_com_touch_fingers_36"
                                     ]
                                 },
                                 {
@@ -303,7 +337,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_fingers_16"
+                                                "pb_com_touch_fingers_16",
+                                                "pb_com_touch_fingers_41",
+                                                "pb_com_touch_fingers_42"
                                             ]
                                         },
                                         {
@@ -318,12 +354,16 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被撫摸手指 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_fingers_17"
+                                                "pb_com_touch_fingers_17",
+                                                "pb_com_touch_fingers_27",
+                                                "pb_com_touch_fingers_28"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_touch_fingers_15"
+                                        "pb_com_touch_fingers_15",
+                                        "pb_com_touch_fingers_21",
+                                        "pb_com_touch_fingers_22"
                                     ]
                                 },
                                 {
@@ -333,12 +373,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_touch_fingers_18"
+                                        "pb_com_touch_fingers_18",
+                                        "pb_com_touch_fingers_37",
+                                        "pb_com_touch_fingers_38"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_touch_fingers_10"
+                                "pb_com_touch_fingers_10",
+                                "pb_com_touch_fingers_49",
+                                "pb_com_touch_fingers_50"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -353,7 +397,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_fingers_19"
+                                "pb_com_touch_fingers_19",
+                                "pb_com_touch_fingers_23",
+                                "pb_com_touch_fingers_24"
                             ],
                             "variants": [
                                 {
@@ -362,7 +408,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_touch_fingers_20"
+                                        "pb_com_touch_fingers_20",
+                                        "pb_com_touch_fingers_33",
+                                        "pb_com_touch_fingers_34"
                                     ]
                                 }
                             ]
@@ -410,7 +458,9 @@
                                     },
                                     "useActiveTags": false,
                                     "responses": [
-                                        "pb_com_touch_fingers_Refuse_2"
+                                        "pb_com_touch_fingers_Refuse_2",
+                                        "pb_com_touch_fingers_Refuse_10",
+                                        "pb_com_touch_fingers_Refuse_11"
                                     ]
                                 },
                                 {
@@ -430,7 +480,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被撫摸手指 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_fingers_Refuse_3"
+                                        "pb_com_touch_fingers_Refuse_3",
+                                        "pb_com_touch_fingers_Refuse_8",
+                                        "pb_com_touch_fingers_Refuse_9"
                                     ]
                                 },
                                 {
@@ -449,7 +501,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被撫摸手指 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_touch_fingers_Refuse_4"
+                                        "pb_com_touch_fingers_Refuse_4",
+                                        "pb_com_touch_fingers_Refuse_12",
+                                        "pb_com_touch_fingers_Refuse_13"
                                     ]
                                 }
                             ],
@@ -468,7 +522,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_touch_fingers_Refuse_5"
+                                "pb_com_touch_fingers_Refuse_5",
+                                "pb_com_touch_fingers_Refuse_6",
+                                "pb_com_touch_fingers_Refuse_7"
                             ]
                         }
                     ],
@@ -490,13 +546,17 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_touch_fingers_Ongoing_2"
+                                        "pb_com_touch_fingers_Ongoing_2",
+                                        "pb_com_touch_fingers_Ongoing_6",
+                                        "pb_com_touch_fingers_Ongoing_7"
                                     ]
                                 }
                             ],
                             "_comment": "受方 → NPC ｜ 结束",
                             "responses": [
-                                "pb_com_touch_fingers_Ongoing_1"
+                                "pb_com_touch_fingers_Ongoing_1",
+                                "pb_com_touch_fingers_Ongoing_8",
+                                "pb_com_touch_fingers_Ongoing_9"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -511,7 +571,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_fingers_Ongoing_3"
+                                "pb_com_touch_fingers_Ongoing_3",
+                                "pb_com_touch_fingers_Ongoing_4",
+                                "pb_com_touch_fingers_Ongoing_5"
                             ]
                         }
                     ]
@@ -522,42 +584,104 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_touch_fingers_Begin_3": "(unimplemented)",
-                "pb_com_touch_fingers_Begin_4": "(unimplemented)",
-                "pb_com_touch_fingers_Begin_5": "(unimplemented)",
-                "pb_com_touch_fingers_Begin_6": "(unimplemented)",
-                "pb_com_touch_fingers_Begin_7": "(unimplemented)",
-                "pb_com_touch_fingers_Begin_8": "(unimplemented)",
-                "pb_com_touch_fingers_Begin_9": "(unimplemented)",
-                "pb_com_touch_fingers_Begin_10": "(unimplemented)",
-                "pb_com_touch_fingers_5": "(unimplemented)",
-                "pb_com_touch_fingers_6": "(unimplemented)",
-                "pb_com_touch_fingers_7": "(unimplemented)",
-                "pb_com_touch_fingers_8": "(unimplemented)",
-                "pb_com_touch_fingers_9": "(unimplemented)",
-                "pb_com_touch_fingers_10": "(unimplemented)",
-                "pb_com_touch_fingers_11": "(unimplemented)",
-                "pb_com_touch_fingers_12": "(unimplemented)",
-                "pb_com_touch_fingers_13": "(unimplemented)",
-                "pb_com_touch_fingers_14": "(unimplemented)",
-                "pb_com_touch_fingers_15": "(unimplemented)",
-                "pb_com_touch_fingers_16": "(unimplemented)",
-                "pb_com_touch_fingers_17": "(unimplemented)",
-                "pb_com_touch_fingers_18": "(unimplemented)",
-                "pb_com_touch_fingers_19": "(unimplemented)",
-                "pb_com_touch_fingers_20": "(unimplemented)",
+                "pb_com_touch_fingers_Begin_3": "$self$垂在身侧的手指任人拨弄，指节没有半点回勾的力道。",
+                "pb_com_touch_fingers_Begin_4": "$self$睡得正沉，手指被轻轻握住时只无意识地蜷了半寸，没睁眼。",
+                "pb_com_touch_fingers_Begin_5": "$self$昏迷未醒，手指软绵绵地任人揉捏，没有半点回应。",
+                "pb_com_touch_fingers_Begin_6": "$self$猛地想抽回手，声音发颤：\"别、别碰我……你要干什么？\"",
+                "pb_com_touch_fingers_Begin_7": "$self$手腕被绑得动弹不得，手指被摸到时猛地攥紧，咬牙道：\"……拿开！\"",
+                "pb_com_touch_fingers_Begin_8": "$self$闭上眼松开手指，任由$target$揉捏指节：\"……手挺暖的。\"",
+                "pb_com_touch_fingers_Begin_9": "$self$手指下意识缩了缩，脸很快热起来：\"喂、突然摸手干嘛……\"",
+                "pb_com_touch_fingers_Begin_10": "$self$用指腹顺着$target$的指节一寸寸往下捋，低笑道：\"手指挺修长的嘛。\"",
+                "pb_com_touch_fingers_5": "停滞的时间里，$self$目光空茫，对手上的动作全无知觉。",
+                "pb_com_touch_fingers_6": "时间仍未流动，$self$的手指任人捏弄，脸上没有半点表情。",
+                "pb_com_touch_fingers_7": "熟睡中的$self$呼吸均匀，任由指尖在掌心和指缝间来回轻划。",
+                "pb_com_touch_fingers_8": "$self$在睡梦里轻哼了一声，手指无意识地反扣住那只手一点，很快又松开。",
+                "pb_com_touch_fingers_9": "$self$仍旧昏迷不醒，手指软软地垂在掌心里，全无反应。",
+                "pb_com_touch_fingers_10": "$self$等$target$松了手，平淡地活动了下指节：\"……行了，摸够了吧。\"",
+                "pb_com_touch_fingers_11": "指尖和指缝被揉得发热发软，$self$呼吸乱了半拍，耳尖红透：\"……喂，谁准你摸指缝的。\"",
+                "pb_com_touch_fingers_12": "指尖和指缝被反复摩挲得发烫，$self$喘息渐重，咬牙忍住没哼出声：\"……混账。\"",
+                "pb_com_touch_fingers_13": "$self$刚醒就被揉了会儿手指，迷糊地眨眨眼：\"……手好暖，挺舒服的。\"",
+                "pb_com_touch_fingers_14": "指腹顺着指缝和敏感的指肚来回摩擦，$self$呼吸微促，反手扣紧$target$：\"……别老蹭那儿，怪痒的。\"",
+                "pb_com_touch_fingers_15": "$self$猛地抽回手，沉下脸揉着指节：\"摸够没有？下手这么没轻没重！\"",
+                "pb_com_touch_fingers_16": "指节被反向拧得生疼，$self$被绑着没法躲，怒骂道：\"嘶——你想掰断我手指吗？！\"",
+                "pb_com_touch_fingers_17": "$self$嘶了一声抽回手，甩着发疼的指节：\"……指甲刮到肉了，好疼。\"",
+                "pb_com_touch_fingers_18": "$self$刚睁眼就感觉手指被人捏着，迷糊地抽回手：\"……干嘛啊，我手又没抽筋。\"",
+                "pb_com_touch_fingers_19": "$self$指尖不小心刮到了甲缝，连忙松开：\"……哎，弄疼你了？\"",
+                "pb_com_touch_fingers_20": "掌心里的手指渐渐暖热起来，$self$顺势十指相扣，低声笑道：\"这么乖啊。\"",
                 "pb_com_touch_fingers_Refuse_1": "(unimplemented)",
-                "pb_com_touch_fingers_Refuse_rec_1": "$self$避开了$target$伸向手指的手。\n\"别碰我的手，现在不太方便。\"",
-                "pb_com_touch_fingers_Refuse_rec_2": "$self$把手往回一缩，摇头拒绝。\n\"不要随便摸这里。\"",
-                "pb_com_touch_fingers_Refuse_fb_1": "$self$皱起眉，护住自己的手指。\n\"别乱碰。\"",
-                "pb_com_touch_fingers_Refuse_fb_2": "$self$冷下脸推开那只手。\n\"我说过了，不行。\"",
-                "pb_com_touch_fingers_Refuse_2": "(unimplemented)",
-                "pb_com_touch_fingers_Refuse_3": "(unimplemented)",
-                "pb_com_touch_fingers_Refuse_4": "(unimplemented)",
-                "pb_com_touch_fingers_Refuse_5": "(unimplemented)",
-                "pb_com_touch_fingers_Ongoing_1": "(unimplemented)",
-                "pb_com_touch_fingers_Ongoing_2": "(unimplemented)",
-                "pb_com_touch_fingers_Ongoing_3": "(unimplemented)"
+                "pb_com_touch_fingers_Refuse_rec_1": "$self$侧身避开$target$伸向手指的手，沉声道：\"别碰我的手，现在不方便。\"",
+                "pb_com_touch_fingers_Refuse_rec_2": "$self$把手指往回一缩，抬手挡开：\"不要随便摸这里。\"",
+                "pb_com_touch_fingers_Refuse_fb_1": "$self$皱起眉护住手腕：\"别乱碰。\"",
+                "pb_com_touch_fingers_Refuse_fb_2": "$self$冷下脸拍开那只手：\"我说过了，不行。\"",
+                "pb_com_touch_fingers_Refuse_2": "$self$刚醒过来，直接把手缩回被角：\"别碰，我手还麻着呢。\"",
+                "pb_com_touch_fingers_Refuse_3": "$self$笑着把自己的手抽回来：\"这会儿手心全是汗，下次再让你牵。\"",
+                "pb_com_touch_fingers_Refuse_4": "$self$往回缩了缩手，干笑两声：\"别突然摸手指啊，怪不好意思的。\"",
+                "pb_com_touch_fingers_Refuse_5": "$self$收回扑空的手，耸耸肩：\"好吧，不让牵就不牵。\"",
+                "pb_com_touch_fingers_Ongoing_1": "$self$手指被揉得发软，呼出一口热气：\"……别老摩挲指缝了，怪痒的。\"",
+                "pb_com_touch_fingers_Ongoing_2": "$self$任由手指被人把玩着，余光瞥见$target$在看，耳根一下子烧红了。",
+                "pb_com_touch_fingers_Ongoing_3": "$self$指尖还在对方指节和指缝间慢慢游走，掌心传来的热度让人有点心猿意马。",
+                "pb_com_touch_fingers_21": "$self$往后退开半步护住手，冷眼看过来：\"别乱动手动脚。\"",
+                "pb_com_touch_fingers_22": "指骨被捏得生疼，$self$烦躁地啧了一声，直接把手背到身后。",
+                "pb_com_touch_fingers_Ongoing_4": "$self$低头看着相触的十指，拇指在对方手背上轻轻打转。",
+                "pb_com_touch_fingers_Ongoing_5": "$self$又捏了捏对方发软的指腹，没急着把手松开。",
+                "pb_com_touch_fingers_Refuse_6": "见对方护着手，$self$干笑两声退开：\"我就想摸一下，至于这么防着吗。\"",
+                "pb_com_touch_fingers_Refuse_7": "$self$把手指插回裤袋：\"真小气。\"",
+                "pb_com_touch_fingers_Begin_11": "被这么摩挲着指腹，$self$有点不自在地偏开视线：\"……怪痒的，别乱抠指缝。\"",
+                "pb_com_touch_fingers_Begin_12": "$self$抬眼看了$target$一下没抽回手，小声嘀咕：\"……好歹提前说一声啊。\"",
+                "pb_com_touch_fingers_Refuse_8": "$self$叹了口气偏开身子：\"现在不太方便，待会儿再说吧。\"",
+                "pb_com_touch_fingers_Refuse_9": "$self$有些不好意思地握紧手指：\"别在这种时候摸指缝，怪痒的。\"",
+                "pb_com_touch_fingers_Begin_13": "手指被攥住让$self$浑身发抖，呼吸一下子乱了：\"放开我！\"",
+                "pb_com_touch_fingers_Begin_14": "$self$脸色煞白地盯着$target$，慌乱地往后缩：\"走开……\"",
+                "pb_com_touch_fingers_23": "见$target$把手往回缩，$self$尴尬地松开手：\"抱歉，力道重了。\"",
+                "pb_com_touch_fingers_24": "$self$摸了摸鼻子撤开：\"行，我不乱捏了。\"",
+                "pb_com_touch_fingers_25": "挣不开束缚，$self$指尖微微发抖，只能偏过脸不看$target$：\"……摸够了没。\"",
+                "pb_com_touch_fingers_26": "掌心里的热度一路烧上耳根，$self$声音发哑：\"……别再舔着指节揉了。\"",
+                "pb_com_touch_fingers_Begin_15": "时间静止着，$self$目光直直停在半空，对指尖传来的触碰全无知觉。",
+                "pb_com_touch_fingers_Begin_16": "$self$连呼吸都没有起伏，安静得像一具木偶。",
+                "pb_com_touch_fingers_27": "一点氛围都没了，$self$叹了口气拍开$target$的手：\"算了，越揉越疼。\"",
+                "pb_com_touch_fingers_28": "$self$揉着被掰得生疼的手指，眼神颇为失望：\"不会轻点吗……\"",
+                "pb_com_touch_fingers_29": "睡意顺着指尖的暖意散开，$self$打了个哈欠笑起来：\"大清早这么粘人啊。\"",
+                "pb_com_touch_fingers_30": "$self$揉了揉眼睛，反手轻轻勾住$target$的指尖：\"……醒了行吧。\"",
+                "pb_com_touch_fingers_Begin_17": "挣不开束缚，$self$只能别过脸忍着指节上的触碰，声音发沉：\"少碰我。\"",
+                "pb_com_touch_fingers_Begin_18": "指缝被强行挤进来摩挲，$self$耳根发烫，冷冷瞪向$target$：\"有意思吗？\"",
+                "pb_com_touch_fingers_31": "$self$睡得太沉，哪怕十指被人轻轻握住也没睁眼。",
+                "pb_com_touch_fingers_32": "鼻息安稳地落在枕边，$self$在睡梦里显得格外放松。",
+                "pb_com_touch_fingers_Ongoing_6": "指缝传来的酥麻让人呼吸微乱，$self$偏开视线冲$target$那边小声道：\"……别这么盯着看。\"",
+                "pb_com_touch_fingers_Ongoing_7": "察觉到$target$的目光，$self$有些局促地蜷了蜷指尖。",
+                "pb_com_touch_fingers_33": "$self$指腹反复搓揉着$target$敏感的指腹和指缝，呼吸微沉：\"抖成这样，很敏感嘛。\"",
+                "pb_com_touch_fingers_34": "察觉到$target$回勾了一下指尖，$self$唇角带着笑：\"看来挺喜欢的。\"",
+                "pb_com_touch_fingers_Refuse_10": "$self$迷糊地避开$target$的手指：\"等等，先让我醒醒神。\"",
+                "pb_com_touch_fingers_Refuse_11": "$self$皱眉躲开那只手：\"刚醒别闹。\"",
+                "pb_com_touch_fingers_35": "指腹擦过掌心和指根带起一阵细碎的战栗，$self$嘴硬道：\"……手感有那么好吗，握这么久。\"",
+                "pb_com_touch_fingers_36": "整张脸都烧了起来，$self$没抽回手，只偏开视线小声道：\"……也就这一次啊。\"",
+                "pb_com_touch_fingers_37": "睡意还没褪，$self$揉了揉眼睛：\"大清早玩我手指干什么？\"",
+                "pb_com_touch_fingers_38": "$self$打着哈欠皱起眉：\"先让我醒醒神行不行……\"",
+                "pb_com_touch_fingers_Begin_19": "$self$把$target$的手指拢进掌心揉按，声音放轻：\"有点凉啊，我帮你捂捂。\"",
+                "pb_com_touch_fingers_Begin_20": "$self$指尖挤进$target$的指缝里慢慢摩挲，眼神柔软：\"别紧张。\"",
+                "pb_com_touch_fingers_Begin_21": "指尖传来的酥痒顺着掌心漫开，$self$耳根微红，低笑一声：\"就这么喜欢玩手？\"",
+                "pb_com_touch_fingers_Begin_22": "$self$顺势把手指往$target$掌心里靠了靠，声音放轻：\"……嗯，随你摸吧。\"",
+                "pb_com_touch_fingers_Begin_23": "失去意识的$self$指尖冰凉，连被握紧时也没动弹一下。",
+                "pb_com_touch_fingers_Begin_24": "$self$一动不动地躺着，只剩胸口极浅的起伏。",
+                "pb_com_touch_fingers_39": "失去意识的$self$没有任何躲闪，脸色苍白。",
+                "pb_com_touch_fingers_40": "任凭这番揉弄持续着，$self$始终没有半点转醒的迹象。",
+                "pb_com_touch_fingers_Begin_25": "熟睡中的$self$呼吸平缓，任由温热的指腹擦过指节。",
+                "pb_com_touch_fingers_Begin_26": "$self$在睡梦里含糊地咕哝了一声，手掌依旧松松地摊着。",
+                "pb_com_touch_fingers_Ongoing_8": "掌心传来的温度越来越高，$self$喉间溢出一声轻哼，没再抽手。",
+                "pb_com_touch_fingers_Ongoing_9": "$self$指尖微微发颤，偏开脸小声道：\"……摸够了没有。\"",
+                "pb_com_touch_fingers_41": "生硬的力道扯得关节发痛，$self$喘着粗气瞪向$target$：\"故意的吧！\"",
+                "pb_com_touch_fingers_42": "$self$猛地攥紧拳头想挣开那只手，声音里全是火气：\"放手！\"",
+                "pb_com_touch_fingers_43": "$self$维持着原本的姿态，指节僵直而毫无生气。",
+                "pb_com_touch_fingers_44": "周围静悄悄的，$self$丝毫不知道自己的手指正被人反复把玩。",
+                "pb_com_touch_fingers_Refuse_12": "$self$把手指攥成拳藏到身后，尴尬道：\"这个……还是算了吧。\"",
+                "pb_com_touch_fingers_Refuse_13": "$self$耳根微红地偏开视线：\"……手有什么好摸的。\"",
+                "pb_com_touch_fingers_45": "$self$呼吸平缓，指节被揉热了也依旧没醒，眉心舒展。",
+                "pb_com_touch_fingers_46": "$self$嘴里含糊地嘟囔了半句梦话，翻了个身又沉沉睡去。",
+                "pb_com_touch_fingers_47": "$self$眼尾泛红地笑了一声，任由$target$把玩着自己的手：\"十指连心听过没……\"",
+                "pb_com_touch_fingers_48": "掌心传来的热意让人心头发软，$self$低声道：\"再牵一会儿吧。\"",
+                "pb_com_touch_fingers_49": "$self$把手抽回来插进兜里，声音平淡：\"有事直说就行。\"",
+                "pb_com_touch_fingers_50": "被捏了几下，$self$只冷淡地瞥了$target$一眼：\"差不多得了。\"",
+                "pb_com_touch_fingers_51": "$self$定在原地，连指尖都没回勾一下。",
+                "pb_com_touch_fingers_52": "无论手指怎么在指缝间游走，$self$始终像尊木偶般安静。"
             },
             "en-us": {}
         }

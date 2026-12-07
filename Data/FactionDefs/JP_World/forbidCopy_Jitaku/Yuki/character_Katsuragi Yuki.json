@@ -72,7 +72,7 @@
       { "ID": "clothing_skin_panty" },
       { "ID": "clothing_jp_lace_ankle_socks" },
       { "ID": "clothing_jp_offshoulder_onepiece" },
-      { "ID": "clothing_jp_aoy_casual_sneakers" }
+      { "ID": "clothing_jp_casual_sneakers" }
     ],
         "_comment_defaultHairstyle": "Semi-long wavy brown hair worn down (portrait; source doc mentioned a ponytail but the portrait shows it loose).",
         "defaultHairstyle": {
@@ -85,8 +85,6 @@
     "middleName": "",
     "lastName": "Jitaku_Katsuragi_lastname",
     "nameDisplayFormat": "chara_fullname_lastToFirst",
-    "origin": "charOrigin_none",
     "race": "humanRace_human",
-    "raceTemplate": "humanRaceAddon_standard",
-    "startingGift": "charOriginGift_none"
+    "raceTemplate": "humanRaceAddon_standard"
 }

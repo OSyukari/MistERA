@@ -36,6 +36,16 @@ public class COM_EquipSingleUseItem : COM
         }
     }
 
+    [JsonIgnore] Item_Base _itemBase = null;
+    [JsonIgnore] Item_Base ItemBase
+    {
+        get
+        {
+            if (_itemBase == null || _itemBase.ID != itemID) _itemBase = scr_System_Serializer.current?.GetByNameOrID_Item_Base(itemID);
+            return _itemBase;
+        }
+    }
+
     /// <summary>The wearer of one pair: the doer (self / by target), else the receiver.</summary>
     public Character_Trainable WearerOf(Character_Trainable doer, Character_Trainable receiver)
     {
@@ -77,6 +87,13 @@ public class COM_EquipSingleUseItem : COM
             if (!remove && IsWornUnused(worn))
             {
                 tooltip?.Add(LocalizeDictionary.QueryThenParse("ui_singleUse_alreadyWorn").Replace("$name$", wearer.FirstName));
+                return false;
+            }
+            // nothing to wear it on: the BodyTags requirement also counts artificial organs, but a condom only fits a
+            // natural penis or a worn strap-on that ejaculates (Character_Body.HasMainSlotsFor)
+            if (!remove && worn == null && ItemBase != null && !wearer.Body.HasMainSlotsFor(ItemBase))
+            {
+                tooltip?.Add(LocalizeDictionary.QueryThenParse("ui_singleUse_cannotWear").Replace("$name$", wearer.FirstName));
                 return false;
             }
         }

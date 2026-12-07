@@ -255,7 +255,7 @@ public class Character_Personality
     /// visit's) are folded into the same results.Clear()'d list in one pass so none overwrites another; callers must not
     /// call this multiple times into the same results list.
     /// </summary>
-    public void CollectApplicableAcceptanceMods(Character_Trainable self, bool isDoer, Character_Trainable target, EvaluationPackage ep, ref List<string> tooltip, List<PersonalityAcceptanceMod> results, List<PersonalityAcceptanceMod> memberTypeMods = null, List<PersonalityAcceptanceMod> memberTypeMods2 = null, List<PersonalityAcceptanceMod> activityMods = null)
+    public void CollectApplicableAcceptanceMods(Character_Trainable self, bool isDoer, Character_Trainable target, EvaluationPackage ep, ref List<string> tooltip, List<PersonalityAcceptanceMod> results, List<PersonalityAcceptanceMod> memberTypeMods = null, List<PersonalityAcceptanceMod> memberTypeMods2 = null, List<PersonalityAcceptanceMod> activityMods = null, List<PersonalityAcceptanceMod> questMods = null)
     {
         results.Clear();
         if (AcceptanceMods != null)
@@ -272,6 +272,10 @@ public class Character_Personality
 
         if (activityMods != null)
             foreach (var mod in activityMods)
+                CollectAcceptanceModRecursive(mod, self, target, ep, ref tooltip, results);
+
+        if (questMods != null)
+            foreach (var mod in questMods)
                 CollectAcceptanceModRecursive(mod, self, target, ep, ref tooltip, results);
     }
 
@@ -292,9 +296,10 @@ public class Character_Personality
     /// CollectApplicableAcceptanceMods) whose Requirement_KojoFetch names kojoID, that validates for self/target and
     /// has a Result_EvaluationPackage.overrideKojoEventID. Empty when none - the fetch keeps kojoID.
     /// </summary>
-    public string FindKojoFetchOverride(Character_Trainable self, Character_Trainable target, string kojoID, List<PersonalityAcceptanceMod> memberTypeMods = null, List<PersonalityAcceptanceMod> memberTypeMods2 = null, List<PersonalityAcceptanceMod> activityMods = null)
+    public string FindKojoFetchOverride(Character_Trainable self, Character_Trainable target, string kojoID, List<PersonalityAcceptanceMod> memberTypeMods = null, List<PersonalityAcceptanceMod> memberTypeMods2 = null, List<PersonalityAcceptanceMod> activityMods = null, List<PersonalityAcceptanceMod> questMods = null)
     {
-        var found = FindKojoFetchOverride(AcceptanceMods, self, target, kojoID);
+        var found = FindKojoFetchOverride(questMods, self, target, kojoID);
+        if (found == "") found = FindKojoFetchOverride(AcceptanceMods, self, target, kojoID);
         if (found == "") found = FindKojoFetchOverride(memberTypeMods, self, target, kojoID);
         if (found == "") found = FindKojoFetchOverride(memberTypeMods2, self, target, kojoID);
         if (found == "") found = FindKojoFetchOverride(activityMods, self, target, kojoID);

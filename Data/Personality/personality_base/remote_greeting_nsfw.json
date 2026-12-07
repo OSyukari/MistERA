@@ -1,0 +1,59 @@
+{
+    "_doc": "口上loose entry文件：远程通讯接听问候口上（男性，personality_base，性行为分支）。由 Data/Events/RemoteCommunication.json 按目标当前性行为状态调用 RemoteGreeting_Sex_Solo / _Duo / _Group / _Raped。模板：response。",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "RemoteGreeting_Sex_Solo",
+                    "_comment": "$self$正在自慰时接听$target$的电话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"……喂？呃，我这边现在不太方便，有事快说。\"",
+                        "\"哈……喂？没事，就是手头有点忙，你说吧。\"",
+                        "\"唔……喂，稍等一下……行了，什么事？\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "RemoteGreeting_Sex_Duo",
+                    "_comment": "$self$正在双人性行为时接听$target$的电话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"哈……喂？我现在正忙着办正事呢，晚点再说行吗？\"",
+                        "\"唔……喂？这边有人在，长话短说。\"",
+                        "\"呼……喂，什么事？我现在腾不开手啊。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "RemoteGreeting_Sex_Group",
+                    "_comment": "$self$正在多人性行为时接听$target$的电话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"哈啊……喂？这边人多得乱套了，你有什么急事？\"",
+                        "\"唔……喂？别管这边的动静，快说找我干嘛。\"",
+                        "\"呼……喂，我这边现在实在抽不开身啊……\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "RemoteGreeting_Sex_Raped",
+                    "_comment": "$self$正在遭受强迫性行为时接听$target$的电话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"呃……！喂……快、快来帮我……！\"",
+                        "\"唔……放开……喂？！听得见吗，我这边出事了……！\"",
+                        "\"哈……喂……别挂……我现在走不掉……\""
+                    ] } ],
+                    "template": "response"
+                }
+            }
+        ]
+    }
+}

@@ -34,6 +34,47 @@ public class ImageSpriteEquipSelector
 
     static readonly BodyEquipLayer[] WearLayers = { BodyEquipLayer.Skin, BodyEquipLayer.Inner, BodyEquipLayer.Outer };
 
+    /// <summary>
+    /// True when drawing a template preview (c == null) or an unregistered character with nothing equipped (e.g. character editor).
+    /// In this case ImageSprite treats the character as wearing neutral Inner clothing on Torso/Lower instead of drawing naked.
+    /// </summary>
+    public static bool AssumeNeutralClothing(Character_Trainable c)
+    {
+        if (c == null) return true;
+        return c.RefID < 0 && (c.Body == null || c.Body.EquippedItemRefs == null || c.Body.EquippedItemRefs.Count == 0);
+    }
+
+    /// <summary>Matches as if wearing a generic visible Inner-layer outfit covering Torso and Lower (no special item tags).</summary>
+    public bool MatchesNeutral()
+    {
+        if (itemTags != null && itemTags.Count > 0) return false;
+        if (visible.HasValue && !visible.Value) return false;
+        if (!LayerAllowed(BodyEquipLayer.Inner)) return false;
+        return SlotAllowed(BodyPartEquipSlot.Torso) || SlotAllowed(BodyPartEquipSlot.Lower);
+    }
+
+    public static bool IsNeutralSlotClothed(BodyPartEquipSlot slot)
+    {
+        return slot == BodyPartEquipSlot.Torso || slot == BodyPartEquipSlot.Lower;
+    }
+
+    public static bool IsNeutralSlotExposed(BodyPartEquipSlot slot)
+    {
+        switch (slot)
+        {
+            case BodyPartEquipSlot.Torso:
+            case BodyPartEquipSlot.Breasts:
+            case BodyPartEquipSlot.Nipples:
+            case BodyPartEquipSlot.Lower:
+            case BodyPartEquipSlot.Vagina:
+            case BodyPartEquipSlot.Clitoris:
+            case BodyPartEquipSlot.Anus:
+                return false;
+            default:
+                return true;
+        }
+    }
+
     public bool Matches(Character_Body body)
     {
         var parts = body?.Body;
@@ -237,32 +278,49 @@ public class ImageSpriteGate
                 if (c == null || !Conditions[i].Validate(c)) return false;
         }
         var body = c?.Body;
+        bool neutral = ImageSpriteEquipSelector.AssumeNeutralClothing(c);
         if (equip != null)
         {
             for (int i = 0; i < equip.Count; i++)
-                if (body == null || equip[i] == null || !equip[i].Matches(body)) return false;
+            {
+                if (equip[i] == null) return false;
+                if (neutral) { if (!equip[i].MatchesNeutral()) return false; }
+                else if (body == null || !equip[i].Matches(body)) return false;
+            }
         }
         if (equipAny != null && equipAny.Count > 0)
         {
             bool any = false;
             for (int i = 0; i < equipAny.Count && !any; i++)
-                any = body != null && equipAny[i] != null && equipAny[i].Matches(body);
+            {
+                if (equipAny[i] == null) continue;
+                any = neutral ? equipAny[i].MatchesNeutral() : (body != null && equipAny[i].Matches(body));
+            }
             if (!any) return false;
         }
-        if (equipExclude != null && body != null)
+        if (equipExclude != null && (neutral || body != null))
         {
             for (int i = 0; i < equipExclude.Count; i++)
-                if (equipExclude[i] != null && equipExclude[i].Matches(body)) return false;
+            {
+                if (equipExclude[i] == null) continue;
+                if (neutral ? equipExclude[i].MatchesNeutral() : equipExclude[i].Matches(body)) return false;
+            }
         }
         if (exposed != null)
         {
             for (int i = 0; i < exposed.Count; i++)
-                if (body == null || !ImageSpriteEquipSelector.IsSlotExposed(body, exposed[i])) return false;
+            {
+                if (neutral) { if (!ImageSpriteEquipSelector.IsNeutralSlotExposed(exposed[i])) return false; }
+                else if (body == null || !ImageSpriteEquipSelector.IsSlotExposed(body, exposed[i])) return false;
+            }
         }
         if (clothed != null)
         {
             for (int i = 0; i < clothed.Count; i++)
-                if (body == null || !ImageSpriteEquipSelector.IsSlotClothed(body, clothed[i])) return false;
+            {
+                if (neutral) { if (!ImageSpriteEquipSelector.IsNeutralSlotClothed(clothed[i])) return false; }
+                else if (body == null || !ImageSpriteEquipSelector.IsSlotClothed(body, clothed[i])) return false;
+            }
         }
         return true;
     }

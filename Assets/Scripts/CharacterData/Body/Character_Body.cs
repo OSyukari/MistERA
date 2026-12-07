@@ -962,6 +962,55 @@ public class Character_Body
     }
 
     /// <summary>
+    /// The body parts, else biological organs, carrying this "Layer||Slot" main key. catchesLoad (the item has
+    /// ItemComponent_Contents - a condom): a worn strap-on that ejaculates carries it too when nothing else does.
+    /// </summary>
+    List<MainSlotCarrier> CollectMainSlotCarriers(string key, bool catchesLoad, BodyInternal_Instance targetOrgan = null)
+    {
+        var carriers = new List<MainSlotCarrier>();
+        foreach (BodyPart_Instance part in Body)
+            if (part.HasMainKey(key)) carriers.Add(new MainSlotCarrier(part));
+        if (carriers.Count == 0)
+        {
+            if (targetOrgan != null && !targetOrgan.IsArtificial && targetOrgan.HasMainKey(key))
+                carriers.Add(new MainSlotCarrier(targetOrgan));
+            else
+            {
+                foreach (BodyPart_Instance part in Body)
+                    for (int o = 0; o < part.internals.Count; o++)
+                        if (part.internals[o].HasMainKey(key)) carriers.Add(new MainSlotCarrier(part.internals[o]));
+            }
+        }
+        if (carriers.Count == 0 && catchesLoad)
+        {
+            foreach (BodyPart_Instance part in Body)
+            {
+                if (part.artificialInternals == null) continue;
+                for (int o = 0; o < part.artificialInternals.Count; o++)
+                {
+                    var organ = part.artificialInternals[o];
+                    if (organ != null && organ.CumVolume > 0 && organ.HasMainKey(key)) carriers.Add(new MainSlotCarrier(organ));
+                }
+            }
+        }
+        return carriers;
+    }
+
+    /// <summary>
+    /// Some body part / organ carries every main slot of this item (as equipping it would resolve them, ignoring what is
+    /// worn there now): e.g. a condom needs a penis - natural, or a worn strap-on that ejaculates.
+    /// </summary>
+    public bool HasMainSlotsFor(Item_Base itemBase)
+    {
+        var eq = itemBase?.GetCompTemplateByID("ItemComponent_Equippable")?.comp_Equippable;
+        if (eq == null || eq.equipSlot == null || eq.equipSlot.Count == 0) return false;
+        bool catchesLoad = itemBase.GetCompTemplateByID("ItemComponent_Contents")?.comp_Contents != null;
+        foreach (var slot in eq.equipSlot)
+            if (CollectMainSlotCarriers(eq.equipLayer.ToString() + "||" + slot.ToString(), catchesLoad).Count == 0) return false;
+        return true;
+    }
+
+    /// <summary>
     /// Every equipSlot key of the item with the body parts or biological organs carrying it, first part first (left-first,
     /// like the legacy per-part loop for Hand / Thigh pairs). Supports items spanning body parts and organs (e.g. double
     /// strap-on: Lower on Pelvis + Vagina on Vagina). keys[i] is claimed on candidates[i]; duplicate slots resolve once.
@@ -980,20 +1029,7 @@ public class Character_Body
         {
             string key = comp.equipLayer.ToString() + "||" + slot.ToString();
             if (!seen.Add(key)) continue;
-            var carriers = new List<MainSlotCarrier>();
-            foreach (BodyPart_Instance part in Body)
-                if (part.HasMainKey(key)) carriers.Add(new MainSlotCarrier(part));
-            if (carriers.Count == 0)
-            {
-                if (targetOrgan != null && !targetOrgan.IsArtificial && targetOrgan.HasMainKey(key))
-                    carriers.Add(new MainSlotCarrier(targetOrgan));
-                else
-                {
-                    foreach (BodyPart_Instance part in Body)
-                        for (int o = 0; o < part.internals.Count; o++)
-                            if (part.internals[o].HasMainKey(key)) carriers.Add(new MainSlotCarrier(part.internals[o]));
-                }
-            }
+            var carriers = CollectMainSlotCarriers(key, item.Comp_Contents != null, targetOrgan);
             if (carriers.Count == 0) return false;
             keys.Add(key);
             candidates.Add(carriers);
@@ -1595,12 +1631,18 @@ public class Character_Body
     public void ReconcileArtificialInternals()
     {
         var parts = Body;
+        List<BodyInternal_Instance> previouslyAttached = null;
         for (int p = 0; p < parts.Count; p++)
         {
             var artList = parts[p].artificialInternals;
             if (artList != null && artList.Count > 0)
             {
-                for (int a = 0; a < artList.Count; a++) artList[a]?.DetachFromPart();
+                for (int a = 0; a < artList.Count; a++)
+                {
+                    if (artList[a] == null) continue;
+                    artList[a].DetachFromPart();
+                    (previouslyAttached ??= new List<BodyInternal_Instance>()).Add(artList[a]);
+                }
                 artList.Clear();
             }
         }
@@ -1631,6 +1673,21 @@ public class Character_Body
             organ.AttachToPart(hostPart, refID);
             if (hostPart.artificialInternals == null) hostPart.artificialInternals = new List<BodyInternal_Instance>();
             if (!hostPart.artificialInternals.Contains(organ)) hostPart.artificialInternals.Add(organ);
+            previouslyAttached?.Remove(organ);
+        }
+
+        // strap-ons that really came off (any path): their partner contacts end with this wearing, or an ejaculating
+        // one would shoot into them later; anything still worn on them (a condom not taken off through
+        // Character_Trainable.CommitUnequipItem) is cleared from the item-owned organ so it does not come back worn
+        if (previouslyAttached != null)
+        {
+            for (int i = 0; i < previouslyAttached.Count; i++)
+            {
+                var removed = previouslyAttached[i];
+                removed.ClearLastInteractedRefs();
+                var leftOn = removed.EquippedRefIDs;
+                for (int r = 0; r < leftOn.Count; r++) removed.UnequipItem(leftOn[r]);
+            }
         }
 
         internals = null;
@@ -1755,6 +1812,24 @@ public class Character_Body
     }
 
     /// <summary>
+    /// A worn strap-on that ejaculates (ItemComponentTemplate_BodyInternal.cumOrganBaseID) when the owner's organ of this
+    /// sensitivity class climaxes; null sensitivityClass = any class. Null when none is worn.
+    /// </summary>
+    public BodyInternal_Instance FindWornEjaculator(string sensitivityClass = null)
+    {
+        var organs = Internals;
+        for (int i = 0; i < organs.Count; i++)
+        {
+            var organ = organs[i];
+            if (organ == null || !organ.IsArtificial) continue;
+            string cls = organ.CumSensitivityClass;
+            if (cls == "" || (sensitivityClass != null && cls != sensitivityClass)) continue;
+            if (organ.CumVolume > 0) return organ;
+        }
+        return null;
+    }
+
+    /// <summary>
     /// Semen shot into a condom worn on part: kept inside the condom (it stays on), never reaching the partner - no
     /// container ingest, no partner experience or PermissionConsequences. Climax line "(避孕套 Xml)"; both sides remember
     /// it as protected (the partner = an organ part last touched, if any).
@@ -1856,10 +1931,12 @@ public class Character_Body
                     // ADDLOG CLIMAX
                     float cumAmount = 0;
                     cumKeywords = "yes";
-                    if (part.CumVolume > 0)
+                    // the organ that shoots: the part itself, or a worn strap-on that ejaculates on this class's climax (C: the clit)
+                    var shooter = part.CumVolume > 0 ? part : FindWornEjaculator(part.Base.sensitivityClassString);
+                    if (shooter != null)
                     {
-                        cumAmount = part.CumVolume * (scr_System_CampaignManager.current.DebugMode ? 5 : 1);
-                        cum = part.Cum(cumAmount, exp);
+                        cumAmount = shooter.CumVolume * (scr_System_CampaignManager.current.DebugMode ? 5 : 1);
+                        cum = shooter.Cum(cumAmount, exp);
                     }
                     else
                     {
@@ -1871,13 +1948,13 @@ public class Character_Body
                     {
                         this.Cum = true;
                         // ejaculating ends the acts using this penis after their current round
-                        EndActsUsingOrgan(part);
+                        EndActsUsingOrgan(shooter);
 
                         // find valid container for cum
 
-                        if (scr_System_CentralControl.current.DLOG_NSFW.log_Cum) Debug.Log($"[CumDebug] {Owner.FirstName} part={part.DisplayName} canFuck={part.canFuck} lastInteractedCount={part.LastInteactedRefs.Count} refs=[{string.Join(",", part.LastInteactedRefs.ConvertAll(x => x == null ? "NULL" : $"{x.Owner?.FirstName}.{x.baseID}"))}]");
+                        if (scr_System_CentralControl.current.DLOG_NSFW.log_Cum) Debug.Log($"[CumDebug] {Owner.FirstName} part={shooter.DisplayName} canFuck={shooter.canFuck} lastInteractedCount={shooter.LastInteactedRefs.Count} refs=[{string.Join(",", shooter.LastInteactedRefs.ConvertAll(x => x == null ? "NULL" : $"{x.Owner?.FirstName}.{x.baseID}"))}]");
 
-                        List<BodyInternal_Instance> possiblecontainers = part.LastInteactedRefs.FindAll(x => x.canContain);
+                        List<BodyInternal_Instance> possiblecontainers = shooter.LastInteactedRefs.FindAll(x => x.canContain);
                         List<BodyInternal_Instance> possibleEmptyContainers = possiblecontainers.FindAll(x => !x.containsOverCapacity);
 
                         BodyInternal_Instance container = (possibleEmptyContainers.Count > 0 ? Utility.GetRandomElement(possibleEmptyContainers)
@@ -1890,19 +1967,19 @@ public class Character_Body
                         var cumTraceSource = TraceSource.FromCum(cum as Item_Instance_Cum);
 
                         // a condom worn on this penis catches it (ItemComponent_Contents) and stays on
-                        var wornCondom = SingleUseEquipUtility.GetWornContainer(part);
+                        var wornCondom = SingleUseEquipUtility.GetWornContainer(shooter);
                         if (wornCondom != null)
                         {
-                            DeliverIntoWornContainer(part, wornCondom, cum, cumAmount, selfTag, exp);
+                            DeliverIntoWornContainer(shooter, wornCondom, cum, cumAmount, selfTag, exp);
                             // some stays on the penis (surface residue, the load itself is not reduced)
-                            if (part.Base.wornContainerCumTraceRatio > 0)
-                                TraceUtility.Land(part, null, TraceUtility.CumTraceID, cumAmount * part.Base.wornContainerCumTraceRatio, cumTraceSource);
+                            if (shooter.Base.wornContainerCumTraceRatio > 0)
+                                TraceUtility.Land(shooter, null, TraceUtility.CumTraceID, cumAmount * shooter.Base.wornContainerCumTraceRatio, cumTraceSource);
                         }
                         else if (container != null)
                         {   // if valid bodyinternal container exist : Fucker != null && Fucker.canContain
                             // shot into a vagina / anus: a bit stays on the penis (surface residue, the load itself is not reduced)
                             if (container.Base.penetratorCumTraceRatio > 0)
-                                TraceUtility.Land(part, null, TraceUtility.CumTraceID, cumAmount * container.Base.penetratorCumTraceRatio, cumTraceSource);
+                                TraceUtility.Land(shooter, null, TraceUtility.CumTraceID, cumAmount * container.Base.penetratorCumTraceRatio, cumTraceSource);
                             // Share only across this ingest and its follow-up grant, never across actors or loads.
                             var forbiddenIngestExperienceIDs = new HashSet<string>();
                             if (!container.Ingest(cum, exp, true, forbiddenExperienceIDs: forbiddenIngestExperienceIDs))

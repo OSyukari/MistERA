@@ -45,7 +45,7 @@
                 },
                 "DifficultyCheck":{ "baseD20Check":10,
                     "SkillBonus_Doer":["skill_sensitivity_M"] },
-                "_comment_upgrades":"Deep throat is an upgrade command (com_sex_oral_P_force below), offered in this command's + panel while it is ongoing.",
+                "_comment_upgrades":"Deep throat is an upgrade command (com_sex_oral_P_deep below), offered in this command's + panel while it is ongoing.",
                 "variants":[
                     {
                         "requirements":{
@@ -146,7 +146,7 @@
             },
             {
                 "parentCOMID":"com_sex_service_base",
-                "ID":"com_sex_oral_P_force",
+                "ID":"com_sex_oral_P_deep",
                 "kojoParticipants":"PairDistinct",
                 "upgradeFrom":"com_sex_oral_P",
                 "_comment_upgrade":"Upgrade of com_sex_oral_P (was its overpenetration setForce variants): deep throat, needs a long enough penis (requireExisting OverPenetration). One round in place of the ongoing blowjob, which then resumes. Own acceptance roll every round. AC/DC copied from the blowjob for tuning; setForce keeps the strong-act rules. Texts and kojo: the blowjob's unless its own are added.",
@@ -234,7 +234,7 @@
             "zh-cn":
             {
                 "com_sex_oral_P":"%%tooltip_sex_com_alternating_tooltip%%",
-                "com_sex_oral_P_force":"%%tooltip_sex_com_alternating_tooltip%%",
+                "com_sex_oral_P_deep":"%%tooltip_sex_com_alternating_tooltip%%",
 
                 "com_sex_oral_P_displayName_1": "口交",
                 "com_sex_oral_P_displayName_2": "交替口交",
@@ -274,7 +274,7 @@
             "en-us":
             {
                 "com_sex_oral_P":"%%tooltip_sex_com_alternating_tooltip%%",
-                "com_sex_oral_P_force":"%%tooltip_sex_com_alternating_tooltip%%",
+                "com_sex_oral_P_deep":"%%tooltip_sex_com_alternating_tooltip%%",
 
                 "com_sex_oral_P_displayName_1": "Blowjob",
                 "com_sex_oral_P_displayName_2": "Alt. Blowjob",

@@ -72,6 +72,7 @@ public class Index_Events : I_IndexMergeable, I_IndexHasID, I_SerializationCallb
             if (string.IsNullOrEmpty(q.questID)) continue;
             if (!Quest_ID_Dictionary.TryAdd(q.questID, q)) Debug.Log($"failed to add Index_Events quest id [{q.questID}] due to duplicate");
         }
+        BuildQuestWatchIndices();
 
         s.Add($"Index_Events : registering chainIDs with list length [{chains.Count}]");
         foreach (var c in chains)
@@ -104,6 +105,133 @@ public class Index_Events : I_IndexMergeable, I_IndexHasID, I_SerializationCallb
 
     public MissionTracker GetQuestByID(string ID)
     { return Quest_ID_Dictionary.ContainsKey(ID) ? Quest_ID_Dictionary[ID] : null; }
+
+    // Startup reverse indices for QuestOverrideService: only quests that define at least one chara_overrides
+    // entry are indexed, so unrelated KojoVariable / debt mutations are O(1) dictionary misses.
+    List<MissionTracker> questsWithOverrides = new List<MissionTracker>();
+    Dictionary<string, List<MissionTracker>> questsByKojoVar = new Dictionary<string, List<MissionTracker>>();
+    Dictionary<string, List<MissionTracker>> questsByDebt = new Dictionary<string, List<MissionTracker>>();
+    List<MissionTracker> questsWithDailyVars = new List<MissionTracker>();
+
+    [JsonIgnore] public List<MissionTracker> QuestsWithOverrides => questsWithOverrides;
+    [JsonIgnore] public List<MissionTracker> QuestsWatchingDailyVars => questsWithDailyVars;
+
+    public List<MissionTracker> GetQuestsWatchingKojoVar(string varID)
+    {
+        if (string.IsNullOrEmpty(varID)) return null;
+        return questsByKojoVar.TryGetValue(varID, out var list) ? list : null;
+    }
+
+    public List<MissionTracker> GetQuestsWatchingDebt(string borrowerFactionID, string lenderFactionID)
+    {
+        if (string.IsNullOrEmpty(borrowerFactionID) || string.IsNullOrEmpty(lenderFactionID)) return null;
+        return questsByDebt.TryGetValue(borrowerFactionID + "||" + lenderFactionID, out var list) ? list : null;
+    }
+
+    void BuildQuestWatchIndices()
+    {
+        questsWithOverrides.Clear();
+        questsByKojoVar.Clear();
+        questsByDebt.Clear();
+        questsWithDailyVars.Clear();
+
+        foreach (var q in Quest_ID_Dictionary.Values)
+        {
+            if (q == null || !QuestHasAnyOverrides(q)) continue;
+            questsWithOverrides.Add(q);
+            IndexQuestRequirements(q, q.prerequisiteRequirements);
+            IndexQuestStages(q, q.stages);
+        }
+    }
+
+    static bool QuestHasAnyOverrides(MissionTracker quest)
+    {
+        if (HasNonEmptyOverrides(quest.chara_overrides)) return true;
+        return StagesHaveAnyOverrides(quest.stages);
+    }
+
+    static bool StagesHaveAnyOverrides(List<QuestStage> stages)
+    {
+        if (stages == null) return false;
+        for (int i = 0; i < stages.Count; i++)
+        {
+            var stg = stages[i];
+            if (stg == null) continue;
+            if (HasNonEmptyOverrides(stg.chara_overrides)) return true;
+            if (StagesHaveAnyOverrides(stg.stages)) return true;
+        }
+        return false;
+    }
+
+    static bool HasNonEmptyOverrides(Dictionary<string, QuestCharaOverride> dict)
+    {
+        if (dict == null || dict.Count == 0) return false;
+        foreach (var kvp in dict)
+        {
+            if (kvp.Value != null && kvp.Value.OverrideMask != QuestOverrideType.None) return true;
+        }
+        return false;
+    }
+
+    void IndexQuestStages(MissionTracker quest, List<QuestStage> stages)
+    {
+        if (stages == null) return;
+        for (int i = 0; i < stages.Count; i++)
+        {
+            var stg = stages[i];
+            if (stg == null) continue;
+            IndexQuestRequirements(quest, stg.chara_requirement);
+            IndexQuestStages(quest, stg.stages);
+        }
+    }
+
+    void IndexQuestRequirements(MissionTracker quest, Dictionary<string, List<QuestCharaRequirement>> reqMap)
+    {
+        if (reqMap == null) return;
+        foreach (var kvp in reqMap)
+        {
+            var reqs = kvp.Value;
+            if (reqs == null) continue;
+            for (int i = 0; i < reqs.Count; i++)
+            {
+                var req = reqs[i];
+                if (req == null) continue;
+
+                if (req.requireKojoVariables != null)
+                {
+                    for (int j = 0; j < req.requireKojoVariables.Count; j++)
+                    {
+                        var kv = req.requireKojoVariables[j];
+                        if (kv == null || string.IsNullOrEmpty(kv.variableID)) continue;
+                        if (!questsByKojoVar.TryGetValue(kv.variableID, out var list))
+                        {
+                            list = new List<MissionTracker>();
+                            questsByKojoVar[kv.variableID] = list;
+                        }
+                        if (!list.Contains(quest)) list.Add(quest);
+                        if (kv.isDailyVariable && !questsWithDailyVars.Contains(quest))
+                            questsWithDailyVars.Add(quest);
+                    }
+                }
+
+                if (req.requireFactionDebts != null)
+                {
+                    for (int j = 0; j < req.requireFactionDebts.Count; j++)
+                    {
+                        var dr = req.requireFactionDebts[j];
+                        if (dr == null || string.IsNullOrEmpty(dr.borrowerFactionID) || string.IsNullOrEmpty(dr.lenderFactionID)) continue;
+                        var key = dr.borrowerFactionID + "||" + dr.lenderFactionID;
+                        if (!questsByDebt.TryGetValue(key, out var list))
+                        {
+                            list = new List<MissionTracker>();
+                            questsByDebt[key] = list;
+                        }
+                        if (!list.Contains(quest)) list.Add(quest);
+                    }
+                }
+            }
+        }
+    }
 }
 
 /// <summary>
@@ -776,6 +904,18 @@ public class Event : I_SerializationCallbackReceiver
             /// [selfkey, targetkey, isdaily, stringkey]
             /// </summary>
             RemoveRelKojoVariable,
+
+            /// <summary>
+            /// Persists event actor RefID(s) into QuestStateDatabase for a quest refKey and immediately refreshes the quest.
+            /// [questID, questRefKey, sourceEventKey ("self" or event target refKey), optional mode ("replace" default | "append")]
+            /// </summary>
+            BindQuestTarget,
+
+            /// <summary>
+            /// Clears persisted RefID(s) from QuestStateDatabase for a quest (or one refKey) and immediately refreshes the quest.
+            /// [questID, optional questRefKey (empty = clear all saved targets for questID)]
+            /// </summary>
+            ClearQuestTarget,
 
             EventEnd,
             /// <summary>

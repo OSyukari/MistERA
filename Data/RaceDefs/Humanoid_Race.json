@@ -205,7 +205,7 @@
             "displayName": "Android",
             "tooltip": "manufactured humanoid machines, usually built with the intention to fill a designated role.",
             "bodyPartRoot":"head_humanoid_base",
-            "addStatsKeyword":["hp","energy","stamina","physical","memory"],
+            "addStatsKeyword":["hp","energy","stamina","physical","memory","allow_remote_communication"],
             "stat_modifiers": [],
             "RaceType":["android"]
         },
@@ -214,7 +214,7 @@
             "displayName": "Android",
             "tooltip": "manufactured humanoid machines, usually built with the intention to fill a designated role.",
             "bodyPartRoot":"head_android_base",
-            "addStatsKeyword":["hp","energy","stamina","physical","memory"],
+            "addStatsKeyword":["hp","energy","stamina","physical","memory","allow_remote_communication"],
             "stat_modifiers": [],
             "RaceType":["android"]
         }

@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Climax_1"
+                                "pb_com_sex_finger_insert_V_Climax_1",
+                                "pb_com_sex_finger_insert_V_Climax_13",
+                                "pb_com_sex_finger_insert_V_Climax_14"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Climax_2"
+                                "pb_com_sex_finger_insert_V_Climax_2",
+                                "pb_com_sex_finger_insert_V_Climax_11",
+                                "pb_com_sex_finger_insert_V_Climax_12"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Climax_3"
+                                "pb_com_sex_finger_insert_V_Climax_3",
+                                "pb_com_sex_finger_insert_V_Climax_17",
+                                "pb_com_sex_finger_insert_V_Climax_18"
                             ]
                         },
                         {
                             "requireSelfDoer": true,
                             "_comment": "攻方 V指入 高潮",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Climax_4"
+                                "pb_com_sex_finger_insert_V_Climax_4",
+                                "pb_com_sex_finger_insert_V_Climax_19",
+                                "pb_com_sex_finger_insert_V_Climax_20"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -86,7 +94,9 @@
                                     ],
                                     "_comment": "2.4.1 受方 被V指入 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Climax_6"
+                                        "pb_com_sex_finger_insert_V_Climax_6",
+                                        "pb_com_sex_finger_insert_V_Climax_15",
+                                        "pb_com_sex_finger_insert_V_Climax_16"
                                     ]
                                 }
                             ],
@@ -98,7 +108,9 @@
                             ],
                             "_comment": "2.4.2 受方 被V指入 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Climax_5"
+                                "pb_com_sex_finger_insert_V_Climax_5",
+                                "pb_com_sex_finger_insert_V_Climax_21",
+                                "pb_com_sex_finger_insert_V_Climax_22"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -173,7 +185,9 @@
                                     ],
                                     "_comment": "2.3.3 开始被V指入 时停中 口上文（开工时已时停）",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Begin_1"
+                                        "pb_com_sex_finger_insert_V_Begin_1",
+                                        "pb_com_sex_finger_insert_V_Begin_17",
+                                        "pb_com_sex_finger_insert_V_Begin_18"
                                     ]
                                 }
                             ]
@@ -200,7 +214,9 @@
                                     ],
                                     "_comment": "2.3.4 开始被V指入 睡眠中 口上文（开工时已睡着）",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Begin_2"
+                                        "pb_com_sex_finger_insert_V_Begin_2",
+                                        "pb_com_sex_finger_insert_V_Begin_27",
+                                        "pb_com_sex_finger_insert_V_Begin_28"
                                     ]
                                 },
                                 {
@@ -240,7 +256,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Begin_4"
+                                        "pb_com_sex_finger_insert_V_Begin_4",
+                                        "pb_com_sex_finger_insert_V_Begin_29",
+                                        "pb_com_sex_finger_insert_V_Begin_30"
                                     ]
                                 }
                             ]
@@ -252,14 +270,18 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Begin_5"
+                                "pb_com_sex_finger_insert_V_Begin_5",
+                                "pb_com_sex_finger_insert_V_Begin_25",
+                                "pb_com_sex_finger_insert_V_Begin_26"
                             ]
                         },
                         {
                             "requireSelfReceiver": true,
                             "_comment": "2.2.2 开始被V指入 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Begin_6"
+                                "pb_com_sex_finger_insert_V_Begin_6",
+                                "pb_com_sex_finger_insert_V_Begin_19",
+                                "pb_com_sex_finger_insert_V_Begin_20"
                             ],
                             "variants": [
                                 {
@@ -270,7 +292,9 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Begin_7"
+                                        "pb_com_sex_finger_insert_V_Begin_7",
+                                        "pb_com_sex_finger_insert_V_Begin_23",
+                                        "pb_com_sex_finger_insert_V_Begin_24"
                                     ]
                                 },
                                 {
@@ -287,7 +311,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被V指入 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Begin_8"
+                                        "pb_com_sex_finger_insert_V_Begin_8",
+                                        "pb_com_sex_finger_insert_V_Begin_31",
+                                        "pb_com_sex_finger_insert_V_Begin_32"
                                     ]
                                 },
                                 {
@@ -302,7 +328,9 @@
                                     ],
                                     "_comment": "2.2.1 开始被V指入 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Begin_9"
+                                        "pb_com_sex_finger_insert_V_Begin_9",
+                                        "pb_com_sex_finger_insert_V_Begin_15",
+                                        "pb_com_sex_finger_insert_V_Begin_16"
                                     ]
                                 }
                             ],
@@ -361,7 +389,9 @@
                             },
                             "_comment": "兜底（接受，任何状态）",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Begin_14"
+                                "pb_com_sex_finger_insert_V_Begin_14",
+                                "pb_com_sex_finger_insert_V_Begin_21",
+                                "pb_com_sex_finger_insert_V_Begin_22"
                             ]
                         }
                     ],
@@ -417,7 +447,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被V指入 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_2"
+                                        "pb_com_sex_finger_insert_V_2",
+                                        "pb_com_sex_finger_insert_V_51",
+                                        "pb_com_sex_finger_insert_V_52"
                                     ]
                                 }
                             ]
@@ -461,7 +493,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被V指入 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_4"
+                                        "pb_com_sex_finger_insert_V_4",
+                                        "pb_com_sex_finger_insert_V_63",
+                                        "pb_com_sex_finger_insert_V_64"
                                     ]
                                 }
                             ]
@@ -484,7 +518,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_5"
+                                        "pb_com_sex_finger_insert_V_5",
+                                        "pb_com_sex_finger_insert_V_65",
+                                        "pb_com_sex_finger_insert_V_66"
                                     ]
                                 }
                             ]
@@ -493,7 +529,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_6"
+                                "pb_com_sex_finger_insert_V_6",
+                                "pb_com_sex_finger_insert_V_41",
+                                "pb_com_sex_finger_insert_V_42"
                             ],
                             "variants": [
                                 {
@@ -502,7 +540,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_7"
+                                        "pb_com_sex_finger_insert_V_7",
+                                        "pb_com_sex_finger_insert_V_59",
+                                        "pb_com_sex_finger_insert_V_60"
                                     ]
                                 }
                             ],
@@ -595,7 +635,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_16"
+                                "pb_com_sex_finger_insert_V_16",
+                                "pb_com_sex_finger_insert_V_67",
+                                "pb_com_sex_finger_insert_V_68"
                             ],
                             "variants": [
                                 {
@@ -619,7 +661,9 @@
                                             },
                                             "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定成功",
                                             "responses": [
-                                                "pb_com_sex_finger_insert_V_18"
+                                                "pb_com_sex_finger_insert_V_18",
+                                                "pb_com_sex_finger_insert_V_35",
+                                                "pb_com_sex_finger_insert_V_36"
                                             ]
                                         },
                                         {
@@ -646,7 +690,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 被V指入 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_finger_insert_V_20"
+                                                        "pb_com_sex_finger_insert_V_20",
+                                                        "pb_com_sex_finger_insert_V_57",
+                                                        "pb_com_sex_finger_insert_V_58"
                                                     ]
                                                 },
                                                 {
@@ -664,7 +710,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 被V指入 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_finger_insert_V_21"
+                                                        "pb_com_sex_finger_insert_V_21",
+                                                        "pb_com_sex_finger_insert_V_43",
+                                                        "pb_com_sex_finger_insert_V_44"
                                                     ]
                                                 }
                                             ],
@@ -677,7 +725,9 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_finger_insert_V_19"
+                                                "pb_com_sex_finger_insert_V_19",
+                                                "pb_com_sex_finger_insert_V_33",
+                                                "pb_com_sex_finger_insert_V_34"
                                             ]
                                         },
                                         {
@@ -688,7 +738,9 @@
                                             },
                                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
                                             "responses": [
-                                                "pb_com_sex_finger_insert_V_22"
+                                                "pb_com_sex_finger_insert_V_22",
+                                                "pb_com_sex_finger_insert_V_31",
+                                                "pb_com_sex_finger_insert_V_32"
                                             ]
                                         },
                                         {
@@ -705,7 +757,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被V指入 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_finger_insert_V_23"
+                                                "pb_com_sex_finger_insert_V_23",
+                                                "pb_com_sex_finger_insert_V_49",
+                                                "pb_com_sex_finger_insert_V_50"
                                             ]
                                         }
                                     ],
@@ -721,7 +775,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_17"
+                                        "pb_com_sex_finger_insert_V_17",
+                                        "pb_com_sex_finger_insert_V_55",
+                                        "pb_com_sex_finger_insert_V_56"
                                     ]
                                 },
                                 {
@@ -730,7 +786,9 @@
                                     },
                                     "_comment": "受方 ｜ 接受·判定失败",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_24"
+                                        "pb_com_sex_finger_insert_V_24",
+                                        "pb_com_sex_finger_insert_V_45",
+                                        "pb_com_sex_finger_insert_V_46"
                                     ],
                                     "variants": [
                                         {
@@ -741,7 +799,9 @@
                                             },
                                             "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定失败",
                                             "responses": [
-                                                "pb_com_sex_finger_insert_V_25"
+                                                "pb_com_sex_finger_insert_V_25",
+                                                "pb_com_sex_finger_insert_V_37",
+                                                "pb_com_sex_finger_insert_V_38"
                                             ]
                                         },
                                         {
@@ -759,7 +819,9 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被V指入 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_finger_insert_V_26"
+                                                "pb_com_sex_finger_insert_V_26",
+                                                "pb_com_sex_finger_insert_V_47",
+                                                "pb_com_sex_finger_insert_V_48"
                                             ]
                                         }
                                     ]
@@ -788,7 +850,9 @@
                                             ],
                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 被V指入 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_finger_insert_V_28"
+                                                "pb_com_sex_finger_insert_V_28",
+                                                "pb_com_sex_finger_insert_V_53",
+                                                "pb_com_sex_finger_insert_V_54"
                                             ]
                                         },
                                         {
@@ -806,7 +870,9 @@
                                             ],
                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 被V指入 无允许 好意 口上文",
                                             "responses": [
-                                                "pb_com_sex_finger_insert_V_29"
+                                                "pb_com_sex_finger_insert_V_29",
+                                                "pb_com_sex_finger_insert_V_39",
+                                                "pb_com_sex_finger_insert_V_40"
                                             ]
                                         }
                                     ],
@@ -819,7 +885,9 @@
                                         "submissive"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_27"
+                                        "pb_com_sex_finger_insert_V_27",
+                                        "pb_com_sex_finger_insert_V_69",
+                                        "pb_com_sex_finger_insert_V_70"
                                     ]
                                 },
                                 {
@@ -830,7 +898,9 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_30"
+                                        "pb_com_sex_finger_insert_V_30",
+                                        "pb_com_sex_finger_insert_V_61",
+                                        "pb_com_sex_finger_insert_V_62"
                                     ]
                                 }
                             ],
@@ -858,7 +928,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Refuse_1"
+                                "pb_com_sex_finger_insert_V_Refuse_1",
+                                "pb_com_sex_finger_insert_V_Refuse_10",
+                                "pb_com_sex_finger_insert_V_Refuse_11"
                             ]
                         },
                         {
@@ -911,13 +983,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被V指入 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_finger_insert_V_Refuse_4"
+                                                "pb_com_sex_finger_insert_V_Refuse_4",
+                                                "pb_com_sex_finger_insert_V_Refuse_14",
+                                                "pb_com_sex_finger_insert_V_Refuse_15"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被V指入 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Refuse_3"
+                                        "pb_com_sex_finger_insert_V_Refuse_3",
+                                        "pb_com_sex_finger_insert_V_Refuse_12",
+                                        "pb_com_sex_finger_insert_V_Refuse_13"
                                     ]
                                 },
                                 {
@@ -937,7 +1013,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被V指入 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Refuse_5"
+                                        "pb_com_sex_finger_insert_V_Refuse_5",
+                                        "pb_com_sex_finger_insert_V_Refuse_22",
+                                        "pb_com_sex_finger_insert_V_Refuse_23"
                                     ]
                                 },
                                 {
@@ -956,12 +1034,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被V指入 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Refuse_6"
+                                        "pb_com_sex_finger_insert_V_Refuse_6",
+                                        "pb_com_sex_finger_insert_V_Refuse_18",
+                                        "pb_com_sex_finger_insert_V_Refuse_19"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Refuse_2"
+                                "pb_com_sex_finger_insert_V_Refuse_2",
+                                "pb_com_sex_finger_insert_V_Refuse_20",
+                                "pb_com_sex_finger_insert_V_Refuse_21"
                             ]
                         },
                         {
@@ -972,7 +1054,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Refuse_7"
+                                "pb_com_sex_finger_insert_V_Refuse_7",
+                                "pb_com_sex_finger_insert_V_Refuse_16",
+                                "pb_com_sex_finger_insert_V_Refuse_17"
                             ]
                         },
                         {
@@ -1020,14 +1104,18 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Ongoing_1"
+                                "pb_com_sex_finger_insert_V_Ongoing_1",
+                                "pb_com_sex_finger_insert_V_Ongoing_9",
+                                "pb_com_sex_finger_insert_V_Ongoing_10"
                             ]
                         },
                         {
                             "requireSelfReceiver": true,
                             "_comment": "受方 → 对方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Ongoing_2"
+                                "pb_com_sex_finger_insert_V_Ongoing_2",
+                                "pb_com_sex_finger_insert_V_Ongoing_5",
+                                "pb_com_sex_finger_insert_V_Ongoing_6"
                             ],
                             "variants": [
                                 {
@@ -1036,7 +1124,9 @@
                                     },
                                     "_comment": "对方是玩家",
                                     "responses": [
-                                        "pb_com_sex_finger_insert_V_Ongoing_3"
+                                        "pb_com_sex_finger_insert_V_Ongoing_3",
+                                        "pb_com_sex_finger_insert_V_Ongoing_7",
+                                        "pb_com_sex_finger_insert_V_Ongoing_8"
                                     ]
                                 }
                             ]
@@ -1049,7 +1139,9 @@
                             },
                             "_comment": "兜底（接受，任何状态）",
                             "responses": [
-                                "pb_com_sex_finger_insert_V_Ongoing_4"
+                                "pb_com_sex_finger_insert_V_Ongoing_4",
+                                "pb_com_sex_finger_insert_V_Ongoing_11",
+                                "pb_com_sex_finger_insert_V_Ongoing_12"
                             ]
                         }
                     ]
@@ -1060,37 +1152,37 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_finger_insert_V_Climax_1": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Climax_2": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Climax_3": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Climax_4": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Climax_5": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Climax_6": "(unimplemented)",
+                "pb_com_sex_finger_insert_V_Climax_1": "时间仍旧停滞，$self$连高潮的瞬间也像被冻住了一样，脸上没有一点波澜。",
+                "pb_com_sex_finger_insert_V_Climax_2": "睡梦中的$self$猛地弓了一下腰，嘴里溢出几声破碎的闷哼，却还是没醒。",
+                "pb_com_sex_finger_insert_V_Climax_3": "昏迷中的$self$只是本能地挺了挺腰，喉咙里滚出一声毫无意识的低吟。",
+                "pb_com_sex_finger_insert_V_Climax_4": "“唔……光是插着你这里我也快……”$self$喘息陡然加重，浑身绷紧着迎来了高潮。",
+                "pb_com_sex_finger_insert_V_Climax_5": "“不、不要……怎么会这种时候……！”$self$羞愤地咬紧嘴唇，却怎么也压不住高潮的战栗。",
+                "pb_com_sex_finger_insert_V_Climax_6": "“哈啊……不行、里面要去了……！”$self$紧抓着$target$的手臂，整个人猛地颤了起来。",
                 "pb_com_sex_finger_insert_V_Climax_7": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_Climax_8": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_Climax_9": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_Climax_10": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Begin_1": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Begin_2": "(unimplemented)",
+                "pb_com_sex_finger_insert_V_Begin_1": "$self$维持着原本的姿势一动不动，连手指探进小穴也没有半点反应。",
+                "pb_com_sex_finger_insert_V_Begin_2": "$self$在睡梦里含糊地哼了一声，呼吸却依旧平稳。",
                 "pb_com_sex_finger_insert_V_Begin_3": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Begin_4": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Begin_5": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Begin_6": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Begin_7": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Begin_8": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Begin_9": "(unimplemented)",
+                "pb_com_sex_finger_insert_V_Begin_4": "昏迷中的$self$浑身软绵绵的，小穴被撑开也没有半点反应。",
+                "pb_com_sex_finger_insert_V_Begin_5": "“放松点，别把小穴夹得这么紧。”$self$低声说着，指尖分开$target$的阴唇慢慢推进去。",
+                "pb_com_sex_finger_insert_V_Begin_6": "“滚开！别往我下面塞手指！”$self$猛地往后挣，眼眶一下子红了。",
+                "pb_com_sex_finger_insert_V_Begin_7": "手脚都被绑着躲不开，$self$只能并拢膝盖咬紧牙关：“……你别往里伸！”",
+                "pb_com_sex_finger_insert_V_Begin_8": "$self$闭上眼，呼出一口热气：“……嗯，慢点往里。”",
+                "pb_com_sex_finger_insert_V_Begin_9": "“等、等等，怎么直接往里插啊……”$self$脸一下子红了，嘴上抗议着却没真躲开。",
                 "pb_com_sex_finger_insert_V_Begin_10": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_Begin_11": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_Begin_12": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_Begin_13": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Begin_14": "(unimplemented)",
+                "pb_com_sex_finger_insert_V_Begin_14": "$self$闷哼了一声，下意识把腰腹绷紧了些。",
                 "pb_com_sex_finger_insert_V_1": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_2": "(unimplemented)",
+                "pb_com_sex_finger_insert_V_2": "时间仍停在原地，$self$的小穴被怎么抽插都只维持着原本的姿态。",
                 "pb_com_sex_finger_insert_V_3": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_4": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_5": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_6": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_7": "(unimplemented)",
+                "pb_com_sex_finger_insert_V_4": "$self$在睡梦中无意识地动了动大腿，呼吸变得比刚才重了一点。",
+                "pb_com_sex_finger_insert_V_5": "昏迷中的$self$完全没有醒来的迹象，只有穴肉随着抽送本能地收紧了一下。",
+                "pb_com_sex_finger_insert_V_6": "$self$没停下手上的动作，保持着稳定的节奏在$target$的小穴里抽送。",
+                "pb_com_sex_finger_insert_V_7": "感觉到指下的小穴已经湿得一塌糊涂，$self$低笑了一声：“挺有感觉的嘛，淫水都顺着指缝流出来了。”",
                 "pb_com_sex_finger_insert_V_8": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_9": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_10": "(unimplemented)",
@@ -1099,34 +1191,126 @@
                 "pb_com_sex_finger_insert_V_13": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_14": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_15": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_16": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_17": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_18": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_19": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_20": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_21": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_22": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_23": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_24": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_25": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_26": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_27": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_28": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_29": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_30": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Refuse_1": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Refuse_2": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Refuse_3": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Refuse_4": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Refuse_5": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Refuse_6": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Refuse_7": "(unimplemented)",
+                "pb_com_sex_finger_insert_V_16": "$self$低头喘息着，任由手指在小穴里一深一浅地抽送。",
+                "pb_com_sex_finger_insert_V_17": "“唔……怎么里面越插越舒服了……”$self$脸颊滚烫，惊讶地捂住嘴，生怕漏出更多声音。",
+                "pb_com_sex_finger_insert_V_18": "绑着的手腕拉扯得生疼，$self$却还是被里面的抽插弄得喘出声来：“唔……慢、慢点……”",
+                "pb_com_sex_finger_insert_V_19": "刚醒过来就发现下面插着手指，$self$吓得缩起腰，却不敢乱动：“对、对不起……轻点……”",
+                "pb_com_sex_finger_insert_V_20": "刚睡醒的$self$嗓子还有点哑，眯着眼往后蹭了蹭：“嗯……一大早就往里弄，你可真精神。”",
+                "pb_com_sex_finger_insert_V_21": "“唔……几点了……”$self$迷迷糊糊地睁开眼，意识到小穴被插着，脸慢慢红了起来。",
+                "pb_com_sex_finger_insert_V_22": "$self$刚从睡梦里清醒过来，就被小穴深处传来的阵阵酸麻弄得哼了一声。",
+                "pb_com_sex_finger_insert_V_23": "“哈啊……里面越来越湿了……”$self$舒服得眯起眼，整个人都放松下来。",
+                "pb_com_sex_finger_insert_V_24": "$self$疼得吸了口凉气，下意识把双腿夹紧了：“……太粗糙了。”",
+                "pb_com_sex_finger_insert_V_25": "被绑着的$self$疼得倒抽了口气，忍不住往后缩：“嘶……！太深了……！”",
+                "pb_com_sex_finger_insert_V_26": "“嘶……刮得有点痛了……”$self$皱起眉，看了$target$一眼，“你往里捅得太急了。”",
+                "pb_com_sex_finger_insert_V_27": "一醒来就感觉到下面被插着，$self$吓得大气不敢出，只能僵在原地低头忍着。",
+                "pb_com_sex_finger_insert_V_28": "$self$刚睁开眼，懒洋洋地哼了一声：“醒了就往里插……你还真急。”",
+                "pb_com_sex_finger_insert_V_29": "$self$半睁着眼，感受着里面的动作，脸蛋发热地抿了抿嘴：“……一大早的，真拿你没办法。”",
+                "pb_com_sex_finger_insert_V_30": "刚睡醒的$self$意识还有点模糊，只觉得小穴被撑得发烫，呼吸渐渐乱了。",
+                "pb_com_sex_finger_insert_V_Refuse_1": "$self$皱起眉看向$target$，直接把手背到了身后：“要插你自己去插，我可不干这种差事。”",
+                "pb_com_sex_finger_insert_V_Refuse_2": "“别往我下面塞手指！”$self$冷着脸一巴掌拍开$target$的手。",
+                "pb_com_sex_finger_insert_V_Refuse_3": "刚醒就被人往下面塞手指，$self$瞬间清醒过来，皱起眉推开$target$：“……你干什么？”",
+                "pb_com_sex_finger_insert_V_Refuse_4": "刚睁开眼的$self$迷迷糊糊地按住下面，苦笑着推开$target$：“……才刚醒，别一上来就往里插啊。”",
+                "pb_com_sex_finger_insert_V_Refuse_5": "$self$红着脸按住$target$的手腕，叹了口气：“……今天先别往里面弄了，好不好？”",
+                "pb_com_sex_finger_insert_V_Refuse_6": "“等、等一下，那种地方还是算了吧……”$self$脸颊发红，慌忙拉住$target$的手。",
+                "pb_com_sex_finger_insert_V_Refuse_7": "伸出去的手被直接挡回来，$self$啧了一声，顺势把手收了回去：“行吧，你不乐意就算了。”",
                 "pb_com_sex_finger_insert_V_Refuse_8": "(unimplemented)",
                 "pb_com_sex_finger_insert_V_Refuse_9": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Ongoing_3": "(unimplemented)",
-                "pb_com_sex_finger_insert_V_Ongoing_4": "(unimplemented)"
+                "pb_com_sex_finger_insert_V_Ongoing_1": "$self$朝旁观的$target$瞥了一眼，手底下没停：“怎么，站在那儿看得很开心？”",
+                "pb_com_sex_finger_insert_V_Ongoing_2": "发现$target$正站在旁边看着，$self$咬紧牙关忍住喘息，耳根红透了。",
+                "pb_com_sex_finger_insert_V_Ongoing_3": "$self$余光扫到站在一旁的$target$，脸瞬间烧得通红：“别、别盯着我看啊……”",
+                "pb_com_sex_finger_insert_V_Ongoing_4": "$self$低着头闷声喘气，尽量不去在意旁观的$target$。",
+                "pb_com_sex_finger_insert_V_Climax_11": "$self$的眉头紧了又松，在熟睡中无意识地绞紧手指喘息了几口。",
+                "pb_com_sex_finger_insert_V_Climax_12": "就算到达了顶点，$self$也只是偏了偏脸，很快又陷入沉睡般的平缓呼吸。",
+                "pb_com_sex_finger_insert_V_31": "脑子还有点混沌，$self$下意识绞紧了手指又慢慢放松，喘着气适应那股热意。",
+                "pb_com_sex_finger_insert_V_32": "“唔……醒着的时候才发现里面这么敏感……”$self$低声含糊地念了一句。",
+                "pb_com_sex_finger_insert_V_Begin_15": "$self$吸了口气，大腿微微合拢半寸，又有点拿不准该不该推开$target$。",
+                "pb_com_sex_finger_insert_V_Begin_16": "“里面……别这么突然进来啊。”$self$声音越说越低，耳尖红得厉害。",
+                "pb_com_sex_finger_insert_V_33": "$self$脸色发白地盯着前面，只敢小声讨饶，任由腿间的手指继续抽送。",
+                "pb_com_sex_finger_insert_V_34": "睡眼惺忪的$self$喘着气，明明害怕得发抖，还是顺从地把腿分开了些。",
+                "pb_com_sex_finger_insert_V_35": "$self$想合拢双腿却被束缚卡住，只能仰起脖子低喘，小穴越夹越紧。",
+                "pb_com_sex_finger_insert_V_36": "“哈啊……别一直抠那个地方……”$self$被绑着无处可躲，声音软得不像话。",
+                "pb_com_sex_finger_insert_V_Refuse_10": "“别拿这种事使唤我。”$self$冷着脸站着没动，一口回绝了$target$的命令。",
+                "pb_com_sex_finger_insert_V_Refuse_11": "$self$摇了摇头：“这命令我没法接，你找别人吧。”",
+                "pb_com_sex_finger_insert_V_Ongoing_5": "“哈啊……别看这边……”$self$在被抽送的间隙偏过头，狼狈地避开$target$的视线。",
+                "pb_com_sex_finger_insert_V_Ongoing_6": "$self$攥紧了自己的手腕，当着$target$的面被这样指入让他浑身不自在。",
+                "pb_com_sex_finger_insert_V_37": "“好痛、拔出去……”$self$被束缚得动弹不得，只能偏过头皱紧眉头。",
+                "pb_com_sex_finger_insert_V_38": "干涩的抽插刮得穴肉生疼，$self$挣了挣手腕，只觉得下面火辣辣地痛。",
+                "pb_com_sex_finger_insert_V_39": "刚睡醒的脑子转得慢，$self$红着脸靠在原地，没好意思真的拒绝。",
+                "pb_com_sex_finger_insert_V_40": "“唔……别闹了……”$self$声音软绵绵的，嘴角却带了点笑意。",
+                "pb_com_sex_finger_insert_V_41": "“嗯……再适应一会儿吧。”$self$调整了下手腕的角度。",
+                "pb_com_sex_finger_insert_V_42": "$self$安静地呼吸着，用手指耐心地在$target$里面慢慢进出。",
+                "pb_com_sex_finger_insert_V_43": "刚醒来的$self$还有点发懵，嘴角却忍不住弯了一下：“你倒是会挑时候……”",
+                "pb_com_sex_finger_insert_V_44": "$self$懒散地呼出一口气，被抠弄得有点发软，也没力气推开$target$。",
+                "pb_com_sex_finger_insert_V_Climax_13": "$self$的目光直直停在前方，唯有身体本能地随着余波微微抽搐。",
+                "pb_com_sex_finger_insert_V_Climax_14": "静止的空间里听不见任何喘息，$self$像人偶般僵立在原地。",
+                "pb_com_sex_finger_insert_V_Climax_15": "炽热的快感从小穴深处炸开，$self$仰起头短促地叫了一声，淫水顺着指缝涌了出来。",
+                "pb_com_sex_finger_insert_V_Climax_16": "“嗯啊……！就这么抠着居然也能……”$self$大口喘着气，眼角泛起一层水光。",
+                "pb_com_sex_finger_insert_V_Refuse_12": "“别趁我刚醒就乱插！”$self$护住腿间往后退了半步，脸色很不好看。",
+                "pb_com_sex_finger_insert_V_Refuse_13": "$self$睡意全无，警惕地盯着$target$：“我不喜欢这样，把手拿开。”",
+                "pb_com_sex_finger_insert_V_45": "干涩的摩擦感让$self$十分难受，忍不住闷哼着往后躲了躲。",
+                "pb_com_sex_finger_insert_V_46": "“唔……这样插一点也不舒服。”$self$皱着眉抱怨了一句。",
+                "pb_com_sex_finger_insert_V_47": "里面只觉得一阵干涩发痛，$self$失望地叹了口气，肩膀垮了下来。",
+                "pb_com_sex_finger_insert_V_48": "“停、停一下，这样抽插太难受了……”$self$苦着脸往后挪了点。",
+                "pb_com_sex_finger_insert_V_Begin_17": "时间静止的瞬间里，$self$视线定在半空，胸口没有起伏。",
+                "pb_com_sex_finger_insert_V_Begin_18": "$self$像尊人偶般停在原处，连睫毛都没颤一下。",
+                "pb_com_sex_finger_insert_V_Refuse_14": "$self$揉了揉眼睛，带着几分无奈摇头：“现在实在没力气陪你折腾下面，换个时候吧。”",
+                "pb_com_sex_finger_insert_V_Refuse_15": "“唔……别闹，我还没完全睡醒呢。”$self$打了个哈欠，把腿合拢了些。",
+                "pb_com_sex_finger_insert_V_49": "每次抽送都带出黏腻的水声，$self$忍不住笑了一声，主动往前迎了迎。",
+                "pb_com_sex_finger_insert_V_50": "$self$舒坦地呼出一口气，喉咙里溢出几声带着满足感的低哼。",
+                "pb_com_sex_finger_insert_V_Begin_19": "小穴被强行撑开的痛感让$self$浑身发抖，声音都带着颤：“住手……！”",
+                "pb_com_sex_finger_insert_V_Begin_20": "$self$疼得抽了口气，慌乱地想把$target$推开，双腿紧得发酸。",
+                "pb_com_sex_finger_insert_V_Begin_21": "“……动作慢点。”$self$偏过头，适应着下面被撑开的触感。",
+                "pb_com_sex_finger_insert_V_Begin_22": "穴肉被指节撑开的感觉让$self$呼出一口气，指尖紧紧攥住了自己的掌心。",
+                "pb_com_sex_finger_insert_V_51": "$self$的目光毫无焦距地落在前方，脸上没有任何表情变化。",
+                "pb_com_sex_finger_insert_V_52": "周围安静得连呼吸声都听不见，$self$像尊人偶一样任由动作继续。",
+                "pb_com_sex_finger_insert_V_Ongoing_7": "被$target$在旁边看着，$self$羞耻得夹紧大腿，声音都变了调：“……唔！”",
+                "pb_com_sex_finger_insert_V_Ongoing_8": "“不准看……！”$self$一边忍着小穴里的抽插，一边慌张地别过脸去。",
+                "pb_com_sex_finger_insert_V_Climax_17": "$self$的脚趾骤然蜷缩起来，随即又随着脱力软绵绵地垂了下去。",
+                "pb_com_sex_finger_insert_V_Climax_18": "失去意识的$self$无法回应，只有紧绷的小腹在高潮过后慢慢垮下来。",
+                "pb_com_sex_finger_insert_V_Begin_23": "$self$试着往后缩了缩胯，被束缚拉住后只好闷声喘了口气。",
+                "pb_com_sex_finger_insert_V_Begin_24": "“嘶……慢点进来……”$self$挣不开身上的束缚，声音有点发紧。",
+                "pb_com_sex_finger_insert_V_Climax_19": "看着$target$在手底下的模样，$self$低吼一声，整个人猛地泄了力。",
+                "pb_com_sex_finger_insert_V_Climax_20": "“哈啊……受不了了……”$self$呼吸急促地撑住身体，在激颤中停顿了好几秒。",
+                "pb_com_sex_finger_insert_V_Refuse_16": "“反应这么大干嘛，不碰就是了。”$self$摊了摊手，退开半步。",
+                "pb_com_sex_finger_insert_V_Refuse_17": "$self$被$target$推开后也没再强求，只是有些扫兴地收回手指。",
+                "pb_com_sex_finger_insert_V_Begin_25": "$self$凑近了些，手腕轻轻发力：“乖，腿再分开一点。”",
+                "pb_com_sex_finger_insert_V_Begin_26": "“我进来了……”$self$一边盯着$target$的反应，一边放缓了往里送的力道。",
+                "pb_com_sex_finger_insert_V_Begin_27": "熟睡中的$self$微微偏了偏头，并没有被腿间的动静惊醒。",
+                "pb_com_sex_finger_insert_V_Begin_28": "$self$的眉头在梦里轻轻动了一下，嘴里漏出几声听不清的呓语。",
+                "pb_com_sex_finger_insert_V_53": "困意还挂在眼角，$self$脸红着笑了笑，腰微不可察地往前迎了迎。",
+                "pb_com_sex_finger_insert_V_54": "“嗯……慢点抽嘛，刚睡醒浑身还软着呢。”$self$打了个哈欠含糊道。",
+                "pb_com_sex_finger_insert_V_55": "原本紧绷的小穴不知不觉含住了手指，$self$又羞又恼地喘着气：“别、别一直往深处抠啊……”",
+                "pb_com_sex_finger_insert_V_56": "陌生的酥麻感顺着小腹往上蹿，$self$红着脸咬住下唇，眼神有点飘。",
+                "pb_com_sex_finger_insert_V_Begin_29": "$self$闭着眼一动不动，连大腿都没怎么夹紧。",
+                "pb_com_sex_finger_insert_V_Begin_30": "失去意识的$self$任由$target$动作，呼吸又浅又慢。",
+                "pb_com_sex_finger_insert_V_57": "$self$懒洋洋地靠在原地，脸颊泛红地笑了一声：“……好舒服，再深一点。”",
+                "pb_com_sex_finger_insert_V_58": "睡意还没散干净，$self$就被里面的热意弄得哼出了声，整个人软绵绵的。",
+                "pb_com_sex_finger_insert_V_59": "$self$顺着湿滑的内壁加快了几分抽送，看着$target$微微发颤的大腿。",
+                "pb_com_sex_finger_insert_V_60": "“别忍着声音啊，里面明明已经这么热了。”$self$曲起指节轻轻顶过深处。",
+                "pb_com_sex_finger_insert_V_61": "$self$迷糊地动了动肩膀，声音带着浓重的鼻音：“嗯……怎么插进来了……”",
+                "pb_com_sex_finger_insert_V_62": "睡意刚退，$self$对体内的动作还有点迟钝，只是本能地喘了口气。",
+                "pb_com_sex_finger_insert_V_63": "“唔……”睡着的$self$嘴角微抿，似乎只当是在做什么湿热的梦。",
+                "pb_com_sex_finger_insert_V_64": "熟睡中的$self$发出细碎的鼻音，小穴却还是顺着抽送渗出了水光。",
+                "pb_com_sex_finger_insert_V_65": "$self$的脑袋歪在一边，对腿间的指入毫无知觉。",
+                "pb_com_sex_finger_insert_V_66": "除了胸口微弱的起伏，失去意识的$self$没有任何多余的动静。",
+                "pb_com_sex_finger_insert_V_Refuse_18": "$self$叹了口气，语气软下来：“我知道你不是坏心，但现在真不想被插。”",
+                "pb_com_sex_finger_insert_V_Refuse_19": "“别开玩笑了……”$self$有些窘迫地往后退了半步，摆手拒绝。",
+                "pb_com_sex_finger_insert_V_Climax_21": "小穴一阵阵失控地痉挛，$self$狼狈地把脸埋进臂弯，喘息乱成一团。",
+                "pb_com_sex_finger_insert_V_Climax_22": "“混蛋……快抽出去……哈啊……！”$self$又气又急，声音却在高潮里彻底碎掉。",
+                "pb_com_sex_finger_insert_V_67": "“唔……”$self$偏开脸，指尖紧紧攥住了自己的掌心。",
+                "pb_com_sex_finger_insert_V_68": "里面传来的湿热感又软又沉，$self$闷哼一声，努力稳住自己的呼吸。",
+                "pb_com_sex_finger_insert_V_Refuse_20": "$self$往后退开几步，厌恶地瞪着$target$：“少来恶心人。”",
+                "pb_com_sex_finger_insert_V_Refuse_21": "“滚远点，谁准你碰这儿的？”$self$沉下脸，毫不客气地挡开了动作。",
+                "pb_com_sex_finger_insert_V_Refuse_22": "“唔，现在不太想被插那里……”$self$有些不好意思地移开视线，小声拒绝道。",
+                "pb_com_sex_finger_insert_V_Refuse_23": "$self$疲惫地摇了摇头，勉强笑了笑：“换别的地方行吗？现在实在没精神。”",
+                "pb_com_sex_finger_insert_V_69": "$self$慌张地眨了眨眼，小声说：“我、我不会乱动的……别捅那么深……”",
+                "pb_com_sex_finger_insert_V_70": "刚醒的$self$声音发颤，顺从地把腿放松了些，生怕惹恼眼前的人。",
+                "pb_com_sex_finger_insert_V_Ongoing_9": "“别光看着啊，过来搭把手也行。”$self$一边抽送着身前人的小穴，一边冲$target$扬了扬下巴。",
+                "pb_com_sex_finger_insert_V_Ongoing_10": "$self$像是习惯了被人围观，当着$target$的面照常摆弄着对方的下面。",
+                "pb_com_sex_finger_insert_V_Begin_31": "感觉到手指滑进小穴，$self$耳根发烫，乖乖把腿分开了些。",
+                "pb_com_sex_finger_insert_V_Begin_32": "“里面好热……别一下插太深。”$self$红着脸小声嘀咕了一句。",
+                "pb_com_sex_finger_insert_V_Ongoing_11": "下面传来的抽插感让$self$肩膀微微发颤，只好把脸往手臂里藏。",
+                "pb_com_sex_finger_insert_V_Ongoing_12": "“唔……”$self$含糊地哼了一声，没敢抬头看$target$。"
             },
             "en-us": {}
         }

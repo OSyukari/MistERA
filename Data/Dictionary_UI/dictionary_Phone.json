@@ -1,0 +1,34 @@
+{
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "sidepanel_tab_phone": "手机",
+                "phone_title_home": "手机",
+                "phone_app_contacts": "通讯录",
+                "phone_app_contacts_tooltip": "查看联系人并拨打电话",
+                "phone_nav_home_tooltip": "返回主屏幕",
+                "phone_nav_back_tooltip": "返回上一页",
+                "phone_contacts_empty": "暂无联系人",
+                "phone_contact_status_available": "可通话",
+                "phone_contact_status_noDevice": "无通讯设备",
+                "phone_contact_call_tooltip": "拨打$target$的电话",
+                "phone_contact_noDevice": "$target$没有携带通讯设备，无法联系。",
+                "phone_player_noDevice": "你没有携带通讯设备。"
+            },
+            "en-us": {
+                "sidepanel_tab_phone": "Phone",
+                "phone_title_home": "Phone",
+                "phone_app_contacts": "Contacts",
+                "phone_app_contacts_tooltip": "View your contacts and make calls",
+                "phone_nav_home_tooltip": "Return to Home screen",
+                "phone_nav_back_tooltip": "Go back",
+                "phone_contacts_empty": "No contacts yet",
+                "phone_contact_status_available": "Available",
+                "phone_contact_status_noDevice": "No device",
+                "phone_contact_call_tooltip": "Call $target$",
+                "phone_contact_noDevice": "$target$ does not have a communication device.",
+                "phone_player_noDevice": "You do not have a communication device."
+            }
+        }
+    }
+}

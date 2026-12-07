@@ -18,7 +18,9 @@
                             },
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_Climax_1"
+                                "pb_com_sex_finger_caress_B_force_Climax_1",
+                                "pb_com_sex_finger_caress_B_force_Climax_5",
+                                "pb_com_sex_finger_caress_B_force_Climax_6"
                             ]
                         },
                         {
@@ -29,7 +31,9 @@
                             },
                             "_comment": "施方兜底（受方无法行动时也成立）",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_Climax_2"
+                                "pb_com_sex_finger_caress_B_force_Climax_2",
+                                "pb_com_sex_finger_caress_B_force_Climax_3",
+                                "pb_com_sex_finger_caress_B_force_Climax_4"
                             ]
                         }
                     ]
@@ -59,7 +63,9 @@
                                     },
                                     "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_Begin_1"
+                                        "pb_com_sex_finger_caress_B_force_Begin_1",
+                                        "pb_com_sex_finger_caress_B_force_Begin_7",
+                                        "pb_com_sex_finger_caress_B_force_Begin_8"
                                     ]
                                 }
                             ]
@@ -79,7 +85,9 @@
                                     },
                                     "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_Begin_2"
+                                        "pb_com_sex_finger_caress_B_force_Begin_2",
+                                        "pb_com_sex_finger_caress_B_force_Begin_13",
+                                        "pb_com_sex_finger_caress_B_force_Begin_14"
                                     ]
                                 }
                             ]
@@ -102,7 +110,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_Begin_3"
+                                        "pb_com_sex_finger_caress_B_force_Begin_3",
+                                        "pb_com_sex_finger_caress_B_force_Begin_9",
+                                        "pb_com_sex_finger_caress_B_force_Begin_10"
                                     ]
                                 }
                             ]
@@ -111,7 +121,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_Begin_4"
+                                "pb_com_sex_finger_caress_B_force_Begin_4",
+                                "pb_com_sex_finger_caress_B_force_Begin_11",
+                                "pb_com_sex_finger_caress_B_force_Begin_12"
                             ],
                             "variants": [
                                 {
@@ -122,7 +134,9 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_Begin_5"
+                                        "pb_com_sex_finger_caress_B_force_Begin_5",
+                                        "pb_com_sex_finger_caress_B_force_Begin_17",
+                                        "pb_com_sex_finger_caress_B_force_Begin_18"
                                     ]
                                 }
                             ],
@@ -137,7 +151,9 @@
                             },
                             "_comment": "施方 开始 com_sex_finger_caress_B_force",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_Begin_6"
+                                "pb_com_sex_finger_caress_B_force_Begin_6",
+                                "pb_com_sex_finger_caress_B_force_Begin_15",
+                                "pb_com_sex_finger_caress_B_force_Begin_16"
                             ]
                         }
                     ]
@@ -167,7 +183,9 @@
                                     },
                                     "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_1"
+                                        "pb_com_sex_finger_caress_B_force_1",
+                                        "pb_com_sex_finger_caress_B_force_18",
+                                        "pb_com_sex_finger_caress_B_force_19"
                                     ]
                                 }
                             ]
@@ -187,7 +205,9 @@
                                     },
                                     "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_2"
+                                        "pb_com_sex_finger_caress_B_force_2",
+                                        "pb_com_sex_finger_caress_B_force_14",
+                                        "pb_com_sex_finger_caress_B_force_15"
                                     ]
                                 }
                             ]
@@ -210,7 +230,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_3"
+                                        "pb_com_sex_finger_caress_B_force_3",
+                                        "pb_com_sex_finger_caress_B_force_12",
+                                        "pb_com_sex_finger_caress_B_force_13"
                                     ]
                                 }
                             ]
@@ -219,7 +241,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_4"
+                                "pb_com_sex_finger_caress_B_force_4",
+                                "pb_com_sex_finger_caress_B_force_16",
+                                "pb_com_sex_finger_caress_B_force_17"
                             ],
                             "variants": [
                                 {
@@ -228,7 +252,9 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_5"
+                                        "pb_com_sex_finger_caress_B_force_5",
+                                        "pb_com_sex_finger_caress_B_force_24",
+                                        "pb_com_sex_finger_caress_B_force_25"
                                     ],
                                     "variants": [
                                         {
@@ -239,7 +265,9 @@
                                             },
                                             "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定成功",
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_force_6"
+                                                "pb_com_sex_finger_caress_B_force_6",
+                                                "pb_com_sex_finger_caress_B_force_26",
+                                                "pb_com_sex_finger_caress_B_force_27"
                                             ]
                                         }
                                     ]
@@ -250,7 +278,9 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受·判定失败",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_7"
+                                        "pb_com_sex_finger_caress_B_force_7",
+                                        "pb_com_sex_finger_caress_B_force_30",
+                                        "pb_com_sex_finger_caress_B_force_31"
                                     ],
                                     "variants": [
                                         {
@@ -261,7 +291,9 @@
                                             },
                                             "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定失败",
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_force_8"
+                                                "pb_com_sex_finger_caress_B_force_8",
+                                                "pb_com_sex_finger_caress_B_force_20",
+                                                "pb_com_sex_finger_caress_B_force_21"
                                             ]
                                         }
                                     ]
@@ -274,7 +306,9 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_9"
+                                        "pb_com_sex_finger_caress_B_force_9",
+                                        "pb_com_sex_finger_caress_B_force_32",
+                                        "pb_com_sex_finger_caress_B_force_33"
                                     ]
                                 }
                             ],
@@ -289,7 +323,9 @@
                             },
                             "_comment": "施方 com_sex_finger_caress_B_force 结果",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_10"
+                                "pb_com_sex_finger_caress_B_force_10",
+                                "pb_com_sex_finger_caress_B_force_28",
+                                "pb_com_sex_finger_caress_B_force_29"
                             ],
                             "variants": [
                                 {
@@ -298,7 +334,9 @@
                                     },
                                     "_comment": "施方 com_sex_finger_caress_B_force 结果正面",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_11"
+                                        "pb_com_sex_finger_caress_B_force_11",
+                                        "pb_com_sex_finger_caress_B_force_22",
+                                        "pb_com_sex_finger_caress_B_force_23"
                                     ]
                                 }
                             ]
@@ -319,7 +357,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "受方 → 对方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_Ongoing_1"
+                                "pb_com_sex_finger_caress_B_force_Ongoing_1",
+                                "pb_com_sex_finger_caress_B_force_Ongoing_8",
+                                "pb_com_sex_finger_caress_B_force_Ongoing_9"
                             ],
                             "variants": [
                                 {
@@ -328,7 +368,9 @@
                                     },
                                     "_comment": "对方是玩家",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_Ongoing_2"
+                                        "pb_com_sex_finger_caress_B_force_Ongoing_2",
+                                        "pb_com_sex_finger_caress_B_force_Ongoing_4",
+                                        "pb_com_sex_finger_caress_B_force_Ongoing_5"
                                     ]
                                 }
                             ],
@@ -343,7 +385,9 @@
                             },
                             "_comment": "施方 com_sex_finger_caress_B_force 进行中",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_Ongoing_3"
+                                "pb_com_sex_finger_caress_B_force_Ongoing_3",
+                                "pb_com_sex_finger_caress_B_force_Ongoing_6",
+                                "pb_com_sex_finger_caress_B_force_Ongoing_7"
                             ]
                         }
                     ]
@@ -365,7 +409,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_Refuse_1"
+                                "pb_com_sex_finger_caress_B_force_Refuse_1",
+                                "pb_com_sex_finger_caress_B_force_Refuse_9",
+                                "pb_com_sex_finger_caress_B_force_Refuse_10"
                             ]
                         },
                         {
@@ -387,12 +433,16 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_force_Refuse_3"
+                                        "pb_com_sex_finger_caress_B_force_Refuse_3",
+                                        "pb_com_sex_finger_caress_B_force_Refuse_5",
+                                        "pb_com_sex_finger_caress_B_force_Refuse_6"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_Refuse_2"
+                                "pb_com_sex_finger_caress_B_force_Refuse_2",
+                                "pb_com_sex_finger_caress_B_force_Refuse_7",
+                                "pb_com_sex_finger_caress_B_force_Refuse_8"
                             ]
                         },
                         {
@@ -403,7 +453,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_force_Refuse_4"
+                                "pb_com_sex_finger_caress_B_force_Refuse_4",
+                                "pb_com_sex_finger_caress_B_force_Refuse_11",
+                                "pb_com_sex_finger_caress_B_force_Refuse_12"
                             ]
                         }
                     ]
@@ -414,32 +466,84 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_finger_caress_B_force_Climax_1": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Climax_2": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Begin_1": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Begin_2": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Begin_3": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Begin_4": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Begin_5": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Begin_6": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_1": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_2": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_3": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_4": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_5": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_6": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_7": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_8": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_9": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_10": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_11": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Ongoing_3": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Refuse_1": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Refuse_2": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Refuse_3": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_force_Refuse_4": "(unimplemented)"
+                "pb_com_sex_finger_caress_B_force_Climax_1": "“哈啊……乳头要坏掉了……！”$self$仰起脖子叫出声，浑身剧烈颤抖起来。",
+                "pb_com_sex_finger_caress_B_force_Climax_2": "“唔……光是在这儿捏着你我也快……”$self$喘息陡然加重，浑身绷紧着迎来了高潮。",
+                "pb_com_sex_finger_caress_B_force_Begin_1": "$self$维持着原本的姿态一动不动，乳头被捏住也没半点反应。",
+                "pb_com_sex_finger_caress_B_force_Begin_2": "$self$在睡梦里含糊地哼了一声，呼吸却依旧平稳。",
+                "pb_com_sex_finger_caress_B_force_Begin_3": "昏迷中的$self$浑身软绵绵的，胸前被摆弄也没半点反应。",
+                "pb_com_sex_finger_caress_B_force_Begin_4": "“唔……别一下就这么用力啊……”$self$吸了口气，胸口绷紧了些。",
+                "pb_com_sex_finger_caress_B_force_Begin_5": "手脚都被绑着躲不开，$self$只能挺直背脊倒抽一口气：“……你别太过分！”",
+                "pb_com_sex_finger_caress_B_force_Begin_6": "“这儿都挺起来了，不捏两下多可惜。”$self$低声说着，指腹抵住$target$的乳头轻轻捻动。",
+                "pb_com_sex_finger_caress_B_force_1": "时间仍停在原地，$self$的乳头被怎么捏弄都只维持着原本的姿态。",
+                "pb_com_sex_finger_caress_B_force_2": "$self$在睡梦中无意识地挺了挺胸，呼吸变得比刚才重了一点。",
+                "pb_com_sex_finger_caress_B_force_3": "昏迷中的$self$完全没有醒来的迹象，只有乳头随着揉捻本能地挺立着。",
+                "pb_com_sex_finger_caress_B_force_4": "$self$低头喘息着，任由乳头在指间的捻弄下越来越硬。",
+                "pb_com_sex_finger_caress_B_force_5": "“哈啊……乳头好烫……”$self$忍不住弓起背，呼吸越来越急。",
+                "pb_com_sex_finger_caress_B_force_6": "绑着的手腕拉扯得生疼，$self$却还是被乳头传来的快感弄得喘出声来：“唔……慢、慢点……”",
+                "pb_com_sex_finger_caress_B_force_7": "$self$疼得吸了口凉气，伸手按住胸口想往后躲：“……太重了，会破皮的。”",
+                "pb_com_sex_finger_caress_B_force_8": "被绑着的$self$疼得倒抽了口气，忍不住往后缩：“嘶……！掐痛了！”",
+                "pb_com_sex_finger_caress_B_force_9": "刚睡醒的$self$意识还有点模糊，就被乳尖传来的拉扯感弄得清醒了大半。",
+                "pb_com_sex_finger_caress_B_force_10": "$self$没停下手上的动作，指腹反复搓捻着$target$的乳头。",
+                "pb_com_sex_finger_caress_B_force_11": "感觉到指尖下的乳头彻底硬得像颗石子，$self$低笑了一声：“嘴上说着不要，身体倒是挺诚实嘛。”",
+                "pb_com_sex_finger_caress_B_force_Ongoing_1": "发现$target$正站在旁边看着，$self$咬紧牙关忍住喘息，耳根红透了。",
+                "pb_com_sex_finger_caress_B_force_Ongoing_2": "$self$余光扫到站在一旁的$target$，脸瞬间烧得通红：“别、别盯着看啊……”",
+                "pb_com_sex_finger_caress_B_force_Ongoing_3": "$self$朝旁观的$target$瞥了一眼，手底下没停：“怎么，站在那儿看得很入迷？”",
+                "pb_com_sex_finger_caress_B_force_Refuse_1": "$self$皱起眉看向$target$，直接把手背到了身后：“要捏你自己去捏，我可不干这种差事。”",
+                "pb_com_sex_finger_caress_B_force_Refuse_2": "“别乱掐我乳头！”$self$皱起眉一巴掌拍开$target$的手。",
+                "pb_com_sex_finger_caress_B_force_Refuse_3": "刚醒就被人往乳头上捏，$self$瞬间清醒过来，推开$target$的手：“……刚醒别折腾这儿！”",
+                "pb_com_sex_finger_caress_B_force_Refuse_4": "伸出去的手被直接挡回来，$self$啧了一声，顺势把手收了回去：“行吧，你不乐意就算了。”",
+                "pb_com_sex_finger_caress_B_force_12": "$self$的脑袋歪在一边，对胸前的拉扯毫无知觉。",
+                "pb_com_sex_finger_caress_B_force_13": "除了胸口微弱的起伏，失去意识的$self$没有任何多余的动静。",
+                "pb_com_sex_finger_caress_B_force_Climax_3": "看着手底下的模样，$self$低吼一声，整个人猛地泄了力。",
+                "pb_com_sex_finger_caress_B_force_Climax_4": "“哈啊……受不了了……”$self$呼吸急促地停顿下来，好几秒没法继续动作。",
+                "pb_com_sex_finger_caress_B_force_Ongoing_4": "被$target$在旁边看着，$self$羞耻得缩起肩膀，声音都变了调：“……唔！”",
+                "pb_com_sex_finger_caress_B_force_Ongoing_5": "“不准看这边……！”$self$一边忍着乳头被捏弄的刺激，一边慌张地别过脸去。",
+                "pb_com_sex_finger_caress_B_force_14": "“唔……”睡着的$self$嘴角微抿，似乎只当是在做什么奇怪的梦。",
+                "pb_com_sex_finger_caress_B_force_15": "熟睡中的$self$发出细碎的鼻音，任由乳头在指间一点点硬起来。",
+                "pb_com_sex_finger_caress_B_force_Refuse_5": "$self$揉了揉眼睛，护住胸口摇头：“太痛了，我现在不想玩这个。”",
+                "pb_com_sex_finger_caress_B_force_Refuse_6": "“别闹，我还没睡醒呢。”$self$打了个哈欠，往后退了半步。",
+                "pb_com_sex_finger_caress_B_force_16": "“唔……”$self$偏开脸，指尖紧紧攥住了自己的掌心。",
+                "pb_com_sex_finger_caress_B_force_17": "乳尖传来的刺痛和麻意混在一起，$self$闷哼一声，努力稳住呼吸。",
+                "pb_com_sex_finger_caress_B_force_18": "$self$的目光毫无焦距地落在前方，脸上没有任何表情变化。",
+                "pb_com_sex_finger_caress_B_force_19": "周围安静得连呼吸声都听不见，$self$像尊人偶一样任由动作继续。",
+                "pb_com_sex_finger_caress_B_force_Begin_7": "时间静止的瞬间里，$self$视线定在半空，胸口没有起伏。",
+                "pb_com_sex_finger_caress_B_force_Begin_8": "$self$像尊人偶般停在原处，对胸前的动作毫无知觉。",
+                "pb_com_sex_finger_caress_B_force_Refuse_7": "$self$往后退开半步，护住胸口：“我不喜欢被这么弄，把手拿开。”",
+                "pb_com_sex_finger_caress_B_force_Refuse_8": "“算了吧，这样玩太痛了。”$self$摇了摇头，挡开了$target$的手指。",
+                "pb_com_sex_finger_caress_B_force_20": "“好痛、快松手……”$self$被束缚得动弹不得，只能皱紧眉头硬扛。",
+                "pb_com_sex_finger_caress_B_force_21": "指甲刮过敏感的乳头，$self$挣了挣手腕，胸前火辣辣地痛。",
+                "pb_com_sex_finger_caress_B_force_Begin_9": "$self$闭着眼一动不动，呼吸又浅又慢。",
+                "pb_com_sex_finger_caress_B_force_Begin_10": "失去意识的$self$任由$target$揉捻，连肩膀都没绷紧半分。",
+                "pb_com_sex_finger_caress_B_force_22": "$self$顺势拉扯着发红的乳尖，看着$target$喘得越来越急。",
+                "pb_com_sex_finger_caress_B_force_23": "“这就受不了了？”$self$用指腹来回刮过乳头，力道又加重了几分。",
+                "pb_com_sex_finger_caress_B_force_Begin_11": "乳尖突然传来的拉扯感让$self$喉咙里溢出一声闷哼。",
+                "pb_com_sex_finger_caress_B_force_Begin_12": "$self$红着耳根偏开脸：“……轻点捻，那里很敏感的。”",
+                "pb_com_sex_finger_caress_B_force_24": "指尖在乳尖上打转拉扯，$self$脸颊发红地闷哼了一声，声音发颤。",
+                "pb_com_sex_finger_caress_B_force_25": "“别、别捏得这么准啊……”$self$咬住下唇，胸口随喘息剧烈起伏。",
+                "pb_com_sex_finger_caress_B_force_Refuse_9": "“别拿这种事使唤我。”$self$冷着脸站着没动，一口回绝了$target$的命令。",
+                "pb_com_sex_finger_caress_B_force_Refuse_10": "$self$摇了摇头：“这命令我没法接，你找别人吧。”",
+                "pb_com_sex_finger_caress_B_force_Refuse_11": "“反应这么大干嘛，不捏就是了。”$self$摊了摊手，退开半步。",
+                "pb_com_sex_finger_caress_B_force_Refuse_12": "$self$被$target$推开后也没再强求，只是有些扫兴地收回手指。",
+                "pb_com_sex_finger_caress_B_force_26": "$self$想躲却被束缚卡住，只能仰起脖子低喘，胸口阵阵发麻。",
+                "pb_com_sex_finger_caress_B_force_27": "“哈啊……别一直那样捻……”$self$被绑着无处可躲，声音软得不像话。",
+                "pb_com_sex_finger_caress_B_force_28": "“嗯……挺有弹性的嘛。”$self$调整了下手指的角度，继续拨弄。",
+                "pb_com_sex_finger_caress_B_force_29": "$self$安静地呼吸着，时不时轻轻拉扯一下指间的乳尖。",
+                "pb_com_sex_finger_caress_B_force_Begin_13": "熟睡中的$self$微微偏了偏头，并没有被乳头上的动作弄醒。",
+                "pb_com_sex_finger_caress_B_force_Begin_14": "$self$的眉头在梦里轻轻动了一下，随即又沉沉睡着。",
+                "pb_com_sex_finger_caress_B_force_Ongoing_6": "“过来搭把手也行，一边一个刚好。”$self$一边捻着身前人的乳头，一边冲$target$扬了扬下巴。",
+                "pb_com_sex_finger_caress_B_force_Ongoing_7": "$self$像是习惯了被人围观，当着$target$的面照常摆弄着指间的乳尖。",
+                "pb_com_sex_finger_caress_B_force_Begin_15": "$self$凑近了些，指尖稍微加了点力道：“忍着点，待会儿就不痛了。”",
+                "pb_com_sex_finger_caress_B_force_Begin_16": "“别躲啊，让我好好玩弄一下。”$self$盯着$target$的反应，指尖稳稳捏住乳尖。",
+                "pb_com_sex_finger_caress_B_force_Begin_17": "$self$试着往后缩了缩胸口，被束缚拉住后只好咬紧牙关忍着。",
+                "pb_com_sex_finger_caress_B_force_Begin_18": "“嘶……别那样捏乳头……”$self$挣不开身上的束缚，声音有点发紧。",
+                "pb_com_sex_finger_caress_B_force_30": "粗暴的拉扯让$self$十分难受，忍不住闷哼着拧起眉。",
+                "pb_com_sex_finger_caress_B_force_31": "“嘶……这样捏一点也不舒服。”$self$苦着脸抱怨了一句。",
+                "pb_com_sex_finger_caress_B_force_Climax_5": "剧烈的快感从胸前直冲脑门，$self$抓紧$target$的手臂，大口大口地喘着气。",
+                "pb_com_sex_finger_caress_B_force_Climax_6": "“嗯啊……！别、别再捻了……！”$self$在高潮的余波里软着身子喘息不止。",
+                "pb_com_sex_finger_caress_B_force_Ongoing_8": "“哈啊……别看……”$self$在乳头被拉扯的间隙偏过头，狼狈地避开$target$的视线。",
+                "pb_com_sex_finger_caress_B_force_Ongoing_9": "$self$攥紧了自己的手腕，当着$target$的面被这样玩弄让他浑身不自在。",
+                "pb_com_sex_finger_caress_B_force_32": "$self$迷糊地动了动肩膀，声音带着鼻音：“唔……一醒来就弄这么重……”",
+                "pb_com_sex_finger_caress_B_force_33": "睡意刚退，$self$对胸前的刺激格外敏感，忍不住喘了口气。"
             },
             "en-us": {}
         }

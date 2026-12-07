@@ -1,0 +1,231 @@
+{
+    "_doc": "Fired from code (RecreationUtility_PlayerPropose.BuildPlayerProposalEvent via tab_activity -> tab_dialogue.LaunchDialogueEvent). Self = player; Targets.target = invited NPC; Targets.reasonTarget = player or another invitee whose relationship drove acceptance. AppendStrings: activityName, venueName, timeText, extraNames, hasExtraInvitees, isExtraInvitee, accepted/refused, acceptReason_player/acceptReason_other, kojoSpecificKey, kojoGenericKey. Callbacks: checkAccept, commitAccept, commitRefuse.",
+    "Events": {
+        "list": [
+            {
+                "ID": "Recreation_PlayerProposeActivity",
+                "allowDuplicate": true,
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "narrate_branch",
+                        "options": [
+                            {
+                                "option": "extra_invitee",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": [ "isExtraInvitee" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narrate_extra" ] }
+                                ]
+                            },
+                            {
+                                "option": "main_with_others",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": [ "hasExtraInvitees" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narrate_main_group" ] }
+                                ]
+                            },
+                            {
+                                "option": "main_solo",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "narrate_main_solo" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "narrate_main_solo",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Recreation_PlayerPropose_narrate_solo",
+                        "nextEntryLabel": "evaluate"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "narrate_main_group",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Recreation_PlayerPropose_narrate_group",
+                        "nextEntryLabel": "evaluate"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "narrate_extra",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Recreation_PlayerPropose_narrate_extra",
+                        "nextEntryLabel": "evaluate"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "evaluate",
+                        "options": [
+                            {
+                                "option": "run_check",
+                                "Results": [
+                                    { "Type": "ExecuteCallbackPermissive", "arguments": [ "checkAccept" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "branch_result" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "branch_result",
+                        "options": [
+                            {
+                                "option": "accept_other",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": [ "accepted" ] },
+                                    { "Type": "ExistAppendStrings", "arguments": [ "acceptReason_other" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "accept_other_narrate" ] }
+                                ]
+                            },
+                            {
+                                "option": "accept_player",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": [ "accepted" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "accept_player_narrate" ] }
+                                ]
+                            },
+                            {
+                                "option": "refuse",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "refuse_narrate" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "accept_player_narrate",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Recreation_PlayerPropose_accept_player",
+                        "nextEntryLabel": "accept_kojo"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "accept_other_narrate",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Recreation_PlayerPropose_accept_other",
+                        "nextEntryLabel": "accept_kojo"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "accept_kojo",
+                        "options": [
+                            {
+                                "option": "specific_kojo",
+                                "Results": [
+                                    { "Type": "GetKojoEntryFromAppendStrings", "arguments": [ "target", "self", "kojoSpecificKey", "proposeKojo" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "accept_kojo_line" ] }
+                                ]
+                            },
+                            {
+                                "option": "generic_kojo",
+                                "Results": [
+                                    { "Type": "GetKojoEntryFromAppendStrings", "arguments": [ "target", "self", "kojoGenericKey", "proposeKojo" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "accept_kojo_line" ] }
+                                ]
+                            },
+                            {
+                                "option": "no_kojo",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "accept_commit" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "accept_kojo_line",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "$proposeKojo$",
+                        "nextEntryLabel": "accept_commit"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "accept_commit",
+                        "options": [
+                            {
+                                "option": "commit",
+                                "Results": [
+                                    { "Type": "ExecuteCallbackPermissive", "arguments": [ "commitAccept" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "end" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "refuse_narrate",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "Recreation_PlayerPropose_refuse",
+                        "nextEntryLabel": "refuse_kojo"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "refuse_kojo",
+                        "options": [
+                            {
+                                "option": "specific_kojo",
+                                "Results": [
+                                    { "Type": "GetKojoEntryFromAppendStrings", "arguments": [ "target", "self", "kojoSpecificKey", "proposeKojo" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "refuse_kojo_line" ] }
+                                ]
+                            },
+                            {
+                                "option": "generic_kojo",
+                                "Results": [
+                                    { "Type": "GetKojoEntryFromAppendStrings", "arguments": [ "target", "self", "kojoGenericKey", "proposeKojo" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "refuse_kojo_line" ] }
+                                ]
+                            },
+                            {
+                                "option": "no_kojo",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "refuse_commit" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "refuse_kojo_line",
+                        "UISpec": { "portraitRefKey": "target" },
+                        "line": "$proposeKojo$",
+                        "nextEntryLabel": "refuse_commit"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "refuse_commit",
+                        "options": [
+                            {
+                                "option": "commit",
+                                "Results": [
+                                    { "Type": "ExecuteCallbackPermissive", "arguments": [ "commitRefuse" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "end" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "end",
+                        "line": "",
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "Recreation_PlayerPropose_narrate_solo": "$self.name$向$target.name$提议于$timeText$一起去$venueName$参加「$activityName$」。",
+                "Recreation_PlayerPropose_narrate_group": "$self.name$向$target.name$提议于$timeText$一起去$venueName$参加「$activityName$」，并提到也会邀请$extraNames$同行。",
+                "Recreation_PlayerPropose_narrate_extra": "$self.name$联系了$target.name$，邀请其于$timeText$一同前往$venueName$参加「$activityName$」（同行：$extraNames$）。",
+                "Recreation_PlayerPropose_accept_player": "$target.name$欣然答应了$self.name$的邀请。",
+                "Recreation_PlayerPropose_accept_other": "听说$reasonTarget.name$也会一起去，$target.name$答应了这次邀请。",
+                "Recreation_PlayerPropose_refuse": "$target.name$婉拒了这次邀请。"
+            }
+        }
+    }
+}

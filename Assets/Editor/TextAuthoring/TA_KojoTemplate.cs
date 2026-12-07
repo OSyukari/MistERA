@@ -93,6 +93,8 @@ public static class TA_KojoTemplate
         public bool notWired;
         /// <summary>The listener is always another character (a joiner, a newcomer): a solo speaker is a plain doer, no self role.</summary>
         public bool listenerNeverSelf;
+        /// <summary>Self-only event/code-fetched kojo (target == self): every branch (including fallback) must carry requireSelfOnly true.</summary>
+        public bool selfOnly;
         public JObject fallbackRequirement;
         /// <summary>Requirement fields every branch must carry (refusal keys: requireEPSuccess false).</summary>
         public JObject everyBranch;
@@ -196,6 +198,7 @@ public static class TA_KojoTemplate
                     inner = (string)o["inner"],
                     notWired = (bool?)o["notWired"] ?? false,
                     listenerNeverSelf = (bool?)o["listenerNeverSelf"] ?? false,
+                    selfOnly = (bool?)o["selfOnly"] ?? false,
                     fallbackRequirement = o["fallback"]?["requirement"] as JObject ?? new JObject(),
                     everyBranch = o["everyBranch"]?["requirement"] as JObject,
                     stamp = TA_DocBuilderBase.Sha1Hex(text).Substring(0, 8),
@@ -382,14 +385,17 @@ public static class TA_KojoTemplate
             var misplaced = new JArray();
             for (int k = 0; k < t.misplaced.Count; k++)
                 misplaced.Add(new JObject { ["label"] = t.misplaced[k].label, ["moveTo"] = t.misplaced[k].moveTo, ["requirement"] = t.raw["misplaced"]?[k]?["requirement"]?.DeepClone() });
+            var fallbackBlock = new JObject { ["requirement"] = t.fallbackRequirement.DeepClone() };
+            if (t.selfOnly) fallbackBlock["requireSelfOnly"] = true;
             var o = new JObject
             {
                 ["id"] = t.id, ["label"] = t.label, ["stamp"] = t.stamp, ["inner"] = t.inner, ["notWired"] = t.notWired,
                 ["comment"] = (string)t.raw["_comment"],
                 ["bind"] = new JArray(t.bind.ToArray()), ["bindCommand"] = new JArray(t.bindCommand.ToArray()),
-                ["fallback"] = new JObject { ["label"] = (string)t.raw["fallback"]?["label"] ?? "", ["block"] = new JObject { ["requirement"] = t.fallbackRequirement.DeepClone() } },
+                ["fallback"] = new JObject { ["label"] = (string)t.raw["fallback"]?["label"] ?? "", ["block"] = fallbackBlock },
                 ["axes"] = axes, ["extras"] = extras, ["required"] = required, ["misplaced"] = misplaced
             };
+            if (t.selfOnly) o["selfOnly"] = true;
             if (t.everyBranch != null) o["everyBranch"] = t.everyBranch.DeepClone();
             if (groups != null) o["relationshipGroups"] = groups.DeepClone();
             list.Add(o);
@@ -776,14 +782,18 @@ public static class TA_KojoTemplate
     /// </summary>
     static void MissingBranchFields(Ctx c, ResponseEntry.Variant v, string path)
     {
-        if (c.tpl.everyBranch == null) return;
-        var cur = Req(v);
+        if (!c.tpl.selfOnly && c.tpl.everyBranch == null) return;
         var wrong = new List<string>();
-        foreach (var p in c.tpl.everyBranch.Properties())
+        if (c.tpl.selfOnly && !v.requireSelfOnly) wrong.Add("requireSelfOnly: true");
+        if (c.tpl.everyBranch != null)
         {
-            if (JToken.DeepEquals(cur[p.Name], p.Value)) continue;
-            if (p.Name == "requireEPSuccess" && v.requirement != null && v.requirement.requireEPFailure) continue;
-            wrong.Add($"{p.Name}: {p.Value.ToString(Formatting.None)}");
+            var cur = Req(v);
+            foreach (var p in c.tpl.everyBranch.Properties())
+            {
+                if (JToken.DeepEquals(cur[p.Name], p.Value)) continue;
+                if (p.Name == "requireEPSuccess" && v.requirement != null && v.requirement.requireEPFailure) continue;
+                wrong.Add($"{p.Name}: {p.Value.ToString(Formatting.None)}");
+            }
         }
         if (wrong.Count > 0) c.into.Add(Finding("templateBranchField", c.provider, c.entryID, path, "template", c.tpl.id, "fields", string.Join("，", wrong)));
     }
@@ -1015,7 +1025,7 @@ public static class TA_KojoTemplate
         int last = -1;
         for (int i = e.variants.Count - 1; i >= 0 && last < 0; i--) if (e.variants[i] != null) last = i;
         var v = last < 0 ? null : e.variants[last];
-        if (v != null && FallbackShape(tpl, v, null))
+        if (v != null && FallbackShape(tpl, v, tpl.selfOnly ? "self" : null))
             return FallbackFields(tpl, provider, entryID, v, $"variants[{last}]", needed, into);
 
         // a command entry split by role: top-level role branches that are each a fallback for their role and together

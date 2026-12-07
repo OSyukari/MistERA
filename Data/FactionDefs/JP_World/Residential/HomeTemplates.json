@@ -15,7 +15,10 @@
                     { "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }
                 ],
                 "activeHoursStart": 7,
-                "activeHoursEnd": 22
+                "activeHoursEnd": 22,
+                "itemDistributions": [
+                    { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
+                ]
             },
             {
                 "ID": "jp_home_tpl_apt_2ldk",
@@ -30,7 +33,10 @@
                     { "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }
                 ],
                 "activeHoursStart": 7,
-                "activeHoursEnd": 22
+                "activeHoursEnd": 22,
+                "itemDistributions": [
+                    { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
+                ]
             },
             {
                 "ID": "jp_home_tpl_apt_4ldk",
@@ -45,7 +51,10 @@
                     { "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }
                 ],
                 "activeHoursStart": 7,
-                "activeHoursEnd": 22
+                "activeHoursEnd": 22,
+                "itemDistributions": [
+                    { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
+                ]
             },
             {
                 "ID": "jp_home_tpl_house_4ldk",
@@ -61,7 +70,10 @@
                     { "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }
                 ],
                 "activeHoursStart": 7,
-                "activeHoursEnd": 22
+                "activeHoursEnd": 22,
+                "itemDistributions": [
+                    { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
+                ]
             }
         ]
     },

@@ -19,8 +19,9 @@
                     },
                     {
                         "refKeys":["kanade"],
-                        "baseScope":"BaseID_Unrestricted", "extraScopeArguments":["ErAV_Kanade"],
-                        "minTargetCount":1, "maxTargetCount":1
+                        "baseScope":"BaseID_Unrestricted", "extraScopeArguments":["ErAV_Companion"],
+                        "minTargetCount":1, "maxTargetCount":1,
+                        "persistTargets":true
                     }
                 ],
                 "prerequisiteRequirements":{
@@ -173,6 +174,21 @@
                         ]
                     }
                 ]
+            },
+            "chara_overrides":{
+                "kanade":{
+                    "AcceptanceMods":[
+                        {
+                            "Requirement_ActionPackage":{ "targetComID":"com_interaction_partyInvite", "isDoer":false },
+                            "TargetReq":{ "requireActorBaseID":["ErAV_Player"] },
+                            "Result_EvaluationPackage":{
+                                "overrideResponse":"Accept",
+                                "overrideResponseExplanation":"erav_kanade_promise_accept_reason",
+                                "injectCOMTag":"erav_kanade_promise_accept"
+                            }
+                        }
+                    ]
+                }
             }
         },
         {
@@ -400,15 +416,15 @@
 "erav_debt_tracker":"偿还欠债",
 "erav_debt_tracker_01":"想办法还上30M日元的欠债。剩余本金$debt_value$。已向桐生组支付$paid_total$（按时$debt_pay_count$次／逾期$debt_fail_count$次）",
 "erav_debt_tracker_01_00":"拒绝了歌音的提案。得想别的办法还上这笔债。",
-"erav_debt_tracker_01_01":"放学后去%%ErAV_KiryuGumi_Office%%与歌音【交谈】",
+"erav_debt_tracker_01_01":"去%%ErAV_KiryuGumi_Office%%与歌音【交谈】",
 "erav_debt_tracker_01_01_late":"迟到了$late_count$天",
-"erav_debt_tracker_01_01_kanade":"约定了带上奏一起去见歌音",
-"erav_debt_tracker_01_02_kanade":"没有带上奏，单独去见了歌音",
+"erav_debt_tracker_01_01_kanade":"约定了带上$kanade.name$一起去见歌音",
+"erav_debt_tracker_01_02_kanade":"没有带上$kanade.name$，单独去见了歌音",
 "erav_debt_tracker_01_02":"接受了歌音的提案。用摄像机在家拍片，成片放进宫间家的道具栏，就能通过桐生组的渠道匿名贩售",
 "erav_debt_tracker_01_03_rent":"想正式经营片场的话，去%%ErAV_KiryuGumi_Office%%找歌音租下摄影棚（首月460,000日元，也可以暂不租）",
 "erav_debt_tracker_01_04_rented":"租下了%%ErAV_KiryuGumi_Filmstudio%%，成为了监督。可以找歌音【请求介绍AV演员】了",
-"erav_debt_tracker_01_05_kanade":"和奏谈谈拍片的事，说不定她愿意帮忙",
-"erav_debt_tracker_01_06_kanade_helping":"奏开始协助拍摄AV（宫间家）",
+"erav_debt_tracker_01_05_kanade":"和$kanade.name$谈谈拍片的事，说不定她愿意帮忙",
+"erav_debt_tracker_01_06_kanade_helping":"$kanade.name$开始协助拍摄AV（家庭）",
 "erav_debt_tracker_01_10_last_paid":"上月利息已按时付清",
 "erav_debt_tracker_01_11_last_failed":"上月未能付清利息",
 "erav_debt_tracker_01_12_last_victim":"$last_victim_name$代替你被交给了桐生组",

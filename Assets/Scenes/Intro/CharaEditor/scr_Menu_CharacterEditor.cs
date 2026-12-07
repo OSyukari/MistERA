@@ -16,6 +16,12 @@ public class scr_Canvas_CharacterEditor : scr_Menu
     public Character_Trainable Character { get { return c; } }
     protected int currentStartingOptionIndex = 0;
 
+    [Header("Portrait")]
+    public scr_CharPortraitBox portraitPreviewBox;
+    public scr_canvas_changeportrait canvas_changeportrait;
+    public scr_SelectableText btn_changePortrait;
+    public scr_CharPortraitBox ActivePortraitPreviewBox => portraitPreviewBox != null ? portraitPreviewBox : scr_Menu_Intro.current?.portraitPreviewBox;
+
     Action<string> refresh = null;
 
     public void InitializeWithArgument(Character_Trainable c, Action<string> refresh = null)
@@ -24,17 +30,14 @@ public class scr_Canvas_CharacterEditor : scr_Menu
         //this.refresh = refresh;
         foreach (scr_SelectableText button in GetComponentsInChildren<scr_SelectableText>(true))
         {
+            if (button == btn_changePortrait) continue;
             //Debug.Log("Button "+button + " " + button.optionID);
             switch (button.optionID)
             {
-                case 111: button.Initialize(this, new ButtonValidator_SelectOrigin(this, true));  break;
-                case 112: button.Initialize(this, new ButtonValidator_SelectOrigin(this, false));  break;
                 case 113: button.Initialize(this, new ButtonValidator_SelectRace(this, true)); break;
                 case 114: button.Initialize(this, new ButtonValidator_SelectRace(this, false)); break;
                 case 115: button.Initialize(this, new ButtonValidator_SelectraceTemplate(this, true)); break;
                 case 116: button.Initialize(this, new ButtonValidator_SelectraceTemplate(this, false)); break;
-                case 117: button.Initialize(this, new ButtonValidator_SelectStartingOption(this, true)); break;
-                case 118: button.Initialize(this, new ButtonValidator_SelectStartingOption(this, false)); break;
                 case 121:
                 case 122:
                 case 123:
@@ -123,6 +126,15 @@ public class scr_Canvas_CharacterEditor : scr_Menu
             }
 
         }
+        if (btn_changePortrait != null)
+        {
+            int id = AssertUniqueHash(btn_changePortrait.GetHashCode());
+            btn_changePortrait.Initialize(this, new ButtonValidator_ChangePortrait(this));
+            btn_changePortrait.optionID = id;
+            buttonsByID.Add(id, btn_changePortrait);
+            validatorsByID.Add(id, btn_changePortrait.Validator);
+        }
+
         //this.c = 
         //Debug.LogError("REMOVED CODE CHARA INSTANTIATION");
         //this.c = null;
@@ -131,6 +143,7 @@ public class scr_Canvas_CharacterEditor : scr_Menu
         c.OnAfterDeserialize();
         // preset json has no appearance (InitializeWithRefID copies it in game); trait requirements check the character's
         if (c.Template != null) c.Appearance = c.Template.Appearance;
+        c.PortraitManager.RebuildInternal(c);
 
         UpdatePanel();
         UpdateAllTexts();
@@ -141,7 +154,34 @@ public class scr_Canvas_CharacterEditor : scr_Menu
 
     }
 
-    public scr_HoverableText origin, race, raceTemplate, startingGift;
+    public void RefreshPortraitButtonText()
+    {
+        if (btn_changePortrait == null) return;
+        var template = c?.PortraitManager?.portraitTemplate;
+        bool hasPortrait = template != null && template.Portrait != null
+            && (template.Portrait.portraitPriorityList.Count > 0
+                || template.Portrait.GeneratedHandlers.Count > 0
+                || template.Portrait.GeneratedAssetHandlers.Count > 0);
+        string targetName = hasPortrait
+            ? (!string.IsNullOrEmpty(template.FullName) ? template.FullName : template.baseID)
+            : LocalizeDictionary.QueryThenParse("char_editor_selectPortrait_unset", "未设定");
+        string label = LocalizeDictionary.QueryThenParse("char_editor_selectPortraitBTN", "选择立绘：$name$")
+            .Replace("$name$", targetName);
+        btn_changePortrait.SetText(label);
+    }
+
+    public void RefreshPortraitPreview()
+    {
+        RefreshPortraitButtonText();
+        if (btn_changePortrait != null) btn_changePortrait.Validate();
+        var box = ActivePortraitPreviewBox;
+        if (box == null || c == null) return;
+        box.currentHandler = null;
+        box.currentPortrait = "";
+        box.InitializeWithArgument(c);
+    }
+
+    public scr_HoverableText race, raceTemplate;
 
     public TextMeshProUGUI stat_strength_value, stat_constitution_value, stat_psyche_value, stat_willpower_value;
     public TextMeshProUGUI stat_strength_race, stat_constitution_race, stat_psyche_race, stat_willpower_race;
@@ -154,9 +194,9 @@ public class scr_Canvas_CharacterEditor : scr_Menu
     //public TextMeshProUGUI skill_spellcraft, skill_cooking, skill_art, skill_science, skill_engineering, skill_chemistry, skill_biology;
     //public TextMeshProUGUI skill_animal, skill_perception, skill_social;
 
-    public TextMeshProUGUI age, birth_month, birth_day;
+    public TMP_Dropdown dropdown_birthMonth, dropdown_birthDay, dropdown_personality;
 
-    public TextMeshProUGUI gender, personality, bodyType;
+    public TextMeshProUGUI gender, bodyType;
 
     public scr_HoverableText sensitivity_b, sensitivity_m, sensitivity_c, sensitivity_v, sensitivity_a;
 
@@ -166,14 +206,6 @@ public class scr_Canvas_CharacterEditor : scr_Menu
     protected ArrayList Traits_Sex;
     public TextMeshProUGUI TraitsSex_Prefab;
 
-    private void LoadOrigin()
-    {
-        this.origin.SetText(Character.Origin == null ? " - " : Character.Origin.DisplayName);// = "<link=" + id + "><u>" + Character.Origin.DisplayName + "</u></link>";
-        currentStartingOptionIndex = 0;
-       // LayoutRebuilder.ForceRebuildLayoutImmediate(this.origin.rectTransform);
-
-        //Debug.Log("Set Origin [" + this.Character.Origin.ID + "] with availableOptions ["+this.Character.Origin.availableOptionsID.Length+ "]");
-    }
     private void LoadRace()
     {
         this.race.SetText(Character.Race == null ? " - " : Character.Race.DisplayName);// = "<link=" + id + "><u>" + Character.Race.DisplayName + "</u></link>";
@@ -187,12 +219,6 @@ public class scr_Canvas_CharacterEditor : scr_Menu
         this.raceTemplate.SetExternalTooltip(Character.RaceTemplatesTooltip);
         //LayoutRebuilder.ForceRebuildLayoutImmediate(this.raceTemplate.rectTransform);
         //Debug.Log("SetRace on [" + this.Character.RaceTemplate.ID + "] as [" + id + "]");
-    }
-
-    private void LoadStartingGift()
-    {
-        this.startingGift.SetText(Character.StartingGift == null ? " - " : Character.StartingGift.DisplayName);// = "<link=" + id + "><u>" + Character.StartingGift.DisplayName + "</u></link>";
-       // LayoutRebuilder.ForceRebuildLayoutImmediate(this.startingGift.rectTransform);
     }
 
     public TextMeshProUGUI stat1, stat2, stat3, stat4;
@@ -227,20 +253,19 @@ public class scr_Canvas_CharacterEditor : scr_Menu
 
         UpdateNames();
 
-        LoadOrigin();
         LoadRace();
         LoadRaceTemplate();
-        LoadStartingGift();
 
         stat = new int[4] { c.Stats.Strength.BaseValue, c.Stats.Constitution.BaseValue, c.Stats.Psyche.BaseValue, c.Stats.Willpower.BaseValue };
         statGrid = new int[4] { 0, 1, 2, 3 };
 
         //age.text = c.getAge().ToString();
-        age.text = "-";
+        //age.text = "-";
 
         SetBirthday(c.Birthday);
 
-        personality.text = "Personality - unimplemented";//c.Personality.DisplayName;
+
+        RefreshPersonalityDropdown();
                                                          // bodyType.text = c.Template.BodyType.ToString();
 
         //Debug.Log("character sensitivity a [" + c.getSensitivity_A().ID + "] b [" + c.getSensitivity_B().ID + "] c [" + c.getSensitivity_C().ID + "] m [" + c.getSensitivity_M().ID + "] v [" + c.getSensitivity_V().ID + "]");
@@ -266,6 +291,7 @@ public class scr_Canvas_CharacterEditor : scr_Menu
         RebuildTraitsLeft();
 
         PopulateAllDerivedStats();
+        RefreshPortraitPreview();
 
         //order by trait group, Str, strsex, con, consex, psy, psysex, wil, wilsex
         //
@@ -305,11 +331,138 @@ public class scr_Canvas_CharacterEditor : scr_Menu
         RefreshAllDerivedStats();
     }
 
+    private readonly List<string> _personalityOptionIDs = new List<string>();
+    private bool _personalityDropdownInit = false;
+
+    private void InitPersonalityDropdown()
+    {
+        if (_personalityDropdownInit || dropdown_personality == null) return;
+        _personalityDropdownInit = true;
+
+        _personalityOptionIDs.Clear();
+        var labels = new List<string>();
+        var seen = new HashSet<string>();
+        var list = scr_System_Serializer.current?.MasterList?.Character_Personalities?.list;
+        if (list != null)
+        {
+            foreach (var p in list)
+            {
+                if (p == null || string.IsNullOrEmpty(p.ID) || !seen.Add(p.ID)) continue;
+                _personalityOptionIDs.Add(p.ID);
+                string rawLabel = string.IsNullOrEmpty(p.DisplayName) ? p.ID : p.DisplayName;
+                labels.Add(LocalizeDictionary.QueryThenParse(rawLabel, rawLabel));
+            }
+        }
+
+        dropdown_personality.ClearOptions();
+        dropdown_personality.AddOptions(labels);
+        dropdown_personality.onValueChanged.RemoveListener(OnPersonalityChanged);
+        dropdown_personality.onValueChanged.AddListener(OnPersonalityChanged);
+    }
+
+    private void RefreshPersonalityDropdown()
+    {
+        if (dropdown_personality == null || c == null || c.Template == null) return;
+        InitPersonalityDropdown();
+        if (_personalityOptionIDs.Count == 0) return;
+
+        int idx = _personalityOptionIDs.IndexOf(c.Template.personalityID);
+        if (idx < 0)
+        {
+            idx = _personalityOptionIDs.IndexOf("personality_default");
+            if (idx < 0) idx = 0;
+            c.Template.personalityID = _personalityOptionIDs[idx];
+        }
+        dropdown_personality.SetValueWithoutNotify(idx);
+        dropdown_personality.RefreshShownValue();
+    }
+
+    private void OnPersonalityChanged(int index)
+    {
+        if (c == null || c.Template == null) return;
+        if (index < 0 || index >= _personalityOptionIDs.Count) return;
+        c.Template.personalityID = _personalityOptionIDs[index];
+    }
+
+    private bool _birthdayDropdownsInit = false;
+
+    private void InitBirthdayDropdowns()
+    {
+        if (_birthdayDropdownsInit) return;
+        _birthdayDropdownsInit = true;
+
+        if (dropdown_birthMonth != null)
+        {
+            var months = new List<string>(12);
+            for (int m = 1; m <= 12; m++) months.Add(LocalizeDictionary.QueryThenParse($"char_editor_month_{m}", m.ToString()));
+            dropdown_birthMonth.ClearOptions();
+            dropdown_birthMonth.AddOptions(months);
+            dropdown_birthMonth.onValueChanged.RemoveListener(OnBirthMonthChanged);
+            dropdown_birthMonth.onValueChanged.AddListener(OnBirthMonthChanged);
+        }
+        if (dropdown_birthDay != null)
+        {
+            dropdown_birthDay.onValueChanged.RemoveListener(OnBirthDayChanged);
+            dropdown_birthDay.onValueChanged.AddListener(OnBirthDayChanged);
+        }
+    }
+
+    private void PopulateBirthDayOptions(int month)
+    {
+        if (dropdown_birthDay == null) return;
+        int maxDay = DateTime.DaysInMonth(2000, Mathf.Clamp(month, 1, 12));
+        if (dropdown_birthDay.options.Count == maxDay) return;
+        var days = new List<string>(maxDay);
+        for (int d = 1; d <= maxDay; d++) days.Add(d.ToString());
+        dropdown_birthDay.ClearOptions();
+        dropdown_birthDay.AddOptions(days);
+    }
+
+    private void OnBirthMonthChanged(int monthIndex)
+    {
+        if (c == null) return;
+        int month = Mathf.Clamp(monthIndex + 1, 1, 12);
+        int maxDay = DateTime.DaysInMonth(2000, month);
+        int day = Mathf.Clamp(c.Birthday.Day, 1, maxDay);
+        int year = c.Birthday.Year > 1 ? c.Birthday.Year : 2000;
+        if (month == 2 && day == 29 && !DateTime.IsLeapYear(year)) year = 2000;
+        SetBirthday(new DateTime(year, month, day));
+    }
+
+    private void OnBirthDayChanged(int dayIndex)
+    {
+        if (c == null) return;
+        int month = Mathf.Clamp(c.Birthday.Month, 1, 12);
+        int maxDay = DateTime.DaysInMonth(2000, month);
+        int day = Mathf.Clamp(dayIndex + 1, 1, maxDay);
+        int year = c.Birthday.Year > 1 ? c.Birthday.Year : 2000;
+        if (month == 2 && day == 29 && !DateTime.IsLeapYear(year)) year = 2000;
+        SetBirthday(new DateTime(year, month, day));
+    }
+
     protected void SetBirthday(DateTime date)
     {
-        c.Birthday = date;
-        birth_month.text = date.Month.ToString();
-        birth_day.text = date.Day.ToString();
+        InitBirthdayDropdowns();
+        int month = Mathf.Clamp(date.Month, 1, 12);
+        int maxDay = DateTime.DaysInMonth(2000, month);
+        int day = Mathf.Clamp(date.Day, 1, maxDay);
+        int year = date.Year > 1 ? date.Year : 2000;
+        if (month == 2 && day == 29 && !DateTime.IsLeapYear(year)) year = 2000;
+
+        var normalized = new DateTime(year, month, day);
+        c.Birthday = normalized;
+
+        if (dropdown_birthMonth != null)
+        {
+            dropdown_birthMonth.SetValueWithoutNotify(month - 1);
+            dropdown_birthMonth.RefreshShownValue();
+        }
+        if (dropdown_birthDay != null)
+        {
+            PopulateBirthDayOptions(month);
+            dropdown_birthDay.SetValueWithoutNotify(day - 1);
+            dropdown_birthDay.RefreshShownValue();
+        }
     }
 
     protected void SetGenderAppearance(Humanoid_GenderAppearance app)
@@ -974,59 +1127,7 @@ public class scr_Canvas_CharacterEditor : scr_Menu
         //Debug.Log("Display box at x ["+ ScreenPointTo.x+ "] y [" + ScreenPointTo.y + "]");
     }
 
-    class ButtonValidator_SelectOrigin : ButtonValidator, I_ButtonClickable
-    {
-        protected new scr_Canvas_CharacterEditor parent;
-        bool isleft;
-        public ButtonValidator_SelectOrigin(scr_Menu parent, bool isLeft) : base(parent)
-        {
-            this.parent = parent as scr_Canvas_CharacterEditor;
-            this.isleft = isLeft;
-            this.tooltip = LocalizeDictionary.QueryThenParse("wip_disabled");
-        }
 
-        public override bool IsButtonValid()
-        {
-            return false;
-            this.state = ButtonValidator_States.Valid;
-            tooltip = "";
-            foreach (string s in this.parent.Character.Origin.disallowRace_ID)
-            {
-                if (this.parent.Character.Race.ID == s)
-                {
-                    this.state = ButtonValidator_States.Conflict;
-                    string s2 = "Origin [" + parent.Character.Origin.DisplayName + "] conflict with Race [" + parent.Character.Race.DisplayName + "]\n";
-                    tooltip += s2;
-                    parent.GetButton_ConfirmCharacter.NotifyConflict(s2);
-                }
-            }
-
-            foreach (string s in this.parent.Character.Origin.disallowRaceTemplate_ID)
-            {
-                if (this.parent.Character.RaceTemplates.Any(t => t.ID == s))
-                {
-                    this.state = ButtonValidator_States.Conflict;
-                    string s2 = "Origin [" + parent.Character.Origin.DisplayName + "] conflict with Race Modifier [" + parent.Character.RaceTemplatesDisplayName + "]\n";
-                    tooltip += s2;
-                    parent.GetButton_ConfirmCharacter.NotifyConflict(s2);
-                }
-            }
-
-            return true;
-        }
-
-        public void OnClickButton()
-        {
-            var next = isleft ? scr_System_Serializer.current.MasterList.Character_Origins.GetItemBefore(parent.Character.Origin) : scr_System_Serializer.current.MasterList.Character_Origins.GetItemAfter(parent.Character.Origin);
-            if (next != null)
-            {
-                parent.Character.Origin = next;
-                parent.Character.StartingGift = scr_System_Serializer.current.MasterList.Character_Origin_StartingOptions.GetByID( next.availableOptionsID[0]);
-            }
-            parent.LoadOrigin();
-            parent.LoadStartingGift();
-        }
-    }
     class ButtonValidator_SelectRace : ButtonValidator, I_ButtonClickable
     {
         protected new scr_Canvas_CharacterEditor parent;
@@ -1039,18 +1140,9 @@ public class scr_Canvas_CharacterEditor : scr_Menu
 
         public override bool IsButtonValid()
         {
-            if (this.parent.Character.Origin.forceRace_ID != "")
-            {
-                this.state = ButtonValidator_States.Invalid;
-                tooltip = "Race enforced by Origin Selection";
-                return false;
-            }
-            else
-            {
-                this.state = ButtonValidator_States.Valid;
-                tooltip = "";
-                return true;
-            }
+            this.state = ButtonValidator_States.Valid;
+            tooltip = "";
+            return true;
         }
         public void OnClickButton()
         {
@@ -1072,68 +1164,22 @@ public class scr_Canvas_CharacterEditor : scr_Menu
 
         public override bool IsButtonValid()
         {
-            if (this.parent.Character.Origin.forceRaceTemplate_ID != "")
-            {
-                this.state = ButtonValidator_States.Invalid;
-                tooltip = "Race Modifier enforced by Origin Selection";
-                return false;
-            }
-            else
-            {
-                this.state = ButtonValidator_States.Valid;
-                tooltip = "";
-                return true;
-            }
-        }
-        public void OnClickButton()
-        {
-            var c = parent.Character;
-            var index = scr_System_Serializer.current.MasterList.humanoid_RaceTemplates;
-            var primary = c.RaceTemplate ?? index.GetByID("humanRaceAddon_standard");
-            var nextval = isleft ? index.GetItemBefore(primary, c.Origin, c.StartingGift, c.Race) :
-                                    index.GetItemAfter(primary, c.Origin, c.StartingGift, c.Race);
-            if (nextval != null) parent.Character.RaceTemplate = nextval;
-            parent.LoadRaceTemplate();
-        }
-    }
-    class ButtonValidator_SelectStartingOption : ButtonValidator, I_ButtonClickable
-    {
-        protected new scr_Canvas_CharacterEditor parent;
-        bool isleft;
-        public ButtonValidator_SelectStartingOption(scr_Menu parent, bool isleft) : base(parent)
-        {
-            this.parent = parent as scr_Canvas_CharacterEditor;
-            this.isleft = isleft;
-            this.tooltip = LocalizeDictionary.QueryThenParse("wip_disabled");
-        }
-
-        public override bool IsButtonValid()
-        {
-            return false;
             this.state = ButtonValidator_States.Valid;
             tooltip = "";
             return true;
         }
         public void OnClickButton()
         {
-            string nextgiftID = "";
-            Character_Origin_startingOption nextgift = null;
-            if (isleft) {
-                if (parent.currentStartingOptionIndex - 1 >= 0) parent.currentStartingOptionIndex -= 1;
-                else parent.currentStartingOptionIndex = parent.Character.Origin.availableOptionsID.Length - 1;
-                nextgiftID = parent.Character.Origin.availableOptionsID[parent.currentStartingOptionIndex];
-            } 
-            else {
-                if (parent.currentStartingOptionIndex + 1 < parent.Character.Origin.availableOptionsID.Length) parent.currentStartingOptionIndex += 1;
-                else parent.currentStartingOptionIndex = 0;
-                nextgiftID = parent.Character.Origin.availableOptionsID[parent.currentStartingOptionIndex];
-            }
-            nextgift = scr_System_Serializer.current.MasterList.Character_Origin_StartingOptions.GetByID(nextgiftID);
-            if (nextgift != null) parent.Character.StartingGift = nextgift;
-            parent.LoadStartingGift();
-
+            var c = parent.Character;
+            var index = scr_System_Serializer.current.MasterList.humanoid_RaceTemplates;
+            var primary = c.RaceTemplate ?? index.GetByID("humanRaceAddon_standard");
+            var nextval = isleft ? index.GetItemBefore(primary, null, null, c.Race) :
+                                    index.GetItemAfter(primary, null, null, c.Race);
+            if (nextval != null) parent.Character.RaceTemplate = nextval;
+            parent.LoadRaceTemplate();
         }
     }
+
     class ButtonValidator_SelectGender : ButtonValidator
     {
         protected new scr_Canvas_CharacterEditor parent;
@@ -2048,6 +2094,41 @@ public class scr_Canvas_CharacterEditor : scr_Menu
             var t = pair.Key.IsValidFor(c) ? GetTemplateBodyTrait(pair.Key) : null;
             if (t != null && t.IsValidFor(c)) pair.Value.traitName.SetText(t.displaynameFull, false, t.TooltipID);
             else pair.Value.traitName.SetText(" - ");
-        }    }
+        }
+    }
+
+    public class ButtonValidator_ChangePortrait : ButtonValidator, I_ButtonClickable
+    {
+        protected new scr_Canvas_CharacterEditor parent;
+        public ButtonValidator_ChangePortrait(scr_Canvas_CharacterEditor parent) : base(parent)
+        {
+            this.parent = parent;
+        }
+
+        public override bool IsButtonValid()
+        {
+            parent.RefreshPortraitButtonText();
+            if (parent.Character == null)
+            {
+                tooltip = "Character is null";
+                return false;
+            }
+            if (parent.canvas_changeportrait == null)
+            {
+                tooltip = "Portrait select canvas prefab is not assigned";
+                return false;
+            }
+            tooltip = "";
+            return true;
+        }
+
+        public void OnClickButton()
+        {
+            var cvs = scr_System_SceneManager.current
+                .LoadCanvasIntoScene(parent, parent.canvas_changeportrait)
+                .GetComponent<scr_canvas_changeportrait>();
+            cvs.InitializeWithArgument(parent.Character, parent.ActivePortraitPreviewBox, parent.RefreshPortraitPreview);
+        }
+    }
 }
 

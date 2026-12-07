@@ -1728,6 +1728,30 @@ public static class UtilityEX
                     parsedSuccessful = true;
                 }
                 break;
+            case "remotecall":
+                {
+                    // remotecall [optional int refID] [optional bool bypassItemCheck] - initiates a remote phone call from player to target (or CurrentTarget)
+                    var cm = scr_System_CampaignManager.current;
+                    var player = cm?.Player;
+                    Character_Trainable callTarget = cm != null && cm.ConsoleTargetEX && cm.CurrentTargetEX != null
+                        ? cm.CurrentTargetEX
+                        : cm?.CurrentTarget;
+                    bool bypassItemCheck = false;
+                    for (int i = 1; i < parsed.Length; i++)
+                    {
+                        if (bool.TryParse(parsed[i], out bool b)) bypassItemCheck = b;
+                        else if (int.TryParse(parsed[i], out int refID)) callTarget = cm?.FindInstanceByID(refID);
+                    }
+                    if (player == null || callTarget == null || callTarget == player)
+                    {
+                        Debug.LogError("remotecall: valid non-player target required (remotecall [optional int refID] [optional bool true/false])");
+                        break;
+                    }
+                    bool ok = RemoteCommunicationUtility.TryStartCall(player, callTarget, bypassItemCheck: bypassItemCheck);
+                    Debug.Log($"remotecall -> [{callTarget.RefID} {callTarget.FullName}] state={RemoteCommunicationUtility.GetRemoteGreetingState(callTarget)} canAnswer={RemoteCommunicationUtility.CanAnswerCall(callTarget)} bypassItemCheck={bypassItemCheck} started={ok}");
+                    parsedSuccessful = ok;
+                }
+                break;
             case "inspectjob":
                 if (parsed.Count() >= 2 && int.TryParse(parsed[1], out int targetjobref))
                 {

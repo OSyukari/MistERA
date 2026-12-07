@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Climax_1"
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_1",
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_15",
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_16"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Climax_2"
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_2",
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_9",
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_10"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Climax_3"
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_3",
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_13",
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_14"
                             ]
                         },
                         {
                             "requireSelfReceiver": true,
                             "_comment": "受方 被骑乘位素股 高潮",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Climax_4"
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_4",
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_17",
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_18"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -87,7 +95,9 @@
                                     ],
                                     "_comment": "2.4.1 攻方 骑乘位素股 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_Climax_6"
+                                        "pb_com_sex_P_V_outside_cowgirl_Climax_6",
+                                        "pb_com_sex_P_V_outside_cowgirl_Climax_7",
+                                        "pb_com_sex_P_V_outside_cowgirl_Climax_8"
                                     ]
                                 }
                             ],
@@ -100,7 +110,9 @@
                             ],
                             "_comment": "2.4.2 攻方 骑乘位素股 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Climax_5"
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_5",
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_11",
+                                "pb_com_sex_P_V_outside_cowgirl_Climax_12"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -137,7 +149,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Begin_1"
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_1",
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_21",
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_22"
                             ]
                         },
                         {
@@ -157,7 +171,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Begin_2"
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_2",
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_23",
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_24"
                             ]
                         },
                         {
@@ -177,7 +193,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_Begin_3"
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_3",
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_19",
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_20"
                                     ]
                                 }
                             ]
@@ -192,12 +210,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_Begin_5"
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_5",
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_17",
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_18"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Begin_4"
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_4",
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_11",
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_12"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -212,7 +234,9 @@
                             },
                             "_comment": "2.2.2 开始骑乘位素股 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Begin_6"
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_6",
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_15",
+                                "pb_com_sex_P_V_outside_cowgirl_Begin_16"
                             ],
                             "variants": [
                                 {
@@ -230,7 +254,9 @@
                                     ],
                                     "_comment": "2.1.1 开始骑乘位素股 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_Begin_7"
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_7",
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_9",
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_10"
                                     ]
                                 },
                                 {
@@ -246,7 +272,9 @@
                                     ],
                                     "_comment": "2.2.1 开始骑乘位素股 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_Begin_8"
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_8",
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_13",
+                                        "pb_com_sex_P_V_outside_cowgirl_Begin_14"
                                     ]
                                 }
                             ],
@@ -292,7 +320,9 @@
                             ],
                             "_comment": "2.3.1 时停中 骑乘位素股 口上文",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_1"
+                                "pb_com_sex_P_V_outside_cowgirl_1",
+                                "pb_com_sex_P_V_outside_cowgirl_33",
+                                "pb_com_sex_P_V_outside_cowgirl_34"
                             ]
                         },
                         {
@@ -312,7 +342,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 骑乘位素股 口上文",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_2"
+                                "pb_com_sex_P_V_outside_cowgirl_2",
+                                "pb_com_sex_P_V_outside_cowgirl_35",
+                                "pb_com_sex_P_V_outside_cowgirl_36"
                             ]
                         },
                         {
@@ -332,7 +364,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_3"
+                                        "pb_com_sex_P_V_outside_cowgirl_3",
+                                        "pb_com_sex_P_V_outside_cowgirl_39",
+                                        "pb_com_sex_P_V_outside_cowgirl_40"
                                     ]
                                 }
                             ]
@@ -352,12 +386,16 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_cowgirl_6"
+                                                "pb_com_sex_P_V_outside_cowgirl_6",
+                                                "pb_com_sex_P_V_outside_cowgirl_45",
+                                                "pb_com_sex_P_V_outside_cowgirl_46"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_5"
+                                        "pb_com_sex_P_V_outside_cowgirl_5",
+                                        "pb_com_sex_P_V_outside_cowgirl_51",
+                                        "pb_com_sex_P_V_outside_cowgirl_52"
                                     ]
                                 },
                                 {
@@ -372,12 +410,16 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_cowgirl_8"
+                                                "pb_com_sex_P_V_outside_cowgirl_8",
+                                                "pb_com_sex_P_V_outside_cowgirl_27",
+                                                "pb_com_sex_P_V_outside_cowgirl_28"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_7"
+                                        "pb_com_sex_P_V_outside_cowgirl_7",
+                                        "pb_com_sex_P_V_outside_cowgirl_57",
+                                        "pb_com_sex_P_V_outside_cowgirl_58"
                                     ]
                                 },
                                 {
@@ -387,12 +429,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_9"
+                                        "pb_com_sex_P_V_outside_cowgirl_9",
+                                        "pb_com_sex_P_V_outside_cowgirl_53",
+                                        "pb_com_sex_P_V_outside_cowgirl_54"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_4"
+                                "pb_com_sex_P_V_outside_cowgirl_4",
+                                "pb_com_sex_P_V_outside_cowgirl_43",
+                                "pb_com_sex_P_V_outside_cowgirl_44"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -407,7 +453,9 @@
                             },
                             "_comment": "施方 com_sex_P_V_outside_cowgirl 结果",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_10"
+                                "pb_com_sex_P_V_outside_cowgirl_10",
+                                "pb_com_sex_P_V_outside_cowgirl_29",
+                                "pb_com_sex_P_V_outside_cowgirl_30"
                             ],
                             "variants": [
                                 {
@@ -448,7 +496,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 骑乘位素股 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_P_V_outside_cowgirl_13"
+                                                        "pb_com_sex_P_V_outside_cowgirl_13",
+                                                        "pb_com_sex_P_V_outside_cowgirl_55",
+                                                        "pb_com_sex_P_V_outside_cowgirl_56"
                                                     ]
                                                 },
                                                 {
@@ -467,7 +517,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 骑乘位素股 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_P_V_outside_cowgirl_14"
+                                                        "pb_com_sex_P_V_outside_cowgirl_14",
+                                                        "pb_com_sex_P_V_outside_cowgirl_25",
+                                                        "pb_com_sex_P_V_outside_cowgirl_26"
                                                     ]
                                                 }
                                             ],
@@ -481,7 +533,9 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_cowgirl_12"
+                                                "pb_com_sex_P_V_outside_cowgirl_12",
+                                                "pb_com_sex_P_V_outside_cowgirl_31",
+                                                "pb_com_sex_P_V_outside_cowgirl_32"
                                             ]
                                         },
                                         {
@@ -499,7 +553,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 骑乘位素股 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_cowgirl_15"
+                                                "pb_com_sex_P_V_outside_cowgirl_15",
+                                                "pb_com_sex_P_V_outside_cowgirl_59",
+                                                "pb_com_sex_P_V_outside_cowgirl_60"
                                             ]
                                         }
                                     ],
@@ -516,7 +572,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_11"
+                                        "pb_com_sex_P_V_outside_cowgirl_11",
+                                        "pb_com_sex_P_V_outside_cowgirl_49",
+                                        "pb_com_sex_P_V_outside_cowgirl_50"
                                     ]
                                 },
                                 {
@@ -525,7 +583,9 @@
                                     },
                                     "_comment": "2.2.6 ($self$) 骑乘位素股 结果负面 未允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_16"
+                                        "pb_com_sex_P_V_outside_cowgirl_16",
+                                        "pb_com_sex_P_V_outside_cowgirl_23",
+                                        "pb_com_sex_P_V_outside_cowgirl_24"
                                     ],
                                     "extraSelfPortraitTags": [
                                         "sex",
@@ -558,7 +618,9 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 骑乘位素股 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_cowgirl_17"
+                                                "pb_com_sex_P_V_outside_cowgirl_17",
+                                                "pb_com_sex_P_V_outside_cowgirl_37",
+                                                "pb_com_sex_P_V_outside_cowgirl_38"
                                             ]
                                         }
                                     ]
@@ -588,7 +650,9 @@
                                             ],
                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 骑乘位素股 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_cowgirl_19"
+                                                "pb_com_sex_P_V_outside_cowgirl_19",
+                                                "pb_com_sex_P_V_outside_cowgirl_21",
+                                                "pb_com_sex_P_V_outside_cowgirl_22"
                                             ]
                                         },
                                         {
@@ -607,7 +671,9 @@
                                             ],
                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 骑乘位素股 无允许 好意 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_cowgirl_20"
+                                                "pb_com_sex_P_V_outside_cowgirl_20",
+                                                "pb_com_sex_P_V_outside_cowgirl_47",
+                                                "pb_com_sex_P_V_outside_cowgirl_48"
                                             ]
                                         }
                                     ],
@@ -621,7 +687,9 @@
                                         "submissive"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_18"
+                                        "pb_com_sex_P_V_outside_cowgirl_18",
+                                        "pb_com_sex_P_V_outside_cowgirl_41",
+                                        "pb_com_sex_P_V_outside_cowgirl_42"
                                     ]
                                 }
                             ]
@@ -645,7 +713,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Refuse_1"
+                                "pb_com_sex_P_V_outside_cowgirl_Refuse_1",
+                                "pb_com_sex_P_V_outside_cowgirl_Refuse_14",
+                                "pb_com_sex_P_V_outside_cowgirl_Refuse_15"
                             ]
                         },
                         {
@@ -698,13 +768,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 骑乘位素股 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_cowgirl_Refuse_4"
+                                                "pb_com_sex_P_V_outside_cowgirl_Refuse_4",
+                                                "pb_com_sex_P_V_outside_cowgirl_Refuse_10",
+                                                "pb_com_sex_P_V_outside_cowgirl_Refuse_11"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 骑乘位素股 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_3"
+                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_3",
+                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_12",
+                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_13"
                                     ]
                                 },
                                 {
@@ -724,7 +798,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 骑乘位素股 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_5"
+                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_5",
+                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_18",
+                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_19"
                                     ]
                                 },
                                 {
@@ -743,12 +819,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 骑乘位素股 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_6"
+                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_6",
+                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_8",
+                                        "pb_com_sex_P_V_outside_cowgirl_Refuse_9"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Refuse_2"
+                                "pb_com_sex_P_V_outside_cowgirl_Refuse_2",
+                                "pb_com_sex_P_V_outside_cowgirl_Refuse_20",
+                                "pb_com_sex_P_V_outside_cowgirl_Refuse_21"
                             ]
                         },
                         {
@@ -759,7 +839,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Refuse_7"
+                                "pb_com_sex_P_V_outside_cowgirl_Refuse_7",
+                                "pb_com_sex_P_V_outside_cowgirl_Refuse_16",
+                                "pb_com_sex_P_V_outside_cowgirl_Refuse_17"
                             ]
                         }
                     ],
@@ -782,12 +864,16 @@
                                         "targetBaseID": "PLAYER"
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_cowgirl_Ongoing_2"
+                                        "pb_com_sex_P_V_outside_cowgirl_Ongoing_2",
+                                        "pb_com_sex_P_V_outside_cowgirl_Ongoing_6",
+                                        "pb_com_sex_P_V_outside_cowgirl_Ongoing_7"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Ongoing_1"
+                                "pb_com_sex_P_V_outside_cowgirl_Ongoing_1",
+                                "pb_com_sex_P_V_outside_cowgirl_Ongoing_4",
+                                "pb_com_sex_P_V_outside_cowgirl_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -801,7 +887,9 @@
                             },
                             "_comment": "施方 com_sex_P_V_outside_cowgirl 进行中",
                             "responses": [
-                                "pb_com_sex_P_V_outside_cowgirl_Ongoing_3"
+                                "pb_com_sex_P_V_outside_cowgirl_Ongoing_3",
+                                "pb_com_sex_P_V_outside_cowgirl_Ongoing_8",
+                                "pb_com_sex_P_V_outside_cowgirl_Ongoing_9"
                             ]
                         }
                     ],
@@ -813,50 +901,138 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_P_V_outside_cowgirl_Climax_1": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Climax_2": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Climax_3": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Climax_4": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Climax_5": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Climax_6": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Begin_1": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Begin_2": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Begin_3": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Begin_4": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Begin_5": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Begin_6": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Begin_7": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Begin_8": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_1": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_2": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_3": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_4": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_5": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_6": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_7": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_8": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_9": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_10": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_11": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_12": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_13": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_14": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_15": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_16": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_17": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_18": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_19": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_20": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Refuse_1": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Refuse_2": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Refuse_3": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Refuse_4": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Refuse_5": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Refuse_6": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Refuse_7": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_P_V_outside_cowgirl_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_P_V_outside_cowgirl_Climax_1": "停滞的时间里，$self$的肉棒突然剧烈抽搐着射了出来，本人却依然僵在原地。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_2": "$self$在睡梦里到达了顶点，胸口起伏加快，脚趾无意识蜷起，肉棒抽搐着射了出来。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_3": "昏迷中的$self$突然绷直脚背，肉棒在对方腿间抽搐着喷出精液，人仍没醒。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_4": "\"哈啊……要射了……！\"他猛地抓住对方的腰往下一按，肉棒在湿滑的腿缝里剧烈抽搐着射了出来。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_5": "\"可恶……怎么自己先撑不住了……唔！\"$self$咬紧牙关，还是没忍住腿根传来的快感，痉挛着泄了劲。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_6": "\"哈啊……不行了，腿根磨得受不了……！\"$self$猛地伏低身子抱住对方，在剧烈的颤抖里到达了高潮。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_1": "停滞的时间里，$self$仰躺着一动不动，眼神空洞，肉棒任由对方骑在上方夹住。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_2": "熟睡中的$self$呼吸平稳，肉棒被腿缝夹住时只是无意识皱了下眉，没醒。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_3": "失去意识的$self$平躺着毫无动静，任凭肉棒被对方夹进腿间。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_4": "\"唔……你坐上来还挺沉的。\"$self$仰面躺着，抬手虚虚扶住对方的腰侧。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_5": "手脚都被绑着躲不开，$self$只能仰头盯着天花板：\"你就非得压在上面弄？\"",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_6": "\"唔……非得做这种事吗……\"$self$眼眶发红，骑在上面止不住地发抖。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_7": "$self$闭上眼，慢慢塌下腰把腿根贴紧：\"嗯……这样夹着，你觉得舒服吗？\"",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_8": "\"别乱动啊……我也是第一次这么弄。\"$self$红着脸撑在对方身上，动作有点局促。",
+                "pb_com_sex_P_V_outside_cowgirl_1": "时间依旧停着，$self$的肉棒在对方股间被磨得发红，本人却连眼皮都没动一下。",
+                "pb_com_sex_P_V_outside_cowgirl_2": "$self$在睡梦中呼吸变重，下身被腿缝夹着蹭弄，嘴里溢出一声含糊的喘息。",
+                "pb_com_sex_P_V_outside_cowgirl_3": "$self$仍处于昏迷中，肉棒被大腿内侧紧紧夹住磨蹭，他却毫无反应。",
+                "pb_com_sex_P_V_outside_cowgirl_4": "\"动作利索点，别这么磨磨蹭蹭的。\"$self$仰躺着，单手搭在额头上喘气。",
+                "pb_com_sex_P_V_outside_cowgirl_5": "\"就是这样，上面夹得真舒服……\"$self$伸手按住对方的胯骨，跟着节奏一起晃。",
+                "pb_com_sex_P_V_outside_cowgirl_6": "\"哈啊……别、别蹭那么快……\"手脚被捆着躲不开，肉棒却在对方股间爽得发麻。",
+                "pb_com_sex_P_V_outside_cowgirl_7": "\"喂，太干了，磨得疼。\"$self$抬手抵住对方的腰，把人往上托开了一点。",
+                "pb_com_sex_P_V_outside_cowgirl_8": "\"嘶……压着磨得生疼，你能不能找准位置？\"$self$被绑着没法挪动，只能皱眉喊停。",
+                "pb_com_sex_P_V_outside_cowgirl_9": "\"嗯……怎么有人骑在上面？\"刚醒的$self$迷糊地眨了眨眼，低头看清后整个人顿住。",
+                "pb_com_sex_P_V_outside_cowgirl_10": "\"别乱扭，我自己找节奏。\"他按住对方的胯骨，稳住身子继续上下蹭。",
+                "pb_com_sex_P_V_outside_cowgirl_11": "\"咦……怎么连我自己也觉得有点热起来了……\"$self$脸颊通红，惊讶于腿间传来的酥麻感。",
+                "pb_com_sex_P_V_outside_cowgirl_12": "刚醒过来就被按着做这种事，$self$吓得不敢违抗，只能顺从地夹紧腿磨蹭。",
+                "pb_com_sex_P_V_outside_cowgirl_13": "\"唔……刚醒就让我坐上来晃，你也挺折腾人的。\"$self$带着睡意笑了一声，脸颊泛红地加快了动作。",
+                "pb_com_sex_P_V_outside_cowgirl_14": "\"唔……我怎么迷迷糊糊就骑上来了。\"$self$脸上微红，带着点困倦地笑了笑，腰却没停。",
+                "pb_com_sex_P_V_outside_cowgirl_15": "\"哈……这么蹭着还挺带劲的。\"$self$舒坦地笑了笑，干脆坐实了些，加快腰上的起伏。",
+                "pb_com_sex_P_V_outside_cowgirl_16": "\"烦死了，自己硬邦邦地顶着干嘛！\"$self$又气又委屈，眼眶泛红地瞪了身下的人一眼。",
+                "pb_com_sex_P_V_outside_cowgirl_17": "\"唔，腿好酸……而且蹭得生疼。\"$self$停下来揉了揉大腿内侧，有些失望地叹了口气。",
+                "pb_com_sex_P_V_outside_cowgirl_18": "\"我、我这就动……\"刚惊醒的$self$不敢反抗，只能顺从地用腿缝夹紧对方。",
+                "pb_com_sex_P_V_outside_cowgirl_19": "\"唔……刚醒就被你拉来做这个。\"$self$带着睡意笑了一声，脸红着慢悠悠地晃起腰。",
+                "pb_com_sex_P_V_outside_cowgirl_20": "\"哈啊……怎么醒过来就在你腿上了。\"$self$脸颊微热，懒洋洋地笑了一下，倒也没下来。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_1": "\"这种事你自己去骑不行吗？别指使我去蹭别人。\"$self$皱起眉，直接冲$target$摇了摇头。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_2": "\"滚下去，谁准你往我身上坐的。\"$self$板起脸，眼神嫌恶地把人推开。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_3": "\"你搞什么？人刚醒就想往我身上骑？\"$self$火气一下子上来了，抬手把人推开。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_4": "\"唔……我刚醒，腰酸得很，今天真没力气陪你玩这个。\"他揉着眼角，抱歉地摆摆手。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_5": "\"抱歉啊，我现在实在累得动不了，换个时间吧。\"$self$叹了口气，露出个有些疲惫的笑。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_6": "\"喂，别突然说要骑上来啊……\"$self$脸上一热，尴尬地笑笑，还是摇了摇头。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_7": "\"行吧，既然你不乐意那我也不凑上去了。\"$self$耸了耸肩，退开半步。",
+                "pb_com_sex_P_V_outside_cowgirl_Ongoing_1": "注意到旁边还有视线落过来，$self$尴尬地别开脸，只顾着应付身上的摩擦。",
+                "pb_com_sex_P_V_outside_cowgirl_Ongoing_2": "\"你站在旁边盯着看干嘛……别看这边了！\"$self$脸皮发烫，偏过头不敢看$target$。",
+                "pb_com_sex_P_V_outside_cowgirl_Ongoing_3": "\"看够了没？要不你换我上来骑一会儿？\"$self$一边保持着起伏的节奏，一边朝旁观的$target$扬了扬下巴。",
+                "pb_com_sex_P_V_outside_cowgirl_21": "$self$打了个哈欠，懒散地伏在对方身上蹭着：\"你倒是挺会享受啊。\"",
+                "pb_com_sex_P_V_outside_cowgirl_22": "困意还没全消，$self$揉了揉眼角，声音软软的：\"再让我缓两秒，马上就快一点。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Ongoing_4": "\"别看了，有什么好看的……\"$self$咬着牙朝旁观的方向哼了一声，脸上热得厉害。",
+                "pb_com_sex_P_V_outside_cowgirl_Ongoing_5": "被人当场围观这种事让$self$浑身不自在，可上面还压着人，他也躲不开。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_7": "只是这样上下夹蹭着竟被磨到了顶，$self$仰起头长喘一声，腰胯不受控制地一阵痉挛。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_8": "\"唔、要去了……！\"$self$大腿紧紧夹住对方，整个人软下来，喘着气靠在对方肩头。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_9": "腿缝里传来的热度让$self$脸颊发烫，他扶着对方的肩膀轻声道：\"我动起来了。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_10": "$self$红着脸把重心往下压了压，呼吸跟着慢了半拍：\"别乱动，让我找找节奏。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_11": "腿缝夹紧的瞬间让$self$喘了口粗气，他低头看着跨坐在身上的人：\"慢点磨。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_12": "$self$舒展着身体靠在下面，顺势抬起一点胯：\"夹得还挺准嘛。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Ongoing_6": "被$target$这样直勾勾看着，下面又正被人骑着蹭，$self$窘得耳朵都红透了。",
+                "pb_com_sex_P_V_outside_cowgirl_Ongoing_7": "\"喂，看够了没有……\"他小声朝$target$抱怨了一句，眼神躲躲闪闪的。",
+                "pb_com_sex_P_V_outside_cowgirl_23": "大腿内侧磨得火辣辣地疼，$self$抿紧嘴唇不说话，厌恶地扭过头去。",
+                "pb_com_sex_P_V_outside_cowgirl_24": "$self$停住动作，鼓着脸闷声道：\"疼死了，我不干了。\"",
+                "pb_com_sex_P_V_outside_cowgirl_25": "睡意还没散干净，腿间倒先热了起来，$self$低声道：\"算了，看你好像挺舒服的。\"",
+                "pb_com_sex_P_V_outside_cowgirl_26": "$self$懒散地喘了口气，声音软绵绵的：\"你别太用力顶上来啊，我腰还酸着呢。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_13": "$self$耳根发热，目光躲开对方的脸：\"要是弄疼你了就说一声。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_14": "大腿夹住那根肉棒时，$self$咽了口唾沫，试探着前后蹭了一下。",
+                "pb_com_sex_P_V_outside_cowgirl_27": "上方僵硬的动作只让人觉得磨皮又憋闷，$self$扯了扯束缚：\"别乱动了，难受。\"",
+                "pb_com_sex_P_V_outside_cowgirl_28": "手脚动弹不得，$self$被压得喘不过气，烦躁地偏过头：\"技术这么差就下来。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_9": "几声含糊的闷哼顺着呼吸漏出来，$self$在睡梦里泄了身，人却没醒。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_10": "睡梦中的$self$腰胯微颤着释放出来，紧蹙的眉头随即又松缓下去。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_8": "$self$愣了一下，随即有些无奈地叹气：\"虽然不讨厌你，但这个还是算了吧。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_9": "\"抱歉，我没做好准备。\"$self$避开视线，小声拒绝了对方。",
+                "pb_com_sex_P_V_outside_cowgirl_29": "腿根磨得有些发热，$self$喘了口气，擦掉额角的汗：\"感觉怎么样，差不多了吧？\"",
+                "pb_com_sex_P_V_outside_cowgirl_30": "$self$把腿夹得更紧了些，专心致志地上下磨着那根肉棒。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_10": "刚睁眼就见对方想跨上来，$self$吓了一跳，连忙抬手挡住：\"先等等，我脑子还晕着呢。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_11": "$self$打了个哈欠，皱眉叹气：\"刚睡醒实在提不起劲，下次再说吧。\"",
+                "pb_com_sex_P_V_outside_cowgirl_31": "\"我、我有好好在动了……\"刚惊醒的$self$声音发虚，眼神慌乱地盯着身下。",
+                "pb_com_sex_P_V_outside_cowgirl_32": "$self$压着心里的害怕，不敢停下腰上的动作，小声问道：\"这样……可以了吗？\"",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_12": "刚醒过来就被这么逼近，$self$吓了一跳又觉得反胃，立刻翻身往后躲。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_13": "$self$冷着脸抹了把脸：\"离我远点，刚睡醒没心情应付你。\"",
+                "pb_com_sex_P_V_outside_cowgirl_33": "$self$定格在仰躺的姿势里，任凭上方的人怎么晃动，脸上始终一片空白。",
+                "pb_com_sex_P_V_outside_cowgirl_34": "被骑在身上反复蹭弄，$self$的身体跟着微晃两下便又停住，毫无知觉。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_11": "明明不想在上面失态，$self$还是在剧烈的摩擦里到达了顶点，满脸通红地俯身喘气。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_12": "\"混账、别再顶了……！\"$self$腰窝一软，大腿猛地夹紧，控制不住地高潮了。",
+                "pb_com_sex_P_V_outside_cowgirl_35": "睡得沉的$self$没醒过来，只是无意识地往上方那团温热的腿根贴了贴。",
+                "pb_com_sex_P_V_outside_cowgirl_36": "$self$眉心轻轻蹙了一下又松开，睡梦里身体本能地迎合着上方的摩擦。",
+                "pb_com_sex_P_V_outside_cowgirl_37": "折腾了半天总觉得位置不对，$self$皱着眉低头看了看：\"是不是太干了？\"",
+                "pb_com_sex_P_V_outside_cowgirl_38": "兴致被干涩的摩擦消磨得差不多了，$self$无聊地撑起身：\"这样下去我们俩都难受。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Ongoing_8": "察觉到$target$在旁边看着，$self$动作反倒更卖力了些，故意把腿缝磨得响亮。",
+                "pb_com_sex_P_V_outside_cowgirl_Ongoing_9": "$self$喘了口气，抽空瞥了$target$一眼：\"别光在旁边站着看啊。\"",
+                "pb_com_sex_P_V_outside_cowgirl_39": "失去意识的$self$只是随着上方的骑乘节奏轻微晃动，眼皮闭得紧紧的。",
+                "pb_com_sex_P_V_outside_cowgirl_40": "昏迷里的$self$手指无意识抽动了一下，呼吸乱了半拍，人依然没醒。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_15": "大腿根被那根热硬的肉棒顶得生疼，$self$咬着嘴唇，勉强晃动起腰胯。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_16": "$self$低着头不敢看对方，眼泪差点掉下来：\"我照做了……你别乱动。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_14": "$self$停在原地没动，语气硬邦邦的：\"我不干，别把人当你的工具使。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_15": "\"抱歉，这个命令我没法听。\"$self$冷淡地看着$target$，干脆地回绝了。",
+                "pb_com_sex_P_V_outside_cowgirl_41": "睡意早就被吓散了，$self$低着头小声问：\"这样蹭，可以吗？\"",
+                "pb_com_sex_P_V_outside_cowgirl_42": "$self$慌乱地稳住重心，生怕惹恼身下的人，老老实实地前后磨动着。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_17": "\"唔……被绑成这样还要被你骑着蹭，真够憋屈的。\"$self$动不了，只能绷紧腰腹。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_18": "$self$扯了扯手腕上的束缚，腿间传来的热意让他忍不住偏过头去。",
+                "pb_com_sex_P_V_outside_cowgirl_43": "腿间的摩擦不紧不慢地持续着，$self$撇过脸，耐着性子等对方结束。",
+                "pb_com_sex_P_V_outside_cowgirl_44": "\"唔……行了没有？\"$self$动了动僵硬的腰，眼神里透着点不耐烦。",
+                "pb_com_sex_P_V_outside_cowgirl_45": "虽然被绑在下面动弹不得，可上方那股湿热的夹紧感还是让$self$仰头喘了起来。",
+                "pb_com_sex_P_V_outside_cowgirl_46": "$self$咬紧牙关忍着声音，腰胯却诚实地跟着对方的节奏往上顶了顶。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_19": "$self$昏沉沉地闭着眼，下身受到压迫也没有任何清醒的反应。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_20": "昏迷中的$self$四肢软垂，只有胸口随着浅慢的呼吸微弱起伏。",
+                "pb_com_sex_P_V_outside_cowgirl_47": "带着刚起床的迷糊劲，$self$慢慢磨蹭着腿间：\"你可真急，稍微等我清醒点不行吗？\"",
+                "pb_com_sex_P_V_outside_cowgirl_48": "$self$半眯着眼，动作不紧不慢：\"真拿你没办法，就这样蹭一会儿吧。\"",
+                "pb_com_sex_P_V_outside_cowgirl_49": "明明一开始还有点害羞，可磨顺了之后，$self$喘着气越动越快，嘴角忍不住扬了起来。",
+                "pb_com_sex_P_V_outside_cowgirl_50": "\"唔……你别顶这么重……\"他红着脸低呼一声，腰却没停下来。",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_16": "被直接拒了回来，$self$面子上有点挂不住，啧了一声：\"不骑就不骑，多大点事。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_17": "\"这么扫兴啊？\"$self$叹了口气，也没强求，老实地退开了。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_13": "失去意识的身体诚实地迎来了高潮，$self$无力地喘了口气，软了下去。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_14": "几声细碎的抽气从$self$唇边溢出，下身阵阵收紧释放，随后归于平静。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_15": "$self$达到了高潮，可双眼空洞地望着上方，连一口热气都没能喘出声。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_16": "精液顺着腿缝溢出来的瞬间，$self$的身体刚抽动半下就又定格了。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_21": "$self$连呼吸都停在半拍，下半身被压住却没有半点反应。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_22": "$self$像定格的人偶般仰面躺在原地，脸上没有任何表情起伏。",
+                "pb_com_sex_P_V_outside_cowgirl_51": "肉棒被湿滑的腿缝裹得严实，每次上下磨蹭都让$self$忍不住眯起眼喘气。",
+                "pb_com_sex_P_V_outside_cowgirl_52": "\"唔……你扭得挺带劲啊。\"他呼出热气，腰背舒坦地陷在身下。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_23": "$self$睡得正沉，身上忽然多了重量也只是含糊哼了一声。",
+                "pb_com_sex_P_V_outside_cowgirl_Begin_24": "$self$在睡梦里微微动了动腰胯，随即又恢复了均匀的呼吸。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_17": "股间紧凑的摩擦终于把$self$磨到了顶，他仰起头长喘一声，精液全浇在了对方腿根。",
+                "pb_com_sex_P_V_outside_cowgirl_Climax_18": "\"唔、受不了了……！\"$self$腰胯猛地一挺，在对方身下彻底泄了劲。",
+                "pb_com_sex_P_V_outside_cowgirl_53": "刚从睡梦里清醒过来，$self$发现肉棒正被腿缝夹着磨，哑着嗓子道：\"你趁我睡着干嘛呢？\"",
+                "pb_com_sex_P_V_outside_cowgirl_54": "$self$揉了揉眼睛，还没完全转过弯来：\"先停一下……我刚醒。\"",
+                "pb_com_sex_P_V_outside_cowgirl_55": "刚清醒的$self$懒洋洋地撑在对方胸口，腿间配合着磨得越来越滑：\"感觉还行吗？\"",
+                "pb_com_sex_P_V_outside_cowgirl_56": "$self$眯着还发困的眼睛，声音有些哑：\"早安……看你这么精神，我也醒透了。\"",
+                "pb_com_sex_P_V_outside_cowgirl_57": "节奏乱七八糟的，完全蹭不到点子上，$self$叹了口气：\"算了，别这么硬磨。\"",
+                "pb_com_sex_P_V_outside_cowgirl_58": "$self$皱起眉，往后缩了缩腰：\"你这样骑着上下蹭，除了累还有什么感觉？\"",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_18": "听见对方想骑上来，$self$耳根微红，摆摆手道：\"今天真不行，腰疼着呢。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_19": "$self$为难地挠了挠后颈：\"你倒是精力足，可惜我这会儿实在配合不来。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_20": "$self$沉下脸，语气生硬：\"别把你那套用在我身上，我不奉陪。\"",
+                "pb_com_sex_P_V_outside_cowgirl_Refuse_21": "听到这个要求，$self$直接拉下脸：\"少来恶心我，找别人去。\"",
+                "pb_com_sex_P_V_outside_cowgirl_59": "股间湿滑得正好，每次夹紧磨过肉棒都能听见对方变重的喘息，$self$心情明显不错。",
+                "pb_com_sex_P_V_outside_cowgirl_60": "$self$放松地撑住对方的肩膀，笑着低声道：\"看你舒服成这样，我也很开心啊。\""
             },
             "en-us": {}
         }

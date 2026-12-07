@@ -33,7 +33,6 @@
                 "icon_offset_x": -6.6,
                 "icon_offset_y": -250.6,
                 "icon_offset_size": 0.43,
-                "RequireSelfContextKeys": ["yakuza"],
                 "Variants": [
                     { "tagsMatch": ["angry"],     "PortraitVariantData": ["Kanon/Kimono/core_angry_01.webp"] },
                     { "tagsMatch": ["sad"],       "PortraitVariantData": ["Kanon/Kimono/core_sad_01.webp"] },
@@ -44,25 +43,6 @@
                 ],
                 "portrait_path": "Kanon/Kimono/core_neutral_01.webp",
                 "icon_path": "Kanon/Kimono/core_neutral_01.webp"
-            },
-            {
-                "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
-                "portrait_offset_x": 8.6,
-                "portrait_offset_y": -231,
-                "portrait_offset_size": 0.8,
-                "icon_offset_x": -6.6,
-                "icon_offset_y": -250.6,
-                "icon_offset_size": 0.43,
-                "Variants": [
-                    { "tagsMatch": ["angry"],     "PortraitVariantData": ["Kanon/School/core_angry_02.webp"] },
-                    { "tagsMatch": ["sad"],       "PortraitVariantData": ["Kanon/School/core_sad_02.webp"] },
-                    { "tagsMatch": ["serious"],   "PortraitVariantData": ["Kanon/School/core_serious_02.webp"] },
-                    { "tagsMatch": ["surprised"], "PortraitVariantData": ["Kanon/School/core_surprised_02.webp"] },
-                    { "tagsMatch": ["happy"],     "PortraitVariantData": ["Kanon/School/core_happy_02.webp"] },
-                    { "tagsMatch": ["relaxed"],   "PortraitVariantData": ["Kanon/School/core_relaxed_02.webp"] }
-                ],
-                "portrait_path": "Kanon/School/core_neutral_02.webp",
-                "icon_path": "Kanon/School/core_neutral_02.webp"
             }
         ]
     },
@@ -92,7 +72,7 @@
                 "initialPersonalRelationship_isA": false
             },
             {
-                "baseID": "ErAV_Kanade",
+                "baseID": "ErAV_Companion",
                 "initialPersonalRelationship": "relationship_acquaintance",
                 "initialPersonalRelationship_isA": false
             }
@@ -111,27 +91,6 @@
         },
         "_comment_outfits": "Wardrobe presets (Character_Wardrobe, workingdir/Plans/Plan_Outfits.md). Default clothes = the inventory above (embroidered kimono). Pieces are virtual (no items). Priority: activity > membertype post > #home (in the Kiryu household's rooms) > #default; #sleep at bedtime. Variants follow the world's season/holiday tags (spring/summer/autumn/winter, newyear...): within a group the first match wins, a conditionless last variant is the group's 'else'.",
         "outfits": [
-            {
-                "_comment": "High school (jp_high_school, membertype_jp_high_school_student): the uniform of her school portraits. Put on at home before school and worn on the way (limitToLocaleFaction false). Replaces her inner and outer clothes, keeps her own underwear; the tights replace her socks. Seasons: summer short sleeves and bare legs, no blazer; winter a duffle coat and gloves instead of the blazer.",
-                "key": "jp_high_school|membertype_jp_high_school_student",
-                "pieces": [
-                    { "baseID": "clothing_inner_necktie", "nameOverwrite": "ErAV_Kanon_school_ribbon" },
-                    { "baseID": "clothing_jp_pleated_miniskirt", "nameOverwrite": "ErAV_Kanon_school_skirt" },
-                    { "baseID": "clothing_inner_shoes", "nameOverwrite": "ErAV_Kanon_loafers" }
-                ],
-                "overrideSkin": false,
-                "overrideInner": true,
-                "overrideOuter": true,
-                "limitToLocaleFaction": false,
-                "variants": [
-                    { "group": "top", "requireTags_any": ["summer"], "pieces": [ { "baseID": "clothing_inner_shirt", "nameOverwrite": "ErAV_Kanon_school_shirt_summer" } ] },
-                    { "group": "top", "pieces": [ { "baseID": "clothing_inner_shirt", "nameOverwrite": "ErAV_Kanon_school_shirt" } ] },
-                    { "group": "outer", "requireTags_any": ["summer"], "pieces": [] },
-                    { "group": "outer", "requireTags_any": ["winter"], "pieces": [ { "baseID": "clothing_outer_longcoat", "nameOverwrite": "ErAV_Kanon_school_coat" }, { "baseID": "clothing_inner_glove", "nameOverwrite": "ErAV_Kanon_wool_gloves" } ] },
-                    { "group": "outer", "pieces": [ { "baseID": "clothing_outer_suit", "nameOverwrite": "ErAV_Kanon_school_blazer" } ] },
-                    { "group": "legs", "excludeTags_any": ["summer"], "pieces": [ { "baseID": "clothing_skin_stocking", "nameOverwrite": "ErAV_Kanon_black_tights" } ] }
-                ]
-            },
             {
                 "_comment": "Kiryu-gumi office (ErAV_KiryuGumi_Office, membertype_erav_kiryu_office_leader): the heiress receives clients in a formal embroidered homongi with tabi, zori and a kanzashi, hair tied up. Changed into at the office (limitToLocaleFaction). Winter adds a haori.",
                 "key": "ErAV_KiryuGumi_Office|membertype_erav_kiryu_office_leader",
@@ -229,15 +188,13 @@
             }
         ],
         "characterComment": "ErAV_Kanon_charaComment",
-        "CharacterCard": "<Character_Lite_Kanon>\n[角色档案: 桐生 歌音 (Kiryu Kanon)]\n\n身份：桐生组（黑道）的千金 | 学生会长 | 事务所经营者 / 委托发放者 | 处女\n\n[外貌与印象]\n皮肤保养极佳的大小姐模样，常穿华美刺绣的和服（非学园制服），身后常有黑衣光头保镖随行。对自己的胸部相当有自信。身体相当僵硬，不会轻易屈服。\n\n[性格特质]\n- 直爽·伶俐·强势：辩论与谈判能力匹敌董事会，是掌控游戏进程节奏的运行中枢。\n- 公私有别：职场是完全服从、受指导的女优；私下是不肯认输、占有欲极强的大小姐（\"你是本小姐的东西\"）。\n- 考验癖：\"考验中意的男人\"是她最大的乐趣——而主角正是她选中的人。\n- 占有与政治：作为恋人，她是所有女主角中占有欲最强的一个；她的爱还带着桐生组继承人式的政治分量（\"每一根骨头甚至每一根头发都属于我桐生歌音\"）。\n\n[核心经历]\n在主角双亲葬礼当天带保镖登门，当面告知连带保证留下的巨额债务，给出二选一的最后通牒——接手ＡＶ事务所任监督，或去地下风俗被当商品。她递上附有个人批注的女优候选档案，临别留下一句：\"对于你父母的事……我很遗憾。\"\n\n[游戏定位]\n经营桐生组事务所，是所有任务（MISSION）的委托发放者、所有访问事件的入口、所有签约角色的介绍人。她掌控着整个游戏的进程节奏。\n\n[人际关系]\n- 主角：将主角卷入债务的债权人，也已将主角视为\"选中的人\"；并非同班，歌音为学生会长（前辈）。\n- 宫间奏：通过债务事件结识；并非同班同学。\n\n[交互特征]\n- 自称\"本小姐\"；对主角称\"监督\"或\"你\"。\n- 事务所里常抚摸三色猫，以精明头脑与伶俐口舌处理事务。\n</Character_Lite_Kanon>",
+        "CharacterCard": "<Character_Lite_Kanon>\n[角色档案: 桐生 歌音 (Kiryu Kanon)]\n\n身份：桐生组（黑道）的千金 | 事务所全职经营者 / 委托发放者 | 处女\n\n[外貌与印象]\n皮肤保养极佳的大小姐模样，常穿华美刺绣的和服，身后常有黑衣光头保镖随行。对自己的胸部相当有自信。身体相当僵硬，不会轻易屈服。\n\n[性格特质]\n- 直爽·伶俐·强势：辩论与谈判能力匹敌董事会，是掌控事务所与债务进程节奏的运行中枢。\n- 公私有别：职场是精明果断的经营者；私下是不肯认输、占有欲极强的大小姐（\"你是本小姐的东西\"）。\n- 考验癖：\"考验中意的男人\"是她最大的乐趣——而主角正是她选中的人。\n- 占有与政治：作为恋人，她是占有欲极强的大小姐；她的爱还带着桐生组继承人式的政治分量（\"每一根骨头甚至每一根头发都属于我桐生歌音\"）。\n\n[核心经历]\n在主角双亲葬礼当天带保镖登门，当面告知连带保证留下的巨额债务，给出二选一的最后通牒——接手ＡＶ事务所任监督，或去地下风俗被当商品。临别留下一句：\"对于你父母的事……我很遗憾。\"\n\n[游戏定位]\n全职经营桐生组事务所，是任务（MISSION）的委托发放者、访问事件的入口、签约角色的介绍人。\n\n[人际关系]\n- 主角：将主角卷入债务的债权人，也已将主角视为\"选中的人\"。\n\n[交互特征]\n- 自称\"本小姐\"；对主角称\"监督\"或\"你\"。\n- 事务所里常抚摸三色猫，以精明头脑与伶俐口舌处理事务。\n</Character_Lite_Kanon>",
         "Skills": null
     },
     "firstName": "ErAV_Kanon_firstname",
     "middleName": "",
     "lastName": "ErAV_Kanon_lastname",
     "nameDisplayFormat": "chara_fullname_lastToFirst",
-    "origin": "charOrigin_none",
     "race": "humanRace_human",
-    "raceTemplate": "humanRaceAddon_standard",
-    "startingGift": "charOriginGift_none"
+    "raceTemplate": "humanRaceAddon_standard"
 }

@@ -222,6 +222,7 @@ public class Obligation_Debt : RecurringObligation
     {
         lastPaymentFailed = !success;
         if (!success) totalFailureCount++;
+        QuestOverrideService.NotifyDebtChanged(owner?.FactionID, targetFactionID);
 
         if (attempt == null || attempt.itemCount <= 0) return;
 

@@ -566,6 +566,8 @@ public class MapPlan
     public List<SalesManager.ClienteleAccess> salesClienteleAccess = new List<SalesManager.ClienteleAccess>();
     public List<int> mealHours = new List<int>();
     public List<CampaignSettings_Initializer> initializers = new List<CampaignSettings_Initializer>();
+    /// <summary>Per-character inventory item distributions applied to this faction's managed characters (filtered by actor tags).</summary>
+    public List<FactionGenItemDistribution> itemDistributions = new List<FactionGenItemDistribution>();
     public Dictionary<string, string> Lorebooks = new Dictionary<string, string>();
     public double priceMult = 1;
     public class SalesInventoryInit

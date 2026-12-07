@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Climax_1"
+                                "pb_com_sex_P_V_outside_Climax_1",
+                                "pb_com_sex_P_V_outside_Climax_15",
+                                "pb_com_sex_P_V_outside_Climax_16"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Climax_2"
+                                "pb_com_sex_P_V_outside_Climax_2",
+                                "pb_com_sex_P_V_outside_Climax_11",
+                                "pb_com_sex_P_V_outside_Climax_12"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Climax_3"
+                                "pb_com_sex_P_V_outside_Climax_3",
+                                "pb_com_sex_P_V_outside_Climax_9",
+                                "pb_com_sex_P_V_outside_Climax_10"
                             ]
                         },
                         {
                             "requireSelfDoer": true,
                             "_comment": "攻方 素股 高潮",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Climax_4"
+                                "pb_com_sex_P_V_outside_Climax_4",
+                                "pb_com_sex_P_V_outside_Climax_13",
+                                "pb_com_sex_P_V_outside_Climax_14"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -86,7 +94,9 @@
                                     ],
                                     "_comment": "2.4.1 受方 被素股 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_Climax_6"
+                                        "pb_com_sex_P_V_outside_Climax_6",
+                                        "pb_com_sex_P_V_outside_Climax_17",
+                                        "pb_com_sex_P_V_outside_Climax_18"
                                     ]
                                 }
                             ],
@@ -98,7 +108,9 @@
                             ],
                             "_comment": "2.4.2 受方 被素股 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Climax_5"
+                                "pb_com_sex_P_V_outside_Climax_5",
+                                "pb_com_sex_P_V_outside_Climax_7",
+                                "pb_com_sex_P_V_outside_Climax_8"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -134,7 +146,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Begin_1"
+                                "pb_com_sex_P_V_outside_Begin_1",
+                                "pb_com_sex_P_V_outside_Begin_13",
+                                "pb_com_sex_P_V_outside_Begin_14"
                             ]
                         },
                         {
@@ -153,7 +167,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Begin_2"
+                                "pb_com_sex_P_V_outside_Begin_2",
+                                "pb_com_sex_P_V_outside_Begin_15",
+                                "pb_com_sex_P_V_outside_Begin_16"
                             ]
                         },
                         {
@@ -173,7 +189,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_Begin_3"
+                                        "pb_com_sex_P_V_outside_Begin_3",
+                                        "pb_com_sex_P_V_outside_Begin_19",
+                                        "pb_com_sex_P_V_outside_Begin_20"
                                     ]
                                 }
                             ]
@@ -188,7 +206,9 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_Begin_5"
+                                        "pb_com_sex_P_V_outside_Begin_5",
+                                        "pb_com_sex_P_V_outside_Begin_17",
+                                        "pb_com_sex_P_V_outside_Begin_18"
                                     ]
                                 },
                                 {
@@ -205,7 +225,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被素股 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_Begin_6"
+                                        "pb_com_sex_P_V_outside_Begin_6",
+                                        "pb_com_sex_P_V_outside_Begin_21",
+                                        "pb_com_sex_P_V_outside_Begin_22"
                                     ]
                                 },
                                 {
@@ -220,12 +242,16 @@
                                     ],
                                     "_comment": "2.2.1 开始被素股 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_Begin_7"
+                                        "pb_com_sex_P_V_outside_Begin_7",
+                                        "pb_com_sex_P_V_outside_Begin_11",
+                                        "pb_com_sex_P_V_outside_Begin_12"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_V_outside_Begin_4"
+                                "pb_com_sex_P_V_outside_Begin_4",
+                                "pb_com_sex_P_V_outside_Begin_9",
+                                "pb_com_sex_P_V_outside_Begin_10"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -239,7 +265,9 @@
                             },
                             "_comment": "施方 开始 com_sex_P_V_outside",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Begin_8"
+                                "pb_com_sex_P_V_outside_Begin_8",
+                                "pb_com_sex_P_V_outside_Begin_23",
+                                "pb_com_sex_P_V_outside_Begin_24"
                             ]
                         }
                     ],
@@ -272,7 +300,9 @@
                             ],
                             "_comment": "2.3.1 时停中 被素股 口上文",
                             "responses": [
-                                "pb_com_sex_P_V_outside_1"
+                                "pb_com_sex_P_V_outside_1",
+                                "pb_com_sex_P_V_outside_46",
+                                "pb_com_sex_P_V_outside_47"
                             ]
                         },
                         {
@@ -291,7 +321,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 被素股 口上文",
                             "responses": [
-                                "pb_com_sex_P_V_outside_2"
+                                "pb_com_sex_P_V_outside_2",
+                                "pb_com_sex_P_V_outside_56",
+                                "pb_com_sex_P_V_outside_57"
                             ]
                         },
                         {
@@ -311,7 +343,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_3"
+                                        "pb_com_sex_P_V_outside_3",
+                                        "pb_com_sex_P_V_outside_38",
+                                        "pb_com_sex_P_V_outside_39"
                                     ]
                                 }
                             ]
@@ -331,7 +365,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_6"
+                                                "pb_com_sex_P_V_outside_6",
+                                                "pb_com_sex_P_V_outside_40",
+                                                "pb_com_sex_P_V_outside_41"
                                             ]
                                         },
                                         {
@@ -349,12 +385,16 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被素股 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_7"
+                                                "pb_com_sex_P_V_outside_7",
+                                                "pb_com_sex_P_V_outside_30",
+                                                "pb_com_sex_P_V_outside_31"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_5"
+                                        "pb_com_sex_P_V_outside_5",
+                                        "pb_com_sex_P_V_outside_54",
+                                        "pb_com_sex_P_V_outside_55"
                                     ]
                                 },
                                 {
@@ -369,7 +409,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_9"
+                                                "pb_com_sex_P_V_outside_9",
+                                                "pb_com_sex_P_V_outside_52",
+                                                "pb_com_sex_P_V_outside_53"
                                             ]
                                         },
                                         {
@@ -396,7 +438,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 被素股 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_P_V_outside_11"
+                                                        "pb_com_sex_P_V_outside_11",
+                                                        "pb_com_sex_P_V_outside_44",
+                                                        "pb_com_sex_P_V_outside_45"
                                                     ]
                                                 },
                                                 {
@@ -414,7 +458,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 被素股 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_P_V_outside_12"
+                                                        "pb_com_sex_P_V_outside_12",
+                                                        "pb_com_sex_P_V_outside_48",
+                                                        "pb_com_sex_P_V_outside_49"
                                                     ]
                                                 }
                                             ],
@@ -427,7 +473,9 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_10"
+                                                "pb_com_sex_P_V_outside_10",
+                                                "pb_com_sex_P_V_outside_24",
+                                                "pb_com_sex_P_V_outside_25"
                                             ]
                                         },
                                         {
@@ -444,12 +492,16 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被素股 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_13"
+                                                "pb_com_sex_P_V_outside_13",
+                                                "pb_com_sex_P_V_outside_32",
+                                                "pb_com_sex_P_V_outside_33"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_8"
+                                        "pb_com_sex_P_V_outside_8",
+                                        "pb_com_sex_P_V_outside_36",
+                                        "pb_com_sex_P_V_outside_37"
                                     ]
                                 },
                                 {
@@ -476,7 +528,9 @@
                                             ],
                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 被素股 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_15"
+                                                "pb_com_sex_P_V_outside_15",
+                                                "pb_com_sex_P_V_outside_34",
+                                                "pb_com_sex_P_V_outside_35"
                                             ]
                                         },
                                         {
@@ -494,7 +548,9 @@
                                             ],
                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 被素股 无允许 好意 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_16"
+                                                "pb_com_sex_P_V_outside_16",
+                                                "pb_com_sex_P_V_outside_22",
+                                                "pb_com_sex_P_V_outside_23"
                                             ]
                                         }
                                     ],
@@ -507,7 +563,9 @@
                                         "submissive"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_14"
+                                        "pb_com_sex_P_V_outside_14",
+                                        "pb_com_sex_P_V_outside_28",
+                                        "pb_com_sex_P_V_outside_29"
                                     ]
                                 },
                                 {
@@ -517,12 +575,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_17"
+                                        "pb_com_sex_P_V_outside_17",
+                                        "pb_com_sex_P_V_outside_26",
+                                        "pb_com_sex_P_V_outside_27"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_V_outside_4"
+                                "pb_com_sex_P_V_outside_4",
+                                "pb_com_sex_P_V_outside_50",
+                                "pb_com_sex_P_V_outside_51"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -536,7 +598,9 @@
                             },
                             "_comment": "施方 com_sex_P_V_outside 结果",
                             "responses": [
-                                "pb_com_sex_P_V_outside_18"
+                                "pb_com_sex_P_V_outside_18",
+                                "pb_com_sex_P_V_outside_42",
+                                "pb_com_sex_P_V_outside_43"
                             ],
                             "variants": [
                                 {
@@ -545,7 +609,9 @@
                                     },
                                     "_comment": "施方 com_sex_P_V_outside 结果正面",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_19"
+                                        "pb_com_sex_P_V_outside_19",
+                                        "pb_com_sex_P_V_outside_20",
+                                        "pb_com_sex_P_V_outside_21"
                                     ]
                                 }
                             ]
@@ -569,7 +635,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Refuse_1"
+                                "pb_com_sex_P_V_outside_Refuse_1",
+                                "pb_com_sex_P_V_outside_Refuse_10",
+                                "pb_com_sex_P_V_outside_Refuse_11"
                             ]
                         },
                         {
@@ -622,13 +690,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被素股 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_P_V_outside_Refuse_4"
+                                                "pb_com_sex_P_V_outside_Refuse_4",
+                                                "pb_com_sex_P_V_outside_Refuse_12",
+                                                "pb_com_sex_P_V_outside_Refuse_13"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被素股 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_Refuse_3"
+                                        "pb_com_sex_P_V_outside_Refuse_3",
+                                        "pb_com_sex_P_V_outside_Refuse_18",
+                                        "pb_com_sex_P_V_outside_Refuse_19"
                                     ]
                                 },
                                 {
@@ -648,7 +720,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被素股 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_Refuse_5"
+                                        "pb_com_sex_P_V_outside_Refuse_5",
+                                        "pb_com_sex_P_V_outside_Refuse_14",
+                                        "pb_com_sex_P_V_outside_Refuse_15"
                                     ]
                                 },
                                 {
@@ -667,12 +741,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被素股 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_Refuse_6"
+                                        "pb_com_sex_P_V_outside_Refuse_6",
+                                        "pb_com_sex_P_V_outside_Refuse_8",
+                                        "pb_com_sex_P_V_outside_Refuse_9"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_V_outside_Refuse_2"
+                                "pb_com_sex_P_V_outside_Refuse_2",
+                                "pb_com_sex_P_V_outside_Refuse_20",
+                                "pb_com_sex_P_V_outside_Refuse_21"
                             ]
                         },
                         {
@@ -683,7 +761,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Refuse_7"
+                                "pb_com_sex_P_V_outside_Refuse_7",
+                                "pb_com_sex_P_V_outside_Refuse_16",
+                                "pb_com_sex_P_V_outside_Refuse_17"
                             ]
                         }
                     ],
@@ -706,12 +786,16 @@
                                         "targetBaseID": "PLAYER"
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_V_outside_Ongoing_2"
+                                        "pb_com_sex_P_V_outside_Ongoing_2",
+                                        "pb_com_sex_P_V_outside_Ongoing_4",
+                                        "pb_com_sex_P_V_outside_Ongoing_5"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_V_outside_Ongoing_1"
+                                "pb_com_sex_P_V_outside_Ongoing_1",
+                                "pb_com_sex_P_V_outside_Ongoing_6",
+                                "pb_com_sex_P_V_outside_Ongoing_7"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -724,7 +808,9 @@
                             },
                             "_comment": "施方 com_sex_P_V_outside 进行中",
                             "responses": [
-                                "pb_com_sex_P_V_outside_Ongoing_3"
+                                "pb_com_sex_P_V_outside_Ongoing_3",
+                                "pb_com_sex_P_V_outside_Ongoing_8",
+                                "pb_com_sex_P_V_outside_Ongoing_9"
                             ]
                         }
                     ],
@@ -736,49 +822,135 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_P_V_outside_Climax_1": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Climax_2": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Climax_3": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Climax_4": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Climax_5": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Climax_6": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Begin_1": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Begin_2": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Begin_3": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Begin_4": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Begin_5": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Begin_6": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Begin_7": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Begin_8": "(unimplemented)",
-                "pb_com_sex_P_V_outside_1": "(unimplemented)",
-                "pb_com_sex_P_V_outside_2": "(unimplemented)",
-                "pb_com_sex_P_V_outside_3": "(unimplemented)",
-                "pb_com_sex_P_V_outside_4": "(unimplemented)",
-                "pb_com_sex_P_V_outside_5": "(unimplemented)",
-                "pb_com_sex_P_V_outside_6": "(unimplemented)",
-                "pb_com_sex_P_V_outside_7": "(unimplemented)",
-                "pb_com_sex_P_V_outside_8": "(unimplemented)",
-                "pb_com_sex_P_V_outside_9": "(unimplemented)",
-                "pb_com_sex_P_V_outside_10": "(unimplemented)",
-                "pb_com_sex_P_V_outside_11": "(unimplemented)",
-                "pb_com_sex_P_V_outside_12": "(unimplemented)",
-                "pb_com_sex_P_V_outside_13": "(unimplemented)",
-                "pb_com_sex_P_V_outside_14": "(unimplemented)",
-                "pb_com_sex_P_V_outside_15": "(unimplemented)",
-                "pb_com_sex_P_V_outside_16": "(unimplemented)",
-                "pb_com_sex_P_V_outside_17": "(unimplemented)",
-                "pb_com_sex_P_V_outside_18": "(unimplemented)",
-                "pb_com_sex_P_V_outside_19": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Refuse_1": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Refuse_2": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Refuse_3": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Refuse_4": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Refuse_5": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Refuse_6": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Refuse_7": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_P_V_outside_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_P_V_outside_Climax_1": "停滞的时间里，$self$的身体猛地抽了一下又立刻定住，脸上依然空白。",
+                "pb_com_sex_P_V_outside_Climax_2": "$self$在睡梦里到达了顶点，胸口起伏加快，脚趾无意识地蜷了起来。",
+                "pb_com_sex_P_V_outside_Climax_3": "昏迷中的$self$突然绷直了脚背，小腹连着大腿抽搐几下，人仍没醒。",
+                "pb_com_sex_P_V_outside_Climax_4": "\"唔、要射了……！\"$self$猛地把肉棒往腿缝深处一顶，浑身绷紧，把精液全射在了对方股间。",
+                "pb_com_sex_P_V_outside_Climax_5": "\"可恶……怎么会……唔！\"$self$咬着牙还是没忍住，大腿在半空抽搐着夹紧了。",
+                "pb_com_sex_P_V_outside_Climax_6": "\"哈啊……要到了……！\"他抱住对方的胳膊，双腿猛地夹紧，在剧烈的颤抖里泄了出来。",
+                "pb_com_sex_P_V_outside_Begin_1": "$self$站在原地一动不动，眼神空着，任凭腿间被挤开。",
+                "pb_com_sex_P_V_outside_Begin_2": "$self$睡得正沉，被蹭到腿根时只是含糊地哼了一声，没醒。",
+                "pb_com_sex_P_V_outside_Begin_3": "失去意识的$self$软绵绵地垂着四肢，对腿间的接触毫无反应。",
+                "pb_com_sex_P_V_outside_Begin_4": "\"别乱蹭……\"他皱起眉，下意识想把腿并拢避开那根东西。",
+                "pb_com_sex_P_V_outside_Begin_5": "手脚都被绑着躲不开，$self$偏过头，咬着牙把大腿往里收了收。",
+                "pb_com_sex_P_V_outside_Begin_6": "$self$闭上眼，自觉把双腿合拢了些：\"嗯……这样夹着，你觉得够紧吗？\"",
+                "pb_com_sex_P_V_outside_Begin_7": "\"喂，突然弄这个干嘛……\"嘴上这么问，$self$还是红着脸把腿夹紧了点。",
+                "pb_com_sex_P_V_outside_Begin_8": "\"腿别乱动，先夹稳了。\"他压低重心，找准角度开始往前蹭。",
+                "pb_com_sex_P_V_outside_1": "时间依旧静止，$self$的大腿内侧被蹭得发红，本人却连睫毛都没眨一下。",
+                "pb_com_sex_P_V_outside_2": "$self$在睡梦里轻轻拧了下眉，腿根无意识地迎着摩擦绷紧了些。",
+                "pb_com_sex_P_V_outside_3": "$self$还昏着，身体只是随着股间的推搡无力地前后摇晃。",
+                "pb_com_sex_P_V_outside_4": "$self$绷紧大腿，盯着对方：\"快点弄完，别磨磨蹭蹭的。\"",
+                "pb_com_sex_P_V_outside_5": "\"别磨了，疼。\"他猛地把腿分开，脸色很差，\"没技术就别硬来。\"",
+                "pb_com_sex_P_V_outside_6": "\"嘶……磨得生疼，你到底会不会弄？\"$self$被绑着没法调整姿势，只觉得腿根火辣辣的。",
+                "pb_com_sex_P_V_outside_7": "\"呃，好痛……\"他松开夹着的腿，有些失望地看着对方，\"这样磨着完全不对味啊。\"",
+                "pb_com_sex_P_V_outside_8": "\"唔……怎么偏偏蹭得这么准。\"他撇过脸，呼吸明显乱了，腿根却诚实地发烫。",
+                "pb_com_sex_P_V_outside_9": "\"嗯……别、别蹭那里……\"手脚被捆住，腿间却热得发麻，$self$只能仰起头喘气。",
+                "pb_com_sex_P_V_outside_10": "一睁眼就发现腿间正被人蹭着，$self$吓得缩了缩肩膀，嘴唇发颤却没敢喊出来。",
+                "pb_com_sex_P_V_outside_11": "\"唔……你什么时候开始的？\"刚醒的$self$声音还带着点哑，懒洋洋地勾起嘴角，顺势把腿夹得更紧。",
+                "pb_com_sex_P_V_outside_12": "\"唔……怎么直接就贴上来了。\"刚醒的$self$半眯着眼，脸上微红，倒也没真把人推开。",
+                "pb_com_sex_P_V_outside_13": "\"哈……好热，就这样再磨快一点。\"$self$舒舒服服地叹了口气，大腿主动配合着一收一放。",
+                "pb_com_sex_P_V_outside_14": "\"别、别动……\"刚惊醒的$self$看着压在身前的人，声音发虚，本能地往后缩。",
+                "pb_com_sex_P_V_outside_15": "\"嗯……醒得正是时候？\"$self$揉了揉眼睛，带着刚睡醒的笑意，顺手拍了拍身旁的床单。",
+                "pb_com_sex_P_V_outside_16": "\"唔……别趁我睡觉的时候搞小动作啊。\"$self$刚醒，语气却没什么责怪的意思，脸颊微微发红。",
+                "pb_com_sex_P_V_outside_17": "\"呃……这是在干嘛？\"刚醒过来的$self$脑子还有点懵，低头看清腿间的动作后顿住了。",
+                "pb_com_sex_P_V_outside_18": "\"别老往后躲，差点滑出来了。\"$self$皱着眉把人拉回来些，重新调整位置。",
+                "pb_com_sex_P_V_outside_19": "\"夹得真紧……\"$self$加快了腰上的动作，每次抽送都带出湿滑的水声。",
+                "pb_com_sex_P_V_outside_Refuse_1": "\"这种事你自己来不行吗？别指使我去蹭别人。\"$self$皱起眉，直接冲$target$摇了摇头。",
+                "pb_com_sex_P_V_outside_Refuse_2": "\"滚开，谁要给你夹那个。\"$self$板起脸，眼神嫌恶地把腿收了回去。",
+                "pb_com_sex_P_V_outside_Refuse_3": "\"你搞什么鬼，趁人刚醒就想蹭过来？\"$self$火气一下子上来了，抬手把人挡开。",
+                "pb_com_sex_P_V_outside_Refuse_4": "\"等下……我刚醒，脑子还是乱的，这次真不行。\"他揉着太阳穴，有些抱歉地摇摇头。",
+                "pb_com_sex_P_V_outside_Refuse_5": "\"不好意思，我现在实在太累了，下次再说吧。\"$self$叹了口气，露出个有些疲惫的笑。",
+                "pb_com_sex_P_V_outside_Refuse_6": "\"喂，别突然提这种事啊……\"$self$脸上一热，尴尬地笑笑，还是摇了摇头。",
+                "pb_com_sex_P_V_outside_Refuse_7": "\"行吧，既然你不乐意那就算了。\"$self$耸了耸肩，退后半步收起架势。",
+                "pb_com_sex_P_V_outside_Ongoing_1": "注意到旁边还有视线落过来，$self$尴尬地偏过头，只顾着应付腿间的摩擦。",
+                "pb_com_sex_P_V_outside_Ongoing_2": "\"你还在旁边看着干嘛……别盯着这里看了。\"$self$脸皮发烫，别开视线不敢看$target$。",
+                "pb_com_sex_P_V_outside_Ongoing_3": "\"看什么呢，要不你也过来搭把手？\"$self$一边保持着抽送的节奏，一边朝旁观的$target$挑了挑眉。",
+                "pb_com_sex_P_V_outside_Refuse_8": "$self$愣了一下，随即有些无奈地叹气：\"虽然不讨厌你，但这个还是算了吧。\"",
+                "pb_com_sex_P_V_outside_Refuse_9": "\"抱歉啊，我没做好准备。\"$self$避开视线，小声拒绝了对方。",
+                "pb_com_sex_P_V_outside_Climax_7": "就算不想认输，身体还是被蹭到了高潮，$self$满脸通红地偏过头喘气。",
+                "pb_com_sex_P_V_outside_Climax_8": "\"混账、别再动了……！\"话音未落，$self$便猛地弓起腰，控制不住地泄了身。",
+                "pb_com_sex_P_V_outside_Climax_9": "失去意识的身体诚实地迎来了高潮，$self$无力地喘了口气，软了下去。",
+                "pb_com_sex_P_V_outside_Climax_10": "几声细碎的抽气从$self$唇边溢出，大腿内侧阵阵收紧，随即归于平静。",
+                "pb_com_sex_P_V_outside_20": "股间传来的温热包裹感让$self$十分受用，他一边喘着气一边继续往深处顶。",
+                "pb_com_sex_P_V_outside_21": "\"就是这个节奏，别松劲。\"他伸手扶住对方的大腿，磨得越发顺畅。",
+                "pb_com_sex_P_V_outside_Begin_9": "$self$拉下脸，撑着身体往后挪了半寸：\"你干什么？停下。\"",
+                "pb_com_sex_P_V_outside_Begin_10": "腿缝里突然塞进硬热的东西，让$self$整个人很不自在，嘴里冷着声催他快点结束。",
+                "pb_com_sex_P_V_outside_Ongoing_4": "被$target$这么直勾勾地看着，腿间又正被人拿肉棒蹭着，$self$窘得耳朵都红了。",
+                "pb_com_sex_P_V_outside_Ongoing_5": "\"喂，看够了没有……\"他小声朝$target$抱怨了一句，眼神躲躲闪闪的。",
+                "pb_com_sex_P_V_outside_Refuse_10": "$self$停在原地没动，语气硬邦邦的：\"我不干，别把人当你的工具使。\"",
+                "pb_com_sex_P_V_outside_Refuse_11": "\"抱歉，这个命令我没法听。\"$self$冷淡地看着$target$，干脆地回绝了。",
+                "pb_com_sex_P_V_outside_22": "$self$打了个小哈欠，半推半就地任由对方继续蹭：\"真拿你没办法，轻点。\"",
+                "pb_com_sex_P_V_outside_23": "刚睁开眼的$self$还带着点起床气似的懒劲，嘴上抱怨着，腿却没合拢躲开。",
+                "pb_com_sex_P_V_outside_Refuse_12": "$self$刚睁眼就被吓了一跳，连忙往后缩：\"抱歉，现在实在没这个力气。\"",
+                "pb_com_sex_P_V_outside_Refuse_13": "睡意还没退，$self$皱着眉叹了口气：\"刚睡醒别急着来这个，让我缓会儿。\"",
+                "pb_com_sex_P_V_outside_Ongoing_6": "\"别看了，有什么好看的……\"$self$咬着牙朝旁观的方向哼了一声，脸上热得厉害。",
+                "pb_com_sex_P_V_outside_Ongoing_7": "被人当场围观这种事让$self$浑身不自在，可他腾不出手遮挡，只能硬着头皮继续。",
+                "pb_com_sex_P_V_outside_Begin_11": "$self$耳根发热，目光躲开对方的脸：\"别蹭太快，怪痒的。\"",
+                "pb_com_sex_P_V_outside_Begin_12": "虽然没提前说好，但$self$没有推开，只是别扭地咽了口唾沫。",
+                "pb_com_sex_P_V_outside_Begin_13": "停滞的时间里，$self$连呼吸都停在半截，腿根的皮肤毫无知觉地贴着那根肉棒。",
+                "pb_com_sex_P_V_outside_Begin_14": "$self$维持着原先的姿势僵在那里，脸上没有半点表情变化。",
+                "pb_com_sex_P_V_outside_24": "\"你、你要干嘛……\"刚醒的$self$慌了神，虽然身体被蹭得发软，眼神里全是防备。",
+                "pb_com_sex_P_V_outside_25": "惊醒后的$self$不敢乱动，只能顺从地僵在原地，小声求饶：\"别这样……\"",
+                "pb_com_sex_P_V_outside_26": "$self$皱眉眨了眨眼，从睡梦里抽离出来，哑着嗓子道：\"趁我睡着弄这个，合适吗？\"",
+                "pb_com_sex_P_V_outside_27": "刚醒的$self$动了动麻木的腿，有点烦躁地推了推对方肩膀：\"先等等，我还没清醒。\"",
+                "pb_com_sex_P_V_outside_Refuse_14": "听见这要求，$self$耳根微红，摆了摆手：\"今天就算了，腿酸着呢。\"",
+                "pb_com_sex_P_V_outside_Refuse_15": "$self$为难地挠了挠后颈：\"你倒是挺有兴致，可惜我这会儿真配合不来。\"",
+                "pb_com_sex_P_V_outside_28": "$self$刚睁眼就察觉腿间的异样，吓得大气不敢喘，只能老实待着不动。",
+                "pb_com_sex_P_V_outside_29": "睡意瞬间被吓跑了，$self$低着头躲开视线：\"我醒了……你能不能先退开？\"",
+                "pb_com_sex_P_V_outside_30": "$self$揉了揉发红的大腿内侧，叹了口气：\"太干了，再蹭下去要破皮了。\"",
+                "pb_com_sex_P_V_outside_31": "折腾了半天却只觉得酸胀难受，$self$兴致全无，干脆别开脸不看了。",
+                "pb_com_sex_P_V_outside_32": "腿缝里湿滑得正好，每次撞击都带起一阵舒服的颤意，$self$笑着贴近了些。",
+                "pb_com_sex_P_V_outside_33": "$self$彻底放松下来，眯起眼睛享受着股间的摩擦：\"你今天手感不错嘛。\"",
+                "pb_com_sex_P_V_outside_34": "刚清醒的$self$脸上热乎乎的，懒洋洋地哼了一声：\"你先别停，让我再缓两秒。\"",
+                "pb_com_sex_P_V_outside_35": "睡眼惺忪地看着对方，$self$微微抬起腰配合了半下：\"早安，精力真足啊。\"",
+                "pb_com_sex_P_V_outside_36": "$self$咬了咬牙，被这恰到好处的摩擦搅得有点控制不住力道：\"你……少得意。\"",
+                "pb_com_sex_P_V_outside_37": "明明不想承认舒服，可大腿还是不由自主地夹紧了那根发热的肉棒。",
+                "pb_com_sex_P_V_outside_Begin_15": "熟睡中的$self$呼吸平稳，双腿在被分开后自然地松弛着。",
+                "pb_com_sex_P_V_outside_Begin_16": "$self$在睡梦里无意识动了动脚踝，随即又没了动静。",
+                "pb_com_sex_P_V_outside_38": "尽管大腿内侧已经被蹭出了水光，昏迷中的$self$却毫无知觉。",
+                "pb_com_sex_P_V_outside_39": "$self$的手指无意识地抽动了一下，呼吸乱了半拍，人依然没醒。",
+                "pb_com_sex_P_V_outside_40": "干涩的摩擦让$self$皱紧了眉，可手脚动不了，只能偏头喘粗气。",
+                "pb_com_sex_P_V_outside_41": "$self$使劲扯了扯束缚带，不满地抱怨：\"这么硬蹭除了疼还有什么，快停下来。\"",
+                "pb_com_sex_P_V_outside_Refuse_16": "被直接拒了回来，$self$面子上有点挂不住，啧了一声：\"不蹭就不蹭，多大点事。\"",
+                "pb_com_sex_P_V_outside_Refuse_17": "\"这么扫兴啊？\"$self$叹了口气，也没强求，老实地退开了。",
+                "pb_com_sex_P_V_outside_Begin_17": "\"唔……绑着人弄这个，你倒是省事。\"他挣不动，只能盯着别处。",
+                "pb_com_sex_P_V_outside_Begin_18": "$self$被束缚带拽得动弹不得，腿根刚一碰上热意就往后缩了半寸。",
+                "pb_com_sex_P_V_outside_42": "摩擦得不够顺手，$self$索性换了个角度，闷头继续蹭：\"再配合一点。\"",
+                "pb_com_sex_P_V_outside_43": "$self$喘了口气，擦掉额角的汗：\"腿根夹紧点，不然使不上劲。\"",
+                "pb_com_sex_P_V_outside_Begin_19": "$self$昏沉沉地闭着眼，任由股间的皮肤被那根肉棒压住。",
+                "pb_com_sex_P_V_outside_Begin_20": "昏迷中的$self$呼吸浅而慢，身体随着动作被推得微微晃了一下。",
+                "pb_com_sex_P_V_outside_Begin_21": "腿间传来的热度让$self$脸颊发烫，他小声嘟囔了一句：\"慢点蹭。\"",
+                "pb_com_sex_P_V_outside_Begin_22": "$self$没有躲，反而把腿根贴得更实了些，呼吸跟着乱了半拍。",
+                "pb_com_sex_P_V_outside_Refuse_18": "刚醒过来就撞见这种意图，$self$吓了一跳又觉得恶心，立刻把腿并拢缩到一边。",
+                "pb_com_sex_P_V_outside_Refuse_19": "$self$冷着脸揉了揉眼角：\"离我远点，我刚睡醒没心情应付你。\"",
+                "pb_com_sex_P_V_outside_Climax_11": "闷哼顺着平稳的呼吸漏出来，$self$双腿夹紧抽搐了几下，依然沉睡着。",
+                "pb_com_sex_P_V_outside_Climax_12": "睡梦中的$self$呼吸一乱，腰胯微颤着泄出一股热意，眉头随即便松开了。",
+                "pb_com_sex_P_V_outside_44": "$self$迷迷糊糊睁开眼，脸颊泛红：\"大清早的就这么精神……算了，随你蹭吧。\"",
+                "pb_com_sex_P_V_outside_45": "带着刚睡醒的困意，$self$轻轻笑了声，抬手揉了揉眼睛，任由热意在腿间蔓延。",
+                "pb_com_sex_P_V_outside_46": "$self$定格在原地，嘴唇微张，对股间来回摩擦的力道没有半点反应。",
+                "pb_com_sex_P_V_outside_47": "被顶弄得晃了两下后，$self$又稳稳停住，像个没装发条的人偶。",
+                "pb_com_sex_P_V_outside_Climax_13": "快感直冲脑门，他低吼一声，按住对方的胯部狠狠撞了几下才停下来喘气。",
+                "pb_com_sex_P_V_outside_Climax_14": "\"哈啊……全弄你腿上了。\"射完的$self$缓了缓神，没急着退出来，还贴着那处余温轻蹭。",
+                "pb_com_sex_P_V_outside_Begin_23": "$self$握住对方的腰稳住身形，低声道：\"就用这里蹭一会儿，不舒服就说。\"",
+                "pb_com_sex_P_V_outside_Begin_24": "贴着紧致的腿缝磨了几下，$self$呼出一口热气：\"比想象中还软呢。\"",
+                "pb_com_sex_P_V_outside_48": "睡意还没散干净，腿间倒先热了起来，$self$低声笑了下：\"你倒是会挑时间。\"",
+                "pb_com_sex_P_V_outside_49": "$self$懒散地喘了口气，声音软绵绵的：\"慢点啊，我脑子还没转过来呢。\"",
+                "pb_com_sex_P_V_outside_50": "腿间的摩擦持续不断，$self$喘了口气，撇过头不愿直视对方的眼睛。",
+                "pb_com_sex_P_V_outside_51": "\"唔……行了没有？\"$self$有点不耐烦地动了动腰，想让这种折腾早点结束。",
+                "pb_com_sex_P_V_outside_52": "虽然动弹不得，可肉棒每次碾过腿根敏感处，还是让$self$忍不住夹紧了大腿。",
+                "pb_com_sex_P_V_outside_53": "$self$咬住下唇想忍住声音，喉咙里却还是漏出一声闷哼，腰跟着晃了一下。",
+                "pb_com_sex_P_V_outside_54": "腿间火辣辣的痛感让$self$彻底没了耐心，抬手就想把人推开。",
+                "pb_com_sex_P_V_outside_55": "$self$哼了一声，语气带着火气：\"蹭得这么敷衍，弄痛了算谁的？\"",
+                "pb_com_sex_P_V_outside_Climax_15": "$self$达到了顶峰，可双眼空洞地望着前方，连喘息都没能吐出半口。",
+                "pb_com_sex_P_V_outside_Climax_16": "腿间骤然传来的高潮抽搐刚起个头就冻在了原地，$self$像木偶般一动不动。",
+                "pb_com_sex_P_V_outside_Climax_17": "只是蹭着腿间竟被磨到了顶，$self$仰头喘息着，眼前白了一瞬。",
+                "pb_com_sex_P_V_outside_Climax_18": "\"唔、不行了……！\"$self$腰窝一软，大腿不受控制地痉挛起来。",
+                "pb_com_sex_P_V_outside_56": "呼吸变得比刚才重了一点，但$self$依旧沉在梦里，嘴里发出几声听不清的鼻音。",
+                "pb_com_sex_P_V_outside_57": "$self$翻了个微小的弧度，把脸埋进枕边，大腿内侧被磨得发热也没醒。",
+                "pb_com_sex_P_V_outside_Refuse_20": "$self$沉下脸，语气生硬：\"别把你那套用在我身上，我不奉陪。\"",
+                "pb_com_sex_P_V_outside_Refuse_21": "听到这个要求，$self$直接拉下脸：\"少来恶心我，找别人去。\"",
+                "pb_com_sex_P_V_outside_Ongoing_8": "察觉到旁边有人在看，$self$反倒动作更起劲了，故意把腿缝蹭得水声直响。",
+                "pb_com_sex_P_V_outside_Ongoing_9": "\"别光站着看啊。\"$self$喘着气瞥了$target$一眼，腰上没停半下。"
             },
             "en-us": {}
         }

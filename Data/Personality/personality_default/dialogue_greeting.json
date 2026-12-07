@@ -1,0 +1,72 @@
+{
+    "_doc": "口上loose entry文件：面对面对话问候口上（女性，personality_default，全年龄部分）。由 Data/Events/DialogueGreeting.json 按目标当前状态分别调用 DialogueGreeting_Idle / _Traveling / _Job / _Activity / _Recreation。性行为分支见 dialogue_greeting_nsfw.json。模板：response。",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DialogueGreeting_Idle",
+                    "_comment": "$self$空闲时面对面回应$target$搭话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"怎么啦？有什么事吗？\"",
+                        "\"嗯，我在听呢，说吧。\"",
+                        "\"正好有空哦，找我有什么事呀？\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DialogueGreeting_Traveling",
+                    "_comment": "$self$正在赶路移动中面对面回应$target$搭话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"呀，我正赶着去别处呢，有什么事吗？\"",
+                        "\"抱歉哦，我正要走，有急事的话可以边走边说。\"",
+                        "\"嗯？我现在在赶路呢，长话短说好吗？\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DialogueGreeting_Job",
+                    "_comment": "$self$正在工作中抽空面对面回应$target$搭话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"抱歉呀，我现在还在工作呢，有急事吗？\"",
+                        "\"嘘，我现在正上班呢，只能简单聊两句哦。\"",
+                        "\"我这边还在忙工作，有什么事快说吧。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DialogueGreeting_Activity",
+                    "_comment": "$self$正在参加活动时面对面回应$target$搭话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"这边正在参加活动呢，找我有什么事呀？\"",
+                        "\"我刚抽空过来一下，活动还没结束呢，怎么了？\"",
+                        "\"我现在正参加活动呢，有什么事吗？\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DialogueGreeting_Recreation",
+                    "_comment": "$self$正在休闲娱乐时面对面回应$target$搭话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"我正好在休息呢，找我有什么事呀？\"",
+                        "\"嗯哼，我正闲着放松呢，怎么过来啦？\"",
+                        "\"我在听哦，现在挺空的，说吧。\""
+                    ] } ],
+                    "template": "response"
+                }
+            }
+        ]
+    }
+}

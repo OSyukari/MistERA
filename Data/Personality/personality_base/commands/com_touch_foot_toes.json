@@ -21,7 +21,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_touch_foot_toes_Begin_3"
+                                "pb_com_touch_foot_toes_Begin_3",
+                                "pb_com_touch_foot_toes_Begin_13",
+                                "pb_com_touch_foot_toes_Begin_14"
                             ]
                         },
                         {
@@ -37,7 +39,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_touch_foot_toes_Begin_4"
+                                "pb_com_touch_foot_toes_Begin_4",
+                                "pb_com_touch_foot_toes_Begin_11",
+                                "pb_com_touch_foot_toes_Begin_12"
                             ]
                         },
                         {
@@ -58,7 +62,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_foot_toes_Begin_5"
+                                        "pb_com_touch_foot_toes_Begin_5",
+                                        "pb_com_touch_foot_toes_Begin_19",
+                                        "pb_com_touch_foot_toes_Begin_20"
                                     ]
                                 }
                             ]
@@ -74,7 +80,9 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_foot_toes_Begin_7"
+                                        "pb_com_touch_foot_toes_Begin_7",
+                                        "pb_com_touch_foot_toes_Begin_25",
+                                        "pb_com_touch_foot_toes_Begin_26"
                                     ]
                                 },
                                 {
@@ -88,7 +96,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被撫摸脚趾 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_foot_toes_Begin_8"
+                                        "pb_com_touch_foot_toes_Begin_8",
+                                        "pb_com_touch_foot_toes_Begin_23",
+                                        "pb_com_touch_foot_toes_Begin_24"
                                     ]
                                 },
                                 {
@@ -100,13 +110,17 @@
                                     ],
                                     "_comment": "2.2.1 开始被撫摸脚趾 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_touch_foot_toes_Begin_9"
+                                        "pb_com_touch_foot_toes_Begin_9",
+                                        "pb_com_touch_foot_toes_Begin_15",
+                                        "pb_com_touch_foot_toes_Begin_16"
                                     ]
                                 }
                             ],
                             "_comment": "2.2.2 开始被撫摸脚趾 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_touch_foot_toes_Begin_6"
+                                "pb_com_touch_foot_toes_Begin_6",
+                                "pb_com_touch_foot_toes_Begin_17",
+                                "pb_com_touch_foot_toes_Begin_18"
                             ],
                             "extraSelfPortraitTags": [
                                 "fear",
@@ -125,7 +139,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_foot_toes_Begin_10"
+                                "pb_com_touch_foot_toes_Begin_10",
+                                "pb_com_touch_foot_toes_Begin_21",
+                                "pb_com_touch_foot_toes_Begin_22"
                             ]
                         }
                     ],
@@ -152,7 +168,9 @@
                             ],
                             "_comment": "2.3.1 时停中 被撫摸脚趾 口上文",
                             "responses": [
-                                "pb_com_touch_foot_toes_5"
+                                "pb_com_touch_foot_toes_5",
+                                "pb_com_touch_foot_toes_49",
+                                "pb_com_touch_foot_toes_50"
                             ],
                             "variants": [
                                 {
@@ -168,7 +186,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被撫摸脚趾 口上文",
                                     "responses": [
-                                        "pb_com_touch_foot_toes_6"
+                                        "pb_com_touch_foot_toes_6",
+                                        "pb_com_touch_foot_toes_41",
+                                        "pb_com_touch_foot_toes_42"
                                     ]
                                 }
                             ]
@@ -186,7 +206,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 被撫摸脚趾 口上文",
                             "responses": [
-                                "pb_com_touch_foot_toes_7"
+                                "pb_com_touch_foot_toes_7",
+                                "pb_com_touch_foot_toes_27",
+                                "pb_com_touch_foot_toes_28"
                             ],
                             "variants": [
                                 {
@@ -200,7 +222,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被撫摸脚趾 口上文",
                                     "responses": [
-                                        "pb_com_touch_foot_toes_8"
+                                        "pb_com_touch_foot_toes_8",
+                                        "pb_com_touch_foot_toes_43",
+                                        "pb_com_touch_foot_toes_44"
                                     ]
                                 }
                             ]
@@ -222,7 +246,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_touch_foot_toes_9"
+                                        "pb_com_touch_foot_toes_9",
+                                        "pb_com_touch_foot_toes_23",
+                                        "pb_com_touch_foot_toes_24"
                                     ]
                                 }
                             ]
@@ -250,7 +276,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_foot_toes_12"
+                                                "pb_com_touch_foot_toes_12",
+                                                "pb_com_touch_foot_toes_45",
+                                                "pb_com_touch_foot_toes_46"
                                             ]
                                         },
                                         {
@@ -260,7 +288,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_foot_toes_13"
+                                                "pb_com_touch_foot_toes_13",
+                                                "pb_com_touch_foot_toes_25",
+                                                "pb_com_touch_foot_toes_26"
                                             ]
                                         },
                                         {
@@ -274,7 +304,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被撫摸脚趾 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_foot_toes_14"
+                                                "pb_com_touch_foot_toes_14",
+                                                "pb_com_touch_foot_toes_21",
+                                                "pb_com_touch_foot_toes_22"
                                             ]
                                         }
                                     ],
@@ -287,7 +319,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_touch_foot_toes_11"
+                                        "pb_com_touch_foot_toes_11",
+                                        "pb_com_touch_foot_toes_33",
+                                        "pb_com_touch_foot_toes_34"
                                     ]
                                 },
                                 {
@@ -303,7 +337,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_foot_toes_16"
+                                                "pb_com_touch_foot_toes_16",
+                                                "pb_com_touch_foot_toes_29",
+                                                "pb_com_touch_foot_toes_30"
                                             ]
                                         },
                                         {
@@ -318,12 +354,16 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被撫摸脚趾 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_foot_toes_17"
+                                                "pb_com_touch_foot_toes_17",
+                                                "pb_com_touch_foot_toes_39",
+                                                "pb_com_touch_foot_toes_40"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_touch_foot_toes_15"
+                                        "pb_com_touch_foot_toes_15",
+                                        "pb_com_touch_foot_toes_47",
+                                        "pb_com_touch_foot_toes_48"
                                     ]
                                 },
                                 {
@@ -333,12 +373,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_touch_foot_toes_18"
+                                        "pb_com_touch_foot_toes_18",
+                                        "pb_com_touch_foot_toes_35",
+                                        "pb_com_touch_foot_toes_36"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_touch_foot_toes_10"
+                                "pb_com_touch_foot_toes_10",
+                                "pb_com_touch_foot_toes_37",
+                                "pb_com_touch_foot_toes_38"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -353,7 +397,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_foot_toes_19"
+                                "pb_com_touch_foot_toes_19",
+                                "pb_com_touch_foot_toes_51",
+                                "pb_com_touch_foot_toes_52"
                             ],
                             "variants": [
                                 {
@@ -362,7 +408,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_touch_foot_toes_20"
+                                        "pb_com_touch_foot_toes_20",
+                                        "pb_com_touch_foot_toes_31",
+                                        "pb_com_touch_foot_toes_32"
                                     ]
                                 }
                             ]
@@ -410,7 +458,9 @@
                                     },
                                     "useActiveTags": false,
                                     "responses": [
-                                        "pb_com_touch_foot_toes_Refuse_2"
+                                        "pb_com_touch_foot_toes_Refuse_2",
+                                        "pb_com_touch_foot_toes_Refuse_10",
+                                        "pb_com_touch_foot_toes_Refuse_11"
                                     ]
                                 },
                                 {
@@ -430,7 +480,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被撫摸脚趾 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_foot_toes_Refuse_3"
+                                        "pb_com_touch_foot_toes_Refuse_3",
+                                        "pb_com_touch_foot_toes_Refuse_6",
+                                        "pb_com_touch_foot_toes_Refuse_7"
                                     ]
                                 },
                                 {
@@ -449,7 +501,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被撫摸脚趾 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_touch_foot_toes_Refuse_4"
+                                        "pb_com_touch_foot_toes_Refuse_4",
+                                        "pb_com_touch_foot_toes_Refuse_12",
+                                        "pb_com_touch_foot_toes_Refuse_13"
                                     ]
                                 }
                             ],
@@ -468,7 +522,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_touch_foot_toes_Refuse_5"
+                                "pb_com_touch_foot_toes_Refuse_5",
+                                "pb_com_touch_foot_toes_Refuse_8",
+                                "pb_com_touch_foot_toes_Refuse_9"
                             ]
                         }
                     ],
@@ -490,13 +546,17 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_touch_foot_toes_Ongoing_2"
+                                        "pb_com_touch_foot_toes_Ongoing_2",
+                                        "pb_com_touch_foot_toes_Ongoing_6",
+                                        "pb_com_touch_foot_toes_Ongoing_7"
                                     ]
                                 }
                             ],
                             "_comment": "受方 → NPC ｜ 结束",
                             "responses": [
-                                "pb_com_touch_foot_toes_Ongoing_1"
+                                "pb_com_touch_foot_toes_Ongoing_1",
+                                "pb_com_touch_foot_toes_Ongoing_4",
+                                "pb_com_touch_foot_toes_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -511,7 +571,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_foot_toes_Ongoing_3"
+                                "pb_com_touch_foot_toes_Ongoing_3",
+                                "pb_com_touch_foot_toes_Ongoing_8",
+                                "pb_com_touch_foot_toes_Ongoing_9"
                             ]
                         }
                     ]
@@ -522,42 +584,104 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_touch_foot_toes_Begin_3": "(unimplemented)",
-                "pb_com_touch_foot_toes_Begin_4": "(unimplemented)",
-                "pb_com_touch_foot_toes_Begin_5": "(unimplemented)",
-                "pb_com_touch_foot_toes_Begin_6": "(unimplemented)",
-                "pb_com_touch_foot_toes_Begin_7": "(unimplemented)",
-                "pb_com_touch_foot_toes_Begin_8": "(unimplemented)",
-                "pb_com_touch_foot_toes_Begin_9": "(unimplemented)",
-                "pb_com_touch_foot_toes_Begin_10": "(unimplemented)",
-                "pb_com_touch_foot_toes_5": "(unimplemented)",
-                "pb_com_touch_foot_toes_6": "(unimplemented)",
-                "pb_com_touch_foot_toes_7": "(unimplemented)",
-                "pb_com_touch_foot_toes_8": "(unimplemented)",
-                "pb_com_touch_foot_toes_9": "(unimplemented)",
-                "pb_com_touch_foot_toes_10": "(unimplemented)",
-                "pb_com_touch_foot_toes_11": "(unimplemented)",
-                "pb_com_touch_foot_toes_12": "(unimplemented)",
-                "pb_com_touch_foot_toes_13": "(unimplemented)",
-                "pb_com_touch_foot_toes_14": "(unimplemented)",
-                "pb_com_touch_foot_toes_15": "(unimplemented)",
-                "pb_com_touch_foot_toes_16": "(unimplemented)",
-                "pb_com_touch_foot_toes_17": "(unimplemented)",
-                "pb_com_touch_foot_toes_18": "(unimplemented)",
-                "pb_com_touch_foot_toes_19": "(unimplemented)",
-                "pb_com_touch_foot_toes_20": "(unimplemented)",
+                "pb_com_touch_foot_toes_Begin_3": "$self$停在原地一动不动，脚趾任人拨弄也没有半点蜷缩。",
+                "pb_com_touch_foot_toes_Begin_4": "$self$睡得很沉，脚趾被摸到时只无意识地蜷缩了半寸，依旧没睁眼。",
+                "pb_com_touch_foot_toes_Begin_5": "$self$昏迷未醒，脚趾软软地任人揉捏，没有半点回应。",
+                "pb_com_touch_foot_toes_Begin_6": "$self$猛地想抽回脚，声音发颤：\"别、别碰我……你要干什么？\"",
+                "pb_com_touch_foot_toes_Begin_7": "$self$被绑得躲无可躲，脚趾被握住时猛地蜷紧，咬牙道：\"……拿开！别碰我脚！\"",
+                "pb_com_touch_foot_toes_Begin_8": "$self$闭上眼松开脚趾，呼出一口气：\"……怪痒的，轻点捏。\"",
+                "pb_com_touch_foot_toes_Begin_9": "$self$吓得脚趾一下子蜷起来，脸很快热透：\"喂！你突然抓我脚干嘛！\"",
+                "pb_com_touch_foot_toes_Begin_10": "$self$用指腹顺着$target$的脚趾一节节往下揉，低笑道：\"别蜷这么紧，放松点。\"",
+                "pb_com_touch_foot_toes_5": "停滞的时间里，$self$目光空茫，对脚上的动作全无知觉。",
+                "pb_com_touch_foot_toes_6": "时间仍未流动，$self$的脚趾任人捏弄，脸上没有半点表情。",
+                "pb_com_touch_foot_toes_7": "熟睡中的$self$呼吸均匀，任由指尖在脚趾和趾缝间来回轻划。",
+                "pb_com_touch_foot_toes_8": "$self$在睡梦里轻哼了一声，脚趾无意识地蜷了蜷，很快又松开。",
+                "pb_com_touch_foot_toes_9": "$self$仍旧昏迷不醒，脚趾软软地垂在掌心里，全无反应。",
+                "pb_com_touch_foot_toes_10": "$self$等$target$松了手，平淡地活动了下脚趾：\"……行了，摸够了吧。\"",
+                "pb_com_touch_foot_toes_11": "脚趾和趾缝被揉得发热发软，$self$喘了口气，耳尖红透：\"……喂，谁准你抠趾缝的。\"",
+                "pb_com_touch_foot_toes_12": "脚趾和趾缝被反复摩挲得发烫，$self$喘息渐重，咬牙忍住没哼出声：\"……混账。\"",
+                "pb_com_touch_foot_toes_13": "$self$刚醒就被揉了会儿脚趾，迷糊地眨眨眼：\"……好痒，别闹了。\"",
+                "pb_com_touch_foot_toes_14": "指腹顺着趾缝和敏感的趾肚来回摩擦，$self$呼吸微促，脚趾蜷起：\"……别老蹭那儿，痒死了。\"",
+                "pb_com_touch_foot_toes_15": "$self$猛地抽回脚，沉下脸：\"摸够没有？下手这么没轻没重！\"",
+                "pb_com_touch_foot_toes_16": "脚趾被反向掰得生疼，$self$被绑着没法躲，怒骂道：\"嘶——你想掰断我脚趾吗？！\"",
+                "pb_com_touch_foot_toes_17": "$self$嘶了一声抽回脚，捂着发疼的脚趾：\"……指甲刮到肉了，好疼。\"",
+                "pb_com_touch_foot_toes_18": "$self$刚睁眼就感觉脚趾被人捏着，吓得缩回脚：\"……干嘛啊，大清早摸我脚！\"",
+                "pb_com_touch_foot_toes_19": "$self$指尖不小心刮到了趾甲缝，连忙松开：\"……哎，弄疼你了？\"",
+                "pb_com_touch_foot_toes_20": "掌心里的脚趾渐渐暖热起来，$self$指腹又往趾缝里蹭了蹭，低笑道：\"抖成这样，很舒服吧？\"",
                 "pb_com_touch_foot_toes_Refuse_1": "(unimplemented)",
-                "pb_com_touch_foot_toes_Refuse_rec_1": "$self$避开了$target$伸向脚趾的手。\n\"别碰我的脚，现在不太方便。\"",
-                "pb_com_touch_foot_toes_Refuse_rec_2": "$self$把脚往回一缩，摇头拒绝。\n\"不要随便摸这里。\"",
-                "pb_com_touch_foot_toes_Refuse_fb_1": "$self$皱起眉，护住自己的脚趾。\n\"别乱碰。\"",
-                "pb_com_touch_foot_toes_Refuse_fb_2": "$self$冷下脸推开那只手。\n\"我说过了，不行。\"",
-                "pb_com_touch_foot_toes_Refuse_2": "(unimplemented)",
-                "pb_com_touch_foot_toes_Refuse_3": "(unimplemented)",
-                "pb_com_touch_foot_toes_Refuse_4": "(unimplemented)",
-                "pb_com_touch_foot_toes_Refuse_5": "(unimplemented)",
-                "pb_com_touch_foot_toes_Ongoing_1": "(unimplemented)",
-                "pb_com_touch_foot_toes_Ongoing_2": "(unimplemented)",
-                "pb_com_touch_foot_toes_Ongoing_3": "(unimplemented)"
+                "pb_com_touch_foot_toes_Refuse_rec_1": "$self$侧身避开$target$伸向脚趾的手，沉声道：\"别碰我的脚，现在不方便。\"",
+                "pb_com_touch_foot_toes_Refuse_rec_2": "$self$把脚往回一缩，抬手挡开：\"不要随便摸这里。\"",
+                "pb_com_touch_foot_toes_Refuse_fb_1": "$self$皱起眉护住脚踝：\"别乱碰。\"",
+                "pb_com_touch_foot_toes_Refuse_fb_2": "$self$冷下脸拍开那只手：\"我说过了，不行。\"",
+                "pb_com_touch_foot_toes_Refuse_2": "$self$刚醒过来，直接把脚缩回被角：\"别碰，痒死了！\"",
+                "pb_com_touch_foot_toes_Refuse_3": "$self$笑着把脚抽回来：\"刚走完路呢，别摸了，下次吧。\"",
+                "pb_com_touch_foot_toes_Refuse_4": "$self$往回缩了缩脚，干笑两声：\"别突然摸脚趾啊，怪不好意思的。\"",
+                "pb_com_touch_foot_toes_Refuse_5": "$self$收回扑空的手，耸耸肩：\"好吧，不让摸就不摸。\"",
+                "pb_com_touch_foot_toes_Ongoing_1": "$self$脚趾被揉得发软，呼出一口热气：\"……别老摩挲趾缝了，痒死了。\"",
+                "pb_com_touch_foot_toes_Ongoing_2": "$self$任由脚趾被人把玩着，余光瞥见$target$在看，耳根一下子烧红了。",
+                "pb_com_touch_foot_toes_Ongoing_3": "$self$指尖还在对方脚趾和趾缝间慢慢游走，掌心传来的热度让人有点心猿意马。",
+                "pb_com_touch_foot_toes_21": "$self$眼尾泛红地笑了一声，任由$target$把玩着自己的脚：\"脚底这么敏感你还专门捏……\"",
+                "pb_com_touch_foot_toes_22": "足尖传来的热意让人心头发软，$self$低声道：\"再揉一会儿吧。\"",
+                "pb_com_touch_foot_toes_Begin_11": "熟睡中的$self$呼吸平缓，任由温热的指腹擦过趾尖。",
+                "pb_com_touch_foot_toes_Begin_12": "$self$在睡梦里含糊地咕哝了一声，脚踝微微动了动又不动了。",
+                "pb_com_touch_foot_toes_Begin_13": "时间凝滞着，$self$目光直直停在半空，对足尖传来的触碰全无知觉。",
+                "pb_com_touch_foot_toes_Begin_14": "$self$连呼吸都没有起伏，安静得像一具木偶。",
+                "pb_com_touch_foot_toes_Begin_15": "被这么摩挲着趾尖，$self$又羞又气地偏开视线：\"……脏不脏啊，快松手。\"",
+                "pb_com_touch_foot_toes_Begin_16": "$self$想把脚抽回来却没使上劲，耳尖红得发亮：\"别、别抠趾缝！\"",
+                "pb_com_touch_foot_toes_Begin_17": "脚趾被攥住让$self$浑身发抖，呼吸一下子乱了：\"放开我！\"",
+                "pb_com_touch_foot_toes_Begin_18": "$self$脸色煞白地盯着$target$，慌乱地往后缩：\"走开……\"",
+                "pb_com_touch_foot_toes_23": "失去意识的$self$没有任何躲闪，双足微凉。",
+                "pb_com_touch_foot_toes_24": "任凭这番揉弄持续着，$self$始终没有半点转醒的迹象。",
+                "pb_com_touch_foot_toes_Ongoing_4": "足尖传来的温度越来越高，$self$喉间溢出一声轻哼，没再缩脚。",
+                "pb_com_touch_foot_toes_Ongoing_5": "$self$脚背微微发颤，偏开脸小声道：\"……摸够了没有。\"",
+                "pb_com_touch_foot_toes_25": "睡意顺着脚尖的暖意散开，$self$打了个哈欠笑起来：\"脚挺暖和的吧？\"",
+                "pb_com_touch_foot_toes_26": "$self$揉了揉眼睛，脚趾无意识地勾了勾：\"……醒了行吧。\"",
+                "pb_com_touch_foot_toes_27": "$self$睡得太沉，哪怕脚尖被人轻轻握住也没睁眼。",
+                "pb_com_touch_foot_toes_28": "鼻息安稳地落在枕边，$self$在睡梦里显得格外放松。",
+                "pb_com_touch_foot_toes_Refuse_6": "$self$叹了口气偏开身子：\"现在不太方便，待会儿再说吧。\"",
+                "pb_com_touch_foot_toes_Refuse_7": "$self$有些不好意思地蜷起脚趾：\"别在这种时候摸趾缝，怪痒的。\"",
+                "pb_com_touch_foot_toes_Refuse_8": "见对方护着脚，$self$干笑两声退开：\"我就想摸一下，至于这么防着吗。\"",
+                "pb_com_touch_foot_toes_Refuse_9": "$self$把手指插回裤袋：\"真小气。\"",
+                "pb_com_touch_foot_toes_29": "生硬的力道扯得趾骨发痛，$self$喘着粗气瞪向$target$：\"故意的吧！\"",
+                "pb_com_touch_foot_toes_30": "$self$猛地缩脚想挣开那只手，声音里全是火气：\"放手！\"",
+                "pb_com_touch_foot_toes_Ongoing_6": "趾缝传来的酥麻让人呼吸微乱，$self$偏开视线冲$target$那边小声道：\"……别这么盯着看。\"",
+                "pb_com_touch_foot_toes_Ongoing_7": "察觉到$target$的目光，$self$有些局促地蜷了蜷脚尖。",
+                "pb_com_touch_foot_toes_Begin_19": "失去意识的$self$双足冰凉，连被握紧时也没动弹一下。",
+                "pb_com_touch_foot_toes_Begin_20": "$self$一动不动地躺着，只剩胸口极浅的起伏。",
+                "pb_com_touch_foot_toes_31": "$self$反复搓揉着$target$敏感的趾腹和脚心边缘，呼吸微沉：\"这么怕痒，还是说很喜欢？\"",
+                "pb_com_touch_foot_toes_32": "察觉到$target$脚背绷紧，$self$笑了一声：\"再让我多揉会儿。\"",
+                "pb_com_touch_foot_toes_33": "指腹擦过趾根和脚心带起一阵战栗，$self$脚背绷紧，嘴硬道：\"……有这么好摸吗，握这么久。\"",
+                "pb_com_touch_foot_toes_34": "整张脸都烧了起来，$self$咬着唇压住喉间的轻哼：\"……也就这一次啊，别得寸进尺。\"",
+                "pb_com_touch_foot_toes_35": "睡意还没褪，$self$揉了揉眼睛：\"有病啊，怎么突然碰这儿？\"",
+                "pb_com_touch_foot_toes_36": "$self$打着哈欠皱起眉：\"先让我醒醒神行不行……\"",
+                "pb_com_touch_foot_toes_Refuse_10": "$self$迷糊地避开$target$的手指：\"等等，先让我醒醒神。\"",
+                "pb_com_touch_foot_toes_Refuse_11": "$self$皱眉躲开那只手：\"刚醒别闹。\"",
+                "pb_com_touch_foot_toes_37": "$self$把脚收回来放平，声音平淡：\"别随便碰人脚。\"",
+                "pb_com_touch_foot_toes_38": "被捏了几下，$self$只冷淡地瞥了$target$一眼：\"差不多得了。\"",
+                "pb_com_touch_foot_toes_Refuse_12": "$self$把脚藏到后面，尴尬道：\"这个……还是算了吧。\"",
+                "pb_com_touch_foot_toes_Refuse_13": "$self$耳根微红地偏开视线：\"……脚有什么好摸的。\"",
+                "pb_com_touch_foot_toes_39": "一点氛围都没了，$self$叹了口气拍开$target$的手：\"算了，越揉越疼。\"",
+                "pb_com_touch_foot_toes_40": "$self$揉着被掰得生疼的脚尖，眼神颇为失望：\"不会轻点吗……\"",
+                "pb_com_touch_foot_toes_Begin_21": "$self$把$target$的脚尖拢进掌心搓暖，声音放轻：\"有点凉啊，我帮你捂捂。\"",
+                "pb_com_touch_foot_toes_Begin_22": "$self$指尖挤进$target$的趾缝里慢慢摩挲，眼神发亮：\"挺敏感的嘛。\"",
+                "pb_com_touch_foot_toes_Begin_23": "趾尖传来的触感让人心头发热，$self$耳根泛红，低笑一声：\"就这么喜欢摸脚？\"",
+                "pb_com_touch_foot_toes_Begin_24": "$self$顺势把脚往前递了半寸，声音放轻：\"……嗯，随你摆弄吧。\"",
+                "pb_com_touch_foot_toes_41": "$self$定在原地，连皮肤泛红的反应都没来得及出现。",
+                "pb_com_touch_foot_toes_42": "无论手指怎么在趾缝间游走，$self$始终像尊木偶般安静。",
+                "pb_com_touch_foot_toes_43": "$self$呼吸平缓，脚尖被捂热了也依旧没醒，眉心舒展。",
+                "pb_com_touch_foot_toes_44": "$self$嘴里含糊地嘟囔了半句梦话，翻了个身又沉沉睡去。",
+                "pb_com_touch_foot_toes_Begin_25": "挣不开束缚，$self$只能拧过脚踝想避开，声音发狠：\"变态吗你！\"",
+                "pb_com_touch_foot_toes_Begin_26": "指尖挤进趾缝摩挲的羞耻感让$self$耳根发烫，冷冷瞪向$target$：\"有种放开我。\"",
+                "pb_com_touch_foot_toes_45": "挣不开束缚，$self$脚趾不受控制地蜷紧，只能偏过脸不看$target$：\"……摸够了没。\"",
+                "pb_com_touch_foot_toes_46": "脚底涌上的酥麻一路窜上小腿，$self$耳根红得滴血，声音发哑：\"……别再挠足心了。\"",
+                "pb_com_touch_foot_toes_47": "$self$往后退开半步护住脚，冷眼看过来：\"别乱动手动脚。\"",
+                "pb_com_touch_foot_toes_48": "脚趾被捏得生疼，$self$烦躁地啧了一声，直接缩起腿挡开。",
+                "pb_com_touch_foot_toes_49": "$self$维持着原本的姿态，脚趾僵直而毫无生气。",
+                "pb_com_touch_foot_toes_50": "周围静悄悄的，$self$丝毫不知道自己的脚趾正被人反复把玩。",
+                "pb_com_touch_foot_toes_51": "见$target$把脚往回缩，$self$尴尬地松开手：\"抱歉，力道重了。\"",
+                "pb_com_touch_foot_toes_52": "$self$摸了摸鼻子撤开：\"行，我不乱捏了。\"",
+                "pb_com_touch_foot_toes_Ongoing_8": "$self$低头看着掌心下微微蜷起的脚尖，拇指在对方脚背上轻轻打转。",
+                "pb_com_touch_foot_toes_Ongoing_9": "$self$又捏了捏对方发软的趾腹，没急着把手松开。"
             },
             "en-us": {}
         }

@@ -169,6 +169,10 @@ public abstract class scr_Menu : MonoBehaviour
 
 public class scr_Menu_Intro : scr_Menu
 {
+    public static scr_Menu_Intro current { get; private set; }
+
+    [Header("Portrait Preview Renderer")]
+    public scr_CharPortraitBox portraitPreviewBox;
 
     public RectTransform prefab_Canvas_CharacterEditor;
     //protected scr_Canvas_CharacterEditor charEditor;
@@ -188,6 +192,7 @@ public class scr_Menu_Intro : scr_Menu
     public scr_HoverableText version;
     protected override void Awake()
     {
+        current = this;
         base.Awake();
         dictionary_presetID_path = new Dictionary<string, int>();
         button_alwaysValid = new ButtonValidator_AlwaysTrue(this);
@@ -260,6 +265,7 @@ public class scr_Menu_Intro : scr_Menu
 
     protected override void OnDestroy()
     {
+        if (current == this) current = null;
         if (updateService != null) updateService.Changed -= OnUpdateServiceChanged;
         base.OnDestroy();
     }

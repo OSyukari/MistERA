@@ -1,0 +1,179 @@
+{
+    "_doc": "Phone call / remote communication event launched by RemoteCommunicationUtility.TryStartCall. Self = caller (player), Targets.callee = [target]. If callee cannot answer (unconscious, sleeping, or time-stopped), prints no-answer line and ends. Otherwise classifies callee's live state (sex_raped / sex_group / sex_duo / sex_solo / traveling / job / activity / recreation / idle), fetches the matching response-templated RemoteGreeting_* kojo into AppendStrings.remoteGreeting, and invokes FunctionCalls.openRemoteDialogue to open Canvas_ChangeRel in remote mode with greetingMSG injected.",
+    "Events": {
+        "list": [
+            {
+                "ID": "RemoteCommunication",
+                "allowDuplicate": true,
+                "trigger": "None",
+                "UISpec": { "displayMode": "AVG" },
+                "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "exists" ] }
+                    ]
+                },
+                "TargetValidators": [],
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "check_answer",
+                        "options": [
+                            {
+                                "option": "_can_answer",
+                                "target_chara_conditions": {
+                                    "callee": [
+                                        { "parameters": [ "exists" ] },
+                                        { "parameters": [ "canAnswerRemoteComm" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "pick_greeting" ] }
+                                ]
+                            },
+                            {
+                                "option": "_no_answer",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "no_answer" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "pick_greeting",
+                        "options": [
+                            {
+                                "option": "_sex_raped",
+                                "target_chara_conditions": {
+                                    "callee": [ { "parameters": [ "remoteCommState", "sex_raped" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "callee", "self", "RemoteGreeting_Sex_Raped", "remoteGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_sex_group",
+                                "target_chara_conditions": {
+                                    "callee": [ { "parameters": [ "remoteCommState", "sex_group" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "callee", "self", "RemoteGreeting_Sex_Group", "remoteGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_sex_duo",
+                                "target_chara_conditions": {
+                                    "callee": [ { "parameters": [ "remoteCommState", "sex_duo" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "callee", "self", "RemoteGreeting_Sex_Duo", "remoteGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_sex_solo",
+                                "target_chara_conditions": {
+                                    "callee": [ { "parameters": [ "remoteCommState", "sex_solo" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "callee", "self", "RemoteGreeting_Sex_Solo", "remoteGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_traveling",
+                                "target_chara_conditions": {
+                                    "callee": [ { "parameters": [ "remoteCommState", "traveling" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "callee", "self", "RemoteGreeting_Traveling", "remoteGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_job",
+                                "target_chara_conditions": {
+                                    "callee": [ { "parameters": [ "remoteCommState", "job" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "callee", "self", "RemoteGreeting_Job", "remoteGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_activity",
+                                "target_chara_conditions": {
+                                    "callee": [ { "parameters": [ "remoteCommState", "activity" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "callee", "self", "RemoteGreeting_Activity", "remoteGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_recreation",
+                                "target_chara_conditions": {
+                                    "callee": [ { "parameters": [ "remoteCommState", "recreation" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "callee", "self", "RemoteGreeting_Recreation", "remoteGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_idle",
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "callee", "self", "RemoteGreeting_Idle", "remoteGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_fallback_open",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "open_canvas",
+                        "options": [
+                            {
+                                "option": "_open",
+                                "Results": [
+                                    { "Type": "ExecuteCallbackPermissive", "arguments": [ "openRemoteDialogue" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "end" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "no_answer",
+                        "line": "event_RemoteCommunication_noAnswer",
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "end",
+                        "line": "",
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "event_RemoteCommunication_noAnswer": "拨通了$callee.name$的电话，但没有人接听。"
+            },
+            "en-us": {
+                "event_RemoteCommunication_noAnswer": "You called $callee.name$, but nobody picked up."
+            }
+        }
+    }
+}

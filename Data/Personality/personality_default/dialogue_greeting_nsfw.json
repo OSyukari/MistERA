@@ -1,0 +1,59 @@
+{
+    "_doc": "口上loose entry文件：面对面对话问候口上（女性，personality_default，性行为分支）。由 Data/Events/DialogueGreeting.json 按目标当前性行为状态调用 DialogueGreeting_Sex_Solo / _Duo / _Group / _Raped。模板：response。",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DialogueGreeting_Sex_Solo",
+                    "_comment": "$self$正在自慰时面对面回应$target$搭话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"呀……抱、抱歉，我现在有点不方便……\"",
+                        "\"哈啊……别、别看过来呀……有什么事吗？\"",
+                        "\"唔……等、等一下再说好不好……？\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DialogueGreeting_Sex_Duo",
+                    "_comment": "$self$正在双人性行为时面对面回应$target$搭话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"啊……嗯，我现在……真的不太方便聊天……\"",
+                        "\"哈……能、能等会儿再说吗，我现在正忙着呢……\"",
+                        "\"唔嗯……快点说吧，我这边腾不开手……\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DialogueGreeting_Sex_Group",
+                    "_comment": "$self$正在多人性行为时面对面回应$target$搭话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"呀……哈啊……这边人太多了……我快撑不住了……\"",
+                        "\"唔嗯……有什么事快说，我实在顾不过来了……\"",
+                        "\"啊哈……我现在没法好好说话……\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "DialogueGreeting_Sex_Raped",
+                    "_comment": "$self$正在遭受强迫性行为时面对面回应$target$搭话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"呜……！救、救救我……！\"",
+                        "\"不要……放开我……快来帮帮我……！\"",
+                        "\"唔……哈……别丢下我……我逃不掉了……\""
+                    ] } ],
+                    "template": "response"
+                }
+            }
+        ]
+    }
+}

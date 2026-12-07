@@ -1,0 +1,17 @@
+{
+    "_doc": {
+        "purpose": "Localization companion for recreation_player_propose.json."
+    },
+    "Dictionary": {
+        "Entries": {
+            "en-us": {
+                "Recreation_PlayerPropose_narrate_solo": "$self.name$ invites $target.name$ to $activityName$ at $venueName$ ($timeText$).",
+                "Recreation_PlayerPropose_narrate_group": "$self.name$ invites $target.name$ to $activityName$ at $venueName$ ($timeText$), mentioning that $extraNames$ will be invited too.",
+                "Recreation_PlayerPropose_narrate_extra": "$self.name$ reaches out to invite $target.name$ to $activityName$ at $venueName$ ($timeText$) along with $extraNames$.",
+                "Recreation_PlayerPropose_accept_player": "$target.name$ gladly accepts $self.name$'s invitation.",
+                "Recreation_PlayerPropose_accept_other": "Hearing that $reasonTarget.name$ will be there too, $target.name$ agrees to come along.",
+                "Recreation_PlayerPropose_refuse": "$target.name$ politely declines the invitation."
+            }
+        }
+    }
+}

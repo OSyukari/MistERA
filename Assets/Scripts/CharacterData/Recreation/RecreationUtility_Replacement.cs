@@ -24,8 +24,19 @@ public static partial class RecreationUtility
         if (incoming.source == RecreationBookingSource.Event) return false;
         var activity = incoming.GetActivity(f);
         if (ProvidesActivity(f.Owner, activity)) return false;
-        return existing.day == incoming.day && SameDailyMainType(f, existing.GetActivity(f), activity)
-            || !string.IsNullOrEmpty(incoming.sourceKey) && CooldownKeyOf(existing.sourceKey) == CooldownKeyOf(incoming.sourceKey);
+        if (existing.day == incoming.day && SameDailyMainType(f, existing.GetActivity(f), activity)) return true;
+        if (!string.IsNullOrEmpty(incoming.sourceKey) && CooldownKeyOf(existing.sourceKey) == CooldownKeyOf(incoming.sourceKey))
+        {
+            // Player-initiated proposals may schedule a future-day repeat when minDaysBetween allows it;
+            // only block same-day or within-cooldown repeats.
+            if (playerProposalAdvanceWaiver > 0)
+            {
+                int gap = Math.Max(1, activity != null ? activity.minDaysBetween : 0);
+                return Math.Abs(existing.day - incoming.day) < gap;
+            }
+            return true;
+        }
+        return false;
     }
 
     static List<RecreationGroup> ConflictingHostedClaims(Character_Factions f, RecreationBooking incoming)

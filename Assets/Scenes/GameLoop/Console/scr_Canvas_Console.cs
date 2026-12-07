@@ -175,7 +175,8 @@ public class scr_Canvas_Console : scr_Menu, IPointerClickHandler
         "collectActorTags",
         "collectSceneTags",
         "collectScenePromptJson",
-        "generateSceneImage"
+        "generateSceneImage",
+        "remotecall"
     };
 
     protected void ActivateUI()

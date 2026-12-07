@@ -26,17 +26,20 @@ public class tab_dialogue : MonoBehaviour
         if (initialize) return;
         initialize = true;
 
-        Job_PlayerCOM job = scr_System_CampaignManager.current.FindJobInstanceByID(scr_System_CampaignManager.current.jobRef_playerCOM) as Job_PlayerCOM;
-        if (job == null) return;
-
-        foreach (COM c in job.allusableCOMs)
+        if (!menu.IsRemoteMode)
         {
-            if (c.hidden) continue;
-            if (!c.comTags.Contains("dialogueOnly")) continue;
+            Job_PlayerCOM job = scr_System_CampaignManager.current.FindJobInstanceByID(scr_System_CampaignManager.current.jobRef_playerCOM) as Job_PlayerCOM;
+            if (job == null) return;
 
-            var btn = Instantiate(prefab_button);
-            btn.SelfRect.SetParent(comRect, false);
-            menu.RegisterBtn(btn, new Button_PlayerCOM(menu, btn, c.ID));
+            foreach (COM c in job.allusableCOMs)
+            {
+                if (c.hidden) continue;
+                if (!c.comTags.Contains("dialogueOnly")) continue;
+
+                var btn = Instantiate(prefab_button);
+                btn.SelfRect.SetParent(comRect, false);
+                menu.RegisterBtn(btn, new Button_PlayerCOM(menu, btn, c.ID));
+            }
         }
 
         Character_Trainable player = scr_System_CampaignManager.current.Player;
@@ -53,23 +56,18 @@ public class tab_dialogue : MonoBehaviour
             btn.SetText(LocalizeDictionary.QueryThenParse(ev.ID));
         }
 
-        // unlike OnDialogue_Options, every permission event gets a box: invalid ones stay visible and disabled,
-        // their validator explains why (Button_PermissionEvent) - except a permission that does not concern the target's
-        // body, which the validator hides. Event ID = permission ID.
+        // unlike OnDialogue_Options, every permission event gets a button (same prefab as 事件类):
+        // invalid ones stay visible and disabled, their validator explains why (Button_PermissionEvent) -
+        // except a permission that does not concern the target's body, which the validator hides.
+        // Event ID = permission ID. Label format: "<displayName> : <state>".
         RectTransform permissionParent = permissionRect != null ? permissionRect : eventRect;
         foreach (var ev in scr_System_Serializer.current.MasterList.Events.list)
         {
             if (ev.trigger != EventTrigger.OnDialogue_Permissions) continue;
-            if (prefab_permissionBox == null)
-            {
-                Debug.LogError("tab_dialogue: prefab_permissionBox not assigned, OnDialogue_Permissions events not shown");
-                break;
-            }
 
-            var box = Instantiate(prefab_permissionBox);
-            box.transform.SetParent(permissionParent, false);
-            menu.RegisterBtn(box.button, new Button_PermissionEvent(menu, box, ev));
-            box.button.SetText(LocalizeDictionary.QueryThenParse(ev.ID));
+            var btn = Instantiate(prefab_button);
+            btn.SelfRect.SetParent(permissionParent, false);
+            menu.RegisterBtn(btn, new Button_PermissionEvent(menu, btn, ev));
         }
 
     }
@@ -80,16 +78,34 @@ public class tab_dialogue : MonoBehaviour
     /// close the event is queued first and the update started after, so the event plays before the minute ticks.
     /// instance must already be rebuilt and validated by the caller.
     /// </summary>
-    static void LaunchDialogueEvent(scr_Menu parent, EventInstance instance, string eventID, string optionName, string logTag)
+    internal static void LaunchDialogueEvent(scr_Menu parent, EventInstance instance, string eventID, string optionName, string logTag)
     {
         var cm = scr_System_CampaignManager.current;
         var player = cm.Player;
 
         scr_System_CentralControl.current.AutoSave();
 
-        var npc = cm.CurrentTarget;
+        bool isRemote = parent is scr_menu_changeRel relMenu && relMenu.IsRemoteMode;
+        var npc = isRemote ? ((scr_menu_changeRel)parent).CurrentTarget : cm.CurrentTarget;
         // the talked-to character's personality may play its own event instead (first valid override, else the default)
         if (npc != null && npc != player) instance = EventUtility.ResolveDialogueOverride(instance, eventID, npc);
+
+        string startedID = instance.CurrentEventID;
+        if (isRemote)
+        {
+            // Remote phone call: do not pull the distant NPC into the player's job or room.
+            cm.RegisterSceneUnloadActionCallback(() => {
+                cm.ChangeCurrentViewMode(ViewMode.View_Logs);
+                if (!scr_UpdateHandler.current.EventHandler.StartEvent(instance, false))
+                    Debug.Log($"{logTag}: remote event {startedID} rejected on start (cooldown / duplicate)");
+                else
+                    scr_UpdateHandler.current.EventHandler.Run();
+                cm.NotifyUpdate(false);
+            });
+            parent.Notify(9999);
+            return;
+        }
+
         var talkCOM = scr_System_Serializer.current.GetByNameOrID_COM(ActionPackage_DialogueEvent.TalkCOMID);
         if (talkCOM == null) Debug.LogError($"{logTag}: cannot find {ActionPackage_DialogueEvent.TalkCOMID}, advancing time without talk package");
 
@@ -104,7 +120,6 @@ public class tab_dialogue : MonoBehaviour
             playerjob.AddPackage(new List<ActionPackage>() { ap }, true);
         }
 
-        string startedID = instance.CurrentEventID;
         cm.RegisterSceneUnloadActionCallback(() => {
             if (!scr_UpdateHandler.current.EventHandler.StartEvent(instance, false)) Debug.Log($"{logTag}: event {startedID} rejected on start (cooldown / duplicate)");
             scr_System_CampaignManager.current.FreeUpdate(-1, optionName);
@@ -265,38 +280,54 @@ public class tab_dialogue : MonoBehaviour
     }
 
     /// <summary>
-    /// OnDialogue_Permissions box (scr_permissionBox): the event ID is the permission ID, read as current target → player.
-    /// Visible unless the permission does not concern the target's body (PermissionService.IsApplicable - hidden, re-checked
-    /// on every ValidateAll). The state text shows whether the permission is in effect (any source), hover = its sources or the
-    /// missing relationship tags. The button tooltip starts with the permission's "[id]_tooltip"; the button is
-    /// disabled while the permission is already in effect (permissions are on/off), for an unknown permission ID, or when
-    /// the event cannot start (EventUtility.Diagnose, EventManager.CanStart) - each reason appended. Validation is read-only
+    /// OnDialogue_Permissions button (same scr_SelectableText UI as 事件类): the event ID is the permission ID,
+    /// read as dialogue target → player. Label format: "&lt;displayName&gt; : &lt;state&gt;".
+    /// Visible unless the permission does not concern the target's body (PermissionService.IsApplicable - hidden,
+    /// re-checked on every ValidateAll). The button is disabled while the permission is already in effect (permissions
+    /// are on/off), for an unknown permission ID, or when the event cannot start (EventUtility.Diagnose,
+    /// EventManager.CanStart) - each reason appended to the tooltip alongside state/sources. Validation is read-only
     /// and redone on every ValidateAll and on click; the button never changes permissions itself - the event's Results do.
     /// </summary>
     public class Button_PermissionEvent : ButtonValidator, I_ButtonClickable
     {
-        scr_permissionBox box;
+        new scr_menu_changeRel parent;
+        scr_SelectableText text;
         Event ev;
 
-        public Button_PermissionEvent(scr_menu_changeRel parent, scr_permissionBox box, Event ev) : base(parent)
+        public Button_PermissionEvent(scr_menu_changeRel parent, scr_SelectableText text, Event ev) : base(parent)
         {
-            this.box = box;
+            this.parent = parent;
+            this.text = text;
             this.ev = ev;
             this.noValidate = true;
         }
 
-        /// <summary>A freshly built, startable instance, or null with the reasons why not. Also refreshes the state text.</summary>
-        EventInstance BuildInstance(List<string> reasons)
+        Character_Trainable ResolveTarget()
+        {
+            if (parent != null && parent.CurrentTarget != null) return parent.CurrentTarget;
+            return scr_System_CampaignManager.current?.CurrentTarget;
+        }
+
+        string ResolveDisplayName()
+        {
+            string displayNameKey = $"{ev.ID}_displayName";
+            string localized = LocalizeDictionary.QueryThenParse(displayNameKey);
+            if (!string.IsNullOrEmpty(localized) && localized != displayNameKey) return localized;
+            return LocalizeDictionary.QueryThenParse(ev.ID);
+        }
+
+        /// <summary>A freshly built, startable instance, or null with the reasons why not. Also refreshes the button label and collects state tooltip lines.</summary>
+        EventInstance BuildInstance(List<string> reasons, List<string> stateLines)
         {
             var cm = scr_System_CampaignManager.current;
             var player = cm.Player;
-            var target = cm.CurrentTarget;
+            var target = ResolveTarget();
             var definition = scr_System_Serializer.current.MasterList.PermissionDefinitions.GetByID(ev.ID);
 
             PermissionQueryResult query = null;
             if (definition == null) reasons.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_unknownPermission").Replace("$id$", ev.ID));
             else if (target != null && target != player) query = PermissionService.Query(target, player, ev.ID);
-            RefreshState(query, target, player);
+            RefreshButtonLabelAndState(query, target, player, stateLines);
 
             if (query != null && !PermissionService.CanRequest(target, player, query))
                 reasons.Add(PermissionService.RequestTooltip(target, player, query));
@@ -322,37 +353,38 @@ public class tab_dialogue : MonoBehaviour
         }
 
         /// <summary>
-        /// State text and shared request explanation, including passing thresholds and new-grant lifetime.
-        /// Existing explicit records retain their own validity independently of new-grant lifetime tags.
+        /// Updates button text to "&lt;displayName&gt; : &lt;state&gt;" and populates state tooltip lines.
         /// </summary>
-        void RefreshState(PermissionQueryResult query, Character_Trainable granter, Character_Trainable holder)
+        void RefreshButtonLabelAndState(PermissionQueryResult query, Character_Trainable granter, Character_Trainable holder, List<string> lines)
         {
-            if (box.currentState == null) return;
             string stateKey;
-            var lines = new List<string>();
             if (query == null || query.Error.Length != 0)
             {
                 stateKey = "ui_permissionBox_state_none";
-                if (query != null) lines.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_invalidPair"));
+                if (query != null) lines?.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_invalidPair"));
             }
             else if (query.HasPermission)
             {
                 stateKey = query.Sources == PermissionEffectiveSource.TemporaryGrant ? "ui_permissionBox_state_temporary" : "ui_permissionBox_state_granted";
-                lines.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_sources").Replace("$sources$", EventUtility.DescribePermissionSources(query)));
+                lines?.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_sources").Replace("$sources$", EventUtility.DescribePermissionSources(query)));
             }
             else
             {
                 stateKey = "ui_permissionBox_state_notGranted";
-                if (!query.Definition.requestable) lines.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_notRequestable"));
+                if (!query.Definition.requestable) lines?.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_notRequestable"));
                 else if (query.MissingRelationshipTags.Count > 0)
-                    lines.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_missingTags").Replace("$tags$", EventUtility.DescribeRelationshipTags(query.MissingRelationshipTags)));
+                    lines?.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_missingTags").Replace("$tags$", EventUtility.DescribeRelationshipTags(query.MissingRelationshipTags)));
                 else if (PermissionService.CanRequest(granter, holder, query))
-                    lines.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_requestable"));
-                if (query.Grants.Count > 0) lines.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_dormantGrant"));
+                    lines?.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_requestable"));
+                if (query.Grants.Count > 0) lines?.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_dormantGrant"));
             }
-            if (query != null && query.Error.Length == 0) lines.Add(PermissionService.RequestTooltip(granter, holder, query));
-            box.currentState.SetText(LocalizeDictionary.QueryThenParse(stateKey), false, "ui_permissionBox_state");
-            box.currentState.SetExternalTooltip(String.Join("\n", lines));
+
+            if (text != null)
+            {
+                string stateText = LocalizeDictionary.QueryThenParse(stateKey);
+                string format = LocalizeDictionary.QueryThenParse("ui_permissionBox_buttonFormat");
+                text.SetText(format.Replace("$name$", ResolveDisplayName()).Replace("$state$", stateText));
+            }
         }
 
         public override bool IsButtonValid()
@@ -360,10 +392,11 @@ public class tab_dialogue : MonoBehaviour
             // a permission that does not concern the current target's body (PermissionDefinition.charaReq) is hidden, not
             // disabled: there is nothing the player could meet
             var cm = scr_System_CampaignManager.current;
+            var target = ResolveTarget();
             var definition = scr_System_Serializer.current.MasterList.PermissionDefinitions.GetByID(ev.ID);
-            bool applicable = definition == null || cm.CurrentTarget == null || cm.CurrentTarget == cm.Player
-                || PermissionService.IsApplicable(cm.CurrentTarget, definition);
-            if (box.gameObject.activeSelf != applicable) box.gameObject.SetActive(applicable);
+            bool applicable = definition == null || target == null || target == cm.Player
+                || PermissionService.IsApplicable(target, definition);
+            if (text.gameObject.activeSelf != applicable) text.gameObject.SetActive(applicable);
             if (!applicable)
             {
                 tooltip = "";
@@ -372,15 +405,28 @@ public class tab_dialogue : MonoBehaviour
             }
 
             var reasons = new List<string>();
-            bool valid = BuildInstance(reasons) != null;
+            var stateLines = new List<string>();
+            bool valid = BuildInstance(reasons, stateLines) != null;
 
             // event ID = permission ID (permission_*), so this is the permission's own description key
             string tooltipKey = $"{ev.ID}_tooltip";
             string description = LocalizeDictionary.QueryThenParse(tooltipKey);
             tooltip = description == tooltipKey ? "" : description;
-            if (cm.CurrentTarget != null && cm.CurrentTarget != cm.Player)
-                tooltip += "\n" + PermissionService.RequestTooltip(cm.CurrentTarget, cm.Player,
-                    PermissionService.Query(cm.CurrentTarget, cm.Player, ev.ID));
+            if (stateLines.Count > 0)
+            {
+                if (tooltip != "") tooltip += "\n";
+                tooltip += String.Join("\n", stateLines);
+            }
+            if (target != null && target != cm.Player)
+            {
+                string reqTooltip = PermissionService.RequestTooltip(target, cm.Player,
+                    PermissionService.Query(target, cm.Player, ev.ID));
+                if (!string.IsNullOrEmpty(reqTooltip))
+                {
+                    if (tooltip != "") tooltip += "\n";
+                    tooltip += reqTooltip;
+                }
+            }
             if (!valid)
             {
                 if (tooltip != "") tooltip += "\n\n";
@@ -393,21 +439,21 @@ public class tab_dialogue : MonoBehaviour
 
         public void OnClickButton()
         {
-            // re-check: the box may have been drawn valid before the permission / conditions / cooldowns changed
+            // re-check: the button may have been drawn valid before the permission / conditions / cooldowns changed
             var reasons = new List<string>();
-            var instance = BuildInstance(reasons);
+            var instance = BuildInstance(reasons, null);
             if (instance == null)
             {
                 Debug.Log($"Button_PermissionEvent: event {ev.ID} no longer startable on click, abort: {String.Join(" | ", reasons)}");
                 return;
             }
 
-            LaunchDialogueEvent(parent, instance, ev.ID, box.button.Text.text, "Button_PermissionEvent");
+            LaunchDialogueEvent(parent, instance, ev.ID, text.Text.text, "Button_PermissionEvent");
         }
 
         public override void Destroy()
         {
-            this.box = null;
+            this.text = null;
             this.ev = null;
             this.parent = null;
         }

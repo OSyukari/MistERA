@@ -31,6 +31,7 @@ public class scr_System_CampaignManager_Serializable
     public RecreationBoard RecreationBoard;
     public RecreationGroupRegistry RecreationGroups;
     public PermissionGrantDatabase PermissionGrants;
+    public QuestStateDatabase QuestStates;
     // LogsManager? dont need serializing, logs are throwaway lines anyway
 }
 
@@ -290,6 +291,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         obj.RecreationBoard = this.RecreationBoard;
         obj.RecreationGroups = this.RecreationGroups;
         obj.PermissionGrants = this.PermissionGrants.CreateSnapshot();
+        obj.QuestStates = this.QuestStates.CreateSnapshot();
 
         return obj;
     }
@@ -377,9 +379,11 @@ public class scr_System_CampaignManager : MonoBehaviour
         this.currentWorldPlanIDs = obj.WorldPlanIDs ?? new List<string>();
         HolidaySeasonSystem.Reset();   // trackers are runtime-only; the next day update/query rebuilds them silently
         ExpPlugRegistry.Reset();
+        QuestOverrideService.Reset();
         this.recreationBoard = obj.RecreationBoard;
         this.recreationGroups = obj.RecreationGroups;
         this.permissionGrants = obj.PermissionGrants?.CreateSnapshot() ?? new PermissionGrantDatabase();
+        this.questStates = obj.QuestStates?.CreateSnapshot() ?? new QuestStateDatabase();
 
         //this.jobs = obj.Jobs;
         //index_JobReferenceIDCache = null;
@@ -403,9 +407,13 @@ public class scr_System_CampaignManager : MonoBehaviour
         debugRoomRef = obj.debugRoomRef;
         debugRoom = map.GetRoomByRef(debugRoomRef);
         // RefIDs are recycled; stale grants must not reach actors generated during load reconciliation.
-        int removedPermissionGrants = PermissionGrants.RemoveMissingCharacters(new HashSet<int>(Index_referenceID.Keys));
+        var loadedCharaRefIDs = new HashSet<int>(Index_referenceID.Keys);
+        int removedPermissionGrants = PermissionGrants.RemoveMissingCharacters(loadedCharaRefIDs);
         if (removedPermissionGrants > 0)
             Debug.Log($"Permissions: removed {removedPermissionGrants} grants with missing characters on load");
+        int removedQuestRefs = QuestStates.RemoveMissingCharacters(loadedCharaRefIDs);
+        if (removedQuestRefs > 0)
+            Debug.Log($"Quests: removed {removedQuestRefs} target refs with missing characters on load");
         DropOrphanedFurnitureJobsOnLoad();
         // temporary grants used to expire by date only: drop those from earlier days (scene lookup via the job index above)
         int removedStaleTemporary = PermissionService.RemoveStaleTemporaryOnLoad(scr_System_Time.current.getCurrentTime());
@@ -472,6 +480,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         // does anything for entries added to a world's JSON after the save was made.
         WorldManager.ProcessPlayerInit(GetLoadedWorldPlans());
         foreach (var world in GetLoadedWorldPlans()) WorldManager.ProcessNPCInit(world);
+        FactionGeneratorUtility.ApplyAllMapPlanItemDistributions();
 
         // preset pairs not met yet (older saves, or a preset added to the data after the save was made)
         WorldManager.MeetPresetRelationships(Index_referenceID);
@@ -512,6 +521,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         foreach (var i in Index_referenceID) i.Value.PostReloadUpdate();
         ActivityLifecycleLoading = false;
         RecreationUtility.RebuildActivityLifecycle(Index_referenceID.Values);
+        QuestOverrideService.RebuildAll();
         // after source relinking: migrate legacy activity furniture locks, then rebuild room activity lists
         foreach (var id in temporaryJobs)
             if (FindJobInstanceByID(id, false) is Job_Activity activity) activity.RestoreActivityRoomContext();
@@ -2614,6 +2624,16 @@ public class scr_System_CampaignManager : MonoBehaviour
 
     public void StartCampaign(CampaignSettings camp, CampaignSettings_ExtraOptions camp_ex, Character_Trainable main, Character_Trainable sub = null)
     {
+        var sel = new CampaignStartSelection { campaign = camp, rootOption = camp_ex };
+        if (camp_ex != null) sel.selectedOptions.Add(camp_ex);
+        if (sub != null) sel.selectedCharacters["companion"] = sub;
+        StartCampaign(sel, main, sub);
+    }
+
+    public void StartCampaign(CampaignStartSelection selection, Character_Trainable main, Character_Trainable sub = null)
+    {
+        CampaignSettings camp = selection?.campaign;
+        CampaignSettings_ExtraOptions camp_ex = selection?.rootOption;
         // Regular-load wipe (user decision 2.2): a brand-new campaign must never inherit a stale LLM
         // comparison chain (or its checkpoint files) from whatever play session preceded it.
         LLMSessionStore.Clear();
@@ -2625,6 +2645,8 @@ public class scr_System_CampaignManager : MonoBehaviour
         this.CurrentCampaignID = camp.ID;
         this.recreationBoard = null;
         this.permissionGrants = new PermissionGrantDatabase();
+        this.questStates = new QuestStateDatabase();
+        QuestOverrideService.Reset();
 
         map = new Map_Instance();
 
@@ -2635,7 +2657,22 @@ public class scr_System_CampaignManager : MonoBehaviour
 
         main = InstantiateCharacter(main, debugRoom,0);
         //main = Register(main);
-        if (sub != null) sub = InstantiateCharacter(sub, debugRoom);
+        var instantiatedSlotChars = new Dictionary<string, Character_Trainable>();
+        if (selection != null && selection.selectedCharacters != null)
+        {
+            foreach (var kv in selection.selectedCharacters)
+            {
+                if (kv.Value == null) continue;
+                var inst = InstantiateCharacter(kv.Value, debugRoom);
+                instantiatedSlotChars[kv.Key] = inst;
+                if (kv.Key == "companion" && sub == null) sub = inst;
+            }
+        }
+        if (sub != null && !instantiatedSlotChars.ContainsKey("companion"))
+        {
+            sub = InstantiateCharacter(sub, debugRoom);
+            instantiatedSlotChars["companion"] = sub;
+        }
 
         HolidaySeasonSystem.Reset();   // a new campaign starts with no holiday/season trackers
         ExpPlugRegistry.Reset();
@@ -2644,10 +2681,43 @@ public class scr_System_CampaignManager : MonoBehaviour
 
         var hostile = FindorAddHomeFactionByID("AlwaysHostile");
 
-        if (camp_ex != null)
+        var allInitializers = new List<CampaignSettings_Initializer>();
+        if (selection != null && selection.selectedOptions != null && selection.selectedOptions.Count > 0)
         {
-            foreach (CampaignSettings_Initializer ini in camp_ex.initializers)
+            foreach (var opt in selection.selectedOptions)
             {
+                if (opt != null && opt.initializers != null) allInitializers.AddRange(opt.initializers);
+            }
+        }
+        else if (camp_ex != null && camp_ex.initializers != null)
+        {
+            allInitializers.AddRange(camp_ex.initializers);
+        }
+
+        var postHomeInitializers = new List<CampaignSettings_Initializer>();
+        var postHomeInventoryInitializers = new List<CampaignSettings_Initializer>();
+        var postRelInitializers = new List<CampaignSettings_Initializer>();
+        var postSocialIdentityInitializers = new List<CampaignSettings_Initializer>();
+
+        if (allInitializers.Count > 0 || camp_ex != null)
+        {
+            foreach (CampaignSettings_Initializer ini in allInitializers)
+            {
+                if (ini.initClass == "campaign_init_companion")
+                {
+                    postHomeInitializers.Add(ini);
+                    continue;
+                }
+                if (ini.initClass == "campaign_init_companionRelationship")
+                {
+                    postRelInitializers.Add(ini);
+                    continue;
+                }
+                if (ini.initClass == "campaign_init_socialIdentity")
+                {
+                    postSocialIdentityInitializers.Add(ini);
+                    continue;
+                }
                 
                 if (ini.initClass == "campaign_init_partymembers")
                 {
@@ -2669,10 +2739,43 @@ public class scr_System_CampaignManager : MonoBehaviour
                 else if (ini.initClass == "campaign_init_playerNameIDs")
                 {
                     var target = FindInstanceByID(0);
-                    target.BaseID = ini.initArguments[0];
+                    if (ini.initArguments.Count > 0 && !string.IsNullOrEmpty(ini.initArguments[0]))
+                    {
+                        target.BaseID = ini.initArguments[0];
+                    }
                     if (ini.initArguments.Count >= 5)
                     {
-                        target.SetName(ini.initArguments[1], ini.initArguments[2], ini.initArguments[3], ini.initArguments[4]);
+                        bool onlyIfEmpty = ini.initArguments.Count >= 6 && ini.initArguments[5] == "ifEmpty";
+                        string lastArg = ini.initArguments[3];
+                        if (onlyIfEmpty && !string.IsNullOrWhiteSpace(target.LastName))
+                        {
+                            lastArg = "";
+                        }
+                        target.SetName(ini.initArguments[1], ini.initArguments[2], lastArg, ini.initArguments[4]);
+                    }
+                }
+                else if (ini.initClass == "campaign_init_playerHome")
+                {
+                    // [districtID, templateID] - creates and assigns a residential home for the player before ProcessPlayerInit
+                    if (ini.initArguments.Count >= 2)
+                    {
+                        var district = FindFactionByID(ini.initArguments[0]);
+                        string templateID = ini.initArguments[1];
+                        if (district != null
+                            && FactionUtility.TryGetMemberType("membertype_family_leader", out var leaderType)
+                            && FactionUtility.TryGetMemberType("membertype_family_member", out var memberType))
+                        {
+                            var household = new List<Character_Trainable> { Player };
+                            var home = ResidenceUtility.AssignResidence(household, district, leaderType, memberType, templateID, false);
+                            if (home != null)
+                            {
+                                Room_Instance spawnRoom = null;
+                                var owned = home.GetOwnedRooms(Player);
+                                if (owned != null && owned.Count > 0) spawnRoom = Map.GetRoomByRef(owned[0]);
+                                if (spawnRoom == null && home.ManagedRooms.Count > 0) spawnRoom = home.ManagedRooms.Values.First();
+                                if (spawnRoom != null) MoveAllCharaFromDebugToRoom(spawnRoom);
+                            }
+                        }
                     }
                 }
                 else if (ini.initClass == "campaign_init_playerPortrait")
@@ -2763,7 +2866,13 @@ public class scr_System_CampaignManager : MonoBehaviour
                 }
                 else if (ini.initClass == "campaign_init_factionInventory")
                 {
-                    var f1 = scr_System_CampaignManager.current.FindFactionByID(ini.initArguments[0]);
+                    string targetFactionArg = ini.initArguments.Count > 0 ? ini.initArguments[0] : "";
+                    if (string.IsNullOrEmpty(targetFactionArg) || targetFactionArg == "player_home")
+                    {
+                        postHomeInventoryInitializers.Add(ini);
+                        continue;
+                    }
+                    var f1 = scr_System_CampaignManager.current.FindFactionByID(targetFactionArg);
                     var f2 = scr_System_Serializer.current.GetByNameOrID_Item_Base(ini.initArguments[1]);
                     if (f1 != null && f2 != null && int.TryParse(ini.initArguments[3], out int f4))
                     {
@@ -2783,11 +2892,135 @@ public class scr_System_CampaignManager : MonoBehaviour
             // NPC placement that might care where the player ended up.
             WorldManager.ProcessPlayerInit(GetLoadedWorldPlans());
             foreach (var world in GetLoadedWorldPlans()) WorldManager.ProcessNPCInit(world);
+
+            // Player-home faction inventory initializers (starting cash/food for chosen home)
+            foreach (var ini in postHomeInventoryInitializers)
+            {
+                if (ini.initArguments == null || ini.initArguments.Count < 4) continue;
+                var homeFaction = Player.FactionManager.Faction_Home;
+                var itemBase = scr_System_Serializer.current.GetByNameOrID_Item_Base(ini.initArguments[1]);
+                if (homeFaction != null && itemBase != null && int.TryParse(ini.initArguments[3], out int qty) && qty > 0)
+                {
+                    homeFaction.Inventory.AddItem(WorldManager.Instantiate(itemBase.id, ini.initArguments[2], qty));
+                }
+                else
+                {
+                    Debug.LogError($"Error instantiating player-home inventory: home={(homeFaction == null ? "null" : homeFaction.ID)}, item={ini.initArguments[1]}");
+                }
+            }
+
+            // Post-home companion initializers: place chosen companions (or preset:<baseID>) into the player's home faction
+            foreach (var ini in postHomeInitializers)
+            {
+                if (ini.initArguments == null || ini.initArguments.Count < 1) continue;
+                string slotKey = ini.initArguments[0];
+                Character_Trainable comp = null;
+                if (slotKey.StartsWith("preset:"))
+                {
+                    string presetID = slotKey.Substring("preset:".Length);
+                    comp = InstantiateCharacter_FromBaseID(presetID, debugRoom);
+                    if (comp != null) instantiatedSlotChars["companion"] = comp;
+                }
+                else
+                {
+                    instantiatedSlotChars.TryGetValue(slotKey, out comp);
+                }
+                if (comp == null) continue;
+
+                string newBaseID = ini.initArguments.Count > 1 ? ini.initArguments[1] : "";
+                string guestStatusID = ini.initArguments.Count > 2 && !string.IsNullOrEmpty(ini.initArguments[2]) ? ini.initArguments[2] : "membertype_family_member";
+                string preferredRoomID = ini.initArguments.Count > 3 ? ini.initArguments[3] : "";
+                string presetWorkCheck = ini.initArguments.Count > 4 ? ini.initArguments[4] : "";
+                string workFactionID = ini.initArguments.Count > 5 ? ini.initArguments[5] : "";
+                string workMemberTypeID = ini.initArguments.Count > 6 ? ini.initArguments[6] : "";
+
+                if (!string.IsNullOrEmpty(newBaseID))
+                {
+                    comp.BaseID = newBaseID;
+                }
+
+                var playerHome = Player.FactionManager.Faction_Home;
+                if (playerHome != null && FactionUtility.TryGetMemberType(guestStatusID, out var compMemberType))
+                {
+                    comp.FactionManager.SetHomeFaction(playerHome.ID, compMemberType, false);
+                    Room_Instance compRoom = null;
+                    if (!string.IsNullOrEmpty(preferredRoomID))
+                    {
+                        compRoom = playerHome.ManagedRooms.Values.FirstOrDefault(r => r.Base != null && r.Base.ID == preferredRoomID);
+                    }
+                    if (compRoom == null)
+                    {
+                        var playerOwned = playerHome.GetOwnedRooms(Player);
+                        compRoom = playerHome.ManagedRooms.Values.FirstOrDefault(r =>
+                            r != null && r.roomTypeTags != null && r.roomTypeTags.Contains("bedroom")
+                            && (playerOwned == null || !playerOwned.Contains(r.RefID)));
+                    }
+                    if (compRoom == null) compRoom = Map.FindRoomByChara(Player.RefID);
+                    if (compRoom != null)
+                    {
+                        playerHome.AddRoomOwnership(comp.RefID, compRoom.RefID);
+                        MoveCharacterTo(comp, compRoom, true);
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(workFactionID) && !string.IsNullOrEmpty(workMemberTypeID))
+                {
+                    bool matchesPreset = string.IsNullOrEmpty(presetWorkCheck)
+                        || comp.baseTemplateID == presetWorkCheck
+                        || comp.BaseID == presetWorkCheck;
+                    if (matchesPreset && FactionUtility.TryGetMemberType(workMemberTypeID, out var workType))
+                    {
+                        comp.FactionManager.AddWorkFaction(workFactionID, workType, false);
+                    }
+                }
+            }
         }
 
         // after every spawn and faction join (which seeds faction-mate relationships): preset pairs that share
         // no faction (e.g. a couple living apart) start the campaign already knowing each other
         WorldManager.MeetPresetRelationships(Index_referenceID);
+
+        // Apply selected companion relationships (biological / personal) and family-name inheritance
+        foreach (var ini in postRelInitializers)
+        {
+            if (ini.initArguments == null || ini.initArguments.Count < 1) continue;
+            string slotKey = ini.initArguments[0];
+            if (!instantiatedSlotChars.TryGetValue(slotKey, out var comp) || comp == null) continue;
+
+            string bioRelID = ini.initArguments.Count > 1 ? ini.initArguments[1] : "";
+            bool bioIsA = ini.initArguments.Count > 2 && ini.initArguments[2] == "true";
+            string personalRelID = ini.initArguments.Count > 3 ? ini.initArguments[3] : "";
+            bool personalIsA = ini.initArguments.Count > 4 && ini.initArguments[4] == "true";
+            bool inheritLastName = ini.initArguments.Count > 5 && ini.initArguments[5] == "true";
+
+            if (inheritLastName && string.IsNullOrWhiteSpace(comp.LastName) && !string.IsNullOrWhiteSpace(Player.LastName))
+            {
+                comp.SetName("", "", Player.LastName, "");
+            }
+
+            var compToPlayer = comp.Relationships.FindRelationshipWith(Player);
+            var playerToComp = Player.Relationships.FindRelationshipWith(comp);
+            if (!string.IsNullOrEmpty(bioRelID))
+            {
+                compToPlayer.ChangeBiologicalRelationship(bioRelID, bioIsA);
+                playerToComp.ChangeBiologicalRelationship(bioRelID, !bioIsA);
+            }
+            if (!string.IsNullOrEmpty(personalRelID))
+            {
+                compToPlayer.ChangePersonalRelationship(personalRelID, personalIsA);
+                playerToComp.ChangePersonalRelationship(personalRelID, !personalIsA);
+            }
+        }
+
+        // Apply social identity initializers (full-time work / full-time study + optional exp initializer)
+        foreach (var ini in postSocialIdentityInitializers)
+        {
+            ApplyCampaignSocialIdentity(ini, instantiatedSlotChars);
+        }
+
+        // Run after playerInit, npcInit, companion placement, and social-identity faction joins so every
+        // starting character (including companions and generated player homes) receives MapPlan itemDistributions.
+        FactionGeneratorUtility.ApplyAllMapPlanItemDistributions();
 
 #if UNITY_EDITOR
         // editor-only convenience: jp_debug_store is normally only brought in by world_kivotos_debug
@@ -2820,11 +3053,109 @@ public class scr_System_CampaignManager : MonoBehaviour
         Map.SerializationRebuilt(true);
         Map.UpdateRoomForceGreeting();
         ColdLoad = false;
+        QuestOverrideService.RebuildAll();
 
         Player.PortraitManager.ClearHandlerCache();
 
         UpdateScene();
         scr_System_Time.current.UpdateTime(0, 0, 0, 0, true);
+    }
+
+    private void ApplyCampaignSocialIdentity(CampaignSettings_Initializer ini, Dictionary<string, Character_Trainable> instantiatedSlotChars)
+    {
+        if (ini == null || ini.initArguments == null || ini.initArguments.Count < 2) return;
+
+        string targetSlotKey = ini.initArguments[0];
+        string identityMode = ini.initArguments[1];
+        string memberTypeFilter = ini.initArguments.Count > 2 ? ini.initArguments[2] : "";
+        string expInitMale = ini.initArguments.Count > 3 ? ini.initArguments[3] : "";
+        string expInitFemale = ini.initArguments.Count > 4 ? ini.initArguments[4] : "";
+
+        Character_Trainable target = null;
+        if (targetSlotKey == "player") target = Player;
+        else if (instantiatedSlotChars != null) instantiatedSlotChars.TryGetValue(targetSlotKey, out target);
+        if (target == null) return;
+
+        bool validForExpInit = false;
+
+        if (identityMode == "none" || string.IsNullOrEmpty(identityMode))
+        {
+            validForExpInit = true;
+        }
+        else if (identityMode == "work_fullTime" || identityMode == "work_partTime" || identityMode == "student_fullTime")
+        {
+            string requiredTag = identityMode == "student_fullTime"
+                ? "memberType_student_fullTime"
+                : (identityMode == "work_partTime" ? "memberType_work_partTime" : "memberType_work_fullTime");
+            string worldID = target.FactionManager.Faction_Home != null
+                ? Manageable.ResolveWorldID(target.FactionManager.Faction_Home)
+                : "";
+            if (string.IsNullOrEmpty(worldID) && currentWorldPlanIDs != null && currentWorldPlanIDs.Count > 0)
+            {
+                worldID = currentWorldPlanIDs[0];
+            }
+
+            var scope = new FactionScope
+            {
+                respectMaxHolders = true
+            };
+
+            bool HasTagInHierarchy(MemberType mt, string tag)
+            {
+                for (var t = mt; t != null; t = t.Parent)
+                    if (t.Tags != null && t.Tags.Contains(tag)) return true;
+                return false;
+            }
+
+            var candidates = new List<(Manageable faction, MemberType type)>();
+            foreach (var faction in ActivityFactions)
+            {
+                if (!scope.MatchesFaction(faction, worldID)) continue;
+                if (faction.isManagedChara(target.RefID)) continue;
+
+                var posts = faction.OfferedPosts(PostKind.Work);
+                for (int i = 0; i < posts.Count; i++)
+                {
+                    var type = posts[i];
+                    if (!scope.MatchesPost(faction, type, PostKind.Work)) continue;
+                    if (!HasTagInHierarchy(type, requiredTag)) continue;
+                    if (!string.IsNullOrEmpty(memberTypeFilter))
+                    {
+                        bool matchFilter = type.IsOrDescendsFrom(memberTypeFilter)
+                            || HasTagInHierarchy(type, memberTypeFilter);
+                        if (!matchFilter) continue;
+                    }
+                    if (type.assignRequirements != null && !type.assignRequirements.Check(target, faction, type, out _)) continue;
+                    candidates.Add((faction, type));
+                }
+            }
+
+            if (candidates.Count > 0)
+            {
+                var picked = candidates[UnityEngine.Random.Range(0, candidates.Count)];
+                validForExpInit = FactionScope.JoinPost(picked.faction, picked.type, PostKind.Work, target, false, null);
+            }
+            else
+            {
+                Debug.Log($"campaign_init_socialIdentity: no valid {identityMode} post (filter=[{memberTypeFilter}]) for {target.FullName}");
+            }
+        }
+
+        if (!validForExpInit) return;
+
+        bool isFemale = target.Template != null && target.Template.isFemale;
+        string expID = (isFemale && !string.IsNullOrEmpty(expInitFemale)) ? expInitFemale : expInitMale;
+        if (string.IsNullOrEmpty(expID)) return;
+
+        var rolled = ExpInitPipeline.RollAdditional(target, new List<string> { expID });
+        if (rolled.Count > 0)
+        {
+            ExpInitPipeline.CreatePlugStates(target, rolled);
+            ExpInitPipeline.Execute(target, rolled);
+            target.Skills.UpdateAllSkills(null);
+            target.RestoreAll();
+            ExpPlugRegistry.RegisterCharacter(target);
+        }
     }
 
     protected IEnumerator CachePortraitCoroutine()
@@ -2867,8 +3198,19 @@ public class scr_System_CampaignManager : MonoBehaviour
         Character_Trainable main,
         Character_Trainable sub)
     {
+        var sel = new CampaignStartSelection { campaign = camp, rootOption = camp_ex };
+        if (camp_ex != null) sel.selectedOptions.Add(camp_ex);
+        if (sub != null) sel.selectedCharacters["companion"] = sub;
+        StartNewGame(sel, main, sub);
+    }
+
+    public void StartNewGame(
+        CampaignStartSelection selection,
+        Character_Trainable main,
+        Character_Trainable sub)
+    {
         scr_System_SceneManager.current.LoadScene(GlobalValues.GameScene);
-        StartCoroutine(InitializeNewGame(camp, camp_ex, main, sub));
+        StartCoroutine(InitializeNewGame(selection, main, sub));
         scr_System_SceneManager.current.UnloadScene(GlobalValues.IntroScene);
 
     }
@@ -2883,14 +3225,13 @@ public class scr_System_CampaignManager : MonoBehaviour
     }
 
     private IEnumerator InitializeNewGame(
-        CampaignSettings camp,
-        CampaignSettings_ExtraOptions camp_ex,
+        CampaignStartSelection selection,
         Character_Trainable main,
         Character_Trainable sub)
     {
         Observer_LoadStart?.Invoke();
         yield return null;
-        StartCampaign(camp, camp_ex, main, sub);
+        StartCampaign(selection, main, sub);
         yield return null;
         yield return CachePortraitCoroutine();
         // StartNewGame only kicks off the Game scene load; nothing above waited for it. On a slow load the
@@ -3158,6 +3499,8 @@ public class scr_System_CampaignManager : MonoBehaviour
         this.Index_referenceID.Remove(c.RefID);
         RecreationUtility.ForgetActivityCharacter(c.FactionManager);
         PermissionGrants.RemoveCharacter(c.RefID);
+        var affectedQuests = QuestStates.RemoveCharacter(c.RefID);
+        QuestOverrideService.NotifyCharacterUnregistered(c, affectedQuests);
         ExpPlugRegistry.UnregisterCharacter(c.RefID);
         // first, notify everyone that this should be purged
         foreach (var chara in this.Index_referenceID.Values)
@@ -3526,6 +3869,10 @@ public class scr_System_CampaignManager : MonoBehaviour
     private PermissionGrantDatabase permissionGrants = new PermissionGrantDatabase();
     /// <summary>Explicit pair grants saved with this campaign, not shared relationship definitions.</summary>
     public PermissionGrantDatabase PermissionGrants { get { return permissionGrants; } }
+
+    private QuestStateDatabase questStates = new QuestStateDatabase();
+    /// <summary>Persisted quest refKey -> RefID target bindings (overrides themselves are runtime-only, rebuilt post-load).</summary>
+    public QuestStateDatabase QuestStates { get { return questStates; } }
 
     public List<WorldPlan> GetLoadedWorldPlans()
     {
@@ -4027,6 +4374,9 @@ public static class WorldManager
                 }                
             }
 
+
+            if (map.itemDistributions != null && map.itemDistributions.Count > 0)
+                FactionGeneratorUtility.ApplyMapPlanItemDistributions(org, map);
 
             if (map.workHours != null && map.workHours.Count > 0) foreach (var i in map.workHours) org.InitWorkHours(i);
 

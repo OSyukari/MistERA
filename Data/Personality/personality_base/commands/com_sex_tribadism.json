@@ -17,7 +17,9 @@
                             },
                             "_comment": "受方 com_sex_tribadism 高潮",
                             "responses": [
-                                "pb_com_sex_tribadism_Climax_1"
+                                "pb_com_sex_tribadism_Climax_1",
+                                "pb_com_sex_tribadism_Climax_5",
+                                "pb_com_sex_tribadism_Climax_6"
                             ]
                         },
                         {
@@ -28,7 +30,9 @@
                             },
                             "_comment": "施方兜底（受方无法行动时也成立）",
                             "responses": [
-                                "pb_com_sex_tribadism_Climax_2"
+                                "pb_com_sex_tribadism_Climax_2",
+                                "pb_com_sex_tribadism_Climax_3",
+                                "pb_com_sex_tribadism_Climax_4"
                             ]
                         }
                     ],
@@ -58,7 +62,9 @@
                                     },
                                     "_comment": "开始 时停中",
                                     "responses": [
-                                        "pb_com_sex_tribadism_Begin_1"
+                                        "pb_com_sex_tribadism_Begin_1",
+                                        "pb_com_sex_tribadism_Begin_17",
+                                        "pb_com_sex_tribadism_Begin_18"
                                     ]
                                 }
                             ]
@@ -78,7 +84,9 @@
                                     },
                                     "_comment": "开始 睡眠中",
                                     "responses": [
-                                        "pb_com_sex_tribadism_Begin_2"
+                                        "pb_com_sex_tribadism_Begin_2",
+                                        "pb_com_sex_tribadism_Begin_7",
+                                        "pb_com_sex_tribadism_Begin_8"
                                     ]
                                 }
                             ]
@@ -101,7 +109,9 @@
                                     },
                                     "_comment": "开始 昏迷（非睡眠）",
                                     "responses": [
-                                        "pb_com_sex_tribadism_Begin_3"
+                                        "pb_com_sex_tribadism_Begin_3",
+                                        "pb_com_sex_tribadism_Begin_9",
+                                        "pb_com_sex_tribadism_Begin_10"
                                     ]
                                 }
                             ]
@@ -122,13 +132,17 @@
                                     },
                                     "_comment": "开始 被束缚",
                                     "responses": [
-                                        "pb_com_sex_tribadism_Begin_5"
+                                        "pb_com_sex_tribadism_Begin_5",
+                                        "pb_com_sex_tribadism_Begin_11",
+                                        "pb_com_sex_tribadism_Begin_12"
                                     ]
                                 }
                             ],
                             "_comment": "受方 开始 com_sex_tribadism",
                             "responses": [
-                                "pb_com_sex_tribadism_Begin_4"
+                                "pb_com_sex_tribadism_Begin_4",
+                                "pb_com_sex_tribadism_Begin_13",
+                                "pb_com_sex_tribadism_Begin_14"
                             ]
                         },
                         {
@@ -138,7 +152,9 @@
                             },
                             "_comment": "施方 开始 com_sex_tribadism",
                             "responses": [
-                                "pb_com_sex_tribadism_Begin_6"
+                                "pb_com_sex_tribadism_Begin_6",
+                                "pb_com_sex_tribadism_Begin_15",
+                                "pb_com_sex_tribadism_Begin_16"
                             ]
                         }
                     ],
@@ -168,7 +184,9 @@
                                     },
                                     "_comment": "时停中 受方",
                                     "responses": [
-                                        "pb_com_sex_tribadism_1"
+                                        "pb_com_sex_tribadism_1",
+                                        "pb_com_sex_tribadism_18",
+                                        "pb_com_sex_tribadism_19"
                                     ]
                                 }
                             ]
@@ -188,7 +206,9 @@
                                     },
                                     "_comment": "睡眠中 受方",
                                     "responses": [
-                                        "pb_com_sex_tribadism_2"
+                                        "pb_com_sex_tribadism_2",
+                                        "pb_com_sex_tribadism_30",
+                                        "pb_com_sex_tribadism_31"
                                     ]
                                 }
                             ]
@@ -211,7 +231,9 @@
                                     },
                                     "_comment": "昏迷（非睡眠） 受方",
                                     "responses": [
-                                        "pb_com_sex_tribadism_3"
+                                        "pb_com_sex_tribadism_3",
+                                        "pb_com_sex_tribadism_32",
+                                        "pb_com_sex_tribadism_33"
                                     ]
                                 }
                             ]
@@ -232,7 +254,9 @@
                                     },
                                     "_comment": "刚睡醒 受方",
                                     "responses": [
-                                        "pb_com_sex_tribadism_5"
+                                        "pb_com_sex_tribadism_5",
+                                        "pb_com_sex_tribadism_16",
+                                        "pb_com_sex_tribadism_17"
                                     ]
                                 },
                                 {
@@ -248,13 +272,17 @@
                                             },
                                             "_comment": "受方（被束缚） 判定成功",
                                             "responses": [
-                                                "pb_com_sex_tribadism_7"
+                                                "pb_com_sex_tribadism_7",
+                                                "pb_com_sex_tribadism_12",
+                                                "pb_com_sex_tribadism_13"
                                             ]
                                         }
                                     ],
                                     "_comment": "受方 结果正面",
                                     "responses": [
-                                        "pb_com_sex_tribadism_6"
+                                        "pb_com_sex_tribadism_6",
+                                        "pb_com_sex_tribadism_22",
+                                        "pb_com_sex_tribadism_23"
                                     ]
                                 },
                                 {
@@ -270,19 +298,25 @@
                                             },
                                             "_comment": "受方（被束缚） 判定失败",
                                             "responses": [
-                                                "pb_com_sex_tribadism_9"
+                                                "pb_com_sex_tribadism_9",
+                                                "pb_com_sex_tribadism_14",
+                                                "pb_com_sex_tribadism_15"
                                             ]
                                         }
                                     ],
                                     "_comment": "受方 结果负面",
                                     "responses": [
-                                        "pb_com_sex_tribadism_8"
+                                        "pb_com_sex_tribadism_8",
+                                        "pb_com_sex_tribadism_24",
+                                        "pb_com_sex_tribadism_25"
                                     ]
                                 }
                             ],
                             "_comment": "受方 com_sex_tribadism 结果",
                             "responses": [
-                                "pb_com_sex_tribadism_4"
+                                "pb_com_sex_tribadism_4",
+                                "pb_com_sex_tribadism_28",
+                                "pb_com_sex_tribadism_29"
                             ]
                         },
                         {
@@ -292,7 +326,9 @@
                             },
                             "_comment": "施方 com_sex_tribadism 结果",
                             "responses": [
-                                "pb_com_sex_tribadism_10"
+                                "pb_com_sex_tribadism_10",
+                                "pb_com_sex_tribadism_26",
+                                "pb_com_sex_tribadism_27"
                             ],
                             "variants": [
                                 {
@@ -301,7 +337,9 @@
                                     },
                                     "_comment": "施方 com_sex_tribadism 结果正面",
                                     "responses": [
-                                        "pb_com_sex_tribadism_11"
+                                        "pb_com_sex_tribadism_11",
+                                        "pb_com_sex_tribadism_20",
+                                        "pb_com_sex_tribadism_21"
                                     ]
                                 }
                             ]
@@ -327,13 +365,17 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_sex_tribadism_Ongoing_2"
+                                        "pb_com_sex_tribadism_Ongoing_2",
+                                        "pb_com_sex_tribadism_Ongoing_6",
+                                        "pb_com_sex_tribadism_Ongoing_7"
                                     ]
                                 }
                             ],
                             "_comment": "受方 com_sex_tribadism 进行中",
                             "responses": [
-                                "pb_com_sex_tribadism_Ongoing_1"
+                                "pb_com_sex_tribadism_Ongoing_1",
+                                "pb_com_sex_tribadism_Ongoing_8",
+                                "pb_com_sex_tribadism_Ongoing_9"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -346,7 +388,9 @@
                             },
                             "_comment": "施方 com_sex_tribadism 进行中",
                             "responses": [
-                                "pb_com_sex_tribadism_Ongoing_3"
+                                "pb_com_sex_tribadism_Ongoing_3",
+                                "pb_com_sex_tribadism_Ongoing_4",
+                                "pb_com_sex_tribadism_Ongoing_5"
                             ]
                         }
                     ],
@@ -368,7 +412,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_tribadism_Refuse_1"
+                                "pb_com_sex_tribadism_Refuse_1",
+                                "pb_com_sex_tribadism_Refuse_9",
+                                "pb_com_sex_tribadism_Refuse_10"
                             ]
                         },
                         {
@@ -391,12 +437,16 @@
                                     },
                                     "_comment": "刚睡醒拒绝",
                                     "responses": [
-                                        "pb_com_sex_tribadism_Refuse_3"
+                                        "pb_com_sex_tribadism_Refuse_3",
+                                        "pb_com_sex_tribadism_Refuse_11",
+                                        "pb_com_sex_tribadism_Refuse_12"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_tribadism_Refuse_2"
+                                "pb_com_sex_tribadism_Refuse_2",
+                                "pb_com_sex_tribadism_Refuse_7",
+                                "pb_com_sex_tribadism_Refuse_8"
                             ]
                         },
                         {
@@ -407,7 +457,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_tribadism_Refuse_4"
+                                "pb_com_sex_tribadism_Refuse_4",
+                                "pb_com_sex_tribadism_Refuse_5",
+                                "pb_com_sex_tribadism_Refuse_6"
                             ]
                         }
                     ],
@@ -419,32 +471,84 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_tribadism_Climax_1": "(unimplemented)",
-                "pb_com_sex_tribadism_Climax_2": "(unimplemented)",
-                "pb_com_sex_tribadism_Begin_1": "(unimplemented)",
-                "pb_com_sex_tribadism_Begin_2": "(unimplemented)",
-                "pb_com_sex_tribadism_Begin_3": "(unimplemented)",
-                "pb_com_sex_tribadism_Begin_4": "(unimplemented)",
-                "pb_com_sex_tribadism_Begin_5": "(unimplemented)",
-                "pb_com_sex_tribadism_Begin_6": "(unimplemented)",
-                "pb_com_sex_tribadism_1": "(unimplemented)",
-                "pb_com_sex_tribadism_2": "(unimplemented)",
-                "pb_com_sex_tribadism_3": "(unimplemented)",
-                "pb_com_sex_tribadism_4": "(unimplemented)",
-                "pb_com_sex_tribadism_5": "(unimplemented)",
-                "pb_com_sex_tribadism_6": "(unimplemented)",
-                "pb_com_sex_tribadism_7": "(unimplemented)",
-                "pb_com_sex_tribadism_8": "(unimplemented)",
-                "pb_com_sex_tribadism_9": "(unimplemented)",
-                "pb_com_sex_tribadism_10": "(unimplemented)",
-                "pb_com_sex_tribadism_11": "(unimplemented)",
-                "pb_com_sex_tribadism_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_tribadism_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_tribadism_Ongoing_3": "(unimplemented)",
-                "pb_com_sex_tribadism_Refuse_1": "(unimplemented)",
-                "pb_com_sex_tribadism_Refuse_2": "(unimplemented)",
-                "pb_com_sex_tribadism_Refuse_3": "(unimplemented)",
-                "pb_com_sex_tribadism_Refuse_4": "(unimplemented)"
+                "pb_com_sex_tribadism_Climax_1": "“唔——不行了，要去了！”阴蒂在剧烈摩擦下骤然绷紧，$self$紧紧抱住$target$迎来了高潮。",
+                "pb_com_sex_tribadism_Climax_2": "“唔——！到了……！”$self$猛地将胯部用力压在$target$腿间，在小穴抽紧的瞬间攀上高潮。",
+                "pb_com_sex_tribadism_Begin_1": "停在时间里的$self$一动不动，腿间的阴唇被直接压住磨开也没有半点反应。",
+                "pb_com_sex_tribadism_Begin_2": "熟睡中的$self$眉头轻动了一下，发出一声含糊的鼻音，却没醒过来。",
+                "pb_com_sex_tribadism_Begin_3": "昏迷中的$self$浑身软绵绵地摊开，腿根被磨开也只引起一阵微弱的颤动。",
+                "pb_com_sex_tribadism_Begin_4": "“唔……好热……”$self$喘了口气，顺着贴上来的力道微微分开双腿迎合。",
+                "pb_com_sex_tribadism_Begin_5": "“唔……”双手被绑住的$self$避不开胯间的贴合，只能紧绷着腰背喘气。",
+                "pb_com_sex_tribadism_Begin_6": "“别乱动，让我找准位置。”$self$扶住$target$的腰侧，压低胯部贴上去轻轻蹭了蹭。",
+                "pb_com_sex_tribadism_1": "停在时间里的$self$眼神空洞，小穴和阴蒂被反复磨得发红淌水也没半点反应。",
+                "pb_com_sex_tribadism_2": "沉睡中的$self$呼吸渐渐发烫，嘴里漏出几声断断续续的轻哼，却依旧没醒。",
+                "pb_com_sex_tribadism_3": "昏迷不醒的$self$只随着磨蹭的节奏发出细微的气音，腿根湿漉漉地泛着水光。",
+                "pb_com_sex_tribadism_4": "“唔嗯……”$self$扶着$target$的腰侧慢慢喘气，感受着腿间一点点积聚起来的湿热。",
+                "pb_com_sex_tribadism_5": "“唔……醒来就在做这种事啊……”$self$刚睁开眼还有些迷糊，腿间已经湿热一片。",
+                "pb_com_sex_tribadism_6": "“哈啊……好舒服……”$self$搂住$target$的背，主动加快了挺腰磨蹭的幅度，两处阴唇交叠着发出水声。",
+                "pb_com_sex_tribadism_7": "“嗯……好、好麻……”双手被缚的$self$不再抗拒，反而主动抬起胯部迎合着阴蒂相撞的快感。",
+                "pb_com_sex_tribadism_8": "“疼……你压得太实了！”$self$按住$target$的胯部往外推了推，皱眉喘了口气。",
+                "pb_com_sex_tribadism_9": "“唔、磨得太生硬了……”被绑住调整不了角度，$self$只觉得敏感处被蹭得生疼，难受地偏过头。",
+                "pb_com_sex_tribadism_10": "“唔……再把腿张开一点。”$self$稳住$target$的髋骨，调整着角度继续研磨。",
+                "pb_com_sex_tribadism_11": "“哈啊……湿成这样，磨起来真顺滑。”$self$抓紧$target$的臀肉，更加用力地将阴蒂抵上去。",
+                "pb_com_sex_tribadism_Ongoing_1": "$self$被磨得浑身发热，余光瞥见一旁的$target$，难为情得立刻闭上了眼睛。",
+                "pb_com_sex_tribadism_Ongoing_2": "发现$target$就站在旁边盯着看，$self$脸颊一下子烧红，嘴里漏出半声压不住的轻哼。",
+                "pb_com_sex_tribadism_Ongoing_3": "$self$一边保持着胯部的研磨节奏，一边偏头朝旁边的$target$笑了一声：“光看着有意思吗？”",
+                "pb_com_sex_tribadism_Refuse_1": "“这种事你让我们自己来算了，今天没心情。”$self$看着$target$直接摇头拒绝。",
+                "pb_com_sex_tribadism_Refuse_2": "“别，现在不想做这个。”$self$按住$target$的肩膀推开半步，直接摇了摇头。",
+                "pb_com_sex_tribadism_Refuse_3": "“唔……才刚醒就压上来，先让我缓一缓吧。”$self$揉着眼睛把$target$往外推了推。",
+                "pb_com_sex_tribadism_Refuse_4": "“行吧，你不愿意就算了。”$self$松开手退后半步，有些扫兴地耸了耸肩。",
+                "pb_com_sex_tribadism_12": "湿滑的爱液越磨越多，$self$红着脸急促喘息，腿根诚实地夹紧了$target$。",
+                "pb_com_sex_tribadism_13": "动弹不得的处境反倒让感官变得更敏锐，$self$咬着唇轻哼：“那里……再重一点……”",
+                "pb_com_sex_tribadism_14": "绳索勒得手腕发酸，$self$憋着气往后缩了缩腰，根本没法从这种摩擦里感到快感。",
+                "pb_com_sex_tribadism_15": "$self$皱紧眉喘气，腿间干涩发痛：“先停一下……角度不对。”",
+                "pb_com_sex_tribadism_16": "睡意还没散去，$self$喘着气扶住$target$的腰，嗓音哑哑的：“什么时候压上来的？”",
+                "pb_com_sex_tribadism_17": "$self$眨了眨发沉的眼皮，干脆顺着动作抬起一条腿配合着蹭上去。",
+                "pb_com_sex_tribadism_Climax_3": "一阵强烈的快感炸开，$self$仰头喘出长气，阴蒂抵着$target$剧烈地颤抖。",
+                "pb_com_sex_tribadism_Climax_4": "“哈啊……真爽。”$self$伏在$target$身上缓了好几秒，腿间还湿热地贴着没分开。",
+                "pb_com_sex_tribadism_Begin_7": "腿间突然贴上的湿热让$self$在睡梦里微微绷起腰，呼吸变得比刚才急了一点。",
+                "pb_com_sex_tribadism_Begin_8": "$self$闭着眼无意识地蹭了蹭床单，任由$target$贴上来研磨。",
+                "pb_com_sex_tribadism_Ongoing_4": "察觉到$target$的目光落在腿间，$self$反倒故意抬了抬腰，让相贴的地方蹭得更响。",
+                "pb_com_sex_tribadism_Ongoing_5": "“别光站着当观众啊。”$self$喘着气冲$target$扬了扬下巴，手下依旧稳稳按着对方的腰。",
+                "pb_com_sex_tribadism_18": "没有任何呼吸和挣扎，$self$静静地躺在原地，任由湿滑的黏液在静止中积聚。",
+                "pb_com_sex_tribadism_19": "空气安静得像凝固了一样，$self$的身体对胯间持续的挤压和摩擦毫无知觉。",
+                "pb_com_sex_tribadism_Refuse_5": "被挡回来后$self$也没硬凑上去，只是呼了口气：“那换点别的？”",
+                "pb_com_sex_tribadism_Refuse_6": "“好吧，不勉强你。”$self$收回腿站起身，把刚升起的那点念头压了下去。",
+                "pb_com_sex_tribadism_Refuse_7": "$self$并拢双腿往后退了点：“抱歉，这种贴在一起磨的还是算了吧。”",
+                "pb_com_sex_tribadism_Refuse_8": "“我今天没这个兴致。”$self$语气干脆地挡开了$target$凑近的动作。",
+                "pb_com_sex_tribadism_Begin_9": "毫无意识的$self$双目紧闭，呼吸浅浅的，对胯间贴合的热度没有任何回应。",
+                "pb_com_sex_tribadism_Begin_10": "$self$软软地仰躺着，连手指都没动一下，只随着磨蹭的力道被动晃动。",
+                "pb_com_sex_tribadism_Begin_11": "动弹不得的$self$被磨得小腹一阵发麻，皱着眉偏开脸：“别这样压上来……”",
+                "pb_com_sex_tribadism_Begin_12": "绳索勒紧了手腕，$self$合不拢双腿，被迫感受着阴蒂与$target$相贴的滚烫触感。",
+                "pb_com_sex_tribadism_Refuse_9": "$self$站在原地没动，皱眉摆了摆手：“别随便拿这种命令指使我。”",
+                "pb_com_sex_tribadism_Refuse_10": "“抱歉，这个我不干。”$self$语气冷淡地回绝了$target$的指示。",
+                "pb_com_sex_tribadism_Begin_13": "敏感处相贴的滑腻触感让$self$耳根发烫，手指抓紧了身下的床单：“慢、慢点磨……”",
+                "pb_com_sex_tribadism_Begin_14": "$self$低头看了眼交叠在一起的腿根，呼吸一乱，忍不住轻轻哼了一声。",
+                "pb_com_sex_tribadism_Begin_15": "感受到$target$腿间的温热湿润，$self$呼吸一沉，忍不住低声哼了一句。",
+                "pb_com_sex_tribadism_Begin_16": "$self$分开了$target$的膝盖，嘴角带笑地低头看去：“准备好了吗，要开始磨了。”",
+                "pb_com_sex_tribadism_20": "黏腻的水声一声声响在腿间，$self$喘息越来越重，腰胯干脆利落地摆动起来。",
+                "pb_com_sex_tribadism_21": "敏感处传来的酥麻感直冲小腹，$self$眯起眼低笑：“你也觉得很舒服吧？”",
+                "pb_com_sex_tribadism_22": "阴蒂每次相撞都带起一阵酥麻，$self$眯起眼喘息，脸颊热得发烫：“对，就是那个位置……”",
+                "pb_com_sex_tribadism_23": "$self$顺势把一条腿搭上$target$的腰侧，配合着节奏来回研磨。",
+                "pb_com_sex_tribadism_Begin_17": "眼神空洞地望向虚空，$self$连呼吸都没有起伏，任由敏感处被紧贴着蹭动。",
+                "pb_com_sex_tribadism_Begin_18": "被定格的$self$双腿松散地敞着，对跨间的摩擦毫无知觉。",
+                "pb_com_sex_tribadism_Ongoing_6": "“唔……别、别这样一直看……”$self$羞得偏开视线，腿间却还在湿滑的摩擦里忍不住发颤。",
+                "pb_com_sex_tribadism_Ongoing_7": "被$target$目不转睛地围观着磨镜，$self$抓紧身下的床单，连呼吸都变得更慌乱了。",
+                "pb_com_sex_tribadism_Ongoing_8": "腿间不断响起黏腻的水声，让$self$根本没脸去接$target$的视线，只能咬着唇闷喘。",
+                "pb_com_sex_tribadism_Ongoing_9": "察觉到旁边有人看着，$self$窘迫地把脸扭向另一边，任由身下继续被摩擦。",
+                "pb_com_sex_tribadism_24": "摩擦的节奏完全没对上，$self$只觉得阴蒂被蹭得火辣辣地发痛，干脆停下动作挪开些。",
+                "pb_com_sex_tribadism_25": "$self$偏过脸有点扫兴地说：“这样干磨不舒服，换个姿势吧。”",
+                "pb_com_sex_tribadism_26": "腿间热乎乎地贴在一起，$self$喉间滚出一声低喘，慢慢加快了胯部的起伏。",
+                "pb_com_sex_tribadism_27": "$self$垂眼看着交叠的两处，呼吸微重地低声道：“别躲，贴紧点。”",
+                "pb_com_sex_tribadism_28": "阴唇相互贴合研磨着，$self$红着耳根低哼了一声，手指不自觉地收紧。",
+                "pb_com_sex_tribadism_29": "$self$配合着$target$的动作轻轻晃动胯部，呼吸在交叠间渐渐变沉。",
+                "pb_com_sex_tribadism_30": "腿间不断传来的摩擦刺激让$self$在睡梦里微微仰起下巴，腰臀无意识地跟着晃了晃。",
+                "pb_com_sex_tribadism_31": "熟睡的$self$脸上泛起一层红晕，阴唇被磨得渗出爱液，人还沉在梦里。",
+                "pb_com_sex_tribadism_32": "$self$彻底失去意识，小腹在持续刺激下本能地微微抽动，却依然醒不过来。",
+                "pb_com_sex_tribadism_33": "双目紧闭的$self$瘫软在原地，任由那股湿热的摩擦在自己腿间来回研磨。",
+                "pb_com_sex_tribadism_Climax_5": "一股热流猛地涌出小穴，$self$仰头急喘，腿根剧烈发抖着夹紧了$target$的腰。",
+                "pb_com_sex_tribadism_Climax_6": "“哈啊……”在高潮的余韵里，$self$浑身发软地靠在$target$身上，喘了半天才缓过气。",
+                "pb_com_sex_tribadism_Refuse_11": "睡意还沉着，$self$翻了个身躲开：“我现在浑身没劲，等会儿再说行不行？”",
+                "pb_com_sex_tribadism_Refuse_12": "“别闹，我刚醒过来。”$self$打了个哈欠拉起被角挡在身前，明确摆手拒绝。"
             },
             "en-us": {}
         }

@@ -23,7 +23,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_1"
+                                        "pb_com_sex_oral_kiss_tongue_1",
+                                        "pb_com_sex_oral_kiss_tongue_29",
+                                        "pb_com_sex_oral_kiss_tongue_30"
                                     ]
                                 }
                             ]
@@ -42,7 +44,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_2"
+                                        "pb_com_sex_oral_kiss_tongue_2",
+                                        "pb_com_sex_oral_kiss_tongue_19",
+                                        "pb_com_sex_oral_kiss_tongue_20"
                                     ]
                                 }
                             ]
@@ -64,7 +68,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_3"
+                                        "pb_com_sex_oral_kiss_tongue_3",
+                                        "pb_com_sex_oral_kiss_tongue_27",
+                                        "pb_com_sex_oral_kiss_tongue_28"
                                     ]
                                 }
                             ]
@@ -77,7 +83,9 @@
                                         "requireEPSuccessLTE": "Failure"
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_5"
+                                        "pb_com_sex_oral_kiss_tongue_5",
+                                        "pb_com_sex_oral_kiss_tongue_15",
+                                        "pb_com_sex_oral_kiss_tongue_16"
                                     ],
                                     "variants": [
                                         {
@@ -87,7 +95,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_tongue_6"
+                                                "pb_com_sex_oral_kiss_tongue_6",
+                                                "pb_com_sex_oral_kiss_tongue_23",
+                                                "pb_com_sex_oral_kiss_tongue_24"
                                             ]
                                         }
                                     ]
@@ -97,7 +107,9 @@
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_7"
+                                        "pb_com_sex_oral_kiss_tongue_7",
+                                        "pb_com_sex_oral_kiss_tongue_17",
+                                        "pb_com_sex_oral_kiss_tongue_18"
                                     ],
                                     "variants": [
                                         {
@@ -107,7 +119,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_tongue_8"
+                                                "pb_com_sex_oral_kiss_tongue_8",
+                                                "pb_com_sex_oral_kiss_tongue_11",
+                                                "pb_com_sex_oral_kiss_tongue_12"
                                             ]
                                         }
                                     ]
@@ -119,12 +133,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_9"
+                                        "pb_com_sex_oral_kiss_tongue_9",
+                                        "pb_com_sex_oral_kiss_tongue_21",
+                                        "pb_com_sex_oral_kiss_tongue_22"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_kiss_tongue_4"
+                                "pb_com_sex_oral_kiss_tongue_4",
+                                "pb_com_sex_oral_kiss_tongue_25",
+                                "pb_com_sex_oral_kiss_tongue_26"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -137,7 +155,9 @@
                                 "requireTargetAction": false
                             },
                             "responses": [
-                                "pb_com_sex_oral_kiss_tongue_10"
+                                "pb_com_sex_oral_kiss_tongue_10",
+                                "pb_com_sex_oral_kiss_tongue_13",
+                                "pb_com_sex_oral_kiss_tongue_14"
                             ]
                         }
                     ],
@@ -166,7 +186,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_Begin_1"
+                                        "pb_com_sex_oral_kiss_tongue_Begin_1",
+                                        "pb_com_sex_oral_kiss_tongue_Begin_13",
+                                        "pb_com_sex_oral_kiss_tongue_Begin_14"
                                     ]
                                 }
                             ]
@@ -185,7 +207,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_Begin_2"
+                                        "pb_com_sex_oral_kiss_tongue_Begin_2",
+                                        "pb_com_sex_oral_kiss_tongue_Begin_9",
+                                        "pb_com_sex_oral_kiss_tongue_Begin_10"
                                     ]
                                 }
                             ]
@@ -207,7 +231,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_Begin_3"
+                                        "pb_com_sex_oral_kiss_tongue_Begin_3",
+                                        "pb_com_sex_oral_kiss_tongue_Begin_15",
+                                        "pb_com_sex_oral_kiss_tongue_Begin_16"
                                     ]
                                 }
                             ]
@@ -222,12 +248,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_Begin_5"
+                                        "pb_com_sex_oral_kiss_tongue_Begin_5",
+                                        "pb_com_sex_oral_kiss_tongue_Begin_7",
+                                        "pb_com_sex_oral_kiss_tongue_Begin_8"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_kiss_tongue_Begin_4"
+                                "pb_com_sex_oral_kiss_tongue_Begin_4",
+                                "pb_com_sex_oral_kiss_tongue_Begin_17",
+                                "pb_com_sex_oral_kiss_tongue_Begin_18"
                             ]
                         },
                         {
@@ -236,7 +266,9 @@
                                 "requireTargetAction": false
                             },
                             "responses": [
-                                "pb_com_sex_oral_kiss_tongue_Begin_6"
+                                "pb_com_sex_oral_kiss_tongue_Begin_6",
+                                "pb_com_sex_oral_kiss_tongue_Begin_11",
+                                "pb_com_sex_oral_kiss_tongue_Begin_12"
                             ]
                         }
                     ],
@@ -259,12 +291,16 @@
                                         "targetBaseID": "PLAYER"
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_Ongoing_2"
+                                        "pb_com_sex_oral_kiss_tongue_Ongoing_2",
+                                        "pb_com_sex_oral_kiss_tongue_Ongoing_8",
+                                        "pb_com_sex_oral_kiss_tongue_Ongoing_9"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_kiss_tongue_Ongoing_1"
+                                "pb_com_sex_oral_kiss_tongue_Ongoing_1",
+                                "pb_com_sex_oral_kiss_tongue_Ongoing_4",
+                                "pb_com_sex_oral_kiss_tongue_Ongoing_5"
                             ]
                         },
                         {
@@ -273,7 +309,9 @@
                                 "requireTargetAction": false
                             },
                             "responses": [
-                                "pb_com_sex_oral_kiss_tongue_Ongoing_3"
+                                "pb_com_sex_oral_kiss_tongue_Ongoing_3",
+                                "pb_com_sex_oral_kiss_tongue_Ongoing_6",
+                                "pb_com_sex_oral_kiss_tongue_Ongoing_7"
                             ]
                         }
                     ],
@@ -291,7 +329,9 @@
                         {
                             "requireSelfReceiver": true,
                             "responses": [
-                                "pb_com_sex_oral_kiss_tongue_Climax_1"
+                                "pb_com_sex_oral_kiss_tongue_Climax_1",
+                                "pb_com_sex_oral_kiss_tongue_Climax_5",
+                                "pb_com_sex_oral_kiss_tongue_Climax_6"
                             ]
                         },
                         {
@@ -300,7 +340,9 @@
                                 "requireTargetAction": false
                             },
                             "responses": [
-                                "pb_com_sex_oral_kiss_tongue_Climax_2"
+                                "pb_com_sex_oral_kiss_tongue_Climax_2",
+                                "pb_com_sex_oral_kiss_tongue_Climax_3",
+                                "pb_com_sex_oral_kiss_tongue_Climax_4"
                             ]
                         }
                     ],
@@ -321,7 +363,9 @@
                                 "requireEPSuccess": false
                             },
                             "responses": [
-                                "pb_com_sex_oral_kiss_tongue_Refuse_1"
+                                "pb_com_sex_oral_kiss_tongue_Refuse_1",
+                                "pb_com_sex_oral_kiss_tongue_Refuse_4",
+                                "pb_com_sex_oral_kiss_tongue_Refuse_5"
                             ],
                             "variants": [
                                 {
@@ -332,7 +376,9 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_tongue_Refuse_2"
+                                        "pb_com_sex_oral_kiss_tongue_Refuse_2",
+                                        "pb_com_sex_oral_kiss_tongue_Refuse_6",
+                                        "pb_com_sex_oral_kiss_tongue_Refuse_7"
                                     ]
                                 }
                             ]
@@ -343,7 +389,9 @@
                                 "requireEPSuccess": false
                             },
                             "responses": [
-                                "pb_com_sex_oral_kiss_tongue_Refuse_3"
+                                "pb_com_sex_oral_kiss_tongue_Refuse_3",
+                                "pb_com_sex_oral_kiss_tongue_Refuse_8",
+                                "pb_com_sex_oral_kiss_tongue_Refuse_9"
                             ]
                         }
                     ],
@@ -355,30 +403,78 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_oral_kiss_tongue_1": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_2": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_3": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_4": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_5": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_6": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_7": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_8": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_9": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_10": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Begin_1": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Begin_2": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Begin_3": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Begin_4": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Begin_5": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Begin_6": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Ongoing_3": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Climax_1": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Climax_2": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Refuse_1": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Refuse_2": "(unimplemented)",
-                "pb_com_sex_oral_kiss_tongue_Refuse_3": "(unimplemented)"
+                "pb_com_sex_oral_kiss_tongue_1": "就算口腔已经被翻搅得一片湿滑，$self$依然像时间之外的塑像一样毫无反应。",
+                "pb_com_sex_oral_kiss_tongue_2": "唾液被搅出细碎的声响，$self$在睡梦里难受地扭了扭脖子，发出一声低喘。",
+                "pb_com_sex_oral_kiss_tongue_3": "唇舌分合间带出拉长的唾液，$self$依旧双目紧闭，没有半点清醒的迹象。",
+                "pb_com_sex_oral_kiss_tongue_4": "$self$换了口气，抬手抹去唇边的水迹，神色平淡地看着你。",
+                "pb_com_sex_oral_kiss_tongue_5": "$self$猛地推开你的肩膀，低头咳着擦掉嘴角的口水：“你差点把我呛到！”",
+                "pb_com_sex_oral_kiss_tongue_6": "$self$被绑着实在受不了，趁你换气时偏头咳了两声：“……太深了，快喘不过气了。”",
+                "pb_com_sex_oral_kiss_tongue_7": "唇分时带出一道细细的银丝，$self$舔掉嘴角的湿意，呼吸滚烫：“……真会亲啊。”",
+                "pb_com_sex_oral_kiss_tongue_8": "就算手脚被绑着，$self$还是被亲得发软，喘息着舔了舔唇角：“……还要继续吗？”",
+                "pb_com_sex_oral_kiss_tongue_9": "$self$刚清醒过来就被亲得头晕眼花，迷糊地眨眼：“唔……你从哪儿学来的……”",
+                "pb_com_sex_oral_kiss_tongue_10": "退开时拉出一道晶亮的银丝，$self$舔了舔唇角，意犹未尽地看着你。",
+                "pb_com_sex_oral_kiss_tongue_Begin_1": "时间停滞着，$self$微张着嘴维持原样，连唾液滑过唇角都没半点察觉。",
+                "pb_com_sex_oral_kiss_tongue_Begin_2": "$self$在睡梦里喘不过气来，含糊哼了一声，舌尖无意识地轻轻退缩。",
+                "pb_com_sex_oral_kiss_tongue_Begin_3": "昏迷中的$self$毫无知觉，口腔里发出细微的水声，却连眼皮都没跳动一下。",
+                "pb_com_sex_oral_kiss_tongue_Begin_4": "$self$喉咙里发出一声低低的闷哼，伸手按住你的腰，试着跟上你的节奏。",
+                "pb_com_sex_oral_kiss_tongue_Begin_5": "手脚被缚住躲不开，$self$喉咙里溢出几声含混的抗议，试图偏头却被扯住。",
+                "pb_com_sex_oral_kiss_tongue_Begin_6": "唇齿交缠间发出清晰的濡湿水声，$self$呼吸发沉，贴得更近了些。",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_1": "$self$在深吻的间隙瞥见站在一旁的你，耳根顿时红透，眼神有些躲闪。",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_2": "$self$被吻得喘不过气，泪眼婆娑地往你这边看了一眼，嘴里却说不出半个字。",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_3": "唇舌交缠的水声在空气里格外清晰，$self$余光扫到一旁的你，却没有停下的意思。",
+                "pb_com_sex_oral_kiss_tongue_Climax_1": "“唔——！”$self$在舌尖被狠狠吸住的瞬间绷直了背，含糊的呻吟全被堵在嘴里。",
+                "pb_com_sex_oral_kiss_tongue_Climax_2": "唇舌交缠的快感猛地顶上来，$self$闷哼一声，手指猛地收紧，呼吸彻底乱了。",
+                "pb_com_sex_oral_kiss_tongue_Refuse_1": "$self$往后退了一步，抬手挡在嘴前：“太深了，我现在不想这样。”",
+                "pb_com_sex_oral_kiss_tongue_Refuse_2": "$self$刚醒过来，皱着眉把凑近的脸推开：“别闹，我刚睡醒不想伸舌头。”",
+                "pb_com_sex_oral_kiss_tongue_Refuse_3": "$self$沉下脸往后退开，态度明确：“我不接受，别靠过来。”",
+                "pb_com_sex_oral_kiss_tongue_11": "$self$眼尾泛红，无力地靠在束缚上大口换气，嘴角还挂着没咽净的水光。",
+                "pb_com_sex_oral_kiss_tongue_12": "“呼……你真够狠的。”$self$声音发哑，被亲得连挣扎的力气都没了。",
+                "pb_com_sex_oral_kiss_tongue_13": "$self$喘了口气，手指轻轻擦过你湿润的下唇：“……感觉还不错。”",
+                "pb_com_sex_oral_kiss_tongue_14": "$self$咽下口中残留的热度，神色平静地稍微退后半步。",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_4": "被人旁观着舌吻让$self$浑身不自在，呼吸乱了几分，却还是被按着没法退开。",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_5": "$self$余光瞄到你的视线，抿紧发颤的唇角又很快被撬开，只能发出低低的闷哼。",
+                "pb_com_sex_oral_kiss_tongue_Refuse_4": "“别过来，”$self$直接撇开脸，语气干脆，“普通亲一下就算了，舌吻免谈。”",
+                "pb_com_sex_oral_kiss_tongue_Refuse_5": "$self$摇了摇头拉开距离：“抱歉，我不太喜欢这么湿漉漉的。”",
+                "pb_com_sex_oral_kiss_tongue_Begin_7": "“唔、唔……！”$self$被绑得动弹不得，只能含糊喘息着任由你深入。",
+                "pb_com_sex_oral_kiss_tongue_Begin_8": "嘴里被占满说不出话，$self$被束缚的肩膀绷得紧实，眼神直直瞪着你。",
+                "pb_com_sex_oral_kiss_tongue_Climax_3": "“唔嗯……”$self$在湿热的深吻里克制不住地发抖，嘴里漏出压抑的喘息。",
+                "pb_com_sex_oral_kiss_tongue_Climax_4": "脑子里一片空白，$self$紧贴着你的嘴唇剧烈换气，余韵久久散不掉。",
+                "pb_com_sex_oral_kiss_tongue_15": "“够了……”$self$喘着粗气往后退，舌尖发麻，“亲得太凶了，嘴巴都疼。”",
+                "pb_com_sex_oral_kiss_tongue_16": "$self$皱着眉别开脸，拿手背抹了把嘴唇：“先停下，节奏全乱了。”",
+                "pb_com_sex_oral_kiss_tongue_17": "$self$喘着气靠在你怀里，舌尖还有点发麻，眼神却亮得惊人。",
+                "pb_com_sex_oral_kiss_tongue_18": "“慢点，口水都要吞不下了……”$self$笑着抱怨了一句，手却还搂着你没放。",
+                "pb_com_sex_oral_kiss_tongue_Begin_9": "睡得正熟的$self$微微皱起眉，偏过头想避开嘴里的湿热，却没能醒过来。",
+                "pb_com_sex_oral_kiss_tongue_Begin_10": "$self$在梦中发出一声鼻音，下意识吞咽了一下，呼吸变得急促。",
+                "pb_com_sex_oral_kiss_tongue_19": "$self$脸颊涨得通红，呼吸在鼻腔里急促打转，却仍旧沉在睡眠中。",
+                "pb_com_sex_oral_kiss_tongue_20": "睡梦中的$self$无意识地吮吸了一下，随后又含糊地嘟囔了半句。",
+                "pb_com_sex_oral_kiss_tongue_21": "睡意一下子被舌吻搅散了，$self$喘着气推了你一把，脸红得厉害：“刚醒就这么激烈啊。”",
+                "pb_com_sex_oral_kiss_tongue_22": "$self$咽了口唾沫，声音哑哑的：“等、等我缓两秒……”",
+                "pb_com_sex_oral_kiss_tongue_Refuse_6": "“唔……太腻了，等我完全清醒再说吧。”$self$打了个哈欠偏过头。",
+                "pb_com_sex_oral_kiss_tongue_Refuse_7": "$self$揉着太阳穴往后缩了缩：“才刚睁眼呢，饶了我吧。”",
+                "pb_com_sex_oral_kiss_tongue_23": "舌根被吸得发酸，$self$挣了挣身上的束缚，声音哑得厉害：“停下……别这样。”",
+                "pb_com_sex_oral_kiss_tongue_24": "“咳……”$self$被口水呛到，被缚住的手腕红了一圈，神色恼火又狼狈。",
+                "pb_com_sex_oral_kiss_tongue_25": "“嗯……先歇会儿。”$self$微微后仰拉开一点距离，平复着呼吸。",
+                "pb_com_sex_oral_kiss_tongue_26": "$self$抿了抿发湿的嘴唇，没有说话，只是静静等这一阵过去。",
+                "pb_com_sex_oral_kiss_tongue_27": "昏迷的$self$软垂着头，口腔里被肆意欺负也只会发出无意识的吞咽声。",
+                "pb_com_sex_oral_kiss_tongue_28": "$self$脸色苍白，呼吸又浅又乱，毫无招架之力。",
+                "pb_com_sex_oral_kiss_tongue_Refuse_8": "“……算了吧。”$self$冷淡地偏开视线，完全没有配合的意思。",
+                "pb_com_sex_oral_kiss_tongue_Refuse_9": "$self$抬手挡住两人之间的距离，摇了摇头：“现在不行，别强求。”",
+                "pb_com_sex_oral_kiss_tongue_Begin_11": "$self$喉咙里滚出一声含糊的喘息，舌尖相触带来的热意顺着嘴角蔓延开。",
+                "pb_com_sex_oral_kiss_tongue_Begin_12": "津液来不及吞咽顺着唇缝滑落，$self$微微偏头调整着角度，继续纠缠。",
+                "pb_com_sex_oral_kiss_tongue_Begin_13": "$self$整个人定格在原地，眼神没有焦点，任由口腔内被肆意搅动。",
+                "pb_com_sex_oral_kiss_tongue_Begin_14": "$self$一动不动地停在半途，连喉咙都没有吞咽一下，像尊安静的木偶。",
+                "pb_com_sex_oral_kiss_tongue_Begin_15": "$self$软绵绵地靠在原处，嘴角挂着一点来不及咽下的水光，全无反应。",
+                "pb_com_sex_oral_kiss_tongue_Begin_16": "$self$脸色发白，呼吸微弱，任由舌尖在嘴里翻搅也无法醒来。",
+                "pb_com_sex_oral_kiss_tongue_Climax_5": "被深吻着攀上顶峰，$self$抓紧了你的手臂，大口喘息着连唾液都来不及咽。",
+                "pb_com_sex_oral_kiss_tongue_Climax_6": "$self$眼眶湿润地仰起头，喉咙里滚出破碎的喘息，整个人软成一滩。",
+                "pb_com_sex_oral_kiss_tongue_29": "$self$定在原地，嘴角挂着银丝也无人擦拭，神情静止得近乎空白。",
+                "pb_com_sex_oral_kiss_tongue_30": "停住的时间里，$self$连呼吸都不曾起伏，安静地承受着这一切。",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_6": "$self$在换气的空档看了你一眼，嘴角还带着湿光，很快又贴了回去。",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_7": "注意到你一直在旁边看着，$self$喉咙里含糊哼了一声，动作反倒更急了些。",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_8": "唇舌被搅得发出响亮的水声，$self$羞耻地偏过视线，不敢看旁边的你。",
+                "pb_com_sex_oral_kiss_tongue_Ongoing_9": "“唔……”$self$含糊呜咽了一声，朝你的方向伸了伸手，又无力地垂下去。",
+                "pb_com_sex_oral_kiss_tongue_Begin_17": "“唔嗯……”$self$呼吸一下子滚烫起来，舌尖试探着轻轻碰了回去。",
+                "pb_com_sex_oral_kiss_tongue_Begin_18": "$self$闭上眼仰起头，鼻息急促地喷在你脸上，喉间发出细微的吞咽声。"
             },
             "en-us": {}
         }

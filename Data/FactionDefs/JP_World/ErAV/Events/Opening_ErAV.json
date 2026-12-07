@@ -32,7 +32,7 @@
                         ],
                         "baseScope": "BaseID_Unrestricted",
                         "extraScopeArguments": [
-                            "ErAV_Kanade"
+                            "ErAV_Companion"
                         ],
                         "minTargetCount": 1
                     },
@@ -49,20 +49,160 @@
                 ],
                 "events": [
                     {
-                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-                        "UISpec": {
-                            "portraitRefKey": ""
-                        },
-                        "line": "event_OpeningErAV_L01",
-                        "Results":[
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
                             {
-                                "Type": "InitializeRelationshipsBetween",
-                                "arguments": ["self", "kanade", "kanon"]
+                                "option": "younger sister branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:A"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_L01_younger_sister",
+                                "Results": [
+                                    {
+                                        "Type": "InitializeRelationshipsBetween",
+                                        "arguments": ["self", "kanade", "kanon"]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L03"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "elder sister branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_L01_elder_sister",
+                                "Results": [
+                                    {
+                                        "Type": "InitializeRelationshipsBetween",
+                                        "arguments": ["self", "kanade", "kanon"]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L03"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "mother branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_parent:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_L01_mother",
+                                "Results": [
+                                    {
+                                        "Type": "InitializeRelationshipsBetween",
+                                        "arguments": ["self", "kanade", "kanon"]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L03"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "wife branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_marriage"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_L01_wife",
+                                "Results": [
+                                    {
+                                        "Type": "InitializeRelationshipsBetween",
+                                        "arguments": ["self", "kanade", "kanon"]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L03"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "girlfriend branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_couple"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_L01_girlfriend",
+                                "Results": [
+                                    {
+                                        "Type": "InitializeRelationshipsBetween",
+                                        "arguments": ["self", "kanade", "kanon"]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L03"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback branch",
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_L01",
+                                "Results": [
+                                    {
+                                        "Type": "InitializeRelationshipsBetween",
+                                        "arguments": ["self", "kanade", "kanon"]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L03"]
+                                    }
+                                ]
                             }
                         ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "L03",
                         "UISpec": {
                             "portraitRefKey": ""
                         },
@@ -96,19 +236,58 @@
                         "line": "event_OpeningErAV_L08"
                     },
                     {
-                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-                        "UISpec": {
-                            "portraitRefKey": "kanon",
-                            "selfTags": [
-                                "yakuza",
-                                "confident",
-                                "relaxed"
-                            ]
-                        },
-                        "line": "event_OpeningErAV_L10"
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "mother branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_parent:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "confident",
+                                        "relaxed"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_L10_mother",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L13"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback branch",
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "confident",
+                                        "relaxed"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_L10",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L13"]
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "L13",
                         "UISpec": {
                             "portraitRefKey": "kanon",
                             "selfTags": [
@@ -128,19 +307,166 @@
                         "line": "event_OpeningErAV_L14"
                     },
                     {
-                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-                        "UISpec": {
-                            "portraitRefKey": "kanon",
-                            "selfTags": [
-                                "yakuza",
-                                "focused",
-                                "serious"
-                            ]
-                        },
-                        "line": "event_OpeningErAV_L15"
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "younger sister branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:A"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "focused",
+                                        "serious"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_L15_younger_sister",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L18"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "elder sister branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "focused",
+                                        "serious"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_L15_elder_sister",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L18"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "mother branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_parent:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "focused",
+                                        "serious"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_L15_mother",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L18"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "wife branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_marriage"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "focused",
+                                        "serious"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_L15_wife",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L18"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "girlfriend branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_couple"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "focused",
+                                        "serious"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_L15_girlfriend",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L18"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback branch",
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "focused",
+                                        "serious"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_L15",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "L18"]
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "L18",
                         "UISpec": {
                             "portraitRefKey": "self"
                         },
@@ -306,19 +632,58 @@
                         "line": "event_OpeningErAV_A04"
                     },
                     {
-                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-                        "UISpec": {
-                            "portraitRefKey": "kanon",
-                            "selfTags": [
-                                "yakuza",
-                                "sorry",
-                                "sad"
-                            ]
-                        },
-                        "line": "event_OpeningErAV_A06"
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "mother branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_parent:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "sorry",
+                                        "sad"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_A06_mother",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "A07"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback branch",
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "sorry",
+                                        "sad"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_A06",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "A07"]
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "A07",
                         "UISpec": {
                             "portraitRefKey": ""
                         },
@@ -328,8 +693,15 @@
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "options": [
                             {
-                                "option": "female branch",
+                                "option": "younger sister to female branch",
                                 "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:A"
+                                        ]
+                                    },
                                     {
                                         "parameters": [
                                             "isFemale"
@@ -356,8 +728,15 @@
                                 ]
                             },
                             {
-                                "option": "male branch",
+                                "option": "younger sister to male branch",
                                 "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:A"
+                                        ]
+                                    },
                                     {
                                         "parameters": [
                                             "isMale"
@@ -418,8 +797,15 @@
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "options": [
                             {
-                                "option": "female branch",
+                                "option": "younger sister to female branch",
                                 "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:A"
+                                        ]
+                                    },
                                     {
                                         "parameters": [
                                             "isFemale"
@@ -445,8 +831,15 @@
                                 ]
                             },
                             {
-                                "option": "male branch",
+                                "option": "younger sister to male branch",
                                 "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:A"
+                                        ]
+                                    },
                                     {
                                         "parameters": [
                                             "isMale"
@@ -461,6 +854,122 @@
                                     ]
                                 },
                                 "line": "event_OpeningErAV_A10_M",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "AQ"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "elder sister branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanade",
+                                    "selfTags": [
+                                        "shy",
+                                        "hesitated"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_A10_elder_sister",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "AQ"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "mother branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_parent:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanade",
+                                    "selfTags": [
+                                        "shy",
+                                        "hesitated"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_A10_mother",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "AQ"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "wife branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_marriage"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanade",
+                                    "selfTags": [
+                                        "shy",
+                                        "hesitated"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_A10_wife",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "AQ"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "girlfriend branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_couple"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanade",
+                                    "selfTags": [
+                                        "shy",
+                                        "hesitated"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_A10_girlfriend",
                                 "Results": [
                                     {
                                         "Type": "JumpToLabel",
@@ -559,14 +1068,136 @@
                         "line": "event_OpeningErAV_AC02"
                     },
                     {
-                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-                        "UISpec": {
-                            "portraitRefKey": ""
-                        },
-                        "line": "event_OpeningErAV_AC03"
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "younger sister branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:A"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_AC03_younger_sister",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "AC04"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "elder sister branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_AC03_elder_sister",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "AC04"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "mother branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_parent:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_AC03_mother",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "AC04"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "wife branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_marriage"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_AC03_wife",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "AC04"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "girlfriend branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_couple"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_AC03_girlfriend",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "AC04"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback branch",
+                                "UISpec": {
+                                    "portraitRefKey": ""
+                                },
+                                "line": "event_OpeningErAV_AC03",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "AC04"]
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "AC04",
                         "UISpec": {
                             "portraitRefKey": ""
                         },
@@ -681,19 +1312,58 @@
                         "line": "event_OpeningErAV_R05"
                     },
                     {
-                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-                        "UISpec": {
-                            "portraitRefKey": "kanon",
-                            "selfTags": [
-                                "yakuza",
-                                "sorry",
-                                "sad"
-                            ]
-                        },
-                        "line": "event_OpeningErAV_R07"
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "options": [
+                            {
+                                "option": "mother branch",
+                                "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_parent:B"
+                                        ]
+                                    }
+                                ],
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "sorry",
+                                        "sad"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_R07_mother",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "R08"]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "fallback branch",
+                                "UISpec": {
+                                    "portraitRefKey": "kanon",
+                                    "selfTags": [
+                                        "yakuza",
+                                        "sorry",
+                                        "sad"
+                                    ]
+                                },
+                                "line": "event_OpeningErAV_R07",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": ["", "R08"]
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "R08",
                         "UISpec": {
                             "portraitRefKey": ""
                         },
@@ -703,8 +1373,15 @@
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "options": [
                             {
-                                "option": "female branch",
+                                "option": "younger sister to female branch",
                                 "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:A"
+                                        ]
+                                    },
                                     {
                                         "parameters": [
                                             "isFemale"
@@ -730,8 +1407,15 @@
                                 ]
                             },
                             {
-                                "option": "male branch",
+                                "option": "younger sister to male branch",
                                 "self_chara_conditions": [
+                                    {
+                                        "parameters": [
+                                            "hasRelationshipWith",
+                                            "kanade",
+                                            "relationship_sibling:A"
+                                        ]
+                                    },
                                     {
                                         "parameters": [
                                             "isMale"
@@ -828,15 +1512,26 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "event_OpeningErAV_L01": "双亲的葬礼在淅淅沥沥的雨中办完了。\n灵车远去，$self.name$牵着妹妹$kanade.name$的手回到那栋再不会有人迎接他们的房子。",
-                "event_OpeningErAV_L03": "推开门，屋里冷清得像结了一层霜。遗像前的线香还冒着细细的青烟。\n$kanade.name$才十五岁。校服上别着的黑纱衬得她脸色愈发苍白。她哭得没了力气，却始终不肯松开$self.name$的衣角。",
+                "event_OpeningErAV_L01": "双亲的葬礼在淅淅沥沥的雨中办完了。\n灵车远去，$self.name$牵着$kanade.name$的手回到那栋再不会有人迎接他们的房子。",
+                "event_OpeningErAV_L01_younger_sister": "双亲的葬礼在淅淅沥沥的雨中办完了。\n灵车远去，$self.name$牵着妹妹$kanade.name$的手回到那栋再不会有人迎接他们的房子。",
+                "event_OpeningErAV_L01_elder_sister": "双亲的葬礼在淅淅沥沥的雨中办完了。\n灵车远去，$self.name$牵着姐姐$kanade.name$的手回到那栋再不会有人迎接他们的房子。",
+                "event_OpeningErAV_L01_mother": "父亲的葬礼在淅淅沥沥的雨中办完了。\n灵车远去，$self.name$扶着母亲$kanade.name$回到那栋陡然空落下来的房子。",
+                "event_OpeningErAV_L01_wife": "双亲的葬礼在淅淅沥沥的雨中办完了。\n灵车远去，$self.name$牵着妻子$kanade.name$的手回到那栋再不会有人迎接他们的房子。",
+                "event_OpeningErAV_L01_girlfriend": "双亲的葬礼在淅淅沥沥的雨中办完了。\n灵车远去，$self.name$牵着女友$kanade.name$的手回到那栋再不会有人迎接他们的房子。",
+                "event_OpeningErAV_L03": "推开门，屋里冷清得像结了一层霜。遗像前的线香还冒着细细的青烟。\n一身黑色丧服衬得$kanade.name$脸色愈发苍白。她哭得没了力气，却始终不肯松开$self.name$的衣角。",
                 "event_OpeningErAV_L05": "「……$self.name$，从今往后，就只剩我们两个了。」",
-                "event_OpeningErAV_L06": "「嗯……还有我在。别怕。」\n$self.name$把妹妹揽进怀里，却半句安慰的话也说不出口——自己心里同样是空荡荡的。",
+                "event_OpeningErAV_L06": "「嗯……还有我在。别怕。」\n$self.name$轻轻抱住$kanade.name$，却半句安慰的话也说不出口——自己心里同样是空荡荡的。",
                 "event_OpeningErAV_L08": "就在这时，门外忽然响起毫不客气的叩门声。\n$self.name$刚拉开门，三个剃着光头的黑衣男人已立在廊下。",
-                "event_OpeningErAV_L10": "当中那位身着华美和服的少女撑着纸伞，抬眼打量着屋内。雨珠顺着伞骨滑落。\n「深夜叨扰，失礼了。」\n这张脸$self.name$认得。桐生歌音——学校的学生会长。只是这位学生会长还有另一重身份：这片街区背后的黑道组织，实际由她管事。两重身份向来互不相干，本不该有什么交集。此刻她却带着人，在父母葬礼当晚闯进了家门。",
+                "event_OpeningErAV_L10": "当中那位身着华美和服的少女撑着纸伞，抬眼打量着屋内。雨珠顺着伞骨滑落。\n「深夜叨扰，失礼了。」\n这张脸$self.name$认得。桐生歌音——这片街区背后黑道组织「桐生组」的千金，如今全权打理着桐生组事务所。此刻她却带着人，在父母葬礼当晚闯进了家门。",
+                "event_OpeningErAV_L10_mother": "当中那位身着华美和服的少女撑着纸伞，抬眼打量着屋内。雨珠顺着伞骨滑落。\n「深夜叨扰，失礼了。」\n这张脸$self.name$认得。桐生歌音——这片街区背后黑道组织「桐生组」的千金，如今全权打理着桐生组事务所。此刻她却带着人，在父亲葬礼当晚闯进了家门。",
                 "event_OpeningErAV_L13": "「我今夜登门，不为别的，只为令尊留下的那笔账。」",
                 "event_OpeningErAV_L14": "「……账？」",
-                "event_OpeningErAV_L15": "「简而言之：连带保证。令尊宫间谦三，替人作了保。」\n「如今那个主债务人，查无此人——于是按约，账就落到保证人头上。」\n「令尊令堂皆已过世。作为继承人，这笔债自然转到你和令妹肩上。」",
+                "event_OpeningErAV_L15": "「简而言之：连带保证。令尊替人作了保。」\n「如今那个主债务人，查无此人——于是按约，账就落到保证人头上。」\n「令尊令堂皆已过世。作为继承人，这笔债自然落到你肩上。」",
+                "event_OpeningErAV_L15_younger_sister": "「简而言之：连带保证。令尊替人作了保。」\n「如今那个主债务人，查无此人——于是按约，账就落到保证人头上。」\n「令尊令堂皆已过世。作为继承人，这笔债自然转到你和令妹肩上。」",
+                "event_OpeningErAV_L15_elder_sister": "「简而言之：连带保证。令尊替人作了保。」\n「如今那个主债务人，查无此人——于是按约，账就落到保证人头上。」\n「令尊令堂皆已过世。作为继承人，这笔债自然转到你和令姐肩上。」",
+                "event_OpeningErAV_L15_mother": "「简而言之：连带保证。令尊替人作了保。」\n「如今那个主债务人，查无此人——于是按约，账就落到保证人头上。」\n「令尊已逝。作为法定继承人，这笔债自然转到你和令堂肩上。」",
+                "event_OpeningErAV_L15_wife": "「简而言之：连带保证。令尊替人作了保。」\n「如今那个主债务人，查无此人——于是按约，账就落到保证人头上。」\n「令尊令堂皆已过世。作为继承人，这笔债自然落到你肩上——连同你身边这位夫人，这个家也逃不掉。」",
+                "event_OpeningErAV_L15_girlfriend": "「简而言之：连带保证。令尊替人作了保。」\n「如今那个主债务人，查无此人——于是按约，账就落到保证人头上。」\n「令尊令堂皆已过世。作为继承人，这笔债自然落到你肩上。」",
                 "event_OpeningErAV_L18": "「连带保证……父亲他……怎么会……」",
                 "event_OpeningErAV_L19": "「本金，三千万。」\n「利息按月滚算，只增不减。单是利息，每月就要四十五万。」",
                 "event_OpeningErAV_L21": "「别想着赖账——连带保证的债，连破产都洗不掉。桐生组有的是办法：查封房产、扣押账户、断了你的生路。」",
@@ -844,14 +1539,15 @@
                 "event_OpeningErAV_L24": "$kanon.name$报出那串数字后，屋里一时静得只剩雨声。$kanade.name$攥紧$self.name$的衣袖，迟迟没有松开。",
                 "event_OpeningErAV_L25": "「$self.name$……三千万……我们，真的还得上吗？」",
                 "event_OpeningErAV_L26": "「哭也没用。我把账算给你听：那笔利息换算成打工，就是四百多个小时。」\n「把自己累垮，每月也熬不出这么多工时，更别说那三千万的本金。」\n「——靠正经工作，就算搭上一辈子，也填不满这笔债。」",
-                "event_OpeningErAV_L29": "「不过——若是当真没有别的办法，我这边倒是有一条出路。」\n「来钱快。靠出卖身体挣钱，名声自然不好听，可总比去做那种地下的风俗生意强——至少，主动权握在你们自己手里。」\n「一辈子也还不清的债，和走这条路，哪个更划算，你们自己判断。」\n「详情明天再说。放学之后，到事务所来找我。在那里，才能讲得清楚。」",
+                "event_OpeningErAV_L29": "「不过——若是当真没有别的办法，我这边倒是有一条出路。」\n「来钱快。靠出卖身体挣钱，名声自然不好听，可总比去做那种地下的风俗生意强——至少，主动权握在你们自己手里。」\n「一辈子也还不清的债，和走这条路，哪个更划算，你们自己判断。」\n「详情明天再说。明天到事务所来找我。在那里，才能讲得清楚。」",
                 "event_OpeningErAV_L33": "$kanon.name$的目光从$self.name$身上移开，扫过躲在身后的$kanade.name$，停了停。",
                 "event_OpeningErAV_Q01": "「怎么样？要不要我帮你们这个忙？」\n$kanon.name$从袖中取出名片搁在桌上，抬眼望向$self.name$。",
                 "event_OpeningErAV_Q01_op1": "答应",
                 "event_OpeningErAV_Q01_op2": "拒绝",
-                "event_OpeningErAV_A01": "「明智。」\n「明天放学之后，到事务所来。名片上有地址。」\n「我会安排好，到时候你来就行。」",
+                "event_OpeningErAV_A01": "「明智。」\n「明天到事务所来。名片上有地址。」\n「我会安排好，到时候你来就行。」",
                 "event_OpeningErAV_A04": "话音落下，$kanon.name$拢了拢和服领口，转身朝门外走去。\n黑衣男人一个接一个跟在身后。临到门口，她忽又停下，背对着屋内。",
                 "event_OpeningErAV_A06": "「……对于你父母的事，我很遗憾。」",
+                "event_OpeningErAV_A06_mother": "「……对于令尊的事，我很遗憾。」",
                 "event_OpeningErAV_A07": "门合上的瞬间，屋内只剩雨声与线香燃尽的轻响。",
                 "event_OpeningErAV_A08": "「$self.name$……」",
                 "event_OpeningErAV_A08_F": "「姐姐……」",
@@ -860,29 +1556,39 @@
                 "event_OpeningErAV_A10": "「……那个人走的时候，一直在看我。我也不知道她是什么意思……可是，也许我能帮上什么忙。明天你去事务所，带我一起去，行吗？」",
                 "event_OpeningErAV_A10_F": "「……姐姐，那个人走的时候，一直在看我。我也不知道她是什么意思……可是，也许我能帮上什么忙。明天你去事务所，带我一起去，行吗？」",
                 "event_OpeningErAV_A10_M": "「……哥哥，那个人走的时候，一直在看我。我也不知道她是什么意思……可是，也许我能帮上什么忙。明天你去事务所，带我一起去，行吗？」",
+                "event_OpeningErAV_A10_elder_sister": "「……$self.name$，那个人走的时候，一直在看我。不管她打的是什么主意，我这个做姐姐的也不能让你一个人去扛。明天去事务所，带我一起去吧。」",
+                "event_OpeningErAV_A10_mother": "「……$self.name$，那个人走的时候，一直在看我。不管她有什么打算，我怎么能让你一个人去面对那些人……明天去事务所，妈妈陪你一起去。」",
+                "event_OpeningErAV_A10_wife": "「……$self.name$，那个人走的时候，一直在看我。我不知道她是什么意思……但我们是夫妻，这种事不能让你一个人扛。明天去事务所，带我一起去吧。」",
+                "event_OpeningErAV_A10_girlfriend": "「……$self.name$，那个人走的时候，一直在看我。我不知道她是什么意思……但我不想让你一个人去面对。明天去事务所，带我一起去，好吗？」",
                 "event_OpeningErAV_AQ": "$kanade.name$攥着裙摆，抬眼望着$self.name$，等着回答。",
                 "event_OpeningErAV_AQ_op1": "答应带上她",
                 "event_OpeningErAV_AQ_op2": "拒绝",
                 "event_OpeningErAV_AC01": "「……好。明天一起去。」",
                 "event_OpeningErAV_AC02": "「嗯。」$kanade.name$用力点了点头。",
-                "event_OpeningErAV_AC03": "$self.name$轻轻揉了揉妹妹的头。窗外，雨势渐歇。",
+                "event_OpeningErAV_AC03": "$self.name$轻声安抚着$kanade.name$。窗外，雨势渐歇。",
+                "event_OpeningErAV_AC03_younger_sister": "$self.name$轻轻揉了揉妹妹的头。窗外，雨势渐歇。",
+                "event_OpeningErAV_AC03_elder_sister": "$self.name$轻轻握住姐姐的手，低声安抚着她。窗外，雨势渐歇。",
+                "event_OpeningErAV_AC03_mother": "$self.name$轻轻握住母亲的手，低声安抚着她。窗外，雨势渐歇。",
+                "event_OpeningErAV_AC03_wife": "$self.name$轻轻拥住妻子，低声安抚着她。窗外，雨势渐歇。",
+                "event_OpeningErAV_AC03_girlfriend": "$self.name$轻轻拥住女友，低声安抚着她。窗外，雨势渐歇。",
                 "event_OpeningErAV_AC04": "那夜，两人谁也没合眼，可心里多少踏实了些。等窗棂透进微白的晨光，雨已经停了。\n天亮了。摆在面前的，是三千万的债——可至少，明天还有地方可去，身边还有$kanade.name$。",
                 "event_OpeningErAV_RC01": "「……明天的事我自己去就行。你在家等着。」",
                 "event_OpeningErAV_RC02": "「可是……$self.name$……」",
-                "event_OpeningErAV_RC03": "$kanade.name$的眼眶又红了。她张了张嘴，终究没再坚持，只是默默攥紧衣角。\n$self.name$把妹妹搂进怀里。窗外的雨势渐歇，可沉甸甸压在心头的，并不只是债务。",
+                "event_OpeningErAV_RC03": "$kanade.name$的眼眶又红了。她张了张嘴，终究没再坚持，只是默默攥紧衣角。\n$self.name$轻轻抱住$kanade.name$。窗外的雨势渐歇，可沉甸甸压在心头的，并不只是债务。",
                 "event_OpeningErAV_RC05": "那夜，两人谁也没合眼。等窗棂透进微白的晨光，雨已经停了。\n天亮了。明天还得去见那个人。这条路，$self.name$只能独自走。摆在面前的，是三千万与必须扛起的重担。",
                 "event_OpeningErAV_R01": "「哦？宁可自己扛？」",
                 "event_OpeningErAV_R02": "「随你。只是记好——月底之前，四十五万的利息，分文不能少。」\n「到了日子交不上，桐生组自有收账的法子。到时候，可别怪我不讲情面。」",
                 "event_OpeningErAV_R04": "「要是改主意的话，来事务所找我。」",
                 "event_OpeningErAV_R05": "话音落下，$kanon.name$拢了拢和服领口，转身朝门外走去。\n黑衣男人一个接一个跟在身后。临到门口，她忽又停下，背对着屋内。",
                 "event_OpeningErAV_R07": "「……对于你父母的事，我很遗憾。」",
+                "event_OpeningErAV_R07_mother": "「……对于令尊的事，我很遗憾。」",
                 "event_OpeningErAV_R08": "门合上的瞬间，屋内只剩雨声与线香燃尽的轻响。",
                 "event_OpeningErAV_R09": "「$self.name$……」",
                 "event_OpeningErAV_R09_F": "「姐姐……」",
                 "event_OpeningErAV_R09_M": "「哥哥……」",
                 "event_OpeningErAV_R10": "$kanade.name$嘴唇抖了抖，半晌才挤出几个字。\n「四十五万……月底之前……我们、我们去哪儿弄这么多钱？」\n「打工……就算不眠不休，也……也填不上这笔债啊……」",
                 "event_OpeningErAV_R13": "「……交给我。我会想办法的。」",
-                "event_OpeningErAV_R14": "$self.name$把妹妹搂进怀里。窗外雨势渐歇，两人却都明白前路凶险。",
+                "event_OpeningErAV_R14": "$self.name$轻轻抱住$kanade.name$。窗外雨势渐歇，两人却都明白前路凶险。",
                 "event_OpeningErAV_R15": "那夜，两人谁也没合眼。等窗棂透进微白的晨光，雨已经停了。\n天亮了。摆在$self.name$面前的，是三千万的债与必须独自扛起的重担。"
             },
             "en-us": {}

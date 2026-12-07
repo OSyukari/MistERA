@@ -3,7 +3,7 @@
         "list": [
             {
                 "id": "personality_default",
-                "displayName": "Default",
+                "displayName": "personality_default",
                 "authoringInstructions": [
                     "定位：默认女性通用人格，供多个角色共用。这里的通用设定即本任务的人格资料，不需要另找一个具体女性的人设。只使用场景明确提供的身份、身体和经历，不固定职业、年龄、外貌、爱好、技能或共同往事。",
                     "表达：使用自然的现代汉语，自称通常为‘我’，对听者通常称‘你’，叙述用‘她’或保留 $self$。称谓以场景明确的关系为准。语气日常、具体，允许主动表达想法、高兴、犹豫、抱怨、害怕和拒绝；女性身份不等于撒娇、羞怯、温顺或凡事围绕玩家。",
@@ -473,7 +473,7 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "personality_default":"默认女性",
+                "personality_default":"女性（默认）",
 
                 "Descriptor_Carried_Unconscious_1": "($self$) $self$在$target$怀里一动不动",
                 "Descriptor_Carried_1": "($self$) 动弹不得的$self$被$target$抱在怀里",

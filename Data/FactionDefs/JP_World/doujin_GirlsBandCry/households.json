@@ -13,7 +13,8 @@
           { "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }
         ],
         "activeHoursStart": 7,
-        "activeHoursEnd": 23
+        "activeHoursEnd": 23,
+        "itemDistributions": [{ "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }]
       },
       {
         "ID": "gbc_home_momoka",
@@ -27,7 +28,8 @@
           { "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }
         ],
         "activeHoursStart": 7,
-        "activeHoursEnd": 23
+        "activeHoursEnd": 23,
+        "itemDistributions": [{ "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }]
       },
       {
         "ID": "gbc_home_tomo_rupa",
@@ -41,7 +43,8 @@
           { "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }
         ],
         "activeHoursStart": 7,
-        "activeHoursEnd": 23
+        "activeHoursEnd": 23,
+        "itemDistributions": [{ "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }]
       },
       {
         "ID": "gbc_home_subaru",
@@ -55,7 +58,8 @@
           { "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }
         ],
         "activeHoursStart": 7,
-        "activeHoursEnd": 23
+        "activeHoursEnd": 23,
+        "itemDistributions": [{ "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }]
       }
     ]
   },

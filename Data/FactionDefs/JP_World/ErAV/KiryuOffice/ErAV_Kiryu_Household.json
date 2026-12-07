@@ -15,7 +15,10 @@
                         "nameOverwrite": "ErAV_Kiryu_Household" } ],
                 "mealHours": [7, 12, 18],
                 "activeHoursStart": 7,
-                "activeHoursEnd": 22
+                "activeHoursEnd": 22,
+                "itemDistributions": [
+                    { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
+                ]
             }
         ]
     }

@@ -418,11 +418,12 @@ public partial class EvaluationPackage
         var partner = isDoer ? ep.Receiver : ep.Doer;
         var ownChosen = isDoer ? ep.doerInternal : ep.receiverInternal;
         var partnerChosen = isDoer ? ep.receiverInternal : ep.doerInternal;
-        // An artificial penis (strap-on) is non-penile for unprotected-penis / danger-day-creampie permission checks.
-        bool ownPenisArtificial = (ownChosen != null && ownChosen.IsArtificial && ownChosen.hasTag("penis"))
-            || (ownChosen == null && granter?.Body != null && !granter.Body.HasBodyTag("penis", includeArtificial: false));
-        bool partnerPenisArtificial = (partnerChosen != null && partnerChosen.IsArtificial && partnerChosen.hasTag("penis"))
-            || (partnerChosen == null && partner?.Body != null && !partner.Body.HasBodyTag("penis", includeArtificial: false));
+        // An artificial penis that cannot ejaculate (strap-on, dildo) is non-penile for unprotected-penis / danger-day-creampie
+        // permission checks; one that can (comp_BodyInternal.cumOrganBaseID - Character_Body.FindWornEjaculator) counts as a penis.
+        bool ownPenisArtificial = (ownChosen != null && ownChosen.IsArtificial && ownChosen.hasTag("penis") && ownChosen.CumVolume <= 0)
+            || (ownChosen == null && granter?.Body != null && !granter.Body.HasBodyTag("penis", includeArtificial: false) && granter.Body.FindWornEjaculator() == null);
+        bool partnerPenisArtificial = (partnerChosen != null && partnerChosen.IsArtificial && partnerChosen.hasTag("penis") && partnerChosen.CumVolume <= 0)
+            || (partnerChosen == null && partner?.Body != null && !partner.Body.HasBodyTag("penis", includeArtificial: false) && partner.Body.FindWornEjaculator() == null);
 
         foreach (var part in isDoer ? doerParts : receiverParts)
         {

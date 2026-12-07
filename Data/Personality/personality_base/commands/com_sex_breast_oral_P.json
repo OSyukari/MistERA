@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Climax_1"
+                                "pb_com_sex_breast_oral_P_Climax_1",
+                                "pb_com_sex_breast_oral_P_Climax_15",
+                                "pb_com_sex_breast_oral_P_Climax_16"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Climax_2"
+                                "pb_com_sex_breast_oral_P_Climax_2",
+                                "pb_com_sex_breast_oral_P_Climax_11",
+                                "pb_com_sex_breast_oral_P_Climax_12"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Climax_3"
+                                "pb_com_sex_breast_oral_P_Climax_3",
+                                "pb_com_sex_breast_oral_P_Climax_7",
+                                "pb_com_sex_breast_oral_P_Climax_8"
                             ]
                         },
                         {
                             "requireSelfReceiver": true,
                             "_comment": "受方 被乳交口交 高潮",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Climax_4"
+                                "pb_com_sex_breast_oral_P_Climax_4",
+                                "pb_com_sex_breast_oral_P_Climax_9",
+                                "pb_com_sex_breast_oral_P_Climax_10"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -86,7 +94,9 @@
                                     ],
                                     "_comment": "2.4.1 攻方 乳交口交 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Climax_6"
+                                        "pb_com_sex_breast_oral_P_Climax_6",
+                                        "pb_com_sex_breast_oral_P_Climax_13",
+                                        "pb_com_sex_breast_oral_P_Climax_14"
                                     ]
                                 }
                             ],
@@ -98,7 +108,9 @@
                             ],
                             "_comment": "2.4.2 攻方 乳交口交 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Climax_5"
+                                "pb_com_sex_breast_oral_P_Climax_5",
+                                "pb_com_sex_breast_oral_P_Climax_17",
+                                "pb_com_sex_breast_oral_P_Climax_18"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -134,7 +146,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Begin_1"
+                                "pb_com_sex_breast_oral_P_Begin_1",
+                                "pb_com_sex_breast_oral_P_Begin_37",
+                                "pb_com_sex_breast_oral_P_Begin_38"
                             ],
                             "variants": [
                                 {
@@ -147,7 +161,9 @@
                                     ],
                                     "_comment": "初体验 开始乳交口交 时停中",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Begin_2"
+                                        "pb_com_sex_breast_oral_P_Begin_2",
+                                        "pb_com_sex_breast_oral_P_Begin_39",
+                                        "pb_com_sex_breast_oral_P_Begin_40"
                                     ],
                                     "requirement": {
                                         "selfTags": [
@@ -173,7 +189,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Begin_3"
+                                "pb_com_sex_breast_oral_P_Begin_3",
+                                "pb_com_sex_breast_oral_P_Begin_21",
+                                "pb_com_sex_breast_oral_P_Begin_22"
                             ],
                             "variants": [
                                 {
@@ -186,7 +204,9 @@
                                     ],
                                     "_comment": "初体验 开始乳交口交 睡眠中",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Begin_4"
+                                        "pb_com_sex_breast_oral_P_Begin_4",
+                                        "pb_com_sex_breast_oral_P_Begin_27",
+                                        "pb_com_sex_breast_oral_P_Begin_28"
                                     ],
                                     "requirement": {
                                         "selfTags": [
@@ -213,7 +233,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Begin_5"
+                                        "pb_com_sex_breast_oral_P_Begin_5",
+                                        "pb_com_sex_breast_oral_P_Begin_35",
+                                        "pb_com_sex_breast_oral_P_Begin_36"
                                     ]
                                 }
                             ]
@@ -228,7 +250,9 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Begin_7"
+                                        "pb_com_sex_breast_oral_P_Begin_7",
+                                        "pb_com_sex_breast_oral_P_Begin_31",
+                                        "pb_com_sex_breast_oral_P_Begin_32"
                                     ]
                                 },
                                 {
@@ -245,12 +269,16 @@
                                     ],
                                     "_comment": "对方初体验 开始乳交口交（被侍奉的一方）",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Begin_8"
+                                        "pb_com_sex_breast_oral_P_Begin_8",
+                                        "pb_com_sex_breast_oral_P_Begin_47",
+                                        "pb_com_sex_breast_oral_P_Begin_48"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Begin_6"
+                                "pb_com_sex_breast_oral_P_Begin_6",
+                                "pb_com_sex_breast_oral_P_Begin_33",
+                                "pb_com_sex_breast_oral_P_Begin_34"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -265,7 +293,9 @@
                             },
                             "_comment": "2.2.2 开始乳交口交 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Begin_9"
+                                "pb_com_sex_breast_oral_P_Begin_9",
+                                "pb_com_sex_breast_oral_P_Begin_17",
+                                "pb_com_sex_breast_oral_P_Begin_18"
                             ],
                             "variants": [
                                 {
@@ -282,7 +312,9 @@
                                     ],
                                     "_comment": "2.1.1 开始乳交口交 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Begin_10"
+                                        "pb_com_sex_breast_oral_P_Begin_10",
+                                        "pb_com_sex_breast_oral_P_Begin_43",
+                                        "pb_com_sex_breast_oral_P_Begin_44"
                                     ]
                                 },
                                 {
@@ -297,7 +329,9 @@
                                     ],
                                     "_comment": "2.2.1 开始乳交口交 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Begin_11"
+                                        "pb_com_sex_breast_oral_P_Begin_11",
+                                        "pb_com_sex_breast_oral_P_Begin_29",
+                                        "pb_com_sex_breast_oral_P_Begin_30"
                                     ]
                                 },
                                 {
@@ -321,7 +355,9 @@
                                             ],
                                             "_comment": "初体验 玩家专用 开始乳交口交 有允许",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_Begin_13"
+                                                "pb_com_sex_breast_oral_P_Begin_13",
+                                                "pb_com_sex_breast_oral_P_Begin_19",
+                                                "pb_com_sex_breast_oral_P_Begin_20"
                                             ],
                                             "variants": [
                                                 {
@@ -329,7 +365,9 @@
                                                         "requirePermission": true
                                                     },
                                                     "responses": [
-                                                        "pb_com_sex_breast_oral_P_Begin_14"
+                                                        "pb_com_sex_breast_oral_P_Begin_14",
+                                                        "pb_com_sex_breast_oral_P_Begin_45",
+                                                        "pb_com_sex_breast_oral_P_Begin_46"
                                                     ],
                                                     "extraSelfPortraitTags": [
                                                         "sex",
@@ -356,7 +394,9 @@
                                             ],
                                             "_comment": "初体验 开始乳交口交 有允许",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_Begin_15"
+                                                "pb_com_sex_breast_oral_P_Begin_15",
+                                                "pb_com_sex_breast_oral_P_Begin_23",
+                                                "pb_com_sex_breast_oral_P_Begin_24"
                                             ]
                                         },
                                         {
@@ -373,7 +413,9 @@
                                             ],
                                             "_comment": "初体验 开始乳交口交 未允许 好意",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_Begin_16"
+                                                "pb_com_sex_breast_oral_P_Begin_16",
+                                                "pb_com_sex_breast_oral_P_Begin_25",
+                                                "pb_com_sex_breast_oral_P_Begin_26"
                                             ]
                                         }
                                     ],
@@ -387,7 +429,9 @@
                                     ],
                                     "_comment": "初体验 开始乳交口交 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Begin_12"
+                                        "pb_com_sex_breast_oral_P_Begin_12",
+                                        "pb_com_sex_breast_oral_P_Begin_41",
+                                        "pb_com_sex_breast_oral_P_Begin_42"
                                     ]
                                 }
                             ],
@@ -435,7 +479,9 @@
                             ],
                             "_comment": "2.3.1 时停中 乳交口交 口上文",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_1"
+                                "pb_com_sex_breast_oral_P_1",
+                                "pb_com_sex_breast_oral_P_63",
+                                "pb_com_sex_breast_oral_P_64"
                             ],
                             "variants": [
                                 {
@@ -453,7 +499,9 @@
                                     ],
                                     "_comment": "初体验 时停中 乳交口交",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_2"
+                                        "pb_com_sex_breast_oral_P_2",
+                                        "pb_com_sex_breast_oral_P_81",
+                                        "pb_com_sex_breast_oral_P_82"
                                     ]
                                 }
                             ]
@@ -474,7 +522,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 乳交口交 口上文",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_3"
+                                "pb_com_sex_breast_oral_P_3",
+                                "pb_com_sex_breast_oral_P_71",
+                                "pb_com_sex_breast_oral_P_72"
                             ],
                             "variants": [
                                 {
@@ -492,7 +542,9 @@
                                     ],
                                     "_comment": "初体验 睡眠中 乳交口交",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_4"
+                                        "pb_com_sex_breast_oral_P_4",
+                                        "pb_com_sex_breast_oral_P_35",
+                                        "pb_com_sex_breast_oral_P_36"
                                     ]
                                 }
                             ]
@@ -514,7 +566,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_5"
+                                        "pb_com_sex_breast_oral_P_5",
+                                        "pb_com_sex_breast_oral_P_47",
+                                        "pb_com_sex_breast_oral_P_48"
                                     ]
                                 }
                             ]
@@ -534,12 +588,16 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_8"
+                                                "pb_com_sex_breast_oral_P_8",
+                                                "pb_com_sex_breast_oral_P_45",
+                                                "pb_com_sex_breast_oral_P_46"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_7"
+                                        "pb_com_sex_breast_oral_P_7",
+                                        "pb_com_sex_breast_oral_P_53",
+                                        "pb_com_sex_breast_oral_P_54"
                                     ]
                                 },
                                 {
@@ -554,7 +612,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_10"
+                                                "pb_com_sex_breast_oral_P_10",
+                                                "pb_com_sex_breast_oral_P_91",
+                                                "pb_com_sex_breast_oral_P_92"
                                             ]
                                         },
                                         {
@@ -571,12 +631,16 @@
                                             ],
                                             "_comment": "对方初体验 乳交口交（被侍奉的一方）",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_11"
+                                                "pb_com_sex_breast_oral_P_11",
+                                                "pb_com_sex_breast_oral_P_79",
+                                                "pb_com_sex_breast_oral_P_80"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_9"
+                                        "pb_com_sex_breast_oral_P_9",
+                                        "pb_com_sex_breast_oral_P_95",
+                                        "pb_com_sex_breast_oral_P_96"
                                     ]
                                 },
                                 {
@@ -586,7 +650,9 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_12"
+                                        "pb_com_sex_breast_oral_P_12",
+                                        "pb_com_sex_breast_oral_P_51",
+                                        "pb_com_sex_breast_oral_P_52"
                                     ]
                                 },
                                 {
@@ -603,12 +669,16 @@
                                     ],
                                     "_comment": "对方初体验 乳交口交（被侍奉的一方）",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_13"
+                                        "pb_com_sex_breast_oral_P_13",
+                                        "pb_com_sex_breast_oral_P_39",
+                                        "pb_com_sex_breast_oral_P_40"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_breast_oral_P_6"
+                                "pb_com_sex_breast_oral_P_6",
+                                "pb_com_sex_breast_oral_P_37",
+                                "pb_com_sex_breast_oral_P_38"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -623,7 +693,9 @@
                             },
                             "_comment": "施方 com_sex_breast_oral_P 结果",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_14"
+                                "pb_com_sex_breast_oral_P_14",
+                                "pb_com_sex_breast_oral_P_57",
+                                "pb_com_sex_breast_oral_P_58"
                             ],
                             "variants": [
                                 {
@@ -663,7 +735,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 乳交口交 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_breast_oral_P_17"
+                                                        "pb_com_sex_breast_oral_P_17",
+                                                        "pb_com_sex_breast_oral_P_67",
+                                                        "pb_com_sex_breast_oral_P_68"
                                                     ]
                                                 },
                                                 {
@@ -681,7 +755,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 乳交口交 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_breast_oral_P_18"
+                                                        "pb_com_sex_breast_oral_P_18",
+                                                        "pb_com_sex_breast_oral_P_59",
+                                                        "pb_com_sex_breast_oral_P_60"
                                                     ]
                                                 }
                                             ],
@@ -694,7 +770,9 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_16"
+                                                "pb_com_sex_breast_oral_P_16",
+                                                "pb_com_sex_breast_oral_P_55",
+                                                "pb_com_sex_breast_oral_P_56"
                                             ]
                                         },
                                         {
@@ -711,7 +789,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 乳交口交 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_19"
+                                                "pb_com_sex_breast_oral_P_19",
+                                                "pb_com_sex_breast_oral_P_99",
+                                                "pb_com_sex_breast_oral_P_100"
                                             ]
                                         },
                                         {
@@ -740,13 +820,17 @@
                                                             ],
                                                             "_comment": "初体验 玩家专用 乳交口交 有允许",
                                                             "responses": [
-                                                                "pb_com_sex_breast_oral_P_22"
+                                                                "pb_com_sex_breast_oral_P_22",
+                                                                "pb_com_sex_breast_oral_P_101",
+                                                                "pb_com_sex_breast_oral_P_102"
                                                             ]
                                                         }
                                                     ],
                                                     "_comment": "玩家专用（无允许兜底）",
                                                     "responses": [
-                                                        "pb_com_sex_breast_oral_P_21"
+                                                        "pb_com_sex_breast_oral_P_21",
+                                                        "pb_com_sex_breast_oral_P_49",
+                                                        "pb_com_sex_breast_oral_P_50"
                                                     ]
                                                 },
                                                 {
@@ -762,7 +846,9 @@
                                                     ],
                                                     "_comment": "初体验 乳交口交 有允许（还不熟练）",
                                                     "responses": [
-                                                        "pb_com_sex_breast_oral_P_23"
+                                                        "pb_com_sex_breast_oral_P_23",
+                                                        "pb_com_sex_breast_oral_P_41",
+                                                        "pb_com_sex_breast_oral_P_42"
                                                     ]
                                                 },
                                                 {
@@ -779,7 +865,9 @@
                                                     ],
                                                     "_comment": "初体验 乳交口交 未允许 好意（还不熟练）",
                                                     "responses": [
-                                                        "pb_com_sex_breast_oral_P_24"
+                                                        "pb_com_sex_breast_oral_P_24",
+                                                        "pb_com_sex_breast_oral_P_89",
+                                                        "pb_com_sex_breast_oral_P_90"
                                                     ]
                                                 }
                                             ],
@@ -793,7 +881,9 @@
                                             ],
                                             "_comment": "初体验 乳交口交 未允许 敌意",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_20"
+                                                "pb_com_sex_breast_oral_P_20",
+                                                "pb_com_sex_breast_oral_P_87",
+                                                "pb_com_sex_breast_oral_P_88"
                                             ]
                                         }
                                     ],
@@ -809,7 +899,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_15"
+                                        "pb_com_sex_breast_oral_P_15",
+                                        "pb_com_sex_breast_oral_P_83",
+                                        "pb_com_sex_breast_oral_P_84"
                                     ]
                                 },
                                 {
@@ -818,7 +910,9 @@
                                     },
                                     "_comment": "2.2.6 ($self$) 乳交口交 结果负面 未允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_25"
+                                        "pb_com_sex_breast_oral_P_25",
+                                        "pb_com_sex_breast_oral_P_97",
+                                        "pb_com_sex_breast_oral_P_98"
                                     ],
                                     "extraSelfPortraitTags": [
                                         "sex",
@@ -849,7 +943,9 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 乳交口交 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_26"
+                                                "pb_com_sex_breast_oral_P_26",
+                                                "pb_com_sex_breast_oral_P_73",
+                                                "pb_com_sex_breast_oral_P_74"
                                             ]
                                         },
                                         {
@@ -878,13 +974,17 @@
                                                             ],
                                                             "_comment": "初体验 玩家专用 乳交口交 有允许",
                                                             "responses": [
-                                                                "pb_com_sex_breast_oral_P_29"
+                                                                "pb_com_sex_breast_oral_P_29",
+                                                                "pb_com_sex_breast_oral_P_85",
+                                                                "pb_com_sex_breast_oral_P_86"
                                                             ]
                                                         }
                                                     ],
                                                     "_comment": "玩家专用（无允许兜底）",
                                                     "responses": [
-                                                        "pb_com_sex_breast_oral_P_28"
+                                                        "pb_com_sex_breast_oral_P_28",
+                                                        "pb_com_sex_breast_oral_P_61",
+                                                        "pb_com_sex_breast_oral_P_62"
                                                     ]
                                                 },
                                                 {
@@ -900,7 +1000,9 @@
                                                     ],
                                                     "_comment": "初体验 乳交口交 有允许（还不熟练）",
                                                     "responses": [
-                                                        "pb_com_sex_breast_oral_P_30"
+                                                        "pb_com_sex_breast_oral_P_30",
+                                                        "pb_com_sex_breast_oral_P_43",
+                                                        "pb_com_sex_breast_oral_P_44"
                                                     ]
                                                 },
                                                 {
@@ -917,7 +1019,9 @@
                                                     ],
                                                     "_comment": "初体验 乳交口交 未允许 好意（还不熟练）",
                                                     "responses": [
-                                                        "pb_com_sex_breast_oral_P_31"
+                                                        "pb_com_sex_breast_oral_P_31",
+                                                        "pb_com_sex_breast_oral_P_69",
+                                                        "pb_com_sex_breast_oral_P_70"
                                                     ]
                                                 }
                                             ],
@@ -931,7 +1035,9 @@
                                             ],
                                             "_comment": "初体验 乳交口交 未允许 敌意",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_27"
+                                                "pb_com_sex_breast_oral_P_27",
+                                                "pb_com_sex_breast_oral_P_93",
+                                                "pb_com_sex_breast_oral_P_94"
                                             ]
                                         }
                                     ]
@@ -960,7 +1066,9 @@
                                             ],
                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 乳交口交 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_33"
+                                                "pb_com_sex_breast_oral_P_33",
+                                                "pb_com_sex_breast_oral_P_77",
+                                                "pb_com_sex_breast_oral_P_78"
                                             ]
                                         },
                                         {
@@ -978,7 +1086,9 @@
                                             ],
                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 乳交口交 无允许 好意 口上文",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_34"
+                                                "pb_com_sex_breast_oral_P_34",
+                                                "pb_com_sex_breast_oral_P_75",
+                                                "pb_com_sex_breast_oral_P_76"
                                             ]
                                         }
                                     ],
@@ -991,7 +1101,9 @@
                                         "submissive"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_32"
+                                        "pb_com_sex_breast_oral_P_32",
+                                        "pb_com_sex_breast_oral_P_65",
+                                        "pb_com_sex_breast_oral_P_66"
                                     ]
                                 }
                             ]
@@ -1019,7 +1131,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Refuse_1"
+                                "pb_com_sex_breast_oral_P_Refuse_1",
+                                "pb_com_sex_breast_oral_P_Refuse_14",
+                                "pb_com_sex_breast_oral_P_Refuse_15"
                             ]
                         },
                         {
@@ -1072,13 +1186,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 乳交口交 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_breast_oral_P_Refuse_4"
+                                                "pb_com_sex_breast_oral_P_Refuse_4",
+                                                "pb_com_sex_breast_oral_P_Refuse_20",
+                                                "pb_com_sex_breast_oral_P_Refuse_21"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 乳交口交 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Refuse_3"
+                                        "pb_com_sex_breast_oral_P_Refuse_3",
+                                        "pb_com_sex_breast_oral_P_Refuse_8",
+                                        "pb_com_sex_breast_oral_P_Refuse_9"
                                     ]
                                 },
                                 {
@@ -1098,7 +1216,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 乳交口交 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Refuse_5"
+                                        "pb_com_sex_breast_oral_P_Refuse_5",
+                                        "pb_com_sex_breast_oral_P_Refuse_10",
+                                        "pb_com_sex_breast_oral_P_Refuse_11"
                                     ]
                                 },
                                 {
@@ -1117,12 +1237,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 乳交口交 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Refuse_6"
+                                        "pb_com_sex_breast_oral_P_Refuse_6",
+                                        "pb_com_sex_breast_oral_P_Refuse_16",
+                                        "pb_com_sex_breast_oral_P_Refuse_17"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Refuse_2"
+                                "pb_com_sex_breast_oral_P_Refuse_2",
+                                "pb_com_sex_breast_oral_P_Refuse_18",
+                                "pb_com_sex_breast_oral_P_Refuse_19"
                             ]
                         },
                         {
@@ -1133,7 +1257,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Refuse_7"
+                                "pb_com_sex_breast_oral_P_Refuse_7",
+                                "pb_com_sex_breast_oral_P_Refuse_12",
+                                "pb_com_sex_breast_oral_P_Refuse_13"
                             ]
                         }
                     ],
@@ -1156,12 +1282,16 @@
                                         "targetBaseID": "PLAYER"
                                     },
                                     "responses": [
-                                        "pb_com_sex_breast_oral_P_Ongoing_2"
+                                        "pb_com_sex_breast_oral_P_Ongoing_2",
+                                        "pb_com_sex_breast_oral_P_Ongoing_6",
+                                        "pb_com_sex_breast_oral_P_Ongoing_7"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Ongoing_1"
+                                "pb_com_sex_breast_oral_P_Ongoing_1",
+                                "pb_com_sex_breast_oral_P_Ongoing_4",
+                                "pb_com_sex_breast_oral_P_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -1175,7 +1305,9 @@
                             },
                             "_comment": "施方 com_sex_breast_oral_P 进行中",
                             "responses": [
-                                "pb_com_sex_breast_oral_P_Ongoing_3"
+                                "pb_com_sex_breast_oral_P_Ongoing_3",
+                                "pb_com_sex_breast_oral_P_Ongoing_8",
+                                "pb_com_sex_breast_oral_P_Ongoing_9"
                             ]
                         }
                     ],
@@ -1187,72 +1319,204 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_breast_oral_P_Climax_1": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Climax_2": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Climax_3": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Climax_4": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Climax_5": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Climax_6": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_1": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_2": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_3": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_4": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_5": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_6": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_7": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_8": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_9": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_10": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_11": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_12": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_13": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_14": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_15": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Begin_16": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_1": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_2": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_3": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_4": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_5": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_6": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_7": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_8": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_9": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_10": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_11": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_12": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_13": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_14": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_15": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_16": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_17": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_18": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_19": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_20": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_21": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_22": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_23": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_24": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_25": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_26": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_27": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_28": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_29": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_30": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_31": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_32": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_33": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_34": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Refuse_1": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Refuse_2": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Refuse_3": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Refuse_4": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Refuse_5": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Refuse_6": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Refuse_7": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_breast_oral_P_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_breast_oral_P_Climax_1": "时间仍旧停滞，$self$连射精的瞬间也像被冻住了一样，脸上没有一点波澜。",
+                "pb_com_sex_breast_oral_P_Climax_2": "睡梦中的$self$猛地挺了一下腰，嘴里溢出几声破碎的闷哼，却还是没醒。",
+                "pb_com_sex_breast_oral_P_Climax_3": "昏迷中的$self$只是本能地挺了挺胯，喉咙里滚出一声毫无意识的低吟。",
+                "pb_com_sex_breast_oral_P_Climax_4": "“哈啊……不行、要射进嘴里了……！”$self$紧抓着$target$的肩膀，整个人猛地颤了起来。",
+                "pb_com_sex_breast_oral_P_Climax_5": "“不、不要……怎么会光是侍奉别人就……”$self$羞愤地咬紧嘴唇，却怎么也压不住高潮的战栗。",
+                "pb_com_sex_breast_oral_P_Climax_6": "“唔……光是这样舔着你我也快……”$self$松开嘴喘息陡然加重，浑身绷紧着迎来了高潮。",
+                "pb_com_sex_breast_oral_P_Begin_1": "$self$定在原地没有半点动静，任由$target$贴上来动作。",
+                "pb_com_sex_breast_oral_P_Begin_2": "$self$维持着原本的姿势一动不动，连肉棒被夹住含起也没有半点反应。",
+                "pb_com_sex_breast_oral_P_Begin_3": "$self$在睡梦里轻轻动了动腰，却还是沉沉地睡着。",
+                "pb_com_sex_breast_oral_P_Begin_4": "$self$在睡梦里含糊地哼了一声，呼吸却依旧平稳。",
+                "pb_com_sex_breast_oral_P_Begin_5": "昏迷中的$self$浑身软绵绵的，腿间被夹住舔弄也没有半点反应。",
+                "pb_com_sex_breast_oral_P_Begin_6": "“唔……又用胸夹又用舌头舔，太刺激了……”$self$呼出一口热气，腰腹绷紧了些。",
+                "pb_com_sex_breast_oral_P_Begin_7": "手脚都被绑着躲不开，$self$只能咬紧牙关倒抽一口气：“……你别这样弄！”",
+                "pb_com_sex_breast_oral_P_Begin_8": "“等等、你该不会是第一次用嘴和胸一起弄吧？”$self$有些惊讶地低头看着$target$。",
+                "pb_com_sex_breast_oral_P_Begin_9": "“非得用这种羞耻的方式不可吗……”$self$眼眶发红地抖着肩膀，却不敢停下。",
+                "pb_com_sex_breast_oral_P_Begin_10": "$self$闭上眼，红着脸凑近了些：“……嗯，我会好好夹紧舔的。”",
+                "pb_com_sex_breast_oral_P_Begin_11": "“等、等等，用胸夹着还要舔吗……”$self$脸一下子红了，嘴上犹豫着却还是凑近了。",
+                "pb_com_sex_breast_oral_P_Begin_12": "“呜……我从来没做过这种事，别逼我……”$self$眼眶一下子红了，浑身直发抖。",
+                "pb_com_sex_breast_oral_P_Begin_13": "“第一次做这种事，心脏跳得好快……”$self$脸红透了，小心翼翼地含住前端。",
+                "pb_com_sex_breast_oral_P_Begin_14": "“这、这还是我第一次又用胸又用嘴……”$self$红着脸看向$target$，“要是弄得不好，你多担待点。”",
+                "pb_com_sex_breast_oral_P_Begin_15": "“我、我没做过这个，不知道夹得紧不紧……”$self$红着耳根试探着贴近。",
+                "pb_com_sex_breast_oral_P_Begin_16": "“第、第一次就要用嘴和胸一起吗……”$self$声音微微发抖，脸却红得厉害。",
+                "pb_com_sex_breast_oral_P_1": "时间仍旧静止，$self$连肌肉的反应都没有，只维持着起初的模样。",
+                "pb_com_sex_breast_oral_P_2": "时间仍停在原地，$self$的肉棒被怎么夹着舔弄都只维持着原本的姿态。",
+                "pb_com_sex_breast_oral_P_3": "$self$在睡梦里含糊地喘了声，腰窝微微沉了下去。",
+                "pb_com_sex_breast_oral_P_4": "$self$在睡梦中无意识地挺了挺胯，呼吸变得比刚才重了一点。",
+                "pb_com_sex_breast_oral_P_5": "昏迷中的$self$完全没有醒来的迹象，只有肉棒随着舔弄本能地跳动了一下。",
+                "pb_com_sex_breast_oral_P_6": "$self$低头喘息着，任由肉棒在柔软的胸部与湿热的口腔间来回磨蹭。",
+                "pb_com_sex_breast_oral_P_7": "$self$疼得吸了口凉气，下意识把胯往后撤：“……小心牙齿啊，刮痛了。”",
+                "pb_com_sex_breast_oral_P_8": "被绑着的$self$疼得倒抽了口气，忍不住往后缩：“嘶……！牙齿磕到了！”",
+                "pb_com_sex_breast_oral_P_9": "“哈啊……胸好软、嘴里也好热……”$self$舒服得眯起眼，呼吸越来越急。",
+                "pb_com_sex_breast_oral_P_10": "绑着的手腕拉扯得生疼，$self$却还是被下面的口交乳交弄得喘出声来：“唔……慢、慢点……”",
+                "pb_com_sex_breast_oral_P_11": "“唔……明明是第一次，怎么弄得这么舒服……”$self$惊讶地低头看着$target$。",
+                "pb_com_sex_breast_oral_P_12": "刚睡醒的$self$意识还有点模糊，只觉得下面被又夹又舔得发烫，呼吸渐渐乱了。",
+                "pb_com_sex_breast_oral_P_13": "看着$target$第一次做这种事手忙脚乱的样子，$self$忍住笑意喘了口气：“……别急，慢慢来。”",
+                "pb_com_sex_breast_oral_P_14": "$self$没停下手上的动作，一边用胸口夹紧摩擦，一边继续舔弄着$target$的龟头。",
+                "pb_com_sex_breast_oral_P_15": "“唔……好像抓到一点诀窍了……”$self$看着$target$的反应，惊讶又害羞地加快了节奏。",
+                "pb_com_sex_breast_oral_P_16": "刚醒过来就得给$target$做这种事，$self$吓得大气不敢出，只能僵在原地乖乖舔着。",
+                "pb_com_sex_breast_oral_P_17": "“嗯唔……一大早就让你这么精神……”$self$刚睡醒，懒洋洋地松开嘴笑了一声，又重新含上去。",
+                "pb_com_sex_breast_oral_P_18": "“唔……几点了就弄这个……”$self$迷迷糊糊地松口喘了声，脸颊泛红。",
+                "pb_com_sex_breast_oral_P_19": "感觉到嘴里的肉棒跳得越来越厉害，$self$低笑了一声：“挺舒服的吧？再帮你多舔几下。”",
+                "pb_com_sex_breast_oral_P_20": "明明自己害怕得直发抖，$target$却发出了舒服的喘息，$self$心里又委屈又难堪。",
+                "pb_com_sex_breast_oral_P_21": "“唔……好像摸到一点门道了……”$self$有点意外地抬眼看了看$target$。",
+                "pb_com_sex_breast_oral_P_22": "“唔……原来这样夹着舔你真的会舒服啊……”$self$惊讶又害羞地看着$target$。",
+                "pb_com_sex_breast_oral_P_23": "“哈啊……虽然还是有点生疏，但你好像挺喜欢的？”$self$红着脸喘了口气。",
+                "pb_com_sex_breast_oral_P_24": "“唔……你别喘得这么厉害，我都跟着紧张起来了……”$self$手还有点抖，脸红得厉害。",
+                "pb_com_sex_breast_oral_P_25": "“不舒服就自己解决啊！老挑刺干嘛！”$self$恼火地瞪了$target$一眼，干脆停了下来。",
+                "pb_com_sex_breast_oral_P_26": "“嘶……腮帮子有点酸了，是不是牙齿磕痛你了？”$self$皱起眉放慢了动作。",
+                "pb_com_sex_breast_oral_P_27": "“呜……我根本不会做这种事，你非要逼我……”$self$被呛得眼泪直掉，浑身发抖。",
+                "pb_com_sex_breast_oral_P_28": "“唔……果然没那么容易啊……”$self$手忙脚乱地退开半寸，脸涨得通红。",
+                "pb_com_sex_breast_oral_P_29": "“对、对不起……第一次做这个果然还是太笨拙了……”$self$红着脸停下来道歉。",
+                "pb_com_sex_breast_oral_P_30": "“呜……口水没咽下去，差点呛到了……”$self$红着脸咳了两声，有点不好意思。",
+                "pb_com_sex_breast_oral_P_31": "“都、都说了我是第一次，弄不好很正常吧……”$self$脸红着小声辩解了一句。",
+                "pb_com_sex_breast_oral_P_32": "刚醒过来就得给$target$做这种事，$self$吓得大气不敢出，只能僵在原地乖乖舔着。",
+                "pb_com_sex_breast_oral_P_33": "“嗯唔……一大早就让你这么精神……”$self$刚睡醒，懒洋洋地松开嘴笑了一声，又重新含上去。",
+                "pb_com_sex_breast_oral_P_34": "“唔……几点了就弄这个……”$self$迷迷糊糊地松口喘了声，脸颊泛红。",
+                "pb_com_sex_breast_oral_P_Refuse_1": "$self$皱起眉看向$target$，直接站直了身子：“要舔你自己去舔，我可不干这种差事。”",
+                "pb_com_sex_breast_oral_P_Refuse_2": "“别凑过来舔我下面！”$self$冷着脸一把推开$target$的肩膀。",
+                "pb_com_sex_breast_oral_P_Refuse_3": "刚醒就被人往下面凑，$self$瞬间清醒过来，皱起眉推开$target$：“……你干什么？”",
+                "pb_com_sex_breast_oral_P_Refuse_4": "刚睁开眼的$self$迷迷糊糊地按住下面，苦笑着推开$target$：“……才刚醒，别一上来就这么折腾啊。”",
+                "pb_com_sex_breast_oral_P_Refuse_5": "$self$红着脸按住$target$的肩膀，叹了口气：“……今天先别这样了，好不好？”",
+                "pb_com_sex_breast_oral_P_Refuse_6": "“等、等一下，这种事还是算了吧……”$self$脸颊发红，慌忙挡住$target$。",
+                "pb_com_sex_breast_oral_P_Refuse_7": "被$target$直接挡回来，$self$啧了一声，顺势退开半步：“行吧，你不乐意就算了。”",
+                "pb_com_sex_breast_oral_P_Ongoing_1": "发现$target$正站在旁边看着，$self$咬紧牙关忍住喘息，耳根红透了。",
+                "pb_com_sex_breast_oral_P_Ongoing_2": "$self$余光扫到站在一旁的$target$，脸瞬间烧得通红：“别、别盯着我看啊……”",
+                "pb_com_sex_breast_oral_P_Ongoing_3": "$self$朝旁观的$target$瞥了一眼，嘴里没停，含糊地咕哝了一声。",
+                "pb_com_sex_breast_oral_P_Refuse_8": "“别趁我刚醒就乱碰！”$self$护住腿间往后退了半步，脸色很不好看。",
+                "pb_com_sex_breast_oral_P_Refuse_9": "$self$睡意全无，警惕地盯着$target$：“我不喜欢这样，离远点。”",
+                "pb_com_sex_breast_oral_P_35": "“唔……”睡着的$self$嘴角微抿，似乎只当是在做什么湿热的梦。",
+                "pb_com_sex_breast_oral_P_36": "熟睡中的$self$发出细碎的鼻音，肉棒却在柔软的夹弄里越来越硬。",
+                "pb_com_sex_breast_oral_P_Climax_7": "$self$的脚趾骤然蜷缩起来，随即又随着脱力软绵绵地垂了下去。",
+                "pb_com_sex_breast_oral_P_Climax_8": "失去意识的$self$无法回应，只有紧绷的小腹在射精过后慢慢垮下来。",
+                "pb_com_sex_breast_oral_P_37": "“唔……”$self$偏开脸，指尖紧紧攥住了自己的掌心。",
+                "pb_com_sex_breast_oral_P_38": "龟头传来的吮吸感又热又沉，$self$闷哼一声，努力稳住自己的呼吸。",
+                "pb_com_sex_breast_oral_P_39": "“唔……果然还是有点生涩啊。”$self$低下头，感受着不太熟练的配合。",
+                "pb_com_sex_breast_oral_P_40": "$self$呼出一口热气：“第一次能做到这样已经不错了。”",
+                "pb_com_sex_breast_oral_P_41": "$self$害羞地抿了抿嘴，尽量让胸口和嘴唇的动作配合得更稳一些。",
+                "pb_com_sex_breast_oral_P_42": "“第一次就能让你有感觉，太好了……”$self$耳尖发烫地小声说道。",
+                "pb_com_sex_breast_oral_P_43": "胸口和嘴唇的动作总是错拍，$self$害羞地抿紧嘴：“……果然还是太不熟练了。”",
+                "pb_com_sex_breast_oral_P_44": "$self$尴尬地笑了笑，小心地把节奏放得更慢了些。",
+                "pb_com_sex_breast_oral_P_Climax_9": "炽热的快感顺着肉棒炸开，$self$仰起头短促地叫了一声，彻底释放了出来。",
+                "pb_com_sex_breast_oral_P_Climax_10": "“嗯啊……！别再舔了……！”$self$大口喘着气，眼角泛起一层水光。",
+                "pb_com_sex_breast_oral_P_Ongoing_4": "“哈啊……别看这边……”$self$在被舔弄的间隙偏过头，狼狈地避开$target$的视线。",
+                "pb_com_sex_breast_oral_P_Ongoing_5": "$self$攥紧了自己的手腕，当着$target$的面被这样侍奉让他浑身不自在。",
+                "pb_com_sex_breast_oral_P_Ongoing_6": "被$target$在旁边看着，$self$羞耻得收紧小腹，声音都变了调：“……唔！”",
+                "pb_com_sex_breast_oral_P_Ongoing_7": "“不准看……！”$self$一边忍着肉棒被夹舔的刺激，一边慌张地别过脸去。",
+                "pb_com_sex_breast_oral_P_45": "“好痛、停一下……”$self$被束缚得动弹不得，只能偏过头皱紧眉头。",
+                "pb_com_sex_breast_oral_P_46": "湿滑的舔弄突然变成生硬的刮擦，$self$挣了挣手腕，只觉得龟头一阵刺痛。",
+                "pb_com_sex_breast_oral_P_Refuse_10": "“唔，现在不太想做这个……”$self$有些不好意思地移开视线，小声拒绝道。",
+                "pb_com_sex_breast_oral_P_Refuse_11": "$self$疲惫地摇了摇头，勉强笑了笑：“换别的时候行吗？现在实在没精神。”",
+                "pb_com_sex_breast_oral_P_Begin_17": "$self$咬紧牙关忍着委屈，声音发颤：“别催我……我在舔了……”",
+                "pb_com_sex_breast_oral_P_Begin_18": "嘴里和胸前的压迫感让$self$阵阵发怵，只能低着头机械地动作。",
+                "pb_com_sex_breast_oral_P_47": "$self$的脑袋歪在一边，对下面的侍奉毫无知觉。",
+                "pb_com_sex_breast_oral_P_48": "除了胸口微弱的起伏，失去意识的$self$没有任何多余的动静。",
+                "pb_com_sex_breast_oral_P_49": "感觉到$target$的呼吸明显变重，$self$虽然紧张，动作却渐渐顺畅起来。",
+                "pb_com_sex_breast_oral_P_50": "$self$含糊地哼了一声，继续照着刚才的节奏用胸和舌头伺候。",
+                "pb_com_sex_breast_oral_P_Begin_19": "$self$抬眼瞥了$target$一下，害羞地小声道：“……别一直盯着我看，我会更紧张的。”",
+                "pb_com_sex_breast_oral_P_Begin_20": "嘴唇贴上陌生的热意，$self$有点手足无措，却还是乖乖动了起来。",
+                "pb_com_sex_breast_oral_P_Begin_21": "熟睡中的$self$呼吸均匀，对下面被夹住舔弄毫无察觉。",
+                "pb_com_sex_breast_oral_P_Begin_22": "$self$发出几声细碎的鼻音，身子依旧软绵绵地放平着。",
+                "pb_com_sex_breast_oral_P_51": "$self$迷糊地动了动肩膀，声音带着浓重的鼻音：“嗯……一醒来就弄这个……”",
+                "pb_com_sex_breast_oral_P_52": "睡意刚退，$self$对腿间的刺激还有点迟钝，只是本能地喘了口气。",
+                "pb_com_sex_breast_oral_P_Climax_11": "$self$的眉头紧了又松，在熟睡中无意识地迎着高潮剧烈喘息了几口。",
+                "pb_com_sex_breast_oral_P_Climax_12": "就算射了出来，$self$也只是偏了偏脸，很快又陷入沉睡般的平缓呼吸。",
+                "pb_com_sex_breast_oral_P_53": "胸口和嘴的配合有点乱，弄得$self$十分难受，忍不住闷哼着拧起眉。",
+                "pb_com_sex_breast_oral_P_54": "“唔……这样夹着舔一点也不舒服。”$self$皱着眉抱怨了一句。",
+                "pb_com_sex_breast_oral_P_Begin_23": "$self$深吸了一口气，生涩地伸出舌尖：“……哪里不舒服的话，你直接跟我说。”",
+                "pb_com_sex_breast_oral_P_Begin_24": "第一次用嘴和胸一起侍奉别人，$self$脸颊发热，动作略显笨拙。",
+                "pb_com_sex_breast_oral_P_Begin_25": "$self$紧张得指尖都在颤，犹豫着贴上去：“……好、好吧，我试试看，别笑话我。”",
+                "pb_com_sex_breast_oral_P_Begin_26": "面对从未经历过的亲密接触，$self$害羞得不敢直视$target$，只好低头照做。",
+                "pb_com_sex_breast_oral_P_55": "$self$慌张地眨了眨眼，趁换气的空当小声说：“我、我会好好弄的……别生气……”",
+                "pb_com_sex_breast_oral_P_56": "刚醒的$self$声音发颤，顺从地把胸口夹得更紧了些，生怕惹恼对方。",
+                "pb_com_sex_breast_oral_P_57": "“唔……”$self$换了口气，调整了一下胸口的贴合度。",
+                "pb_com_sex_breast_oral_P_58": "$self$安静地埋头侍奉着，舌尖和胸肉交替刺激着前端。",
+                "pb_com_sex_breast_oral_P_59": "刚醒来的$self$还有点发懵，嘴角却忍不住弯了一下：“真是拿你没办法……”",
+                "pb_com_sex_breast_oral_P_60": "$self$懒散地呼出一口气，靠在$target$身前慢慢舔弄着。",
+                "pb_com_sex_breast_oral_P_61": "第一次尝试没能抓准节奏，$self$有些局促地舔了舔嘴唇：“……抱歉。”",
+                "pb_com_sex_breast_oral_P_62": "$self$低头喘了口气，笨拙地重新调整了一下胸口的位置。",
+                "pb_com_sex_breast_oral_P_Begin_27": "熟睡中的$self$微微偏了偏头，并没有被腿间的湿热惊醒。",
+                "pb_com_sex_breast_oral_P_Begin_28": "$self$的眉头在梦里轻轻动了一下，嘴里漏出几声听不清的呓语。",
+                "pb_com_sex_breast_oral_P_63": "$self$的视线定在半空，对$target$在腿间的动作毫无感知。",
+                "pb_com_sex_breast_oral_P_64": "一切声音仿佛都被隔绝了，$self$僵立在原处一动不动。",
+                "pb_com_sex_breast_oral_P_Begin_29": "$self$吸了口气，小声嘟囔道：“真拿你没办法……可别笑我笨手笨脚的。”",
+                "pb_com_sex_breast_oral_P_Begin_30": "“那、那我开始了哦？”$self$耳尖红得厉害，有些紧张地贴上$target$。",
+                "pb_com_sex_breast_oral_P_65": "$self$慌张地眨了眨眼，趁换气的空当小声说：“我、我会好好弄的……别生气……”",
+                "pb_com_sex_breast_oral_P_66": "刚醒的$self$声音发颤，顺从地把胸口夹得更紧了些，生怕惹恼对方。",
+                "pb_com_sex_breast_oral_P_67": "睡意还没散干净，$self$红着脸贴着$target$的肉棒磨蹭，嗓音软绵绵的。",
+                "pb_com_sex_breast_oral_P_68": "$self$眯起眼打了个小哈欠，接着又乖乖用胸口和舌头继续侍奉。",
+                "pb_com_sex_breast_oral_P_69": "牙齿不小心轻磕到了一下，$self$吓得赶紧停住：“……没、没弄伤你吧？”",
+                "pb_com_sex_breast_oral_P_70": "$self$紧张得肩膀发抖，又羞又急地换了个轻柔些的姿势。",
+                "pb_com_sex_breast_oral_P_71": "睡着的$self$并没有醒过来，只是本能地迎着温热的舔弄轻轻颤了颤。",
+                "pb_com_sex_breast_oral_P_72": "$self$的呼吸变得沉重了些，人却还沉在睡梦里。",
+                "pb_com_sex_breast_oral_P_73": "看着$target$不太舒服的样子，$self$有些失望地叹了口气：“抱歉，我再调整一下角度。”",
+                "pb_com_sex_breast_oral_P_74": "“唔……用胸和嘴一起配合果然还是有点难啊。”$self$苦着脸舔了舔嘴唇。",
+                "pb_com_sex_breast_oral_P_75": "刚醒来的$self$还有点发懵，嘴角却忍不住弯了一下：“真是拿你没办法……”",
+                "pb_com_sex_breast_oral_P_76": "$self$懒散地呼出一口气，靠在$target$身前慢慢舔弄着。",
+                "pb_com_sex_breast_oral_P_77": "睡意还没散干净，$self$红着脸贴着$target$的肉棒磨蹭，嗓音软绵绵的。",
+                "pb_com_sex_breast_oral_P_78": "$self$眯起眼打了个小哈欠，接着又乖乖用胸口和舌头继续侍奉。",
+                "pb_com_sex_breast_oral_P_79": "$target$生疏却认真的舔弄让$self$喘出声来：“哈啊……比我想象的还厉害。”",
+                "pb_com_sex_breast_oral_P_80": "$self$吸了口气，忍不住摸了摸$target$的头：“……挺有天赋的嘛。”",
+                "pb_com_sex_breast_oral_P_81": "$self$的目光毫无焦距地落在前方，脸上没有任何表情变化。",
+                "pb_com_sex_breast_oral_P_82": "周围安静得连呼吸声都听不见，$self$像尊人偶一样任由动作继续。",
+                "pb_com_sex_breast_oral_P_83": "嘴唇被先走液弄得湿滑起来，$self$红着脸小声道：“别、别喘得那么大声啊……”",
+                "pb_com_sex_breast_oral_P_84": "$self$抿着嘴专心用胸口夹紧磨蹭，耳根烫得厉害。",
+                "pb_com_sex_breast_oral_P_Climax_13": "看着$target$在身前的模样，$self$低哼一声，整个人猛地泄了力。",
+                "pb_com_sex_breast_oral_P_Climax_14": "“哈啊……受不了了……”$self$呼吸急促地撑住身体，在激颤中停顿了好几秒。",
+                "pb_com_sex_breast_oral_P_Begin_31": "$self$试着往后缩了缩胯，被束缚拉住后只好闷声喘了口气。",
+                "pb_com_sex_breast_oral_P_Begin_32": "“别乱舔那里……”$self$挣不开身上的束缚，声音有点发紧。",
+                "pb_com_sex_breast_oral_P_85": "嘴和胸的动作没配合好，$self$有些窘迫地咬住嘴唇：“……是不是弄疼你了？”",
+                "pb_com_sex_breast_oral_P_86": "$self$沮丧地垂下眼帘，小声说：“……我再试一次，你教教我吧。”",
+                "pb_com_sex_breast_oral_P_Begin_33": "肉棒被柔软和湿热同时裹住，$self$喉咙里溢出一声闷哼。",
+                "pb_com_sex_breast_oral_P_Begin_34": "$self$偏过头喘了口气：“……慢点舔，有点受不住。”",
+                "pb_com_sex_breast_oral_P_Refuse_12": "“反应这么大干嘛，不弄就是了。”$self$摊了摊手，收回了动作。",
+                "pb_com_sex_breast_oral_P_Refuse_13": "$self$被$target$拒绝后也没再强求，只是有些扫兴地直起身子。",
+                "pb_com_sex_breast_oral_P_Refuse_14": "“别拿这种事使唤我。”$self$冷着脸站着没动，一口回绝了$target$的命令。",
+                "pb_com_sex_breast_oral_P_Refuse_15": "$self$摇了摇头：“这命令我没法接，你找别人吧。”",
+                "pb_com_sex_breast_oral_P_Begin_35": "$self$闭着眼一动不动，连肌肉都没怎么绷紧。",
+                "pb_com_sex_breast_oral_P_Begin_36": "失去意识的$self$任由$target$动作，呼吸又浅又慢。",
+                "pb_com_sex_breast_oral_P_Refuse_16": "$self$叹了口气，语气软下来：“我知道你不是坏心，但现在真不想这么弄。”",
+                "pb_com_sex_breast_oral_P_Refuse_17": "“别开玩笑了……”$self$有些窘迫地往后退了半步，摆手拒绝。",
+                "pb_com_sex_breast_oral_P_87": "“唔……别这么抓着我的头……”$self$含泪咽下一口唾沫，只能继续应付。",
+                "pb_com_sex_breast_oral_P_88": "$self$颤抖着维持着夹弄的姿势，只盼着快点结束。",
+                "pb_com_sex_breast_oral_P_89": "嘴里的先走液让$self$有点无措，但看着$target$舒服的样子还是没停下。",
+                "pb_com_sex_breast_oral_P_90": "$self$吸了口气，生涩却认真地继续舔弄着龟头。",
+                "pb_com_sex_breast_oral_P_Climax_15": "$self$的目光直直停在前方，唯有肉棒本能地随着余波微微跳动。",
+                "pb_com_sex_breast_oral_P_Climax_16": "静止的空间里听不见任何喘息，$self$像人偶般僵立在原地。",
+                "pb_com_sex_breast_oral_P_Begin_37": "停滞的时间里，$self$眼神空洞地望着前方，呼吸也停在那一刻。",
+                "pb_com_sex_breast_oral_P_Begin_38": "$self$的肌肉没有一点绷紧，像件摆设一样站在那儿。",
+                "pb_com_sex_breast_oral_P_91": "$self$想躲却被束缚卡住，只能仰起脖子低喘，龟头在口腔里越来越烫。",
+                "pb_com_sex_breast_oral_P_92": "“哈啊……别一直舔那个地方……”$self$被绑着无处可躲，声音软得不像话。",
+                "pb_com_sex_breast_oral_P_93": "嘴里一阵发苦发酸，$self$慌乱地松开嘴喘气，生怕$target$发火。",
+                "pb_com_sex_breast_oral_P_94": "“别打我……我已经尽力在夹了……”$self$含泪低声求饶道。",
+                "pb_com_sex_breast_oral_P_Climax_17": "$self$嘴里的动作猛地乱了拍，狼狈地偏头喘气：“混蛋……别看我这边……”",
+                "pb_com_sex_breast_oral_P_Climax_18": "“哈啊……！”$self$又气又急，在高潮的余波里浑身发软。",
+                "pb_com_sex_breast_oral_P_95": "舌尖绕着龟头打转，加上奶子的挤压，让$self$忍不住低哼一声。",
+                "pb_com_sex_breast_oral_P_96": "“别、别一边夹一边这么用力吸啊……”$self$咬住下唇，额角渗出了一层薄汗。",
+                "pb_com_sex_breast_oral_P_Begin_39": "时间静止的瞬间里，$self$视线定在半空，胸口没有起伏。",
+                "pb_com_sex_breast_oral_P_Begin_40": "$self$像尊人偶般停在原处，连睫毛都没颤一下。",
+                "pb_com_sex_breast_oral_P_Ongoing_8": "察觉到$target$在旁边看着，$self$动作顿了顿，随即又照常夹紧肉棒舔弄起来。",
+                "pb_com_sex_breast_oral_P_Ongoing_9": "$self$抬眼扫过$target$，当着旁观者的面继续埋头侍奉身前的人。",
+                "pb_com_sex_breast_oral_P_Begin_41": "害怕得嗓音都在颤，$self$还是被迫含住龟头，眼泪顺着眼角滑了下来。",
+                "pb_com_sex_breast_oral_P_Begin_42": "“好恶心……别硬塞进来……”$self$惊慌地闭紧眼睛，却不敢推开$target$。",
+                "pb_com_sex_breast_oral_P_Begin_43": "用胸口裹住$target$滚烫的肉棒，$self$耳根发烫，贴着龟头轻声问：“这样舒服吗？”",
+                "pb_com_sex_breast_oral_P_Begin_44": "“别紧张……交给我吧。”$self$软着声音安抚了一句，伸出舌尖轻轻舔上去。",
+                "pb_com_sex_breast_oral_P_Refuse_18": "$self$往后退开几步，厌恶地瞪着$target$：“少来恶心人。”",
+                "pb_com_sex_breast_oral_P_Refuse_19": "“滚远点，谁准你碰这儿的？”$self$沉下脸，毫不客气地挡开了动作。",
+                "pb_com_sex_breast_oral_P_Refuse_20": "$self$揉了揉眼睛，带着几分无奈摇头：“现在实在没力气陪你弄这个，换个时候吧。”",
+                "pb_com_sex_breast_oral_P_Refuse_21": "“唔……别闹，我还没完全睡醒呢。”$self$打了个哈欠，往后退了半步。",
+                "pb_com_sex_breast_oral_P_97": "$self$撇着嘴移开视线，委屈又生气地嘟囔：“明明是你自己硬要我用胸和嘴一起的……”",
+                "pb_com_sex_breast_oral_P_98": "“烦死了……爱舒不舒服。”$self$冷着脸低头，动作敷衍了起来。",
+                "pb_com_sex_breast_oral_P_99": "$self$顺着$target$的反应加快了胸口上下挤压的节奏，眼里带着温和的笑意。",
+                "pb_com_sex_breast_oral_P_100": "“都硬成这样了……想射的时候直接告诉我哦。”$self$松开嘴轻声道。",
+                "pb_com_sex_breast_oral_P_101": "第一次尝试就得到了正面的回应，$self$红着脸笑起来，舔得更加卖力了。",
+                "pb_com_sex_breast_oral_P_102": "$self$松开嘴喘了口气，眼里满是欢喜：“……我好像有点上手了。”",
+                "pb_com_sex_breast_oral_P_Begin_45": "$self$紧张得咽了口唾沫，却还是鼓起勇气贴上去，小声说：“如果是你的话，我想试试看。”",
+                "pb_com_sex_breast_oral_P_Begin_46": "滚烫的肉棒贴在胸口和唇边，$self$害羞地眯起眼：“……我尽量学着伺候好你。”",
+                "pb_com_sex_breast_oral_P_Begin_47": "感觉到$target$笨拙的舌尖和胸口，$self$吸了口气：“……别紧张，慢点来就行。”",
+                "pb_com_sex_breast_oral_P_Begin_48": "$self$微微一愣，随即放松了些：“唔……动作好生疏啊，小心别磕到牙。”"
             },
             "en-us": {}
         }

@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_breast_P_Climax_1"
+                                "pb_com_sex_breast_P_Climax_1",
+                                "pb_com_sex_breast_P_Climax_11",
+                                "pb_com_sex_breast_P_Climax_12"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_breast_P_Climax_2"
+                                "pb_com_sex_breast_P_Climax_2",
+                                "pb_com_sex_breast_P_Climax_15",
+                                "pb_com_sex_breast_P_Climax_16"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_breast_P_Climax_3"
+                                "pb_com_sex_breast_P_Climax_3",
+                                "pb_com_sex_breast_P_Climax_9",
+                                "pb_com_sex_breast_P_Climax_10"
                             ]
                         },
                         {
                             "requireSelfReceiver": true,
                             "_comment": "受方 被乳交 高潮",
                             "responses": [
-                                "pb_com_sex_breast_P_Climax_4"
+                                "pb_com_sex_breast_P_Climax_4",
+                                "pb_com_sex_breast_P_Climax_13",
+                                "pb_com_sex_breast_P_Climax_14"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -85,7 +93,9 @@
                                     ],
                                     "_comment": "2.4.1 攻方 乳交 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_P_Climax_6"
+                                        "pb_com_sex_breast_P_Climax_6",
+                                        "pb_com_sex_breast_P_Climax_17",
+                                        "pb_com_sex_breast_P_Climax_18"
                                     ]
                                 }
                             ],
@@ -96,7 +106,9 @@
                             ],
                             "_comment": "2.4.2 攻方 乳交 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_breast_P_Climax_5"
+                                "pb_com_sex_breast_P_Climax_5",
+                                "pb_com_sex_breast_P_Climax_7",
+                                "pb_com_sex_breast_P_Climax_8"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -131,7 +143,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_sex_breast_P_Begin_1"
+                                "pb_com_sex_breast_P_Begin_1",
+                                "pb_com_sex_breast_P_Begin_11",
+                                "pb_com_sex_breast_P_Begin_12"
                             ]
                         },
                         {
@@ -149,7 +163,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_sex_breast_P_Begin_2"
+                                "pb_com_sex_breast_P_Begin_2",
+                                "pb_com_sex_breast_P_Begin_13",
+                                "pb_com_sex_breast_P_Begin_14"
                             ]
                         },
                         {
@@ -169,7 +185,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_breast_P_Begin_3"
+                                        "pb_com_sex_breast_P_Begin_3",
+                                        "pb_com_sex_breast_P_Begin_19",
+                                        "pb_com_sex_breast_P_Begin_20"
                                     ]
                                 }
                             ]
@@ -184,12 +202,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_breast_P_Begin_5"
+                                        "pb_com_sex_breast_P_Begin_5",
+                                        "pb_com_sex_breast_P_Begin_9",
+                                        "pb_com_sex_breast_P_Begin_10"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_breast_P_Begin_4"
+                                "pb_com_sex_breast_P_Begin_4",
+                                "pb_com_sex_breast_P_Begin_17",
+                                "pb_com_sex_breast_P_Begin_18"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -204,7 +226,9 @@
                             },
                             "_comment": "2.2.2 开始乳交 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_sex_breast_P_Begin_6"
+                                "pb_com_sex_breast_P_Begin_6",
+                                "pb_com_sex_breast_P_Begin_23",
+                                "pb_com_sex_breast_P_Begin_24"
                             ],
                             "variants": [
                                 {
@@ -220,7 +244,9 @@
                                     ],
                                     "_comment": "2.1.1 开始乳交 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_P_Begin_7"
+                                        "pb_com_sex_breast_P_Begin_7",
+                                        "pb_com_sex_breast_P_Begin_21",
+                                        "pb_com_sex_breast_P_Begin_22"
                                     ]
                                 },
                                 {
@@ -234,7 +260,9 @@
                                     ],
                                     "_comment": "2.2.1 开始乳交 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_P_Begin_8"
+                                        "pb_com_sex_breast_P_Begin_8",
+                                        "pb_com_sex_breast_P_Begin_15",
+                                        "pb_com_sex_breast_P_Begin_16"
                                     ]
                                 }
                             ],
@@ -276,7 +304,9 @@
                             ],
                             "_comment": "2.3.1 时停中 乳交 口上文",
                             "responses": [
-                                "pb_com_sex_breast_P_1"
+                                "pb_com_sex_breast_P_1",
+                                "pb_com_sex_breast_P_29",
+                                "pb_com_sex_breast_P_30"
                             ]
                         },
                         {
@@ -294,7 +324,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 乳交 口上文",
                             "responses": [
-                                "pb_com_sex_breast_P_2"
+                                "pb_com_sex_breast_P_2",
+                                "pb_com_sex_breast_P_43",
+                                "pb_com_sex_breast_P_44"
                             ]
                         },
                         {
@@ -314,7 +346,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_breast_P_3"
+                                        "pb_com_sex_breast_P_3",
+                                        "pb_com_sex_breast_P_45",
+                                        "pb_com_sex_breast_P_46"
                                     ]
                                 }
                             ]
@@ -334,12 +368,16 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_breast_P_6"
+                                                "pb_com_sex_breast_P_6",
+                                                "pb_com_sex_breast_P_39",
+                                                "pb_com_sex_breast_P_40"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_breast_P_5"
+                                        "pb_com_sex_breast_P_5",
+                                        "pb_com_sex_breast_P_51",
+                                        "pb_com_sex_breast_P_52"
                                     ]
                                 },
                                 {
@@ -354,12 +392,16 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_breast_P_8"
+                                                "pb_com_sex_breast_P_8",
+                                                "pb_com_sex_breast_P_59",
+                                                "pb_com_sex_breast_P_60"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_breast_P_7"
+                                        "pb_com_sex_breast_P_7",
+                                        "pb_com_sex_breast_P_47",
+                                        "pb_com_sex_breast_P_48"
                                     ]
                                 },
                                 {
@@ -369,12 +411,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_breast_P_9"
+                                        "pb_com_sex_breast_P_9",
+                                        "pb_com_sex_breast_P_27",
+                                        "pb_com_sex_breast_P_28"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_breast_P_4"
+                                "pb_com_sex_breast_P_4",
+                                "pb_com_sex_breast_P_33",
+                                "pb_com_sex_breast_P_34"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -389,7 +435,9 @@
                             },
                             "_comment": "施方 com_sex_breast_P 结果",
                             "responses": [
-                                "pb_com_sex_breast_P_10"
+                                "pb_com_sex_breast_P_10",
+                                "pb_com_sex_breast_P_55",
+                                "pb_com_sex_breast_P_56"
                             ],
                             "variants": [
                                 {
@@ -428,7 +476,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 乳交 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_breast_P_13"
+                                                        "pb_com_sex_breast_P_13",
+                                                        "pb_com_sex_breast_P_49",
+                                                        "pb_com_sex_breast_P_50"
                                                     ]
                                                 },
                                                 {
@@ -445,7 +495,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 乳交 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_breast_P_14"
+                                                        "pb_com_sex_breast_P_14",
+                                                        "pb_com_sex_breast_P_41",
+                                                        "pb_com_sex_breast_P_42"
                                                     ]
                                                 }
                                             ],
@@ -457,7 +509,9 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_breast_P_12"
+                                                "pb_com_sex_breast_P_12",
+                                                "pb_com_sex_breast_P_25",
+                                                "pb_com_sex_breast_P_26"
                                             ]
                                         },
                                         {
@@ -473,7 +527,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 乳交 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_breast_P_15"
+                                                "pb_com_sex_breast_P_15",
+                                                "pb_com_sex_breast_P_35",
+                                                "pb_com_sex_breast_P_36"
                                             ]
                                         }
                                     ],
@@ -488,7 +544,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_breast_P_11"
+                                        "pb_com_sex_breast_P_11",
+                                        "pb_com_sex_breast_P_21",
+                                        "pb_com_sex_breast_P_22"
                                     ]
                                 },
                                 {
@@ -497,7 +555,9 @@
                                     },
                                     "_comment": "2.2.6 ($self$) 乳交 结果负面 未允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_P_16"
+                                        "pb_com_sex_breast_P_16",
+                                        "pb_com_sex_breast_P_31",
+                                        "pb_com_sex_breast_P_32"
                                     ],
                                     "extraSelfPortraitTags": [
                                         "sex",
@@ -526,7 +586,9 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 乳交 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_breast_P_17"
+                                                "pb_com_sex_breast_P_17",
+                                                "pb_com_sex_breast_P_57",
+                                                "pb_com_sex_breast_P_58"
                                             ]
                                         }
                                     ]
@@ -554,7 +616,9 @@
                                             ],
                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 乳交 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_breast_P_19"
+                                                "pb_com_sex_breast_P_19",
+                                                "pb_com_sex_breast_P_37",
+                                                "pb_com_sex_breast_P_38"
                                             ]
                                         },
                                         {
@@ -571,7 +635,9 @@
                                             ],
                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 乳交 无允许 好意 口上文",
                                             "responses": [
-                                                "pb_com_sex_breast_P_20"
+                                                "pb_com_sex_breast_P_20",
+                                                "pb_com_sex_breast_P_53",
+                                                "pb_com_sex_breast_P_54"
                                             ]
                                         }
                                     ],
@@ -583,7 +649,9 @@
                                         "submissive"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_breast_P_18"
+                                        "pb_com_sex_breast_P_18",
+                                        "pb_com_sex_breast_P_23",
+                                        "pb_com_sex_breast_P_24"
                                     ]
                                 }
                             ]
@@ -607,7 +675,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_breast_P_Refuse_1"
+                                "pb_com_sex_breast_P_Refuse_1",
+                                "pb_com_sex_breast_P_Refuse_8",
+                                "pb_com_sex_breast_P_Refuse_9"
                             ]
                         },
                         {
@@ -660,13 +730,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 乳交 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_breast_P_Refuse_4"
+                                                "pb_com_sex_breast_P_Refuse_4",
+                                                "pb_com_sex_breast_P_Refuse_14",
+                                                "pb_com_sex_breast_P_Refuse_15"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 乳交 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_breast_P_Refuse_3"
+                                        "pb_com_sex_breast_P_Refuse_3",
+                                        "pb_com_sex_breast_P_Refuse_12",
+                                        "pb_com_sex_breast_P_Refuse_13"
                                     ]
                                 },
                                 {
@@ -686,7 +760,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 乳交 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_P_Refuse_5"
+                                        "pb_com_sex_breast_P_Refuse_5",
+                                        "pb_com_sex_breast_P_Refuse_10",
+                                        "pb_com_sex_breast_P_Refuse_11"
                                     ]
                                 },
                                 {
@@ -705,12 +781,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 乳交 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_breast_P_Refuse_6"
+                                        "pb_com_sex_breast_P_Refuse_6",
+                                        "pb_com_sex_breast_P_Refuse_20",
+                                        "pb_com_sex_breast_P_Refuse_21"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_breast_P_Refuse_2"
+                                "pb_com_sex_breast_P_Refuse_2",
+                                "pb_com_sex_breast_P_Refuse_16",
+                                "pb_com_sex_breast_P_Refuse_17"
                             ]
                         },
                         {
@@ -721,7 +801,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_breast_P_Refuse_7"
+                                "pb_com_sex_breast_P_Refuse_7",
+                                "pb_com_sex_breast_P_Refuse_18",
+                                "pb_com_sex_breast_P_Refuse_19"
                             ]
                         }
                     ],
@@ -744,12 +826,16 @@
                                         "targetBaseID": "PLAYER"
                                     },
                                     "responses": [
-                                        "pb_com_sex_breast_P_Ongoing_2"
+                                        "pb_com_sex_breast_P_Ongoing_2",
+                                        "pb_com_sex_breast_P_Ongoing_8",
+                                        "pb_com_sex_breast_P_Ongoing_9"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_breast_P_Ongoing_1"
+                                "pb_com_sex_breast_P_Ongoing_1",
+                                "pb_com_sex_breast_P_Ongoing_6",
+                                "pb_com_sex_breast_P_Ongoing_7"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -763,7 +849,9 @@
                             },
                             "_comment": "施方 com_sex_breast_P 进行中",
                             "responses": [
-                                "pb_com_sex_breast_P_Ongoing_3"
+                                "pb_com_sex_breast_P_Ongoing_3",
+                                "pb_com_sex_breast_P_Ongoing_4",
+                                "pb_com_sex_breast_P_Ongoing_5"
                             ]
                         }
                     ],
@@ -775,50 +863,138 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_breast_P_Climax_1": "(unimplemented)",
-                "pb_com_sex_breast_P_Climax_2": "(unimplemented)",
-                "pb_com_sex_breast_P_Climax_3": "(unimplemented)",
-                "pb_com_sex_breast_P_Climax_4": "(unimplemented)",
-                "pb_com_sex_breast_P_Climax_5": "(unimplemented)",
-                "pb_com_sex_breast_P_Climax_6": "(unimplemented)",
-                "pb_com_sex_breast_P_Begin_1": "(unimplemented)",
-                "pb_com_sex_breast_P_Begin_2": "(unimplemented)",
-                "pb_com_sex_breast_P_Begin_3": "(unimplemented)",
-                "pb_com_sex_breast_P_Begin_4": "(unimplemented)",
-                "pb_com_sex_breast_P_Begin_5": "(unimplemented)",
-                "pb_com_sex_breast_P_Begin_6": "(unimplemented)",
-                "pb_com_sex_breast_P_Begin_7": "(unimplemented)",
-                "pb_com_sex_breast_P_Begin_8": "(unimplemented)",
-                "pb_com_sex_breast_P_1": "(unimplemented)",
-                "pb_com_sex_breast_P_2": "(unimplemented)",
-                "pb_com_sex_breast_P_3": "(unimplemented)",
-                "pb_com_sex_breast_P_4": "(unimplemented)",
-                "pb_com_sex_breast_P_5": "(unimplemented)",
-                "pb_com_sex_breast_P_6": "(unimplemented)",
-                "pb_com_sex_breast_P_7": "(unimplemented)",
-                "pb_com_sex_breast_P_8": "(unimplemented)",
-                "pb_com_sex_breast_P_9": "(unimplemented)",
-                "pb_com_sex_breast_P_10": "(unimplemented)",
-                "pb_com_sex_breast_P_11": "(unimplemented)",
-                "pb_com_sex_breast_P_12": "(unimplemented)",
-                "pb_com_sex_breast_P_13": "(unimplemented)",
-                "pb_com_sex_breast_P_14": "(unimplemented)",
-                "pb_com_sex_breast_P_15": "(unimplemented)",
-                "pb_com_sex_breast_P_16": "(unimplemented)",
-                "pb_com_sex_breast_P_17": "(unimplemented)",
-                "pb_com_sex_breast_P_18": "(unimplemented)",
-                "pb_com_sex_breast_P_19": "(unimplemented)",
-                "pb_com_sex_breast_P_20": "(unimplemented)",
-                "pb_com_sex_breast_P_Refuse_1": "(unimplemented)",
-                "pb_com_sex_breast_P_Refuse_2": "(unimplemented)",
-                "pb_com_sex_breast_P_Refuse_3": "(unimplemented)",
-                "pb_com_sex_breast_P_Refuse_4": "(unimplemented)",
-                "pb_com_sex_breast_P_Refuse_5": "(unimplemented)",
-                "pb_com_sex_breast_P_Refuse_6": "(unimplemented)",
-                "pb_com_sex_breast_P_Refuse_7": "(unimplemented)",
-                "pb_com_sex_breast_P_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_breast_P_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_breast_P_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_breast_P_Climax_1": "时间仍旧停滞，$self$连射精的瞬间也像被冻住了一样，脸上没有一点波澜。",
+                "pb_com_sex_breast_P_Climax_2": "睡梦中的$self$猛地挺了一下腰，嘴里溢出几声破碎的闷哼，却还是没醒。",
+                "pb_com_sex_breast_P_Climax_3": "昏迷中的$self$只是本能地挺了挺胯，喉咙里滚出一声毫无意识的低吟。",
+                "pb_com_sex_breast_P_Climax_4": "“哈啊……不行、要射在胸上了……！”$self$紧抓着$target$的肩膀，整个人猛地颤了起来。",
+                "pb_com_sex_breast_P_Climax_5": "“不、不要……怎么会光是给别人乳交就……”$self$羞愤地咬紧嘴唇，却怎么也压不住高潮的战栗。",
+                "pb_com_sex_breast_P_Climax_6": "“唔……光是这样夹着你我也快……”$self$喘息陡然加重，浑身绷紧着迎来了高潮。",
+                "pb_com_sex_breast_P_Begin_1": "$self$维持着原本的姿势一动不动，连肉棒被夹进胸口也没有半点反应。",
+                "pb_com_sex_breast_P_Begin_2": "$self$在睡梦里含糊地哼了一声，呼吸却依旧平稳。",
+                "pb_com_sex_breast_P_Begin_3": "昏迷中的$self$浑身软绵绵的，腿间被胸部裹住也没有半点反应。",
+                "pb_com_sex_breast_P_Begin_4": "“唔……好软……”$self$呼出一口热气，腰腹下意识绷紧了些。",
+                "pb_com_sex_breast_P_Begin_5": "手脚都被绑着躲不开，$self$只能咬紧牙关倒抽一口气：“……你想干什么？”",
+                "pb_com_sex_breast_P_Begin_6": "“非得让我用胸做这种事吗……”$self$眼眶发红地抖着肩膀，却不敢停下。",
+                "pb_com_sex_breast_P_Begin_7": "$self$闭上眼，红着脸凑近了些：“……嗯，我会好好夹紧的。”",
+                "pb_com_sex_breast_P_Begin_8": "“等、等等，突然让我用胸帮你弄这个……”$self$脸一下子红了，却还是乖乖凑近。",
+                "pb_com_sex_breast_P_1": "时间仍停在原地，$self$的肉棒被怎么夹着搓弄都只维持着原本的姿态。",
+                "pb_com_sex_breast_P_2": "$self$在睡梦中无意识地挺了挺胯，呼吸变得比刚才重了一点。",
+                "pb_com_sex_breast_P_3": "昏迷中的$self$完全没有醒来的迹象，只有肉棒随着挤压本能地跳动了一下。",
+                "pb_com_sex_breast_P_4": "$self$低头喘息着，任由肉棒在两团胸肉间来回磨蹭。",
+                "pb_com_sex_breast_P_5": "$self$疼得吸了口凉气，下意识把胯往后撤：“……夹得太生硬了。”",
+                "pb_com_sex_breast_P_6": "被绑着的$self$皱起眉往后缩了缩胯：“……根本夹不紧啊。”",
+                "pb_com_sex_breast_P_7": "“哈啊……好软好热……”$self$舒服得眯起眼，呼吸越来越急。",
+                "pb_com_sex_breast_P_8": "绑着的手腕拉扯得生疼，$self$却还是被胸口的挤弄弄得喘出声来：“唔……慢、慢点……”",
+                "pb_com_sex_breast_P_9": "刚睡醒的$self$意识还有点模糊，只觉得下面被软肉裹得发烫，呼吸渐渐乱了。",
+                "pb_com_sex_breast_P_10": "$self$没停下手上的动作，继续用胸口夹紧$target$的肉棒上下摩擦。",
+                "pb_com_sex_breast_P_11": "“唔……好像抓到一点诀窍了……”$self$看着$target$的反应，惊讶又害羞地加快了节奏。",
+                "pb_com_sex_breast_P_12": "刚醒过来就得给$target$做这种事，$self$吓得大气不敢出，只能僵在原地乖乖夹着。",
+                "pb_com_sex_breast_P_13": "“嗯……一大早就让你这么精神……”$self$刚睡醒，懒洋洋地笑了一声，用胸口夹紧磨蹭。",
+                "pb_com_sex_breast_P_14": "“唔……几点了就弄这个……”$self$迷迷糊糊地喘了声，脸颊泛红。",
+                "pb_com_sex_breast_P_15": "感觉到胸间的肉棒跳得越来越厉害，$self$低笑了一声：“挺舒服的吧？再帮你夹紧点。”",
+                "pb_com_sex_breast_P_16": "“不舒服就自己解决啊！老挑刺干嘛！”$self$恼火地瞪了$target$一眼，干脆停了下来。",
+                "pb_com_sex_breast_P_17": "“嘶……手臂有点酸了，是不是夹痛你了？”$self$皱起眉放慢了动作。",
+                "pb_com_sex_breast_P_18": "刚醒过来就得给$target$做这种事，$self$吓得大气不敢出，只能僵在原地乖乖夹着。",
+                "pb_com_sex_breast_P_19": "“嗯……一大早就让你这么精神……”$self$刚睡醒，懒洋洋地笑了一声，用胸口夹紧磨蹭。",
+                "pb_com_sex_breast_P_20": "“唔……几点了就弄这个……”$self$迷迷糊糊地喘了声，脸颊泛红。",
+                "pb_com_sex_breast_P_Refuse_1": "$self$皱起眉看向$target$，直接站直了身子：“要夹你自己去夹，我可不干这种差事。”",
+                "pb_com_sex_breast_P_Refuse_2": "“别凑过来蹭我下面！”$self$冷着脸一把推开$target$的肩膀。",
+                "pb_com_sex_breast_P_Refuse_3": "刚醒就被人往下面凑，$self$瞬间清醒过来，皱起眉推开$target$：“……你干什么？”",
+                "pb_com_sex_breast_P_Refuse_4": "刚睁开眼的$self$迷迷糊糊地按住下面，苦笑着推开$target$：“……才刚醒，别一上来就夹这儿啊。”",
+                "pb_com_sex_breast_P_Refuse_5": "$self$红着脸按住$target$的肩膀，叹了口气：“……今天先别这样了，好不好？”",
+                "pb_com_sex_breast_P_Refuse_6": "“等、等一下，这种事还是算了吧……”$self$脸颊发红，慌忙挡住$target$。",
+                "pb_com_sex_breast_P_Refuse_7": "被$target$直接挡回来，$self$啧了一声，顺势退开半步：“行吧，你不乐意就算了。”",
+                "pb_com_sex_breast_P_Ongoing_1": "发现$target$正站在旁边看着，$self$咬紧牙关忍住喘息，耳根红透了。",
+                "pb_com_sex_breast_P_Ongoing_2": "$self$余光扫到站在一旁的$target$，脸瞬间烧得通红：“别、别盯着我看啊……”",
+                "pb_com_sex_breast_P_Ongoing_3": "$self$朝旁观的$target$瞥了一眼，手底下没停：“怎么，站在那儿看得很开心？”",
+                "pb_com_sex_breast_P_21": "胸口被先走液弄得湿滑起来，$self$红着脸小声道：“别、别喘得那么大声啊……”",
+                "pb_com_sex_breast_P_22": "$self$抿着嘴专心夹紧磨蹭，耳根烫得厉害。",
+                "pb_com_sex_breast_P_Begin_9": "$self$试着往后缩了缩胯，被束缚拉住后只好闷声喘了口气。",
+                "pb_com_sex_breast_P_Begin_10": "“别拿胸蹭那里……”$self$挣不开身上的束缚，声音有点发紧。",
+                "pb_com_sex_breast_P_Ongoing_4": "“别光看着啊，过来搭把手也行。”$self$一边用胸口夹着身前人的肉棒，一边冲$target$扬了扬下巴。",
+                "pb_com_sex_breast_P_Ongoing_5": "$self$像是习惯了被人围观，当着$target$的面照常搓弄着胸间的肉棒。",
+                "pb_com_sex_breast_P_Climax_7": "$self$胸前的动作猛地乱了拍，狼狈地偏头喘气：“混蛋……别看我这边……”",
+                "pb_com_sex_breast_P_Climax_8": "“哈啊……！”$self$又气又急，在高潮的余波里浑身发软。",
+                "pb_com_sex_breast_P_23": "$self$慌张地眨了眨眼，小声说：“我、我会好好弄的……别生气……”",
+                "pb_com_sex_breast_P_24": "刚醒的$self$声音发颤，顺从地把胸口收得更紧了些，生怕惹恼对方。",
+                "pb_com_sex_breast_P_Refuse_8": "“别拿这种事使唤我。”$self$冷着脸站着没动，一口回绝了$target$的命令。",
+                "pb_com_sex_breast_P_Refuse_9": "$self$摇了摇头：“这命令我没法接，你找别人吧。”",
+                "pb_com_sex_breast_P_Refuse_10": "“唔，现在不太想做这个……”$self$有些不好意思地移开视线，小声拒绝道。",
+                "pb_com_sex_breast_P_Refuse_11": "$self$疲惫地摇了摇头，勉强笑了笑：“换别的时候行吗？现在实在没精神。”",
+                "pb_com_sex_breast_P_Refuse_12": "“别趁我刚醒就乱碰！”$self$护住腿间往后退了半步，脸色很不好看。",
+                "pb_com_sex_breast_P_Refuse_13": "$self$睡意全无，警惕地盯着$target$：“我不喜欢这样，离远点。”",
+                "pb_com_sex_breast_P_25": "$self$慌张地眨了眨眼，小声说：“我、我会好好弄的……别生气……”",
+                "pb_com_sex_breast_P_26": "刚醒的$self$声音发颤，顺从地把胸口收得更紧了些，生怕惹恼对方。",
+                "pb_com_sex_breast_P_27": "$self$迷糊地动了动肩膀，声音带着浓重的鼻音：“嗯……一醒来就弄这个……”",
+                "pb_com_sex_breast_P_28": "睡意刚退，$self$对腿间的刺激还有点迟钝，只是本能地喘了口气。",
+                "pb_com_sex_breast_P_Climax_9": "$self$的脚趾骤然蜷缩起来，随即又随着脱力软绵绵地垂了下去。",
+                "pb_com_sex_breast_P_Climax_10": "失去意识的$self$无法回应，只有紧绷的小腹在射精过后慢慢垮下来。",
+                "pb_com_sex_breast_P_Ongoing_6": "“哈啊……别看这边……”$self$在被夹弄的间隙偏过头，狼狈地避开$target$的视线。",
+                "pb_com_sex_breast_P_Ongoing_7": "$self$攥紧了自己的手腕，当着$target$的面被这样乳交让他浑身不自在。",
+                "pb_com_sex_breast_P_Begin_11": "时间静止的瞬间里，$self$视线定在半空，胸口没有起伏。",
+                "pb_com_sex_breast_P_Begin_12": "$self$像尊人偶般停在原处，连睫毛都没颤一下。",
+                "pb_com_sex_breast_P_Climax_11": "$self$的目光直直停在前方，唯有肉棒本能地随着余波微微跳动。",
+                "pb_com_sex_breast_P_Climax_12": "静止的空间里听不见任何喘息，$self$像人偶般僵立在原地。",
+                "pb_com_sex_breast_P_29": "$self$的目光毫无焦距地落在前方，脸上没有任何表情变化。",
+                "pb_com_sex_breast_P_30": "周围安静得连呼吸声都听不见，$self$像尊人偶一样任由动作继续。",
+                "pb_com_sex_breast_P_Begin_13": "熟睡中的$self$微微偏了偏头，并没有被下面的软肉惊醒。",
+                "pb_com_sex_breast_P_Begin_14": "$self$的眉头在梦里轻轻动了一下，嘴里漏出几声听不清的呓语。",
+                "pb_com_sex_breast_P_31": "$self$撇着嘴移开视线，委屈又生气地嘟囔：“明明是你自己硬要我用胸夹的……”",
+                "pb_com_sex_breast_P_32": "“烦死了……爱舒不舒服。”$self$冷着脸低头，动作敷衍了起来。",
+                "pb_com_sex_breast_P_33": "“唔……”$self$偏开脸，指尖紧紧攥住了自己的掌心。",
+                "pb_com_sex_breast_P_34": "龟头传来的挤压感又软又热，$self$闷哼一声，努力稳住自己的呼吸。",
+                "pb_com_sex_breast_P_Climax_13": "炽热的快感顺着肉棒炸开，$self$仰起头短促地叫了一声，精液一股股涌了出来。",
+                "pb_com_sex_breast_P_Climax_14": "“嗯啊……！别再夹了……”$self$大口喘着气，眼角泛起一层水光。",
+                "pb_com_sex_breast_P_Begin_15": "$self$吸了口气，小声嘟囔道：“真拿你没办法……可别笑我笨手笨脚的。”",
+                "pb_com_sex_breast_P_Begin_16": "“那、那我开始了哦？”$self$耳尖红得厉害，有些紧张地看着$target$。",
+                "pb_com_sex_breast_P_35": "$self$顺着$target$的反应加快了胸口上下挤压的节奏，眼里带着温和的笑意。",
+                "pb_com_sex_breast_P_36": "“都硬成这样了……想射的时候直接告诉我哦。”$self$看着$target$轻声道。",
+                "pb_com_sex_breast_P_37": "睡意还没散干净，$self$红着脸贴着$target$的肉棒上下揉弄，嗓音软绵绵的。",
+                "pb_com_sex_breast_P_38": "$self$眯起眼打了个小哈欠，接着又乖乖用奶子继续侍奉。",
+                "pb_com_sex_breast_P_39": "“唔……别老蹭到根部那儿，有点硌……”$self$被束缚得动弹不得，只能低声抱怨。",
+                "pb_com_sex_breast_P_40": "胸部挤得不太对劲，$self$挣了挣手腕，只觉得下面摩擦得有点生疼。",
+                "pb_com_sex_breast_P_41": "刚醒来的$self$还有点发懵，嘴角却忍不住弯了一下：“真是拿你没办法……”",
+                "pb_com_sex_breast_P_42": "$self$懒散地呼出一口气，靠在$target$身前慢慢用胸口夹弄着。",
+                "pb_com_sex_breast_P_43": "“唔……”睡着的$self$嘴角微抿，似乎只当是在做什么柔软的梦。",
+                "pb_com_sex_breast_P_44": "熟睡中的$self$发出细碎的鼻音，肉棒却在胸肉的挤压下越来越硬。",
+                "pb_com_sex_breast_P_45": "$self$的脑袋歪在一边，对下面的乳交毫无知觉。",
+                "pb_com_sex_breast_P_46": "除了胸口微弱的起伏，失去意识的$self$没有任何多余的动静。",
+                "pb_com_sex_breast_P_47": "两团软肉来回挤弄着龟头，$self$忍不住低哼一声，腰腹微微往前迎了迎。",
+                "pb_com_sex_breast_P_48": "“别、别夹得这么紧……”$self$咬住下唇，额角渗出了一层薄汗。",
+                "pb_com_sex_breast_P_Refuse_14": "$self$揉了揉眼睛，带着几分无奈摇头：“现在实在没力气陪你折腾，换个时候吧。”",
+                "pb_com_sex_breast_P_Refuse_15": "“唔……别闹，我还没完全睡醒呢。”$self$打了个哈欠，往后退了半步。",
+                "pb_com_sex_breast_P_Begin_17": "肉棒陷进温热的奶子里，$self$喉咙里溢出一声闷哼。",
+                "pb_com_sex_breast_P_Begin_18": "$self$偏过头喘了口气：“……动作慢点。”",
+                "pb_com_sex_breast_P_Begin_19": "$self$闭着眼一动不动，连肌肉都没怎么绷紧。",
+                "pb_com_sex_breast_P_Begin_20": "失去意识的$self$任由$target$揉弄，呼吸又浅又慢。",
+                "pb_com_sex_breast_P_Refuse_16": "$self$往后退开几步，厌恶地瞪着$target$：“少来恶心人。”",
+                "pb_com_sex_breast_P_Refuse_17": "“滚远点，谁准你碰这儿的？”$self$沉下脸，毫不客气地挡开了动作。",
+                "pb_com_sex_breast_P_49": "睡意还没散干净，$self$红着脸贴着$target$的肉棒上下揉弄，嗓音软绵绵的。",
+                "pb_com_sex_breast_P_50": "$self$眯起眼打了个小哈欠，接着又乖乖用奶子继续侍奉。",
+                "pb_com_sex_breast_P_Climax_15": "$self$的眉头紧了又松，在熟睡中无意识地迎着高潮剧烈喘息了几口。",
+                "pb_com_sex_breast_P_Climax_16": "就算射了出来，$self$也只是偏了偏脸，很快又陷入沉睡般的平缓呼吸。",
+                "pb_com_sex_breast_P_51": "干涩的摩擦感让$self$十分难受，忍不住闷哼着拧起眉。",
+                "pb_com_sex_breast_P_52": "“唔……这样蹭一点也不舒服。”$self$皱着眉抱怨了一句。",
+                "pb_com_sex_breast_P_Begin_21": "用胸口裹住$target$滚烫的肉棒，$self$耳根发烫，轻声问道：“这样舒服吗？”",
+                "pb_com_sex_breast_P_Begin_22": "“别紧张……交给我吧。”$self$软着声音安抚了一句，双手捧起胸口贴上去。",
+                "pb_com_sex_breast_P_53": "刚醒来的$self$还有点发懵，嘴角却忍不住弯了一下：“真是拿你没办法……”",
+                "pb_com_sex_breast_P_54": "$self$懒散地呼出一口气，靠在$target$身前慢慢用胸口夹弄着。",
+                "pb_com_sex_breast_P_Refuse_18": "“反应这么大干嘛，不夹就是了。”$self$摊了摊手，收回了动作。",
+                "pb_com_sex_breast_P_Refuse_19": "$self$被$target$拒绝后也没再强求，只是有些扫兴地直起身子。",
+                "pb_com_sex_breast_P_Climax_17": "看着$target$在身前的模样，$self$低哼一声，整个人猛地泄了力。",
+                "pb_com_sex_breast_P_Climax_18": "“哈啊……受不了了……”$self$呼吸急促地撑住身体，在激颤中停顿了好几秒。",
+                "pb_com_sex_breast_P_55": "“唔……”$self$换了口气，调整了一下胸口的贴合度。",
+                "pb_com_sex_breast_P_56": "$self$安静地埋头侍奉着，两团软肉稳稳裹住肉棒来回搓弄。",
+                "pb_com_sex_breast_P_Ongoing_8": "被$target$在旁边看着，$self$羞耻得收紧小腹，声音都变了调：“……唔！”",
+                "pb_com_sex_breast_P_Ongoing_9": "“不准看……！”$self$一边忍着肉棒被奶子夹弄的刺激，一边慌张地别过脸去。",
+                "pb_com_sex_breast_P_57": "看着$target$不太舒服的样子，$self$有些失望地叹了口气：“抱歉，我再调整一下力道。”",
+                "pb_com_sex_breast_P_58": "“唔……果然还是不太熟练啊。”$self$苦着脸换了个姿势继续。",
+                "pb_com_sex_breast_P_Refuse_20": "$self$叹了口气，语气软下来：“我知道你不是坏心，但现在真不想这么弄。”",
+                "pb_com_sex_breast_P_Refuse_21": "“别开玩笑了……”$self$有些窘迫地往后退了半步，摆手拒绝。",
+                "pb_com_sex_breast_P_59": "$self$想躲却被束缚卡住，只能仰起脖子低喘，龟头在乳沟里越来越烫。",
+                "pb_com_sex_breast_P_60": "“哈啊……别一直那样上下挤……”$self$被绑着无处可躲，声音软得不像话。",
+                "pb_com_sex_breast_P_Begin_23": "$self$咬紧牙关忍着委屈，声音发颤：“别催我……我在夹了……”",
+                "pb_com_sex_breast_P_Begin_24": "胸前的热意让$self$阵阵发怵，只能低着头机械地上下摩擦。"
             },
             "en-us": {}
         }

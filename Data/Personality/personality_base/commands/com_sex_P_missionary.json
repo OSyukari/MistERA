@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_P_missionary_Climax_1"
+                                "pb_com_sex_P_missionary_Climax_1",
+                                "pb_com_sex_P_missionary_Climax_17",
+                                "pb_com_sex_P_missionary_Climax_18"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_P_missionary_Climax_2"
+                                "pb_com_sex_P_missionary_Climax_2",
+                                "pb_com_sex_P_missionary_Climax_11",
+                                "pb_com_sex_P_missionary_Climax_12"
                             ]
                         },
                         {
@@ -58,13 +62,17 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_P_missionary_Climax_3"
+                                "pb_com_sex_P_missionary_Climax_3",
+                                "pb_com_sex_P_missionary_Climax_15",
+                                "pb_com_sex_P_missionary_Climax_16"
                             ]
                         },
                         {
                             "requireSelfDoer": true,
                             "responses": [
-                                "pb_com_sex_P_missionary_Climax_4"
+                                "pb_com_sex_P_missionary_Climax_4",
+                                "pb_com_sex_P_missionary_Climax_13",
+                                "pb_com_sex_P_missionary_Climax_14"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -85,7 +93,9 @@
                                     ],
                                     "_comment": "2.4.1 高潮 有允许",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Climax_6"
+                                        "pb_com_sex_P_missionary_Climax_6",
+                                        "pb_com_sex_P_missionary_Climax_9",
+                                        "pb_com_sex_P_missionary_Climax_10"
                                     ]
                                 }
                             ],
@@ -97,7 +107,9 @@
                             ],
                             "_comment": "2.4.2 高潮 无允许",
                             "responses": [
-                                "pb_com_sex_P_missionary_Climax_5"
+                                "pb_com_sex_P_missionary_Climax_5",
+                                "pb_com_sex_P_missionary_Climax_7",
+                                "pb_com_sex_P_missionary_Climax_8"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -129,7 +141,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Begin_1"
+                                        "pb_com_sex_P_missionary_Begin_1",
+                                        "pb_com_sex_P_missionary_Begin_10",
+                                        "pb_com_sex_P_missionary_Begin_11"
                                     ],
                                     "extraSelfPortraitTags": [
                                         "sex",
@@ -158,7 +172,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Begin_2"
+                                        "pb_com_sex_P_missionary_Begin_2",
+                                        "pb_com_sex_P_missionary_Begin_20",
+                                        "pb_com_sex_P_missionary_Begin_21"
                                     ],
                                     "extraSelfPortraitTags": [
                                         "sex",
@@ -189,7 +205,9 @@
                                     },
                                     "_comment": "开始 昏迷（非睡眠）",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Begin_3"
+                                        "pb_com_sex_P_missionary_Begin_3",
+                                        "pb_com_sex_P_missionary_Begin_14",
+                                        "pb_com_sex_P_missionary_Begin_15"
                                     ]
                                 }
                             ]
@@ -210,7 +228,9 @@
                                     },
                                     "_comment": "开始 被束缚",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Begin_5"
+                                        "pb_com_sex_P_missionary_Begin_5",
+                                        "pb_com_sex_P_missionary_Begin_22",
+                                        "pb_com_sex_P_missionary_Begin_23"
                                     ]
                                 },
                                 {
@@ -227,7 +247,9 @@
                                     ],
                                     "_comment": "2.1.1 ($self$) 开始正面位V 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Begin_6"
+                                        "pb_com_sex_P_missionary_Begin_6",
+                                        "pb_com_sex_P_missionary_Begin_12",
+                                        "pb_com_sex_P_missionary_Begin_13"
                                     ]
                                 },
                                 {
@@ -242,7 +264,9 @@
                                     ],
                                     "_comment": "2.2.1 ($self$) 开始正面位V 未允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Begin_7"
+                                        "pb_com_sex_P_missionary_Begin_7",
+                                        "pb_com_sex_P_missionary_Begin_24",
+                                        "pb_com_sex_P_missionary_Begin_25"
                                     ]
                                 }
                             ],
@@ -257,7 +281,9 @@
                             ],
                             "_comment": "2.2.2 ($self$) 开始正面位V 未允许 口上文",
                             "responses": [
-                                "pb_com_sex_P_missionary_Begin_4"
+                                "pb_com_sex_P_missionary_Begin_4",
+                                "pb_com_sex_P_missionary_Begin_18",
+                                "pb_com_sex_P_missionary_Begin_19"
                             ]
                         },
                         {
@@ -282,12 +308,16 @@
                                     ],
                                     "_comment": "对方初体验 开始正面位V（插入的一方）",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Begin_9"
+                                        "pb_com_sex_P_missionary_Begin_9",
+                                        "pb_com_sex_P_missionary_Begin_26",
+                                        "pb_com_sex_P_missionary_Begin_27"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_missionary_Begin_8"
+                                "pb_com_sex_P_missionary_Begin_8",
+                                "pb_com_sex_P_missionary_Begin_16",
+                                "pb_com_sex_P_missionary_Begin_17"
                             ]
                         }
                     ],
@@ -329,7 +359,9 @@
                                     ],
                                     "_comment": "2.3.1 ($self$) 时停中 被正面位V口上文",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_1"
+                                        "pb_com_sex_P_missionary_1",
+                                        "pb_com_sex_P_missionary_44",
+                                        "pb_com_sex_P_missionary_45"
                                     ]
                                 }
                             ]
@@ -356,7 +388,9 @@
                                     ],
                                     "_comment": "2.3.2 ($self$) 睡眠中 正面位V口上文",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_2"
+                                        "pb_com_sex_P_missionary_2",
+                                        "pb_com_sex_P_missionary_30",
+                                        "pb_com_sex_P_missionary_31"
                                     ]
                                 }
                             ]
@@ -379,7 +413,9 @@
                                     },
                                     "_comment": "受方 昏迷（非睡眠）",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_3"
+                                        "pb_com_sex_P_missionary_3",
+                                        "pb_com_sex_P_missionary_58",
+                                        "pb_com_sex_P_missionary_59"
                                     ]
                                 }
                             ]
@@ -391,7 +427,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_P_missionary_4"
+                                "pb_com_sex_P_missionary_4",
+                                "pb_com_sex_P_missionary_40",
+                                "pb_com_sex_P_missionary_41"
                             ],
                             "variants": [
                                 {
@@ -400,7 +438,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_5"
+                                        "pb_com_sex_P_missionary_5",
+                                        "pb_com_sex_P_missionary_50",
+                                        "pb_com_sex_P_missionary_51"
                                     ],
                                     "variants": [
                                         {
@@ -416,7 +456,9 @@
                                             ],
                                             "_comment": "对方初体验 正面位V（插入的一方）",
                                             "responses": [
-                                                "pb_com_sex_P_missionary_6"
+                                                "pb_com_sex_P_missionary_6",
+                                                "pb_com_sex_P_missionary_52",
+                                                "pb_com_sex_P_missionary_53"
                                             ]
                                         }
                                     ]
@@ -434,7 +476,9 @@
                                     ],
                                     "_comment": "对方初体验 正面位V（插入的一方）",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_7"
+                                        "pb_com_sex_P_missionary_7",
+                                        "pb_com_sex_P_missionary_28",
+                                        "pb_com_sex_P_missionary_29"
                                     ]
                                 }
                             ]
@@ -468,7 +512,9 @@
                                             },
                                             "_comment": "受方（被束缚） 判定成功",
                                             "responses": [
-                                                "pb_com_sex_P_missionary_10"
+                                                "pb_com_sex_P_missionary_10",
+                                                "pb_com_sex_P_missionary_24",
+                                                "pb_com_sex_P_missionary_25"
                                             ]
                                         },
                                         {
@@ -500,7 +546,9 @@
                                                             ],
                                                             "_comment": "2.1.5",
                                                             "responses": [
-                                                                "pb_com_sex_P_missionary_13"
+                                                                "pb_com_sex_P_missionary_13",
+                                                                "pb_com_sex_P_missionary_26",
+                                                                "pb_com_sex_P_missionary_27"
                                                             ]
                                                         },
                                                         {
@@ -518,7 +566,9 @@
                                                             ],
                                                             "_comment": "2.2.7",
                                                             "responses": [
-                                                                "pb_com_sex_P_missionary_14"
+                                                                "pb_com_sex_P_missionary_14",
+                                                                "pb_com_sex_P_missionary_60",
+                                                                "pb_com_sex_P_missionary_61"
                                                             ]
                                                         }
                                                     ],
@@ -531,12 +581,16 @@
                                                         "submissive"
                                                     ],
                                                     "responses": [
-                                                        "pb_com_sex_P_missionary_12"
+                                                        "pb_com_sex_P_missionary_12",
+                                                        "pb_com_sex_P_missionary_48",
+                                                        "pb_com_sex_P_missionary_49"
                                                     ]
                                                 }
                                             ],
                                             "responses": [
-                                                "pb_com_sex_P_missionary_11"
+                                                "pb_com_sex_P_missionary_11",
+                                                "pb_com_sex_P_missionary_42",
+                                                "pb_com_sex_P_missionary_43"
                                             ]
                                         },
                                         {
@@ -553,7 +607,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 正面位V 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_missionary_15"
+                                                "pb_com_sex_P_missionary_15",
+                                                "pb_com_sex_P_missionary_46",
+                                                "pb_com_sex_P_missionary_47"
                                             ]
                                         }
                                     ],
@@ -569,7 +625,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_missionary_9"
+                                        "pb_com_sex_P_missionary_9",
+                                        "pb_com_sex_P_missionary_64",
+                                        "pb_com_sex_P_missionary_65"
                                     ]
                                 },
                                 {
@@ -591,18 +649,24 @@
                                                     },
                                                     "_comment": "受方（被束缚） 判定失败",
                                                     "responses": [
-                                                        "pb_com_sex_P_missionary_18"
+                                                        "pb_com_sex_P_missionary_18",
+                                                        "pb_com_sex_P_missionary_36",
+                                                        "pb_com_sex_P_missionary_37"
                                                     ]
                                                 }
                                             ],
                                             "_comment": "受方（被束缚）",
                                             "responses": [
-                                                "pb_com_sex_P_missionary_17"
+                                                "pb_com_sex_P_missionary_17",
+                                                "pb_com_sex_P_missionary_38",
+                                                "pb_com_sex_P_missionary_39"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_missionary_16"
+                                        "pb_com_sex_P_missionary_16",
+                                        "pb_com_sex_P_missionary_62",
+                                        "pb_com_sex_P_missionary_63"
                                     ]
                                 },
                                 {
@@ -633,7 +697,9 @@
                                                     ],
                                                     "_comment": "2.1.5",
                                                     "responses": [
-                                                        "pb_com_sex_P_missionary_21"
+                                                        "pb_com_sex_P_missionary_21",
+                                                        "pb_com_sex_P_missionary_34",
+                                                        "pb_com_sex_P_missionary_35"
                                                     ]
                                                 },
                                                 {
@@ -651,7 +717,9 @@
                                                     ],
                                                     "_comment": "2.2.7",
                                                     "responses": [
-                                                        "pb_com_sex_P_missionary_22"
+                                                        "pb_com_sex_P_missionary_22",
+                                                        "pb_com_sex_P_missionary_66",
+                                                        "pb_com_sex_P_missionary_67"
                                                     ]
                                                 }
                                             ],
@@ -664,13 +732,17 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_P_missionary_20"
+                                                "pb_com_sex_P_missionary_20",
+                                                "pb_com_sex_P_missionary_56",
+                                                "pb_com_sex_P_missionary_57"
                                             ]
                                         }
                                     ],
                                     "_comment": "受方 刚睡醒",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_19"
+                                        "pb_com_sex_P_missionary_19",
+                                        "pb_com_sex_P_missionary_68",
+                                        "pb_com_sex_P_missionary_69"
                                     ]
                                 },
                                 {
@@ -688,7 +760,9 @@
                                     ],
                                     "_comment": "2.1.4 ($self$) 正面位V 结果负面 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_23"
+                                        "pb_com_sex_P_missionary_23",
+                                        "pb_com_sex_P_missionary_54",
+                                        "pb_com_sex_P_missionary_55"
                                     ]
                                 }
                             ],
@@ -707,7 +781,9 @@
                             ],
                             "_comment": "2.2.6 ($self$) 正面位V 结果负面 未允许 口上文",
                             "responses": [
-                                "pb_com_sex_P_missionary_8"
+                                "pb_com_sex_P_missionary_8",
+                                "pb_com_sex_P_missionary_32",
+                                "pb_com_sex_P_missionary_33"
                             ]
                         }
                     ],
@@ -732,7 +808,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_P_missionary_Refuse_1"
+                                "pb_com_sex_P_missionary_Refuse_1",
+                                "pb_com_sex_P_missionary_Refuse_12",
+                                "pb_com_sex_P_missionary_Refuse_13"
                             ]
                         },
                         {
@@ -785,13 +863,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的指令失败拒绝口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_P_missionary_Refuse_4"
+                                                "pb_com_sex_P_missionary_Refuse_4",
+                                                "pb_com_sex_P_missionary_Refuse_10",
+                                                "pb_com_sex_P_missionary_Refuse_11"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的指令失败拒绝口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Refuse_3"
+                                        "pb_com_sex_P_missionary_Refuse_3",
+                                        "pb_com_sex_P_missionary_Refuse_20",
+                                        "pb_com_sex_P_missionary_Refuse_21"
                                     ]
                                 },
                                 {
@@ -811,7 +893,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Refuse_5"
+                                        "pb_com_sex_P_missionary_Refuse_5",
+                                        "pb_com_sex_P_missionary_Refuse_16",
+                                        "pb_com_sex_P_missionary_Refuse_17"
                                     ]
                                 },
                                 {
@@ -830,12 +914,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Refuse_6"
+                                        "pb_com_sex_P_missionary_Refuse_6",
+                                        "pb_com_sex_P_missionary_Refuse_8",
+                                        "pb_com_sex_P_missionary_Refuse_9"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_missionary_Refuse_2"
+                                "pb_com_sex_P_missionary_Refuse_2",
+                                "pb_com_sex_P_missionary_Refuse_18",
+                                "pb_com_sex_P_missionary_Refuse_19"
                             ]
                         },
                         {
@@ -846,7 +934,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_P_missionary_Refuse_7"
+                                "pb_com_sex_P_missionary_Refuse_7",
+                                "pb_com_sex_P_missionary_Refuse_14",
+                                "pb_com_sex_P_missionary_Refuse_15"
                             ]
                         }
                     ],
@@ -865,7 +955,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 com_sex_P_missionary 进行中",
                             "responses": [
-                                "pb_com_sex_P_missionary_Ongoing_1"
+                                "pb_com_sex_P_missionary_Ongoing_1",
+                                "pb_com_sex_P_missionary_Ongoing_4",
+                                "pb_com_sex_P_missionary_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -875,7 +967,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "TODO Receiver 进行中",
                             "responses": [
-                                "pb_com_sex_P_missionary_Ongoing_2"
+                                "pb_com_sex_P_missionary_Ongoing_2",
+                                "pb_com_sex_P_missionary_Ongoing_6",
+                                "pb_com_sex_P_missionary_Ongoing_7"
                             ],
                             "variants": [
                                 {
@@ -884,7 +978,9 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_sex_P_missionary_Ongoing_3"
+                                        "pb_com_sex_P_missionary_Ongoing_3",
+                                        "pb_com_sex_P_missionary_Ongoing_8",
+                                        "pb_com_sex_P_missionary_Ongoing_9"
                                     ]
                                 }
                             ],
@@ -901,54 +997,150 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_P_missionary_Climax_1": "(unimplemented)",
-                "pb_com_sex_P_missionary_Climax_2": "(unimplemented)",
-                "pb_com_sex_P_missionary_Climax_3": "(unimplemented)",
-                "pb_com_sex_P_missionary_Climax_4": "(unimplemented)",
-                "pb_com_sex_P_missionary_Climax_5": "(unimplemented)",
-                "pb_com_sex_P_missionary_Climax_6": "(unimplemented)",
-                "pb_com_sex_P_missionary_Begin_1": "(unimplemented)",
-                "pb_com_sex_P_missionary_Begin_2": "(unimplemented)",
-                "pb_com_sex_P_missionary_Begin_3": "(unimplemented)",
-                "pb_com_sex_P_missionary_Begin_4": "(unimplemented)",
-                "pb_com_sex_P_missionary_Begin_5": "(unimplemented)",
-                "pb_com_sex_P_missionary_Begin_6": "(unimplemented)",
-                "pb_com_sex_P_missionary_Begin_7": "(unimplemented)",
-                "pb_com_sex_P_missionary_Begin_8": "(unimplemented)",
-                "pb_com_sex_P_missionary_Begin_9": "(unimplemented)",
-                "pb_com_sex_P_missionary_1": "(unimplemented)",
-                "pb_com_sex_P_missionary_2": "(unimplemented)",
-                "pb_com_sex_P_missionary_3": "(unimplemented)",
-                "pb_com_sex_P_missionary_4": "(unimplemented)",
-                "pb_com_sex_P_missionary_5": "(unimplemented)",
-                "pb_com_sex_P_missionary_6": "(unimplemented)",
-                "pb_com_sex_P_missionary_7": "(unimplemented)",
-                "pb_com_sex_P_missionary_8": "(unimplemented)",
-                "pb_com_sex_P_missionary_9": "(unimplemented)",
-                "pb_com_sex_P_missionary_10": "(unimplemented)",
-                "pb_com_sex_P_missionary_11": "(unimplemented)",
-                "pb_com_sex_P_missionary_12": "(unimplemented)",
-                "pb_com_sex_P_missionary_13": "(unimplemented)",
-                "pb_com_sex_P_missionary_14": "(unimplemented)",
-                "pb_com_sex_P_missionary_15": "(unimplemented)",
-                "pb_com_sex_P_missionary_16": "(unimplemented)",
-                "pb_com_sex_P_missionary_17": "(unimplemented)",
-                "pb_com_sex_P_missionary_18": "(unimplemented)",
-                "pb_com_sex_P_missionary_19": "(unimplemented)",
-                "pb_com_sex_P_missionary_20": "(unimplemented)",
-                "pb_com_sex_P_missionary_21": "(unimplemented)",
-                "pb_com_sex_P_missionary_22": "(unimplemented)",
-                "pb_com_sex_P_missionary_23": "(unimplemented)",
-                "pb_com_sex_P_missionary_Refuse_1": "(unimplemented)",
-                "pb_com_sex_P_missionary_Refuse_2": "(unimplemented)",
-                "pb_com_sex_P_missionary_Refuse_3": "(unimplemented)",
-                "pb_com_sex_P_missionary_Refuse_4": "(unimplemented)",
-                "pb_com_sex_P_missionary_Refuse_5": "(unimplemented)",
-                "pb_com_sex_P_missionary_Refuse_6": "(unimplemented)",
-                "pb_com_sex_P_missionary_Refuse_7": "(unimplemented)",
-                "pb_com_sex_P_missionary_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_P_missionary_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_P_missionary_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_P_missionary_Climax_1": "哪怕身体在停滞的时间里被动攀上了高潮，$self$仰面躺着的脸上依然空洞静默，连睫毛都没晃动一下。",
+                "pb_com_sex_P_missionary_Climax_2": "“嗯啊……”$self$在睡梦中发出一声绵软的叹息，随着高潮的余波舒展了四肢，睡颜安稳而放松。",
+                "pb_com_sex_P_missionary_Climax_3": "昏迷中的$self$毫无意识地随着高潮轻轻抽搐了一下，嘴角漏出一声极轻的气音，随即又没了动静。",
+                "pb_com_sex_P_missionary_Climax_4": "“唔……要射了，里面别夹得这么紧……！”$self$双手撑紧床面，重重往小穴深处顶了几下后喘息着释放出来。",
+                "pb_com_sex_P_missionary_Climax_5": "“唔、不要……怎么还是被弄去了……！”$self$羞耻得整张脸通红，高潮的余韵散去后他咬牙喘着气，气恼地别开脸。",
+                "pb_com_sex_P_missionary_Climax_6": "“啊、哈啊……要去了，里面好热……！※”$self$仰起脖子长长地呼出一口气，高潮过后软软地抱住对方喘息。",
+                "pb_com_sex_P_missionary_Begin_1": "停滞的时间里，$self$仰面躺着一动不动，空洞的眼睛直勾勾望着上方。",
+                "pb_com_sex_P_missionary_Begin_2": "“嗯……”熟睡中的$self$在被压上来时轻哼了一声，眉宇舒展，呼吸平稳地落在枕上。",
+                "pb_com_sex_P_missionary_Begin_3": "失去意识的$self$仰面瘫在原地，直到小穴被撑开，紧闭的嘴唇间才本能地漏出一声微弱的气音。",
+                "pb_com_sex_P_missionary_Begin_4": "“呃……！滚开，别碰我！”$self$吓得浑身发抖，泪水瞬间涌出眼眶，拼命用双手往外推挡。",
+                "pb_com_sex_P_missionary_Begin_5": "“唔！放开我……别压上来！”手脚被缚的$self$挣扎着想并拢双腿，却根本躲不开正面压下来的重量。",
+                "pb_com_sex_P_missionary_Begin_6": "“嗯……好热……”$self$闭上眼睛抬起手臂环住对方，顺从地把腿分得更开。",
+                "pb_com_sex_P_missionary_Begin_7": "“喂，我还没点头呢，怎么直接就压过来了……”$self$红着脸偏开视线，手却只是虚虚抵在对方胸口。",
+                "pb_com_sex_P_missionary_Begin_8": "“别乱动，腿再张开一点，我要进去了。”$self$俯身撑在$target$身侧，缓缓顶进小穴。",
+                "pb_com_sex_P_missionary_Begin_9": "“唔……里面这么紧，这是你第一次吧？”$self$动作顿了顿，低头看着$target$的脸有些惊讶。",
+                "pb_com_sex_P_missionary_1": "$self$眼神空洞地仰卧在原地，任由那根肉棒在湿软的小穴里来回抽插，面庞毫无波澜。",
+                "pb_com_sex_P_missionary_2": "“嗯呼……”$self$在睡梦中发出一声轻柔的鼻音，小穴随着抽送的节奏本能地一紧一松。",
+                "pb_com_sex_P_missionary_3": "昏迷中的$self$毫无知觉地仰躺着，每次被顶到深处，腿根便会无力地颤一下。",
+                "pb_com_sex_P_missionary_4": "“别乱动，腿张开一点才好顶进去。”$self$稳住$target$的腰，调整着胯部重新顶进去。",
+                "pb_com_sex_P_missionary_5": "“里面吸得真紧……$target$，这样舒服吗？”$self$沉着腰一下下往深处顶去，喘息渐热。",
+                "pb_com_sex_P_missionary_6": "“慢慢湿起来了呢，感觉怎么样？”$self$俯下身贴近$target$，一边抽插一边低声问道。",
+                "pb_com_sex_P_missionary_7": "“这么紧可不太好动啊……”$self$皱起眉放慢了动作，试着等$target$的小穴再适应一点。",
+                "pb_com_sex_P_missionary_8": "$self$紧紧咬住嘴唇，狠狠瞪了压在身上的人一眼，眼里满是厌恶与委屈，却硬是一声不吭。",
+                "pb_com_sex_P_missionary_9": "“唔、怎么会……明明我都没同意，里面怎么这么快就湿成这样了……”$self$又惊又羞，脸颊烫得厉害。",
+                "pb_com_sex_P_missionary_10": "“唔嗯……别一直看着我啊……”被绑住手脚的$self$避无可避，只能红着脸在正面的顶撞里喘息。",
+                "pb_com_sex_P_missionary_11": "“唔……醒来就在做这种事吗……”$self$晃了晃昏沉的脑袋，在逐渐清晰的快感里低喘了一声。",
+                "pb_com_sex_P_missionary_12": "“啊……！什么时候……别、别这样压着我……”$self$刚醒过来就对上你的视线，吓得缩起肩膀不敢反抗。",
+                "pb_com_sex_P_missionary_13": "“唔……刚睁开眼就看见你在上面动啊……”$self$带着慵懒的鼻音轻笑了一声，抬手搭上你的肩。",
+                "pb_com_sex_P_missionary_14": "“哈啊……你这人真是不客气，我才刚睡醒呢……”$self$迷糊地抱怨了一句，嘴角却忍不住弯起来。",
+                "pb_com_sex_P_missionary_15": "“嗯哈……就是那里，看着你这样动好舒服♡”$self$舒坦地眯起眼睛，抬手勾住对方的脖子。",
+                "pb_com_sex_P_missionary_16": "“唔……不对，顶偏了……”$self$皱起眉偏过头，只觉得小穴里干涩又难受。",
+                "pb_com_sex_P_missionary_17": "“呃……解开我，这样一直硌着里面根本不舒服！”$self$扭动着肩膀想摆脱束缚，却只换来更沉的压迫。",
+                "pb_com_sex_P_missionary_18": "“唔……放开我，动弹不得还这么硬撞，好疼……”$self$挣了挣手腕上的束缚，小穴里传来的只有阵阵生涩的摩擦痛。",
+                "pb_com_sex_P_missionary_19": "“唔……谁压在我身上……”$self$迷迷糊糊地睁开眼，小穴传来的顶撞让他瞬间清醒了大半。",
+                "pb_com_sex_P_missionary_20": "“唔……别、别再往里顶了，我刚醒……”$self$惊恐地缩起肩膀，不敢大声反抗，只能小声求饶。",
+                "pb_com_sex_P_missionary_21": "“唔……等我彻底醒过来行不行，现在脑袋还晕乎乎的……”$self$打了个哈欠，懒洋洋地朝你笑了笑。",
+                "pb_com_sex_P_missionary_22": "“喂，趁我睡觉偷跑就算了，怎么醒了还不停……”$self$嘴角带着点无奈的笑意，声音哑哑地嘟囔了一句。",
+                "pb_com_sex_P_missionary_23": "“唔……好痛，你今天怎么这么毛躁……”$self$皱起眉别开视线，语气里带着几分失望和不满。",
+                "pb_com_sex_P_missionary_Refuse_1": "“这种事让我去做？抱歉，我可没兴趣听你这么摆布。”$self$冷淡地看了你一眼，直接回绝了指令。",
+                "pb_com_sex_P_missionary_Refuse_2": "“滚开，别拿这种恶心的要求来碰我。”$self$冷着脸站直身子，眼神里满是反感。",
+                "pb_com_sex_P_missionary_Refuse_3": "“你趁我刚睡醒想干嘛啊？”$self$皱起眉警觉地翻身坐起，一脸嫌弃地护住身前。",
+                "pb_com_sex_P_missionary_Refuse_4": "“唔……抱歉，我才刚醒过来，脑袋还是晕的，现在实在没法做。”$self$揉了揉眼睛，带着歉意往旁边挪了挪。",
+                "pb_com_sex_P_missionary_Refuse_5": "“抱歉啊，今天状态不太对，实在提不起兴致做这个。”$self$苦笑了一下，有些不好意思地摇摇头。",
+                "pb_com_sex_P_missionary_Refuse_6": "“等一下，突然说要做这种事也太难为情了吧……”$self$红着脸摆了摆手，有些困扰地笑了笑。",
+                "pb_com_sex_P_missionary_Refuse_7": "“行吧，你不愿意就算了，我也懒得勉强。”$self$耸了耸肩，有些扫兴地收回了手。",
+                "pb_com_sex_P_missionary_Ongoing_1": "$self$一边顶弄着身下的人，一边偏过头瞥向旁观的$target$：“怎么，站在旁边看得还满意吗？”",
+                "pb_com_sex_P_missionary_Ongoing_2": "$self$在晃动中余光瞥见一旁站着的$target$，顿时抬手遮住眼睛，连耳根都烧红了。",
+                "pb_com_sex_P_missionary_Ongoing_3": "“唔、别一直站在旁边看着啊……”$self$偏过头撞见你的视线，脸颊一红，有些羞耻地别开了眼。",
+                "pb_com_sex_P_missionary_24": "束缚让$self$连抬手遮脸都做不到，小穴涌上来的快感让他眼神逐渐迷离，呼吸越来越乱。",
+                "pb_com_sex_P_missionary_25": "“呃、哈啊……不行，动不了还被这样顶……”$self$咬紧嘴唇发抖，双腿无意识地收拢。",
+                "pb_com_sex_P_missionary_Refuse_8": "$self$叹了口气，往旁边挪开半步：“就算关系不错，这种事我也还没做好心理准备啊。”",
+                "pb_com_sex_P_missionary_Refuse_9": "“别闹了，现在还不是时候。”$self$耳尖微红地避开视线，委婉地挡住了你的手。",
+                "pb_com_sex_P_missionary_Ongoing_4": "“别光看着啊，随时欢迎你也过来凑个热闹。”$self$冲$target$挑了挑眉，胯下的动作却半点没停。",
+                "pb_com_sex_P_missionary_Ongoing_5": "$self$察觉到了$target$的视线，反而故意加重了腰上的力道，冲着旁观的方向哼笑一声。",
+                "pb_com_sex_P_missionary_26": "$self$半眯着惺忪的睡眼仰望你，嗓音又哑又软：“趁我没醒就这么黏上来……好吧，继续吧。”",
+                "pb_com_sex_P_missionary_27": "“嗯……好舒服……”睡意还没散干净，$self$红着脸把腿抬高了些，迷迷糊糊地迎合你的节奏。",
+                "pb_com_sex_P_missionary_Climax_7": "“呃啊……混蛋……”身体不受控制地迎来高潮，$self$在余韵中浑身发软，却还是不甘心地瞪着上方。",
+                "pb_com_sex_P_missionary_Climax_8": "$self$难堪地抬起胳膊挡住脸，闷声忍过那阵剧烈的快感后，喘息着推了推对方的胸口。",
+                "pb_com_sex_P_missionary_Refuse_10": "$self$迷糊地眨了眨眼，声音还有些哑：“就算我之前答应过，刚醒就压上来也太突然了吧。”",
+                "pb_com_sex_P_missionary_Refuse_11": "“呃……等我彻底清醒再说行吗？”$self$有些困扰地拉好衣襟，轻轻挡住了对方的靠近。",
+                "pb_com_sex_P_missionary_28": "$self$抽送得有些费力，低头看着$target$喘了口气：“第一次果然还是太生涩了，别绷着腿。”",
+                "pb_com_sex_P_missionary_29": "“唔……”肉棒被紧紧箍住的阻塞感让$self$有些吃力，只能小幅度地一点点往里磨。",
+                "pb_com_sex_P_missionary_30": "熟睡中的$self$眉头舒展，随着身躯晃动轻轻歪了歪脑袋，呼吸温热而均匀。",
+                "pb_com_sex_P_missionary_31": "$self$嘴角带着松弛的弧度，哪怕身体正被反复顶撞，依然沉在安稳的梦乡里。",
+                "pb_com_sex_P_missionary_32": "“滚开……别再碰我了！”$self$气得声音发颤，泪水在眼眶里打转，厌恶地推拒着对方的肩膀。",
+                "pb_com_sex_P_missionary_33": "$self$鼓着腮帮子把脸扭向一侧，气闷又难受地闭上眼睛，彻底不想理会压在身上的人。",
+                "pb_com_sex_P_missionary_34": "$self$眯着眼睛抬手摸了摸你的脸颊，声音里还带着刚醒的鼻音：“你下手倒是快，我人还没清醒呢。”",
+                "pb_com_sex_P_missionary_35": "“嗯……慢点动……”$self$泛着红晕窝在枕头上，迷糊地任由你在上面继续动作。",
+                "pb_com_sex_P_missionary_Climax_9": "“唔嗯……好深，去了……！”$self$双手抓紧对方的肩膀，在快感的浪潮平息后红着脸仰望过来。",
+                "pb_com_sex_P_missionary_Climax_10": "$self$发出几声短促而沙哑的呻吟，高潮过后他闭着眼缓了几秒，才带着潮红睁眼看人。",
+                "pb_com_sex_P_missionary_Ongoing_6": "“别、别看这边……”$self$含糊地喘息着朝旁观的$target$喊了一声，可身前的抽插根本停不下来。",
+                "pb_com_sex_P_missionary_Ongoing_7": "$self$羞耻得缩起肩膀，只能尽量把脸扭向一侧避开$target$的目光，闷声承受着身前的动作。",
+                "pb_com_sex_P_missionary_36": "被绑住仰躺着的$self$喘着粗气，眼神里透出几分烦躁：“你根本没找对地方吧……别乱顶了！”",
+                "pb_com_sex_P_missionary_37": "$self$咬紧牙关闷哼一声，被束缚的焦躁混着下身的钝痛让他整个人都绷得很紧。",
+                "pb_com_sex_P_missionary_38": "$self$别过头喘了口气，眼里写满不耐和疲惫：“手脚被绑着怎么可能配合得起来啊……”",
+                "pb_com_sex_P_missionary_39": "“停一下……唔……”小穴被胡乱顶撞着，无法动弹的$self$只能皱起眉硬忍。",
+                "pb_com_sex_P_missionary_Climax_11": "熟睡中的$self$微张着嘴轻喘了几下，小穴一阵阵抽紧，人却依旧沉在梦乡里没有醒来。",
+                "pb_com_sex_P_missionary_Climax_12": "$self$脸颊透着温热的红晕，在睡梦里舒服地蹭了蹭枕头，喉咙里漏出满足的低吟。",
+                "pb_com_sex_P_missionary_40": "$self$低头喘了口气，抽插的节奏显得有些生硬：“你腰太僵了，放松一点。”",
+                "pb_com_sex_P_missionary_41": "“唔……”没能完全顶进最深处让$self$有些不耐，手掌用力按了按$target$的腿弯。",
+                "pb_com_sex_P_missionary_Refuse_12": "$self$皱起眉头摇了摇头：“别开玩笑了，我不会按你说的去碰那个人的。”",
+                "pb_com_sex_P_missionary_Refuse_13": "“要上你自己去上，别指使我干这种事。”$self$语气不耐地摆手拒绝，站着没动。",
+                "pb_com_sex_P_missionary_42": "$self$半睁着眼睛还没完全回神，小穴却已经先一步跟着抽插的节奏收紧了。",
+                "pb_com_sex_P_missionary_43": "“哈啊……等一下，让我先清醒一点……”$self$嗓音沙哑地哼了一声，身子却诚实地软在床上。",
+                "pb_com_sex_P_missionary_Begin_10": "四下悄无声息，$self$像尊静止的人偶般任由双腿被掰开，对小穴里的进入毫无反应。",
+                "pb_com_sex_P_missionary_Begin_11": "$self$连呼吸和眨眼都停在原地，神情木然地承受着身体被压住的动作。",
+                "pb_com_sex_P_missionary_Climax_13": "$self$低吼一声压在$target$身上，随着一阵强烈的快感把精液全数灌进了小穴深处。",
+                "pb_com_sex_P_missionary_Climax_14": "“哈啊……！”射精后的余韵让$self$伏在$target$肩头缓了两秒，这才呼出一口浊气微微抬头。",
+                "pb_com_sex_P_missionary_44": "四周静默无声，$self$像尊人偶般敞开着双腿，被定格的身体安安静静承受着每一次顶撞。",
+                "pb_com_sex_P_missionary_45": "停滞的时间里，$self$连指尖都没晃动过，空茫地望着上方任人摆弄。",
+                "pb_com_sex_P_missionary_Begin_12": "$self$脸颊泛红地仰望着上方的人，声音轻软：“进来吧，慢一点也没关系。”",
+                "pb_com_sex_P_missionary_Begin_13": "“唔嗯……”小穴被填满的瞬间，$self$舒服地呼出一口长气，脚踝轻轻搭上对方的腰侧。",
+                "pb_com_sex_P_missionary_46": "$self$脸上洋溢着满足的红晕，呼吸又软又热：“正面这样抱着做好安心……再深一点吧。”",
+                "pb_com_sex_P_missionary_47": "“唔嗯……好喜欢……”$self$主动用双腿缠上对方的腰，让小穴更贴合地吞吐着肉棒。",
+                "pb_com_sex_P_missionary_48": "$self$咽了口唾沫，僵着脖子把脸别向一边，声音发颤：“我才刚醒……你轻点行不行……”",
+                "pb_com_sex_P_missionary_49": "“唔……”清醒过来的恐惧让$self$不敢推开你，只能顺从地躺平任由你摆布。",
+                "pb_com_sex_P_missionary_Climax_15": "哪怕小穴在剧烈痉挛中绞紧，$self$依然沉沉昏睡着，对外界和身体的反应全无知觉。",
+                "pb_com_sex_P_missionary_Climax_16": "$self$瘫软的肩膀绷紧了一瞬又垂落下去，失去意识的面容上没有半点波澜。",
+                "pb_com_sex_P_missionary_50": "$self$低头看着身下人的神情，随着律动低笑道：“小穴吃得这么顺，看来不用我收着力气了。”",
+                "pb_com_sex_P_missionary_51": "“哈啊……就是这样别夹太紧……”$self$享受地眯起眼，顺畅地在小穴里来回抽送。",
+                "pb_com_sex_P_missionary_52": "$self$顺着渐渐软化的小穴加快了节奏，语气带着几分满足：“看来你比想象中更能适应嘛。”",
+                "pb_com_sex_P_missionary_53": "“唔……第一次就这么会吸人……”$self$喉间溢出一声低喘，看着$target$的眼睛笑了一声。",
+                "pb_com_sex_P_missionary_54": "$self$兴致全无地仰躺着，忍着生涩的摩擦感叹了口气：“角度不对，慢点或者换个节奏吧。”",
+                "pb_com_sex_P_missionary_55": "“呃……算了，你到底行不行啊？”$self$忍着不适抱怨了一句，眼神有些无奈地别开视线。",
+                "pb_com_sex_P_missionary_56": "$self$刚脱离睡梦就对上压在上方的人，吓得呼吸发紧，顺从地躺着不敢乱动。",
+                "pb_com_sex_P_missionary_57": "“疼……”刚醒的脑子一片混乱，$self$咬着嘴唇发抖，生怕动作大一点会惹怒你。",
+                "pb_com_sex_P_missionary_58": "$self$苍白的脸随着撞击微微晃动，咽喉里偶有细微的气音漏出，却始终没有半点转醒的迹象。",
+                "pb_com_sex_P_missionary_59": "只有小穴里的软肉顺着本能分泌出湿滑的爱液，被动地吞吐着肉棒的进出。",
+                "pb_com_sex_P_missionary_60": "$self$揉了揉眼睛，带着刚醒的沙哑喘息道：“连问都没问就压上来了……真拿你没办法。”",
+                "pb_com_sex_P_missionary_61": "“唔嗯……”泛着潮红的脸贴在枕上，$self$软绵绵地顺着你的动作轻喘。",
+                "pb_com_sex_P_missionary_62": "$self$没好气地推了推压在身上的人：“你就不能找准位置再动吗？这样弄得怪疼的。”",
+                "pb_com_sex_P_missionary_63": "“哈啊……”没有半点快感的抽插让$self$兴致索然，只是闷声躺着应付。",
+                "pb_com_sex_P_missionary_Begin_14": "$self$垂着手臂毫无知觉，任由双腿被拨开，只有温热的穴肉顺着本能轻柔地裹住入侵。",
+                "pb_com_sex_P_missionary_Begin_15": "昏迷中的躯体软绵绵地随着压上来的重量往下一沉，面上没有半点波澜。",
+                "pb_com_sex_P_missionary_Refuse_14": "$self$皱起眉停下动作：“既然你这么抗拒，那就算了吧。”",
+                "pb_com_sex_P_missionary_Refuse_15": "“好吧，你说了算。”$self$叹了口气，顺手整理了一下衣摆，没再继续贴上去。",
+                "pb_com_sex_P_missionary_Refuse_16": "$self$轻叹了口气，看着你委婉道：“这次就算了吧，我有点累了。”",
+                "pb_com_sex_P_missionary_Refuse_17": "“唔……改天行不行？现在实在不想躺下来折腾。”$self$疲惫地揉了揉眉心，语气还算温和。",
+                "pb_com_sex_P_missionary_64": "$self$抬起手挡住半张脸不想被看清表情，嘴角却忍不住漏出一声愉悦的轻喘：“别、别一直盯着我看啊……”",
+                "pb_com_sex_P_missionary_65": "“哈啊……奇怪，今天怎么这么敏感……”$self$惊讶地吸了口气，腰肢不自觉地往上迎了迎。",
+                "pb_com_sex_P_missionary_Climax_17": "时间静止的躯壳在痉挛中绞紧了小穴，$self$却像尊人偶般毫无察觉，沉默地定在原地。",
+                "pb_com_sex_P_missionary_Climax_18": "没有半声喘息溢出，$self$呆滞地望着上方，只有体内的本能反应在静止中悄然收紧。",
+                "pb_com_sex_P_missionary_Ongoing_8": "被顶弄得喘息不止的$self$朝你的方向伸出手，声音发颤：“你、你就这么看着不管吗……”",
+                "pb_com_sex_P_missionary_Ongoing_9": "“哈啊……别看了……”$self$忍着下身的抽插，咬住嘴唇不想在你面前发出太丢人的声音。",
+                "pb_com_sex_P_missionary_66": "$self$睡眼惺忪地仰起头看你，脸颊微红：“好歹让我缓口气的工夫吧。”",
+                "pb_com_sex_P_missionary_67": "“唔嗯……”被刚醒的倦意裹着，$self$没力气推开你，只软绵绵地应着你的抽送。",
+                "pb_com_sex_P_missionary_Refuse_18": "$self$毫不客气地拍开伸过来的手，语气生硬：“少做梦了，我不可能答应你的。”",
+                "pb_com_sex_P_missionary_Refuse_19": "“离我远点。”$self$沉下脸盯着你，浑身上下都写着抗拒与厌恶。",
+                "pb_com_sex_P_missionary_Begin_16": "$self$低头看着$target$的眼睛，低声嘱咐了一句：“稍微放松点，别夹得那么紧。”",
+                "pb_com_sex_P_missionary_Begin_17": "“唔……抓稳了。”$self$稳住重心，顺着面对面的姿势把肉棒送了进去。",
+                "pb_com_sex_P_missionary_68": "$self$嗓子还有些干哑，盯着上方的人缓了好几秒才反应过来自己在被做什么。",
+                "pb_com_sex_P_missionary_69": "“等、等等，我才刚醒啊……”$self$声音发懵地喘了口气，身子跟着压上来的力道晃了晃。",
+                "pb_com_sex_P_missionary_Begin_18": "被强行按倒分开腿的屈辱与痛楚让$self$喘不上气：“不要……给我出去！”",
+                "pb_com_sex_P_missionary_Begin_19": "“唔呃……”$self$哭着别开脸不敢看压在上方的人，身体在恐惧中紧绷成一团。",
+                "pb_com_sex_P_missionary_Begin_20": "$self$睡得很沉，只在小穴被顶开时微张着嘴唇吐出一口温热的喘息，身体松弛地迎合着。",
+                "pb_com_sex_P_missionary_Begin_21": "睡梦里的$self$脸颊透着淡淡的红晕，双腿随着身躯的压迫自然地向外松开。",
+                "pb_com_sex_P_missionary_Refuse_20": "$self$睡意全无，气恼地瞪了你一眼：“大清早的能不能别发神经，离我远点。”",
+                "pb_com_sex_P_missionary_Refuse_21": "“别碰我！”$self$惊疑不定地往后缩了缩，刚醒的脑袋混着怒气让他语气很冲。",
+                "pb_com_sex_P_missionary_Begin_22": "被绑住动弹不得的$self$只能仰面吃下这一记进入，咬着牙偏过头去不肯对视。",
+                "pb_com_sex_P_missionary_Begin_23": "“混蛋，把绳子解开……！”$self$扭动着肩膀反抗，小穴却已经被硬生生顶开。",
+                "pb_com_sex_P_missionary_Begin_24": "$self$耳尖发烫地咬住下唇，被撑开小穴的感觉让他呼吸有些乱：“真是的，太心急了吧。”",
+                "pb_com_sex_P_missionary_Begin_25": "“唔……算了，既然都已经进来了……”$self$小声嘀咕了一句，放松腰背接纳了正面的进入。",
+                "pb_com_sex_P_missionary_Begin_26": "$self$双手撑在$target$身侧，呼吸稍微沉了些：“居然这么窄……你先放松，我慢慢来。”",
+                "pb_com_sex_P_missionary_Begin_27": "“好紧致……”$self$挑了下眉，看着身下人的反应试探着往里又送了半寸。"
             },
             "en-us": {}
         }

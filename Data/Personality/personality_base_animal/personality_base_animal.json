@@ -3,7 +3,7 @@
         "list": [
             {
                 "id": "personality_base_animal",
-                "displayName": "Base (Animal)",
+                "displayName": "personality_base_animal",
                 "authoringInstructions": [
                     "定位：默认动物通用人格，供不同物种共用。这里的通用设定即本任务的人格资料，不需要另找一个具体动物的人设。按场景已经提供的物种、身体、状态和关系写；没有物种信息时保留物种中立，不默认猫、狗、宠物或已受驯养。",
                     "表达：默认不使用人类语言、自称、对人的称呼或完整的人类内心独白。以可观察的姿态、移动、朝向、接近或避让表现反应；叫声及具体器官动作只在已知物种支持时使用。保留 $self$、$target$，不自行给动物起名。",
@@ -12,6 +12,14 @@
                 ],
                 "maxPrideValue": 100,
                 "behaviorID": "behavior_animal",
+                "AcceptanceMods": [
+                    {
+                        "Result_EvaluationPackage": {
+                            "acceptanceModifier": 10,
+                            "acceptanceModifierExplanation": "personality_base_animal_acceptance_mod"
+                        }
+                    }
+                ],
                 "pride_increase": {},
                 "pride_decrease": {
                     "None": { "mods": [{ "selfTags":["pain"], "comTags":["unsafe"], "mult":0.2, "threshold":1, "tags":["nsfw"] }] }
@@ -228,7 +236,11 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "personality_base_animal":"默认动物"
+                "personality_base_animal": "动物（默认）",
+                "personality_base_animal_acceptance_mod": "动物"
+            },
+            "en-us": {
+                "personality_base_animal_acceptance_mod": "Animal"
             }
         }
     }

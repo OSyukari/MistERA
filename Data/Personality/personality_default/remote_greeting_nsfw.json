@@ -1,0 +1,59 @@
+{
+    "_doc": "口上loose entry文件：远程通讯接听问候口上（女性，personality_default，性行为分支）。由 Data/Events/RemoteCommunication.json 按目标当前性行为状态调用 RemoteGreeting_Sex_Solo / _Duo / _Group / _Raped。模板：response。",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "RemoteGreeting_Sex_Solo",
+                    "_comment": "$self$正在自慰时接听$target$的电话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"嗯……喂？抱、抱歉，我现在有点不方便……\"",
+                        "\"哈啊……喂？没、没什么，就是有点热……怎么了？\"",
+                        "\"唔……等、等一下再……喂？有事吗？\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "RemoteGreeting_Sex_Duo",
+                    "_comment": "$self$正在双人性行为时接听$target$的电话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"啊……嗯、喂？我现在……真的不太方便接电话……\"",
+                        "\"哈……喂？能、能等会儿再打来吗，我现在正忙着呢……\"",
+                        "\"唔嗯……喂……？快点说吧，我这边腾不开手……\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "RemoteGreeting_Sex_Group",
+                    "_comment": "$self$正在多人性行为时接听$target$的电话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"呀……哈啊……喂？这边人太多了……我快撑不住了……\"",
+                        "\"唔嗯……喂？别、别听这边的声音……有什么事快说……\"",
+                        "\"啊哈……喂……我现在实在没法好好说话……\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "RemoteGreeting_Sex_Raped",
+                    "_comment": "$self$正在遭受强迫性行为时接听$target$的电话。女性说话者。",
+                    "variants": [ { "responses": [
+                        "\"呜……！喂……救、救救我……！\"",
+                        "\"不要……放开我……喂？！听得见吗，快来救我……！\"",
+                        "\"唔……哈……喂……别挂断……我逃不掉了……\""
+                    ] } ],
+                    "template": "response"
+                }
+            }
+        ]
+    }
+}

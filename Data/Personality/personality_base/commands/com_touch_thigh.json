@@ -21,7 +21,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_touch_thigh_Begin_3"
+                                "pb_com_touch_thigh_Begin_3",
+                                "pb_com_touch_thigh_Begin_19",
+                                "pb_com_touch_thigh_Begin_20"
                             ]
                         },
                         {
@@ -37,7 +39,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_touch_thigh_Begin_4"
+                                "pb_com_touch_thigh_Begin_4",
+                                "pb_com_touch_thigh_Begin_23",
+                                "pb_com_touch_thigh_Begin_24"
                             ]
                         },
                         {
@@ -58,7 +62,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_thigh_Begin_5"
+                                        "pb_com_touch_thigh_Begin_5",
+                                        "pb_com_touch_thigh_Begin_13",
+                                        "pb_com_touch_thigh_Begin_14"
                                     ]
                                 }
                             ]
@@ -74,7 +80,9 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_thigh_Begin_7"
+                                        "pb_com_touch_thigh_Begin_7",
+                                        "pb_com_touch_thigh_Begin_21",
+                                        "pb_com_touch_thigh_Begin_22"
                                     ]
                                 },
                                 {
@@ -88,7 +96,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被抚摸大腿 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_thigh_Begin_8"
+                                        "pb_com_touch_thigh_Begin_8",
+                                        "pb_com_touch_thigh_Begin_15",
+                                        "pb_com_touch_thigh_Begin_16"
                                     ]
                                 },
                                 {
@@ -100,13 +110,17 @@
                                     ],
                                     "_comment": "2.2.1 开始被抚摸大腿 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_touch_thigh_Begin_9"
+                                        "pb_com_touch_thigh_Begin_9",
+                                        "pb_com_touch_thigh_Begin_25",
+                                        "pb_com_touch_thigh_Begin_26"
                                     ]
                                 }
                             ],
                             "_comment": "2.2.2 开始被抚摸大腿 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_touch_thigh_Begin_6"
+                                "pb_com_touch_thigh_Begin_6",
+                                "pb_com_touch_thigh_Begin_11",
+                                "pb_com_touch_thigh_Begin_12"
                             ],
                             "extraSelfPortraitTags": [
                                 "fear",
@@ -125,7 +139,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_thigh_Begin_10"
+                                "pb_com_touch_thigh_Begin_10",
+                                "pb_com_touch_thigh_Begin_17",
+                                "pb_com_touch_thigh_Begin_18"
                             ]
                         }
                     ],
@@ -152,7 +168,9 @@
                             ],
                             "_comment": "2.3.1 时停中 被抚摸大腿 口上文",
                             "responses": [
-                                "pb_com_touch_thigh_5"
+                                "pb_com_touch_thigh_5",
+                                "pb_com_touch_thigh_43",
+                                "pb_com_touch_thigh_44"
                             ],
                             "variants": [
                                 {
@@ -168,7 +186,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被抚摸大腿 口上文",
                                     "responses": [
-                                        "pb_com_touch_thigh_6"
+                                        "pb_com_touch_thigh_6",
+                                        "pb_com_touch_thigh_51",
+                                        "pb_com_touch_thigh_52"
                                     ]
                                 }
                             ]
@@ -186,7 +206,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 被抚摸大腿 口上文",
                             "responses": [
-                                "pb_com_touch_thigh_7"
+                                "pb_com_touch_thigh_7",
+                                "pb_com_touch_thigh_21",
+                                "pb_com_touch_thigh_22"
                             ],
                             "variants": [
                                 {
@@ -200,7 +222,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被抚摸大腿 口上文",
                                     "responses": [
-                                        "pb_com_touch_thigh_8"
+                                        "pb_com_touch_thigh_8",
+                                        "pb_com_touch_thigh_41",
+                                        "pb_com_touch_thigh_42"
                                     ]
                                 }
                             ]
@@ -222,7 +246,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_touch_thigh_9"
+                                        "pb_com_touch_thigh_9",
+                                        "pb_com_touch_thigh_31",
+                                        "pb_com_touch_thigh_32"
                                     ]
                                 }
                             ]
@@ -250,7 +276,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_thigh_12"
+                                                "pb_com_touch_thigh_12",
+                                                "pb_com_touch_thigh_25",
+                                                "pb_com_touch_thigh_26"
                                             ]
                                         },
                                         {
@@ -260,7 +288,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_thigh_13"
+                                                "pb_com_touch_thigh_13",
+                                                "pb_com_touch_thigh_45",
+                                                "pb_com_touch_thigh_46"
                                             ]
                                         },
                                         {
@@ -274,7 +304,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被抚摸大腿 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_thigh_14"
+                                                "pb_com_touch_thigh_14",
+                                                "pb_com_touch_thigh_29",
+                                                "pb_com_touch_thigh_30"
                                             ]
                                         }
                                     ],
@@ -287,7 +319,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_touch_thigh_11"
+                                        "pb_com_touch_thigh_11",
+                                        "pb_com_touch_thigh_35",
+                                        "pb_com_touch_thigh_36"
                                     ]
                                 },
                                 {
@@ -303,7 +337,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_thigh_16"
+                                                "pb_com_touch_thigh_16",
+                                                "pb_com_touch_thigh_37",
+                                                "pb_com_touch_thigh_38"
                                             ]
                                         },
                                         {
@@ -318,12 +354,16 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被抚摸大腿 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_thigh_17"
+                                                "pb_com_touch_thigh_17",
+                                                "pb_com_touch_thigh_23",
+                                                "pb_com_touch_thigh_24"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_touch_thigh_15"
+                                        "pb_com_touch_thigh_15",
+                                        "pb_com_touch_thigh_39",
+                                        "pb_com_touch_thigh_40"
                                     ]
                                 },
                                 {
@@ -333,12 +373,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_touch_thigh_18"
+                                        "pb_com_touch_thigh_18",
+                                        "pb_com_touch_thigh_27",
+                                        "pb_com_touch_thigh_28"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_touch_thigh_10"
+                                "pb_com_touch_thigh_10",
+                                "pb_com_touch_thigh_47",
+                                "pb_com_touch_thigh_48"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -353,7 +397,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_thigh_19"
+                                "pb_com_touch_thigh_19",
+                                "pb_com_touch_thigh_33",
+                                "pb_com_touch_thigh_34"
                             ],
                             "variants": [
                                 {
@@ -362,7 +408,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_touch_thigh_20"
+                                        "pb_com_touch_thigh_20",
+                                        "pb_com_touch_thigh_49",
+                                        "pb_com_touch_thigh_50"
                                     ]
                                 }
                             ]
@@ -410,7 +458,9 @@
                                     },
                                     "useActiveTags": false,
                                     "responses": [
-                                        "pb_com_touch_thigh_Refuse_2"
+                                        "pb_com_touch_thigh_Refuse_2",
+                                        "pb_com_touch_thigh_Refuse_6",
+                                        "pb_com_touch_thigh_Refuse_7"
                                     ]
                                 },
                                 {
@@ -430,7 +480,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被抚摸大腿 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_thigh_Refuse_3"
+                                        "pb_com_touch_thigh_Refuse_3",
+                                        "pb_com_touch_thigh_Refuse_8",
+                                        "pb_com_touch_thigh_Refuse_9"
                                     ]
                                 },
                                 {
@@ -449,7 +501,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被抚摸大腿 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_touch_thigh_Refuse_4"
+                                        "pb_com_touch_thigh_Refuse_4",
+                                        "pb_com_touch_thigh_Refuse_12",
+                                        "pb_com_touch_thigh_Refuse_13"
                                     ]
                                 }
                             ],
@@ -468,7 +522,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_touch_thigh_Refuse_5"
+                                "pb_com_touch_thigh_Refuse_5",
+                                "pb_com_touch_thigh_Refuse_10",
+                                "pb_com_touch_thigh_Refuse_11"
                             ]
                         }
                     ],
@@ -490,13 +546,17 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_touch_thigh_Ongoing_2"
+                                        "pb_com_touch_thigh_Ongoing_2",
+                                        "pb_com_touch_thigh_Ongoing_6",
+                                        "pb_com_touch_thigh_Ongoing_7"
                                     ]
                                 }
                             ],
                             "_comment": "受方 → NPC ｜ 结束",
                             "responses": [
-                                "pb_com_touch_thigh_Ongoing_1"
+                                "pb_com_touch_thigh_Ongoing_1",
+                                "pb_com_touch_thigh_Ongoing_4",
+                                "pb_com_touch_thigh_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -511,7 +571,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_thigh_Ongoing_3"
+                                "pb_com_touch_thigh_Ongoing_3",
+                                "pb_com_touch_thigh_Ongoing_8",
+                                "pb_com_touch_thigh_Ongoing_9"
                             ]
                         }
                     ]
@@ -522,42 +584,104 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_touch_thigh_Begin_3": "(unimplemented)",
-                "pb_com_touch_thigh_Begin_4": "(unimplemented)",
-                "pb_com_touch_thigh_Begin_5": "(unimplemented)",
-                "pb_com_touch_thigh_Begin_6": "(unimplemented)",
-                "pb_com_touch_thigh_Begin_7": "(unimplemented)",
-                "pb_com_touch_thigh_Begin_8": "(unimplemented)",
-                "pb_com_touch_thigh_Begin_9": "(unimplemented)",
-                "pb_com_touch_thigh_Begin_10": "(unimplemented)",
-                "pb_com_touch_thigh_5": "(unimplemented)",
-                "pb_com_touch_thigh_6": "(unimplemented)",
-                "pb_com_touch_thigh_7": "(unimplemented)",
-                "pb_com_touch_thigh_8": "(unimplemented)",
-                "pb_com_touch_thigh_9": "(unimplemented)",
-                "pb_com_touch_thigh_10": "(unimplemented)",
-                "pb_com_touch_thigh_11": "(unimplemented)",
-                "pb_com_touch_thigh_12": "(unimplemented)",
-                "pb_com_touch_thigh_13": "(unimplemented)",
-                "pb_com_touch_thigh_14": "(unimplemented)",
-                "pb_com_touch_thigh_15": "(unimplemented)",
-                "pb_com_touch_thigh_16": "(unimplemented)",
-                "pb_com_touch_thigh_17": "(unimplemented)",
-                "pb_com_touch_thigh_18": "(unimplemented)",
-                "pb_com_touch_thigh_19": "(unimplemented)",
-                "pb_com_touch_thigh_20": "(unimplemented)",
+                "pb_com_touch_thigh_Begin_3": "$self$站在原地一动不动，大腿肌肉顺着掌心微微陷下去一点，神色毫无变化。",
+                "pb_com_touch_thigh_Begin_4": "$self$在睡梦里含糊地唔了一声，腿往旁边挪了半寸，依旧没睁眼。",
+                "pb_com_touch_thigh_Begin_5": "$self$昏迷未醒，大腿软绵绵地任人揉按，没有半点回应。",
+                "pb_com_touch_thigh_Begin_6": "$self$吓得往后急退，声音发抖：\"别、别碰我腿！走开！\"",
+                "pb_com_touch_thigh_Begin_7": "$self$被绑着没法合拢双腿，大腿被按住时瞬间绷紧，咬牙道：\"……手拿开！\"",
+                "pb_com_touch_thigh_Begin_8": "$self$闭上眼松开腿上的力道，呼出一口气：\"……手好暖，别捏太重。\"",
+                "pb_com_touch_thigh_Begin_9": "$self$吓得腿往回一缩，脸很快热起来：\"喂！你手往哪儿放呢！\"",
+                "pb_com_touch_thigh_Begin_10": "$self$掌心贴紧$target$的大腿慢慢揉开，低笑道：\"别绷这么紧，手感挺结实的。\"",
+                "pb_com_touch_thigh_5": "停滞的时间里，$self$目光空茫，对腿上的动作全无知觉。",
+                "pb_com_touch_thigh_6": "时间仍未流动，$self$的大腿任人揉捏，脸上没有半点表情。",
+                "pb_com_touch_thigh_7": "熟睡中的$self$眉心微松，任由掌心在大腿外侧来回抚过。",
+                "pb_com_touch_thigh_8": "$self$在睡梦里轻轻哼了一声，双腿无意识地往暖意里松开。",
+                "pb_com_touch_thigh_9": "$self$仍旧昏迷不醒，大腿在掌心下软绵绵地塌着，全无反应。",
+                "pb_com_touch_thigh_10": "$self$等$target$把手撤开，面无表情地整了整裤腿：\"……下次别随便碰这儿。\"",
+                "pb_com_touch_thigh_11": "大腿内侧被揉得发热发软，$self$喘了口气，耳尖红透：\"……喂，手别再往上滑了啊。\"",
+                "pb_com_touch_thigh_12": "大腿内侧被揉得发烫，$self$喘息逐渐变粗，咬牙把喉咙里的哼声咽回去：\"……混账。\"",
+                "pb_com_touch_thigh_13": "$self$刚醒就被揉了把大腿，彻底清醒过来，脸红着拍开手：\"……一大早发什么疯！\"",
+                "pb_com_touch_thigh_14": "腿上的肌肉被揉得酸软发烫，$self$呼出热气，低声道：\"……手真坏，专往腿根蹭。\"",
+                "pb_com_touch_thigh_15": "$self$啪地拍开腿上的手，沉下脸：\"摸够没有？下手这么没轻没重！\"",
+                "pb_com_touch_thigh_16": "大腿被掐得生疼，$self$被绑着没法躲，怒骂道：\"嘶——你拿爪子抠呢？！\"",
+                "pb_com_touch_thigh_17": "$self$嘶了一声按住被掐疼的大腿：\"……你这力道是想捏断骨头吗？\"",
+                "pb_com_touch_thigh_18": "$self$刚睁眼就感觉大腿被人摸了，吓得一激灵：\"……喂！干嘛呢！\"",
+                "pb_com_touch_thigh_19": "$self$手劲好像重了点，赶紧松开半寸：\"……哎，捏疼你了？\"",
+                "pb_com_touch_thigh_20": "掌心下的腿肉越来越热，$self$指尖又往腿根内侧探了半寸，低笑道：\"抖成这样，很舒服吧？\"",
                 "pb_com_touch_thigh_Refuse_1": "(unimplemented)",
-                "pb_com_touch_thigh_Refuse_rec_1": "$self$避开了$target$伸向大腿的手。\n\"别碰我的腿，现在不太方便。\"",
-                "pb_com_touch_thigh_Refuse_rec_2": "$self$把腿往回一缩，摇头拒绝。\n\"不要随便摸这里。\"",
-                "pb_com_touch_thigh_Refuse_fb_1": "$self$皱起眉，护住自己的大腿。\n\"别乱碰。\"",
-                "pb_com_touch_thigh_Refuse_fb_2": "$self$冷下脸推开那只手。\n\"我说过了，不行。\"",
-                "pb_com_touch_thigh_Refuse_2": "(unimplemented)",
-                "pb_com_touch_thigh_Refuse_3": "(unimplemented)",
-                "pb_com_touch_thigh_Refuse_4": "(unimplemented)",
-                "pb_com_touch_thigh_Refuse_5": "(unimplemented)",
-                "pb_com_touch_thigh_Ongoing_1": "(unimplemented)",
-                "pb_com_touch_thigh_Ongoing_2": "(unimplemented)",
-                "pb_com_touch_thigh_Ongoing_3": "(unimplemented)"
+                "pb_com_touch_thigh_Refuse_rec_1": "$self$侧身避开$target$伸向大腿的手，沉下脸：\"别碰这儿，手拿开！\"",
+                "pb_com_touch_thigh_Refuse_rec_2": "$self$把腿往回一缩，抬手挡住：\"不要随便乱摸。\"",
+                "pb_com_touch_thigh_Refuse_fb_1": "$self$皱起眉往后退开半步：\"离我远点，少动手动脚。\"",
+                "pb_com_touch_thigh_Refuse_fb_2": "$self$冷下脸一把拍开那只手：\"我说过了，不行。\"",
+                "pb_com_touch_thigh_Refuse_2": "$self$刚睁眼就察觉腿边有动静，直接并拢双腿往旁躲：\"别碰，我还没睡醒呢！\"",
+                "pb_com_touch_thigh_Refuse_3": "$self$苦笑一声按住$target$的手腕：\"这会儿真不行，待会儿再说吧。\"",
+                "pb_com_touch_thigh_Refuse_4": "$self$往旁边让开半步，脸颊发红：\"喂、就算关系不错也不能随便摸大腿吧！\"",
+                "pb_com_touch_thigh_Refuse_5": "$self$收回扑空的手，啧了一声：\"行吧，不让摸就不摸。\"",
+                "pb_com_touch_thigh_Ongoing_1": "$self$大腿被揉得发软发烫，呼出滚烫的气息：\"……手别再往里蹭了。\"",
+                "pb_com_touch_thigh_Ongoing_2": "$self$被揉着大腿，余光瞥见$target$正在看，整张脸瞬间烧红，恨不得找个缝钻进去。",
+                "pb_com_touch_thigh_Ongoing_3": "$self$掌心还在对方大腿上不轻不重地揉按着，指腹贴着腿侧来回磨蹭。",
+                "pb_com_touch_thigh_21": "$self$睡得太沉，哪怕大腿肌肉被揉得松弛下来也没睁眼。",
+                "pb_com_touch_thigh_22": "鼻息均匀地落在枕边，$self$在睡梦里显得格外安稳。",
+                "pb_com_touch_thigh_23": "一点氛围都没了，$self$叹了口气拍开$target$的手：\"算了，越摸越疼。\"",
+                "pb_com_touch_thigh_24": "$self$揉着发痛的腿侧，眼神颇为失望：\"不会温柔点吗……\"",
+                "pb_com_touch_thigh_25": "挣不开束缚，$self$双腿隐隐发软，只能别过脸不看$target$：\"……摸够了没。\"",
+                "pb_com_touch_thigh_26": "掌心反复摩挲着腿根边缘，$self$耳根红得滴血，声音发哑：\"……别再往里碰了。\"",
+                "pb_com_touch_thigh_27": "睡意还没褪，$self$捂住腿含糊地推开$target$：\"有病啊，大清早摸这儿。\"",
+                "pb_com_touch_thigh_28": "$self$打着哈欠皱起眉：\"先让我醒醒神行不行……\"",
+                "pb_com_touch_thigh_Begin_11": "大腿上的力道让$self$浑身发颤，慌乱地想掰开那只手：\"你要干什么……\"",
+                "pb_com_touch_thigh_Begin_12": "$self$脸色煞白地夹紧双腿，呼吸乱成一团：\"放开我！\"",
+                "pb_com_touch_thigh_29": "$self$呼吸微促，冲$target$笑得眼尾泛红：\"摸得腿都快站不住了……\"",
+                "pb_com_touch_thigh_30": "掌心贴着大腿内侧反复摩挲，$self$轻哼一声，声音黏糊：\"再揉一会儿也行。\"",
+                "pb_com_touch_thigh_31": "失去意识的$self$没有任何躲闪，脸色苍白得近乎透明。",
+                "pb_com_touch_thigh_32": "任凭这番揉弄持续着，$self$始终没有半点转醒的迹象。",
+                "pb_com_touch_thigh_Refuse_6": "$self$迷糊地护住大腿往后退：\"大早上的……手往哪儿放啊。\"",
+                "pb_com_touch_thigh_Refuse_7": "$self$皱眉挡开$target$的手：\"刚醒别闹。\"",
+                "pb_com_touch_thigh_33": "见$target$身子一缩，$self$尴尬地收回手：\"抱歉，手滑了。\"",
+                "pb_com_touch_thigh_34": "$self$摸了摸鼻尖撤开手掌：\"行，我不乱捏了。\"",
+                "pb_com_touch_thigh_Begin_13": "失去意识的$self$完全使不上劲，只剩极浅的喘息。",
+                "pb_com_touch_thigh_Begin_14": "哪怕大腿被人反复抚摸，$self$的眼睑依旧纹丝不动。",
+                "pb_com_touch_thigh_35": "指腹擦过敏感的腿根带起一阵战栗，$self$腿微颤着撑住身子，嘴硬道：\"……别以为这样我就会配合。\"",
+                "pb_com_touch_thigh_36": "整张脸都烧了起来，$self$咬着唇压住喉间的轻哼：\"……你这家伙，到底要摸到什么时候。\"",
+                "pb_com_touch_thigh_Refuse_8": "$self$叹了口气偏开身子：\"今天腿有点酸，别老捏这儿了。\"",
+                "pb_com_touch_thigh_Refuse_9": "$self$耳根微红地摆摆手：\"别在这种时候乱摸，抱歉。\"",
+                "pb_com_touch_thigh_37": "生硬的力道弄得腿肉火辣辣地痛，$self$喘着粗气瞪向$target$：\"故意的吧！\"",
+                "pb_com_touch_thigh_38": "$self$猛地拧腿想甩开那只手，声音里全是火气：\"放手！\"",
+                "pb_com_touch_thigh_Begin_15": "大腿传来的触感让$self$耳根微红，低笑一声：\"就这么喜欢摸腿？\"",
+                "pb_com_touch_thigh_Begin_16": "$self$顺势把重心靠稳，声音放软：\"……嗯，随你吧。\"",
+                "pb_com_touch_thigh_39": "$self$猛地往后退开一步，揉着发痛的大腿冷眼看过来：\"别乱动手动脚。\"",
+                "pb_com_touch_thigh_40": "被这么生硬地抓了一把，$self$烦躁地啧了一声，直接转过身挡开。",
+                "pb_com_touch_thigh_Refuse_10": "见对方护得紧，$self$干笑两声退开：\"我就试试手感，至于这么凶吗。\"",
+                "pb_com_touch_thigh_Refuse_11": "$self$搓了搓指尖插回裤袋：\"真小气。\"",
+                "pb_com_touch_thigh_Begin_17": "$self$指腹顺着$target$腿侧的弧度滑上去，声音低沉：\"这儿怎么这么热？\"",
+                "pb_com_touch_thigh_Begin_18": "$self$托住$target$的大腿轻轻捏了捏，目光停在腿根附近：\"挺有弹性的嘛。\"",
+                "pb_com_touch_thigh_41": "$self$呼吸平缓，大腿被揉热了也只当是盖着厚被子，依旧没醒。",
+                "pb_com_touch_thigh_42": "$self$嘴里含糊地嘟囔了半句，翻了个小身又沉沉睡去。",
+                "pb_com_touch_thigh_Begin_19": "时间凝滞着，$self$对腿上传来的触碰全无知觉，目光直直停在半空。",
+                "pb_com_touch_thigh_Begin_20": "$self$连呼吸都没有起伏，任由那只手贴在大腿上。",
+                "pb_com_touch_thigh_43": "$self$保持着原本的站姿，连膝盖都没晃动一下。",
+                "pb_com_touch_thigh_44": "周围静悄悄的，$self$丝毫不知道自己的大腿正被人反复摸弄。",
+                "pb_com_touch_thigh_Begin_21": "挣不开束缚，$self$只能拧过身想避开，声音发狠：\"别往腿根摸！\"",
+                "pb_com_touch_thigh_Begin_22": "掌心贴上大腿的压迫感让$self$耳根发烫，冷冷瞪向$target$：\"趁火打劫算什么本事。\"",
+                "pb_com_touch_thigh_Ongoing_4": "腿肉被揉得发麻，$self$喉间溢出一声压低的闷哼，膝盖微微发抖。",
+                "pb_com_touch_thigh_Ongoing_5": "$self$咬着牙忍住没躲，耳根红透：\"……摸够了没有。\"",
+                "pb_com_touch_thigh_45": "睡意瞬间散得一干二净，$self$瞪着$target$却没真发火：\"手感很好是吧，摸这么久。\"",
+                "pb_com_touch_thigh_46": "$self$揉了揉眼睛，感受着腿上残余的热度：\"……下次别趁我迷糊动手。\"",
+                "pb_com_touch_thigh_Ongoing_6": "腿根隐隐发软，$self$咬着唇冲$target$那边偏开眼：\"……别盯着看了。\"",
+                "pb_com_touch_thigh_Ongoing_7": "被当众这么摸着大腿，$self$在$target$的目光下局促得连脚趾都蜷起来了。",
+                "pb_com_touch_thigh_Begin_23": "熟睡中的$self$呼吸平稳，只是大腿被按住时眉心轻轻动了一下。",
+                "pb_com_touch_thigh_Begin_24": "$self$没有醒来，任由温热的手掌停在腿侧，睡相安稳。",
+                "pb_com_touch_thigh_Refuse_12": "$self$抬手护住腿侧，尴尬地笑笑：\"这个……还是算了吧。\"",
+                "pb_com_touch_thigh_Refuse_13": "$self$偏开视线小声道：\"太突然了，换别的地方行不行？\"",
+                "pb_com_touch_thigh_47": "$self$往旁侧挪开半步，声音平淡：\"手痒找别的地方去。\"",
+                "pb_com_touch_thigh_48": "被捏了几下，$self$只冷淡地瞥了$target$一眼：\"差不多得了。\"",
+                "pb_com_touch_thigh_49": "$self$卡住$target$的大腿揉按着，呼吸微沉：\"真软，摸起来根本停不下来。\"",
+                "pb_com_touch_thigh_50": "察觉到$target$腿根发颤，$self$掌心又往紧处收了收：\"再让我多揉会儿。\"",
+                "pb_com_touch_thigh_Begin_25": "被突然抓上大腿，$self$又羞又气地偏开视线：\"……好歹先打声招呼啊。\"",
+                "pb_com_touch_thigh_Begin_26": "$self$抬手想挡又没真推开，耳尖红得发亮：\"别、别往内侧滑！\"",
+                "pb_com_touch_thigh_Ongoing_8": "$self$五指张开覆在对方大腿上，随着揉捏的节奏低声喘了口气。",
+                "pb_com_touch_thigh_Ongoing_9": "$self$指尖顺着大腿外侧滑向内侧边缘，没急着把手撤回来。",
+                "pb_com_touch_thigh_51": "$self$定在原地，连皮肤泛红的反应都没来得及出现。",
+                "pb_com_touch_thigh_52": "无论手指怎么在腿侧按压，$self$始终像尊木偶般安静。"
             },
             "en-us": {}
         }

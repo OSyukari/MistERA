@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 
 /// <summary>
 /// Scope kinds a quest can search actors with. Deliberately its own enum (not Events.cs' TargetScope) —
@@ -11,8 +13,68 @@ public enum QuestTargetScope
 }
 
 /// <summary>
-/// Read-only, JSON-serialized quest definition. Never saved into the savefile — every query
-/// (prerequisite scoping, stage validity) is recomputed from current game state. See QuestUtility.
+/// Bitmask of personality-adjacent override categories currently active on a character from quests.
+/// Stored runtime-only ([JsonIgnore]) on Character_Trainable so hot paths do a single flag check.
+/// </summary>
+[Flags]
+public enum QuestOverrideType
+{
+    None = 0,
+    AcceptanceMod = 1 << 0,
+    KojoFetch = 1 << 1,
+    DialogueEvent = 1 << 2
+}
+
+/// <summary>
+/// Personality-adjacent overrides a quest (or quest stage) temporarily applies to characters bound to a refKey.
+/// Read-only JSON template data — never serialized into the savefile; re-established post-load by QuestOverrideService.
+/// </summary>
+public class QuestCharaOverride
+{
+    public List<PersonalityAcceptanceMod> AcceptanceMods = new List<PersonalityAcceptanceMod>();
+    public Dictionary<string, List<string>> dialogueEventOverrides = new Dictionary<string, List<string>>();
+
+    [JsonIgnore] private QuestOverrideType? _cachedMask;
+
+    [JsonIgnore]
+    public QuestOverrideType OverrideMask
+    {
+        get
+        {
+            if (!_cachedMask.HasValue) _cachedMask = ComputeMask();
+            return _cachedMask.Value;
+        }
+    }
+
+    private QuestOverrideType ComputeMask()
+    {
+        QuestOverrideType mask = QuestOverrideType.None;
+        if (AcceptanceMods != null && AcceptanceMods.Count > 0)
+            AccumulateAcceptanceModMask(AcceptanceMods, ref mask);
+        if (dialogueEventOverrides != null && dialogueEventOverrides.Count > 0)
+            mask |= QuestOverrideType.DialogueEvent;
+        return mask;
+    }
+
+    private static void AccumulateAcceptanceModMask(List<PersonalityAcceptanceMod> mods, ref QuestOverrideType mask)
+    {
+        if (mods == null) return;
+        for (int i = 0; i < mods.Count; i++)
+        {
+            var node = mods[i];
+            if (node == null) continue;
+            if (node.Requirement_KojoFetch != null) mask |= QuestOverrideType.KojoFetch;
+            else if (node.Result_ActionPackage != null || node.Result_EvaluationPackage != null) mask |= QuestOverrideType.AcceptanceMod;
+            if (node.AcceptanceMods != null && node.AcceptanceMods.Count > 0)
+                AccumulateAcceptanceModMask(node.AcceptanceMods, ref mask);
+        }
+    }
+}
+
+/// <summary>
+/// Read-only, JSON-serialized quest definition. Definitions and overrides are never saved into the savefile —
+/// only persisted target RefID bindings (QuestStateDatabase) are saved, and runtime overrides are re-established
+/// post-load from current game state. See QuestUtility and QuestOverrideService.
 /// </summary>
 public class MissionTracker
 {
@@ -30,6 +92,10 @@ public class MissionTracker
     /// If any refKey's requirements aren't satisfied, the quest is hidden.
     /// </summary>
     public Dictionary<string, List<QuestCharaRequirement>> prerequisiteRequirements = new Dictionary<string, List<QuestCharaRequirement>>();
+    /// <summary>
+    /// Optional quest-wide character overrides (keyed by bound refKey), active whenever prerequisites pass.
+    /// </summary>
+    public Dictionary<string, QuestCharaOverride> chara_overrides = new Dictionary<string, QuestCharaOverride>();
     public List<QuestStage> stages = new List<QuestStage>();
 }
 
@@ -49,6 +115,11 @@ public class QuestScope_Target
     /// Allow the quest to stay visible even if this scope's minTargetCount isn't met (optional prerequisite).
     /// </summary>
     public bool allowEventOnMinTargetCountMiss = false;
+    /// <summary>
+    /// When true, once this scope resolves target(s) for its refKeys, persist their RefIDs into QuestStateDatabase
+    /// so the binding survives save/load even for non-unique characters.
+    /// </summary>
+    public bool persistTargets = false;
 }
 
 /// <summary>
@@ -64,6 +135,10 @@ public class QuestStage
     /// </summary>
     public string _comment = "";
     public Dictionary<string, List<QuestCharaRequirement>> chara_requirement = new Dictionary<string, List<QuestCharaRequirement>>();
+    /// <summary>
+    /// Character overrides (keyed by bound refKey) active while this stage is valid.
+    /// </summary>
+    public Dictionary<string, QuestCharaOverride> chara_overrides = new Dictionary<string, QuestCharaOverride>();
     public List<QuestStage> stages = new List<QuestStage>();
 }
 

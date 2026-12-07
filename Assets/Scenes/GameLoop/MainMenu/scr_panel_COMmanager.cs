@@ -1074,6 +1074,7 @@ public class scr_panel_COMmanager : scr_Menu
 
     private List<int> tempList = new List<int>();
     private readonly List<int> staleFurnitureBoxRefs = new List<int>();
+    private readonly List<int> sortedFurnitureBoxRefs = new List<int>();
 
     public override void ValidateAll()
     {
@@ -1224,6 +1225,7 @@ public class scr_panel_COMmanager : scr_Menu
 
         //if (scr_System_CentralControl.current.LogPrefs.DLog_Jobs) Debug.Log("All tracked job : [" + String.Join("] [", trackedJobRefs) + "]\n"+s3);
 
+        bool furnitureBoxAdded = false;
         foreach(int jobRef in tempList)
         {
 
@@ -1378,6 +1380,7 @@ public class scr_panel_COMmanager : scr_Menu
                             }
                             //Debug.Log($"Log AvailablePackages [{String.Join("|",coms)}]\n{String.Join("\n",debugLogger)}");
                             furnitureRectList.Add(jfurn.RefID, newScript);
+                            furnitureBoxAdded = true;
                         }
                         else
                         {
@@ -1476,6 +1479,8 @@ public class scr_panel_COMmanager : scr_Menu
         }
 
 
+        if (furnitureBoxAdded) SortFurnitureBoxesByJobID();
+
         if (scr_System_CentralControl.current.LogPrefs.DLog_CurrentRoomJob)
         {
             string s2 = "Current Jobs in room: \n";
@@ -1504,6 +1509,22 @@ public class scr_panel_COMmanager : scr_Menu
 
 
         }
+    }
+
+    private void SortFurnitureBoxesByJobID()
+    {
+        if (furnitureRectList.Count <= 1) return;
+
+        sortedFurnitureBoxRefs.Clear();
+        foreach (var jobRef in furnitureRectList.Keys) sortedFurnitureBoxRefs.Add(jobRef);
+        sortedFurnitureBoxRefs.Sort();
+
+        for (int i = 0; i < sortedFurnitureBoxRefs.Count; i++)
+        {
+            var box = furnitureRectList[sortedFurnitureBoxRefs[i]];
+            if (box != null) box.transform.SetAsLastSibling();
+        }
+        sortedFurnitureBoxRefs.Clear();
     }
 
     public List<ButtonValidator_validateAP> joinableAPTracker = new List<ButtonValidator_validateAP>();
@@ -3903,14 +3924,14 @@ public class scr_panel_COMmanager : scr_Menu
 
         public void OnClickButton()
         {
+            var player = scr_System_CampaignManager.current.Player;
             var target = scr_System_CampaignManager.current.CurrentTarget;
 
-            scr_menu_changeRel detail = scr_System_SceneManager.current.LoadCanvasIntoScene(parent, parent.prefab_ChangeRel).GetComponent<scr_menu_changeRel>();
-            detail.InitializeWithArgument(target, scr_System_CampaignManager.current.Player);
+            DialogueGreetingUtility.TryStartFaceToFaceDialogue(parent, player, target);
 
             // fire OnDialogue globally: every OnDialogue-triggered Event checks CampaignManager.current.CurrentTarget
             // itself (via TargetScope.CurrentTarget) and only the single highest-priority match runs
-            var started = scr_UpdateHandler.current.EventHandler.Trigger(scr_System_CampaignManager.current.Player, EventTrigger.OnDialogue, true);
+            var started = scr_UpdateHandler.current.EventHandler.Trigger(player, EventTrigger.OnDialogue, true);
 
             if (started != null)
             {

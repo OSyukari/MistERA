@@ -13,7 +13,8 @@
         "activeHoursStart": 7,
         "activeHoursEnd": 23,
         "mealHours": [7,12,18],
-        "initializers": [{ "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }]
+        "initializers": [{ "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }],
+        "itemDistributions": [{ "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }]
       },
       {
         "ID": "btr_home_kita",
@@ -26,7 +27,8 @@
         "activeHoursStart": 7,
         "activeHoursEnd": 23,
         "mealHours": [7,12,18],
-        "initializers": [{ "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }]
+        "initializers": [{ "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }],
+        "itemDistributions": [{ "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }]
       },
       {
         "ID": "btr_home_ryo",
@@ -39,7 +41,8 @@
         "activeHoursStart": 7,
         "activeHoursEnd": 23,
         "mealHours": [7,12,18],
-        "initializers": [{ "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }]
+        "initializers": [{ "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }],
+        "itemDistributions": [{ "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }]
       },
       {
         "ID": "btr_home_pa",
@@ -52,7 +55,8 @@
         "activeHoursStart": 7,
         "activeHoursEnd": 23,
         "mealHours": [7,12,18],
-        "initializers": [{ "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }]
+        "initializers": [{ "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }],
+        "itemDistributions": [{ "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }]
       },
       {
         "ID": "btr_home_kikuri",
@@ -65,7 +69,8 @@
         "activeHoursStart": 7,
         "activeHoursEnd": 23,
         "mealHours": [7,12,18],
-        "initializers": [{ "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }]
+        "initializers": [{ "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }],
+        "itemDistributions": [{ "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }]
       }
     ]
   },

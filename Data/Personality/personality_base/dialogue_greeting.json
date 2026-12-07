@@ -1,0 +1,72 @@
+{
+    "_doc": "口上loose entry文件：面对面对话问候口上（男性，personality_base，全年龄部分）。由 Data/Events/DialogueGreeting.json 按目标当前状态分别调用 DialogueGreeting_Idle / _Traveling / _Job / _Activity / _Recreation。性行为分支见 dialogue_greeting_nsfw.json。模板：response。",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "DialogueGreeting_Idle",
+                    "_comment": "$self$空闲时面对面回应$target$搭话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"怎么了？找我有什么事？\"",
+                        "\"嗯，我在听，说吧。\"",
+                        "\"正好有空，有什么事吗？\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "DialogueGreeting_Traveling",
+                    "_comment": "$self$正在赶路移动中面对面回应$target$搭话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"抱歉，我正赶着去别处，长话短说吧。\"",
+                        "\"怎么了？我正要走，有急事吗？\"",
+                        "\"嗯？有什么事边走边说吧。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "DialogueGreeting_Job",
+                    "_comment": "$self$正在工作中抽空面对面回应$target$搭话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"我现在正忙着干活呢，有急事吗？\"",
+                        "\"抱歉，我手头还在上班，只能简单说两句。\"",
+                        "\"怎么了？我还在忙工作，有什么事快说吧。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "DialogueGreeting_Activity",
+                    "_comment": "$self$正在参加活动时面对面回应$target$搭话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"这边活动正进行着呢，找我有什么事？\"",
+                        "\"我现在正跟人一起忙着活动，怎么了？\"",
+                        "\"我抽空听一下，这边活动还没结束呢。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "DialogueGreeting_Recreation",
+                    "_comment": "$self$正在休闲娱乐时面对面回应$target$搭话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"正好在歇着呢，有什么事？\"",
+                        "\"哟，我正闲着打发时间呢，怎么过来找我了？\"",
+                        "\"我在听呢，刚放松一会儿，说吧。\""
+                    ] } ],
+                    "template": "response"
+                }
+            }
+        ]
+    }
+}

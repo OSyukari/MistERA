@@ -21,7 +21,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_touch_back_Begin_3"
+                                "pb_com_touch_back_Begin_3",
+                                "pb_com_touch_back_Begin_19",
+                                "pb_com_touch_back_Begin_20"
                             ]
                         },
                         {
@@ -37,7 +39,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_touch_back_Begin_4"
+                                "pb_com_touch_back_Begin_4",
+                                "pb_com_touch_back_Begin_23",
+                                "pb_com_touch_back_Begin_24"
                             ]
                         },
                         {
@@ -58,7 +62,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_back_Begin_5"
+                                        "pb_com_touch_back_Begin_5",
+                                        "pb_com_touch_back_Begin_11",
+                                        "pb_com_touch_back_Begin_12"
                                     ]
                                 }
                             ]
@@ -74,7 +80,9 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_back_Begin_7"
+                                        "pb_com_touch_back_Begin_7",
+                                        "pb_com_touch_back_Begin_17",
+                                        "pb_com_touch_back_Begin_18"
                                     ]
                                 },
                                 {
@@ -88,7 +96,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被抚摸背部 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_back_Begin_8"
+                                        "pb_com_touch_back_Begin_8",
+                                        "pb_com_touch_back_Begin_21",
+                                        "pb_com_touch_back_Begin_22"
                                     ]
                                 },
                                 {
@@ -100,13 +110,17 @@
                                     ],
                                     "_comment": "2.2.1 开始被抚摸背部 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_touch_back_Begin_9"
+                                        "pb_com_touch_back_Begin_9",
+                                        "pb_com_touch_back_Begin_25",
+                                        "pb_com_touch_back_Begin_26"
                                     ]
                                 }
                             ],
                             "_comment": "2.2.2 开始被抚摸背部 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_touch_back_Begin_6"
+                                "pb_com_touch_back_Begin_6",
+                                "pb_com_touch_back_Begin_13",
+                                "pb_com_touch_back_Begin_14"
                             ],
                             "extraSelfPortraitTags": [
                                 "fear",
@@ -125,7 +139,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_back_Begin_10"
+                                "pb_com_touch_back_Begin_10",
+                                "pb_com_touch_back_Begin_15",
+                                "pb_com_touch_back_Begin_16"
                             ]
                         }
                     ],
@@ -152,7 +168,9 @@
                             ],
                             "_comment": "2.3.1 时停中 被抚摸背部 口上文",
                             "responses": [
-                                "pb_com_touch_back_5"
+                                "pb_com_touch_back_5",
+                                "pb_com_touch_back_25",
+                                "pb_com_touch_back_26"
                             ],
                             "variants": [
                                 {
@@ -168,7 +186,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被抚摸背部 口上文",
                                     "responses": [
-                                        "pb_com_touch_back_6"
+                                        "pb_com_touch_back_6",
+                                        "pb_com_touch_back_41",
+                                        "pb_com_touch_back_42"
                                     ]
                                 }
                             ]
@@ -186,7 +206,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 被抚摸背部 口上文",
                             "responses": [
-                                "pb_com_touch_back_7"
+                                "pb_com_touch_back_7",
+                                "pb_com_touch_back_31",
+                                "pb_com_touch_back_32"
                             ],
                             "variants": [
                                 {
@@ -200,7 +222,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被抚摸背部 口上文",
                                     "responses": [
-                                        "pb_com_touch_back_8"
+                                        "pb_com_touch_back_8",
+                                        "pb_com_touch_back_47",
+                                        "pb_com_touch_back_48"
                                     ]
                                 }
                             ]
@@ -222,7 +246,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_touch_back_9"
+                                        "pb_com_touch_back_9",
+                                        "pb_com_touch_back_39",
+                                        "pb_com_touch_back_40"
                                     ]
                                 }
                             ]
@@ -250,7 +276,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_back_12"
+                                                "pb_com_touch_back_12",
+                                                "pb_com_touch_back_29",
+                                                "pb_com_touch_back_30"
                                             ]
                                         },
                                         {
@@ -260,7 +288,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_back_13"
+                                                "pb_com_touch_back_13",
+                                                "pb_com_touch_back_45",
+                                                "pb_com_touch_back_46"
                                             ]
                                         },
                                         {
@@ -274,7 +304,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被抚摸背部 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_back_14"
+                                                "pb_com_touch_back_14",
+                                                "pb_com_touch_back_51",
+                                                "pb_com_touch_back_52"
                                             ]
                                         }
                                     ],
@@ -287,7 +319,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_touch_back_11"
+                                        "pb_com_touch_back_11",
+                                        "pb_com_touch_back_35",
+                                        "pb_com_touch_back_36"
                                     ]
                                 },
                                 {
@@ -303,7 +337,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_back_16"
+                                                "pb_com_touch_back_16",
+                                                "pb_com_touch_back_23",
+                                                "pb_com_touch_back_24"
                                             ]
                                         },
                                         {
@@ -318,12 +354,16 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被抚摸背部 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_back_17"
+                                                "pb_com_touch_back_17",
+                                                "pb_com_touch_back_37",
+                                                "pb_com_touch_back_38"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_touch_back_15"
+                                        "pb_com_touch_back_15",
+                                        "pb_com_touch_back_33",
+                                        "pb_com_touch_back_34"
                                     ]
                                 },
                                 {
@@ -333,12 +373,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_touch_back_18"
+                                        "pb_com_touch_back_18",
+                                        "pb_com_touch_back_43",
+                                        "pb_com_touch_back_44"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_touch_back_10"
+                                "pb_com_touch_back_10",
+                                "pb_com_touch_back_27",
+                                "pb_com_touch_back_28"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -353,7 +397,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_back_19"
+                                "pb_com_touch_back_19",
+                                "pb_com_touch_back_49",
+                                "pb_com_touch_back_50"
                             ],
                             "variants": [
                                 {
@@ -362,7 +408,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_touch_back_20"
+                                        "pb_com_touch_back_20",
+                                        "pb_com_touch_back_21",
+                                        "pb_com_touch_back_22"
                                     ]
                                 }
                             ]
@@ -410,7 +458,9 @@
                                     },
                                     "useActiveTags": false,
                                     "responses": [
-                                        "pb_com_touch_back_Refuse_2"
+                                        "pb_com_touch_back_Refuse_2",
+                                        "pb_com_touch_back_Refuse_10",
+                                        "pb_com_touch_back_Refuse_11"
                                     ]
                                 },
                                 {
@@ -430,7 +480,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被抚摸背部 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_back_Refuse_3"
+                                        "pb_com_touch_back_Refuse_3",
+                                        "pb_com_touch_back_Refuse_6",
+                                        "pb_com_touch_back_Refuse_7"
                                     ]
                                 },
                                 {
@@ -449,7 +501,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被抚摸背部 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_touch_back_Refuse_4"
+                                        "pb_com_touch_back_Refuse_4",
+                                        "pb_com_touch_back_Refuse_12",
+                                        "pb_com_touch_back_Refuse_13"
                                     ]
                                 }
                             ],
@@ -468,7 +522,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_touch_back_Refuse_5"
+                                "pb_com_touch_back_Refuse_5",
+                                "pb_com_touch_back_Refuse_8",
+                                "pb_com_touch_back_Refuse_9"
                             ]
                         }
                     ],
@@ -490,13 +546,17 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_touch_back_Ongoing_2"
+                                        "pb_com_touch_back_Ongoing_2",
+                                        "pb_com_touch_back_Ongoing_4",
+                                        "pb_com_touch_back_Ongoing_5"
                                     ]
                                 }
                             ],
                             "_comment": "受方 → NPC ｜ 结束",
                             "responses": [
-                                "pb_com_touch_back_Ongoing_1"
+                                "pb_com_touch_back_Ongoing_1",
+                                "pb_com_touch_back_Ongoing_6",
+                                "pb_com_touch_back_Ongoing_7"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -511,7 +571,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_back_Ongoing_3"
+                                "pb_com_touch_back_Ongoing_3",
+                                "pb_com_touch_back_Ongoing_8",
+                                "pb_com_touch_back_Ongoing_9"
                             ]
                         }
                     ]
@@ -522,42 +584,104 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_touch_back_Begin_3": "(unimplemented)",
-                "pb_com_touch_back_Begin_4": "(unimplemented)",
-                "pb_com_touch_back_Begin_5": "(unimplemented)",
-                "pb_com_touch_back_Begin_6": "(unimplemented)",
-                "pb_com_touch_back_Begin_7": "(unimplemented)",
-                "pb_com_touch_back_Begin_8": "(unimplemented)",
-                "pb_com_touch_back_Begin_9": "(unimplemented)",
-                "pb_com_touch_back_Begin_10": "(unimplemented)",
-                "pb_com_touch_back_5": "(unimplemented)",
-                "pb_com_touch_back_6": "(unimplemented)",
-                "pb_com_touch_back_7": "(unimplemented)",
-                "pb_com_touch_back_8": "(unimplemented)",
-                "pb_com_touch_back_9": "(unimplemented)",
-                "pb_com_touch_back_10": "(unimplemented)",
-                "pb_com_touch_back_11": "(unimplemented)",
-                "pb_com_touch_back_12": "(unimplemented)",
-                "pb_com_touch_back_13": "(unimplemented)",
-                "pb_com_touch_back_14": "(unimplemented)",
-                "pb_com_touch_back_15": "(unimplemented)",
-                "pb_com_touch_back_16": "(unimplemented)",
-                "pb_com_touch_back_17": "(unimplemented)",
-                "pb_com_touch_back_18": "(unimplemented)",
-                "pb_com_touch_back_19": "(unimplemented)",
-                "pb_com_touch_back_20": "(unimplemented)",
+                "pb_com_touch_back_Begin_3": "$self$停在原地一动不动，背脊下的肌肉既没有绷紧也没有松开。",
+                "pb_com_touch_back_Begin_4": "$self$睡得很沉，腰背传来的暖意让他含糊地哼了一声，没睁眼。",
+                "pb_com_touch_back_Begin_5": "$self$失去意识，后背软绵绵地任人按着，没有半点回应。",
+                "pb_com_touch_back_Begin_6": "$self$脊背猛地一颤，声音发紧：\"别、别碰我……你想干什么？\"",
+                "pb_com_touch_back_Begin_7": "$self$被绑得退无可退，后背被按住时咬紧牙关：\"……别碰我。\"",
+                "pb_com_touch_back_Begin_8": "$self$闭上眼松开腰背，长舒一口气：\"……嗯，那儿刚好有点酸。\"",
+                "pb_com_touch_back_Begin_9": "$self$吓了一跳，腰背下意识缩了缩：\"喂、突然搭上来干嘛……\"",
+                "pb_com_touch_back_Begin_10": "$self$掌心顺着$target$的背脊慢慢摩挲着，低声问：\"这儿是不是很紧？\"",
+                "pb_com_touch_back_5": "$self$的眼睫定在原地，背上的温度和力道都传不进停住的时间里。",
+                "pb_com_touch_back_6": "时间仍旧静止，$self$的腰背任人按抚，却连半点晃动都没有。",
+                "pb_com_touch_back_7": "熟睡中的$self$眉心微松，任由那只手停在自己背上。",
+                "pb_com_touch_back_8": "$self$在睡梦里舒展开腰背，含混地呢喃了半句听不清的话。",
+                "pb_com_touch_back_9": "$self$依然昏迷不醒，腰背绵软无力，全无反应。",
+                "pb_com_touch_back_10": "$self$活动了一下腰背，平淡道：\"……行了，就这样吧。\"",
+                "pb_com_touch_back_11": "指尖沿着脊柱一路滑到后腰，$self$耳尖泛红，呼吸乱了半拍：\"……手别乱往下摸。\"",
+                "pb_com_touch_back_12": "酸胀的腰背被按得松快了些，$self$喘了口气，硬邦邦地道：\"……别以为这样我就会谢你。\"",
+                "pb_com_touch_back_13": "$self$刚醒就被这么照顾着腰背，迷糊地伸了个懒腰：\"……真解乏，谢了。\"",
+                "pb_com_touch_back_14": "$self$活动了下松快不少的腰背，回头冲$target$笑：\"手艺真不错，整个人都轻了。\"",
+                "pb_com_touch_back_15": "$self$一把拍开背上的手，沉着脸直起身：\"不会碰就别瞎按，疼死了。\"",
+                "pb_com_touch_back_16": "脊背被按得生疼，$self$被绑着没法躲，咬牙低骂：\"……手这么重想打断我腰吗！\"",
+                "pb_com_touch_back_17": "$self$嘶了一声捂住后腰，苦着脸道：\"……太用力了，差点把腰按闪了。\"",
+                "pb_com_touch_back_18": "$self$刚醒过来，被按得一愣，揉着眼睛问：\"……怎么突然碰我后背？\"",
+                "pb_com_touch_back_19": "$self$感觉手劲好像有点重，连忙松手退半步：\"……哎，弄疼你了？\"",
+                "pb_com_touch_back_20": "感觉$target$的腰背慢慢松软下来，$self$笑了一声：\"看，舒服多了吧？\"",
                 "pb_com_touch_back_Refuse_1": "(unimplemented)",
-                "pb_com_touch_back_Refuse_rec_1": "$self$避开了$target$伸向背部的手。\n\"别碰我的后背，现在不太方便。\"",
-                "pb_com_touch_back_Refuse_rec_2": "$self$把后背往回一缩，摇头拒绝。\n\"不要随便摸这里。\"",
-                "pb_com_touch_back_Refuse_fb_1": "$self$皱起眉，护住自己的背部。\n\"别乱碰。\"",
-                "pb_com_touch_back_Refuse_fb_2": "$self$冷下脸推开那只手。\n\"我说过了，不行。\"",
-                "pb_com_touch_back_Refuse_2": "(unimplemented)",
-                "pb_com_touch_back_Refuse_3": "(unimplemented)",
-                "pb_com_touch_back_Refuse_4": "(unimplemented)",
-                "pb_com_touch_back_Refuse_5": "(unimplemented)",
-                "pb_com_touch_back_Ongoing_1": "(unimplemented)",
-                "pb_com_touch_back_Ongoing_2": "(unimplemented)",
-                "pb_com_touch_back_Ongoing_3": "(unimplemented)"
+                "pb_com_touch_back_Refuse_rec_1": "$self$侧身避开$target$伸向后背的手，沉声道：\"别碰我的背，现在不方便。\"",
+                "pb_com_touch_back_Refuse_rec_2": "$self$把后背往回一缩，抬手挡开：\"不要随便摸这里。\"",
+                "pb_com_touch_back_Refuse_fb_1": "$self$皱起眉护住后腰：\"别乱碰。\"",
+                "pb_com_touch_back_Refuse_fb_2": "$self$冷下脸拍开那只手：\"我说过了，不行。\"",
+                "pb_com_touch_back_Refuse_2": "$self$刚醒过来，直接弓起背避开：\"别碰，我这会儿腰背还僵着呢。\"",
+                "pb_com_touch_back_Refuse_3": "$self$笑着按住$target$的手：\"今天腰有点酸疼，还是先别按了。\"",
+                "pb_com_touch_back_Refuse_4": "$self$往前让开半步避开手，干笑两声：\"谢谢好意，不过我不怎么习惯被人摸后背。\"",
+                "pb_com_touch_back_Refuse_5": "$self$把手收回来插进兜里，耸耸肩：\"行，不按就不按。\"",
+                "pb_com_touch_back_Ongoing_1": "$self$腰背上的酸意散开不少，呼出一口长气：\"……嗯，手艺还真不错。\"",
+                "pb_com_touch_back_Ongoing_2": "$self$正任由背上的手掌动作着，余光瞥见$target$在看，耳根一下子热了。",
+                "pb_com_touch_back_Ongoing_3": "$self$掌心还稳稳贴在对方腰背上，指腹缓慢地来回摩挲着。",
+                "pb_com_touch_back_21": "$self$指腹顺着$target$的脊沟又往下按了会儿：\"皮肤挺热的嘛。\"",
+                "pb_com_touch_back_22": "$self$掌心最后在$target$后腰轻拍了两下才收回：\"下次累了再找我。\"",
+                "pb_com_touch_back_Begin_11": "昏迷中的$self$脸色发白，腰背上的触碰没能让他有丝毫动静。",
+                "pb_com_touch_back_Begin_12": "$self$毫无防备地垂着肩背，只剩浅浅的呼吸起伏。",
+                "pb_com_touch_back_Begin_13": "后背压过来的力道让$self$浑身发抖，呼吸一下子乱了：\"放手！\"",
+                "pb_com_touch_back_Begin_14": "$self$脸色煞白地想往前躲，眼神惊恐地盯着$target$：\"离我远点……\"",
+                "pb_com_touch_back_Ongoing_4": "$self$冲$target$那边偏了偏头，小声嘀咕：\"……你看什么呢，还挺舒服的。\"",
+                "pb_com_touch_back_Ongoing_5": "察觉到$target$的视线，$self$有些不自在地动了动腰背。",
+                "pb_com_touch_back_23": "本就勒得发痛的后背雪上加霜，$self$额角冒汗，狠狠瞪向$target$。",
+                "pb_com_touch_back_24": "$self$闷哼一声拧过腰：\"放手！疼死了！\"",
+                "pb_com_touch_back_Ongoing_6": "温热的掌心贴着后腰，$self$喉咙里轻哼一声，没再绷着身体。",
+                "pb_com_touch_back_Ongoing_7": "$self$微微偏头避开耳侧的气息，低声道：\"……差不多可以了。\"",
+                "pb_com_touch_back_25": "$self$维持着被触碰前的姿态，没有丝毫回应。",
+                "pb_com_touch_back_26": "无论手指怎么沿着脊柱游走，$self$始终一动不动。",
+                "pb_com_touch_back_Begin_15": "$self$放缓力道搭在$target$腰背上：\"别绷着，放松一点。\"",
+                "pb_com_touch_back_Begin_16": "$self$手指贴着$target$的后背轻按几下，笑道：\"力道还行吗？\"",
+                "pb_com_touch_back_27": "$self$往旁边错开半步，把背上的手让开：\"有事直接说。\"",
+                "pb_com_touch_back_28": "等$target$收回手，$self$拍了拍后腰：\"差不多得了。\"",
+                "pb_com_touch_back_Begin_17": "挣不开束缚，$self$只能拧过头避开视线，声音发沉：\"拿开。\"",
+                "pb_com_touch_back_Begin_18": "$self$硬生生绷紧腰背顶住那只手，冷冷盯着地面。",
+                "pb_com_touch_back_Ongoing_8": "$self$低声叮嘱了一句\"别绷着\"，手上的动作稳而轻缓。",
+                "pb_com_touch_back_Ongoing_9": "$self$顺着对方渐渐松弛下来的背脊，不紧不慢地继续按着。",
+                "pb_com_touch_back_29": "被绑久了的脊背发僵，经这一下反倒舒服不少，$self$偏过头不再做声。",
+                "pb_com_touch_back_30": "$self$紧绷的呼吸慢慢平下来，咽了口唾沫，没再骂出口。",
+                "pb_com_touch_back_31": "$self$轻轻翻了个小身，鼻息平缓得没有半点波澜。",
+                "pb_com_touch_back_32": "后腰传来的按压让$self$喉咙里发出一声舒适的轻哼，依旧沉睡着。",
+                "pb_com_touch_back_33": "$self$猛地往前跨出半步让开，皱眉道：\"别搭上来，我不习惯。\"",
+                "pb_com_touch_back_34": "脊骨被磕得生疼，$self$啧了一声，直接甩开$target$的手掌。",
+                "pb_com_touch_back_35": "本想躲开的身体被按得泛起一阵热意，$self$别开视线小声道：\"……倒是挺舒服的。\"",
+                "pb_com_touch_back_36": "$self$脸颊发烫，嘴硬地嘀咕：\"……也就这一回啊，别得寸进尺。\"",
+                "pb_com_touch_back_37": "被这么胡乱折腾一通，$self$叹了口气拍开$target$的手：\"算了，越按越酸。\"",
+                "pb_com_touch_back_38": "$self$揉着发痛的腰背，眼神颇为幽怨：\"你这力道……真没轻没重。\"",
+                "pb_com_touch_back_39": "无论怎么碰触，$self$都没有转醒的迹象，只有微弱的喘息。",
+                "pb_com_touch_back_40": "失去意识的$self$任人摆布着后背，眼皮纹丝不动。",
+                "pb_com_touch_back_41": "$self$神情木然，完全不知道自己的后背正被人碰触。",
+                "pb_com_touch_back_42": "周围一片死寂，$self$像尊雕像般保持着原样。",
+                "pb_com_touch_back_Begin_19": "时间凝滞着，$self$目光停在半空，对后背的手掌全无反应。",
+                "pb_com_touch_back_Begin_20": "$self$连呼吸都没有起伏，安静得像尊雕像。",
+                "pb_com_touch_back_43": "睡意还没褪，$self$含糊地往前挪开那只手：\"等下，我还没清醒呢。\"",
+                "pb_com_touch_back_44": "$self$打了个哈欠，声音哑哑的：\"刚睡醒别乱按。\"",
+                "pb_com_touch_back_Begin_21": "脊背传来的温度让$self$耳根微红，声音放轻：\"手劲挺合适的。\"",
+                "pb_com_touch_back_Begin_22": "$self$顺势把后背松下来交给$target$：\"今天确实挺累的……\"",
+                "pb_com_touch_back_45": "睡意顺着背上的暖意散开，$self$打着哈欠笑起来：\"手法不错啊。\"",
+                "pb_com_touch_back_46": "$self$揉了揉眼睛，整个人懒洋洋地松下来：\"还挺舒服的。\"",
+                "pb_com_touch_back_47": "温暖的手心让$self$睡得更沉，连呼吸都慢了半拍。",
+                "pb_com_touch_back_48": "$self$没有醒来，只是往枕边偏了偏头，彻底放松下来。",
+                "pb_com_touch_back_Refuse_6": "$self$叹了口气往前偏身：\"现在不太方便，待会儿再说吧。\"",
+                "pb_com_touch_back_Refuse_7": "$self$有些无奈地摇摇头：\"抱歉，这会儿不太想让人碰。\"",
+                "pb_com_touch_back_Begin_23": "$self$的肩背顺着手心的力道松下来一点，呼吸依旧均匀绵长。",
+                "pb_com_touch_back_Begin_24": "睡梦里的$self$似乎觉得挺舒服，微微调整了下睡姿又不动了。",
+                "pb_com_touch_back_49": "$self$摸了摸鼻子收回手：\"手生了点，抱歉啊。\"",
+                "pb_com_touch_back_50": "见$target$弓起背，$self$识趣地撤开手掌：\"行，我不乱碰了。\"",
+                "pb_com_touch_back_Refuse_8": "扑了个空，$self$干笑两声退开：\"我就是看你挺累的，算了。\"",
+                "pb_com_touch_back_Refuse_9": "$self$搓了搓指尖，撇嘴道：\"真警惕啊。\"",
+                "pb_com_touch_back_51": "指腹顺着脊沟往下滑过时带起一阵轻颤，$self$低声道：\"……手别停，再往腰那儿按按。\"",
+                "pb_com_touch_back_52": "$self$呼出长气，眉眼彻底舒展开：\"有你在真好。\"",
+                "pb_com_touch_back_Refuse_10": "$self$迷糊地摆了摆手：\"等等，让我先缓过劲儿来。\"",
+                "pb_com_touch_back_Refuse_11": "$self$皱眉躲开$target$的手掌：\"刚睡醒别乱按。\"",
+                "pb_com_touch_back_Begin_25": "被这么摸着后背，$self$脸颊微热，偏开视线道：\"……手还挺暖的。\"",
+                "pb_com_touch_back_Begin_26": "$self$犹豫了一下没推开，只是小声嘀咕：\"突然这样怪让人不自在的。\"",
+                "pb_com_touch_back_Refuse_12": "$self$抬手虚虚挡了一下：\"现在还是算了吧，怪别扭的。\"",
+                "pb_com_touch_back_Refuse_13": "$self$耳根微红，偏开视线道：\"……不用这么客气，真不用。\""
             },
             "en-us": {}
         }

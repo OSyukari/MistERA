@@ -231,7 +231,9 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         {
             if (_currentRoom == null && !cached_currentroom)
             {
-                _currentRoom = scr_System_CampaignManager.current.Map.FindRoomByChara(this.RefID);
+                var map = scr_System_CampaignManager.current?.Map;
+                if (map == null || this.RefID < 0) return null;
+                _currentRoom = map.FindRoomByChara(this.RefID);
                 cached_currentroom = true;
             }
             return _currentRoom;
@@ -1935,6 +1937,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     [JsonIgnore] public Character_Origin Origin { 
         get { return scr_System_Serializer.current.MasterList.Character_Origins.GetByID(origin); } 
         set { 
+            if (value == null) { origin = "charOrigin_none"; this.Stats.RefreshAllStats(true); return; }
             origin = value.ID;
             if (value.forceRace_ID != "") this.Race = scr_System_Serializer.current.MasterList.humanoid_Races.GetByID(value.forceRace_ID);
             if (value.forceRaceTemplate_ID != "") this.RaceTemplate = scr_System_Serializer.current.MasterList.humanoid_RaceTemplates.GetByID(value.forceRaceTemplate_ID);
@@ -2021,7 +2024,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     [JsonProperty] private string startingGift = "charOriginGift_none";
     [JsonIgnore] public Character_Origin_startingOption StartingGift { 
         get { return scr_System_Serializer.current.MasterList.Character_Origin_StartingOptions.GetByID(startingGift); } 
-        set { startingGift = value.ID;
+        set { startingGift = value == null ? "charOriginGift_none" : value.ID;
             this.Stats.RefreshAllStats(true);
         } }
 
@@ -2506,7 +2509,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 {
                     tryFinishJob = false;
                     resetJob = true;
-                    if (log) ss += $"| next hour's schedule at {nextFaction.FactionDisplayName} needs ~{travelMinutes}min world travel - interrupting current non-job action |";
+                    if (log) ss += $"| next hour's schedule at {nextFaction.FactionDisplayName} needs ~{travelMinutes}min travel - interrupting current non-job action |";
                 }
                 else if (!currentIsJobAction && ShouldLeaveForBookedActivity(currentJobFaction, currentHour, out var awaitingActivity))
                 {
@@ -4167,6 +4170,13 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             // where it was worn, for the used item's note - read before it comes off
             string wornOn = comp.singleUse && !string.IsNullOrEmpty(comp.UsedItemNote)
                 ? SingleUseEquipUtility.DescribeWornOn(this, itemRefID, wornOrgan) : "";
+            // a strap-on coming off: what is worn on it (a condom) comes off first, used up like any taken-off condom
+            var strapOrgan = instance.Comp_BodyInternal != null && instance.Comp_BodyInternal.AttachWhenEquipped ? instance.Comp_BodyInternal.internalInstance : null;
+            if (strapOrgan != null)
+            {
+                var onStrap = new List<int>(strapOrgan.EquippedRefIDs);
+                for (int i = 0; i < onStrap.Count; i++) CommitUnequipItem(onStrap[i], -1, true, takenOffBySelf);
+            }
             // the item stays where it is owned (inventory / wardrobe); Redress puts it back on
             if (Body.UnequipItem(itemRefID))
             {
@@ -4562,12 +4572,72 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
     [JsonIgnore] public bool Deleted = false;
 
+    // Runtime-only quest overrides pushed by QuestOverrideService (never saved; rebuilt post-load).
+    [JsonIgnore] private QuestOverrideType _questOverrideFlags = QuestOverrideType.None;
+    [JsonIgnore] private List<(string questID, string stageID, QuestCharaOverride data)> _questOverrides = null;
+
+    public bool HasQuestOverride(QuestOverrideType type)
+    {
+        return (_questOverrideFlags & type) != 0;
+    }
+
+    public void AddQuestOverride(string questID, string stageID, QuestCharaOverride data)
+    {
+        if (data == null || data.OverrideMask == QuestOverrideType.None) return;
+        if (_questOverrides == null) _questOverrides = new List<(string, string, QuestCharaOverride)>();
+        _questOverrides.Add((questID, stageID, data));
+        _questOverrideFlags |= data.OverrideMask;
+    }
+
+    public void RemoveQuestOverrides(string questID)
+    {
+        if (_questOverrides == null || _questOverrides.Count == 0) return;
+        int removed = _questOverrides.RemoveAll(e => e.questID == questID);
+        if (removed == 0) return;
+
+        QuestOverrideType mask = QuestOverrideType.None;
+        for (int i = 0; i < _questOverrides.Count; i++)
+            mask |= _questOverrides[i].data.OverrideMask;
+        _questOverrideFlags = mask;
+    }
+
+    public void ClearAllQuestOverrides()
+    {
+        _questOverrideFlags = QuestOverrideType.None;
+        _questOverrides?.Clear();
+    }
+
+    public void CollectQuestAcceptanceMods(List<PersonalityAcceptanceMod> results)
+    {
+        if (results == null || _questOverrides == null) return;
+        for (int i = 0; i < _questOverrides.Count; i++)
+        {
+            var mods = _questOverrides[i].data?.AcceptanceMods;
+            if (mods != null && mods.Count > 0) results.AddRange(mods);
+        }
+    }
+
+    public void CollectQuestDialogueEventOverrides(string defaultEventID, List<string> results)
+    {
+        if (results == null || _questOverrides == null || string.IsNullOrEmpty(defaultEventID)) return;
+        for (int i = 0; i < _questOverrides.Count; i++)
+        {
+            var dict = _questOverrides[i].data?.dialogueEventOverrides;
+            if (dict != null && dict.TryGetValue(defaultEventID, out var ids) && ids != null)
+            {
+                for (int j = 0; j < ids.Count; j++)
+                    if (!string.IsNullOrEmpty(ids[j])) results.Add(ids[j]);
+            }
+        }
+    }
+
     /// <summary>
     /// Call when destroy
     /// </summary>
     public void DisposeInternal()
     {
         actorTagCache = null;
+        ClearAllQuestOverrides();
         Deleted = true;
         RemoveObservers();
         if (PortraitManager != null) PortraitManager.ClearInternal();
@@ -5042,7 +5112,13 @@ public class Character_Base_Index : I_IndexMergeable, I_IndexHasID, I_RemoveNonE
         var chara = JsonConvert.DeserializeObject<Character_Trainable>(str, UtilityEX.SerializerSettings);
         chara.Template = null;
         // resolve portraits from the template instead of saving a full copy per character
-        if (template.Portrait != null) chara.PortraitManager.InitFromTemplate(id);
+        if (template.Portrait != null)
+        {
+            string portraitSource = string.IsNullOrEmpty(template.Portrait.portraitBaseIDOverride)
+                ? id
+                : template.Portrait.portraitBaseIDOverride;
+            chara.PortraitManager.InitFromTemplate(portraitSource);
+        }
         return chara;
     }
 

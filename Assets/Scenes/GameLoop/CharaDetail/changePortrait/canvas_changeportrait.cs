@@ -16,35 +16,58 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
 
     int chara_refID = -1;
     Character_Trainable _chara;
+    /// <summary>
+    /// Optional standalone preview box (e.g. from Canvas_CharacterEditor when no campaign is loaded).
+    /// When set, live previews and confirm/cancel updates target this box instead of CampaignManager.CurrentTargetEX_Box.
+    /// </summary>
+    scr_CharPortraitBox _previewBox = null;
+    scr_CharPortraitBox ActivePreviewBox => _previewBox != null ? _previewBox : scr_System_CampaignManager.current?.CurrentTargetEX_Box;
+
     public Character_Trainable chara { get
         {
+            if (_chara != null) return _chara;
             if (chara_refID < 0) return null;
-            else if (_chara == null )
-            {
-                _chara = scr_System_CampaignManager.current.FindInstanceByID(chara_refID);
-            }
+            _chara = scr_System_CampaignManager.current.FindInstanceByID(chara_refID);
             return _chara;
         } set
         {
             _chara = value;
-            chara_refID = _chara.RefID;
+            chara_refID = _chara == null ? -1 : _chara.RefID;
         }
     }
 
     public Action onDestroyCallback = null;
 
-    public void InitializeWithArgument(int refID, Action ondestroy )
+    public void InitializeWithArgument(int refID, Action ondestroy)
     {
         onDestroyCallback = ondestroy;
-
+        _previewBox = null;
+        _chara = null;
         chara_refID = refID;
-        CurrentTemplate = chara == null ? null : chara.PortraitManager.portraitTemplate;
+        InitializeCommon();
+    }
+
+    /// <summary>
+    /// Standalone mode for menus without a loaded campaign (e.g. Canvas_CharacterEditor).
+    /// Operates directly on [targetChara] and renders live previews into [previewBox].
+    /// </summary>
+    public void InitializeWithArgument(Character_Trainable targetChara, scr_CharPortraitBox previewBox, Action ondestroy)
+    {
+        onDestroyCallback = ondestroy;
+        _previewBox = previewBox;
+        chara = targetChara;
+        InitializeCommon();
+    }
+
+    private void InitializeCommon()
+    {
         _originalTemplate = chara == null ? null : chara.PortraitManager.portraitTemplate;
+        CurrentTemplate = _originalTemplate;
 
         if (!initialized) Initialize();
         //pictureRect.onValueChanged.AddListener(OnPictureRectChange);
 
-        title.SetText(LocalizeDictionary.QueryThenParse("charaPortrait_change_title").Replace("$name$", chara.FullName));
+        title.SetText(LocalizeDictionary.QueryThenParse("charaPortrait_change_title").Replace("$name$", chara == null ? "" : chara.FullName));
 
         if (btn_resetToOwnTemplate != null)
         {
@@ -142,13 +165,12 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
                 case -9999: // confirm exit
                     // own template clears the override instead of pinning it
                     chara.PortraitManager.SetTemplate(CurrentTemplate == OwnTemplate ? null : CurrentTemplate);
-                    scr_System_CampaignManager.current.NotifyCurrentTargetEXReset();
-                    scr_System_CampaignManager.current.NotifyCurrentTargetReset();
+                    NotifyPreviewReset(true);
                     onDestroyCallback?.Invoke();
                     scr_System_SceneManager.current.UnloadLastCanvasFromScene();
                     break;
                 case 9999: // abort exit
-                    scr_System_CampaignManager.current.NotifyCurrentTargetEXReset();
+                    NotifyPreviewReset(false);
                     onDestroyCallback?.Invoke();
                     scr_System_SceneManager.current.UnloadLastCanvasFromScene();
                     break;
@@ -168,18 +190,37 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
         base.OnDestroy();
     }
 
+    private void NotifyPreviewReset(bool includeCurrentTarget)
+    {
+        if (_previewBox != null)
+        {
+            _previewBox.currentHandler = null;
+            _previewBox.currentPortrait = "";
+            if (chara != null) _previewBox.InitializeWithArgument(chara);
+        }
+        else if (scr_System_CampaignManager.current != null)
+        {
+            scr_System_CampaignManager.current.NotifyCurrentTargetEXReset();
+            if (includeCurrentTarget) scr_System_CampaignManager.current.NotifyCurrentTargetReset();
+        }
+    }
+
     public void OnPointerClick(PointerEventData eventData)
     {
         bool unload = false;
         // if click outside box
-        if (eventData.rawPointerPress.GetComponent<scr_Menu_CharaDetail>() != null) unload = true;
+        if (eventData.rawPointerPress != null &&
+            (eventData.rawPointerPress.GetComponent<scr_Menu_CharaDetail>() != null
+             || eventData.rawPointerPress.GetComponent<scr_Canvas_CharacterEditor>() != null))
+            unload = true;
         // inside box
         else if (eventData.button == PointerEventData.InputButton.Right && UtilityEX.isClickBelowDragThreshold(eventData)) unload = true;
         //Debug.Log("scr_Menu_CharaDetail: OnPointerClick! Data["+eventData.pointerPress+"] rawData["+ eventData.rawPointerPress + "]");
 
         if (unload)
         {
-            scr_System_CampaignManager.current.NotifyCurrentTargetEXReset();
+            NotifyPreviewReset(false);
+            onDestroyCallback?.Invoke();
             scr_System_SceneManager.current.UnloadLastCanvasFromScene();
         }
     }
@@ -196,13 +237,15 @@ public class scr_canvas_changeportrait : scr_Menu, IPointerClickHandler
         {
             _currentTemplate = value;
             // update
-            if (scr_System_CampaignManager.current.CurrentTargetEX_Box != null)
+            var box = ActivePreviewBox;
+            if (box != null)
             {
-                scr_System_CampaignManager.current.CurrentTargetEX_Box.currentHandler = null;
-                scr_System_CampaignManager.current.CurrentTargetEX_Box.currentPortrait = "";
-                scr_System_CampaignManager.current.CurrentTargetEX_Box.InitializeWithArgument(_currentTemplate);
+                box.currentHandler = null;
+                box.currentPortrait = "";
+                if (_currentTemplate != null) box.InitializeWithArgument(_currentTemplate);
+                else if (chara != null) box.InitializeWithArgument(chara);
             }
-            else
+            else if (_previewBox == null)
             {
                 Debug.LogError("error CurrentTargetEX_Box null");
             }

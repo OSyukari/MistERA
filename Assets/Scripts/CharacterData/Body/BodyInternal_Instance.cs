@@ -1336,8 +1336,27 @@ public class BodyInternal_Instance : I_TraceHolder
     public float CumVolume
     { get
         {
+            if (IsArtificial)
+            {   // a worn strap-on that ejaculates: its cum organ base's volumeRatio on the wearer's body (as Initialize)
+                var cumBase = WornItemComp?.CumOrganBase;
+                if (cumBase == null || cumBase.volumeRatio <= 0 || Owner?.Body == null) return 0;
+                return (float)Owner.Body.Height / 100f * (float)Owner.Body.Weight * cumBase.volumeRatio;
+            }
             return this.canCum && this.volume_capacity > 0 ? this.volume_capacity : 0;
         } }
+
+    /// <summary>The item component of a worn (attached) item organ, null for natural organs and handheld toys.</summary>
+    [JsonIgnore] public ItemComponent_BodyInternal WornItemComp
+    {
+        get
+        {
+            if (sourceItemRef < 0 || Parent == null || Owner?.Body == null) return null;
+            return Owner.Body.ResolveEquip(sourceItemRef)?.Comp_BodyInternal;
+        }
+    }
+
+    /// <summary>Wearer organ class whose climax makes this worn item organ cum (cumOrganBaseID's sensitivity class), "" = never.</summary>
+    [JsonIgnore] public string CumSensitivityClass => WornItemComp?.CumOrganBase?.sensitivityClassString ?? "";
 
     [JsonIgnore]
     public bool canCum
@@ -1773,7 +1792,9 @@ public class BodyInternal_Instance : I_TraceHolder
                     if (item is Item_Instance_Cum)
                     {
                         var cum = item as Item_Instance_Cum;
-                        Item_Instance_Cum newitem = WorldManager.Instantiate(cum.Owner, cum.nameOverwrite);
+                        // copied by race / father ref: an ownerless load (strap-on cumRaceID) keeps its race
+                        Item_Instance_Cum newitem = WorldManager.Instantiate(cum.raceID, cum.baseID, cum.templateID, cum.nameOverwrite);
+                        newitem.ownerRefID = cum.ownerRefID;
                         newitem.CumAmount = newcap;
                         IngestInternal(newitem, m);
                     }
@@ -1796,7 +1817,8 @@ public class BodyInternal_Instance : I_TraceHolder
                 if (item is Item_Instance_Cum)
                 {
                     var cum = item as Item_Instance_Cum;
-                    Item_Instance_Cum newitem = WorldManager.Instantiate(cum.Owner, cum.nameOverwrite);
+                    Item_Instance_Cum newitem = WorldManager.Instantiate(cum.raceID, cum.baseID, cum.templateID, cum.nameOverwrite);
+                    newitem.ownerRefID = cum.ownerRefID;
                     newitem.Comp_Ingestible.amount = newcap;
                     IngestInternal(newitem, m);
                 }
@@ -2115,7 +2137,12 @@ public class BodyInternal_Instance : I_TraceHolder
         }
         else
         {
-            Item_Instance_Cum cum = WorldManager.Instantiate(this.owner);
+            // a worn strap-on with cumRaceID shoots that race's semen (no father character), otherwise the owner's
+            string cumRaceID = IsArtificial ? WornItemComp?.CumRaceID : null;
+            var cumRace = string.IsNullOrEmpty(cumRaceID) ? null : scr_System_Serializer.current.MasterList.humanoid_Races.GetByID(cumRaceID);
+            Item_Instance_Cum cum = cumRace != null
+                ? WorldManager.Instantiate(cumRaceID, "", "", LocalizeDictionary.QueryThenParse("Item_Instance_Cum_nameOverwrite").Replace("$name$", cumRace.DisplayName))
+                : WorldManager.Instantiate(this.owner);
             cum.CumAmount = amount;
 
             // Owner.Status.AddOrModStatus("chara_status_sex_climax_after", -120);

@@ -3,7 +3,7 @@
         "list": [
             {
                 "id": "personality_base",
-                "displayName": "Base (Humanoid)",
+                "displayName": "personality_base",
                 "authoringInstructions": [
                     "定位：默认男性通用人格，供多个角色共用。这里的通用设定即本任务的人格资料，不需要另找一个具体男性的人设。只使用场景明确提供的身份、身体和经历，不固定职业、年龄、外貌、爱好、技能或共同往事。",
                     "表达：使用自然的现代汉语，自称通常为‘我’，对听者通常称‘你’，叙述用‘他’或保留 $self$。称谓以场景明确的关系为准。语气日常、具体，允许高兴、犹豫、抱怨、害怕和拒绝；男性身份不等于强硬、寡言、支配欲或总能解决问题。",
@@ -241,7 +241,7 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "personality_base":"默认男性"
+                "personality_base":"男性（默认）"
             }
         }
     }

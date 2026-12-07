@@ -1420,7 +1420,8 @@ public static partial class RecreationUtility
             RecreationGroup exceptSession = null, RecreationBooking exceptBooking = null, string mediaItemID = null, bool checkPlacement = true,
             bool sharedVisit = false)
         {
-            if (e <= s || s < dayStart || s >= dayEnd || s <= nowAbs) return false;
+            bool ongoingJoin = playerProposalAdvanceWaiver > 0 && exceptSession != null && s <= nowAbs && e > nowAbs;
+            if (e <= s || s < dayStart || s >= dayEnd || (!ongoingJoin && s <= nowAbs)) return false;
             bool stay = IsOvernight(activity);
             // home meal hours bind solo visits only (user 2026-11-12): a shared activity - a session, or a time being
             // picked for one (sharedVisit) - may take them
@@ -1431,7 +1432,8 @@ public static partial class RecreationUtility
             // an exempt activity (countsTowardDailyCap false) is squeezed in on top of the day's quota
             if (!stay && activity?.countsTowardDailyCap != false && bookedToday + chainHours + (e - s) > MaxDailyHours) return false;
 
-            for (int t = s; t < e; t++)
+            int checkStart = ongoingJoin ? Math.Max(s, nowAbs) : s;
+            for (int t = checkStart; t < e; t++)
             {
                 if (Occupied(t)) return false;
                 if (activity != null && !activity.AllowsHour(((t % 24) + 24) % 24)) return false;
@@ -1445,13 +1447,16 @@ public static partial class RecreationUtility
             // travel: a schedule hour of another faction, or a booking elsewhere, may not touch the visit
             for (int k = 1; k <= TravelBufferHours; k++)
             {
-                var before = OccupiedBy(s - k);
-                if (before != null && before.ID != venue) return false;
+                if (!ongoingJoin)
+                {
+                    var before = OccupiedBy(s - k);
+                    if (before != null && before.ID != venue) return false;
+                }
                 var after = OccupiedBy(e + k - 1);
                 if (after != null && after.ID != venue) return false;
             }
             bool TooClose(Span span) => span.venue != venue
-                && ((span.end <= s && span.end > s - TravelBufferHours) || (span.start >= e && span.start < e + TravelBufferHours));
+                && ((!ongoingJoin && span.end <= s && span.end > s - TravelBufferHours) || (span.start >= e && span.start < e + TravelBufferHours));
             foreach (var span in fixedBookings) if (TooClose(span)) return false;
             foreach (var span in chain) if (TooClose(span)) return false;
             foreach (var span in blocked) if (TooClose(span)) return false;
@@ -1736,6 +1741,15 @@ public static partial class RecreationUtility
     /// [支付并加入] from a fee box (PlayerJoinRefusal / PlayerJoinSession: user 2026-11-11, cooldown never greys it out).
     /// </summary>
     static int playerCooldownWaiver;
+    /// <summary>When > 0, player-initiated proposals allow scheduling up to 2x the activity's preset advance days (min 2).</summary>
+    static int playerProposalAdvanceWaiver;
+
+    static bool ProposalAllowsAdvance(int presetAdvanceDays, int ahead)
+    {
+        if (ahead < 0) return false;
+        int limit = Math.Min(MaxAdvanceDays, Math.Max(2, presetAdvanceDays * 2));
+        return ahead <= limit;
+    }
 
     /// <summary>Never twice on one day; with minDays (minDaysBetween), no other visit of key within that many days either side of `day`.</summary>
     static bool CooldownAllows(Character_Factions f, int day, string key, int minDays, RecreationBooking incoming = null)
@@ -1809,7 +1823,10 @@ public static partial class RecreationUtility
         if (except != null) incoming.roleID = except.FindMember(f.Owner.RefID)?.roleID ?? incoming.roleID;
         // the provider of a provided activity (a family doctor) serves many - their clients' cooldown / one-at-a-time rules don't bind them
         bool provider = !activity.cooldownOnProvider && ProvidesActivity(f.Owner, activity);
-        return activity.AllowsDay(ahead, venue) && activity.AllowsAdvance(ahead) && (provider || CooldownAllows(f, day, key, activity.minDaysBetween, incoming))
+        bool advanceOk = playerProposalAdvanceWaiver > 0
+            ? ProposalAllowsAdvance(activity.PlanningAdvanceDays, ahead)
+            : activity.AllowsAdvance(ahead);
+        return activity.AllowsDay(ahead, venue) && advanceOk && (provider || CooldownAllows(f, day, key, activity.minDaysBetween, incoming))
             && IsEligible(f.Owner, activity) && FacilityAvailable(venue, activity)
             && (f.Owner.RefID != 0 || WardrobeAllows(f.Owner, venue, activity, day, incoming.MemberType))
             && (provider || !HasPendingReservation(f, key, except, incoming))
@@ -1853,7 +1870,11 @@ public static partial class RecreationUtility
             source = RecreationBookingSource.Offer, sourceKey = def.ID, memberTypeID = def.memberTypeID });
         if (!CooldownAllows(f, day, def.CooldownKey, def.minDaysBetween, incoming)) return false;
         if (!DailyMainTypeAllows(f, day, def.AsActivity, except, incoming: incoming)) return false;
-        if (!def.AllowsAdvance(day - scr_System_Time.current.getAbsoluteDay())) return false;
+        int offerAhead = day - scr_System_Time.current.getAbsoluteDay();
+        bool offerAdvanceOk = playerProposalAdvanceWaiver > 0
+            ? ProposalAllowsAdvance(def.PlanningAdvanceDays, offerAhead)
+            : def.AllowsAdvance(offerAhead);
+        if (!offerAdvanceOk) return false;
         if (HasPendingReservation(f, def.CooldownKey, except, incoming)) return false;
         var venue = scr_System_CampaignManager.current.FindFactionByID(def.factionID);
         if (venue == null || HasUnpaidActivityFee(f, venue)) return false;
@@ -1870,6 +1891,7 @@ public static partial class RecreationUtility
     /// </summary>
     static bool HasPendingReservation(Character_Factions f, string key, RecreationGroup except, RecreationBooking incoming = null)
     {
+        if (playerProposalAdvanceWaiver > 0) return false;
         int nowAbs = NowAbs();
         var bookings = f.RecreationBookings;
         for (int i = 0; i < bookings.Count; i++)

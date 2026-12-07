@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_oral_A_Climax_1"
+                                "pb_com_sex_oral_A_Climax_1",
+                                "pb_com_sex_oral_A_Climax_11",
+                                "pb_com_sex_oral_A_Climax_12"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_oral_A_Climax_2"
+                                "pb_com_sex_oral_A_Climax_2",
+                                "pb_com_sex_oral_A_Climax_13",
+                                "pb_com_sex_oral_A_Climax_14"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_oral_A_Climax_3"
+                                "pb_com_sex_oral_A_Climax_3",
+                                "pb_com_sex_oral_A_Climax_15",
+                                "pb_com_sex_oral_A_Climax_16"
                             ]
                         },
                         {
                             "requireSelfDoer": true,
                             "_comment": "攻方 舔肛 高潮",
                             "responses": [
-                                "pb_com_sex_oral_A_Climax_4"
+                                "pb_com_sex_oral_A_Climax_4",
+                                "pb_com_sex_oral_A_Climax_7",
+                                "pb_com_sex_oral_A_Climax_8"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -87,7 +95,9 @@
                                     ],
                                     "_comment": "2.4.1 受方 被舔肛 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_A_Climax_6"
+                                        "pb_com_sex_oral_A_Climax_6",
+                                        "pb_com_sex_oral_A_Climax_9",
+                                        "pb_com_sex_oral_A_Climax_10"
                                     ]
                                 }
                             ],
@@ -100,7 +110,9 @@
                             ],
                             "_comment": "2.4.2 受方 被舔肛 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_oral_A_Climax_5"
+                                "pb_com_sex_oral_A_Climax_5",
+                                "pb_com_sex_oral_A_Climax_17",
+                                "pb_com_sex_oral_A_Climax_18"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -137,7 +149,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_sex_oral_A_Begin_1"
+                                "pb_com_sex_oral_A_Begin_1",
+                                "pb_com_sex_oral_A_Begin_47",
+                                "pb_com_sex_oral_A_Begin_48"
                             ],
                             "variants": [
                                 {
@@ -150,7 +164,9 @@
                                     ],
                                     "_comment": "初体验 开始舔肛 时停中",
                                     "responses": [
-                                        "pb_com_sex_oral_A_Begin_2"
+                                        "pb_com_sex_oral_A_Begin_2",
+                                        "pb_com_sex_oral_A_Begin_25",
+                                        "pb_com_sex_oral_A_Begin_26"
                                     ],
                                     "requirement": {
                                         "selfTags": [
@@ -177,7 +193,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_sex_oral_A_Begin_3"
+                                "pb_com_sex_oral_A_Begin_3",
+                                "pb_com_sex_oral_A_Begin_33",
+                                "pb_com_sex_oral_A_Begin_34"
                             ],
                             "variants": [
                                 {
@@ -190,7 +208,9 @@
                                     ],
                                     "_comment": "初体验 开始舔肛 睡眠中",
                                     "responses": [
-                                        "pb_com_sex_oral_A_Begin_4"
+                                        "pb_com_sex_oral_A_Begin_4",
+                                        "pb_com_sex_oral_A_Begin_29",
+                                        "pb_com_sex_oral_A_Begin_30"
                                     ],
                                     "requirement": {
                                         "selfTags": [
@@ -217,7 +237,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_A_Begin_5"
+                                        "pb_com_sex_oral_A_Begin_5",
+                                        "pb_com_sex_oral_A_Begin_41",
+                                        "pb_com_sex_oral_A_Begin_42"
                                     ]
                                 }
                             ]
@@ -232,7 +254,9 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_A_Begin_7"
+                                        "pb_com_sex_oral_A_Begin_7",
+                                        "pb_com_sex_oral_A_Begin_35",
+                                        "pb_com_sex_oral_A_Begin_36"
                                     ]
                                 },
                                 {
@@ -250,7 +274,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被舔肛 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_A_Begin_8"
+                                        "pb_com_sex_oral_A_Begin_8",
+                                        "pb_com_sex_oral_A_Begin_17",
+                                        "pb_com_sex_oral_A_Begin_18"
                                     ]
                                 },
                                 {
@@ -266,7 +292,9 @@
                                     ],
                                     "_comment": "2.2.1 开始被舔肛 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_A_Begin_9"
+                                        "pb_com_sex_oral_A_Begin_9",
+                                        "pb_com_sex_oral_A_Begin_27",
+                                        "pb_com_sex_oral_A_Begin_28"
                                     ]
                                 },
                                 {
@@ -284,12 +312,16 @@
                                     ],
                                     "_comment": "对方初体验 开始舔肛（被侍奉的一方）",
                                     "responses": [
-                                        "pb_com_sex_oral_A_Begin_10"
+                                        "pb_com_sex_oral_A_Begin_10",
+                                        "pb_com_sex_oral_A_Begin_31",
+                                        "pb_com_sex_oral_A_Begin_32"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_A_Begin_6"
+                                "pb_com_sex_oral_A_Begin_6",
+                                "pb_com_sex_oral_A_Begin_23",
+                                "pb_com_sex_oral_A_Begin_24"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -303,7 +335,9 @@
                             },
                             "_comment": "施方 开始 com_sex_oral_A",
                             "responses": [
-                                "pb_com_sex_oral_A_Begin_11"
+                                "pb_com_sex_oral_A_Begin_11",
+                                "pb_com_sex_oral_A_Begin_19",
+                                "pb_com_sex_oral_A_Begin_20"
                             ],
                             "variants": [
                                 {
@@ -327,7 +361,9 @@
                                             ],
                                             "_comment": "初体验 玩家专用 开始舔肛 有允许",
                                             "responses": [
-                                                "pb_com_sex_oral_A_Begin_13"
+                                                "pb_com_sex_oral_A_Begin_13",
+                                                "pb_com_sex_oral_A_Begin_37",
+                                                "pb_com_sex_oral_A_Begin_38"
                                             ],
                                             "variants": [
                                                 {
@@ -335,7 +371,9 @@
                                                         "requirePermission": true
                                                     },
                                                     "responses": [
-                                                        "pb_com_sex_oral_A_Begin_14"
+                                                        "pb_com_sex_oral_A_Begin_14",
+                                                        "pb_com_sex_oral_A_Begin_39",
+                                                        "pb_com_sex_oral_A_Begin_40"
                                                     ],
                                                     "extraSelfPortraitTags": [
                                                         "sex",
@@ -362,7 +400,9 @@
                                             ],
                                             "_comment": "初体验 开始舔肛 有允许",
                                             "responses": [
-                                                "pb_com_sex_oral_A_Begin_15"
+                                                "pb_com_sex_oral_A_Begin_15",
+                                                "pb_com_sex_oral_A_Begin_45",
+                                                "pb_com_sex_oral_A_Begin_46"
                                             ]
                                         },
                                         {
@@ -379,7 +419,9 @@
                                             ],
                                             "_comment": "初体验 开始舔肛 未允许 好意",
                                             "responses": [
-                                                "pb_com_sex_oral_A_Begin_16"
+                                                "pb_com_sex_oral_A_Begin_16",
+                                                "pb_com_sex_oral_A_Begin_21",
+                                                "pb_com_sex_oral_A_Begin_22"
                                             ]
                                         }
                                     ],
@@ -393,7 +435,9 @@
                                     ],
                                     "_comment": "初体验 开始舔肛 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_oral_A_Begin_12"
+                                        "pb_com_sex_oral_A_Begin_12",
+                                        "pb_com_sex_oral_A_Begin_43",
+                                        "pb_com_sex_oral_A_Begin_44"
                                     ]
                                 }
                             ]
@@ -433,7 +477,9 @@
                             ],
                             "_comment": "2.3.1 时停中 被舔肛 口上文",
                             "responses": [
-                                "pb_com_sex_oral_A_1"
+                                "pb_com_sex_oral_A_1",
+                                "pb_com_sex_oral_A_49",
+                                "pb_com_sex_oral_A_50"
                             ],
                             "variants": [
                                 {
@@ -485,7 +531,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 被舔肛 口上文",
                             "responses": [
-                                "pb_com_sex_oral_A_4"
+                                "pb_com_sex_oral_A_4",
+                                "pb_com_sex_oral_A_61",
+                                "pb_com_sex_oral_A_62"
                             ],
                             "variants": [
                                 {
@@ -537,7 +585,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_A_7"
+                                        "pb_com_sex_oral_A_7",
+                                        "pb_com_sex_oral_A_81",
+                                        "pb_com_sex_oral_A_82"
                                     ]
                                 }
                             ]
@@ -551,7 +601,9 @@
                                     },
                                     "_comment": "施方 com_sex_oral_A 结果正面",
                                     "responses": [
-                                        "pb_com_sex_oral_A_9"
+                                        "pb_com_sex_oral_A_9",
+                                        "pb_com_sex_oral_A_69",
+                                        "pb_com_sex_oral_A_70"
                                     ]
                                 },
                                 {
@@ -580,13 +632,17 @@
                                                     ],
                                                     "_comment": "初体验 玩家专用 舔肛 有允许",
                                                     "responses": [
-                                                        "pb_com_sex_oral_A_12"
+                                                        "pb_com_sex_oral_A_12",
+                                                        "pb_com_sex_oral_A_57",
+                                                        "pb_com_sex_oral_A_58"
                                                     ]
                                                 }
                                             ],
                                             "_comment": "玩家专用（无允许兜底）",
                                             "responses": [
-                                                "pb_com_sex_oral_A_11"
+                                                "pb_com_sex_oral_A_11",
+                                                "pb_com_sex_oral_A_37",
+                                                "pb_com_sex_oral_A_38"
                                             ]
                                         },
                                         {
@@ -602,7 +658,9 @@
                                             ],
                                             "_comment": "初体验 舔肛 有允许（还不熟练）",
                                             "responses": [
-                                                "pb_com_sex_oral_A_13"
+                                                "pb_com_sex_oral_A_13",
+                                                "pb_com_sex_oral_A_77",
+                                                "pb_com_sex_oral_A_78"
                                             ]
                                         },
                                         {
@@ -619,7 +677,9 @@
                                             ],
                                             "_comment": "初体验 舔肛 未允许 好意（还不熟练）",
                                             "responses": [
-                                                "pb_com_sex_oral_A_14"
+                                                "pb_com_sex_oral_A_14",
+                                                "pb_com_sex_oral_A_51",
+                                                "pb_com_sex_oral_A_52"
                                             ]
                                         }
                                     ],
@@ -633,7 +693,9 @@
                                     ],
                                     "_comment": "初体验 舔肛 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_oral_A_10"
+                                        "pb_com_sex_oral_A_10",
+                                        "pb_com_sex_oral_A_41",
+                                        "pb_com_sex_oral_A_42"
                                     ]
                                 }
                             ],
@@ -644,7 +706,9 @@
                                 "rimjob"
                             ],
                             "responses": [
-                                "pb_com_sex_oral_A_8"
+                                "pb_com_sex_oral_A_8",
+                                "pb_com_sex_oral_A_33",
+                                "pb_com_sex_oral_A_34"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -666,7 +730,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_oral_A_17"
+                                                "pb_com_sex_oral_A_17",
+                                                "pb_com_sex_oral_A_39",
+                                                "pb_com_sex_oral_A_40"
                                             ]
                                         },
                                         {
@@ -694,7 +760,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 被舔肛 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_oral_A_19"
+                                                        "pb_com_sex_oral_A_19",
+                                                        "pb_com_sex_oral_A_65",
+                                                        "pb_com_sex_oral_A_66"
                                                     ]
                                                 },
                                                 {
@@ -713,7 +781,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 被舔肛 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_oral_A_20"
+                                                        "pb_com_sex_oral_A_20",
+                                                        "pb_com_sex_oral_A_55",
+                                                        "pb_com_sex_oral_A_56"
                                                     ]
                                                 }
                                             ],
@@ -727,7 +797,9 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_oral_A_18"
+                                                "pb_com_sex_oral_A_18",
+                                                "pb_com_sex_oral_A_79",
+                                                "pb_com_sex_oral_A_80"
                                             ]
                                         },
                                         {
@@ -745,7 +817,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被舔肛 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_oral_A_21"
+                                                "pb_com_sex_oral_A_21",
+                                                "pb_com_sex_oral_A_47",
+                                                "pb_com_sex_oral_A_48"
                                             ]
                                         },
                                         {
@@ -763,12 +837,16 @@
                                             ],
                                             "_comment": "对方初体验 舔肛（被侍奉的一方）",
                                             "responses": [
-                                                "pb_com_sex_oral_A_22"
+                                                "pb_com_sex_oral_A_22",
+                                                "pb_com_sex_oral_A_75",
+                                                "pb_com_sex_oral_A_76"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_A_16"
+                                        "pb_com_sex_oral_A_16",
+                                        "pb_com_sex_oral_A_45",
+                                        "pb_com_sex_oral_A_46"
                                     ]
                                 },
                                 {
@@ -783,7 +861,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_oral_A_24"
+                                                "pb_com_sex_oral_A_24",
+                                                "pb_com_sex_oral_A_53",
+                                                "pb_com_sex_oral_A_54"
                                             ]
                                         },
                                         {
@@ -802,12 +882,16 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被舔肛 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_oral_A_25"
+                                                "pb_com_sex_oral_A_25",
+                                                "pb_com_sex_oral_A_67",
+                                                "pb_com_sex_oral_A_68"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_A_23"
+                                        "pb_com_sex_oral_A_23",
+                                        "pb_com_sex_oral_A_43",
+                                        "pb_com_sex_oral_A_44"
                                     ]
                                 },
                                 {
@@ -835,7 +919,9 @@
                                             ],
                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 被舔肛 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_oral_A_27"
+                                                "pb_com_sex_oral_A_27",
+                                                "pb_com_sex_oral_A_31",
+                                                "pb_com_sex_oral_A_32"
                                             ]
                                         },
                                         {
@@ -854,7 +940,9 @@
                                             ],
                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 被舔肛 无允许 好意 口上文",
                                             "responses": [
-                                                "pb_com_sex_oral_A_28"
+                                                "pb_com_sex_oral_A_28",
+                                                "pb_com_sex_oral_A_35",
+                                                "pb_com_sex_oral_A_36"
                                             ]
                                         }
                                     ],
@@ -868,7 +956,9 @@
                                         "submissive"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_A_26"
+                                        "pb_com_sex_oral_A_26",
+                                        "pb_com_sex_oral_A_59",
+                                        "pb_com_sex_oral_A_60"
                                     ]
                                 },
                                 {
@@ -878,7 +968,9 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_A_29"
+                                        "pb_com_sex_oral_A_29",
+                                        "pb_com_sex_oral_A_63",
+                                        "pb_com_sex_oral_A_64"
                                     ]
                                 },
                                 {
@@ -896,12 +988,16 @@
                                     ],
                                     "_comment": "对方初体验 舔肛（被侍奉的一方）",
                                     "responses": [
-                                        "pb_com_sex_oral_A_30"
+                                        "pb_com_sex_oral_A_30",
+                                        "pb_com_sex_oral_A_73",
+                                        "pb_com_sex_oral_A_74"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_A_15"
+                                "pb_com_sex_oral_A_15",
+                                "pb_com_sex_oral_A_71",
+                                "pb_com_sex_oral_A_72"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -931,7 +1027,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_oral_A_Refuse_1"
+                                "pb_com_sex_oral_A_Refuse_1",
+                                "pb_com_sex_oral_A_Refuse_12",
+                                "pb_com_sex_oral_A_Refuse_13"
                             ]
                         },
                         {
@@ -984,13 +1082,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被舔肛 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_oral_A_Refuse_4"
+                                                "pb_com_sex_oral_A_Refuse_4",
+                                                "pb_com_sex_oral_A_Refuse_14",
+                                                "pb_com_sex_oral_A_Refuse_15"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被舔肛 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_oral_A_Refuse_3"
+                                        "pb_com_sex_oral_A_Refuse_3",
+                                        "pb_com_sex_oral_A_Refuse_16",
+                                        "pb_com_sex_oral_A_Refuse_17"
                                     ]
                                 },
                                 {
@@ -1010,7 +1112,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被舔肛 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_A_Refuse_5"
+                                        "pb_com_sex_oral_A_Refuse_5",
+                                        "pb_com_sex_oral_A_Refuse_8",
+                                        "pb_com_sex_oral_A_Refuse_9"
                                     ]
                                 },
                                 {
@@ -1029,12 +1133,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被舔肛 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_A_Refuse_6"
+                                        "pb_com_sex_oral_A_Refuse_6",
+                                        "pb_com_sex_oral_A_Refuse_18",
+                                        "pb_com_sex_oral_A_Refuse_19"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_A_Refuse_2"
+                                "pb_com_sex_oral_A_Refuse_2",
+                                "pb_com_sex_oral_A_Refuse_10",
+                                "pb_com_sex_oral_A_Refuse_11"
                             ]
                         },
                         {
@@ -1045,7 +1153,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_oral_A_Refuse_7"
+                                "pb_com_sex_oral_A_Refuse_7",
+                                "pb_com_sex_oral_A_Refuse_20",
+                                "pb_com_sex_oral_A_Refuse_21"
                             ]
                         }
                     ],
@@ -1068,12 +1178,16 @@
                                         "targetBaseID": "PLAYER"
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_A_Ongoing_2"
+                                        "pb_com_sex_oral_A_Ongoing_2",
+                                        "pb_com_sex_oral_A_Ongoing_8",
+                                        "pb_com_sex_oral_A_Ongoing_9"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_A_Ongoing_1"
+                                "pb_com_sex_oral_A_Ongoing_1",
+                                "pb_com_sex_oral_A_Ongoing_6",
+                                "pb_com_sex_oral_A_Ongoing_7"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -1086,7 +1200,9 @@
                             },
                             "_comment": "施方 com_sex_oral_A 进行中",
                             "responses": [
-                                "pb_com_sex_oral_A_Ongoing_3"
+                                "pb_com_sex_oral_A_Ongoing_3",
+                                "pb_com_sex_oral_A_Ongoing_4",
+                                "pb_com_sex_oral_A_Ongoing_5"
                             ]
                         }
                     ],
@@ -1098,68 +1214,184 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_oral_A_Climax_1": "(unimplemented)",
-                "pb_com_sex_oral_A_Climax_2": "(unimplemented)",
-                "pb_com_sex_oral_A_Climax_3": "(unimplemented)",
-                "pb_com_sex_oral_A_Climax_4": "(unimplemented)",
-                "pb_com_sex_oral_A_Climax_5": "(unimplemented)",
-                "pb_com_sex_oral_A_Climax_6": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_1": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_2": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_3": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_4": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_5": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_6": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_7": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_8": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_9": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_10": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_11": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_12": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_13": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_14": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_15": "(unimplemented)",
-                "pb_com_sex_oral_A_Begin_16": "(unimplemented)",
-                "pb_com_sex_oral_A_1": "(unimplemented)",
+                "pb_com_sex_oral_A_Climax_1": "时间静止中，$self$的后穴突然一阵剧烈抽搐，夹紧了舌头，本人却依旧像尊木偶般毫无表情。",
+                "pb_com_sex_oral_A_Climax_2": "$self$在熟睡中被生生舔到了高潮，闷哼一声弓起腰，随即又软绵绵地瘫回睡梦里。",
+                "pb_com_sex_oral_A_Climax_3": "昏迷中的$self$完全没有意识，后穴却诚实地迎来了高潮，一阵阵抽紧着流出热意。",
+                "pb_com_sex_oral_A_Climax_4": "\"唔……光是舔你的屁眼我就受不了了……！\"$self$喘着粗气，埋在你的臀缝间抖着身子高潮了。",
+                "pb_com_sex_oral_A_Climax_5": "\"别、别舔了……怎么光舔这里就……唔啊！\"$self$羞耻得想捂住脸，身体却不争气地去了。",
+                "pb_com_sex_oral_A_Climax_6": "\"啊、不行了……被舔屁眼舔到了……！\"$self$仰起头叫出声，后穴一阵阵绞紧你的舌头。",
+                "pb_com_sex_oral_A_Begin_1": "$self$静静地停在原地，眼神空洞，任由湿热的舌头贴着屁眼打转也没有半点反应。",
+                "pb_com_sex_oral_A_Begin_2": "时间停住，头一回被人这样舔着屁眼，$self$却还僵在原地，连眨眼都做不到。",
+                "pb_com_sex_oral_A_Begin_3": "$self$闭着眼睡得安稳，只随着身后的舔弄在枕边轻轻喘了半声，没睁开眼。",
+                "pb_com_sex_oral_A_Begin_4": "睡梦里的$self$含糊哼了一声，屁股往后缩了半寸，却还是没从熟睡里醒过来。",
+                "pb_com_sex_oral_A_Begin_5": "$self$昏迷着毫无知觉，全身软绵绵地瘫在那里，任由对方的舌头抵着后穴也没有任何反应。",
+                "pb_com_sex_oral_A_Begin_6": "$self$往后缩了缩屁股，皱着眉别过脸去：\"脏死了，别用嘴碰那里！\"",
+                "pb_com_sex_oral_A_Begin_7": "双手被绑得死紧，$self$躲不开身后的舌头，只能绷着腰骂了句：\"别舔那里……松开我！\"",
+                "pb_com_sex_oral_A_Begin_8": "$self$闭上眼往后靠了靠，耳根泛红，小声催促道：\"嗯……再往里一点，别光在外面蹭。\"",
+                "pb_com_sex_oral_A_Begin_9": "$self$脸颊发烫，别开视线没说话，腰却没躲开，只小声嘟囔了句：\"……怎么突然舔那儿啊。\"",
+                "pb_com_sex_oral_A_Begin_10": "\"等等，你以前没干过这个吧？\"$self$惊讶地回头看你，感觉身后的舌头笨拙得直打颤。",
+                "pb_com_sex_oral_A_Begin_11": "$self$熟练地掰开你的臀肉，低声笑道：\"放松点，我先把这里舔软了。\"",
+                "pb_com_sex_oral_A_Begin_12": "$self$脸色发白，胃里直犯恶心，却不得不低下头去，声音颤得不成样子：\"别……能不能换个别的……\"",
+                "pb_com_sex_oral_A_Begin_13": "$self$脸颊发烫，手心里全是汗，舔了两下才含糊道：\"那个……我也是第一次舔别人这里，别笑我啊。\"",
+                "pb_com_sex_oral_A_Begin_14": "$self$红着脸贴在后面，小声向你确认：\"我还是头一次舔这个地方……要是不舒服，你一定要告诉我。\"",
+                "pb_com_sex_oral_A_Begin_15": "$self$红着耳尖贴过去，声音低得几乎听不见：\"那个……我以前没舔过这里，可能会有点生疏。\"",
+                "pb_com_sex_oral_A_Begin_16": "$self$咽了口唾沫，脸涨得通红，声音打着颤：\"头一次干这种事……别看我，好丢人。\"",
+                "pb_com_sex_oral_A_1": "停住的时间里，$self$依旧维持着屁股被掰开的姿势，神情空茫，对后穴持续的舔弄毫无所觉。",
                 "pb_com_sex_oral_A_2": "(unimplemented)",
                 "pb_com_sex_oral_A_3": "(unimplemented)",
-                "pb_com_sex_oral_A_4": "(unimplemented)",
+                "pb_com_sex_oral_A_4": "$self$还在熟睡，被舔着后穴只发出一声含糊的鼻音，整个人松弛地陷在睡意里。",
                 "pb_com_sex_oral_A_5": "(unimplemented)",
                 "pb_com_sex_oral_A_6": "(unimplemented)",
-                "pb_com_sex_oral_A_7": "(unimplemented)",
-                "pb_com_sex_oral_A_8": "(unimplemented)",
-                "pb_com_sex_oral_A_9": "(unimplemented)",
-                "pb_com_sex_oral_A_10": "(unimplemented)",
-                "pb_com_sex_oral_A_11": "(unimplemented)",
-                "pb_com_sex_oral_A_12": "(unimplemented)",
-                "pb_com_sex_oral_A_13": "(unimplemented)",
-                "pb_com_sex_oral_A_14": "(unimplemented)",
-                "pb_com_sex_oral_A_15": "(unimplemented)",
-                "pb_com_sex_oral_A_16": "(unimplemented)",
-                "pb_com_sex_oral_A_17": "(unimplemented)",
-                "pb_com_sex_oral_A_18": "(unimplemented)",
-                "pb_com_sex_oral_A_19": "(unimplemented)",
-                "pb_com_sex_oral_A_20": "(unimplemented)",
-                "pb_com_sex_oral_A_21": "(unimplemented)",
-                "pb_com_sex_oral_A_22": "(unimplemented)",
-                "pb_com_sex_oral_A_23": "(unimplemented)",
-                "pb_com_sex_oral_A_24": "(unimplemented)",
-                "pb_com_sex_oral_A_25": "(unimplemented)",
-                "pb_com_sex_oral_A_26": "(unimplemented)",
-                "pb_com_sex_oral_A_27": "(unimplemented)",
-                "pb_com_sex_oral_A_28": "(unimplemented)",
-                "pb_com_sex_oral_A_29": "(unimplemented)",
-                "pb_com_sex_oral_A_30": "(unimplemented)",
-                "pb_com_sex_oral_A_Refuse_1": "(unimplemented)",
-                "pb_com_sex_oral_A_Refuse_2": "(unimplemented)",
-                "pb_com_sex_oral_A_Refuse_3": "(unimplemented)",
-                "pb_com_sex_oral_A_Refuse_4": "(unimplemented)",
-                "pb_com_sex_oral_A_Refuse_5": "(unimplemented)",
-                "pb_com_sex_oral_A_Refuse_6": "(unimplemented)",
-                "pb_com_sex_oral_A_Refuse_7": "(unimplemented)",
-                "pb_com_sex_oral_A_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_oral_A_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_oral_A_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_oral_A_7": "$self$依旧处于昏迷中，身体软得像一摊水，任由后穴被舌尖反复翻搅也全无反应。",
+                "pb_com_sex_oral_A_8": "$self$埋头在你的臀缝间认真地舔弄着，偶尔抬头看一眼你的反应，调整着舌尖的力道。",
+                "pb_com_sex_oral_A_9": "$self$抬起头喘了口气，嘴角沾着水光笑道：\"看你腰都软了，味道和力道都刚刚好吧？\"",
+                "pb_com_sex_oral_A_10": "$self$胃里翻江倒海，强忍着才没吐出来，眼泪顺着脸颊滑下来：\"……还要舔多久……\"",
+                "pb_com_sex_oral_A_11": "$self$有些紧张地停下来喘了口气，小声问道：\"这样舔……没有弄疼你吧？我尽量放轻了。\"",
+                "pb_com_sex_oral_A_12": "$self$红着脸抬头看你，眼睛亮晶晶的：\"我、我舔得还行吧？感觉你的后面好像变软了……\"",
+                "pb_com_sex_oral_A_13": "$self$脸颊发烫，舔得有点气喘：\"唔……好像越来越顺手了，你后面好热啊。\"",
+                "pb_com_sex_oral_A_14": "$self$咽了下口水，声音又轻又抖：\"那个……这样舔可以吗？我好怕弄痛你……\"",
+                "pb_com_sex_oral_A_15": "$self$咬着牙忍住那股怪异的湿滑感，冷声道：\"舔够了没有？赶紧给我起来。\"",
+                "pb_com_sex_oral_A_16": "$self$虽然嘴上没好气地哼了一声，屁眼却被舔得舒服起来，整个人跟着你的节奏轻轻晃着。",
+                "pb_com_sex_oral_A_17": "虽然被绑着动不了，$self$还是被舔得喘出了声：\"唔……算了，你别停，就这样舔……\"",
+                "pb_com_sex_oral_A_18": "$self$刚睁开眼就发现屁眼正被人舔着，吓得声音都抖了：\"你、你在干什么……别这样！\"",
+                "pb_com_sex_oral_A_19": "$self$刚醒过来还有些迷糊，眯着眼懒洋洋地笑了一声：\"唔……一大早就舔那儿，你精力真好。\"",
+                "pb_com_sex_oral_A_20": "$self$睡眼惺忪地回头看你，脸一下子红了：\"唔……我刚醒你就干这个，好歹先打声招呼吧。\"",
+                "pb_com_sex_oral_A_21": "$self$舒服得眯起眼睛，整个人松弛地趴在那里，满意地叹道：\"就是那里……再多舔几下。\"",
+                "pb_com_sex_oral_A_22": "\"哎呀，看不出来你还是头一回干这个，\"$self$惊讶地回头看你，\"居然舔得这么舒服！\"",
+                "pb_com_sex_oral_A_23": "\"唔！痛死了，你是想把屁眼啃掉吗！\"$self$恼火地往前一挣，直接顶开了你的动作。",
+                "pb_com_sex_oral_A_24": "\"嘶……你到底会不会舔啊！\"$self$被绑着没法躲，疼得直吸气，\"别用牙齿刮到里面！\"",
+                "pb_com_sex_oral_A_25": "$self$脸上的笑意淡了下去，有些失望地嘟囔：\"……位置不对啦，你这样舔得我有点疼。\"",
+                "pb_com_sex_oral_A_26": "$self$猛地惊醒过来，发现屁眼被舔得湿漉漉的，吓得直往后缩：\"放开……别碰我那里！\"",
+                "pb_com_sex_oral_A_27": "$self$刚睡醒还有点迷糊，红着脸懒懒地趴着：\"唔……你怎么一醒就往下面钻啊。\"",
+                "pb_com_sex_oral_A_28": "$self$刚睡醒脑子还有点晕，被舔着后穴只觉脸上发热，小声道：\"别闹了，我刚睁眼呢……\"",
+                "pb_com_sex_oral_A_29": "$self$迷迷糊糊地睁开眼，感觉后穴湿热热的一阵搅动，顿时懵了：\"等、等等，你在干嘛？！\"",
+                "pb_com_sex_oral_A_30": "\"诶，你是第一次帮人舔屁眼吗？\"$self$有点惊讶地转过头，感觉身后的舌头正紧张得发抖。",
+                "pb_com_sex_oral_A_Refuse_1": "$self$皱起眉直接拒绝了你：\"要舔你自己去舔，我可不想干这种事。\"",
+                "pb_com_sex_oral_A_Refuse_2": "$self$冷下脸，毫不客气地推开你：\"离我远点，谁准你用嘴碰我那里的！\"",
+                "pb_com_sex_oral_A_Refuse_3": "$self$刚醒就听到这种要求，脸一下子沉了下来：\"你趁我睡着想干嘛？滚远点！\"",
+                "pb_com_sex_oral_A_Refuse_4": "$self$刚醒过来，捂着屁股往后退了半步，又困又恼地说：\"抱歉……我才刚睁眼，现在真不想做这个。\"",
+                "pb_com_sex_oral_A_Refuse_5": "$self$苦笑着摆了摆手：\"今天就算了吧，我实在有点累，下面也没收拾好，不好意思啊。\"",
+                "pb_com_sex_oral_A_Refuse_6": "$self$脸一红，轻手轻脚地挡住你的动作：\"别、别这样，突然说要舔屁眼……我还没做好准备呢。\"",
+                "pb_com_sex_oral_A_Refuse_7": "$self$耸了耸肩，退开一步道：\"行吧，既然你不愿意就算了，我也懒得勉强。\"",
+                "pb_com_sex_oral_A_Ongoing_1": "发现你在旁边盯着看，$self$别过脸去咬紧牙关，不肯让你看到自己被舔后穴时的狼狈模样。",
+                "pb_com_sex_oral_A_Ongoing_2": "$self$被舔得腰软，偏偏看见你站在旁边看，脸瞬间红透了：\"喂……别站在那儿干看着啊！\"",
+                "pb_com_sex_oral_A_Ongoing_3": "$self$嘴里还含着对方的后穴，抽空斜了眼旁观的你，含糊不清地说了句：\"……看够了没有？\"",
+                "pb_com_sex_oral_A_31": "\"早啊……\"$self$含糊地应了一声，任由你在身后舔着，眼睛还半闭着没完全睁开。",
+                "pb_com_sex_oral_A_32": "$self$舒坦地伸了个懒腰，带着鼻音笑道：\"睡醒就有这种服务，还挺享受的。\"",
+                "pb_com_sex_oral_A_33": "\"别乱动，\"$self$按住你晃动的腰，含糊地说了句，又继续把湿热的舌头贴上去。",
+                "pb_com_sex_oral_A_34": "$self$不紧不慢地侍奉着你的后穴，直到把那处舔得水润发亮才稍微喘了口气。",
+                "pb_com_sex_oral_A_35": "眯着眼看清你在干什么后，$self$不好意思地笑了笑，嘴上说别舔了，屁股却没挪窝。",
+                "pb_com_sex_oral_A_36": "$self$懒洋洋地把脸埋在枕头里，声音闷闷的：\"……笨蛋，一大早就这样，也不怕累着。\"",
+                "pb_com_sex_oral_A_37": "头一回干这种事，$self$舔得有点累，抬起头擦了擦嘴角：\"感觉还行吗？我也不知道对不对。\"",
+                "pb_com_sex_oral_A_38": "$self$不太熟练地试探着，嘴里含糊道：\"……要是难受的话就说一声。\"",
+                "pb_com_sex_oral_A_39": "后穴传来的快感让$self$绷紧的肩背慢慢垮下来，他靠着束缚低声道：\"……舔得还挺准的。\"",
+                "pb_com_sex_oral_A_40": "$self$被束缚着只能老实挨舔，屁眼被顶得又麻又软，嘴里忍不住漏出几声轻哼。",
+                "pb_com_sex_oral_A_Begin_17": "感觉后穴被热乎乎的舌尖舔开，$self$舒了口气，主动把屁股抬高了些方便你凑近。",
+                "pb_com_sex_oral_A_Begin_18": "\"嘶……好痒，\"$self$笑着回头看你一眼，脸上带着热意，\"你舌头怎么这么软啊。\"",
+                "pb_com_sex_oral_A_Begin_19": "\"翘高一点，\"$self$拍了拍你的屁股，呼出的热气直接喷在后穴上，\"马上就让你舒服。\"",
+                "pb_com_sex_oral_A_Begin_20": "$self$凑到你身后，鼻尖蹭过臀缝，态度自然地舔弄起来。",
+                "pb_com_sex_oral_A_41": "嘴唇被蹭得生疼，$self$害怕得声音直打颤：\"求你了……我真的受不了了，别让我舔了……\"",
+                "pb_com_sex_oral_A_42": "$self$浑身都在抖，每舔一下都觉得羞耻又恶心，只能闭紧眼睛硬熬。",
+                "pb_com_sex_oral_A_43": "$self$被舔得又干又涩，难受得直翻白眼：\"不会舔就别硬凑上来，恶心死了。\"",
+                "pb_com_sex_oral_A_44": "后穴传来的只有生硬的摩擦感，$self$冷着脸一脚蹬在床沿上：\"赶紧停下，难受。\"",
+                "pb_com_sex_oral_A_45": "\"唔……别弄得这么响，\"$self$脸颊微红，别扭地把脸扭向一边，却没把你推开。",
+                "pb_com_sex_oral_A_46": "原本还想绷着脸，$self$终究没忍住被舌尖勾出的舒爽，从喉咙里漏出半声低喘。",
+                "pb_com_sex_oral_A_Begin_21": "\"唔……我明明很紧张的，\"$self$手都在发抖，却还是红着脸硬着头皮舔了下去。",
+                "pb_com_sex_oral_A_Begin_22": "$self$闭上眼深吸一口气，耳朵红得滴血，小心翼翼地试着去舔那处陌生的地方。",
+                "pb_com_sex_oral_A_47": "后穴被舌头搅得又热又软，$self$脸上泛起满足的红晕，轻轻晃了晃屁股迎合你。",
+                "pb_com_sex_oral_A_48": "\"嗯……你这舌头真厉害，\"$self$眉眼弯弯地笑起来，\"舔得我骨头都快酥了。\"",
+                "pb_com_sex_oral_A_Begin_23": "\"喂，你在舔哪里啊！\"$self$想往前躲，腰却被压住，只能难受地扭动起来。",
+                "pb_com_sex_oral_A_Begin_24": "$self$紧闭着嘴忍耐着后穴传来的湿热触感，心里直犯恶心，偏偏一时挣不脱。",
+                "pb_com_sex_oral_A_49": "$self$像尊不会动的假人般静立着，任凭舌头在屁眼里面搅动，连眼皮都不曾颤一下。",
+                "pb_com_sex_oral_A_50": "无论那处被舔得多湿，$self$都毫无知觉，只留下安静到诡异的沉默。",
+                "pb_com_sex_oral_A_Climax_7": "$self$下身一热，连舌头都没来得及从你后穴抽出来，就这么闷哼着泄了出来。",
+                "pb_com_sex_oral_A_Climax_8": "听到你的喘息加上屁眼的刺激，$self$彻底忍不住了，狠狠顶住你的屁股迎来了高潮。",
+                "pb_com_sex_oral_A_51": "舔了一会儿后，$self$紧张得脸都红透了，支支吾吾道：\"总觉得味道怪怪的，但看你好像不讨厌……\"",
+                "pb_com_sex_oral_A_52": "$self$停下来喘了口气，手指不安地抠着床单：\"第一次做这种事，舌头都快麻了。\"",
+                "pb_com_sex_oral_A_53": "手脚都被缚住，$self$只能忍着后穴火辣辣的不适抱怨：\"太干了，舔得这么粗糙，难受死了。\"",
+                "pb_com_sex_oral_A_54": "$self$皱着眉用力晃了晃被绑住的胳膊：\"停下停下，一点都不舒服，光在那儿乱顶！\"",
+                "pb_com_sex_oral_A_Begin_25": "那处从没被碰过的后穴正被舌尖抵着，$self$维持着原本的站姿，脸上没有半点波澜。",
+                "pb_com_sex_oral_A_Begin_26": "$self$被定在停滞的时间里，对身后这头一遭的舔弄毫无知觉，像个木偶一样一动不动。",
+                "pb_com_sex_oral_A_Begin_27": "被你这样舔着屁眼，$self$有些局促地抓紧了身下的垫子，含糊道：\"别、别看太仔细……\"",
+                "pb_com_sex_oral_A_Begin_28": "$self$耳尖红透了，嘴上念叨着\"真是的\"，身体却老实地顺着你的力道松弛下来。",
+                "pb_com_sex_oral_A_Refuse_8": "\"哎，饶了我吧，\"$self$叹了口气，耳根微红地推开你的手，\"这回真不太方便，下次再说。\"",
+                "pb_com_sex_oral_A_Refuse_9": "$self$有些为难地避开你的视线：\"抱歉……我现在不太想被舔那里，换个别的吧。\"",
+                "pb_com_sex_oral_A_Begin_29": "头一回被人舔到那处，$self$在睡梦里皱了皱鼻尖，呼吸沉稳，人还闭着眼。",
+                "pb_com_sex_oral_A_Begin_30": "$self$睡得正沉，被舌头碰着后穴也只是无意识地收紧了一下，很快又松弛下来。",
+                "pb_com_sex_oral_A_55": "刚醒过来的$self$身子还有点懒，被你舔得舒坦，只好红着脸小声道：\"……真拿你没办法，轻点。\"",
+                "pb_com_sex_oral_A_56": "$self$揉了揉眼睛，感觉后穴湿热热的一片，嘴角忍不住弯起来：\"刚睡醒就这么坏啊你。\"",
+                "pb_com_sex_oral_A_57": "\"呼……总算找到诀窍了，\"$self$舔了舔湿漉漉的嘴唇，害羞地笑道，\"你舒服的话，我还可以多舔一会儿。\"",
+                "pb_com_sex_oral_A_58": "$self$手心还冒着热汗，却因为你的反应而松了口气，小声道：\"头一次就让你爽到了吗？真好。\"",
+                "pb_com_sex_oral_A_Begin_31": "觉察到你在屁眼外面小心翼翼地试探，$self$睁大眼道：\"不用这么紧张，轻点舔就行。\"",
+                "pb_com_sex_oral_A_Begin_32": "$self$被你生涩的舌尖逗得有点想笑，又有点意外：\"原来你是头一次舔别人这里啊。\"",
+                "pb_com_sex_oral_A_Climax_9": "$self$舒服得眼泪都飙了出来，整个人软成一滩，喘着粗气道：\"唔嗯……好爽，去了……\"",
+                "pb_com_sex_oral_A_Climax_10": "随着舌尖最后几下顶弄，$self$猛地抓紧床单高潮了，屁股抖个不停，嘴里哼哼唧唧地叫着。",
+                "pb_com_sex_oral_A_Climax_11": "$self$定在原地不动，脸上空空茫茫的，身体却在停滞的时间里自己泄出了高潮。",
+                "pb_com_sex_oral_A_Climax_12": "即使人还被时间定住，$self$的屁眼还是一阵阵痉挛着绞紧，随即恢复了死寂。",
+                "pb_com_sex_oral_A_59": "刚醒就撞上这种事，$self$脸色发白，颤着声不敢反抗，只能小声求你：\"求求你停下来……\"",
+                "pb_com_sex_oral_A_60": "$self$缩成一团不敢乱动，眼眶红红地低声道：\"……我才刚醒，别这样对我。\"",
+                "pb_com_sex_oral_A_61": "睡梦中的$self$呼吸平稳，屁眼顺着湿热的舔弄微微张合，人却半点醒来的迹象都没有。",
+                "pb_com_sex_oral_A_62": "$self$嘴角微松，在睡梦里无意识地往后顶了顶腰，随即又安静地睡了过去。",
+                "pb_com_sex_oral_A_Climax_13": "即使闭着眼没醒过来，$self$的屁眼还是不受控制地剧烈收缩，嘴角溢出一声短促的喘息。",
+                "pb_com_sex_oral_A_Climax_14": "睡梦中的$self$突然抓紧了身下的床单，浑身抖了几下就泄了出来，呼吸乱了好一阵才平复。",
+                "pb_com_sex_oral_A_Begin_33": "熟睡中的$self$眉头松着，被舔到敏感处时腿根微微一软，却依然沉在梦里。",
+                "pb_com_sex_oral_A_Begin_34": "听到身后湿漉漉的动静，$self$也只是翻了个身般的动了下腰，嘴里溢出半句听不清的呓语。",
+                "pb_com_sex_oral_A_Refuse_10": "\"恶心死了，\"$self$嫌恶地皱起眉，往后退开两步，\"别拿你那张嘴凑过来！\"",
+                "pb_com_sex_oral_A_Refuse_11": "$self$板着脸瞪着你，直接回绝道：\"少开玩笑，我可没兴趣让你舔屁眼。\"",
+                "pb_com_sex_oral_A_63": "刚醒过来的$self$脑子还没转过弯，只觉得屁股后面痒得难受，下意识想伸手去推。",
+                "pb_com_sex_oral_A_64": "\"唔……谁啊？\"$self$困倦地晃了晃脑袋，随即被身后的触感吓了一跳，整个人瞬间清醒了。",
+                "pb_com_sex_oral_A_65": "睡意还没散干净，$self$红着脸往被窝里缩了缩，却把屁股留给你：\"醒了醒了……你接着舔吧。\"",
+                "pb_com_sex_oral_A_66": "$self$打了个哈欠，声音带着刚睡醒的哑意：\"……被你舔得我都懒得起来了，真舒服。\"",
+                "pb_com_sex_oral_A_Begin_35": "$self$被拘束着动弹不得，屁眼被舔得发痒又难耐，只好把脸埋进臂弯里喘气。",
+                "pb_com_sex_oral_A_Begin_36": "\"唔……别碰后边！\"$self$用力扯了扯身上的束缚，屁股却根本挪不开半寸。",
+                "pb_com_sex_oral_A_Ongoing_4": "注意到你在旁边盯着看，$self$舔得更起劲了，还故意朝你挑了挑眉，嘴唇贴着屁眼啧啧作响。",
+                "pb_com_sex_oral_A_Ongoing_5": "$self$腾不出手，只从鼻子里哼了一声，示意你别光站着看，继续埋头舔弄起来。",
+                "pb_com_sex_oral_A_Begin_37": "\"唔……真的要舔这里吗？\"$self$红着脸垂下眼，但看着你的样子还是没忍住凑近了。",
+                "pb_com_sex_oral_A_Begin_38": "$self$小声喘了口气，带着几分紧张和羞涩扶稳你的屁股：\"要是弄疼你了，你马上叫停。\"",
+                "pb_com_sex_oral_A_Begin_39": "\"虽、虽然有点害羞……\"$self$眼巴巴地抬头看你一眼，鼓起勇气贴近，\"只要是你喜欢，我愿意试试。\"",
+                "pb_com_sex_oral_A_Begin_40": "$self$吞了口唾沫，耳根红透了，小心翼翼地扶住你的腰：\"我尽量舔得好一点……\"",
+                "pb_com_sex_oral_A_Ongoing_6": "\"别看了……\"$self$小声抗议了一句，屁股却因为快感不住地往后蹭，在你的注视下显得格外丢人。",
+                "pb_com_sex_oral_A_Ongoing_7": "$self$在被舔弄的间隙喘了口气，朝你这边瞥了一眼，眼神里带着几分窘迫和无奈。",
+                "pb_com_sex_oral_A_Climax_15": "$self$依然昏睡不醒，身体却本能地弓起又落下，在无知觉中攀上了顶峰。",
+                "pb_com_sex_oral_A_Climax_16": "失去意识的$self$没能发出半点声音，只有剧烈颤抖的臀肉和骤然收紧的屁眼说明他去了。",
+                "pb_com_sex_oral_A_Refuse_12": "\"别开玩笑了，\"$self$板着脸把头扭向一边，\"让我去舔别人的屁眼？门都没有。\"",
+                "pb_com_sex_oral_A_Refuse_13": "$self$冷冷地看了你一眼，往后退开半步：\"你的命令我可不听，换个人去吧。\"",
+                "pb_com_sex_oral_A_67": "等了半天也没等到舒坦的感觉，$self$无聊地叹了口气：\"算了，是不是太累了，舌头这么僵。\"",
+                "pb_com_sex_oral_A_68": "$self$拧着眉把屁股往回挪了半寸，怀疑地看着你：\"你确定你认真在舔？怎么刮得生疼。\"",
+                "pb_com_sex_oral_A_69": "\"感觉怎么样？\"$self$一边继续轻轻舔弄着后穴边缘，一边抬头观察你的脸色，\"是不是很舒服？\"",
+                "pb_com_sex_oral_A_70": "$self$满意地哼了一声，舌尖故意在最敏感的褶皱上又绕了一圈：\"你这里反应真好。\"",
+                "pb_com_sex_oral_A_Begin_41": "失去意识的$self$连痛感都传不到脑子里，被舌尖顶开屁眼时也只是无力地垂着头。",
+                "pb_com_sex_oral_A_Begin_42": "$self$彻底昏了过去，呼吸又浅又乱，身体被动地承受着身后的舔弄。",
+                "pb_com_sex_oral_A_Climax_17": "$self$咬紧牙关想忍住，可后穴的快感太冲，还是叫他红着眼尾一阵阵发抖着泄了出来。",
+                "pb_com_sex_oral_A_Climax_18": "\"讨厌……不要这样……\"$self$声音带着哭腔，屁眼却控制不住地剧烈收缩，迎来了高潮。",
+                "pb_com_sex_oral_A_Refuse_14": "\"唔……别闹，\"$self$揉着发沉的眼皮把你推开，\"刚睡醒就舔屁眼也太突然了，让我缓会儿。\"",
+                "pb_com_sex_oral_A_Refuse_15": "$self$吓了一跳，随即无奈地叹了口气：\"就算平时可以，你趁我刚醒就来这出也太吓人了吧。\"",
+                "pb_com_sex_oral_A_71": "\"别弄出那种声音……\"$self$觉得既丢人又别扭，把脸埋在手臂里不肯回头。",
+                "pb_com_sex_oral_A_72": "$self$紧绷着屁股任由对方动作，只盼着这三分钟赶紧熬过去。",
+                "pb_com_sex_oral_A_Refuse_16": "\"别碰我！\"$self$惊恐地往床角缩去，睡意全无，\"刚醒就要舔那里，你是变态吗？\"",
+                "pb_com_sex_oral_A_Refuse_17": "$self$慌张地拉好衣服，声音发抖地拒绝道：\"我不干……谁要让你舔那种地方啊！\"",
+                "pb_com_sex_oral_A_Begin_43": "眼眶里泛着水光，$self$浑身直哆嗦，强忍着厌恶和害怕硬着头皮继续舔。",
+                "pb_com_sex_oral_A_Begin_44": "\"我、我真的没舔过这种地方……\"$self$声音里带着明显的恐惧和抗拒，却不敢停下。",
+                "pb_com_sex_oral_A_Ongoing_8": "\"唔嗯……你、你别一直盯着我屁股看行不行……\"$self$羞耻得想把脸埋进枕头里，后面却还在被搅弄。",
+                "pb_com_sex_oral_A_Ongoing_9": "$self$一边被身后的人舔得直喘，一边红着眼朝你瞪过来：\"……看得这么开心，好玩吗？\"",
+                "pb_com_sex_oral_A_Begin_45": "\"既然你同意了，那我就开始了……\"$self$深吸一口气，脸颊滚烫地凑到你身后。",
+                "pb_com_sex_oral_A_Begin_46": "$self$有些局促地舔了舔嘴唇，手掌紧张地搭在你的臀肉上，生疏地舔弄起来。",
+                "pb_com_sex_oral_A_Refuse_18": "\"唔……这个还是算了吧，\"$self$不好意思地笑了笑，神色有点窘迫，\"换个普通点的行不行？\"",
+                "pb_com_sex_oral_A_Refuse_19": "$self$叹了口气，轻轻推开你的肩膀：\"虽然不讨厌你，但做这种事还是太羞耻了……\"",
+                "pb_com_sex_oral_A_73": "察觉到你的动作笨手笨脚的，$self$挑眉道：\"没经验就慢慢来，别乱顶一通。\"",
+                "pb_com_sex_oral_A_74": "$self$意外地眨了眨眼：\"原来你以前没试过这个啊，舌头硬邦邦的。\"",
+                "pb_com_sex_oral_A_75": "$self$挑起眉，带着几分惊喜喘了口气：\"这真是你第一次舔？感觉比我想的厉害多了。\"",
+                "pb_com_sex_oral_A_76": "被你这生手舔得一阵阵发麻，$self$忍不住笑出声：\"学得真快啊你。\"",
+                "pb_com_sex_oral_A_Refuse_20": "\"切，我还以为你会喜欢呢，\"$self$撇了撇嘴，抹了下嘴角，\"不舔就不舔呗。\"",
+                "pb_com_sex_oral_A_Refuse_21": "$self$有点扫兴地收回手，但也没再纠缠，只是抱怨了句：\"真没劲，白凑过来了。\"",
+                "pb_com_sex_oral_A_77": "\"没弄伤你吧？\"$self$停下舌头，红着脸小心确认道，\"我还是第一次，可能节奏有点乱。\"",
+                "pb_com_sex_oral_A_78": "$self$害羞地避开你的目光，手掌却老实地揉着你的屁股，小声说：\"再、再让我多练练……\"",
+                "pb_com_sex_oral_A_79": "睡意瞬间吓飞了，$self$慌乱地想躲却不敢太用力，只敢带着哭腔求饶：\"别舔了，求你……\"",
+                "pb_com_sex_oral_A_80": "$self$刚醒过来脑子还懵着，后穴传来的湿热感让他浑身发怵，低声下气地缩起了身子。",
+                "pb_com_sex_oral_A_Begin_47": "时间凝住不动，$self$摆着被人掰开屁股的姿势一动不动，连呼吸都像停了似的。",
+                "pb_com_sex_oral_A_Begin_48": "无论身后怎么舔弄，$self$都像尊安静的假人，脸上挂着空茫的神色，半点没察觉。",
+                "pb_com_sex_oral_A_81": "失去意识的$self$没有任何挣扎，只有胸口跟着呼吸微弱起伏，对身下的刺激一无所知。",
+                "pb_com_sex_oral_A_82": "$self$沉在黑暗里醒不过来，被舔弄的屁眼泛着水光，本人却连一声痛哼都发不出。"
             },
             "en-us": {}
         }

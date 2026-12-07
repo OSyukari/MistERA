@@ -53,6 +53,7 @@ public static class QuestUtility
         }
 
         var prerequisiteAppendStrings = new Dictionary<string, List<string>>();
+        SeedRefKeyNameAppendStrings(bindings, prerequisiteAppendStrings);
         if (!ValidateCharaRequirements(quest.prerequisiteRequirements, bindings, prerequisiteAppendStrings))
         {
             if (log != null) log.Add($"scoped target failed requirement");
@@ -66,6 +67,40 @@ public static class QuestUtility
             AppendStrings = prerequisiteAppendStrings,
             stages = EvaluateStages(quest.stages, bindings, prerequisiteAppendStrings)
         };
+    }
+
+    /// <summary>
+    /// Seeds $refKey.name$ / $refKey.fullname$ / $refKey.firstname$ / $refKey.lastname$ tokens from the
+    /// quest's bound actors into appendStrings (mirroring Event's ParseEventEntry syntax) so quest titles
+    /// and stages can reference bound characters by their live names.
+    /// </summary>
+    static void SeedRefKeyNameAppendStrings(Dictionary<string, List<Character_Trainable>> bindings, Dictionary<string, List<string>> appendStrings)
+    {
+        if (bindings == null) return;
+        foreach (var kvp in bindings)
+        {
+            if (string.IsNullOrEmpty(kvp.Key) || kvp.Value == null || kvp.Value.Count == 0) continue;
+
+            var names = new List<string>(kvp.Value.Count);
+            var fullNames = new List<string>(kvp.Value.Count);
+            var firstNames = new List<string>(kvp.Value.Count);
+            var lastNames = new List<string>(kvp.Value.Count);
+            for (int i = 0; i < kvp.Value.Count; i++)
+            {
+                var c = kvp.Value[i];
+                if (c == null) continue;
+                names.Add(c.CallName);
+                fullNames.Add(c.FullName);
+                firstNames.Add(c.FirstName);
+                lastNames.Add(c.LastName);
+            }
+            if (names.Count == 0) continue;
+
+            appendStrings[$"{kvp.Key}.name"] = names;
+            appendStrings[$"{kvp.Key}.fullname"] = fullNames;
+            appendStrings[$"{kvp.Key}.firstname"] = firstNames;
+            appendStrings[$"{kvp.Key}.lastname"] = lastNames;
+        }
     }
 
     /// <summary>
@@ -84,28 +119,67 @@ public static class QuestUtility
     }
 
     /// <summary>
-    /// Phase 1: pure target scoping. Runs every prerequisite scope's actor search, binding survivors
-    /// into <paramref name="bindings"/>. Returns false (quest should be hidden) if any non-optional
-    /// scope fails to find enough targets. No requirement checking happens here.
+    /// Phase 1: pure target scoping. Seeds <paramref name="bindings"/> from persisted QuestStateDatabase
+    /// targetRefs first, then runs every prerequisite scope's actor search for any unbound refKeys.
+    /// Returns false (quest should be hidden) if any non-optional scope fails to find enough targets.
     /// </summary>
     static bool ResolvePrerequisiteScopes(MissionTracker quest, out Dictionary<string, List<Character_Trainable>> bindings)
     {
         bindings = new Dictionary<string, List<Character_Trainable>>();
+
+        var campaign = scr_System_CampaignManager.current;
+        var savedDB = campaign?.QuestStates;
+        if (savedDB != null && savedDB.TryGetQuest(quest.questID, out var savedState) && savedState.targetRefs != null)
+        {
+            foreach (var kvp in savedState.targetRefs)
+            {
+                if (string.IsNullOrEmpty(kvp.Key) || kvp.Value == null) continue;
+                var resolved = new List<Character_Trainable>();
+                for (int i = 0; i < kvp.Value.Count; i++)
+                {
+                    var c = campaign.FindInstanceByID(kvp.Value[i]);
+                    if (c != null && !resolved.Contains(c)) resolved.Add(c);
+                }
+                if (resolved.Count > 0) bindings[kvp.Key] = resolved;
+            }
+        }
+
         bool success = true;
         foreach (var scope in quest.prerequisites)
         {
-            if (!FindQuestTargets(scope, bindings)) success = false;
+            if (!FindQuestTargets(quest, scope, bindings)) success = false;
         }
         return success;
     }
 
     /// <summary>
-    /// Searches scope.baseScope for candidates, gates on min/maxTargetCount, then binds survivors into
-    /// every refKey in scope.refKeys. Pure scoping — no chara_requirement involved.
+    /// Searches scope.baseScope for candidates (or reuses already-persisted bindings for its refKeys),
+    /// gates on min/maxTargetCount, then binds survivors into every refKey in scope.refKeys.
+    /// If scope.persistTargets is true, newly resolved RefIDs are written into QuestStateDatabase.
     /// </summary>
-    static bool FindQuestTargets(QuestScope_Target scope, Dictionary<string, List<Character_Trainable>> bindings)
+    static bool FindQuestTargets(MissionTracker quest, QuestScope_Target scope, Dictionary<string, List<Character_Trainable>> bindings)
     {
         if (scope.refKeys.Count < 1) return false;
+
+        // If every refKey in this scope was already seeded from persisted QuestStates, validate counts directly
+        // without re-running baseScope search.
+        bool allSeeded = true;
+        for (int i = 0; i < scope.refKeys.Count; i++)
+        {
+            if (!bindings.TryGetValue(scope.refKeys[i], out var existing) || existing == null || existing.Count == 0)
+            {
+                allSeeded = false;
+                break;
+            }
+        }
+        if (allSeeded)
+        {
+            int count = bindings[scope.refKeys[0]].Count;
+            if (scope.minTargetCount != -1 && count < scope.minTargetCount) return scope.allowEventOnMinTargetCountMiss;
+            if (scope.maxTargetCount != -1 && count > scope.maxTargetCount) return scope.allowEventOnMinTargetCountMiss;
+            return true;
+        }
+
         var list = new List<Character_Trainable>();
 
         switch (scope.baseScope)
@@ -124,11 +198,19 @@ public static class QuestUtility
         if (scope.minTargetCount != -1 && list.Count < scope.minTargetCount) return scope.allowEventOnMinTargetCountMiss;
         if (scope.maxTargetCount != -1 && list.Count > scope.maxTargetCount) return scope.allowEventOnMinTargetCountMiss;
 
+        var savedDB = scope.persistTargets ? scr_System_CampaignManager.current?.QuestStates : null;
         foreach (var key in scope.refKeys)
         {
             if (!bindings.ContainsKey(key)) bindings.Add(key, new List<Character_Trainable>());
             bindings[key].AddRange(list);
             bindings[key] = bindings[key].Distinct().ToList();
+
+            if (savedDB != null && bindings[key].Count > 0)
+            {
+                var ids = new List<int>(bindings[key].Count);
+                for (int i = 0; i < bindings[key].Count; i++) ids.Add(bindings[key][i].RefID);
+                savedDB.SetTargets(quest.questID, key, ids, append: false);
+            }
         }
         return true;
     }

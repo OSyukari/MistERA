@@ -24,6 +24,13 @@
         "Tags":[],
         "value":100,
         "itemComps_Template":[]
+    },
+
+    {
+        "id":"item_cellphone",
+        "Tags":["allow_remote_communication"],
+        "value":15000,
+        "itemComps_Template":[]
     }
 
 ]
@@ -39,7 +46,9 @@
 "item_videocd_news":"新闻",
 "item_videocd_news_tooltip":"新闻",
 "item_arcade_token":"游戏代币",
-"item_arcade_token_tooltip":"用于街机、抓娃娃机与大头贴机的代币。"
+"item_arcade_token_tooltip":"用于街机、抓娃娃机与大头贴机的代币。",
+"item_cellphone":"手机",
+"item_cellphone_tooltip":"可用于与其他持有通讯设备的角色进行远程联系。"
             },
             "en-us":
             {
@@ -48,7 +57,9 @@
                 "item_videocd_news": "News",
                 "item_videocd_news_tooltip": "News",
                 "item_arcade_token": "Arcade Token",
-                "item_arcade_token_tooltip": "Token used for arcade machines, crane machines, and photo booths."
+                "item_arcade_token_tooltip": "Token used for arcade machines, crane machines, and photo booths.",
+                "item_cellphone": "Cellphone",
+                "item_cellphone_tooltip": "Allows remote communication with other characters who also carry a communication device."
             }
         }
     }

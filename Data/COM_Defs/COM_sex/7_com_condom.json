@@ -1342,6 +1342,7 @@
                 "com_condom_remove_byTarget_failure": "$receiver.firstname$没能帮$doer.firstname$取下避孕套。",
                 "ui_singleUse_notWorn": "$name$没有戴着",
                 "ui_singleUse_alreadyWorn": "$name$已经戴着了",
+                "ui_singleUse_cannotWear": "$name$没有能戴上的部位",
                 "ui_singleUse_discardFilled": "$name$取下了用过的$item$",
                 "com_condom_onTarget_hand_begin_1": "$doer.firstname$捏着避孕套套上$receiver.firstname$的龟头开始往下卷。",
                 "com_condom_onTarget_hand_begin_2": "$doer.firstname$用手把避孕套贴上$receiver.firstname$的$receiver.p$开始往下撸。",

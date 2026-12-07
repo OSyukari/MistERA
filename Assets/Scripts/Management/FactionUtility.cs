@@ -746,9 +746,9 @@ public static class FactionUtility
     /// Decides whether it's time for a character to start heading toward next hour's scheduled
     /// activity - whatever it is, not just work - based on: next hour actually having something
     /// scheduled, that slot differing from the current hour's slot, the character not already being
-    /// at that faction's locale, and that faction only being reachable via actual world-map travel
-    /// (Map.TryGetWorldMapTravelMinutes) - factions linked directly within the same map are a cheap
-    /// sub-10-minute hop and are ignored here, since pre-empting a schedule for those isn't worth it.
+    /// at that faction's locale, and the remaining minutes in the hour being within the travel time
+    /// (world-map travel via Map.TryGetWorldMapTravelMinutes, or same-map / same-district path cost
+    /// via Map.Findpath within the final SameMapEarlyDepartureCeiling minutes of the hour).
     /// Callers are responsible for the "don't interrupt if the current action is itself job-tagged (or
     /// otherwise non-interruptible)" half of the rule - this only answers "is next hour's destination
     /// worth leaving early for", not "is now a safe time to leave".
@@ -783,16 +783,33 @@ public static class FactionUtility
             return false;
         }
 
-        // Only worth pre-empting for actual world-map travel (typically 10-40+ minutes). Factions linked
-        // directly within a map (isConnectedFaction) are a cheap sub-10-minute hop - not worth interrupting
-        // a current action or skipping recreation/meal/rest for, so we deliberately ignore those here.
-        var charaRoom = scr_System_CampaignManager.current.Map.FindRoomByChara(c.RefID);
+        int minutesLeftInHour = 60 - scr_System_Time.current.getCurrentTime().Minute;
+        var map = scr_System_CampaignManager.current.Map;
+        var charaRoom = map.FindRoomByChara(c.RefID);
         var fromRoot = charaRoom == null || charaRoom.FactionOwner == null ? null : charaRoom.FactionOwner.FactionOwnerRoot;
         var toRoot = nextFaction.FactionOwnerRoot;
         if (fromRoot == null || toRoot == null) return false;
-        if (!scr_System_CampaignManager.current.Map.TryGetWorldMapTravelMinutes(fromRoot, toRoot, out travelMinutes, out var worldID)) return false;
+        if (!map.TryGetWorldMapTravelMinutes(fromRoot, toRoot, out travelMinutes, out var worldID))
+        {
+            // Same-map / same-district hop (shared world door, e.g. two houses in the same residential district
+            // or two venues on the same street): still takes real walking minutes. Gate the pathfind on a short
+            // lead ceiling so we don't pathfind early in the hour, then measure the actual path cost to the
+            // upcoming Job_Activity gather room (when one exists) or nextFaction.MainExit.
+            const int SameMapEarlyDepartureCeiling = 15;
+            if (minutesLeftInHour > SameMapEarlyDepartureCeiling + NextHourTravelBuffer + extraLeadMinutes) return false;
+            var upcoming = c.FactionManager.GetUpcomingBooking();
+            var earlyJob = upcoming != null && upcoming.Faction == nextFaction
+                ? TryFindScheduledJobNode.FindEarlyActivityJob(c.FactionManager, upcoming) : null;
+            var targetRoom = earlyJob?.ParentRoom ?? nextFaction.MainExit;
+            if (targetRoom == null) return false;
+            var path = map.Findpath(c.RefID, targetRoom.RefID);
+            if (path == null) return false;
+            float pathCost = 0f;
+            foreach (var edge in path) pathCost += edge.Tag.Cost;
+            if (pathCost <= 0f) return false;
+            travelMinutes = pathCost;
+        }
 
-        int minutesLeftInHour = 60 - scr_System_Time.current.getCurrentTime().Minute;
         return minutesLeftInHour <= travelMinutes + NextHourTravelBuffer + extraLeadMinutes;
     }
 }

@@ -16,8 +16,15 @@ public class ItemComponentTemplate_BodyInternal : I_ItemComponentTemplate_Comp
     public bool attachWhenEquipped = false;
     /// <summary>When true (double strap-on), penetrating a target also stimulates the wearer's organ occupied by this item.</summary>
     public bool stimulatesWearerOrgan = false;
-    /// <summary>Strength multiplier for wearer-side stimulation when stimulatesWearerOrgan is true.</summary>
+    /// <summary>Strength multiplier for wearer-side stimulation (stimulatesWearerOrgan, and the cumOrganBaseID relay).</summary>
     public float wearerStimulationRatio = 1f;
+    /// <summary>Worn item that ejaculates (strap-on only, attachWhenEquipped); empty (default) = it cannot cum. A
+    /// BodyInternal_Base whose sensitivityClassString is the wearer's organ class the item's stimulation is relayed to and
+    /// whose climax makes it cum (penis bases: C - the clit), and whose volumeRatio sizes the load from the wearer's
+    /// height / weight, like a natural penis (e.g. "penis_humanoid_base", "penis_beast_base").</summary>
+    public string cumOrganBaseID = "";
+    /// <summary>With cumOrganBaseID: race of the semen (e.g. "creature_beastRace_horse"); empty = the wearer's own.</summary>
+    public string cumRaceID = "";
 
     public bool TryValidate(out string errorMsg)
     {
@@ -134,6 +141,17 @@ public class ItemComponent_BodyInternal : ItemComponent_Base
     [JsonIgnore] public bool AttachWhenEquipped => CompTemplate?.comp_BodyInternal?.attachWhenEquipped ?? false;
     [JsonIgnore] public bool StimulatesWearerOrgan => CompTemplate?.comp_BodyInternal?.stimulatesWearerOrgan ?? false;
     [JsonIgnore] public float WearerStimulationRatio => CompTemplate?.comp_BodyInternal?.wearerStimulationRatio ?? 1f;
+    [JsonIgnore] public string CumRaceID => CompTemplate?.comp_BodyInternal?.cumRaceID ?? "";
+    /// <summary>The organ base this worn item ejaculates as (cumOrganBaseID), null when it cannot cum.</summary>
+    [JsonIgnore] public BodyInternal_Base CumOrganBase
+    {
+        get
+        {
+            var tpl = CompTemplate?.comp_BodyInternal;
+            if (tpl == null || !tpl.attachWhenEquipped || string.IsNullOrEmpty(tpl.cumOrganBaseID)) return null;
+            return scr_System_Serializer.current?.GetByNameOrID_BodyInternal_Base(tpl.cumOrganBaseID);
+        }
+    }
 
     /// <summary>Approximated physical volume (ml / cm^3) without forcing lazy instantiation of internalInstance.</summary>
     [JsonIgnore]

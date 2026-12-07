@@ -369,7 +369,7 @@ public class StatsManager : I_StatsManager
     List<string> _cachedStatKeywords = null;
     public bool hasStatKeyword(string statKeyword)
     {
-        return Owner.hasStatKeyword(statKeyword);
+        return Owner != null && Owner.hasStatKeyword(statKeyword);
     }
 
     protected Character_Trainable owner = null;
@@ -378,7 +378,8 @@ public class StatsManager : I_StatsManager
     {
         get
         {
-            if (owner == null && ownerRefID > -1) owner = scr_System_CampaignManager.current.FindInstanceByID(ownerRefID);
+            if (owner == null && ownerRefID > -1 && scr_System_CampaignManager.current != null)
+                owner = scr_System_CampaignManager.current.FindInstanceByID(ownerRefID);
             return owner;
         }
     }
@@ -1652,7 +1653,7 @@ public class StatsManager : I_StatsManager
     {
         get
         {
-            if (!Owner.hasStatKeyword("lust")) return null;
+            if (Owner == null || !Owner.hasStatKeyword("lust")) return null;
             if (lust == null ) lust = FindStatusEXByExactID("chara_status_lust");
             return lust;
         }
@@ -1663,7 +1664,7 @@ public class StatsManager : I_StatsManager
     {
         get
         {
-            if (!Owner.hasStatKeyword("lust")) return null;
+            if (Owner == null || !Owner.hasStatKeyword("lust")) return null;
             if (lust_hidden == null) lust_hidden = FindStatusByExactID("chara_status_lust_hidden");
             return lust_hidden;
         }
@@ -1674,7 +1675,7 @@ public class StatsManager : I_StatsManager
     {
         get
         {
-            if (!Owner.hasStatKeyword("stress")) return null;
+            if (Owner == null || !Owner.hasStatKeyword("stress")) return null;
             if (stress == null) stress = FindStatusEXByExactID("chara_status_stress");
             return stress;
         }
@@ -1685,7 +1686,7 @@ public class StatsManager : I_StatsManager
     {
         get
         {
-            if (!Owner.hasStatKeyword("mood")) return null;
+            if (Owner == null || !Owner.hasStatKeyword("mood")) return null;
             if (mood == null ) mood = FindStatusEXByExactID("chara_status_mood");
             return mood;
         }

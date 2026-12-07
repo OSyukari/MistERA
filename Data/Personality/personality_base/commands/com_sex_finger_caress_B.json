@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Climax_1"
+                                "pb_com_sex_finger_caress_B_Climax_1",
+                                "pb_com_sex_finger_caress_B_Climax_17",
+                                "pb_com_sex_finger_caress_B_Climax_18"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Climax_2"
+                                "pb_com_sex_finger_caress_B_Climax_2",
+                                "pb_com_sex_finger_caress_B_Climax_21",
+                                "pb_com_sex_finger_caress_B_Climax_22"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Climax_3"
+                                "pb_com_sex_finger_caress_B_Climax_3",
+                                "pb_com_sex_finger_caress_B_Climax_15",
+                                "pb_com_sex_finger_caress_B_Climax_16"
                             ]
                         },
                         {
                             "requireSelfDoer": true,
                             "_comment": "攻方 B抚摸 高潮",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Climax_4"
+                                "pb_com_sex_finger_caress_B_Climax_4",
+                                "pb_com_sex_finger_caress_B_Climax_19",
+                                "pb_com_sex_finger_caress_B_Climax_20"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -85,7 +93,9 @@
                                     ],
                                     "_comment": "2.4.1 受方 被B抚摸 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Climax_6"
+                                        "pb_com_sex_finger_caress_B_Climax_6",
+                                        "pb_com_sex_finger_caress_B_Climax_11",
+                                        "pb_com_sex_finger_caress_B_Climax_12"
                                     ]
                                 }
                             ],
@@ -96,7 +106,9 @@
                             ],
                             "_comment": "2.4.2 受方 被B抚摸 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Climax_5"
+                                "pb_com_sex_finger_caress_B_Climax_5",
+                                "pb_com_sex_finger_caress_B_Climax_13",
+                                "pb_com_sex_finger_caress_B_Climax_14"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -173,7 +185,9 @@
                                     ],
                                     "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Begin_1"
+                                        "pb_com_sex_finger_caress_B_Begin_1",
+                                        "pb_com_sex_finger_caress_B_Begin_24",
+                                        "pb_com_sex_finger_caress_B_Begin_25"
                                     ]
                                 }
                             ]
@@ -199,7 +213,9 @@
                                     ],
                                     "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Begin_2"
+                                        "pb_com_sex_finger_caress_B_Begin_2",
+                                        "pb_com_sex_finger_caress_B_Begin_28",
+                                        "pb_com_sex_finger_caress_B_Begin_29"
                                     ]
                                 },
                                 {
@@ -238,7 +254,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Begin_4"
+                                        "pb_com_sex_finger_caress_B_Begin_4",
+                                        "pb_com_sex_finger_caress_B_Begin_20",
+                                        "pb_com_sex_finger_caress_B_Begin_21"
                                     ]
                                 }
                             ]
@@ -247,7 +265,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "2.2.2 开始被B抚摸 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Begin_5"
+                                "pb_com_sex_finger_caress_B_Begin_5",
+                                "pb_com_sex_finger_caress_B_Begin_26",
+                                "pb_com_sex_finger_caress_B_Begin_27"
                             ],
                             "variants": [
                                 {
@@ -258,7 +278,9 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Begin_6"
+                                        "pb_com_sex_finger_caress_B_Begin_6",
+                                        "pb_com_sex_finger_caress_B_Begin_16",
+                                        "pb_com_sex_finger_caress_B_Begin_17"
                                     ]
                                 },
                                 {
@@ -274,7 +296,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被B抚摸 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Begin_7"
+                                        "pb_com_sex_finger_caress_B_Begin_7",
+                                        "pb_com_sex_finger_caress_B_Begin_18",
+                                        "pb_com_sex_finger_caress_B_Begin_19"
                                     ]
                                 },
                                 {
@@ -288,7 +312,9 @@
                                     ],
                                     "_comment": "2.2.1 开始被B抚摸 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Begin_8"
+                                        "pb_com_sex_finger_caress_B_Begin_8",
+                                        "pb_com_sex_finger_caress_B_Begin_22",
+                                        "pb_com_sex_finger_caress_B_Begin_23"
                                     ]
                                 }
                             ],
@@ -311,7 +337,9 @@
                             },
                             "_comment": "施方 开始 com_sex_finger_caress_B",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Begin_9"
+                                "pb_com_sex_finger_caress_B_Begin_9",
+                                "pb_com_sex_finger_caress_B_Begin_14",
+                                "pb_com_sex_finger_caress_B_Begin_15"
                             ]
                         },
                         {
@@ -386,7 +414,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被B抚摸 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_1"
+                                        "pb_com_sex_finger_caress_B_1",
+                                        "pb_com_sex_finger_caress_B_69",
+                                        "pb_com_sex_finger_caress_B_70"
                                     ]
                                 },
                                 {
@@ -428,7 +458,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被B抚摸 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_3"
+                                        "pb_com_sex_finger_caress_B_3",
+                                        "pb_com_sex_finger_caress_B_59",
+                                        "pb_com_sex_finger_caress_B_60"
                                     ]
                                 },
                                 {
@@ -467,7 +499,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_5"
+                                        "pb_com_sex_finger_caress_B_5",
+                                        "pb_com_sex_finger_caress_B_49",
+                                        "pb_com_sex_finger_caress_B_50"
                                     ]
                                 }
                             ]
@@ -496,7 +530,9 @@
                                             },
                                             "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定成功",
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_8"
+                                                "pb_com_sex_finger_caress_B_8",
+                                                "pb_com_sex_finger_caress_B_55",
+                                                "pb_com_sex_finger_caress_B_56"
                                             ]
                                         },
                                         {
@@ -522,7 +558,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 被B抚摸 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_finger_caress_B_10"
+                                                        "pb_com_sex_finger_caress_B_10",
+                                                        "pb_com_sex_finger_caress_B_67",
+                                                        "pb_com_sex_finger_caress_B_68"
                                                     ]
                                                 },
                                                 {
@@ -539,7 +577,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 被B抚摸 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_finger_caress_B_11"
+                                                        "pb_com_sex_finger_caress_B_11",
+                                                        "pb_com_sex_finger_caress_B_57",
+                                                        "pb_com_sex_finger_caress_B_58"
                                                     ]
                                                 }
                                             ],
@@ -551,7 +591,9 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_9"
+                                                "pb_com_sex_finger_caress_B_9",
+                                                "pb_com_sex_finger_caress_B_31",
+                                                "pb_com_sex_finger_caress_B_32"
                                             ]
                                         },
                                         {
@@ -562,7 +604,9 @@
                                             },
                                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_12"
+                                                "pb_com_sex_finger_caress_B_12",
+                                                "pb_com_sex_finger_caress_B_63",
+                                                "pb_com_sex_finger_caress_B_64"
                                             ]
                                         },
                                         {
@@ -578,7 +622,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被B抚摸 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_13"
+                                                "pb_com_sex_finger_caress_B_13",
+                                                "pb_com_sex_finger_caress_B_53",
+                                                "pb_com_sex_finger_caress_B_54"
                                             ]
                                         }
                                     ],
@@ -593,7 +639,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_7"
+                                        "pb_com_sex_finger_caress_B_7",
+                                        "pb_com_sex_finger_caress_B_39",
+                                        "pb_com_sex_finger_caress_B_40"
                                     ]
                                 },
                                 {
@@ -602,7 +650,9 @@
                                     },
                                     "_comment": "受方 ｜ 接受·判定失败",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_14"
+                                        "pb_com_sex_finger_caress_B_14",
+                                        "pb_com_sex_finger_caress_B_41",
+                                        "pb_com_sex_finger_caress_B_42"
                                     ],
                                     "variants": [
                                         {
@@ -613,7 +663,9 @@
                                             },
                                             "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受·判定失败",
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_15"
+                                                "pb_com_sex_finger_caress_B_15",
+                                                "pb_com_sex_finger_caress_B_35",
+                                                "pb_com_sex_finger_caress_B_36"
                                             ]
                                         },
                                         {
@@ -630,7 +682,9 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被B抚摸 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_16"
+                                                "pb_com_sex_finger_caress_B_16",
+                                                "pb_com_sex_finger_caress_B_37",
+                                                "pb_com_sex_finger_caress_B_38"
                                             ]
                                         }
                                     ]
@@ -658,7 +712,9 @@
                                             ],
                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 被B抚摸 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_18"
+                                                "pb_com_sex_finger_caress_B_18",
+                                                "pb_com_sex_finger_caress_B_51",
+                                                "pb_com_sex_finger_caress_B_52"
                                             ]
                                         },
                                         {
@@ -675,7 +731,9 @@
                                             ],
                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 被B抚摸 无允许 好意 口上文",
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_19"
+                                                "pb_com_sex_finger_caress_B_19",
+                                                "pb_com_sex_finger_caress_B_45",
+                                                "pb_com_sex_finger_caress_B_46"
                                             ]
                                         }
                                     ],
@@ -687,7 +745,9 @@
                                         "submissive"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_17"
+                                        "pb_com_sex_finger_caress_B_17",
+                                        "pb_com_sex_finger_caress_B_61",
+                                        "pb_com_sex_finger_caress_B_62"
                                     ]
                                 },
                                 {
@@ -698,12 +758,16 @@
                                     },
                                     "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_20"
+                                        "pb_com_sex_finger_caress_B_20",
+                                        "pb_com_sex_finger_caress_B_47",
+                                        "pb_com_sex_finger_caress_B_48"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_finger_caress_B_6"
+                                "pb_com_sex_finger_caress_B_6",
+                                "pb_com_sex_finger_caress_B_43",
+                                "pb_com_sex_finger_caress_B_44"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -716,7 +780,9 @@
                             },
                             "_comment": "施方 com_sex_finger_caress_B 结果",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_21"
+                                "pb_com_sex_finger_caress_B_21",
+                                "pb_com_sex_finger_caress_B_65",
+                                "pb_com_sex_finger_caress_B_66"
                             ],
                             "variants": [
                                 {
@@ -725,7 +791,9 @@
                                     },
                                     "_comment": "施方 com_sex_finger_caress_B 结果正面",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_22"
+                                        "pb_com_sex_finger_caress_B_22",
+                                        "pb_com_sex_finger_caress_B_33",
+                                        "pb_com_sex_finger_caress_B_34"
                                     ]
                                 }
                             ]
@@ -826,7 +894,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Refuse_1"
+                                "pb_com_sex_finger_caress_B_Refuse_1",
+                                "pb_com_sex_finger_caress_B_Refuse_12",
+                                "pb_com_sex_finger_caress_B_Refuse_13"
                             ]
                         },
                         {
@@ -880,13 +950,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被B抚摸 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_finger_caress_B_Refuse_4"
+                                                "pb_com_sex_finger_caress_B_Refuse_4",
+                                                "pb_com_sex_finger_caress_B_Refuse_20",
+                                                "pb_com_sex_finger_caress_B_Refuse_21"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被B抚摸 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Refuse_3"
+                                        "pb_com_sex_finger_caress_B_Refuse_3",
+                                        "pb_com_sex_finger_caress_B_Refuse_22",
+                                        "pb_com_sex_finger_caress_B_Refuse_23"
                                     ]
                                 },
                                 {
@@ -906,7 +980,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被B抚摸 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Refuse_5"
+                                        "pb_com_sex_finger_caress_B_Refuse_5",
+                                        "pb_com_sex_finger_caress_B_Refuse_14",
+                                        "pb_com_sex_finger_caress_B_Refuse_15"
                                     ]
                                 },
                                 {
@@ -925,12 +1001,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被B抚摸 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Refuse_6"
+                                        "pb_com_sex_finger_caress_B_Refuse_6",
+                                        "pb_com_sex_finger_caress_B_Refuse_18",
+                                        "pb_com_sex_finger_caress_B_Refuse_19"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Refuse_2"
+                                "pb_com_sex_finger_caress_B_Refuse_2",
+                                "pb_com_sex_finger_caress_B_Refuse_16",
+                                "pb_com_sex_finger_caress_B_Refuse_17"
                             ]
                         },
                         {
@@ -941,7 +1021,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Refuse_7"
+                                "pb_com_sex_finger_caress_B_Refuse_7",
+                                "pb_com_sex_finger_caress_B_Refuse_10",
+                                "pb_com_sex_finger_caress_B_Refuse_11"
                             ]
                         },
                         {
@@ -986,7 +1068,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "受方 → 对方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Ongoing_1"
+                                "pb_com_sex_finger_caress_B_Ongoing_1",
+                                "pb_com_sex_finger_caress_B_Ongoing_6",
+                                "pb_com_sex_finger_caress_B_Ongoing_7"
                             ],
                             "variants": [
                                 {
@@ -995,7 +1079,9 @@
                                     },
                                     "_comment": "对方是玩家",
                                     "responses": [
-                                        "pb_com_sex_finger_caress_B_Ongoing_2"
+                                        "pb_com_sex_finger_caress_B_Ongoing_2",
+                                        "pb_com_sex_finger_caress_B_Ongoing_4",
+                                        "pb_com_sex_finger_caress_B_Ongoing_5"
                                     ]
                                 }
                             ],
@@ -1010,7 +1096,9 @@
                             },
                             "_comment": "施方 com_sex_finger_caress_B 进行中",
                             "responses": [
-                                "pb_com_sex_finger_caress_B_Ongoing_3"
+                                "pb_com_sex_finger_caress_B_Ongoing_3",
+                                "pb_com_sex_finger_caress_B_Ongoing_8",
+                                "pb_com_sex_finger_caress_B_Ongoing_9"
                             ]
                         }
                     ]
@@ -1021,51 +1109,51 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_finger_caress_B_Climax_1": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Climax_2": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Climax_3": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Climax_4": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Climax_5": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Climax_6": "(unimplemented)",
+                "pb_com_sex_finger_caress_B_Climax_1": "时间仍旧停滞，$self$连高潮的瞬间也像被冻住了一样，脸上没有一点波澜。",
+                "pb_com_sex_finger_caress_B_Climax_2": "睡梦中的$self$猛地挺了一下胸，嘴里溢出几声破碎的闷哼，却还是没醒。",
+                "pb_com_sex_finger_caress_B_Climax_3": "昏迷中的$self$只是本能地弓了弓背，喉咙里滚出一声毫无意识的低吟。",
+                "pb_com_sex_finger_caress_B_Climax_4": "“唔……光是揉着你这儿我也快……”$self$喘息陡然加重，浑身绷紧着迎来了高潮。",
+                "pb_com_sex_finger_caress_B_Climax_5": "“不、不要……怎么会这种时候……！”$self$羞愤地咬紧嘴唇，却怎么也压不住高潮的战栗。",
+                "pb_com_sex_finger_caress_B_Climax_6": "“哈啊……不行、乳头要受不了了……！”$self$紧抓着$target$的手臂，整个人猛地颤了起来。",
                 "pb_com_sex_finger_caress_B_Climax_7": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_Climax_8": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_Climax_9": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_Climax_10": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Begin_1": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Begin_2": "(unimplemented)",
+                "pb_com_sex_finger_caress_B_Begin_1": "$self$维持着原本的姿势一动不动，胸口被按住也没有半点起伏。",
+                "pb_com_sex_finger_caress_B_Begin_2": "$self$在睡梦里含糊地哼了一声，呼吸依旧平稳。",
                 "pb_com_sex_finger_caress_B_Begin_3": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Begin_4": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Begin_5": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Begin_6": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Begin_7": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Begin_8": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Begin_9": "(unimplemented)",
+                "pb_com_sex_finger_caress_B_Begin_4": "昏迷中的$self$浑身软绵绵的，胸前被揉弄也没有半点反应。",
+                "pb_com_sex_finger_caress_B_Begin_5": "“滚开！别拿手碰我胸口！”$self$猛地往后挣，眼眶一下子红了。",
+                "pb_com_sex_finger_caress_B_Begin_6": "手脚都被绑着躲不开，$self$只能挺直背脊咬紧牙关：“……你想干什么？”",
+                "pb_com_sex_finger_caress_B_Begin_7": "$self$闭上眼，呼出一口热气：“……嗯，轻点揉。”",
+                "pb_com_sex_finger_caress_B_Begin_8": "“等、等等，怎么突然摸胸口……”$self$脸一下子红了，嘴上抗议着却没真躲开。",
+                "pb_com_sex_finger_caress_B_Begin_9": "“别绷着了，让我好好揉揉这里。”$self$低声说着，指腹贴着$target$的乳头慢慢打转。",
                 "pb_com_sex_finger_caress_B_Begin_10": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_Begin_11": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_Begin_12": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_Begin_13": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_1": "(unimplemented)",
+                "pb_com_sex_finger_caress_B_1": "时间仍停在原地，$self$的胸口被怎么揉弄都只维持着原本的姿态。",
                 "pb_com_sex_finger_caress_B_2": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_3": "(unimplemented)",
+                "pb_com_sex_finger_caress_B_3": "$self$在睡梦中无意识地挺了挺胸口，呼吸变得比刚才重了一点。",
                 "pb_com_sex_finger_caress_B_4": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_5": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_6": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_7": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_8": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_9": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_10": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_11": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_12": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_13": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_14": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_15": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_16": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_17": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_18": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_19": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_20": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_21": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_22": "(unimplemented)",
+                "pb_com_sex_finger_caress_B_5": "昏迷中的$self$完全没有醒来的迹象，只有乳头在揉搓下慢慢挺立起来。",
+                "pb_com_sex_finger_caress_B_6": "$self$低头喘息着，任由胸口在掌心的揉弄下一点点发热。",
+                "pb_com_sex_finger_caress_B_7": "“唔……怎么越揉越舒服了……”$self$脸颊滚烫，惊讶地捂住嘴，生怕漏出更多声音。",
+                "pb_com_sex_finger_caress_B_8": "绑着的手腕拉扯得生疼，$self$却还是被胸前的揉弄弄得喘出声来：“唔……慢、慢点……”",
+                "pb_com_sex_finger_caress_B_9": "刚醒过来就发现胸口被人按着揉，$self$吓得缩起肩膀，却不敢乱动：“对、对不起……轻点……”",
+                "pb_com_sex_finger_caress_B_10": "刚睡醒的$self$嗓子还有点哑，眯着眼往$target$手心蹭了蹭：“嗯……一大早就揉这儿，你可真精神。”",
+                "pb_com_sex_finger_caress_B_11": "“唔……几点了……”$self$迷迷糊糊地睁开眼，意识到胸口被揉着，脸慢慢红了起来。",
+                "pb_com_sex_finger_caress_B_12": "$self$刚从睡梦里清醒过来，就被乳尖传来的阵阵酥麻弄得哼了一声。",
+                "pb_com_sex_finger_caress_B_13": "“哈啊……胸口好热……”$self$舒服得眯起眼，整个人都放松下来。",
+                "pb_com_sex_finger_caress_B_14": "$self$疼得吸了口凉气，下意识缩紧了肩膀：“……太粗鲁了。”",
+                "pb_com_sex_finger_caress_B_15": "被绑着的$self$疼得倒抽了口气，忍不住往后缩：“嘶……！捏太重了……”",
+                "pb_com_sex_finger_caress_B_16": "“嘶……扯得有点痛了……”$self$皱起眉，看了$target$一眼，“你手劲太大了。”",
+                "pb_com_sex_finger_caress_B_17": "一醒来就感觉到胸口被抓着揉，$self$吓得大气不敢出，只能僵在原地低头忍着。",
+                "pb_com_sex_finger_caress_B_18": "$self$刚睁开眼，懒洋洋地哼了一声：“醒了就让我感觉这个……你还真行。”",
+                "pb_com_sex_finger_caress_B_19": "$self$半睁着眼，感受着胸前的动作，脸蛋发热地抿了抿嘴：“……一大早的，真拿你没办法。”",
+                "pb_com_sex_finger_caress_B_20": "刚睡醒的$self$意识还有点模糊，只觉得胸口被揉得发烫，呼吸渐渐乱了。",
+                "pb_com_sex_finger_caress_B_21": "$self$没停下手上的动作，继续沿着$target$的胸口慢慢揉按。",
+                "pb_com_sex_finger_caress_B_22": "感觉到指尖下的乳头逐渐硬了起来，$self$低笑了一声：“挺有感觉的嘛，这么快就挺起来了。”",
                 "pb_com_sex_finger_caress_B_23": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_24": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_25": "(unimplemented)",
@@ -1074,18 +1162,106 @@
                 "pb_com_sex_finger_caress_B_28": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_29": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_30": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Refuse_1": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Refuse_2": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Refuse_3": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Refuse_4": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Refuse_5": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Refuse_6": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Refuse_7": "(unimplemented)",
+                "pb_com_sex_finger_caress_B_Refuse_1": "$self$皱起眉看向$target$，直接把手背到了身后：“要摸你自己去摸，我可不干这种差事。”",
+                "pb_com_sex_finger_caress_B_Refuse_2": "“别拿手碰我胸口！”$self$冷着脸一巴掌拍开$target$的手。",
+                "pb_com_sex_finger_caress_B_Refuse_3": "刚醒就被人往胸口伸手，$self$瞬间清醒过来，皱起眉推开$target$：“……你干什么？”",
+                "pb_com_sex_finger_caress_B_Refuse_4": "刚睁开眼的$self$迷迷糊糊地按住胸口，苦笑着推开$target$：“……才刚醒，别一上来就揉这儿啊。”",
+                "pb_com_sex_finger_caress_B_Refuse_5": "$self$红着脸按住$target$的手腕，叹了口气：“……今天先别碰胸口了，好不好？”",
+                "pb_com_sex_finger_caress_B_Refuse_6": "“等、等一下，胸口还是算了吧……”$self$脸颊发红，慌忙拉住$target$的手。",
+                "pb_com_sex_finger_caress_B_Refuse_7": "伸出去的手被直接挡回来，$self$啧了一声，顺势把手收了回去：“行吧，你不乐意就算了。”",
                 "pb_com_sex_finger_caress_B_Refuse_8": "(unimplemented)",
                 "pb_com_sex_finger_caress_B_Refuse_9": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_finger_caress_B_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_finger_caress_B_Ongoing_1": "发现$target$正站在旁边看着，$self$咬紧牙关忍住喘息，耳根红透了。",
+                "pb_com_sex_finger_caress_B_Ongoing_2": "$self$余光扫到站在一旁的$target$，脸瞬间烧得通红：“别、别盯着我看啊……”",
+                "pb_com_sex_finger_caress_B_Ongoing_3": "$self$朝旁观的$target$瞥了一眼，手底下没停：“怎么，站在那儿看得很开心？”",
+                "pb_com_sex_finger_caress_B_31": "$self$脸色发白地盯着前面，只敢小声讨饶，任由身前的手指继续动作。",
+                "pb_com_sex_finger_caress_B_32": "睡眼惺忪的$self$喘着气，明明害怕得发抖，还是顺从地把胸口迎了上去。",
+                "pb_com_sex_finger_caress_B_Begin_14": "$self$凑近了些，手掌托住起伏的软肉轻轻发力：“挺软的嘛。”",
+                "pb_com_sex_finger_caress_B_Begin_15": "“放松点……”$self$一边盯着$target$的反应，一边放缓了手上的力道。",
+                "pb_com_sex_finger_caress_B_33": "$self$顺着发热的胸肉加重了几分揉捏的力道，看着$target$微微发颤的肩膀。",
+                "pb_com_sex_finger_caress_B_34": "“别忍着声音啊，这儿明明已经敏感起来了。”$self$用指腹轻轻刮过乳尖。",
+                "pb_com_sex_finger_caress_B_35": "“好痛、停一下……”$self$被束缚得动弹不得，只能偏过头皱紧眉头。",
+                "pb_com_sex_finger_caress_B_36": "指节用力碾过乳头，$self$挣了挣手腕，胸口只觉得一阵火辣辣地痛。",
+                "pb_com_sex_finger_caress_B_37": "胸口只觉得一阵生疼，$self$失望地叹了口气，肩膀垮了下来。",
+                "pb_com_sex_finger_caress_B_38": "“停、停一下，这样捏得我好痛……”$self$苦着脸往后退了半寸。",
+                "pb_com_sex_finger_caress_B_Ongoing_4": "被$target$在旁边看着，$self$羞耻得缩起肩膀，声音都变了调：“……唔！”",
+                "pb_com_sex_finger_caress_B_Ongoing_5": "“不准看……！”$self$一边忍着胸前的揉弄，一边慌张地别过脸去。",
+                "pb_com_sex_finger_caress_B_39": "原本紧绷的胸口渐渐软了下来，$self$又羞又恼地喘着气：“别、别老捏着乳头打转啊……”",
+                "pb_com_sex_finger_caress_B_40": "陌生的酥麻感顺着胸前蔓延开来，$self$红着脸咬住下唇，眼神有点飘。",
+                "pb_com_sex_finger_caress_B_Refuse_10": "“反应这么大干嘛，不碰就是了。”$self$摊了摊手，退开半步。",
+                "pb_com_sex_finger_caress_B_Refuse_11": "$self$被$target$推开后也没再强求，只是有些扫兴地收回手指。",
+                "pb_com_sex_finger_caress_B_41": "笨拙的揉捏让$self$十分难受，忍不住闷哼着往后躲了躲。",
+                "pb_com_sex_finger_caress_B_42": "“唔……这样弄一点也不舒服。”$self$皱着眉抱怨了一句。",
+                "pb_com_sex_finger_caress_B_Begin_16": "$self$试着往后仰了仰身子，被束缚拉住后只好闷声喘了口气。",
+                "pb_com_sex_finger_caress_B_Begin_17": "“别乱碰我胸口……”$self$挣不开身上的束缚，声音有点发紧。",
+                "pb_com_sex_finger_caress_B_Begin_18": "感觉到指腹贴上胸前，$self$耳根发烫，顺从地把肩往后放平。",
+                "pb_com_sex_finger_caress_B_Begin_19": "“那儿挺敏感的……别一下捏太重。”$self$红着脸小声嘀咕了一句。",
+                "pb_com_sex_finger_caress_B_43": "“唔……”$self$偏开脸，指尖紧紧攥住了自己的掌心。",
+                "pb_com_sex_finger_caress_B_44": "乳头传来的触感又细又密，$self$闷哼一声，努力稳住自己的呼吸。",
+                "pb_com_sex_finger_caress_B_45": "刚睡醒的脑子转得慢，$self$红着脸靠在原地，没好意思真的拒绝。",
+                "pb_com_sex_finger_caress_B_46": "“唔……别闹了……”$self$声音软绵绵的，嘴角却带了点笑意。",
+                "pb_com_sex_finger_caress_B_Ongoing_6": "“哈啊……别看这边……”$self$在被揉弄的间隙偏过头，狼狈地避开$target$的视线。",
+                "pb_com_sex_finger_caress_B_Ongoing_7": "$self$攥紧了自己的手腕，当着$target$的面被这样对待让他浑身不自在。",
+                "pb_com_sex_finger_caress_B_Climax_11": "炽热的快感从胸前炸开，$self$仰起头短促地叫了一声，好半天才缓过气来。",
+                "pb_com_sex_finger_caress_B_Climax_12": "“嗯啊……！光是揉胸怎么就能……”$self$大口喘着气，眼角泛起一层水光。",
+                "pb_com_sex_finger_caress_B_47": "$self$迷糊地动了动肩膀，声音带着浓重的鼻音：“嗯……怎么在碰这儿……”",
+                "pb_com_sex_finger_caress_B_48": "睡意刚退，$self$对胸前的触碰还有点迟钝，只是本能地喘了口气。",
+                "pb_com_sex_finger_caress_B_Begin_20": "$self$闭着眼一动不动，呼吸又浅又慢。",
+                "pb_com_sex_finger_caress_B_Begin_21": "失去意识的$self$任由$target$摆布，连肩膀都没绷紧半分。",
+                "pb_com_sex_finger_caress_B_Begin_22": "$self$吸了口气，肩膀微微往后缩，又有点拿不准该不该推开$target$。",
+                "pb_com_sex_finger_caress_B_Begin_23": "“别这样乱揉啊……”$self$声音越说越低，耳尖红得厉害。",
+                "pb_com_sex_finger_caress_B_Refuse_12": "“别拿这种事使唤我。”$self$冷着脸站着没动，一口回绝了$target$的命令。",
+                "pb_com_sex_finger_caress_B_Refuse_13": "$self$摇了摇头：“这命令我没法接，你找别人吧。”",
+                "pb_com_sex_finger_caress_B_Refuse_14": "“唔，现在不太想被揉那里……”$self$有些不好意思地移开视线，小声拒绝道。",
+                "pb_com_sex_finger_caress_B_Refuse_15": "$self$疲惫地摇了摇头，勉强笑了笑：“换别的时候行吗？现在有点累。”",
+                "pb_com_sex_finger_caress_B_Climax_13": "胸前一阵阵失控地发麻，$self$狼狈地把脸埋进臂弯，喘息乱成一团。",
+                "pb_com_sex_finger_caress_B_Climax_14": "“混蛋……快松手……哈啊……！”$self$又气又急，声音却在高潮里彻底碎掉。",
+                "pb_com_sex_finger_caress_B_49": "$self$的脑袋歪在一边，对胸前的揉弄毫无知觉。",
+                "pb_com_sex_finger_caress_B_50": "除了胸口微弱的起伏，失去意识的$self$没有任何多余的动静。",
+                "pb_com_sex_finger_caress_B_Refuse_16": "$self$往后退开几步，厌恶地瞪着$target$：“少在这儿动手动脚的。”",
+                "pb_com_sex_finger_caress_B_Refuse_17": "“滚远点，谁准你摸这儿的？”$self$沉下脸，毫不客气地挡开了动作。",
+                "pb_com_sex_finger_caress_B_Begin_24": "时间停在原地，$self$的视线定在半空，对胸前的碰触毫无知觉。",
+                "pb_com_sex_finger_caress_B_Begin_25": "$self$像尊静止的木偶般站在原处，连睫毛都没颤一下。",
+                "pb_com_sex_finger_caress_B_Climax_15": "$self$的脚趾骤然蜷缩起来，随即又随着脱力软绵绵地垂了下去。",
+                "pb_com_sex_finger_caress_B_Climax_16": "失去意识的$self$无法回应，只有紧绷的胸口在高潮过后慢慢松懈下来。",
+                "pb_com_sex_finger_caress_B_51": "困意还挂在眼角，$self$脸红着笑了笑，胸口微不可察地往前迎了迎。",
+                "pb_com_sex_finger_caress_B_52": "“嗯……再轻点揉嘛，刚睡醒浑身还软着呢。”$self$打了个哈欠含糊道。",
+                "pb_com_sex_finger_caress_B_Begin_26": "乳头被捏住的痛感让$self$浑身发抖，声音都带着颤：“住手……！”",
+                "pb_com_sex_finger_caress_B_Begin_27": "$self$疼得抽了口气，慌乱地想把$target$的手推开，背脊紧得发酸。",
+                "pb_com_sex_finger_caress_B_53": "乳头被揉得又麻又涨，$self$忍不住笑了一声，主动往前贴近了些。",
+                "pb_com_sex_finger_caress_B_54": "$self$舒坦地呼出一口气，喉咙里溢出几声带着满足感的低哼。",
+                "pb_com_sex_finger_caress_B_55": "$self$想护住胸口却被束缚卡住，只能仰起脖子低喘，乳头渐渐硬了起来。",
+                "pb_com_sex_finger_caress_B_56": "“哈啊……别一直捏那里……”$self$被绑着无处可躲，声音软得不像话。",
+                "pb_com_sex_finger_caress_B_57": "刚醒来的$self$还有点发懵，嘴角却忍不住弯了一下：“你倒是会挑时候……”",
+                "pb_com_sex_finger_caress_B_58": "$self$懒散地呼出一口气，被揉得有点发软，也没力气推开$target$。",
+                "pb_com_sex_finger_caress_B_59": "“唔……”睡着的$self$嘴唇微张，似乎只当是在做什么模糊的梦。",
+                "pb_com_sex_finger_caress_B_60": "熟睡中的$self$发出细碎的鼻音，整个人依旧软软地靠在那里。",
+                "pb_com_sex_finger_caress_B_Refuse_18": "$self$叹了口气，语气软下来：“我知道你不是坏心，但现在真不想被碰。”",
+                "pb_com_sex_finger_caress_B_Refuse_19": "“别开玩笑了……”$self$有些窘迫地往后退了半步，摆手拒绝。",
+                "pb_com_sex_finger_caress_B_61": "$self$慌张地眨了眨眼，小声说：“我、我不会乱动的……别捏那么重……”",
+                "pb_com_sex_finger_caress_B_62": "刚醒的$self$声音发颤，顺从地挺起胸口，生怕惹恼眼前的人。",
+                "pb_com_sex_finger_caress_B_Climax_17": "$self$的目光直直停在前方，唯有胸口本能地随着余波微微颤动。",
+                "pb_com_sex_finger_caress_B_Climax_18": "静止的空间里听不见任何喘息，$self$像人偶般僵立在原地。",
+                "pb_com_sex_finger_caress_B_63": "脑子还有点混沌，$self$下意识挺了挺胸口，喘着气适应那股热意。",
+                "pb_com_sex_finger_caress_B_64": "“唔……刚醒就这么敏感……”$self$低声含糊地念了一句。",
+                "pb_com_sex_finger_caress_B_Climax_19": "看着$target$在手底下的模样，$self$低吼一声，整个人猛地泄了力。",
+                "pb_com_sex_finger_caress_B_Climax_20": "“哈啊……受不了了……”$self$呼吸急促地撑住身体，在激颤中停顿了好几秒。",
+                "pb_com_sex_finger_caress_B_65": "“嗯……手感不错，再多揉一会儿吧。”$self$调整了下手掌的角度。",
+                "pb_com_sex_finger_caress_B_66": "$self$安静地呼吸着，用指腹耐心地在$target$乳头周围磨蹭。",
+                "pb_com_sex_finger_caress_B_Ongoing_8": "“别光看着啊，过来搭把手也行。”$self$一边揉着身前人的胸口，一边冲$target$扬了扬下巴。",
+                "pb_com_sex_finger_caress_B_Ongoing_9": "$self$像是习惯了被人围观，当着$target$的面照常摆弄着对方的乳头。",
+                "pb_com_sex_finger_caress_B_Climax_21": "$self$的眉头紧了又松，在熟睡中无意识地迎着高潮剧烈喘息了几口。",
+                "pb_com_sex_finger_caress_B_Climax_22": "就算到达了顶点，$self$也只是偏了偏脸，很快又陷入沉睡般的平缓呼吸。",
+                "pb_com_sex_finger_caress_B_67": "$self$懒洋洋地靠在原地，脸颊泛红地笑了一声：“……好舒服，再多揉会儿。”",
+                "pb_com_sex_finger_caress_B_68": "睡意还没散干净，$self$就被胸前的热意弄得哼出了声，整个人软绵绵的。",
+                "pb_com_sex_finger_caress_B_Refuse_20": "$self$揉了揉眼睛，带着几分无奈摇头：“现在实在没力气陪你折腾，换个时候吧。”",
+                "pb_com_sex_finger_caress_B_Refuse_21": "“唔……别闹，我还没完全睡醒呢。”$self$打了个哈欠，缩回肩膀。",
+                "pb_com_sex_finger_caress_B_Refuse_22": "“别趁我刚醒就乱碰！”$self$护住胸前退开半步，脸色很不好看。",
+                "pb_com_sex_finger_caress_B_Refuse_23": "$self$睡意全无，警惕地盯着$target$：“我不喜欢这样，把手拿开。”",
+                "pb_com_sex_finger_caress_B_Begin_28": "熟睡中的$self$偏了偏头，胸口随着均匀的呼吸轻轻起伏。",
+                "pb_com_sex_finger_caress_B_Begin_29": "$self$的眉头在梦里动了一下，嘴里漏出几声听不清的呓语。",
+                "pb_com_sex_finger_caress_B_69": "$self$的目光没有焦距地落在前方，脸上没有任何表情变化。",
+                "pb_com_sex_finger_caress_B_70": "周围安静得连呼吸声都听不见，$self$像尊人偶一样任由动作继续。"
             },
             "en-us": {}
         }

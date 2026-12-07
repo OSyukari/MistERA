@@ -215,6 +215,7 @@ public class PortraitManager
             Character_SerializableBase template = null;
             if (!string.IsNullOrEmpty(portraitBaseIDOverride)) template = bases.GetByID(portraitBaseIDOverride);
             if (template == null && Owner != null) template = bases.GetByID(Owner.BaseID);
+            if (template == null && Owner != null && !string.IsNullOrEmpty(Owner.baseTemplateID)) template = bases.GetByID(Owner.baseTemplateID);
             if (template == null || template.Portrait == null || template.Portrait.useGlobalHandler == null) return _noGlobalHandler;
             return template.Portrait.useGlobalHandler;
         }
@@ -232,7 +233,18 @@ public class PortraitManager
         }
     }
 
-    [JsonIgnore] public string PortraitTemplateID => string.IsNullOrEmpty(portraitBaseIDOverride) ? Owner?.BaseID : portraitBaseIDOverride;
+    [JsonIgnore] public string PortraitTemplateID
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(portraitBaseIDOverride)) return portraitBaseIDOverride;
+            if (Owner == null) return "";
+            var bases = scr_System_Serializer.current?.MasterList?.Character_Bases;
+            if (bases != null && !string.IsNullOrEmpty(Owner.BaseID) && bases.GetByID(Owner.BaseID) != null) return Owner.BaseID;
+            if (!string.IsNullOrEmpty(Owner.baseTemplateID)) return Owner.baseTemplateID;
+            return Owner.BaseID;
+        }
+    }
 
     /// <summary>Shared generated assets for this portrait template, independent of useGlobalHandler.</summary>
     [JsonIgnore] public List<CharaPortrait> GeneratedAssetHandlers
@@ -418,6 +430,10 @@ public class PortraitManager
     public bool CanResetPortrait(out string tooltip)
     {
         var baseTemplate = scr_System_Serializer.current.MasterList.Character_Bases.GetByID(this.Owner.BaseID);
+        if (baseTemplate == null && !string.IsNullOrEmpty(this.Owner.baseTemplateID))
+        {
+            baseTemplate = scr_System_Serializer.current.MasterList.Character_Bases.GetByID(this.Owner.baseTemplateID);
+        }
         if (baseTemplate == null)
         {
             tooltip = $"cannot find Base Character with baseID {Owner.BaseID}";
@@ -458,6 +474,10 @@ public class PortraitManager
                 if (returnvalue != null) return returnvalue;
             }
             returnvalue = scr_System_Serializer.current.MasterList.Character_Bases.GetByID(this.Owner.BaseID);
+            if (returnvalue == null && !string.IsNullOrEmpty(this.Owner.baseTemplateID))
+            {
+                returnvalue = scr_System_Serializer.current.MasterList.Character_Bases.GetByID(this.Owner.baseTemplateID);
+            }
             return returnvalue;
         }
     }
@@ -667,18 +687,30 @@ public class PortraitManager
         CharaPortrait handler;
         string path;
 
-        if (_cache_ActivityPortrait != null)
+        if (_cache_ActivityPortrait != null && _cache_ActivityPortrait.isValidForBox(box))
         {
             handler = _cache_ActivityPortrait;
             path = _cache_ActivityPortrait_path;
         }
+        else if (!box.isCurrentTargetBox && !box.isCurrentTargetEXBox)
+        {
+            // Standalone preview box (e.g. CharacterEditor): resolve for this box without mutating shared template caches
+            var previewTags = GetOwnerActionTagsByPriority();
+            var previewTargetTags = GetOwnerActionTargetTagsByPriority();
+            GetValidPortrait(previewTags, previewTargetTags, out handler, out path, out _, box);
+            if (Owner == null && path == "" && TryPickTemplateRandomPortrait(out var randHandler, out var randPath, out _))
+            {
+                handler = randHandler;
+                path = randPath;
+            }
+        }
         else
         {
-            if (_cache_NeutralPortrait == null)
+            if (_cache_NeutralPortrait == null || !_cache_NeutralPortrait.isValidForBox(box))
             {
                 tags_neutral = GetOwnerActionTagsByPriority();
                 tags_neutral_target = GetOwnerActionTargetTagsByPriority();
-                GetValidPortrait(tags_neutral, tags_neutral_target, out _cache_NeutralPortrait, out _cache_NeutralPortrait_path, out _cache_NeutralPortrait_icon);
+                GetValidPortrait(tags_neutral, tags_neutral_target, out _cache_NeutralPortrait, out _cache_NeutralPortrait_path, out _cache_NeutralPortrait_icon, box);
                 if (Owner == null && _cache_NeutralPortrait_path == "") PickTemplateRandomPortrait();
 
             }
@@ -710,15 +742,29 @@ public class PortraitManager
     /// </summary>
     void PickTemplateRandomPortrait()
     {
+        if (TryPickTemplateRandomPortrait(out var handler, out var path, out var icon))
+        {
+            _cache_NeutralPortrait = handler;
+            _cache_NeutralPortrait_path = path;
+            _cache_NeutralPortrait_icon = icon;
+        }
+    }
+
+    bool TryPickTemplateRandomPortrait(out CharaPortrait handler, out string path, out string icon)
+    {
+        handler = null;
+        path = "";
+        icon = "";
         var list = portraitPriorityList;
-        if (list.Count < 1) return;
+        if (list.Count < 1) return false;
         var image = list[list.Count - 1] as CharaPortrait_Image;
-        if (image == null || !image.isValid() || image.random_portrait_folder == "") return;
+        if (image == null || !image.isValid() || image.random_portrait_folder == "") return false;
         var paths = scr_System_Serializer.current.GetAllImageFilesInFolder(image.random_portrait_folder);
-        if (paths.Count < 1) return;
-        _cache_NeutralPortrait = image;
-        _cache_NeutralPortrait_path = Utility.GetRandomElement(paths);
-        _cache_NeutralPortrait_icon = image.icon_path != "" ? image.icon_path : _cache_NeutralPortrait_path;
+        if (paths.Count < 1) return false;
+        handler = image;
+        path = Utility.GetRandomElement(paths);
+        icon = image.icon_path != "" ? image.icon_path : path;
+        return true;
     }
 
     public void CollectAllTags(List<string> s, List<string> s2)
@@ -908,8 +954,9 @@ public class PortraitManager
         if (Owner == null) return result;
 
         UtilityEX.GetActorTag(ref result, Owner);
-        // portrait-only bare part keys (naked_torso, naked_lower)
-        if (Owner.Body != null) result.AddRange(Owner.Body.ExposedPortraitKeys);
+        // portrait-only bare part keys (naked_torso, naked_lower) - skip when assuming neutral clothing (e.g. CharacterEditor)
+        if (Owner.Body != null && !ImageSpriteEquipSelector.AssumeNeutralClothing(Owner))
+            result.AddRange(Owner.Body.ExposedPortraitKeys);
         var packages = new List<ActionPackage>();
         if (Owner.InteractionJob != null && Owner.InteractionJob.isActive)
         {
@@ -1733,6 +1780,19 @@ public class PortraitManager
 
         public override bool isValid() { return !Disable && AssetsAvailable; }
 
+        /// <summary>
+        /// Spine uses a 3D SkeletonAnimation MeshRenderer which requires a spineLoader and cannot render inside a
+        /// ScreenSpaceOverlay canvas. Return false so selection automatically falls back to the next handler (e.g. fallback image).
+        /// </summary>
+        public override bool isValidForBox(scr_CharPortraitBox box)
+        {
+            if (box == null) return true;
+            if (box.spineLoader == null) return false;
+            var canvas = box.GetComponentInParent<Canvas>();
+            if (canvas != null && canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay) return false;
+            return true;
+        }
+
         bool _assetsChecked = false;
         bool _assetsAvailable = false;
         /// <summary>
@@ -2508,6 +2568,14 @@ public class PortraitManager
         /// </summary>
         static void AppendClothingSummaryTags(Character_Trainable c, List<string> tags)
         {
+            if (ImageSpriteEquipSelector.AssumeNeutralClothing(c))
+            {
+                tags.Add("sprite_has_inner_torso_or_lower");
+                tags.Add("portrait_clothes_intact");
+                tags.Add("inner_casual");
+                tags.Add("sprite_clothed");
+                return;
+            }
             if (c == null) return;
 
             var body = c.Body;
@@ -2796,8 +2864,8 @@ public class PortraitManager
             }
 
             // Status-driven emotion / arousal / alcohol / climax / pain
-            var stats = c.Stats;
-            if (stats != null)
+            var stats = c.Debug_StoredStats;
+            if (stats != null && stats.Owner != null)
             {
                 var mood = stats.Mood;
                 if (mood != null)
@@ -2955,6 +3023,10 @@ public class PortraitManager
                 if (useTree) AppendBodyStateTags(character, evalTags);
                 else AppendSpriteStateTags(character, evalTags);
                 Utility.DistinctInPlace(evalTags);
+            }
+            else if (!useTree)
+            {
+                AppendClothingSummaryTags(null, evalTags);
             }
             var resolved = new List<ResolvedPiece>(layers != null ? layers.Count : 16);
             List<ResolvedOverlay> overlays = null;

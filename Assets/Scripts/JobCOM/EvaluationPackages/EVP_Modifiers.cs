@@ -383,11 +383,6 @@ public partial class EvaluationPackage
                 bonus += 2;
             }
 
-            if (self.isAnimal)
-            {
-                AddModifier(self.RefID, "is Animal", 10);
-                bonus += 10;
-            }
             if (self.isMale && target != null && target.isFemale)
             {
                 AddModifier(self.RefID, "horny", 2);

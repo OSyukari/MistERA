@@ -45,6 +45,7 @@
                                         "treatDoerAsReceiver": true
                                     }
                                 },
+                                "kojoID": "com_furniture_ingestAnus_self",
                                 "displayName": "com_furniture_ingestAnus_self",
                                 "useBaseDescription": false,
                                 "description_begin": {
@@ -117,6 +118,7 @@
                                         "receiverCount": 1
                                     }
                                 },
+                                "kojoID": "com_furniture_ingestAnus_onTarget",
                                 "displayName": "com_furniture_ingestAnus_onTarget"
                             }
                         ],
@@ -300,6 +302,7 @@
                                         "treatDoerAsReceiver": true
                                     }
                                 },
+                                "kojoID": "com_furniture_ingestVagina_self",
                                 "displayName": "com_furniture_ingestVagina_self",
                                 "useBaseDescription": false,
                                 "description_begin": {
@@ -372,6 +375,7 @@
                                         "receiverCount": 1
                                     }
                                 },
+                                "kojoID": "com_furniture_ingestVagina_onTarget",
                                 "displayName": "com_furniture_ingestVagina_onTarget"
                             }
                         ],

@@ -494,16 +494,20 @@ public class TA_KojoIndex : TA_DocBuilderBase
             if (com == null) continue;
             keys.Clear();
             com.GetKojoKeys(keys);
-            if (com.variants != null)
-                for (int vi = 0; vi < com.variants.Count; vi++)
-                    if (!string.IsNullOrEmpty(com.variants[vi]?.kojoID) && !keys.Contains(com.variants[vi].kojoID))
-                        keys.Add(com.variants[vi].kojoID);
             for (int k = 0; k < keys.Count; k++)
             {
                 if (string.IsNullOrEmpty(keys[k])) continue;
                 if (!map.TryGetValue(keys[k], out var ck)) { ck = new TA_KojoTemplate.CommandKey { baseKey = keys[k] }; map[keys[k]] = ck; }
                 AddFacts(ck, com);
             }
+            if (com.variants != null)
+                for (int vi = 0; vi < com.variants.Count; vi++)
+                {
+                    var vKey = com.variants[vi]?.kojoID;
+                    if (string.IsNullOrEmpty(vKey) || keys.Contains(vKey)) continue;
+                    if (!map.TryGetValue(vKey, out var ck)) { ck = new TA_KojoTemplate.CommandKey { baseKey = vKey }; map[vKey] = ck; }
+                    AddFacts(ck, com, com.variants[vi]);
+                }
         }
         Overrides(map);
         return map;
@@ -586,16 +590,18 @@ public class TA_KojoIndex : TA_DocBuilderBase
     /// (a cases.json state with canAct false reachable by that side's requirements, as TA_CommandCases.SideStates; solo:
     /// the self side is the doer side).
     /// </summary>
-    static void AddFacts(TA_KojoTemplate.CommandKey ck, COM com)
+    static void AddFacts(TA_KojoTemplate.CommandKey ck, COM com, COM.COM_Variant variant = null)
     {
         // who takes part (COM.kojoParticipants, Auto = from the requirements; Plan_KojoTemplates.md §7.12):
         // pair = distinct doer / receiver roles, solo = the doer can be alone (listener itself), mutual = equivalent
-        var k = TA_KojoParticipants.Resolve(com);
+        var k = variant != null ? TA_KojoParticipants.ResolveVariant(com, variant) : TA_KojoParticipants.Resolve(com);
         if (TA_KojoParticipants.Distinct(k)) ck.pair = true;
         if (TA_KojoParticipants.Solo(k)) ck.solo = true;
         if (TA_KojoParticipants.Mutual(k)) ck.mutual = true;
         var req = com.requirements?.requirement;
-        if (req != null && (req.TreatReceiverAsDoer || req.TreatDoerAsReceiver)) ck.allDoers = true;
+        var vReq = variant?.requirements?.requirement;
+        if ((req != null && (req.TreatReceiverAsDoer || req.TreatDoerAsReceiver))
+            || (vReq != null && (vReq.TreatReceiverAsDoer || vReq.TreatDoerAsReceiver))) ck.allDoers = true;
         var label = k.ToString();
         if (ck.participants == null) ck.participants = label;
         else if (!(", " + ck.participants + ",").Contains(", " + label + ",")) ck.participants += ", " + label;

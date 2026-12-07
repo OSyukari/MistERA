@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Climax_1"
+                                "pb_com_sex_P_cowgirl_A_Climax_1",
+                                "pb_com_sex_P_cowgirl_A_Climax_15",
+                                "pb_com_sex_P_cowgirl_A_Climax_16"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Climax_2"
+                                "pb_com_sex_P_cowgirl_A_Climax_2",
+                                "pb_com_sex_P_cowgirl_A_Climax_7",
+                                "pb_com_sex_P_cowgirl_A_Climax_8"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Climax_3"
+                                "pb_com_sex_P_cowgirl_A_Climax_3",
+                                "pb_com_sex_P_cowgirl_A_Climax_9",
+                                "pb_com_sex_P_cowgirl_A_Climax_10"
                             ]
                         },
                         {
                             "requireSelfReceiver": true,
                             "_comment": "受方 被骑乘位A 高潮",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Climax_4"
+                                "pb_com_sex_P_cowgirl_A_Climax_4",
+                                "pb_com_sex_P_cowgirl_A_Climax_11",
+                                "pb_com_sex_P_cowgirl_A_Climax_12"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -87,7 +95,9 @@
                                     ],
                                     "_comment": "2.4.1 攻方 骑乘位A 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Climax_6"
+                                        "pb_com_sex_P_cowgirl_A_Climax_6",
+                                        "pb_com_sex_P_cowgirl_A_Climax_17",
+                                        "pb_com_sex_P_cowgirl_A_Climax_18"
                                     ]
                                 }
                             ],
@@ -100,7 +110,9 @@
                             ],
                             "_comment": "2.4.2 攻方 骑乘位A 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Climax_5"
+                                "pb_com_sex_P_cowgirl_A_Climax_5",
+                                "pb_com_sex_P_cowgirl_A_Climax_13",
+                                "pb_com_sex_P_cowgirl_A_Climax_14"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -175,7 +187,9 @@
                                     },
                                     "_comment": "开始 受方 时停中",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Begin_3"
+                                        "pb_com_sex_P_cowgirl_A_Begin_3",
+                                        "pb_com_sex_P_cowgirl_A_Begin_21",
+                                        "pb_com_sex_P_cowgirl_A_Begin_22"
                                     ]
                                 }
                             ]
@@ -235,7 +249,9 @@
                                     },
                                     "_comment": "开始 受方 睡眠中",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Begin_6"
+                                        "pb_com_sex_P_cowgirl_A_Begin_6",
+                                        "pb_com_sex_P_cowgirl_A_Begin_45",
+                                        "pb_com_sex_P_cowgirl_A_Begin_46"
                                     ]
                                 }
                             ]
@@ -258,7 +274,9 @@
                                     },
                                     "_comment": "开始 昏迷（非睡眠）",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Begin_7"
+                                        "pb_com_sex_P_cowgirl_A_Begin_7",
+                                        "pb_com_sex_P_cowgirl_A_Begin_35",
+                                        "pb_com_sex_P_cowgirl_A_Begin_36"
                                     ]
                                 }
                             ]
@@ -279,7 +297,9 @@
                                     },
                                     "_comment": "开始 被束缚",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Begin_9"
+                                        "pb_com_sex_P_cowgirl_A_Begin_9",
+                                        "pb_com_sex_P_cowgirl_A_Begin_25",
+                                        "pb_com_sex_P_cowgirl_A_Begin_26"
                                     ]
                                 },
                                 {
@@ -297,12 +317,53 @@
                                     ],
                                     "_comment": "对方初体验 开始骑乘位A（被骑的一方）",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Begin_10"
+                                        "pb_com_sex_P_cowgirl_A_Begin_10",
+                                        "pb_com_sex_P_cowgirl_A_Begin_23",
+                                        "pb_com_sex_P_cowgirl_A_Begin_24"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requirePermission": true
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "cowgirl",
+                                        "anal",
+                                        "blush",
+                                        "affectionate"
+                                    ],
+                                    "_comment": "受方 开始骑乘位A 有允许 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_19",
+                                        "pb_com_sex_P_cowgirl_A_Begin_51",
+                                        "pb_com_sex_P_cowgirl_A_Begin_52"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireSelfAttitudeGTE": "Like"
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "sex",
+                                        "receiver",
+                                        "cowgirl",
+                                        "anal",
+                                        "blush"
+                                    ],
+                                    "_comment": "受方 开始骑乘位A 未允许 好意 口上文",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Begin_20",
+                                        "pb_com_sex_P_cowgirl_A_Begin_49",
+                                        "pb_com_sex_P_cowgirl_A_Begin_50"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Begin_8"
+                                "pb_com_sex_P_cowgirl_A_Begin_8",
+                                "pb_com_sex_P_cowgirl_A_Begin_43",
+                                "pb_com_sex_P_cowgirl_A_Begin_44"
                             ]
                         },
                         {
@@ -342,12 +403,16 @@
                                                     ],
                                                     "_comment": "初体验 玩家专用 开始骑乘位A 有允许",
                                                     "responses": [
-                                                        "pb_com_sex_P_cowgirl_A_Begin_14"
+                                                        "pb_com_sex_P_cowgirl_A_Begin_14",
+                                                        "pb_com_sex_P_cowgirl_A_Begin_27",
+                                                        "pb_com_sex_P_cowgirl_A_Begin_28"
                                                     ]
                                                 }
                                             ],
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_Begin_13"
+                                                "pb_com_sex_P_cowgirl_A_Begin_13",
+                                                "pb_com_sex_P_cowgirl_A_Begin_31",
+                                                "pb_com_sex_P_cowgirl_A_Begin_32"
                                             ]
                                         },
                                         {
@@ -365,7 +430,9 @@
                                             ],
                                             "_comment": "初体验 开始骑乘位A 有允许",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_Begin_15"
+                                                "pb_com_sex_P_cowgirl_A_Begin_15",
+                                                "pb_com_sex_P_cowgirl_A_Begin_47",
+                                                "pb_com_sex_P_cowgirl_A_Begin_48"
                                             ]
                                         },
                                         {
@@ -384,7 +451,9 @@
                                             ],
                                             "_comment": "初体验 开始骑乘位A 未允许 好意",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_Begin_16"
+                                                "pb_com_sex_P_cowgirl_A_Begin_16",
+                                                "pb_com_sex_P_cowgirl_A_Begin_41",
+                                                "pb_com_sex_P_cowgirl_A_Begin_42"
                                             ]
                                         }
                                     ],
@@ -400,7 +469,9 @@
                                     ],
                                     "_comment": "初体验 开始骑乘位A 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Begin_12"
+                                        "pb_com_sex_P_cowgirl_A_Begin_12",
+                                        "pb_com_sex_P_cowgirl_A_Begin_29",
+                                        "pb_com_sex_P_cowgirl_A_Begin_30"
                                     ]
                                 },
                                 {
@@ -418,7 +489,9 @@
                                     ],
                                     "_comment": "2.1.1 开始骑乘位A 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Begin_17"
+                                        "pb_com_sex_P_cowgirl_A_Begin_17",
+                                        "pb_com_sex_P_cowgirl_A_Begin_37",
+                                        "pb_com_sex_P_cowgirl_A_Begin_38"
                                     ]
                                 },
                                 {
@@ -434,7 +507,9 @@
                                     ],
                                     "_comment": "2.2.1 开始骑乘位A 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Begin_18"
+                                        "pb_com_sex_P_cowgirl_A_Begin_18",
+                                        "pb_com_sex_P_cowgirl_A_Begin_33",
+                                        "pb_com_sex_P_cowgirl_A_Begin_34"
                                     ]
                                 }
                             ],
@@ -450,7 +525,9 @@
                             ],
                             "_comment": "2.2.2 开始骑乘位A 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Begin_11"
+                                "pb_com_sex_P_cowgirl_A_Begin_11",
+                                "pb_com_sex_P_cowgirl_A_Begin_39",
+                                "pb_com_sex_P_cowgirl_A_Begin_40"
                             ]
                         }
                     ],
@@ -525,7 +602,9 @@
                                     },
                                     "_comment": "受方 时停中",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_3"
+                                        "pb_com_sex_P_cowgirl_A_3",
+                                        "pb_com_sex_P_cowgirl_A_68",
+                                        "pb_com_sex_P_cowgirl_A_69"
                                     ]
                                 }
                             ]
@@ -604,7 +683,9 @@
                                     },
                                     "_comment": "受方 睡眠中",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_7"
+                                        "pb_com_sex_P_cowgirl_A_7",
+                                        "pb_com_sex_P_cowgirl_A_46",
+                                        "pb_com_sex_P_cowgirl_A_47"
                                     ]
                                 }
                             ]
@@ -627,7 +708,9 @@
                                     },
                                     "_comment": "受方 昏迷（非睡眠）",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_8"
+                                        "pb_com_sex_P_cowgirl_A_8",
+                                        "pb_com_sex_P_cowgirl_A_52",
+                                        "pb_com_sex_P_cowgirl_A_53"
                                     ]
                                 }
                             ]
@@ -646,7 +729,9 @@
                                     },
                                     "_comment": "受方 判定成功",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_10"
+                                        "pb_com_sex_P_cowgirl_A_10",
+                                        "pb_com_sex_P_cowgirl_A_100",
+                                        "pb_com_sex_P_cowgirl_A_101"
                                     ],
                                     "variants": [
                                         {
@@ -657,7 +742,9 @@
                                             },
                                             "_comment": "受方（被束缚） 判定成功",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_11"
+                                                "pb_com_sex_P_cowgirl_A_11",
+                                                "pb_com_sex_P_cowgirl_A_42",
+                                                "pb_com_sex_P_cowgirl_A_43"
                                             ]
                                         }
                                     ]
@@ -681,18 +768,24 @@
                                                     },
                                                     "_comment": "受方（被束缚） 判定失败",
                                                     "responses": [
-                                                        "pb_com_sex_P_cowgirl_A_14"
+                                                        "pb_com_sex_P_cowgirl_A_14",
+                                                        "pb_com_sex_P_cowgirl_A_76",
+                                                        "pb_com_sex_P_cowgirl_A_77"
                                                     ]
                                                 }
                                             ],
                                             "_comment": "受方（被束缚）",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_13"
+                                                "pb_com_sex_P_cowgirl_A_13",
+                                                "pb_com_sex_P_cowgirl_A_84",
+                                                "pb_com_sex_P_cowgirl_A_85"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_12"
+                                        "pb_com_sex_P_cowgirl_A_12",
+                                        "pb_com_sex_P_cowgirl_A_92",
+                                        "pb_com_sex_P_cowgirl_A_93"
                                     ]
                                 },
                                 {
@@ -703,12 +796,16 @@
                                     },
                                     "_comment": "受方 刚睡醒",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_15"
+                                        "pb_com_sex_P_cowgirl_A_15",
+                                        "pb_com_sex_P_cowgirl_A_50",
+                                        "pb_com_sex_P_cowgirl_A_51"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_9"
+                                "pb_com_sex_P_cowgirl_A_9",
+                                "pb_com_sex_P_cowgirl_A_54",
+                                "pb_com_sex_P_cowgirl_A_55"
                             ]
                         },
                         {
@@ -748,7 +845,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 骑乘位A 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_P_cowgirl_A_19"
+                                                        "pb_com_sex_P_cowgirl_A_19",
+                                                        "pb_com_sex_P_cowgirl_A_104",
+                                                        "pb_com_sex_P_cowgirl_A_105"
                                                     ]
                                                 },
                                                 {
@@ -767,7 +866,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 骑乘位A 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_P_cowgirl_A_20"
+                                                        "pb_com_sex_P_cowgirl_A_20",
+                                                        "pb_com_sex_P_cowgirl_A_60",
+                                                        "pb_com_sex_P_cowgirl_A_61"
                                                     ]
                                                 }
                                             ],
@@ -781,12 +882,16 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_18"
+                                                "pb_com_sex_P_cowgirl_A_18",
+                                                "pb_com_sex_P_cowgirl_A_98",
+                                                "pb_com_sex_P_cowgirl_A_99"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_17"
+                                        "pb_com_sex_P_cowgirl_A_17",
+                                        "pb_com_sex_P_cowgirl_A_58",
+                                        "pb_com_sex_P_cowgirl_A_59"
                                     ]
                                 },
                                 {
@@ -829,13 +934,17 @@
                                                             ],
                                                             "_comment": "初体验 玩家专用 骑乘位A 有允许",
                                                             "responses": [
-                                                                "pb_com_sex_P_cowgirl_A_24"
+                                                                "pb_com_sex_P_cowgirl_A_24",
+                                                                "pb_com_sex_P_cowgirl_A_94",
+                                                                "pb_com_sex_P_cowgirl_A_95"
                                                             ]
                                                         }
                                                     ],
                                                     "_comment": "玩家专用（无允许兜底）",
                                                     "responses": [
-                                                        "pb_com_sex_P_cowgirl_A_23"
+                                                        "pb_com_sex_P_cowgirl_A_23",
+                                                        "pb_com_sex_P_cowgirl_A_96",
+                                                        "pb_com_sex_P_cowgirl_A_97"
                                                     ]
                                                 },
                                                 {
@@ -852,7 +961,9 @@
                                                     ],
                                                     "_comment": "初体验 骑乘位A 有允许（还在适应）",
                                                     "responses": [
-                                                        "pb_com_sex_P_cowgirl_A_25"
+                                                        "pb_com_sex_P_cowgirl_A_25",
+                                                        "pb_com_sex_P_cowgirl_A_82",
+                                                        "pb_com_sex_P_cowgirl_A_83"
                                                     ]
                                                 },
                                                 {
@@ -870,7 +981,9 @@
                                                     ],
                                                     "_comment": "初体验 骑乘位A 未允许 好意（还在适应）",
                                                     "responses": [
-                                                        "pb_com_sex_P_cowgirl_A_26"
+                                                        "pb_com_sex_P_cowgirl_A_26",
+                                                        "pb_com_sex_P_cowgirl_A_40",
+                                                        "pb_com_sex_P_cowgirl_A_41"
                                                     ]
                                                 }
                                             ],
@@ -885,7 +998,9 @@
                                             ],
                                             "_comment": "初体验 骑乘位A 未允许 敌意",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_22"
+                                                "pb_com_sex_P_cowgirl_A_22",
+                                                "pb_com_sex_P_cowgirl_A_56",
+                                                "pb_com_sex_P_cowgirl_A_57"
                                             ]
                                         },
                                         {
@@ -902,7 +1017,9 @@
                                             ],
                                             "_comment": "对方初体验 骑乘位A（被骑的一方）",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_27"
+                                                "pb_com_sex_P_cowgirl_A_27",
+                                                "pb_com_sex_P_cowgirl_A_44",
+                                                "pb_com_sex_P_cowgirl_A_45"
                                             ]
                                         },
                                         {
@@ -935,7 +1052,9 @@
                                                             ],
                                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 骑乘位A 有允许 口上文",
                                                             "responses": [
-                                                                "pb_com_sex_P_cowgirl_A_30"
+                                                                "pb_com_sex_P_cowgirl_A_30",
+                                                                "pb_com_sex_P_cowgirl_A_86",
+                                                                "pb_com_sex_P_cowgirl_A_87"
                                                             ]
                                                         },
                                                         {
@@ -954,7 +1073,9 @@
                                                             ],
                                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 骑乘位A 无允许 好意 口上文",
                                                             "responses": [
-                                                                "pb_com_sex_P_cowgirl_A_31"
+                                                                "pb_com_sex_P_cowgirl_A_31",
+                                                                "pb_com_sex_P_cowgirl_A_106",
+                                                                "pb_com_sex_P_cowgirl_A_107"
                                                             ]
                                                         }
                                                     ],
@@ -968,12 +1089,16 @@
                                                         "submissive"
                                                     ],
                                                     "responses": [
-                                                        "pb_com_sex_P_cowgirl_A_29"
+                                                        "pb_com_sex_P_cowgirl_A_29",
+                                                        "pb_com_sex_P_cowgirl_A_74",
+                                                        "pb_com_sex_P_cowgirl_A_75"
                                                     ]
                                                 }
                                             ],
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_28"
+                                                "pb_com_sex_P_cowgirl_A_28",
+                                                "pb_com_sex_P_cowgirl_A_70",
+                                                "pb_com_sex_P_cowgirl_A_71"
                                             ]
                                         },
                                         {
@@ -991,7 +1116,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 骑乘位A 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_32"
+                                                "pb_com_sex_P_cowgirl_A_32",
+                                                "pb_com_sex_P_cowgirl_A_78",
+                                                "pb_com_sex_P_cowgirl_A_79"
                                             ]
                                         }
                                     ],
@@ -1008,7 +1135,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_21"
+                                        "pb_com_sex_P_cowgirl_A_21",
+                                        "pb_com_sex_P_cowgirl_A_64",
+                                        "pb_com_sex_P_cowgirl_A_65"
                                     ]
                                 },
                                 {
@@ -1038,13 +1167,17 @@
                                                     ],
                                                     "_comment": "初体验 玩家专用 骑乘位A 有允许",
                                                     "responses": [
-                                                        "pb_com_sex_P_cowgirl_A_35"
+                                                        "pb_com_sex_P_cowgirl_A_35",
+                                                        "pb_com_sex_P_cowgirl_A_62",
+                                                        "pb_com_sex_P_cowgirl_A_63"
                                                     ]
                                                 }
                                             ],
                                             "_comment": "玩家专用（无允许兜底）",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_34"
+                                                "pb_com_sex_P_cowgirl_A_34",
+                                                "pb_com_sex_P_cowgirl_A_88",
+                                                "pb_com_sex_P_cowgirl_A_89"
                                             ]
                                         },
                                         {
@@ -1061,7 +1194,9 @@
                                             ],
                                             "_comment": "初体验 骑乘位A 有允许（还在适应）",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_36"
+                                                "pb_com_sex_P_cowgirl_A_36",
+                                                "pb_com_sex_P_cowgirl_A_90",
+                                                "pb_com_sex_P_cowgirl_A_91"
                                             ]
                                         },
                                         {
@@ -1079,7 +1214,9 @@
                                             ],
                                             "_comment": "初体验 骑乘位A 未允许 好意（还在适应）",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_37"
+                                                "pb_com_sex_P_cowgirl_A_37",
+                                                "pb_com_sex_P_cowgirl_A_72",
+                                                "pb_com_sex_P_cowgirl_A_73"
                                             ]
                                         }
                                     ],
@@ -1094,7 +1231,9 @@
                                     ],
                                     "_comment": "初体验 骑乘位A 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_33"
+                                        "pb_com_sex_P_cowgirl_A_33",
+                                        "pb_com_sex_P_cowgirl_A_80",
+                                        "pb_com_sex_P_cowgirl_A_81"
                                     ]
                                 },
                                 {
@@ -1111,7 +1250,9 @@
                                     ],
                                     "_comment": "对方初体验 骑乘位A（被骑的一方）",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_38"
+                                        "pb_com_sex_P_cowgirl_A_38",
+                                        "pb_com_sex_P_cowgirl_A_48",
+                                        "pb_com_sex_P_cowgirl_A_49"
                                     ]
                                 },
                                 {
@@ -1130,7 +1271,9 @@
                                     ],
                                     "_comment": "2.1.4 ($self$) 骑乘位A 结果负面 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_39"
+                                        "pb_com_sex_P_cowgirl_A_39",
+                                        "pb_com_sex_P_cowgirl_A_66",
+                                        "pb_com_sex_P_cowgirl_A_67"
                                     ]
                                 }
                             ],
@@ -1150,7 +1293,9 @@
                             ],
                             "_comment": "2.2.6 ($self$) 骑乘位A 结果负面 未允许 口上文",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_16"
+                                "pb_com_sex_P_cowgirl_A_16",
+                                "pb_com_sex_P_cowgirl_A_102",
+                                "pb_com_sex_P_cowgirl_A_103"
                             ]
                         }
                     ],
@@ -1176,24 +1321,50 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Refuse_1"
+                                "pb_com_sex_P_cowgirl_A_Refuse_1",
+                                "pb_com_sex_P_cowgirl_A_Refuse_14",
+                                "pb_com_sex_P_cowgirl_A_Refuse_15"
                             ]
                         },
                         {
-                            "requireSelfReceiver": true,
+                            "requireRefusalContext": "ReceiverDeclined",
                             "useActiveTags": false,
                             "requirement": {
-                                "requireEPSuccess": false,
-                                "requireTargetAction": false,
-                                "allowRecording": true
+                                "requireEPSuccess": false
                             },
+                            "variants": [
+                                {
+                                    "useActiveTags": false,
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "extraSelfPortraitTags": [
+                                        "angry",
+                                        "disgust",
+                                        "surprised",
+                                        "serious"
+                                    ],
+                                    "_comment": "受方 → 对方（玩家或 NPC） ｜ 刚睡醒拒绝",
+                                    "responses": [
+                                        "pb_com_sex_P_cowgirl_A_Refuse_9",
+                                        "pb_com_sex_P_cowgirl_A_Refuse_16",
+                                        "pb_com_sex_P_cowgirl_A_Refuse_17"
+                                    ]
+                                }
+                            ],
                             "extraSelfPortraitTags": [
                                 "angry",
                                 "disgust",
                                 "serious"
                             ],
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Refuse_2"
+                                "pb_com_sex_P_cowgirl_A_Refuse_2",
+                                "pb_com_sex_P_cowgirl_A_Refuse_10",
+                                "pb_com_sex_P_cowgirl_A_Refuse_11"
                             ]
                         },
                         {
@@ -1240,13 +1411,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 骑乘位A 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_P_cowgirl_A_Refuse_5"
+                                                "pb_com_sex_P_cowgirl_A_Refuse_5",
+                                                "pb_com_sex_P_cowgirl_A_Refuse_12",
+                                                "pb_com_sex_P_cowgirl_A_Refuse_13"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 骑乘位A 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Refuse_4"
+                                        "pb_com_sex_P_cowgirl_A_Refuse_4",
+                                        "pb_com_sex_P_cowgirl_A_Refuse_24",
+                                        "pb_com_sex_P_cowgirl_A_Refuse_25"
                                     ]
                                 },
                                 {
@@ -1266,7 +1441,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 骑乘位A 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Refuse_6"
+                                        "pb_com_sex_P_cowgirl_A_Refuse_6",
+                                        "pb_com_sex_P_cowgirl_A_Refuse_20",
+                                        "pb_com_sex_P_cowgirl_A_Refuse_21"
                                     ]
                                 },
                                 {
@@ -1285,7 +1462,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 骑乘位A 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Refuse_7"
+                                        "pb_com_sex_P_cowgirl_A_Refuse_7",
+                                        "pb_com_sex_P_cowgirl_A_Refuse_22",
+                                        "pb_com_sex_P_cowgirl_A_Refuse_23"
                                     ]
                                 }
                             ],
@@ -1297,7 +1476,9 @@
                             ],
                             "_comment": "2.2.4 指令失败拒绝 骑乘位A 无允许 敌意 口上文",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Refuse_3"
+                                "pb_com_sex_P_cowgirl_A_Refuse_3",
+                                "pb_com_sex_P_cowgirl_A_Refuse_18",
+                                "pb_com_sex_P_cowgirl_A_Refuse_19"
                             ]
                         },
                         {
@@ -1308,7 +1489,9 @@
                             },
                             "_comment": "兜底分支",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Refuse_8"
+                                "pb_com_sex_P_cowgirl_A_Refuse_8",
+                                "pb_com_sex_P_cowgirl_A_Refuse_26",
+                                "pb_com_sex_P_cowgirl_A_Refuse_27"
                             ],
                             "useActiveTags": false
                         }
@@ -1328,7 +1511,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 com_sex_P_cowgirl_A 进行中",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Ongoing_1"
+                                "pb_com_sex_P_cowgirl_A_Ongoing_1",
+                                "pb_com_sex_P_cowgirl_A_Ongoing_6",
+                                "pb_com_sex_P_cowgirl_A_Ongoing_7"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1338,7 +1523,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "TODO Receiver 进行中",
                             "responses": [
-                                "pb_com_sex_P_cowgirl_A_Ongoing_2"
+                                "pb_com_sex_P_cowgirl_A_Ongoing_2",
+                                "pb_com_sex_P_cowgirl_A_Ongoing_8",
+                                "pb_com_sex_P_cowgirl_A_Ongoing_9"
                             ],
                             "variants": [
                                 {
@@ -1347,7 +1534,9 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_sex_P_cowgirl_A_Ongoing_3"
+                                        "pb_com_sex_P_cowgirl_A_Ongoing_3",
+                                        "pb_com_sex_P_cowgirl_A_Ongoing_4",
+                                        "pb_com_sex_P_cowgirl_A_Ongoing_5"
                                     ]
                                 }
                             ],
@@ -1364,80 +1553,219 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_P_cowgirl_A_Climax_1": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Climax_2": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Climax_3": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Climax_4": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Climax_5": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Climax_6": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Climax_1": "时间依旧静止，$self$在毫无知觉的状态下被骑坐到高潮，只有深埋在后穴里的肉棒猛地一跳。",
+                "pb_com_sex_P_cowgirl_A_Climax_2": "沉睡中的$self$突然绷紧了大腿，在梦里发出一声绵长的低哼，狠狠射进了$target$的后穴。",
+                "pb_com_sex_P_cowgirl_A_Climax_3": "昏迷中的$self$突然抽搐了一下，埋在$target$后穴里的肉棒不受控制地剧烈跳动射精。",
+                "pb_com_sex_P_cowgirl_A_Climax_4": "“唔——要射了！”$self$猛地抓紧$target$的腰胯往上狠狠一顶，把滚烫的精液全部灌进深处。",
+                "pb_com_sex_P_cowgirl_A_Climax_5": "“唔、不要……怎么后面也会……！”$self$咬着唇浑身一绷，后穴不受控制地剧烈痉挛着去了。",
+                "pb_com_sex_P_cowgirl_A_Climax_6": "“唔——！里面要受不了了……！”$self$猛地抓紧$target$的肩膀，后穴一阵剧烈收缩，在深顶中攀上了高潮。",
                 "pb_com_sex_P_cowgirl_A_Begin_1": "(unimplemented)",
                 "pb_com_sex_P_cowgirl_A_Begin_2": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_3": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_3": "停在时间里的$self$仰面躺着一动不动，任由$target$骑上来把硬挺的肉棒吞进后穴。",
                 "pb_com_sex_P_cowgirl_A_Begin_4": "(unimplemented)",
                 "pb_com_sex_P_cowgirl_A_Begin_5": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_6": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_7": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_8": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_9": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_10": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_11": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_12": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_13": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_14": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_15": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_16": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_17": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Begin_18": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_Begin_6": "熟睡中的$self$呼吸平稳，被滚烫的后穴整个包住肉棒也只是无意识地轻哼了一声。",
+                "pb_com_sex_P_cowgirl_A_Begin_7": "昏迷中的$self$瘫软地仰躺着，对$target$跨坐上来吞入肉棒的动作毫无反应。",
+                "pb_com_sex_P_cowgirl_A_Begin_8": "“唔……”肉棒被紧窄的后穴缓缓吞没，$self$皱了皱眉，抬手扶住$target$的腰侧稳住力道。",
+                "pb_com_sex_P_cowgirl_A_Begin_9": "“唔……”双手被绑住的$self$只能仰躺着被$target$骑上来，下腹在紧窄的吞没感里猛地绷紧。",
+                "pb_com_sex_P_cowgirl_A_Begin_10": "“等、等等，你后穴还这么紧……”感觉到$target$还是第一次，生涩地往下坐，$self$呼吸一下子紧了。",
+                "pb_com_sex_P_cowgirl_A_Begin_11": "“唔……”被迫跨坐在$target$身上用后面吞咽，$self$羞愤得浑身发抖，紧咬着牙不肯出声。",
+                "pb_com_sex_P_cowgirl_A_Begin_12": "“呃啊……！”后穴第一次被强迫着撑开，$self$痛得浑身发抖，眼泪顺着脸颊往下砸。",
+                "pb_com_sex_P_cowgirl_A_Begin_13": "“唔……好痛！”第一次用后穴吃进这么粗的东西，$self$僵在半空直喘气，双手用力撑住$target$的胸口。",
+                "pb_com_sex_P_cowgirl_A_Begin_14": "“唔……好涨……”第一次用后面坐下去，$self$红着脸扶住$target$的肩膀，眼眶湿润却还是乖乖往下沉。",
+                "pb_com_sex_P_cowgirl_A_Begin_15": "“呜……第一次用后面果然还是太勉强了……”$self$脸颊涨得通红，一边掉眼泪一边小心翼翼地往下坐。",
+                "pb_com_sex_P_cowgirl_A_Begin_16": "“唔、真的要这么做吗……”第一次骑在$target$身上用后面吞入，$self$羞得耳根发烫，疼得眼眶都红了。",
+                "pb_com_sex_P_cowgirl_A_Begin_17": "“嗯……全吃进去了。”$self$闭上眼睛适应了一下深处的饱满感，脸颊微红地朝$target$笑了笑。",
+                "pb_com_sex_P_cowgirl_A_Begin_18": "“唔……你自己躺着不动，全让我来坐啊。”$self$耳根发烫地喘了口气，嘴上抱怨着，胯部却诚实地往下压。",
                 "pb_com_sex_P_cowgirl_A_1": "(unimplemented)",
                 "pb_com_sex_P_cowgirl_A_2": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_3": "(unimplemented)",
+                "pb_com_sex_P_cowgirl_A_3": "停在时间里的$self$一动不动，眼神空洞地望着上方，任由$target$的后穴在肉棒上反复吞吐。",
                 "pb_com_sex_P_cowgirl_A_4": "(unimplemented)",
                 "pb_com_sex_P_cowgirl_A_5": "(unimplemented)",
                 "pb_com_sex_P_cowgirl_A_6": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_7": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_8": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_9": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_10": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_11": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_12": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_13": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_14": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_15": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_16": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_17": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_18": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_19": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_20": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_21": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_22": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_23": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_24": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_25": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_26": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_27": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_28": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_29": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_30": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_31": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_32": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_33": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_34": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_35": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_36": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_37": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_38": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_39": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Refuse_1": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Refuse_2": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Refuse_3": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Refuse_4": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Refuse_5": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Refuse_6": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Refuse_7": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Refuse_8": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_P_cowgirl_A_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_P_cowgirl_A_7": "沉睡中的$self$呼吸渐渐变沉，在后穴一紧一松的套弄里无意识地发出了一声低哼。",
+                "pb_com_sex_P_cowgirl_A_8": "昏迷中的$self$完全没有意识，只随着$target$起落的节奏被动晃动，喉间漏出微弱的气音。",
+                "pb_com_sex_P_cowgirl_A_9": "“唔嗯……”$self$手掌贴在$target$腰侧稳住重心，顺着对方起伏的节奏慢慢呼吸。",
+                "pb_com_sex_P_cowgirl_A_10": "“嗯……夹得真紧。”$self$抓紧$target$的腰胯，顺着对方落下的力道用力往上顶了一记。",
+                "pb_com_sex_P_cowgirl_A_11": "“哈啊……你坐得太深了……”双手被绑住的$self$只能仰头喘气，任由$target$的后穴一次次把自己吃到底。",
+                "pb_com_sex_P_cowgirl_A_12": "“嘶——别这么急着往下坐！”$self$按住$target$的髋骨强行停住，皱起眉喘气，“差点折到了。”",
+                "pb_com_sex_P_cowgirl_A_13": "“疼……慢点啊。”动弹不得的$self$被压得有点吃不消，呼吸乱成一团，“这样顶着不舒服。”",
+                "pb_com_sex_P_cowgirl_A_14": "“唔——别乱扭，角度不对！”被绑着没法调整姿势，$self$被卡得肉棒一阵发疼，皱紧眉闷哼。",
+                "pb_com_sex_P_cowgirl_A_15": "“唔……醒来就看见你在上面动啊……”$self$睡眼惺忪地眨了眨眼，顺手扶住了$target$的腰。",
+                "pb_com_sex_P_cowgirl_A_16": "“啧，烦死了，自己动不了就别乱指挥。”$self$冷着脸停下来，直接撑起身子准备撤开。",
+                "pb_com_sex_P_cowgirl_A_17": "“咳……脑子还没清醒呢。”刚睡醒的$self$眨了眨发沉的眼皮，扶着$target$的腰慢吞吞地动着。",
+                "pb_com_sex_P_cowgirl_A_18": "“唔……别、别顶那么狠……”刚醒就被迫用后面吃进$target$，$self$吓得浑身发僵，不敢停下只好硬着头皮动起来。",
+                "pb_com_sex_P_cowgirl_A_19": "“唔……才刚醒就要我自己在上面动啊。”$self$揉了揉惺忪的睡眼，嗓音哑哑地笑着俯下身，后穴却乖乖套着晃起来。",
+                "pb_com_sex_P_cowgirl_A_20": "“唔……刚醒过来就被你折腾这个……”$self$有些迷糊地叹了口气，红着脸扶住$target$的肩膀慢慢起落。",
+                "pb_com_sex_P_cowgirl_A_21": "“唔……后面怎么越坐越热……”$self$耳根通红，本来还有点别扭，身体却在反复摩擦里涌出阵阵快感。",
+                "pb_com_sex_P_cowgirl_A_22": "“呜……别顶那么深……”眼泪糊了一脸，$self$却被迫在疼痛里勉强晃动腰胯，把整根都吃进去。",
+                "pb_com_sex_P_cowgirl_A_23": "“唔……！”明明是第一次用后面，在反复的抽插摩擦里，小腹深处却莫名窜起一阵麻意。",
+                "pb_com_sex_P_cowgirl_A_24": "“哈啊……好像没刚才那么疼了。”$self$红着脸慢慢找着节奏，第一次用后穴吃进$target$也渐渐变得顺畅。",
+                "pb_com_sex_P_cowgirl_A_25": "“嗯……虽然还有点胀，不过好多了。”$self$红着耳根慢慢起伏着，努力让初次受纳的后穴适应这个深度。",
+                "pb_com_sex_P_cowgirl_A_26": "“唔、怎么越动越奇怪……”$self$羞得耳根发红，第一次用后面竟然也开始尝到一点酥麻的甜头。",
+                "pb_com_sex_P_cowgirl_A_27": "“原来你也是第一次被这样骑啊，绷得这么紧。”$self$低头看着身下的$target$，嘴角微弯露出点笑意，刻意放慢了落下的速度。",
+                "pb_com_sex_P_cowgirl_A_28": "“唔嗯……这下彻底清醒了。”$self$深吸一口气，顺着刚睡醒的懒劲儿稳稳坐下去又抬起来。",
+                "pb_com_sex_P_cowgirl_A_29": "“唔……这样行了吗……”刚醒就被迫骑在上面动，$self$生怕惹恼$target$，只能强忍着后穴的不适努力吞吐。",
+                "pb_com_sex_P_cowgirl_A_30": "“哈啊……刚睡醒就这么精神，真拿你没办法。”$self$懒洋洋地笑着加快了腰上的摆动，后穴把肉棒吞得严严实实。",
+                "pb_com_sex_P_cowgirl_A_31": "“唔……刚醒就做这个，结果还挺舒服的……”$self$脸颊发烫，睡眼惺忪地晃着腰，后穴诚实地咬紧了$target$。",
+                "pb_com_sex_P_cowgirl_A_32": "“哈啊……顶到里面了……”$self$舒服地眯起眼，抓紧$target$的肩膀加快了上下坐落的节奏。",
+                "pb_com_sex_P_cowgirl_A_33": "“呃……滚开！”后穴传来的剧痛让$self$忍无可忍，咬着牙抬起腰挣脱开来。",
+                "pb_com_sex_P_cowgirl_A_34": "“疼……不行，真的吃不消了！”第一次用后面实在太勉强，$self$撑着$target$的胸口喘息，硬生生停了下来。",
+                "pb_com_sex_P_cowgirl_A_35": "“唔……果然第一次用后面还是好紧啊。”$self$红着脸撑在$target$身上喘气，动作微微顿了一下。",
+                "pb_com_sex_P_cowgirl_A_36": "“唔……怎么这么涨……”$self$皱着眉缓了口气，第一次用后穴吃进去还是有些生涩。",
+                "pb_com_sex_P_cowgirl_A_37": "“呜……明明没习惯用后面，你还在下面看我……”$self$耳根烧得通红，撑着$target$的胸口有些无措。",
+                "pb_com_sex_P_cowgirl_A_38": "“怎么僵成这样，第一次被这么坐着？”$self$低头看了$target$一眼，微微抬起腰放缓了动作。",
+                "pb_com_sex_P_cowgirl_A_39": "“呼……不行，这么坐着腰好酸。”$self$停下起落喘了口气，有点无奈地揉了揉后腰。",
+                "pb_com_sex_P_cowgirl_A_Refuse_1": "“让我去骑着他用后面做？你自己上吧。”$self$冷冷瞥向$target$，直接摇头回绝。",
+                "pb_com_sex_P_cowgirl_A_Refuse_2": "“别跨过来。”$self$直接抬手挡住$target$，脸色沉了下来，“我没打算陪你玩这个。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_3": "“做梦去吧！”$self$脸色一沉，毫不客气地推开$target$，“谁要陪你干这种恶心的事？”",
+                "pb_com_sex_P_cowgirl_A_Refuse_4": "“一大早的发什么疯？”$self$刚醒就听见这种要求，皱着眉把$target$推开，“少凑过来。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_5": "“唔……才刚醒过来，让我骑在上面也太累了吧。”$self$揉了揉眼睛，有些无奈地摆手。",
+                "pb_com_sex_P_cowgirl_A_Refuse_6": "“这次还是算了吧，后面现在不太方便。”$self$有些为难地叹了口气，轻轻按住$target$的肩。",
+                "pb_com_sex_P_cowgirl_A_Refuse_7": "“喂，突然说这种话也太尴尬了吧……”$self$耳根微红地避开视线，“用后面什么的还是算了。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_8": "“抱歉，这次还是算了吧。”$self$抬手轻轻挡开了$target$，摇了摇头。",
+                "pb_com_sex_P_cowgirl_A_Ongoing_1": "$self$一边保持着腰胯起落的节奏，一边偏过头朝旁边的$target$笑了笑：“看够了没有？”",
+                "pb_com_sex_P_cowgirl_A_Ongoing_2": "$self$喘着气仰起头，余光瞥见站在一旁的$target$，顿时难堪地闭上了眼睛。",
+                "pb_com_sex_P_cowgirl_A_Ongoing_3": "仰躺着被骑在身上的模样全落进$target$眼里，$self$耳根发烫地偏开脸，呼吸乱成一团。",
+                "pb_com_sex_P_cowgirl_A_Refuse_9": "“干什么啊，刚醒就想骑上来？”$self$皱着眉一把按住$target$的肩推开，“先让我清醒点。”",
+                "pb_com_sex_P_cowgirl_A_Begin_19": "“嗯……都进去了。”$self$伸手扶住$target$的髋骨，感受着后穴温热紧致的包裹感，呼吸渐渐变沉。",
+                "pb_com_sex_P_cowgirl_A_Begin_20": "“喂，怎么突然直接坐下来了……”$self$耳根微热，手搭在$target$腰上却没推开，“好歹提前打声招呼吧。”",
+                "pb_com_sex_P_cowgirl_A_40": "明明一开始还怕疼得要命，$self$此刻却低头咬着唇，跟着节奏一下下吞吐着$target$。",
+                "pb_com_sex_P_cowgirl_A_41": "$self$瞥了$target$一眼，小声嘟囔：“……不许笑话我。”",
+                "pb_com_sex_P_cowgirl_A_42": "绳索限制了动作，$self$干脆顺着$target$起伏的节奏挺腰迎合：“对，就这样继续摇……”",
+                "pb_com_sex_P_cowgirl_A_43": "窄热的肠壁紧紧绞着柱身，$self$舒服得眯起眼，脚尖忍不住绷紧。",
+                "pb_com_sex_P_cowgirl_A_44": "察觉到$target$在下面僵得像块木头，$self$俯身拍了拍对方的胸口：“放松点，交给我来动就行。”",
+                "pb_com_sex_P_cowgirl_A_45": "“怎么样，后面夹得还舒服吗？”$self$一边稳稳套弄着，一边坏心眼地收紧了肠壁。",
+                "pb_com_sex_P_cowgirl_A_46": "$self$闭着眼没醒过来，腰胯却在睡梦里本能地往上轻顶了一下。",
+                "pb_com_sex_P_cowgirl_A_47": "熟睡的$self$眉头微松，任由那股湿热的绞紧感一次次包裹着肉棒。",
+                "pb_com_sex_P_cowgirl_A_48": "感觉到$target$下面紧绷得厉害，$self$伸手按了按对方的胸口：“别紧张，慢慢来。”",
+                "pb_com_sex_P_cowgirl_A_49": "$self$调整了一下坐姿让角度顺畅些，一边轻喘一边低声问：“这样还好吧？”",
+                "pb_com_sex_P_cowgirl_A_50": "刚清醒过来的$self$嗓音有些哑，感受着胯下湿热的吞吐，慢半拍地轻哼了一声。",
+                "pb_com_sex_P_cowgirl_A_51": "睡意还没散干净，$self$懒洋洋地仰躺着：“精力真好……自己动着舒服吗？”",
+                "pb_com_sex_P_cowgirl_A_Climax_7": "$self$闭着眼睛轻颤了几下，呼吸骤然变得滚烫，随后又松弛下来继续安睡。",
+                "pb_com_sex_P_cowgirl_A_Climax_8": "哪怕人还睡着，高潮的快感还是让$self$无意识地挺了挺腰，脸上浮现出一层浅红。",
+                "pb_com_sex_P_cowgirl_A_52": "失去知觉的$self$双目紧闭，胯下的肉棒却被持续的摩擦刺激得硬挺滚烫。",
+                "pb_com_sex_P_cowgirl_A_53": "$self$瘫软地仰躺着，连手指都没有动一下，半点醒来的迹象都没有。",
+                "pb_com_sex_P_cowgirl_A_54": "湿热的后穴一点点咬紧肉棒，$self$低声闷哼了一句，仰起头平复喘息。",
+                "pb_com_sex_P_cowgirl_A_55": "$self$看着跨坐在身上的$target$，随手托了托对方的臀肉：“节奏稳一点。”",
+                "pb_com_sex_P_cowgirl_A_Ongoing_4": "“唔……别、别这样盯着下面看啊……”$self$羞窘地喘了口气，手掌扶在对方腰侧却没法遮挡。",
+                "pb_com_sex_P_cowgirl_A_Ongoing_5": "肉棒正被人用后穴套弄着吞吐，$self$被$target$看得浑身发紧，喉间滚出一声压不住的闷哼。",
+                "pb_com_sex_P_cowgirl_A_Climax_9": "意识依旧一片空白，$self$的身体却先一步在高潮里绷紧，随后又无力地瘫软回原位。",
+                "pb_com_sex_P_cowgirl_A_Climax_10": "紧闭的眼皮底下毫无动静，$self$在昏迷状态里被榨出了高潮，呼吸急促而微弱。",
+                "pb_com_sex_P_cowgirl_A_56": "第一次经历这种屈辱的姿势，$self$疼得浑身抽噎，撑在$target$身上的手臂都在发抖。",
+                "pb_com_sex_P_cowgirl_A_57": "后穴火辣辣地发胀，$self$咬着牙忍住哭腔，只盼着快点撑过去。",
+                "pb_com_sex_P_cowgirl_A_Refuse_10": "$self$并拢双腿往后退开半步，冷冷看着对方：“用后面？算了吧，没兴趣。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_11": "“离我远点。”$self$毫不犹豫地回绝了$target$，眼神里透着明显的不悦。",
+                "pb_com_sex_P_cowgirl_A_Begin_21": "眼神空洞地定在上方，$self$连呼吸都没有起伏，胯下被温暖的后穴缓缓套住也毫无知觉。",
+                "pb_com_sex_P_cowgirl_A_Begin_22": "被定格的$self$像尊雕像般毫无反应，只留下一根坚挺的肉棒稳稳挺立在原处。",
+                "pb_com_sex_P_cowgirl_A_Begin_23": "窄紧的褶皱一点点裹上来，$self$扶住$target$的腰侧轻声提醒：“别硬坐，疼的话先停一下。”",
+                "pb_com_sex_P_cowgirl_A_Begin_24": "$self$看着$target$紧绷的样子，放缓呼吸忍着那股夹绞感：“慢点，别伤着自己。”",
+                "pb_com_sex_P_cowgirl_A_Begin_25": "动弹不得的$self$看着跨坐在身上的$target$，喘了口气：“被绑成这样还要自己骑上来啊……”",
+                "pb_com_sex_P_cowgirl_A_Begin_26": "绳索勒紧了手腕，$self$没法抬手去扶$target$的腰，只能任由肉棒被一点点吃进去。",
+                "pb_com_sex_P_cowgirl_A_58": "睡意未消的$self$喘了口气，感受着后面传来的温热饱胀，好一会儿才找回节奏。",
+                "pb_com_sex_P_cowgirl_A_59": "$self$晃了晃脑袋驱散倦意，随后便顺着身体本能继续吞吐起跨下的肉棒。",
+                "pb_com_sex_P_cowgirl_A_60": "睡眼朦胧的$self$动作还有点发软，嘴上含糊抱怨着“太早了吧”，屁股却没停下来。",
+                "pb_com_sex_P_cowgirl_A_61": "$self$打了个小哈欠，紧接着就被顶进深处的那一下激出一声轻喘。",
+                "pb_com_sex_P_cowgirl_A_62": "肠壁里传来陌生的酸胀感，$self$低头看了看$target$，小声商量：“能让我先歇两秒再动吗？”",
+                "pb_com_sex_P_cowgirl_A_63": "尽管已经答应了$target$，$self$还是疼得吸了口冷气，慢慢抬起一点腰缓和压迫感。",
+                "pb_com_sex_P_cowgirl_A_64": "每次顶到肠壁深处都让$self$腰肢一软，惊讶地发现自己竟然越动越顺手。",
+                "pb_com_sex_P_cowgirl_A_65": "$self$咬着唇压住喉间的哼声，屁股却诚实地一上一下套弄着$target$。",
+                "pb_com_sex_P_cowgirl_A_Refuse_12": "睡意还没散去，$self$打了个哈欠靠回枕头上：“抱歉，我现在腰上没劲，等会儿再说吧。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_13": "“刚睁眼就做这个啊？”$self$哑着嗓子笑了笑，“先让我缓一缓行不行？”",
+                "pb_com_sex_P_cowgirl_A_66": "后面磨得有点发疼，$self$皱着眉俯下身靠在$target$肩上：“角度没对上，换个姿势吧。”",
+                "pb_com_sex_P_cowgirl_A_67": "$self$试着动了两下还是觉得不太舒服，只好兴致缺缺地放慢了节奏。",
+                "pb_com_sex_P_cowgirl_A_Refuse_14": "$self$站在原地没动，皱眉摆了摆手：“这种命令我可不听。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_15": "“抱歉，没兴趣替你演这一出。”$self$干脆地转开脸，完全没有动手的意思。",
+                "pb_com_sex_P_cowgirl_A_Refuse_16": "睡意一下子被吓没了，$self$拉起被子挡在腰间，没好气地瞪向$target$：“别闹。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_17": "“我才刚睁眼呢。”$self$揉着发沉的太阳穴往后挪了挪，“这种事等会儿再说。”",
+                "pb_com_sex_P_cowgirl_A_Begin_27": "窄紧的后穴一点点被撑开，$self$疼得吸了口气，却顾忌着答应过$target$而强忍着没退。",
+                "pb_com_sex_P_cowgirl_A_Begin_28": "陌生的充实感顶进深处，$self$眼角挂着泪花低声喘息：“慢、慢一点……还不太习惯……”",
+                "pb_com_sex_P_cowgirl_A_Begin_29": "被迫骑在$target$身上往下坐，$self$屈辱得咬紧了嘴唇，连撑住身体的手臂都在打颤。",
+                "pb_com_sex_P_cowgirl_A_Begin_30": "撕裂般的痛楚让$self$眼前阵阵发黑，鼻腔里溢出一声压抑不住的痛呼。",
+                "pb_com_sex_P_cowgirl_A_Begin_31": "肠壁像是要被硬生生撑裂一样疼，$self$咬紧牙关不敢再往下坐：“等、等等……先别动！”",
+                "pb_com_sex_P_cowgirl_A_Begin_32": "陌生的异物感顶得小腹发紧，$self$浑身发抖地撑着腰，眼眶通红地低头看着下方。",
+                "pb_com_sex_P_cowgirl_A_Refuse_18": "$self$冷哼一声退开两步，眼里满是厌恶：“离我远点，少拿这种话恶心人。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_19": "“再敢凑过来我就翻脸了。”$self$绷紧肩膀，干脆利落地回绝了$target$。",
+                "pb_com_sex_P_cowgirl_A_68": "静止的空气里没有半点喘息声，$self$像具木偶般仰躺着，只剩下胯下被不断套弄的热度。",
+                "pb_com_sex_P_cowgirl_A_69": "连肌肉抽动都停在原处，$self$对身上正在进行的骑乘毫无反应。",
+                "pb_com_sex_P_cowgirl_A_Begin_33": "后面被填得满满当当，$self$别开视线不敢看$target$，小声嘀咕：“……真会享福。”",
+                "pb_com_sex_P_cowgirl_A_Begin_34": "$self$撑在$target$腰侧缓了缓神，适应了那股热度才开始试探着起落。",
+                "pb_com_sex_P_cowgirl_A_Climax_11": "后穴在关键时刻骤然收紧，$self$仰头发出一声长长的闷喘，畅快地释放出来。",
+                "pb_com_sex_P_cowgirl_A_Climax_12": "“哈啊……”高潮的余韵顺着脊背窜上来，$self$喘着气靠在下面，手还牢牢扶着$target$的屁股。",
+                "pb_com_sex_P_cowgirl_A_70": "后穴在反复吞吐里渐渐热了起来，$self$揉了揉眼睛，加快了腰上的幅度。",
+                "pb_com_sex_P_cowgirl_A_71": "$self$低头看了眼交合处，呼吸变沉地低语：“既然都开始了，那就继续吧。”",
+                "pb_com_sex_P_cowgirl_A_72": "后穴又涨又酸，$self$吸了吸鼻子小声抱怨：“这姿势太累了，而且有点疼……”",
+                "pb_com_sex_P_cowgirl_A_73": "$self$犹豫着停住动作，低头瞄了眼交合处，脸上全是羞赧与为难。",
+                "pb_com_sex_P_cowgirl_A_Begin_35": "失去意识的$self$双目紧闭，只有胯下被动顶进紧致后穴的轮廓透出一点热意。",
+                "pb_com_sex_P_cowgirl_A_Begin_36": "$self$呼吸浅得几乎听不见，连指尖都没动一下，完全任由$target$摆弄。",
+                "pb_com_sex_P_cowgirl_A_74": "$self$低着头急促喘息，腿根酸得发抖也不敢停下动作，顺从地把整根吃到底。",
+                "pb_com_sex_P_cowgirl_A_75": "惊恐和睡意混在一起，$self$声音发颤地讨好道：“别生气……我有好好在动……”",
+                "pb_com_sex_P_cowgirl_A_Begin_37": "后穴软软地收紧裹住肉棒，$self$双手撑在$target$胸口，小声喘息着：“我要开始动了哦。”",
+                "pb_com_sex_P_cowgirl_A_Begin_38": "$self$主动压低腰胯让$target$顶到最深处，鼻腔里滚出一声满足的轻哼。",
+                "pb_com_sex_P_cowgirl_A_Begin_39": "后穴传来的胀痛和屈辱让$self$眼尾通红，撑在$target$肩上的手指猛地收紧。",
+                "pb_com_sex_P_cowgirl_A_Begin_40": "$self$紧绷着腰背一动不动，只希望这恶心的姿势赶紧结束。",
+                "pb_com_sex_P_cowgirl_A_76": "手腕被绳索勒得生疼，$self$仰头躲开却躲不开身上的重量，只觉得后穴夹得又干又紧。",
+                "pb_com_sex_P_cowgirl_A_77": "节奏完全乱了套，$self$喘着粗气喊停：“先停一下，别硬往下压！”",
+                "pb_com_sex_P_cowgirl_A_Ongoing_6": "察觉到$target$站在旁边盯着交合处，$self$故意放慢动作又猛地坐到底，发出一声带喘的轻哼。",
+                "pb_com_sex_P_cowgirl_A_Ongoing_7": "“这姿势还挺累人的。”$self$撑着下面人的胸口喘气，抽空朝旁观的$target$扬了扬下巴。",
+                "pb_com_sex_P_cowgirl_A_Begin_41": "陌生的胀痛从尾椎窜上来，$self$撑着$target$的肩膀想停下，偏偏又舍不得让对方扫兴。",
+                "pb_com_sex_P_cowgirl_A_Begin_42": "$self$吸了吸鼻子，声音发颤地抱怨：“好胀……怎么这么硬啊。”",
+                "pb_com_sex_P_cowgirl_A_78": "肠壁被热乎乎的肉棒磨得一阵发麻，$self$脸上带着满足的红晕，主动扭着腰往深处吃。",
+                "pb_com_sex_P_cowgirl_A_79": "“这样夹着舒服吗？”$self$俯下身贴近$target$，后穴一紧一松地绞着柱身。",
+                "pb_com_sex_P_cowgirl_A_80": "眼泪顺着眼角滑落，$self$冷着脸喘息，手掌用力抵住$target$的肩膀：“别碰我，痛死了！”",
+                "pb_com_sex_P_cowgirl_A_81": "第一次就被逼着做这种羞辱的姿势，$self$浑身发抖地退开，眼里满是恨意。",
+                "pb_com_sex_P_cowgirl_A_Refuse_20": "$self$苦笑着摇摇头：“骑乘位太费腰了，我现在实在没那个力气。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_21": "“抱歉啊，今天不想用后面。”$self$偏过头咳了一声，语气带点商量，“换个别的吧？”",
+                "pb_com_sex_P_cowgirl_A_Begin_43": "$self$仰躺着调整了一下呼吸，眼神有些复杂地看着跨坐在上面的$target$：“慢点动。”",
+                "pb_com_sex_P_cowgirl_A_Begin_44": "湿热的肠壁一点点包上来，$self$闷哼一声，绷紧了小腹。",
+                "pb_com_sex_P_cowgirl_A_82": "每次坐到底都带起一点酸麻，$self$撑着$target$的肩喘气：“别急，我再多动几下就习惯了。”",
+                "pb_com_sex_P_cowgirl_A_83": "窄紧的肠肉渐渐软了下来，$self$小心调整着幅度，动作一次比一次顺溜。",
+                "pb_com_sex_P_cowgirl_A_Climax_13": "明明不想在$target$面前失态，快感却还是冲垮了防备，$self$羞愤得耳根通红地喘着粗气。",
+                "pb_com_sex_P_cowgirl_A_Climax_14": "$self$撑在$target$身上的手臂骤然发软，在狼狈的高潮里紧紧夹住了深处的肉棒。",
+                "pb_com_sex_P_cowgirl_A_84": "绳索捆着手臂，$self$没法扶住$target$的腰，只能看着对方动作生涩地晃来晃去。",
+                "pb_com_sex_P_cowgirl_A_85": "每次落下都偏了位置，$self$咬着牙闷哼一声，完全没法专心享受。",
+                "pb_com_sex_P_cowgirl_A_Refuse_22": "$self$叹了口气往后退了半步：“虽然不讨厌你，但这种要求我暂时答应不了。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_23": "“别开玩笑了。”$self$勉强笑了笑，抬手把$target$挡开，“换个正常点的吧。”",
+                "pb_com_sex_P_cowgirl_A_Climax_15": "滚烫的精液冲进$target$体内，$self$的眼神却空洞如初，脸上没有任何神色变化。",
+                "pb_com_sex_P_cowgirl_A_Climax_16": "连高潮的痉挛都被冻结在原地，$self$安静地仰躺着，任由射精的余韵在静止中流逝。",
+                "pb_com_sex_P_cowgirl_A_86": "睡意全被阵阵快感冲散了，$self$红着脸撑在$target$身上喘气：“下面顶得好深……”",
+                "pb_com_sex_P_cowgirl_A_87": "$self$眯着眼享受着刚清醒时的慵懒热意，屁股一上一下地套弄得格外卖力。",
+                "pb_com_sex_P_cowgirl_A_Begin_45": "沉在睡意里的$self$没醒过来，只随着胯下的包裹感微微舒展了眉头。",
+                "pb_com_sex_P_cowgirl_A_Begin_46": "$self$闭着眼睛仰躺着，身体在睡梦里本能地松弛下来，任由$target$骑坐上去。",
+                "pb_com_sex_P_cowgirl_A_Begin_47": "后穴被撑开的胀痛让$self$手心直冒汗，按在$target$小腹上的手指收紧：“你先别往上顶……”",
+                "pb_com_sex_P_cowgirl_A_Begin_48": "呼吸一下子变得急促，$self$咬着唇忍过那阵钝痛，总算把整根吞了进去。",
+                "pb_com_sex_P_cowgirl_A_Ongoing_8": "后穴温热湿滑地包裹着肉棒，$self$却因为旁边$target$的视线而绷紧了腿，连呼吸都放轻了些。",
+                "pb_com_sex_P_cowgirl_A_Ongoing_9": "察觉到$target$就在附近看着，$self$偏过脸去避开目光，任由身上的动作继续下去。",
+                "pb_com_sex_P_cowgirl_A_88": "肠壁火辣辣地发痛，$self$咬紧牙关往后撤了一寸：“太粗了……换别的方式行不行？”",
+                "pb_com_sex_P_cowgirl_A_89": "眼角逼出一点忍耐不住的湿意，$self$浑身发紧地僵在上面，半步也不敢再往下坐。",
+                "pb_com_sex_P_cowgirl_A_Begin_49": "后穴一下子收紧裹住肉棒，$self$吸了口气，红着脸别开视线：“……真是拿你没办法。”",
+                "pb_com_sex_P_cowgirl_A_Begin_50": "$self$微微仰头喘了口气，掌心顺势托住了$target$的臀肉。",
+                "pb_com_sex_P_cowgirl_A_90": "每次动一下都像在磨着肠肉，$self$脸颊发烫地扶住$target$的肩：“我还没太适应……慢点来。”",
+                "pb_com_sex_P_cowgirl_A_91": "$self$小心地压低重心晃了晃腰，确认没那么疼了才又试着往下沉。",
+                "pb_com_sex_P_cowgirl_A_92": "配合没对上拍子，$self$有些扫兴地揉了揉$target$的腰：“先抬起来一点，换个方式吧。”",
+                "pb_com_sex_P_cowgirl_A_93": "后穴紧得有些生涩，$self$拍了拍$target$的屁股示意缓一缓：“太干了，这样磨着疼。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_24": "睡意一下子被搅没了，$self$拉过被子翻身背对$target$：“用后面骑你？滚远点。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_25": "“别趁我刚醒瞎折腾。”$self$冷着脸坐起身拉开距离，毫不客气地拒绝了。",
+                "pb_com_sex_P_cowgirl_A_94": "眼角还挂着刚才痛出的水光，$self$却已经试着加快了一点起落：“这样动……你舒服吗？”",
+                "pb_com_sex_P_cowgirl_A_95": "紧窄的肠壁渐渐分泌出湿热，$self$喘息着压低腰肢，仔细体会着里面传来的奇异快感。",
+                "pb_com_sex_P_cowgirl_A_96": "$self$咬着唇压住喉咙里的闷哼，明明不想承认，身体却诚实地顺着$target$的尺寸起伏起来。",
+                "pb_com_sex_P_cowgirl_A_97": "疼意慢慢被陌生的热意盖过去，$self$撑在$target$身上的手掌微微发软，呼吸越来越乱。",
+                "pb_com_sex_P_cowgirl_A_Begin_51": "看着$target$跨坐在自己身上的模样，$self$眼底带笑地轻喘了一声：“想怎么动都随你。”",
+                "pb_com_sex_P_cowgirl_A_Begin_52": "$self$放松了肩背躺好，手掌顺着$target$的大腿外侧摩挲过去。",
+                "pb_com_sex_P_cowgirl_A_98": "意识刚清醒就感受到后穴的胀痛，$self$慌乱地撑着$target$的胸膛，生怕动作慢了会被粗暴对待。",
+                "pb_com_sex_P_cowgirl_A_99": "$self$发抖地喘着气，强忍着不适自己上下起伏，眼神里全是委屈和惊恐。",
+                "pb_com_sex_P_cowgirl_A_100": "后穴随着骑乘的节奏一缩一放，$self$喘息越来越粗重，指尖陷入$target$的臀肉里：“别停，就这样。”",
+                "pb_com_sex_P_cowgirl_A_101": "每次吞吐都带起阵阵热麻，$self$仰头舒了口气，动作配合得越发顺畅。",
+                "pb_com_sex_P_cowgirl_A_102": "后穴传来的不适感让$self$越发烦躁，咬紧牙关瞪向$target$：“这种事你自己找别人去。”",
+                "pb_com_sex_P_cowgirl_A_103": "$self$沉着脸一言不发地从$target$身上退开，眼里全是毫不掩饰的厌恶。",
+                "pb_com_sex_P_cowgirl_A_Refuse_26": "$self$往后挪了半步避开对方：“我现在没这个兴致，换点别的吧。”",
+                "pb_com_sex_P_cowgirl_A_Refuse_27": "“今天不行。”$self$干脆地摆摆手，直接回绝了这个提议。",
+                "pb_com_sex_P_cowgirl_A_Climax_17": "一股滚烫的快感从肠壁炸开，$self$仰头喘出长气，整个人软软地伏在$target$胸口发抖。",
+                "pb_com_sex_P_cowgirl_A_Climax_18": "“哈啊……好深……”在高潮的余韵里，$self$的后穴还一下下绞紧着肉棒，喘息半天没能平复。",
+                "pb_com_sex_P_cowgirl_A_104": "睡意还没散干净，$self$懒洋洋地撑在$target$胸口起伏，脸颊透出一点热意：“扶好我的腰哦。”",
+                "pb_com_sex_P_cowgirl_A_105": "$self$眯着眼缓了缓神，顺着睡醒后的倦意慢慢吞吐着胯下的肉棒。",
+                "pb_com_sex_P_cowgirl_A_106": "嘴上还在迷糊着抱怨，$self$手下却牢牢扶住$target$的肩膀，越坐越深。",
+                "pb_com_sex_P_cowgirl_A_107": "$self$吐出一口热气，带着点睡意未消的鼻音轻哼：“别动……我自己来就行。”"
             },
             "en-us": {}
         }

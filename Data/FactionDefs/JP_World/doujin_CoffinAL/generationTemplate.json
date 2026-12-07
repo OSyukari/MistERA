@@ -78,6 +78,9 @@
                         ],
                         "chance": 0
                     }
+                ],
+                "itemDistributions": [
+                    { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
                 ]
             }
         ]

@@ -231,6 +231,23 @@ public class TryChangeLocaleNode : FindJobNode
         if (activity != null && activity.OverridesLocaleRouting(c)) return false;
         bool scheduled = mode != LocaleRouteMode.All && IsHourScheduled(c, currentHour);
         bool moveToCurrent = mode == LocaleRouteMode.All || (mode == LocaleRouteMode.Scheduled) == scheduled;
+        // Free-time move home: don't bounce an NPC who already arrived early at next hour's scheduled faction
+        // (e.g. a gathering Job_Activity waiting for T, or within the last few minutes before the hour flip).
+        if (moveToCurrent && !scheduled && currentLocaleFaction != null && c?.FactionManager != null)
+        {
+            int nextHour = (currentHour + 1) % 24;
+            int daysAhead = (currentHour + 1) / 24;
+            var nextFaction = c.FactionManager.CurrentJobScheduleFaction(nextHour, daysAhead);
+            if (nextFaction != null && (I_IsJobGiver)nextFaction == currentLocaleFaction)
+            {
+                var upcoming = c.FactionManager.GetUpcomingBooking();
+                var earlyJob = upcoming != null && (I_IsJobGiver)upcoming.Faction == currentLocaleFaction
+                    ? TryFindScheduledJobNode.FindEarlyActivityJob(c.FactionManager, upcoming) : null;
+                int minutesLeftInHour = 60 - scr_System_Time.current.getCurrentTime().Minute;
+                if ((earlyJob != null && earlyJob.Phase == ActivityPhase.Gathering) || minutesLeftInHour <= 5)
+                    moveToCurrent = false;
+            }
+        }
         // if working, currentjob is not home
         // if not working, currentjob is home
         // if currentjobfaction != currentlocalefaction && currentlocale is not home, go to currentjob -> specific job for rallying?
@@ -250,21 +267,20 @@ public class TryChangeLocaleNode : FindJobNode
         }
 
         // Not yet due at currentJobFaction (or already there / nothing scheduled this hour) - peek at next
-        // hour. If whatever's scheduled next hour is at a faction only reachable via world-map travel and
-        // it's time to start heading out, rally there early so the NPC arrives on time instead of
-        // departing late. A schedule, so not the free-time node's.
+        // hour. If whatever's scheduled next hour is at another faction and it's time to start heading out,
+        // rally there early so the NPC arrives on time instead of departing late. A schedule, so not the free-time node's.
         if (mode != LocaleRouteMode.FreeTime
-            && FactionUtility.ShouldTravelForNextHourSchedule(c, currentLocaleFaction, currentHour, out var nextFaction, out var travelMinutes)
-            && nextFaction.MainExit != null && nextFaction.FactionRallyJob != null)
+            && FactionUtility.ShouldTravelForNextHourSchedule(c, currentLocaleFaction, currentHour, out var earlyNextFaction, out var travelMinutes)
+            && earlyNextFaction.MainExit != null && earlyNextFaction.FactionRallyJob != null)
         {
             var charaRoom = scr_System_CampaignManager.current.Map.FindRoomByChara(c.RefID);
             if (charaRoom.FactionOwner != null
-                && scr_System_CampaignManager.current.Map.isConnectedFaction(charaRoom.FactionOwner.FactionOwnerRoot, nextFaction.FactionOwnerRoot))
+                && scr_System_CampaignManager.current.Map.isConnectedFaction(charaRoom.FactionOwner.FactionOwnerRoot, earlyNextFaction.FactionOwnerRoot))
             {
                 var booking = c.FactionManager.GetEffectiveBooking((currentHour + 1) % 24, (currentHour + 1) / 24);
-                if (!RecreationUtility.PrepareVisitOutfit(c, booking, nextFaction)) return false;
-                c.ChangeCurrentJob(nextFaction.FactionRallyJob);
-                if (s != null) s.Add($"|heading early toward next-hour schedule at {nextFaction.FactionDisplayName}, ~{travelMinutes}min world travel|");
+                if (!RecreationUtility.PrepareVisitOutfit(c, booking, earlyNextFaction)) return false;
+                c.ChangeCurrentJob(earlyNextFaction.FactionRallyJob);
+                if (s != null) s.Add($"|heading early toward next-hour schedule at {earlyNextFaction.FactionDisplayName}, ~{travelMinutes}min travel|");
                 return true;
             }
         }

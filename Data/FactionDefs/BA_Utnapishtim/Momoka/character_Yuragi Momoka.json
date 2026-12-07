@@ -169,9 +169,7 @@
     "middleName": "",
     "lastName": "Campaign1_Char_Momoka_LastName",
     "nameDisplayFormat": "chara_fullname_lastToFirst",
-    "origin": "charOrigin_KivotosStudent",
     "race": "humanRace_demon",
-    "raceTemplate": "humanRaceAddon_Kivotos_GSC",
-    "startingGift": "charOriginGift_none"
+    "raceTemplate": "humanRaceAddon_Kivotos_GSC"
 }
     

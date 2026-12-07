@@ -8,15 +8,6 @@
                 "displayName": "ErAV_personality_Kanade_displayName",
                 "fallbackID": "personality_default",
                 "maxPrideValue": 100,
-                "AcceptanceMods": [
-                    {
-                        "Requirement_ActionPackage": { "targetComID": "com_interaction_partyInvite", "isDoer": false },
-                        "Requirement_KojoVariables": [
-                            { "scope": "Target_Target", "require": { "isDailyVariable": false, "variableID": "erav_kanade_promise", "checkExistOnly": false, "operand": "eq", "value": 1 } }
-                        ],
-                        "Result_EvaluationPackage": { "overrideResponse": "Accept", "overrideResponseExplanation": "erav_kanade_promise_accept_reason", "injectCOMTag":"erav_kanade_promise_accept" }
-                    }
-                ],
                 "entries_list": [
                     {
                         "ID": "com_interaction_partyInvite",

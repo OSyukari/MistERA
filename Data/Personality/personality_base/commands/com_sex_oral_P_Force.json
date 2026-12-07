@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Climax_1"
+                                "pb_com_sex_oral_P_Force_Climax_1",
+                                "pb_com_sex_oral_P_Force_Climax_9",
+                                "pb_com_sex_oral_P_Force_Climax_10"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Climax_2"
+                                "pb_com_sex_oral_P_Force_Climax_2",
+                                "pb_com_sex_oral_P_Force_Climax_11",
+                                "pb_com_sex_oral_P_Force_Climax_12"
                             ]
                         },
                         {
@@ -58,14 +62,18 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Climax_3"
+                                "pb_com_sex_oral_P_Force_Climax_3",
+                                "pb_com_sex_oral_P_Force_Climax_17",
+                                "pb_com_sex_oral_P_Force_Climax_18"
                             ]
                         },
                         {
                             "requireSelfDoer": true,
                             "_comment": "攻方 强制口交 高潮",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Climax_4"
+                                "pb_com_sex_oral_P_Force_Climax_4",
+                                "pb_com_sex_oral_P_Force_Climax_7",
+                                "pb_com_sex_oral_P_Force_Climax_8"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -88,7 +96,9 @@
                                     ],
                                     "_comment": "2.4.1 受方 被强制口交 高潮 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Climax_6"
+                                        "pb_com_sex_oral_P_Force_Climax_6",
+                                        "pb_com_sex_oral_P_Force_Climax_13",
+                                        "pb_com_sex_oral_P_Force_Climax_14"
                                     ]
                                 }
                             ],
@@ -102,7 +112,9 @@
                             ],
                             "_comment": "2.4.2 受方 被强制口交 高潮 无允许 口上文",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Climax_5"
+                                "pb_com_sex_oral_P_Force_Climax_5",
+                                "pb_com_sex_oral_P_Force_Climax_15",
+                                "pb_com_sex_oral_P_Force_Climax_16"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -152,12 +164,16 @@
                                             ],
                                             "_comment": "初体验 开始被强制口交 时停中",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_Begin_2"
+                                                "pb_com_sex_oral_P_Force_Begin_2",
+                                                "pb_com_sex_oral_P_Force_Begin_39",
+                                                "pb_com_sex_oral_P_Force_Begin_40"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Begin_1"
+                                        "pb_com_sex_oral_P_Force_Begin_1",
+                                        "pb_com_sex_oral_P_Force_Begin_21",
+                                        "pb_com_sex_oral_P_Force_Begin_22"
                                     ],
                                     "extraSelfPortraitTags": [
                                         "sex",
@@ -206,12 +222,16 @@
                                             ],
                                             "_comment": "初体验 开始被强制口交 睡眠中",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_Begin_4"
+                                                "pb_com_sex_oral_P_Force_Begin_4",
+                                                "pb_com_sex_oral_P_Force_Begin_47",
+                                                "pb_com_sex_oral_P_Force_Begin_48"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Begin_3"
+                                        "pb_com_sex_oral_P_Force_Begin_3",
+                                        "pb_com_sex_oral_P_Force_Begin_41",
+                                        "pb_com_sex_oral_P_Force_Begin_42"
                                     ],
                                     "extraSelfPortraitTags": [
                                         "sex",
@@ -244,7 +264,9 @@
                                     },
                                     "_comment": "开始 昏迷（非睡眠）",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Begin_5"
+                                        "pb_com_sex_oral_P_Force_Begin_5",
+                                        "pb_com_sex_oral_P_Force_Begin_45",
+                                        "pb_com_sex_oral_P_Force_Begin_46"
                                     ]
                                 }
                             ]
@@ -265,7 +287,9 @@
                                     },
                                     "_comment": "开始 被束缚",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Begin_7"
+                                        "pb_com_sex_oral_P_Force_Begin_7",
+                                        "pb_com_sex_oral_P_Force_Begin_35",
+                                        "pb_com_sex_oral_P_Force_Begin_36"
                                     ]
                                 },
                                 {
@@ -297,12 +321,16 @@
                                                     ],
                                                     "_comment": "初体验 玩家专用 开始被强制口交 有允许",
                                                     "responses": [
-                                                        "pb_com_sex_oral_P_Force_Begin_10"
+                                                        "pb_com_sex_oral_P_Force_Begin_10",
+                                                        "pb_com_sex_oral_P_Force_Begin_27",
+                                                        "pb_com_sex_oral_P_Force_Begin_28"
                                                     ]
                                                 }
                                             ],
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_Begin_9"
+                                                "pb_com_sex_oral_P_Force_Begin_9",
+                                                "pb_com_sex_oral_P_Force_Begin_23",
+                                                "pb_com_sex_oral_P_Force_Begin_24"
                                             ]
                                         },
                                         {
@@ -321,7 +349,9 @@
                                             ],
                                             "_comment": "初体验 开始被强制口交 有允许",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_Begin_11"
+                                                "pb_com_sex_oral_P_Force_Begin_11",
+                                                "pb_com_sex_oral_P_Force_Begin_33",
+                                                "pb_com_sex_oral_P_Force_Begin_34"
                                             ]
                                         },
                                         {
@@ -340,7 +370,9 @@
                                             ],
                                             "_comment": "初体验 开始被强制口交 未允许 好意",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_Begin_12"
+                                                "pb_com_sex_oral_P_Force_Begin_12",
+                                                "pb_com_sex_oral_P_Force_Begin_19",
+                                                "pb_com_sex_oral_P_Force_Begin_20"
                                             ]
                                         }
                                     ],
@@ -357,7 +389,9 @@
                                     ],
                                     "_comment": "初体验 开始被强制口交 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Begin_8"
+                                        "pb_com_sex_oral_P_Force_Begin_8",
+                                        "pb_com_sex_oral_P_Force_Begin_37",
+                                        "pb_com_sex_oral_P_Force_Begin_38"
                                     ]
                                 },
                                 {
@@ -376,7 +410,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被强制口交 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Begin_13"
+                                        "pb_com_sex_oral_P_Force_Begin_13",
+                                        "pb_com_sex_oral_P_Force_Begin_29",
+                                        "pb_com_sex_oral_P_Force_Begin_30"
                                     ]
                                 },
                                 {
@@ -393,7 +429,9 @@
                                     ],
                                     "_comment": "2.2.1 开始被强制口交 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Begin_14"
+                                        "pb_com_sex_oral_P_Force_Begin_14",
+                                        "pb_com_sex_oral_P_Force_Begin_17",
+                                        "pb_com_sex_oral_P_Force_Begin_18"
                                     ]
                                 }
                             ],
@@ -410,7 +448,9 @@
                             ],
                             "_comment": "2.2.2 开始被强制口交 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Begin_6"
+                                "pb_com_sex_oral_P_Force_Begin_6",
+                                "pb_com_sex_oral_P_Force_Begin_31",
+                                "pb_com_sex_oral_P_Force_Begin_32"
                             ]
                         },
                         {
@@ -437,12 +477,16 @@
                                     ],
                                     "_comment": "对方初体验 开始被强制口交（使用对方嘴的一方）",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Begin_16"
+                                        "pb_com_sex_oral_P_Force_Begin_16",
+                                        "pb_com_sex_oral_P_Force_Begin_25",
+                                        "pb_com_sex_oral_P_Force_Begin_26"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Begin_15"
+                                "pb_com_sex_oral_P_Force_Begin_15",
+                                "pb_com_sex_oral_P_Force_Begin_43",
+                                "pb_com_sex_oral_P_Force_Begin_44"
                             ]
                         }
                     ],
@@ -487,7 +531,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被强制口交 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_1"
+                                        "pb_com_sex_oral_P_Force_1",
+                                        "pb_com_sex_oral_P_Force_49",
+                                        "pb_com_sex_oral_P_Force_50"
                                     ],
                                     "variants": [
                                         {
@@ -507,7 +553,9 @@
                                             ],
                                             "_comment": "初体验 时停中 被强制口交",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_2"
+                                                "pb_com_sex_oral_P_Force_2",
+                                                "pb_com_sex_oral_P_Force_71",
+                                                "pb_com_sex_oral_P_Force_72"
                                             ]
                                         }
                                     ]
@@ -538,7 +586,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被强制口交 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_3"
+                                        "pb_com_sex_oral_P_Force_3",
+                                        "pb_com_sex_oral_P_Force_83",
+                                        "pb_com_sex_oral_P_Force_84"
                                     ],
                                     "variants": [
                                         {
@@ -558,7 +608,9 @@
                                             ],
                                             "_comment": "初体验 睡眠中 被强制口交",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_4"
+                                                "pb_com_sex_oral_P_Force_4",
+                                                "pb_com_sex_oral_P_Force_95",
+                                                "pb_com_sex_oral_P_Force_96"
                                             ]
                                         },
                                         {
@@ -579,7 +631,9 @@
                                             ],
                                             "_comment": "初体验 睡眠中 被强制口交",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_5"
+                                                "pb_com_sex_oral_P_Force_5",
+                                                "pb_com_sex_oral_P_Force_97",
+                                                "pb_com_sex_oral_P_Force_98"
                                             ]
                                         }
                                     ]
@@ -604,7 +658,9 @@
                                     },
                                     "_comment": "受方 昏迷（非睡眠）",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_6"
+                                        "pb_com_sex_oral_P_Force_6",
+                                        "pb_com_sex_oral_P_Force_79",
+                                        "pb_com_sex_oral_P_Force_80"
                                     ]
                                 }
                             ]
@@ -616,7 +672,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_7"
+                                "pb_com_sex_oral_P_Force_7",
+                                "pb_com_sex_oral_P_Force_51",
+                                "pb_com_sex_oral_P_Force_52"
                             ],
                             "variants": [
                                 {
@@ -625,7 +683,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_8"
+                                        "pb_com_sex_oral_P_Force_8",
+                                        "pb_com_sex_oral_P_Force_105",
+                                        "pb_com_sex_oral_P_Force_106"
                                     ],
                                     "variants": [
                                         {
@@ -643,7 +703,9 @@
                                             ],
                                             "_comment": "对方初体验 被强制口交（使用对方嘴的一方）",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_9"
+                                                "pb_com_sex_oral_P_Force_9",
+                                                "pb_com_sex_oral_P_Force_93",
+                                                "pb_com_sex_oral_P_Force_94"
                                             ]
                                         }
                                     ]
@@ -663,7 +725,9 @@
                                     ],
                                     "_comment": "对方初体验 被强制口交（使用对方嘴的一方）",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_10"
+                                        "pb_com_sex_oral_P_Force_10",
+                                        "pb_com_sex_oral_P_Force_69",
+                                        "pb_com_sex_oral_P_Force_70"
                                     ]
                                 }
                             ]
@@ -697,7 +761,9 @@
                                             },
                                             "_comment": "受方（被束缚） 判定成功",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_13"
+                                                "pb_com_sex_oral_P_Force_13",
+                                                "pb_com_sex_oral_P_Force_37",
+                                                "pb_com_sex_oral_P_Force_38"
                                             ]
                                         },
                                         {
@@ -728,13 +794,17 @@
                                                             ],
                                                             "_comment": "初体验 玩家专用 被强制口交 有允许",
                                                             "responses": [
-                                                                "pb_com_sex_oral_P_Force_16"
+                                                                "pb_com_sex_oral_P_Force_16",
+                                                                "pb_com_sex_oral_P_Force_85",
+                                                                "pb_com_sex_oral_P_Force_86"
                                                             ]
                                                         }
                                                     ],
                                                     "_comment": "玩家专用（无允许兜底）",
                                                     "responses": [
-                                                        "pb_com_sex_oral_P_Force_15"
+                                                        "pb_com_sex_oral_P_Force_15",
+                                                        "pb_com_sex_oral_P_Force_103",
+                                                        "pb_com_sex_oral_P_Force_104"
                                                     ]
                                                 },
                                                 {
@@ -752,7 +822,9 @@
                                                     ],
                                                     "_comment": "初体验 被强制口交 有允许（还不习惯）",
                                                     "responses": [
-                                                        "pb_com_sex_oral_P_Force_17"
+                                                        "pb_com_sex_oral_P_Force_17",
+                                                        "pb_com_sex_oral_P_Force_43",
+                                                        "pb_com_sex_oral_P_Force_44"
                                                     ]
                                                 },
                                                 {
@@ -771,7 +843,9 @@
                                                     ],
                                                     "_comment": "初体验 被强制口交 未允许 好意（还不习惯）",
                                                     "responses": [
-                                                        "pb_com_sex_oral_P_Force_18"
+                                                        "pb_com_sex_oral_P_Force_18",
+                                                        "pb_com_sex_oral_P_Force_61",
+                                                        "pb_com_sex_oral_P_Force_62"
                                                     ]
                                                 }
                                             ],
@@ -787,7 +861,9 @@
                                             ],
                                             "_comment": "初体验 被强制口交 未允许 敌意",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_14"
+                                                "pb_com_sex_oral_P_Force_14",
+                                                "pb_com_sex_oral_P_Force_107",
+                                                "pb_com_sex_oral_P_Force_108"
                                             ]
                                         },
                                         {
@@ -821,7 +897,9 @@
                                                             ],
                                                             "_comment": "2.1.5  玩家专用的 刚睡醒时的 被强制口交 有允许 口上文",
                                                             "responses": [
-                                                                "pb_com_sex_oral_P_Force_21"
+                                                                "pb_com_sex_oral_P_Force_21",
+                                                                "pb_com_sex_oral_P_Force_73",
+                                                                "pb_com_sex_oral_P_Force_74"
                                                             ]
                                                         },
                                                         {
@@ -841,7 +919,9 @@
                                                             ],
                                                             "_comment": "2.2.7 玩家专用的 刚睡醒时的 被强制口交 无允许 好意 口上文",
                                                             "responses": [
-                                                                "pb_com_sex_oral_P_Force_22"
+                                                                "pb_com_sex_oral_P_Force_22",
+                                                                "pb_com_sex_oral_P_Force_81",
+                                                                "pb_com_sex_oral_P_Force_82"
                                                             ]
                                                         }
                                                     ],
@@ -856,12 +936,16 @@
                                                         "submissive"
                                                     ],
                                                     "responses": [
-                                                        "pb_com_sex_oral_P_Force_20"
+                                                        "pb_com_sex_oral_P_Force_20",
+                                                        "pb_com_sex_oral_P_Force_39",
+                                                        "pb_com_sex_oral_P_Force_40"
                                                     ]
                                                 }
                                             ],
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_19"
+                                                "pb_com_sex_oral_P_Force_19",
+                                                "pb_com_sex_oral_P_Force_59",
+                                                "pb_com_sex_oral_P_Force_60"
                                             ]
                                         },
                                         {
@@ -880,7 +964,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被强制口交 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_23"
+                                                "pb_com_sex_oral_P_Force_23",
+                                                "pb_com_sex_oral_P_Force_53",
+                                                "pb_com_sex_oral_P_Force_54"
                                             ]
                                         }
                                     ],
@@ -898,7 +984,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_12"
+                                        "pb_com_sex_oral_P_Force_12",
+                                        "pb_com_sex_oral_P_Force_41",
+                                        "pb_com_sex_oral_P_Force_42"
                                     ]
                                 },
                                 {
@@ -920,18 +1008,24 @@
                                                     },
                                                     "_comment": "受方（被束缚） 判定失败",
                                                     "responses": [
-                                                        "pb_com_sex_oral_P_Force_26"
+                                                        "pb_com_sex_oral_P_Force_26",
+                                                        "pb_com_sex_oral_P_Force_67",
+                                                        "pb_com_sex_oral_P_Force_68"
                                                     ]
                                                 }
                                             ],
                                             "_comment": "受方（被束缚）",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_25"
+                                                "pb_com_sex_oral_P_Force_25",
+                                                "pb_com_sex_oral_P_Force_75",
+                                                "pb_com_sex_oral_P_Force_76"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_24"
+                                        "pb_com_sex_oral_P_Force_24",
+                                        "pb_com_sex_oral_P_Force_89",
+                                        "pb_com_sex_oral_P_Force_90"
                                     ]
                                 },
                                 {
@@ -964,7 +1058,9 @@
                                                     ],
                                                     "_comment": "2.1.5  玩家专用的 刚睡醒时的 被强制口交 有允许 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_oral_P_Force_29"
+                                                        "pb_com_sex_oral_P_Force_29",
+                                                        "pb_com_sex_oral_P_Force_47",
+                                                        "pb_com_sex_oral_P_Force_48"
                                                     ]
                                                 },
                                                 {
@@ -984,7 +1080,9 @@
                                                     ],
                                                     "_comment": "2.2.7 玩家专用的 刚睡醒时的 被强制口交 无允许 好意 口上文",
                                                     "responses": [
-                                                        "pb_com_sex_oral_P_Force_30"
+                                                        "pb_com_sex_oral_P_Force_30",
+                                                        "pb_com_sex_oral_P_Force_77",
+                                                        "pb_com_sex_oral_P_Force_78"
                                                     ]
                                                 }
                                             ],
@@ -999,13 +1097,17 @@
                                                 "submissive"
                                             ],
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_28"
+                                                "pb_com_sex_oral_P_Force_28",
+                                                "pb_com_sex_oral_P_Force_91",
+                                                "pb_com_sex_oral_P_Force_92"
                                             ]
                                         }
                                     ],
                                     "_comment": "受方 刚睡醒",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_27"
+                                        "pb_com_sex_oral_P_Force_27",
+                                        "pb_com_sex_oral_P_Force_63",
+                                        "pb_com_sex_oral_P_Force_64"
                                     ]
                                 },
                                 {
@@ -1036,13 +1138,17 @@
                                                     ],
                                                     "_comment": "初体验 玩家专用 被强制口交 有允许",
                                                     "responses": [
-                                                        "pb_com_sex_oral_P_Force_33"
+                                                        "pb_com_sex_oral_P_Force_33",
+                                                        "pb_com_sex_oral_P_Force_65",
+                                                        "pb_com_sex_oral_P_Force_66"
                                                     ]
                                                 }
                                             ],
                                             "_comment": "玩家专用（无允许兜底）",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_32"
+                                                "pb_com_sex_oral_P_Force_32",
+                                                "pb_com_sex_oral_P_Force_99",
+                                                "pb_com_sex_oral_P_Force_100"
                                             ]
                                         },
                                         {
@@ -1060,7 +1166,9 @@
                                             ],
                                             "_comment": "初体验 被强制口交 有允许（还不习惯）",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_34"
+                                                "pb_com_sex_oral_P_Force_34",
+                                                "pb_com_sex_oral_P_Force_57",
+                                                "pb_com_sex_oral_P_Force_58"
                                             ]
                                         },
                                         {
@@ -1079,7 +1187,9 @@
                                             ],
                                             "_comment": "初体验 被强制口交 未允许 好意（还不习惯）",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_35"
+                                                "pb_com_sex_oral_P_Force_35",
+                                                "pb_com_sex_oral_P_Force_87",
+                                                "pb_com_sex_oral_P_Force_88"
                                             ]
                                         }
                                     ],
@@ -1095,7 +1205,9 @@
                                     ],
                                     "_comment": "初体验 被强制口交 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_31"
+                                        "pb_com_sex_oral_P_Force_31",
+                                        "pb_com_sex_oral_P_Force_45",
+                                        "pb_com_sex_oral_P_Force_46"
                                     ]
                                 },
                                 {
@@ -1115,7 +1227,9 @@
                                     ],
                                     "_comment": "2.1.4 ($self$) 被强制口交 结果负面 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_36"
+                                        "pb_com_sex_oral_P_Force_36",
+                                        "pb_com_sex_oral_P_Force_55",
+                                        "pb_com_sex_oral_P_Force_56"
                                     ]
                                 }
                             ],
@@ -1136,7 +1250,9 @@
                             ],
                             "_comment": "2.2.6 ($self$) 被强制口交 结果负面 未允许 口上文",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_11"
+                                "pb_com_sex_oral_P_Force_11",
+                                "pb_com_sex_oral_P_Force_101",
+                                "pb_com_sex_oral_P_Force_102"
                             ]
                         }
                     ],
@@ -1162,7 +1278,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Refuse_1"
+                                "pb_com_sex_oral_P_Force_Refuse_1",
+                                "pb_com_sex_oral_P_Force_Refuse_10",
+                                "pb_com_sex_oral_P_Force_Refuse_11"
                             ]
                         },
                         {
@@ -1215,13 +1333,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的 指令失败拒绝 被强制口交 口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_oral_P_Force_Refuse_4"
+                                                "pb_com_sex_oral_P_Force_Refuse_4",
+                                                "pb_com_sex_oral_P_Force_Refuse_12",
+                                                "pb_com_sex_oral_P_Force_Refuse_13"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的 指令失败拒绝 被强制口交 口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Refuse_3"
+                                        "pb_com_sex_oral_P_Force_Refuse_3",
+                                        "pb_com_sex_oral_P_Force_Refuse_20",
+                                        "pb_com_sex_oral_P_Force_Refuse_21"
                                     ]
                                 },
                                 {
@@ -1241,7 +1363,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被强制口交 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Refuse_5"
+                                        "pb_com_sex_oral_P_Force_Refuse_5",
+                                        "pb_com_sex_oral_P_Force_Refuse_8",
+                                        "pb_com_sex_oral_P_Force_Refuse_9"
                                     ]
                                 },
                                 {
@@ -1260,12 +1384,16 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被强制口交 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Refuse_6"
+                                        "pb_com_sex_oral_P_Force_Refuse_6",
+                                        "pb_com_sex_oral_P_Force_Refuse_14",
+                                        "pb_com_sex_oral_P_Force_Refuse_15"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Refuse_2"
+                                "pb_com_sex_oral_P_Force_Refuse_2",
+                                "pb_com_sex_oral_P_Force_Refuse_18",
+                                "pb_com_sex_oral_P_Force_Refuse_19"
                             ]
                         },
                         {
@@ -1276,7 +1404,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Refuse_7"
+                                "pb_com_sex_oral_P_Force_Refuse_7",
+                                "pb_com_sex_oral_P_Force_Refuse_16",
+                                "pb_com_sex_oral_P_Force_Refuse_17"
                             ]
                         }
                     ],
@@ -1295,7 +1425,9 @@
                             "requireSelfDoer": true,
                             "_comment": "施方 com_sex_oral_P_Force 进行中",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Ongoing_1"
+                                "pb_com_sex_oral_P_Force_Ongoing_1",
+                                "pb_com_sex_oral_P_Force_Ongoing_4",
+                                "pb_com_sex_oral_P_Force_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -1305,7 +1437,9 @@
                             "requireSelfReceiver": true,
                             "_comment": "TODO Receiver 进行中",
                             "responses": [
-                                "pb_com_sex_oral_P_Force_Ongoing_2"
+                                "pb_com_sex_oral_P_Force_Ongoing_2",
+                                "pb_com_sex_oral_P_Force_Ongoing_6",
+                                "pb_com_sex_oral_P_Force_Ongoing_7"
                             ],
                             "variants": [
                                 {
@@ -1314,7 +1448,9 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_sex_oral_P_Force_Ongoing_3"
+                                        "pb_com_sex_oral_P_Force_Ongoing_3",
+                                        "pb_com_sex_oral_P_Force_Ongoing_8",
+                                        "pb_com_sex_oral_P_Force_Ongoing_9"
                                     ]
                                 }
                             ],
@@ -1331,74 +1467,210 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_oral_P_Force_Climax_1": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Climax_2": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Climax_3": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Climax_4": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Climax_5": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Climax_6": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_1": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_2": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_3": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_4": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_5": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_6": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_7": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_8": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_9": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_10": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_11": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_12": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_13": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_14": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_15": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Begin_16": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_1": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_2": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_3": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_4": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_5": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_6": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_7": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_8": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_9": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_10": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_11": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_12": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_13": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_14": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_15": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_16": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_17": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_18": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_19": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_20": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_21": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_22": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_23": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_24": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_25": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_26": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_27": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_28": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_29": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_30": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_31": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_32": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_33": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_34": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_35": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_36": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Refuse_1": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Refuse_2": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Refuse_3": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Refuse_4": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Refuse_5": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Refuse_6": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Refuse_7": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_oral_P_Force_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_oral_P_Force_Climax_1": "在停住的时间里，$self$依旧保持着静止的姿态，身体却本能地绷紧，在被深喉的窒息感里达到高潮。",
+                "pb_com_sex_oral_P_Force_Climax_2": "睡梦中的$self$猛地抓紧了身下的床单，喉咙里漏出一声闷哼，随后长长地吐出一口气。",
+                "pb_com_sex_oral_P_Force_Climax_3": "昏迷中的$self$脸色依旧苍白，身体却在强烈的刺激下猛地弓起又软倒回去。",
+                "pb_com_sex_oral_P_Force_Climax_4": "\"别吐出来……全吞下去！\"$self$按紧$target$的后脑勺猛地顶进最深处，浑身绷紧地射进对方喉咙里。",
+                "pb_com_sex_oral_P_Force_Climax_5": "就算满心抗拒，身体还是在持续的窒息和刺激下失控了，$self$咬紧牙关含糊闷哼着泄了出来。",
+                "pb_com_sex_oral_P_Force_Climax_6": "\"唔……！\"$self$喉咙被堵着说不出话，只能猛地抓紧$target$的裤腿，浑身颤抖着达到高潮。",
+                "pb_com_sex_oral_P_Force_Begin_1": "$self$停在静止的空气里，嘴角被撑得发白，脸上却没有半点痛苦或挣扎。",
+                "pb_com_sex_oral_P_Force_Begin_2": "$self$定在原地，嘴唇被硬生生撑开，眼神却还停在半空没有任何焦距。",
+                "pb_com_sex_oral_P_Force_Begin_3": "$self$呼吸沉重地睡着，嘴里被塞满时只是无意识地偏了偏头，人还陷在梦里。",
+                "pb_com_sex_oral_P_Force_Begin_4": "$self$睡得很沉，喉咙初次被这样顶住时他痛得皱紧了眉，嘴里漏出一声闷哼却没醒。",
+                "pb_com_sex_oral_P_Force_Begin_5": "$self$瘫软地昏迷着，脸色发白，嘴唇被硬生生捅开时毫无反抗之力。",
+                "pb_com_sex_oral_P_Force_Begin_6": "$self$喉咙被顶得生疼，眼睛瞪得大大的，双手抵在$target$胯上拼命想把人推开。",
+                "pb_com_sex_oral_P_Force_Begin_7": "$self$被捆着动弹不得，喉咙刚被顶住就剧烈咳嗽起来，眼角泛红地瞪着$target$。",
+                "pb_com_sex_oral_P_Force_Begin_8": "喉咙被硬生生捅开，一股剧痛和反胃直冲上来，$self$眼泪哗地流下来，双手拼命推拒$target$的大腿。",
+                "pb_com_sex_oral_P_Force_Begin_9": "突然被按着脑袋往下吞，$self$吓了一跳，看清是$target$后才强忍着咳嗽张开喉咙。",
+                "pb_com_sex_oral_P_Force_Begin_10": "第一次被这么粗暴地顶进喉咙，$self$眼泪一下子涌了出来，却还是强忍着干呕抓紧了$target$的衣角。",
+                "pb_com_sex_oral_P_Force_Begin_11": "$self$闭着眼硬撑着张开嘴，陌生的粗硬直顶到喉咙口，痛得他眼泪直往下掉。",
+                "pb_com_sex_oral_P_Force_Begin_12": "突然被按着头塞进肉棒，$self$差点呛到，看在是$target$的份上才咬牙忍住没推开。",
+                "pb_com_sex_oral_P_Force_Begin_13": "$self$闭上眼配合着张大嘴，任由$target$抓着自己的头发往深处顶，脸颊泛起顺从的红晕。",
+                "pb_com_sex_oral_P_Force_Begin_14": "虽然$target$动作粗暴了点，$self$脸上还是热了起来，迟疑了半秒便乖乖仰起头张开嘴。",
+                "pb_com_sex_oral_P_Force_Begin_15": "$self$低头看着跪在身前的$target$，双手稳稳按住对方的太阳穴，腰腹直接往前一挺。",
+                "pb_com_sex_oral_P_Force_Begin_16": "看着$target$第一次被顶进喉咙时手足无措的样子，$self$动作顿了一瞬，随后反而更用力地按住对方后脑。",
+                "pb_com_sex_oral_P_Force_1": "时间还冻在原地，$self$面无表情地任人摆布，喉咙被顶得一鼓一鼓也毫无知觉。",
+                "pb_com_sex_oral_P_Force_2": "$self$依旧定在静止的时间里，第一次被强行深喉的身体没有任何反应，神情一片空白。",
+                "pb_com_sex_oral_P_Force_3": "$self$还在沉睡，肉棒撞到喉咙深处时他只是喘息重了些，整个人依旧软绵绵的。",
+                "pb_com_sex_oral_P_Force_4": "睡梦中的$self$被反复顶撞着喉咙，痛得在梦里直抽气，眼角渗出泪水却仍没睁眼。",
+                "pb_com_sex_oral_P_Force_5": "$self$还在沉睡，被硬生生塞入深处的窒息感让他呼吸急促起来，嘴角溢出了口水。",
+                "pb_com_sex_oral_P_Force_6": "$self$依旧昏迷着，喉咙被反复顶开时只是身体随着撞击轻轻晃动，人却半点不知。",
+                "pb_com_sex_oral_P_Force_7": "$self$抓住$target$的头发控制着深浅，听着嘴里传来的含糊水声，呼吸渐渐变得粗重。",
+                "pb_com_sex_oral_P_Force_8": "口腔和喉咙紧致得要命，$self$仰起头舒了口气，双手按着$target$的脑袋大开大合地挺动。",
+                "pb_com_sex_oral_P_Force_9": "看着$target$虽然生疏却渐渐顺从着吞下整根肉棒，$self$舒服得眯起眼：\"……对，就是这样吞下去。\"",
+                "pb_com_sex_oral_P_Force_10": "$self$稍微放慢了一点挺腰的幅度，低头看着眼泪汪汪的$target$：\"放松点，越紧我越难动。\"",
+                "pb_com_sex_oral_P_Force_11": "$self$猛地推开$target$狠狠抹了把嘴，瞪着对方喘气：\"你想呛死我吗！别往里捅了！\"",
+                "pb_com_sex_oral_P_Force_12": "原本只是被动承受，被撞到一半$self$自己也跟着脸热起来，喉咙不知不觉跟着收缩。",
+                "pb_com_sex_oral_P_Force_13": "$self$被绑着没法躲，只能仰起头顺着撞击大口换气，眼神迷离地吞咽着嘴里的肉棒。",
+                "pb_com_sex_oral_P_Force_14": "$self$憋着泪水勉强承受着抽插，只盼着$target$快点射出来好结束这场折磨。",
+                "pb_com_sex_oral_P_Force_15": "$self$没想到自己这样被动承受居然让$target$这么受用，脸瞬间红透，呼吸也跟着热了起来。",
+                "pb_com_sex_oral_P_Force_16": "虽然喉咙又酸又痛，但听着头顶$target$满足的喘息，$self$红着脸把下巴抬高了些让对方顶得更顺。",
+                "pb_com_sex_oral_P_Force_17": "$self$一边被顶弄一边留意着$target$的反应，总算找对了换气的空当，不再像刚才那么呛。",
+                "pb_com_sex_oral_P_Force_18": "听见$target$好像挺舒服的，$self$紧绷的肩膀稍微塌下来一点，继续乖乖张大嘴。",
+                "pb_com_sex_oral_P_Force_19": "$self$刚睁眼就觉出嘴里被塞得满满当当，呛咳了两声，慌忙扶住$target$的腿稳住重心。",
+                "pb_com_sex_oral_P_Force_20": "$self$刚醒过来还没弄清状况，喉咙就被肉棒撞得发疼，吓得眼眶发红却不敢乱动。",
+                "pb_com_sex_oral_P_Force_21": "$self$半梦半醒间被人按着脑袋含住肉棒，动作有些懒散，含糊呜咽了一声又顺从地放松喉咙。",
+                "pb_com_sex_oral_P_Force_22": "$self$迷糊地承受着$target$的撞击，听见$target$喘息重了，才半睁开眼软软地望了对方一眼。",
+                "pb_com_sex_oral_P_Force_23": "喉咙被撞得又麻又热，$self$反而跟着兴奋起来，眼神亮晶晶地看着头顶的$target$。",
+                "pb_com_sex_oral_P_Force_24": "$self$猛地往后仰头挣脱出来，扶着膝盖剧烈咳嗽，眼角全是泪水：\"……别这么硬顶！\"",
+                "pb_com_sex_oral_P_Force_25": "$self$被捆着动弹不得，喉咙一阵阵抽痛反胃，只能闭紧眼睛发出痛苦的呜咽。",
+                "pb_com_sex_oral_P_Force_26": "肉棒狠狠撞进喉咙深处，$self$被绑着没法躲，呛得剧烈干呕起来：\"咳——放开！\"",
+                "pb_com_sex_oral_P_Force_27": "$self$刚醒过来脑子还有点懵，突然被顶到喉咙口，呛得眼泪在眼眶里直打转。",
+                "pb_com_sex_oral_P_Force_28": "$self$刚睁眼就发现嘴里被硬塞着东西，吓得呼吸乱成一团，却不敢乱动。",
+                "pb_com_sex_oral_P_Force_29": "$self$睡眼惺忪地被动含着肉棒，没怎么反抗，只是趁对方退出来时小声喘了口气。",
+                "pb_com_sex_oral_P_Force_30": "$self$迷糊地任由$target$动作，嗓音软绵绵的：\"……一大早就这么折腾人啊。\"",
+                "pb_com_sex_oral_P_Force_31": "喉咙被捅得生疼，$self$再也忍不住剧烈咳嗽起来，眼泪哗地掉下来，胃里翻江倒海。",
+                "pb_com_sex_oral_P_Force_32": "$self$被顶得直犯恶心，咳嗽了好几声才缓过来，小声抱怨了一句：\"这也太深了……\"",
+                "pb_com_sex_oral_P_Force_33": "实在受不了这么深的顶撞，$self$呛得眼泪直掉，还是红着脸擦干眼角：\"对不起，再让我缓一下……\"",
+                "pb_com_sex_oral_P_Force_34": "$self$咳嗽着挣开嘴，脸上又急又窘：\"抱歉……第一次这样，老是忍不住干呕。\"",
+                "pb_com_sex_oral_P_Force_35": "刚一顶到喉咙口就剧烈干呕起来，$self$憋得满脸通红，手忙脚乱地扶住$target$的腿。",
+                "pb_com_sex_oral_P_Force_36": "不小心被顶到最深处呛住了，$self$松口咳嗽起来，有些抱歉地看着$target$：\"……抱歉，太深了我咽不下。\"",
+                "pb_com_sex_oral_P_Force_Refuse_1": "$self$直接摇头后退一步，盯着下令的$target$：\"这种强迫人的事我不干，你自己上吧。\"",
+                "pb_com_sex_oral_P_Force_Refuse_2": "$self$沉下脸直接把人推开，冷声道：\"别碰我，少拿这套压人！\"",
+                "pb_com_sex_oral_P_Force_Refuse_3": "$self$刚睁眼就见对方想按自己的头，皱起眉一把格开：\"等等，你想干什么？滚远点！\"",
+                "pb_com_sex_oral_P_Force_Refuse_4": "$self$刚醒过来还有些发晕，看着压上来的$target$摆了摆手：\"抱歉，刚睡醒实在受不了这么粗暴的。\"",
+                "pb_com_sex_oral_P_Force_Refuse_5": "$self$叹了口气，伸手抵住$target$的胸口：\"抱歉，今天喉咙不太舒服，换别的吧。\"",
+                "pb_com_sex_oral_P_Force_Refuse_6": "$self$红着脸往后退了半步，伸手拦住$target$：\"等一下，这么粗暴的事还是算了吧。\"",
+                "pb_com_sex_oral_P_Force_Refuse_7": "被$target$狠狠推开后，$self$站稳身子整理好裤子，冷哼一声：\"不识抬举。\"",
+                "pb_com_sex_oral_P_Force_Ongoing_1": "$self$专心挺腰抽插着，余光扫见旁边站着的$target$，动作微微顿了一下又继续往下顶。",
+                "pb_com_sex_oral_P_Force_Ongoing_2": "$self$被顶得喘不过气，余光瞥见旁边有人在看，更加狼狈地缩起肩膀却躲不开。",
+                "pb_com_sex_oral_P_Force_Ongoing_3": "$self$一边被迫含着肉棒吞吐，一边艰难地转头看向旁边的$target$，眼神里带着几分求助。",
+                "pb_com_sex_oral_P_Force_Refuse_8": "\"这次就算了吧。\"$self$有些不好意思地笑了笑，顺手整理好衣领，\"太硬来了我吃不消。\"",
+                "pb_com_sex_oral_P_Force_Refuse_9": "$self$摇摇头避开了$target$的视线：\"别这样逼我，我现在真做不来。\"",
+                "pb_com_sex_oral_P_Force_37": "束缚带勒紧了手腕，$self$却在反复的深喉里渐渐适应了节奏，喉咙跟着一阵阵收紧。",
+                "pb_com_sex_oral_P_Force_38": "$self$闭上眼把头靠在支撑物上，嘴里漏出几声含糊的低喘，配合着$target$的抽插。",
+                "pb_com_sex_oral_P_Force_39": "睡意被这股窒息感彻底冲散，$self$手脚发软地跪在$target$面前，只能顺从地张大嘴。",
+                "pb_com_sex_oral_P_Force_40": "$self$胆怯地抬眼瞥了$target$一下，生怕对方更加粗暴，赶紧把舌头贴得更紧了些。",
+                "pb_com_sex_oral_P_Force_41": "感受到肉棒在嘴里越涨越大，$self$呼吸急了些，居然鬼使神差地顺着节奏迎合起来。",
+                "pb_com_sex_oral_P_Force_42": "$self$嘴唇被磨得红肿，看着$target$快受不了的样子，眼底闪过几分意乱情迷。",
+                "pb_com_sex_oral_P_Force_Refuse_10": "\"别拿这种命令使唤我。\"$self$板起脸看着$target$，半点没有动手的意思。",
+                "pb_com_sex_oral_P_Force_Refuse_11": "$self$冷笑了一声，抱起胳膊站在原地：\"你想看的话，自己去按着他不就行了？\"",
+                "pb_com_sex_oral_P_Force_43": "喉咙还有些发痛，$self$却红着脸伸手扶住$target$的胯部，顺着节奏迎合上去。",
+                "pb_com_sex_oral_P_Force_44": "适应了嘴里的尺寸后，$self$憋红的脸稍微缓过来些，专心承受着$target$的抽插。",
+                "pb_com_sex_oral_P_Force_Begin_17": "$self$垂下眼睫，忍着喉咙口的胀满感，小幅度地调整呼吸好让对方更顺畅。",
+                "pb_com_sex_oral_P_Force_Begin_18": "既然是$target$，$self$也就没再挣扎，只耳根发烫地由着对方按住后脑。",
+                "pb_com_sex_oral_P_Force_45": "$self$干呕着往后躲，却又怕惹怒$target$，只能发抖地擦着嘴角不敢出声。",
+                "pb_com_sex_oral_P_Force_46": "牙齿不小心磕到对方后，$self$脸色一白，紧张地缩起脖子等着责骂。",
+                "pb_com_sex_oral_P_Force_Refuse_12": "\"先让我缓口气行不行？\"$self$揉着发胀的太阳穴往后靠了靠，\"别一上来就往嘴里塞。\"",
+                "pb_com_sex_oral_P_Force_Refuse_13": "$self$偏过头避开凑近的$target$，嗓子还有点哑：\"我现在喉咙干得很，待会儿再说吧。\"",
+                "pb_com_sex_oral_P_Force_47": "刚醒过来的$self$还带着几分懒劲，手软软地搭在$target$腰上，任由对方在嘴里磨蹭。",
+                "pb_com_sex_oral_P_Force_48": "$self$眨了眨还带着水雾的眼睛，冲$target$弯起嘴角，顺从地重新张开嘴。",
+                "pb_com_sex_oral_P_Force_49": "$self$的视线停在半空没有焦点，连呼吸都没有，只剩嘴里机械地承受着抽插。",
+                "pb_com_sex_oral_P_Force_50": "静止中的$self$没有半点动静，完全不知晓自己的嘴正被当成泄欲的工具。",
+                "pb_com_sex_oral_P_Force_51": "温热的喉口反复包裹着龟头，$self$低头盯紧$target$被撑开的嘴唇，腰腹持续往前撞击。",
+                "pb_com_sex_oral_P_Force_52": "$self$没说废话，只用动作带着$target$的节奏，每一下都结结实实地顶到最里面。",
+                "pb_com_sex_oral_P_Force_53": "$self$越吞越顺畅，不仅没躲，还伸手抱住$target$的大腿主动迎合起抽插的力道。",
+                "pb_com_sex_oral_P_Force_54": "趁着对方抽出换气的空当，$self$舔了舔湿亮的嘴唇喘息道：\"……再来深一点也没关系。\"",
+                "pb_com_sex_oral_P_Force_55": "$self$吐出肉棒揉了揉发酸的下巴，皱着眉嘀咕：\"你顶得太急了，我根本来不及换气。\"",
+                "pb_com_sex_oral_P_Force_56": "牙齿不小心刮到了上面，$self$赶紧停下来擦了擦嘴：\"疼到了吗？慢一点行不行。\"",
+                "pb_com_sex_oral_P_Force_Begin_19": "$self$浑身都在发抖，喉咙又痛又堵，红着眼眶抬起头看了$target$一眼又别开视线。",
+                "pb_com_sex_oral_P_Force_Begin_20": "这份压迫感让$self$有点害怕，却还是攥紧了拳头顺从着没有反抗。",
+                "pb_com_sex_oral_P_Force_Begin_21": "时间冻住的瞬间让$self$成了一具木偶，任由对方按着脑袋往肉棒上送。",
+                "pb_com_sex_oral_P_Force_Begin_22": "$self$定在原地，连呼吸都停着，嘴里被硬塞进来也毫无反应。",
+                "pb_com_sex_oral_P_Force_57": "喉咙被捅得一阵阵发疼，$self$眼眶红红地抬头看了一眼，深吸一口气又凑了回去。",
+                "pb_com_sex_oral_P_Force_58": "$self$擦了擦嘴角的口水，有些沮丧地小声道：\"是不是弄疼你了？\"",
+                "pb_com_sex_oral_P_Force_Begin_23": "$self$第一次被这么塞进嘴里，整个人紧绷得不行，只敢顺着$target$的力道慢慢吐气。",
+                "pb_com_sex_oral_P_Force_Begin_24": "嘴里被硬生生填满，$self$憋得眼角泛红，手指攥紧了$target$的裤腿不敢松手。",
+                "pb_com_sex_oral_P_Force_Climax_7": "高潮冲上来的瞬间$self$仰起脖子低吼了一声，腰部连着挺动几下，把精液全数灌了进去。",
+                "pb_com_sex_oral_P_Force_Climax_8": "$self$喘着粗气松开按着$target$的手，低头看着对方嘴角溢出的白浊，胸口剧烈起伏。",
+                "pb_com_sex_oral_P_Force_Begin_25": "\"别咬着牙，张开。\"$self$低头盯着眼眶发红的$target$，压低声音命令了一句。",
+                "pb_com_sex_oral_P_Force_Begin_26": "感受到口腔里紧绷又生涩的包裹感，$self$喘了口气，手掌顺势扣紧$target$的脑袋。",
+                "pb_com_sex_oral_P_Force_Begin_27": "$self$憋得满脸通红，喉咙又痛又胀，只能顺从地张大嘴让$target$进来。",
+                "pb_com_sex_oral_P_Force_Begin_28": "口腔里被撑得生疼，$self$眼眶湿润地看着$target$，手指发抖却没有推开。",
+                "pb_com_sex_oral_P_Force_Begin_29": "嘴里被塞得满满当当，$self$却没有半点抗拒，伸手扶住$target$的腰稳住重心。",
+                "pb_com_sex_oral_P_Force_Begin_30": "$self$顺着$target$按压的力道慢慢吐气，喉咙放松下来接纳着那根滚烫的肉棒。",
+                "pb_com_sex_oral_P_Force_59": "睡意还没散干净，$self$迷茫地眨了眨眼，等看清眼前的状况后耳根瞬间发烫。",
+                "pb_com_sex_oral_P_Force_60": "$self$喘着气适应了喉咙里的异物感，声音含糊不清地嘟囔了一句，还是顺从了下来。",
+                "pb_com_sex_oral_P_Force_Begin_31": "一股强烈的屈辱感和恶心感涌上来，$self$憋红了脸，眼角渗出泪水却连喊都喊不出声。",
+                "pb_com_sex_oral_P_Force_Begin_32": "$self$咬紧牙关不肯顺从，嘴里呜呜咽咽地发着狠，眼神里满是抵触和怨气。",
+                "pb_com_sex_oral_P_Force_Ongoing_4": "察觉到$target$在旁边看着，$self$干脆把对方的头按得更低，摆明了不避讳旁人。",
+                "pb_com_sex_oral_P_Force_Ongoing_5": "$self$抽空朝旁观的$target$斜了一眼，喘着气冷哼道：\"……看够了就别站那么近。\"",
+                "pb_com_sex_oral_P_Force_61": "$self$脸上烫得厉害，眼角还挂着泪花，却还是红着脸把喉咙松开让对方顶进来。",
+                "pb_com_sex_oral_P_Force_62": "虽然喉咙还是很不习惯，但既然$target$喜欢，$self$也就红着耳根忍了下来。",
+                "pb_com_sex_oral_P_Force_Refuse_14": "\"我们还没到这一步呢。\"$self$有些局促地别开脸，小声把话说清楚。",
+                "pb_com_sex_oral_P_Force_Refuse_15": "$self$轻轻推开凑过来的$target$，叹了口气：\"别闹了，我还没做好心理准备。\"",
+                "pb_com_sex_oral_P_Force_Begin_33": "喉头一阵阵发酸，$self$忍住反胃的冲动，脸颊通红地承受着$target$的动作。",
+                "pb_com_sex_oral_P_Force_Begin_34": "$self$第一次遇到这么深的侵入，嘴角很快溢出了口水，喘息乱得不成样子。",
+                "pb_com_sex_oral_P_Force_63": "睡意还没散干净，$self$手忙脚乱地扶住$target$的膝盖，才勉强稳住身体没呛到。",
+                "pb_com_sex_oral_P_Force_64": "$self$哑着嗓子含糊哼了一声，显然还没完全适应这突如其来的粗暴对待。",
+                "pb_com_sex_oral_P_Force_Begin_35": "束缚带紧紧勒着$self$的手腕，他想偏头躲开，后脑勺却被按得稳稳当当。",
+                "pb_com_sex_oral_P_Force_Begin_36": "$self$呜咽着挣扎了几下，嘴里被塞得满满当当，连一句完整的话都喊不出来。",
+                "pb_com_sex_oral_P_Force_Ongoing_6": "嘴角溢出的口水顺着下巴滴落，$self$避开旁观的$target$的视线，只管闭紧眼硬撑。",
+                "pb_com_sex_oral_P_Force_Ongoing_7": "$self$喉咙里发出压抑的干呕声，在旁人注视下连耳根都羞红了。",
+                "pb_com_sex_oral_P_Force_65": "$self$第一次被强行深喉根本掌握不好呼吸，差点憋晕过去，只能扶着$target$大口喘气。",
+                "pb_com_sex_oral_P_Force_66": "嘴里全是口水顺着下巴流下来，$self$慌忙用手背抹掉，眼神窘迫又委屈地看向$target$。",
+                "pb_com_sex_oral_P_Force_Begin_37": "$self$吓得浑身发抖，嘴里只能发出含糊惊恐的呜咽，憋得满脸涨红。",
+                "pb_com_sex_oral_P_Force_Begin_38": "这辈子头一回遭这种粗暴对待，$self$挣扎着想往后躲，后脑勺却被抓得动弹不得。",
+                "pb_com_sex_oral_P_Force_Climax_9": "$self$的眼神毫无波澜地停在半空，只有下身在静止的空气里剧烈抽动着泄了出来。",
+                "pb_com_sex_oral_P_Force_Climax_10": "连呼吸都停着的$self$没有任何表情变化，身体却一阵阵痉挛着射精了。",
+                "pb_com_sex_oral_P_Force_67": "$self$挣扎着想把头偏开，却被抓着头发拽了回去，眼泪鼻涕混着口水糊了一脸。",
+                "pb_com_sex_oral_P_Force_68": "牙齿不小心刮到了肉棒，$self$自己也被这股窒息感憋得脸色青白，喘不上气。",
+                "pb_com_sex_oral_P_Force_Begin_39": "在停住的时间里，$self$第一次被人这样撬开嘴塞入异物，整个人却一动不动。",
+                "pb_com_sex_oral_P_Force_Begin_40": "$self$的胸口没有起伏，连喉咙的吞咽反射都被冻住，任由肉棒顶到深处。",
+                "pb_com_sex_oral_P_Force_69": "虽然$target$还很笨拙，但那股生涩的紧窒感还是让$self$舒服地叹了口气。",
+                "pb_com_sex_oral_P_Force_70": "$self$按住$target$的肩膀稳住对方重心，不急不缓地借着对方口腔的湿热套弄起来。",
+                "pb_com_sex_oral_P_Force_Begin_41": "睡梦中的$self$顺着喉头的异物感咽了口唾沫，呼吸比刚才乱了些。",
+                "pb_com_sex_oral_P_Force_Begin_42": "$self$没有醒，只是眉头微微舒展开，任由肉棒在睡梦的口腔里进出。",
+                "pb_com_sex_oral_P_Force_Begin_43": "\"忍着点，别动。\"$self$呼吸沉了下来，顺着湿热的口腔一点点往深处推进。",
+                "pb_com_sex_oral_P_Force_Begin_44": "$self$居高临下地盯着$target$的脸，指节插进对方发丝里控制住节奏。",
+                "pb_com_sex_oral_P_Force_Refuse_16": "$self$盯着拒绝自己的$target$看了一会儿，收起手往后退开：\"行，这次算你运气好。\"",
+                "pb_com_sex_oral_P_Force_Refuse_17": "\"少在这儿装清高。\"$self$摆摆手转身就走，眼神阴沉得厉害。",
+                "pb_com_sex_oral_P_Force_Climax_11": "$self$没有睁眼，只是在射精的瞬间皱紧了眉头，腰腹用力往上一挺。",
+                "pb_com_sex_oral_P_Force_Climax_12": "一股热流涌了出来，$self$在睡梦里含糊地喘了一声，腿根跟着颤了几下。",
+                "pb_com_sex_oral_P_Force_71": "肉棒在停住的空气里反复捅进喉咙，$self$却连眨眼都做不到，嘴角挂着垂落的唾液。",
+                "pb_com_sex_oral_P_Force_72": "$self$保持着僵直的姿势，对口腔和喉咙承受的粗暴刺激一无所知。",
+                "pb_com_sex_oral_P_Force_Begin_45": "失去意识的$self$完全垂着脑袋，只剩浅浅的呼吸，任凭对方抓着头发往里顶。",
+                "pb_com_sex_oral_P_Force_Begin_46": "$self$昏睡不醒，四肢绵软地垂在一旁，喉咙被顶住时也只是无力地抽动了一下。",
+                "pb_com_sex_oral_P_Force_Refuse_18": "\"你少来这套。\"$self$站起身往后退开两步，盯着$target$把话堵死，\"我不吃强迫这一套。\"",
+                "pb_com_sex_oral_P_Force_Refuse_19": "$self$冷冷扫了$target$一眼，干脆利落地转过身去：\"找别人去，别来烦我。\"",
+                "pb_com_sex_oral_P_Force_73": "刚睡醒的$self$眼神还有点迷蒙，脸上带着慵懒的红晕，乖乖张开嘴由着$target$顶弄。",
+                "pb_com_sex_oral_P_Force_74": "$self$喉咙里溢出半声刚睡醒的鼻音，随后顺着$target$的力道仰起脖子，任对方进出。",
+                "pb_com_sex_oral_P_Force_75": "绳索勒得手腕生疼，$self$使劲往后仰想吐出来，却被$target$按得更加深。",
+                "pb_com_sex_oral_P_Force_76": "\"呜……咳咳！\"$self$好不容易喘上一口气，嗓子已经哑得不成样子。",
+                "pb_com_sex_oral_P_Force_77": "刚睡醒的$self$反应慢了半拍，等反应过来嘴里含着什么，耳根才慢吞吞地红透。",
+                "pb_com_sex_oral_P_Force_78": "$self$懒洋洋地半眯着眼，用舌尖轻轻顶了顶嘴里的柱身，嘴角挂着一点笑。",
+                "pb_com_sex_oral_P_Force_79": "失去意识的$self$瘫在原地，嘴唇微张着被动承受着抽插，口水顺着下巴滑落。",
+                "pb_com_sex_oral_P_Force_80": "$self$毫无知觉地垂着四肢，只偶尔在深喉的冲击下喉头轻微抽动几下。",
+                "pb_com_sex_oral_P_Force_81": "刚睡醒的身子还发软，$self$就这么半趴在$target$腿间被动迎合，脸颊泛着睡后的潮红。",
+                "pb_com_sex_oral_P_Force_82": "$self$嗓子还有些哑，趁对方稍微退出来换气的功夫喘了口气：\"……一大早这么用力啊。\"",
+                "pb_com_sex_oral_P_Force_83": "睡梦中的$self$无意识地顺着抽插的节奏咽了咽口水，随后又安静地沉回枕头上。",
+                "pb_com_sex_oral_P_Force_84": "$self$没有醒过来的迹象，只是呼吸比刚才急促，嘴唇被磨得红肿发亮。",
+                "pb_com_sex_oral_P_Force_85": "$self$忍着眼泪努力放松喉咙，听见$target$舒服的闷哼后，心里莫名松了口气。",
+                "pb_com_sex_oral_P_Force_86": "嘴里被顶得满满当当，$self$却慢慢不再那么害怕，反倒试着配合起$target$的腰部节奏。",
+                "pb_com_sex_oral_P_Force_87": "$self$既紧张又难受，呼吸完全跟不上$target$的节奏，弄得两人都有些狼狈。",
+                "pb_com_sex_oral_P_Force_88": "\"呜……对不起，我真的喘不过气。\"$self$红着眼眶退开半寸，急促地吸气。",
+                "pb_com_sex_oral_P_Force_89": "一股强烈的反胃涌上来，$self$吐出肉棒干呕了几声，皱着眉摆手：\"太深了，受不了。\"",
+                "pb_com_sex_oral_P_Force_90": "牙齿磕疼了对方，$self$自己也被呛得够呛，红着眼眶喘气：\"停一下，我喘不过气了。\"",
+                "pb_com_sex_oral_P_Force_Climax_13": "窒息感混着快感一起冲上来，$self$眼眶湿润地仰起头，腰腹剧烈抽动着泄了出来。",
+                "pb_com_sex_oral_P_Force_Climax_14": "高潮的瞬间$self$闭紧了眼，喉咙里发出含糊的呜咽，双腿软得差点跪不住。",
+                "pb_com_sex_oral_P_Force_91": "睡意被吓得一干二净，$self$浑身发冷地跪在$target$腿间，小心翼翼地配合着吞吐。",
+                "pb_com_sex_oral_P_Force_92": "$self$眼眶发红地垂着头，任由$target$抓着头发摆布，连大气都不敢喘一声。",
+                "pb_com_sex_oral_P_Force_Climax_15": "$self$浑身发抖地抓紧了膝盖，羞愤地闭上眼，眼角滚下两滴憋出来的泪。",
+                "pb_com_sex_oral_P_Force_Climax_16": "突然涌上来的高潮让$self$彻底脱了力，被按着脑袋连喘气都觉得发虚。",
+                "pb_com_sex_oral_P_Force_93": "$self$喘着粗气摸了摸$target$发红的脸颊，腰部顶得越发用力：\"第一次就能含这么深，真不错。\"",
+                "pb_com_sex_oral_P_Force_94": "湿热的喉咙随着$target$的干呕一阵阵收紧，$self$低哼一声，干脆按着头加速抽插起来。",
+                "pb_com_sex_oral_P_Force_95": "$self$在睡梦里发出一声压抑的干呕，双手无力地抓紧了床单，脖子微微往后仰。",
+                "pb_com_sex_oral_P_Force_96": "粗硬的肉棒一直捅到深处，$self$迷糊地皱紧眉头，喉咙里滚出几声含糊的痛哼。",
+                "pb_com_sex_oral_P_Force_97": "睡梦中的$self$无意识地偏了偏脸想躲开，却被按住后脑怎么也躲不掉。",
+                "pb_com_sex_oral_P_Force_98": "$self$紧闭着双眼，眉头拧成一团，在半梦半醒的痛苦边缘艰难地喘着气。",
+                "pb_com_sex_oral_P_Force_99": "笨手笨脚地磕到了牙齿，$self$顿时手足无措，红着眼眶不敢抬头。",
+                "pb_com_sex_oral_P_Force_100": "$self$喉咙痛得厉害，呼吸乱得一塌糊涂，只能眼泪汪汪地看着$target$喘气。",
+                "pb_com_sex_oral_P_Force_101": "一阵剧烈的反胃涌上来，$self$别开脸冷哼一声：\"自己有多粗心里没数？爱找谁发泄找谁去！\"",
+                "pb_com_sex_oral_P_Force_102": "$self$拉下脸往后退开，嘴角还挂着水痕，眼神里满是厌恶和抗拒。",
+                "pb_com_sex_oral_P_Force_Climax_17": "$self$毫无意识地张着嘴漏出一声喘息，下身抽搐着泄了出来。",
+                "pb_com_sex_oral_P_Force_Climax_18": "失去知觉的$self$没能发出半点声音，只有紧绷的大腿在射精后慢慢松弛下来。",
+                "pb_com_sex_oral_P_Force_Begin_47": "睡梦中的$self$被呛得喘不过气，双手无意识地在被面上胡乱抓了两下。",
+                "pb_com_sex_oral_P_Force_Begin_48": "$self$闭着眼沉睡，脸颊因为窒息感微微泛红，喉间发出含糊的呜咽。",
+                "pb_com_sex_oral_P_Force_Ongoing_8": "感觉到旁观的$target$一直盯着自己狼狈的样子，$self$羞愤地闭上眼，把脸偏到另一边。",
+                "pb_com_sex_oral_P_Force_Ongoing_9": "嘴里被塞得说不出话，$self$只能朝$target$投去一眼，喉咙里漏出几声含糊的呜咽。",
+                "pb_com_sex_oral_P_Force_103": "虽然喉咙酸痛得厉害，但看着$target$舒展下来的眉眼，$self$还是咬牙坚持住了。",
+                "pb_com_sex_oral_P_Force_104": "$self$小心翼翼地收好牙齿，忍着窒息感去迎合$target$的冲刺。",
+                "pb_com_sex_oral_P_Force_Refuse_20": "\"我刚睡醒，别烦我。\"$self$拉好衣服直接坐起来，眼神带着刚醒的不耐烦。",
+                "pb_com_sex_oral_P_Force_Refuse_21": "$self$警惕地往床边退开，冷冷盯着$target$：\"趁我刚醒就想硬来？门都没有。\"",
+                "pb_com_sex_oral_P_Force_105": "\"嗯……咽得不错。\"$self$垂眼看着$target$满是水光的嘴角，嘴角泛起几分满意的笑意。",
+                "pb_com_sex_oral_P_Force_106": "感受到肉棒每一下都撞进柔软的喉咙深处，$self$喘息越来越重，腰部节奏越发急促。",
+                "pb_com_sex_oral_P_Force_107": "喉咙痛得像是要裂开，$self$却挣脱不开，只能在泪眼模糊里默默数着时间。",
+                "pb_com_sex_oral_P_Force_108": "听着头顶满意的喘息，$self$眼神黯淡地垂下头，任由$target$抓着自己的头发发泄。"
             },
             "en-us": {}
         }

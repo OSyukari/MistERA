@@ -1184,7 +1184,7 @@
       },
       { "ID": "clothing_jp_offshoulder_onepiece" },
       { "ID": "clothing_jp_cardigan" },
-      { "ID": "clothing_jp_aoy_casual_sneakers" }
+      { "ID": "clothing_jp_casual_sneakers" }
     ],
     "_comment_defaultHairstyle": "Dyed long wavy blonde hair, parted bangs (character card + portrait).",
     "defaultHairstyle": {
@@ -1199,8 +1199,6 @@
   "middleName": "",
   "lastName": "MTSP_Char_Koharu_LastName",
   "nameDisplayFormat": "chara_fullname_lastToFirst",
-  "origin": "charOrigin_none",
   "race": "humanRace_human",
-  "raceTemplate": "humanRaceAddon_standard",
-  "startingGift": "charOriginGift_none"
+  "raceTemplate": "humanRaceAddon_standard"
 }

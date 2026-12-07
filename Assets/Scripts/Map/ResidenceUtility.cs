@@ -593,6 +593,7 @@ public static class ResidenceUtility
         AssignRoomGroups(home, groups, mainFlags);
         NameAfter(home, household[0]);
         InitializeRelationshipsBetween(household);
+        FactionGeneratorUtility.ApplyMapPlanItemDistributions(home, GetPlan(home.mapPlanID));
         return home;
     }
 

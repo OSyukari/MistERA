@@ -23,7 +23,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_Begin_1"
+                                        "pb_com_sex_oral_V_force_Begin_1",
+                                        "pb_com_sex_oral_V_force_Begin_15",
+                                        "pb_com_sex_oral_V_force_Begin_16"
                                     ]
                                 }
                             ]
@@ -42,7 +44,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_Begin_2"
+                                        "pb_com_sex_oral_V_force_Begin_2",
+                                        "pb_com_sex_oral_V_force_Begin_11",
+                                        "pb_com_sex_oral_V_force_Begin_12"
                                     ]
                                 }
                             ]
@@ -64,7 +68,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_Begin_3"
+                                        "pb_com_sex_oral_V_force_Begin_3",
+                                        "pb_com_sex_oral_V_force_Begin_9",
+                                        "pb_com_sex_oral_V_force_Begin_10"
                                     ]
                                 }
                             ]
@@ -79,12 +85,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_Begin_5"
+                                        "pb_com_sex_oral_V_force_Begin_5",
+                                        "pb_com_sex_oral_V_force_Begin_17",
+                                        "pb_com_sex_oral_V_force_Begin_18"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_V_force_Begin_4"
+                                "pb_com_sex_oral_V_force_Begin_4",
+                                "pb_com_sex_oral_V_force_Begin_13",
+                                "pb_com_sex_oral_V_force_Begin_14"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -97,7 +107,9 @@
                             },
                             "_comment": "施方 开始 com_sex_oral_V_force",
                             "responses": [
-                                "pb_com_sex_oral_V_force_Begin_6"
+                                "pb_com_sex_oral_V_force_Begin_6",
+                                "pb_com_sex_oral_V_force_Begin_7",
+                                "pb_com_sex_oral_V_force_Begin_8"
                             ]
                         }
                     ],
@@ -126,7 +138,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_1"
+                                        "pb_com_sex_oral_V_force_1",
+                                        "pb_com_sex_oral_V_force_22",
+                                        "pb_com_sex_oral_V_force_23"
                                     ]
                                 }
                             ]
@@ -145,7 +159,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_2"
+                                        "pb_com_sex_oral_V_force_2",
+                                        "pb_com_sex_oral_V_force_32",
+                                        "pb_com_sex_oral_V_force_33"
                                     ]
                                 }
                             ]
@@ -167,7 +183,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_3"
+                                        "pb_com_sex_oral_V_force_3",
+                                        "pb_com_sex_oral_V_force_14",
+                                        "pb_com_sex_oral_V_force_15"
                                     ]
                                 }
                             ]
@@ -180,7 +198,9 @@
                                         "requireEPSuccessLTE": "Failure"
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_5"
+                                        "pb_com_sex_oral_V_force_5",
+                                        "pb_com_sex_oral_V_force_16",
+                                        "pb_com_sex_oral_V_force_17"
                                     ],
                                     "variants": [
                                         {
@@ -190,7 +210,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_oral_V_force_6"
+                                                "pb_com_sex_oral_V_force_6",
+                                                "pb_com_sex_oral_V_force_20",
+                                                "pb_com_sex_oral_V_force_21"
                                             ]
                                         }
                                     ]
@@ -207,12 +229,16 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_oral_V_force_8"
+                                                "pb_com_sex_oral_V_force_8",
+                                                "pb_com_sex_oral_V_force_24",
+                                                "pb_com_sex_oral_V_force_25"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_7"
+                                        "pb_com_sex_oral_V_force_7",
+                                        "pb_com_sex_oral_V_force_26",
+                                        "pb_com_sex_oral_V_force_27"
                                     ]
                                 },
                                 {
@@ -222,12 +248,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_9"
+                                        "pb_com_sex_oral_V_force_9",
+                                        "pb_com_sex_oral_V_force_18",
+                                        "pb_com_sex_oral_V_force_19"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_V_force_4"
+                                "pb_com_sex_oral_V_force_4",
+                                "pb_com_sex_oral_V_force_30",
+                                "pb_com_sex_oral_V_force_31"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -241,7 +271,9 @@
                             },
                             "_comment": "施方 com_sex_oral_V_force 结果",
                             "responses": [
-                                "pb_com_sex_oral_V_force_10"
+                                "pb_com_sex_oral_V_force_10",
+                                "pb_com_sex_oral_V_force_12",
+                                "pb_com_sex_oral_V_force_13"
                             ],
                             "variants": [
                                 {
@@ -250,7 +282,9 @@
                                     },
                                     "_comment": "施方 com_sex_oral_V_force 结果正面",
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_11"
+                                        "pb_com_sex_oral_V_force_11",
+                                        "pb_com_sex_oral_V_force_28",
+                                        "pb_com_sex_oral_V_force_29"
                                     ]
                                 }
                             ]
@@ -273,7 +307,9 @@
                                 "requireSelfAction": false
                             },
                             "responses": [
-                                "pb_com_sex_oral_V_force_Climax_1"
+                                "pb_com_sex_oral_V_force_Climax_1",
+                                "pb_com_sex_oral_V_force_Climax_3",
+                                "pb_com_sex_oral_V_force_Climax_4"
                             ]
                         },
                         {
@@ -283,7 +319,9 @@
                             },
                             "_comment": "施方兜底（受方无法行动时也成立）",
                             "responses": [
-                                "pb_com_sex_oral_V_force_Climax_2"
+                                "pb_com_sex_oral_V_force_Climax_2",
+                                "pb_com_sex_oral_V_force_Climax_5",
+                                "pb_com_sex_oral_V_force_Climax_6"
                             ]
                         }
                     ],
@@ -305,7 +343,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "pb_com_sex_oral_V_force_Refuse_1"
+                                "pb_com_sex_oral_V_force_Refuse_1",
+                                "pb_com_sex_oral_V_force_Refuse_7",
+                                "pb_com_sex_oral_V_force_Refuse_8"
                             ]
                         },
                         {
@@ -324,12 +364,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_Refuse_3"
+                                        "pb_com_sex_oral_V_force_Refuse_3",
+                                        "pb_com_sex_oral_V_force_Refuse_9",
+                                        "pb_com_sex_oral_V_force_Refuse_10"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_V_force_Refuse_2"
+                                "pb_com_sex_oral_V_force_Refuse_2",
+                                "pb_com_sex_oral_V_force_Refuse_5",
+                                "pb_com_sex_oral_V_force_Refuse_6"
                             ]
                         },
                         {
@@ -340,7 +384,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_sex_oral_V_force_Refuse_4"
+                                "pb_com_sex_oral_V_force_Refuse_4",
+                                "pb_com_sex_oral_V_force_Refuse_11",
+                                "pb_com_sex_oral_V_force_Refuse_12"
                             ]
                         }
                     ],
@@ -363,12 +409,16 @@
                                         "targetBaseID": "PLAYER"
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_V_force_Ongoing_2"
+                                        "pb_com_sex_oral_V_force_Ongoing_2",
+                                        "pb_com_sex_oral_V_force_Ongoing_4",
+                                        "pb_com_sex_oral_V_force_Ongoing_5"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_V_force_Ongoing_1"
+                                "pb_com_sex_oral_V_force_Ongoing_1",
+                                "pb_com_sex_oral_V_force_Ongoing_6",
+                                "pb_com_sex_oral_V_force_Ongoing_7"
                             ],
                             "requirement": {
                                 "requireSelfAction": false
@@ -381,7 +431,9 @@
                             },
                             "_comment": "施方 com_sex_oral_V_force 进行中",
                             "responses": [
-                                "pb_com_sex_oral_V_force_Ongoing_3"
+                                "pb_com_sex_oral_V_force_Ongoing_3",
+                                "pb_com_sex_oral_V_force_Ongoing_8",
+                                "pb_com_sex_oral_V_force_Ongoing_9"
                             ]
                         }
                     ],
@@ -393,32 +445,84 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_oral_V_force_Begin_1": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Begin_2": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Begin_3": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Begin_4": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Begin_5": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Begin_6": "(unimplemented)",
-                "pb_com_sex_oral_V_force_1": "(unimplemented)",
-                "pb_com_sex_oral_V_force_2": "(unimplemented)",
-                "pb_com_sex_oral_V_force_3": "(unimplemented)",
-                "pb_com_sex_oral_V_force_4": "(unimplemented)",
-                "pb_com_sex_oral_V_force_5": "(unimplemented)",
-                "pb_com_sex_oral_V_force_6": "(unimplemented)",
-                "pb_com_sex_oral_V_force_7": "(unimplemented)",
-                "pb_com_sex_oral_V_force_8": "(unimplemented)",
-                "pb_com_sex_oral_V_force_9": "(unimplemented)",
-                "pb_com_sex_oral_V_force_10": "(unimplemented)",
-                "pb_com_sex_oral_V_force_11": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Climax_1": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Climax_2": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Refuse_1": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Refuse_2": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Refuse_3": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Refuse_4": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_oral_V_force_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_oral_V_force_Begin_1": "$self$僵立在停住的时间里，小穴里面被硬生生撑开，本人却连半点颤动都没有。",
+                "pb_com_sex_oral_V_force_Begin_2": "$self$还在熟睡，小穴突然被湿热的舌头顶入深处，也只是皱了皱眉心，没睁开眼。",
+                "pb_com_sex_oral_V_force_Begin_3": "昏迷中的$self$毫无知觉，小穴软绵绵地吞进那根舌头，连半点抵抗的力气都没有。",
+                "pb_com_sex_oral_V_force_Begin_4": "“呃啊……好深、别全捅进来……”$self$往后仰起脖颈，小穴内壁瞬间被湿热的舌头填满。",
+                "pb_com_sex_oral_V_force_Begin_5": "“唔……别往里面捅啊！”$self$被绑着退无可退，只能绷紧小腹承受深处的搅弄。",
+                "pb_com_sex_oral_V_force_Begin_6": "$self$托住$target$的大腿根，含糊地笑了声：“里面好紧啊，放松点。”",
+                "pb_com_sex_oral_V_force_1": "时间停在原处，$self$毫无反应地定住，小穴里面却被搅出了一层滑腻的爱液。",
+                "pb_com_sex_oral_V_force_2": "$self$睡得沉，小穴里被舌尖刮到敏感处时，腰背无意识地往上一拱又落回去。",
+                "pb_com_sex_oral_V_force_3": "昏迷的$self$没有任何清醒反应，小穴内壁却在本能驱使下分泌出大量爱液。",
+                "pb_com_sex_oral_V_force_4": "$self$紧绷着大腿喘气，小穴被舌头插来插去，发出黏腻的水声。",
+                "pb_com_sex_oral_V_force_5": "“停、停下！这么乱搅很痛啊！”$self$按住$target$的脑袋往外推，小穴里面被顶得发酸。",
+                "pb_com_sex_oral_V_force_6": "“唔——太深了，顶得生疼……！”$self$挣不开绳索，小穴里面被胡乱冲撞得难受极了。",
+                "pb_com_sex_oral_V_force_7": "“哈啊……舌头好烫、就是那里……”$self$抓紧$target$的肩头，主动挺腰迎合着深处的抽插。",
+                "pb_com_sex_oral_V_force_8": "“啊……别、别再往里顶了……”$self$动弹不得，小穴里面被舌尖舔得又软又麻，淫水直往外涌。",
+                "pb_com_sex_oral_V_force_9": "“唔……什么东西捅在里面……”$self$刚醒过来还有些发懵，低头就看见人埋在自己腿间。",
+                "pb_com_sex_oral_V_force_10": "$self$的舌根已经有些发酸，但还是撑开$target$的小穴继续往里搅动。",
+                "pb_com_sex_oral_V_force_11": "$self$把整根舌头埋进$target$的小穴里，模仿着抽插的节奏用力往深处顶弄。",
+                "pb_com_sex_oral_V_force_Climax_1": "“唔啊……里面、里面被顶到了——！”$self$猛地弓起腰，小穴剧烈收缩着喷出大股爱液。",
+                "pb_com_sex_oral_V_force_Climax_2": "“唔……里面绞得好紧，受不了了……”$self$的舌头还插在$target$小穴里，自己下身却猛地泄了出来。",
+                "pb_com_sex_oral_V_force_Refuse_1": "“这种事你自己去弄，别指使我拿舌头往里钻。”$self$沉下脸，直接回绝了$target$。",
+                "pb_com_sex_oral_V_force_Refuse_2": "“别乱来，我可没打算让你把舌头伸进来。”$self$并紧双腿，伸手挡住了$target$。",
+                "pb_com_sex_oral_V_force_Refuse_3": "“走开啦，我才刚醒，别往我下面钻……”$self$睡眼惺忪地推开$target$，把腿并得紧紧的。",
+                "pb_com_sex_oral_V_force_Refuse_4": "“行，你不肯让插那就算了。”$self$直起身擦了擦嘴角，倒也没强求。",
+                "pb_com_sex_oral_V_force_Ongoing_1": "“喂，有人在旁边看着呢……唔嗯！”$self$扭开脸，小穴里面却被舌尖顶得一阵发颤。",
+                "pb_com_sex_oral_V_force_Ongoing_2": "“唔……$target$，别在旁边光看着了……”$self$脸热得厉害，小穴被舌头搅得直淌淫水。",
+                "pb_com_sex_oral_V_force_Ongoing_3": "$self$一边用舌头在另一人的小穴里抽插，一边斜眼瞥了旁观的$target$一眼。",
+                "pb_com_sex_oral_V_force_Ongoing_4": "$self$喘着气瞄了旁观的$target$一眼，夹紧腿根，羞耻得把脸埋进了手臂里。",
+                "pb_com_sex_oral_V_force_Ongoing_5": "感受到$target$的目光落在自己敞开的下身，$self$身体发软，喘息声越发控制不住。",
+                "pb_com_sex_oral_V_force_12": "嘴唇紧贴着湿漉漉的阴唇，$self$换了口气，又把舌头深处捅了进去。",
+                "pb_com_sex_oral_V_force_13": "“别乱躲啊。”$self$稳稳按住$target$的胯部，不紧不慢地在里面来回舔刮。",
+                "pb_com_sex_oral_V_force_Refuse_5": "$self$冷下脸往后退了半步：“离我下面远点，我不喜欢这样。”",
+                "pb_com_sex_oral_V_force_Refuse_6": "“算了吧，现在没那个兴致。”$self$摇摇头，干脆地推开了凑近的$target$。",
+                "pb_com_sex_oral_V_force_Begin_7": "舌尖抵开柔软的褶皱往里钻进去，$self$感受着小穴内壁的温度，越发卖力地往前顶。",
+                "pb_com_sex_oral_V_force_Begin_8": "“别夹这么紧，我舌头进不去啦。”$self$抬头看了$target$一眼，继续往深处探。",
+                "pb_com_sex_oral_V_force_Begin_9": "$self$摊在原地沉沉昏睡，下身被整个顶进去搅弄时，只有呼吸浅浅地顿了半拍。",
+                "pb_com_sex_oral_V_force_Begin_10": "失去意识的$self$闭着眼一动不动，任凭滚烫的舌尖往小穴最里面钻。",
+                "pb_com_sex_oral_V_force_Climax_3": "舌头还在深处搅动，$self$就被这阵直接的快感送上了高潮，浑身发软地抖个不停。",
+                "pb_com_sex_oral_V_force_Climax_4": "“哈啊……不、不行了……”$self$夹紧双腿喘着粗气，温热的淫水顺着阴唇淌了一片。",
+                "pb_com_sex_oral_V_force_14": "舌头在深处反复搅动，$self$只是软软地仰躺着，脚尖偶尔无意识地勾一下。",
+                "pb_com_sex_oral_V_force_15": "$self$沉在昏迷里醒不过来，下身却被捅得水声啧啧，淫水顺着缝隙往外流。",
+                "pb_com_sex_oral_V_force_16": "光顾着往深处硬捅，根本没舔到舒服的地方，$self$烦躁地缩起腰往后躲。",
+                "pb_com_sex_oral_V_force_17": "$self$皱着眉抽了口冷气：“行了别插了，舌头硬邦邦的硌得慌。”",
+                "pb_com_sex_oral_V_force_Begin_11": "睡梦中的$self$含糊地哼了一声，腿根往两侧松开些，任由舌尖在里面搅动。",
+                "pb_com_sex_oral_V_force_Begin_12": "$self$呼吸平稳地睡着，小穴内壁顺着顶进来的力道微微收缩，却始终没醒。",
+                "pb_com_sex_oral_V_force_Begin_13": "$self$扶住$target$的肩膀稳住重心，被舌尖往里顶开的异样感让人忍不住屏住呼吸。",
+                "pb_com_sex_oral_V_force_Begin_14": "“唔嗯……”$self$喘着气低头看去，小穴紧咬着探进来的舌头，淫水很快漫到了唇边。",
+                "pb_com_sex_oral_V_force_18": "睡意一下子被小穴深处的湿热冲散了，$self$喘了口气，有点分不清是梦还是真。",
+                "pb_com_sex_oral_V_force_19": "$self$迷迷糊糊地撑起胳膊，感受到舌头在里面搅动，脸颊瞬间烧了起来。",
+                "pb_com_sex_oral_V_force_20": "被绑住的$self$拧着腰想避开，却躲不掉生硬往里戳的舌头，疼得直吸气。",
+                "pb_com_sex_oral_V_force_21": "$self$红着眼眶喘粗气：“别拿舌头这么乱捅啊，一点都不舒服……”",
+                "pb_com_sex_oral_V_force_Begin_15": "空着眼神一动不动，$self$的内壁紧紧裹着那根插进来的舌头，时间没有流动半秒。",
+                "pb_com_sex_oral_V_force_Begin_16": "$self$维持着原本的姿势停住，小穴深处涌出的湿意沾在舌面上，人却像石像般静着。",
+                "pb_com_sex_oral_V_force_Ongoing_6": "$self$懒得管旁观的$target$，抓紧身旁的支撑物，专心应付深处的抽插。",
+                "pb_com_sex_oral_V_force_Ongoing_7": "意识到$target$正盯着这边，$self$咬紧嘴唇忍住呻吟，大腿内侧却湿透了。",
+                "pb_com_sex_oral_V_force_Climax_5": "$self$喘着粗气停下舌头的动作，脸埋在$target$腿间抖了两下，脑子一片空白。",
+                "pb_com_sex_oral_V_force_Climax_6": "“哈啊……光用嘴就把自己弄射了……”$self$喘着气抹了把嘴角，无力地靠在$target$腿边。",
+                "pb_com_sex_oral_V_force_22": "$self$眼珠都不转一下，任凭舌头在自己小穴深处进出抽插，连喘息都没有。",
+                "pb_com_sex_oral_V_force_23": "静止的空气里，$self$的屄口被撑成湿润的形状，溢出的淫水挂在阴唇上不动了。",
+                "pb_com_sex_oral_V_force_24": "手脚被缚让$self$无处可逃，只能仰着头喘息，任由舌头在内壁上反复刮过。",
+                "pb_com_sex_oral_V_force_25": "$self$被深处的快感逼得腿根直抖，声音都带了颤：“唔嗯……要被你舔坏了……”",
+                "pb_com_sex_oral_V_force_26": "舌尖顶在软肉上打转的瞬间，$self$爽得长喘一声，小穴紧紧吸住了里面的舌头。",
+                "pb_com_sex_oral_V_force_27": "$self$脸颊通红地低头看着$target$，嘴角溢出一声满足的哼鸣：“再往里一点……”",
+                "pb_com_sex_oral_V_force_28": "“里面好湿，全都是你的水。”$self$喘了口气，舌尖勾着内壁敏感的褶皱打转。",
+                "pb_com_sex_oral_V_force_29": "感觉到$target$的小穴一阵阵绞紧，$self$低哼一声，加快了舌头进出的速度。",
+                "pb_com_sex_oral_V_force_Refuse_7": "$self$往后退了一步，皱着眉看$target$：“我不干这种差事，少来命令我。”",
+                "pb_com_sex_oral_V_force_Refuse_8": "“免谈，我可没兴趣给人这么口交。”$self$冷淡地摆摆手，转身站到了一旁。",
+                "pb_com_sex_oral_V_force_Begin_17": "手脚都被束缚住，$self$晃着肩膀想躲，舌头却顺着张开的屄缝钻得更深了。",
+                "pb_com_sex_oral_V_force_Begin_18": "$self$咬着牙闷哼一声：“放开我……舌头伸这么进来算什么……”",
+                "pb_com_sex_oral_V_force_30": "“嗯……”$self$偏过头闭上眼，强迫自己忍住喉咙里快要溢出来的声音。",
+                "pb_com_sex_oral_V_force_31": "湿热的舌尖不停在里面打转，$self$抓着身下的布料，胯部跟着节奏轻微起伏。",
+                "pb_com_sex_oral_V_force_Refuse_9": "$self$打了个哈欠，皱着眉把$target$往外拦：“刚睁眼就想用舌头乱捅，没门。”",
+                "pb_com_sex_oral_V_force_Refuse_10": "“唔……让我先缓口气行不行，现在不想做这个。”$self$翻身避开，含糊地拒绝道。",
+                "pb_com_sex_oral_V_force_Ongoing_8": "“看够了没？”$self$抽空冲站在旁边的$target$含糊道，嘴上紧接着又埋了回去。",
+                "pb_com_sex_oral_V_force_Ongoing_9": "$self$没理会$target$的视线，只是把舌头往更深的地方顶，发出清晰的水声。",
+                "pb_com_sex_oral_V_force_32": "梦里的$self$嘴唇微张，发出几声细碎的喘息，内壁诚实地绞紧了抽插的舌头。",
+                "pb_com_sex_oral_V_force_33": "$self$依然合着眼没醒，大腿却随着里面越来越深的顶弄轻轻颤抖起来。",
+                "pb_com_sex_oral_V_force_Refuse_11": "$self$耸耸肩退开半步：“不愿意就算了，省得我舌头累。”",
+                "pb_com_sex_oral_V_force_Refuse_12": "“算了，看你这样也没法继续。”$self$摆摆手，收回了原本想按住大腿的手。"
             },
             "en-us": {}
         }

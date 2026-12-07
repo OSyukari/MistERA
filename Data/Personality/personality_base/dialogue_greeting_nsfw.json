@@ -1,0 +1,59 @@
+{
+    "_doc": "口上loose entry文件：面对面对话问候口上（男性，personality_base，性行为分支）。由 Data/Events/DialogueGreeting.json 按目标当前性行为状态调用 DialogueGreeting_Sex_Solo / _Duo / _Group / _Raped。模板：response。",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "DialogueGreeting_Sex_Solo",
+                    "_comment": "$self$正在自慰时面对面回应$target$搭话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"呃……我现在不太方便，有什么事快说。\"",
+                        "\"哈……别、别盯着看啊，找我干嘛？\"",
+                        "\"唔……稍等一下……说吧，什么事？\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "DialogueGreeting_Sex_Duo",
+                    "_comment": "$self$正在双人性行为时面对面回应$target$搭话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"哈……我现在正忙着办正事呢，晚点再说行吗？\"",
+                        "\"唔……有事长话短说，我现在腾不开手。\"",
+                        "\"呼……什么事？我现在正忙着呢。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "DialogueGreeting_Sex_Group",
+                    "_comment": "$self$正在多人性行为时面对面回应$target$搭话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"哈啊……这边人多得乱套了，你有什么急事？\"",
+                        "\"唔……要说什么快点说，我这边实在抽不开身。\"",
+                        "\"呼……我现在顾不上别的，有事直说吧……\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "DialogueGreeting_Sex_Raped",
+                    "_comment": "$self$正在遭受强迫性行为时面对面回应$target$搭话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"呃……！快、快帮帮我……！\"",
+                        "\"唔……放开……别光看着，快来救我……！\"",
+                        "\"哈……别走……我现在挣脱不开……\""
+                    ] } ],
+                    "template": "response"
+                }
+            }
+        ]
+    }
+}

@@ -39,6 +39,7 @@
                 "com_condom_remove_byTarget_failure": "$receiver.firstname$ fails to take $doer.firstname$'s condom off.",
                 "ui_singleUse_notWorn": "$name$ is not wearing one",
                 "ui_singleUse_alreadyWorn": "$name$ is already wearing one",
+                "ui_singleUse_cannotWear": "$name$ has nothing to wear it on",
                 "ui_singleUse_discardFilled": "$name$ took off the used $item$"
             }
         }

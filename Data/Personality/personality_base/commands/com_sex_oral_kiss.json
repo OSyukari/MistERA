@@ -24,7 +24,9 @@
                             ],
                             "_comment": "时停中",
                             "responses": [
-                                "pb_com_sex_oral_kiss_Climax_1"
+                                "pb_com_sex_oral_kiss_Climax_1",
+                                "pb_com_sex_oral_kiss_Climax_12",
+                                "pb_com_sex_oral_kiss_Climax_13"
                             ]
                         },
                         {
@@ -40,7 +42,9 @@
                             ],
                             "_comment": "睡眠中",
                             "responses": [
-                                "pb_com_sex_oral_kiss_Climax_2"
+                                "pb_com_sex_oral_kiss_Climax_2",
+                                "pb_com_sex_oral_kiss_Climax_6",
+                                "pb_com_sex_oral_kiss_Climax_7"
                             ]
                         },
                         {
@@ -58,7 +62,9 @@
                             ],
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
-                                "pb_com_sex_oral_kiss_Climax_3"
+                                "pb_com_sex_oral_kiss_Climax_3",
+                                "pb_com_sex_oral_kiss_Climax_10",
+                                "pb_com_sex_oral_kiss_Climax_11"
                             ]
                         },
                         {
@@ -72,7 +78,9 @@
                             ],
                             "_comment": "2.4.1 高潮 有允许",
                             "responses": [
-                                "pb_com_sex_oral_kiss_Climax_4"
+                                "pb_com_sex_oral_kiss_Climax_4",
+                                "pb_com_sex_oral_kiss_Climax_8",
+                                "pb_com_sex_oral_kiss_Climax_9"
                             ]
                         },
                         {
@@ -83,7 +91,9 @@
                             ],
                             "_comment": "2.4.2 高潮 无允许",
                             "responses": [
-                                "pb_com_sex_oral_kiss_Climax_5"
+                                "pb_com_sex_oral_kiss_Climax_5",
+                                "pb_com_sex_oral_kiss_Climax_14",
+                                "pb_com_sex_oral_kiss_Climax_15"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -122,7 +132,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_sex_oral_kiss_Begin_1"
+                                "pb_com_sex_oral_kiss_Begin_1",
+                                "pb_com_sex_oral_kiss_Begin_31",
+                                "pb_com_sex_oral_kiss_Begin_32"
                             ],
                             "variants": [
                                 {
@@ -134,7 +146,9 @@
                                     ],
                                     "_comment": "初体验 开始接吻 时停中",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_Begin_2"
+                                        "pb_com_sex_oral_kiss_Begin_2",
+                                        "pb_com_sex_oral_kiss_Begin_17",
+                                        "pb_com_sex_oral_kiss_Begin_18"
                                     ],
                                     "requirement": {
                                         "selfTags": [
@@ -161,7 +175,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_sex_oral_kiss_Begin_3"
+                                "pb_com_sex_oral_kiss_Begin_3",
+                                "pb_com_sex_oral_kiss_Begin_27",
+                                "pb_com_sex_oral_kiss_Begin_28"
                             ],
                             "variants": [
                                 {
@@ -173,7 +189,9 @@
                                     ],
                                     "_comment": "初体验 开始接吻 睡眠中",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_Begin_4"
+                                        "pb_com_sex_oral_kiss_Begin_4",
+                                        "pb_com_sex_oral_kiss_Begin_43",
+                                        "pb_com_sex_oral_kiss_Begin_44"
                                     ],
                                     "requirement": {
                                         "selfTags": [
@@ -200,7 +218,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_Begin_5"
+                                        "pb_com_sex_oral_kiss_Begin_5",
+                                        "pb_com_sex_oral_kiss_Begin_19",
+                                        "pb_com_sex_oral_kiss_Begin_20"
                                     ]
                                 }
                             ]
@@ -215,12 +235,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_Begin_7"
+                                        "pb_com_sex_oral_kiss_Begin_7",
+                                        "pb_com_sex_oral_kiss_Begin_23",
+                                        "pb_com_sex_oral_kiss_Begin_24"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_kiss_Begin_6"
+                                "pb_com_sex_oral_kiss_Begin_6",
+                                "pb_com_sex_oral_kiss_Begin_37",
+                                "pb_com_sex_oral_kiss_Begin_38"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -242,7 +266,9 @@
                             ],
                             "_comment": "2.1.1 ($self$) 开始接吻 有允许 口上文",
                             "responses": [
-                                "pb_com_sex_oral_kiss_Begin_8"
+                                "pb_com_sex_oral_kiss_Begin_8",
+                                "pb_com_sex_oral_kiss_Begin_45",
+                                "pb_com_sex_oral_kiss_Begin_46"
                             ]
                         },
                         {
@@ -260,7 +286,9 @@
                             ],
                             "_comment": "2.2.1 ($self$) 开始接吻 未允许 口上文",
                             "responses": [
-                                "pb_com_sex_oral_kiss_Begin_9"
+                                "pb_com_sex_oral_kiss_Begin_9",
+                                "pb_com_sex_oral_kiss_Begin_33",
+                                "pb_com_sex_oral_kiss_Begin_34"
                             ]
                         },
                         {
@@ -276,7 +304,9 @@
                             ],
                             "_comment": "2.2.2 ($self$) 开始接吻 未允许 口上文",
                             "responses": [
-                                "pb_com_sex_oral_kiss_Begin_10"
+                                "pb_com_sex_oral_kiss_Begin_10",
+                                "pb_com_sex_oral_kiss_Begin_35",
+                                "pb_com_sex_oral_kiss_Begin_36"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -303,7 +333,9 @@
                                             ],
                                             "_comment": "初体验 玩家专用 开始接吻 有允许",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_Begin_12"
+                                                "pb_com_sex_oral_kiss_Begin_12",
+                                                "pb_com_sex_oral_kiss_Begin_29",
+                                                "pb_com_sex_oral_kiss_Begin_30"
                                             ],
                                             "variants": [
                                                 {
@@ -311,7 +343,9 @@
                                                         "requirePermission": true
                                                     },
                                                     "responses": [
-                                                        "pb_com_sex_oral_kiss_Begin_13"
+                                                        "pb_com_sex_oral_kiss_Begin_13",
+                                                        "pb_com_sex_oral_kiss_Begin_21",
+                                                        "pb_com_sex_oral_kiss_Begin_22"
                                                     ],
                                                     "extraSelfPortraitTags": [
                                                         "sex",
@@ -336,7 +370,9 @@
                                             ],
                                             "_comment": "初体验 开始接吻 有允许",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_Begin_14"
+                                                "pb_com_sex_oral_kiss_Begin_14",
+                                                "pb_com_sex_oral_kiss_Begin_25",
+                                                "pb_com_sex_oral_kiss_Begin_26"
                                             ]
                                         },
                                         {
@@ -352,7 +388,9 @@
                                             ],
                                             "_comment": "初体验 开始接吻 未允许 好意",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_Begin_15"
+                                                "pb_com_sex_oral_kiss_Begin_15",
+                                                "pb_com_sex_oral_kiss_Begin_47",
+                                                "pb_com_sex_oral_kiss_Begin_48"
                                             ]
                                         }
                                     ],
@@ -365,7 +403,9 @@
                                     ],
                                     "_comment": "初体验 开始接吻 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_Begin_11"
+                                        "pb_com_sex_oral_kiss_Begin_11",
+                                        "pb_com_sex_oral_kiss_Begin_41",
+                                        "pb_com_sex_oral_kiss_Begin_42"
                                     ]
                                 },
                                 {
@@ -381,7 +421,9 @@
                                     ],
                                     "_comment": "对方初体验 开始接吻",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_Begin_16"
+                                        "pb_com_sex_oral_kiss_Begin_16",
+                                        "pb_com_sex_oral_kiss_Begin_39",
+                                        "pb_com_sex_oral_kiss_Begin_40"
                                     ]
                                 }
                             ]
@@ -422,7 +464,9 @@
                             ],
                             "_comment": "2.3.1 时停中 被亲吻口上文",
                             "responses": [
-                                "pb_com_sex_oral_kiss_1"
+                                "pb_com_sex_oral_kiss_1",
+                                "pb_com_sex_oral_kiss_91",
+                                "pb_com_sex_oral_kiss_92"
                             ],
                             "variants": [
                                 {
@@ -439,7 +483,9 @@
                                     ],
                                     "_comment": "初体验 时停中 接吻",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_2"
+                                        "pb_com_sex_oral_kiss_2",
+                                        "pb_com_sex_oral_kiss_75",
+                                        "pb_com_sex_oral_kiss_76"
                                     ]
                                 }
                             ]
@@ -461,7 +507,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 亲吻口上文",
                             "responses": [
-                                "pb_com_sex_oral_kiss_3"
+                                "pb_com_sex_oral_kiss_3",
+                                "pb_com_sex_oral_kiss_65",
+                                "pb_com_sex_oral_kiss_66"
                             ],
                             "variants": [
                                 {
@@ -478,7 +526,9 @@
                                     ],
                                     "_comment": "初体验 睡眠中 接吻",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_4"
+                                        "pb_com_sex_oral_kiss_4",
+                                        "pb_com_sex_oral_kiss_37",
+                                        "pb_com_sex_oral_kiss_38"
                                     ]
                                 }
                             ]
@@ -500,7 +550,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_5"
+                                        "pb_com_sex_oral_kiss_5",
+                                        "pb_com_sex_oral_kiss_85",
+                                        "pb_com_sex_oral_kiss_86"
                                     ]
                                 }
                             ]
@@ -520,12 +572,16 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_8"
+                                                "pb_com_sex_oral_kiss_8",
+                                                "pb_com_sex_oral_kiss_73",
+                                                "pb_com_sex_oral_kiss_74"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_7"
+                                        "pb_com_sex_oral_kiss_7",
+                                        "pb_com_sex_oral_kiss_49",
+                                        "pb_com_sex_oral_kiss_50"
                                     ]
                                 },
                                 {
@@ -540,12 +596,16 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_10"
+                                                "pb_com_sex_oral_kiss_10",
+                                                "pb_com_sex_oral_kiss_99",
+                                                "pb_com_sex_oral_kiss_100"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_9"
+                                        "pb_com_sex_oral_kiss_9",
+                                        "pb_com_sex_oral_kiss_81",
+                                        "pb_com_sex_oral_kiss_82"
                                     ]
                                 },
                                 {
@@ -555,12 +615,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_11"
+                                        "pb_com_sex_oral_kiss_11",
+                                        "pb_com_sex_oral_kiss_45",
+                                        "pb_com_sex_oral_kiss_46"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_kiss_6"
+                                "pb_com_sex_oral_kiss_6",
+                                "pb_com_sex_oral_kiss_71",
+                                "pb_com_sex_oral_kiss_72"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -602,7 +666,9 @@
                                             ],
                                             "_comment": "2.1.5",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_14"
+                                                "pb_com_sex_oral_kiss_14",
+                                                "pb_com_sex_oral_kiss_61",
+                                                "pb_com_sex_oral_kiss_62"
                                             ]
                                         },
                                         {
@@ -618,7 +684,9 @@
                                             ],
                                             "_comment": "2.2.7",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_15"
+                                                "pb_com_sex_oral_kiss_15",
+                                                "pb_com_sex_oral_kiss_95",
+                                                "pb_com_sex_oral_kiss_96"
                                             ]
                                         }
                                     ],
@@ -632,7 +700,9 @@
                                         "lazy"
                                     ],
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_13"
+                                        "pb_com_sex_oral_kiss_13",
+                                        "pb_com_sex_oral_kiss_83",
+                                        "pb_com_sex_oral_kiss_84"
                                     ]
                                 },
                                 {
@@ -648,7 +718,9 @@
                                     ],
                                     "_comment": "2.1.3 亲吻 结果正面 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_16"
+                                        "pb_com_sex_oral_kiss_16",
+                                        "pb_com_sex_oral_kiss_57",
+                                        "pb_com_sex_oral_kiss_58"
                                     ]
                                 },
                                 {
@@ -676,13 +748,17 @@
                                                     ],
                                                     "_comment": "初体验 玩家专用 接吻 有允许",
                                                     "responses": [
-                                                        "pb_com_sex_oral_kiss_19"
+                                                        "pb_com_sex_oral_kiss_19",
+                                                        "pb_com_sex_oral_kiss_47",
+                                                        "pb_com_sex_oral_kiss_48"
                                                     ]
                                                 }
                                             ],
                                             "_comment": "玩家专用（无允许兜底）",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_18"
+                                                "pb_com_sex_oral_kiss_18",
+                                                "pb_com_sex_oral_kiss_59",
+                                                "pb_com_sex_oral_kiss_60"
                                             ]
                                         },
                                         {
@@ -697,7 +773,9 @@
                                             ],
                                             "_comment": "初体验 接吻 有允许（还不熟练）",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_20"
+                                                "pb_com_sex_oral_kiss_20",
+                                                "pb_com_sex_oral_kiss_63",
+                                                "pb_com_sex_oral_kiss_64"
                                             ]
                                         },
                                         {
@@ -713,7 +791,9 @@
                                             ],
                                             "_comment": "初体验 接吻 未允许 好意（还不熟练）",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_21"
+                                                "pb_com_sex_oral_kiss_21",
+                                                "pb_com_sex_oral_kiss_87",
+                                                "pb_com_sex_oral_kiss_88"
                                             ]
                                         }
                                     ],
@@ -726,7 +806,9 @@
                                     ],
                                     "_comment": "初体验 接吻 未允许 敌意",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_17"
+                                        "pb_com_sex_oral_kiss_17",
+                                        "pb_com_sex_oral_kiss_53",
+                                        "pb_com_sex_oral_kiss_54"
                                     ]
                                 },
                                 {
@@ -742,7 +824,9 @@
                                     ],
                                     "_comment": "对方初体验 接吻",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_22"
+                                        "pb_com_sex_oral_kiss_22",
+                                        "pb_com_sex_oral_kiss_79",
+                                        "pb_com_sex_oral_kiss_80"
                                     ]
                                 }
                             ],
@@ -757,7 +841,9 @@
                                 "aroused"
                             ],
                             "responses": [
-                                "pb_com_sex_oral_kiss_12"
+                                "pb_com_sex_oral_kiss_12",
+                                "pb_com_sex_oral_kiss_41",
+                                "pb_com_sex_oral_kiss_42"
                             ]
                         },
                         {
@@ -782,7 +868,9 @@
                                     ],
                                     "_comment": "2.1.5",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_24"
+                                        "pb_com_sex_oral_kiss_24",
+                                        "pb_com_sex_oral_kiss_97",
+                                        "pb_com_sex_oral_kiss_98"
                                     ]
                                 },
                                 {
@@ -798,7 +886,9 @@
                                     ],
                                     "_comment": "2.2.7",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_25"
+                                        "pb_com_sex_oral_kiss_25",
+                                        "pb_com_sex_oral_kiss_77",
+                                        "pb_com_sex_oral_kiss_78"
                                     ]
                                 }
                             ],
@@ -812,7 +902,9 @@
                                 "lazy"
                             ],
                             "responses": [
-                                "pb_com_sex_oral_kiss_23"
+                                "pb_com_sex_oral_kiss_23",
+                                "pb_com_sex_oral_kiss_101",
+                                "pb_com_sex_oral_kiss_102"
                             ]
                         },
                         {
@@ -821,7 +913,9 @@
                                 "requireTargetAction": false
                             },
                             "responses": [
-                                "pb_com_sex_oral_kiss_26"
+                                "pb_com_sex_oral_kiss_26",
+                                "pb_com_sex_oral_kiss_93",
+                                "pb_com_sex_oral_kiss_94"
                             ],
                             "variants": [
                                 {
@@ -851,7 +945,9 @@
                                             ],
                                             "_comment": "2.1.4 亲吻 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_28"
+                                                "pb_com_sex_oral_kiss_28",
+                                                "pb_com_sex_oral_kiss_39",
+                                                "pb_com_sex_oral_kiss_40"
                                             ]
                                         },
                                         {
@@ -879,13 +975,17 @@
                                                             ],
                                                             "_comment": "初体验 玩家专用 接吻 有允许",
                                                             "responses": [
-                                                                "pb_com_sex_oral_kiss_31"
+                                                                "pb_com_sex_oral_kiss_31",
+                                                                "pb_com_sex_oral_kiss_43",
+                                                                "pb_com_sex_oral_kiss_44"
                                                             ]
                                                         }
                                                     ],
                                                     "_comment": "玩家专用（无允许兜底）",
                                                     "responses": [
-                                                        "pb_com_sex_oral_kiss_30"
+                                                        "pb_com_sex_oral_kiss_30",
+                                                        "pb_com_sex_oral_kiss_89",
+                                                        "pb_com_sex_oral_kiss_90"
                                                     ]
                                                 },
                                                 {
@@ -900,7 +1000,9 @@
                                                     ],
                                                     "_comment": "初体验 接吻 有允许（还不熟练）",
                                                     "responses": [
-                                                        "pb_com_sex_oral_kiss_32"
+                                                        "pb_com_sex_oral_kiss_32",
+                                                        "pb_com_sex_oral_kiss_51",
+                                                        "pb_com_sex_oral_kiss_52"
                                                     ]
                                                 },
                                                 {
@@ -916,7 +1018,9 @@
                                                     ],
                                                     "_comment": "初体验 接吻 未允许 好意（还不熟练）",
                                                     "responses": [
-                                                        "pb_com_sex_oral_kiss_33"
+                                                        "pb_com_sex_oral_kiss_33",
+                                                        "pb_com_sex_oral_kiss_35",
+                                                        "pb_com_sex_oral_kiss_36"
                                                     ]
                                                 }
                                             ],
@@ -929,7 +1033,9 @@
                                             ],
                                             "_comment": "初体验 接吻 未允许 敌意",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_29"
+                                                "pb_com_sex_oral_kiss_29",
+                                                "pb_com_sex_oral_kiss_55",
+                                                "pb_com_sex_oral_kiss_56"
                                             ]
                                         },
                                         {
@@ -945,13 +1051,17 @@
                                             ],
                                             "_comment": "对方初体验 接吻",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_34"
+                                                "pb_com_sex_oral_kiss_34",
+                                                "pb_com_sex_oral_kiss_67",
+                                                "pb_com_sex_oral_kiss_68"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.6 亲吻 结果负面 未允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_27"
+                                        "pb_com_sex_oral_kiss_27",
+                                        "pb_com_sex_oral_kiss_69",
+                                        "pb_com_sex_oral_kiss_70"
                                     ],
                                     "requirement": {
                                         "requireSelfAction": false,
@@ -1019,13 +1129,17 @@
                                             "useActiveTags": false,
                                             "_comment": "2.1.6 刚睡醒时的指令失败拒绝口上文 有允许",
                                             "responses": [
-                                                "pb_com_sex_oral_kiss_Refuse_3"
+                                                "pb_com_sex_oral_kiss_Refuse_3",
+                                                "pb_com_sex_oral_kiss_Refuse_14",
+                                                "pb_com_sex_oral_kiss_Refuse_15"
                                             ]
                                         }
                                     ],
                                     "_comment": "2.2.9 刚睡醒时的指令失败拒绝口上文 无允许",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_Refuse_2"
+                                        "pb_com_sex_oral_kiss_Refuse_2",
+                                        "pb_com_sex_oral_kiss_Refuse_6",
+                                        "pb_com_sex_oral_kiss_Refuse_7"
                                     ]
                                 },
                                 {
@@ -1044,7 +1158,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 有允许 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_Refuse_4"
+                                        "pb_com_sex_oral_kiss_Refuse_4",
+                                        "pb_com_sex_oral_kiss_Refuse_10",
+                                        "pb_com_sex_oral_kiss_Refuse_11"
                                     ]
                                 },
                                 {
@@ -1063,7 +1179,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_Refuse_5"
+                                        "pb_com_sex_oral_kiss_Refuse_5",
+                                        "pb_com_sex_oral_kiss_Refuse_8",
+                                        "pb_com_sex_oral_kiss_Refuse_9"
                                     ]
                                 }
                             ],
@@ -1076,7 +1194,9 @@
                             ],
                             "useActiveTags": false,
                             "responses": [
-                                "pb_com_sex_oral_kiss_Refuse_1"
+                                "pb_com_sex_oral_kiss_Refuse_1",
+                                "pb_com_sex_oral_kiss_Refuse_12",
+                                "pb_com_sex_oral_kiss_Refuse_13"
                             ]
                         }
                     ],
@@ -1099,12 +1219,16 @@
                                         "targetBaseID": "PLAYER"
                                     },
                                     "responses": [
-                                        "pb_com_sex_oral_kiss_Ongoing_2"
+                                        "pb_com_sex_oral_kiss_Ongoing_2",
+                                        "pb_com_sex_oral_kiss_Ongoing_8",
+                                        "pb_com_sex_oral_kiss_Ongoing_9"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_sex_oral_kiss_Ongoing_1"
+                                "pb_com_sex_oral_kiss_Ongoing_1",
+                                "pb_com_sex_oral_kiss_Ongoing_4",
+                                "pb_com_sex_oral_kiss_Ongoing_5"
                             ]
                         },
                         {
@@ -1113,7 +1237,9 @@
                                 "requireTargetAction": false
                             },
                             "responses": [
-                                "pb_com_sex_oral_kiss_Ongoing_3"
+                                "pb_com_sex_oral_kiss_Ongoing_3",
+                                "pb_com_sex_oral_kiss_Ongoing_6",
+                                "pb_com_sex_oral_kiss_Ongoing_7"
                             ]
                         }
                     ],
@@ -1125,69 +1251,195 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_sex_oral_kiss_Climax_1": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Climax_2": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Climax_3": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Climax_4": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Climax_5": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_1": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_2": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_3": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_4": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_5": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_6": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_7": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_8": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_9": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_10": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_11": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_12": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_13": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_14": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_15": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Begin_16": "(unimplemented)",
-                "pb_com_sex_oral_kiss_1": "(unimplemented)",
-                "pb_com_sex_oral_kiss_2": "(unimplemented)",
-                "pb_com_sex_oral_kiss_3": "(unimplemented)",
-                "pb_com_sex_oral_kiss_4": "(unimplemented)",
-                "pb_com_sex_oral_kiss_5": "(unimplemented)",
-                "pb_com_sex_oral_kiss_6": "(unimplemented)",
-                "pb_com_sex_oral_kiss_7": "(unimplemented)",
-                "pb_com_sex_oral_kiss_8": "(unimplemented)",
-                "pb_com_sex_oral_kiss_9": "(unimplemented)",
-                "pb_com_sex_oral_kiss_10": "(unimplemented)",
-                "pb_com_sex_oral_kiss_11": "(unimplemented)",
-                "pb_com_sex_oral_kiss_12": "(unimplemented)",
-                "pb_com_sex_oral_kiss_13": "(unimplemented)",
-                "pb_com_sex_oral_kiss_14": "(unimplemented)",
-                "pb_com_sex_oral_kiss_15": "(unimplemented)",
-                "pb_com_sex_oral_kiss_16": "(unimplemented)",
-                "pb_com_sex_oral_kiss_17": "(unimplemented)",
-                "pb_com_sex_oral_kiss_18": "(unimplemented)",
-                "pb_com_sex_oral_kiss_19": "(unimplemented)",
-                "pb_com_sex_oral_kiss_20": "(unimplemented)",
-                "pb_com_sex_oral_kiss_21": "(unimplemented)",
-                "pb_com_sex_oral_kiss_22": "(unimplemented)",
-                "pb_com_sex_oral_kiss_23": "(unimplemented)",
-                "pb_com_sex_oral_kiss_24": "(unimplemented)",
-                "pb_com_sex_oral_kiss_25": "(unimplemented)",
-                "pb_com_sex_oral_kiss_26": "(unimplemented)",
-                "pb_com_sex_oral_kiss_27": "(unimplemented)",
-                "pb_com_sex_oral_kiss_28": "(unimplemented)",
-                "pb_com_sex_oral_kiss_29": "(unimplemented)",
-                "pb_com_sex_oral_kiss_30": "(unimplemented)",
-                "pb_com_sex_oral_kiss_31": "(unimplemented)",
-                "pb_com_sex_oral_kiss_32": "(unimplemented)",
-                "pb_com_sex_oral_kiss_33": "(unimplemented)",
-                "pb_com_sex_oral_kiss_34": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Refuse_1": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Refuse_2": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Refuse_3": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Refuse_4": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Refuse_5": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Ongoing_1": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Ongoing_2": "(unimplemented)",
-                "pb_com_sex_oral_kiss_Ongoing_3": "(unimplemented)"
+                "pb_com_sex_oral_kiss_Climax_1": "哪怕身体已经在静止的时间里攀上顶峰，$self$依旧保持着原本的姿势，眼神空洞。",
+                "pb_com_sex_oral_kiss_Climax_2": "$self$在睡梦里忽然发出一声绵长的轻哼，呼吸乱成一团，眉眼却还闭得紧紧的。",
+                "pb_com_sex_oral_kiss_Climax_3": "昏迷中的$self$无意识地痉挛了一下，唇间泄出一声极低的气音，随即又软了下去。",
+                "pb_com_sex_oral_kiss_Climax_4": "“唔……！”$self$在唇齿交缠间忽然弓起背，嘴里漏出一声压不住的喘息。",
+                "pb_com_sex_oral_kiss_Climax_5": "$self$闷哼一声，唇角溢出压抑不住的颤音，整个人猛地绷紧了。",
+                "pb_com_sex_oral_kiss_Begin_1": "$self$保持着前一刻的姿态一动不动，连呼吸都像被按下了暂停。",
+                "pb_com_sex_oral_kiss_Begin_2": "$self$一动不动地停在原地，连眼皮都没有眨一下，任由唇瓣被碰触。",
+                "pb_com_sex_oral_kiss_Begin_3": "$self$在睡梦中含糊地嘀咕了一句听不清的话，嘴唇跟着轻轻动了动。",
+                "pb_com_sex_oral_kiss_Begin_4": "$self$在睡梦里轻哼了一声，下意识把脸往枕侧偏了半寸，嘴唇却还松松地贴着。",
+                "pb_com_sex_oral_kiss_Begin_5": "$self$昏沉沉地失去意识，软绵绵地靠在原处，嘴唇半张着没有半点力气。",
+                "pb_com_sex_oral_kiss_Begin_6": "$self$顺着力道仰起下巴，鼻息一下子乱了半拍：“慢、慢点……”",
+                "pb_com_sex_oral_kiss_Begin_7": "手脚都被缚住退不开，$self$只能偏过一点头避让：“……别贴这么近。”",
+                "pb_com_sex_oral_kiss_Begin_8": "$self$闭上眼睛，贴近你的呼吸放得很轻：“……真好。”",
+                "pb_com_sex_oral_kiss_Begin_9": "$self$贴上来后自己先愣了一下，耳尖红透，眼神慌乱地眨了眨。",
+                "pb_com_sex_oral_kiss_Begin_10": "$self$眼眶里打着转的泪水差点掉下来，声音发颤：“……别怪我，我也是被逼的。”",
+                "pb_com_sex_oral_kiss_Begin_11": "$self$眼眶发红，声音抖得不成样子：“……这可是我的第一次，别以为我会服软。”",
+                "pb_com_sex_oral_kiss_Begin_12": "$self$第一次做这种事，刚贴上去就憋红了脸，呼吸乱七八糟地喷在你唇边。",
+                "pb_com_sex_oral_kiss_Begin_13": "这是$self$第一次吻人，贴上你的唇时整个人紧张得发抖，声音小得像自言自语：“……是这样吗？”",
+                "pb_com_sex_oral_kiss_Begin_14": "$self$从来没吻过别人，动作生硬得厉害，贴上去后连气都忘了怎么喘。",
+                "pb_com_sex_oral_kiss_Begin_15": "$self$声音都在发抖，第一次亲人让他手足无措：“……我不是故意的，就是很想试试。”",
+                "pb_com_sex_oral_kiss_Begin_16": "感觉到你生涩僵硬的反应，$self$略微退开半寸，挑眉看着你：“……不会吧，你是第一次？”",
+                "pb_com_sex_oral_kiss_1": "哪怕嘴唇已经被吮得微湿，$self$依旧静静地停在原处，毫无知觉。",
+                "pb_com_sex_oral_kiss_2": "唇瓣被反复碾过，$self$依然定在原地，眼神空茫地望着前方，什么也不知道。",
+                "pb_com_sex_oral_kiss_3": "嘴唇被反复磨蹭，$self$在睡梦里皱了皱眉，抬手胡乱挥了一下又落回原处。",
+                "pb_com_sex_oral_kiss_4": "$self$在梦里被亲得呼吸乱了几分，嘴唇无意识地微张，发出一声极轻的鼻音。",
+                "pb_com_sex_oral_kiss_5": "$self$依然昏迷不醒，嘴角沾着一点湿意，胸口只有微弱的起伏。",
+                "pb_com_sex_oral_kiss_6": "$self$抿了抿被亲得发湿的嘴唇，抬眼看着你：“稍微缓口气。”",
+                "pb_com_sex_oral_kiss_7": "唇分的时候，$self$舔了舔发麻的唇瓣，眼底带着点笑：“……还不够吗？”",
+                "pb_com_sex_oral_kiss_8": "挣不脱束缚，$self$干脆放松了肩膀，喘着气别开视线：“……随便你吧。”",
+                "pb_com_sex_oral_kiss_9": "$self$偏头躲开你的嘴唇，抬手擦了擦嘴角：“……这样没意思，先停下吧。”",
+                "pb_com_sex_oral_kiss_10": "$self$被束缚着动不了，只能偏过脸躲开，喘气声发沉：“够了，停手。”",
+                "pb_com_sex_oral_kiss_11": "$self$刚醒过来，迷迷糊糊地眨着眼：“唔……你什么时候靠这么近的？”",
+                "pb_com_sex_oral_kiss_12": "$self$退开半步，舔了舔唇瓣，眼神有点发亮：“……你也没我想的那么抗拒嘛。”",
+                "pb_com_sex_oral_kiss_13": "$self$半睁着眼，脸颊泛红，懒散地舔了舔嘴唇：“嗯……好像比平时还要软一点。”",
+                "pb_com_sex_oral_kiss_14": "$self$刚睡醒声音还有点沙哑，笑着蹭了蹭你的嘴角：“早安，这样醒过来真不错。”",
+                "pb_com_sex_oral_kiss_15": "$self$揉了揉还没完全清醒的眼睛，笑得有点不好意思：“刚醒就亲上来了，你没介意吧？”",
+                "pb_com_sex_oral_kiss_16": "唇分后$self$看着你的眼睛，眉眼舒展开来：“……感觉真好，还想再亲一会儿。”",
+                "pb_com_sex_oral_kiss_17": "$self$猛地擦了一把嘴，眼眶通红地瞪着你：“这下你如愿以偿了吧？”",
+                "pb_com_sex_oral_kiss_18": "$self$舔了舔自己的嘴唇，神色有些复杂：“……没想到第一次会是这样。”",
+                "pb_com_sex_oral_kiss_19": "亲完后$self$整张脸红透了，捂着嘴角小声道：“原、原来接吻是这种感觉啊……”",
+                "pb_com_sex_oral_kiss_20": "$self$喘着气退开一点，脸红得厉害：“我刚才是不是太笨拙了？”",
+                "pb_com_sex_oral_kiss_21": "$self$手心还在发抖，红着脸看你：“你没生气吧？我刚才真的好紧张。”",
+                "pb_com_sex_oral_kiss_22": "$self$看着你喘不过气的样子，忍不住笑出了声：“还真是头一回啊，嘴唇都在抖。”",
+                "pb_com_sex_oral_kiss_23": "$self$打了个哈欠，脸颊微红，含糊道：“睡迷糊了，你别太计较……”",
+                "pb_com_sex_oral_kiss_24": "$self$睡眼惺忪地凑在你颈窝边蹭了蹭，声音懒洋洋的：“醒来就能亲到你真好。”",
+                "pb_com_sex_oral_kiss_25": "$self$揉了揉眼睛，看到是你后神情软下来：“醒来第一眼就是你啊……”",
+                "pb_com_sex_oral_kiss_26": "$self$移开嘴唇，呼吸有些乱，一时没开口说话。",
+                "pb_com_sex_oral_kiss_27": "$self$皱着眉别开脸，一句话也不想多说，神色难看得很。",
+                "pb_com_sex_oral_kiss_28": "$self$有些兴致缺缺地退开，皱了皱眉：“刚才节奏不太对，有点磕到了。”",
+                "pb_com_sex_oral_kiss_29": "$self$厌恶地抹了把嘴，声音带着颤抖的怒意：“满意了？这种事我以后再也不想做！”",
+                "pb_com_sex_oral_kiss_30": "$self$咳了一声避开你的目光，脸色不太自然：“第一次……确实没什么经验。”",
+                "pb_com_sex_oral_kiss_31": "$self$红着脸垂下眼，声音细碎：“果然还是太紧张了，好像没亲好……”",
+                "pb_com_sex_oral_kiss_32": "$self$羞赧地摸了摸鼻尖：“抱歉，差点咬到你……我还是不太熟练。”",
+                "pb_com_sex_oral_kiss_33": "$self$肩膀还在微微发抖，声音带着慌张：“对不起、是不是弄疼你了？”",
+                "pb_com_sex_oral_kiss_34": "$self$挑了挑眉，看着你生硬的样子有点意外：“你这反应，该不会是初吻吧？”",
+                "pb_com_sex_oral_kiss_Refuse_1": "$self$沉下脸直接把你推开，语气冷硬：“少碰我。”",
+                "pb_com_sex_oral_kiss_Refuse_2": "$self$刚睁眼就猛地往后躲：“你干什么？我才刚醒！”",
+                "pb_com_sex_oral_kiss_Refuse_3": "$self$揉着眼睛往后缩了半步：“等一下，我刚醒，嘴里还难受着呢。”",
+                "pb_com_sex_oral_kiss_Refuse_4": "$self$轻轻叹了口气，抬手按住你的肩膀：“现在不行，稍微克制点。”",
+                "pb_com_sex_oral_kiss_Refuse_5": "$self$面露难色地往后撤了半步：“……这也太突然了，我还没准备好。”",
+                "pb_com_sex_oral_kiss_Ongoing_1": "$self$在亲吻的间隙瞥见一旁的你，眼神闪了闪，下意识别开了脸。",
+                "pb_com_sex_oral_kiss_Ongoing_2": "$self$被吻得有点喘不上气，偏过眼朝你投来一记无奈的眼神。",
+                "pb_com_sex_oral_kiss_Ongoing_3": "$self$在换气的间隙往你这边瞥了一眼，嘴唇还泛着湿光，没停下动作。",
+                "pb_com_sex_oral_kiss_35": "$self$红着眼眶看你，生涩的动作让他自己都有些局促：“我真的不会……”",
+                "pb_com_sex_oral_kiss_36": "“别生气好不好？”$self$紧张地攥了攥手指，小心观察着你的神色。",
+                "pb_com_sex_oral_kiss_37": "睡梦中的$self$脸颊泛起热意，下意识舔了舔唇角，仍旧没睁开眼。",
+                "pb_com_sex_oral_kiss_38": "第一次被人这样吻着，$self$在睡梦中微微偏头，喉咙里漏出半声含糊的呜咽。",
+                "pb_com_sex_oral_kiss_39": "“唔……”$self$揉了揉发痛的嘴角，语气平淡，“这次亲得不太舒服。”",
+                "pb_com_sex_oral_kiss_40": "$self$叹了口气，怀疑地看了你一眼：“你是不是有点分心了？”",
+                "pb_com_sex_oral_kiss_41": "“呼……”$self$脸颊微热，呼吸明显比刚才重了不少，“比预想的还要舒服。”",
+                "pb_com_sex_oral_kiss_42": "$self$有些意外地看着你的反应，嘴角扬起一抹克制不住的笑。",
+                "pb_com_sex_oral_kiss_43": "“对不起，我是第一次……”$self$小声说着，耳根烫得发红，却还是依恋地靠着你。",
+                "pb_com_sex_oral_kiss_44": "$self$咬了咬下唇，神色有些懊恼：“下次我一定会做得更好的。”",
+                "pb_com_sex_oral_kiss_45": "睡意还没散干净，$self$被亲得脑子发懵，含糊问了句：“现在几点了……”",
+                "pb_com_sex_oral_kiss_46": "$self$半睁着眼推了推你的胸口，声音还有点哑：“刚醒就来这一套啊。”",
+                "pb_com_sex_oral_kiss_47": "$self$眼神飘忽不敢直视你，声音甜得发涩：“第一次能和你一起，我很开心。”",
+                "pb_com_sex_oral_kiss_48": "“刚才没磕到你吧？”$self$害羞地挠了挠后颈，嘴角却忍不住往上翘。",
+                "pb_com_sex_oral_kiss_Climax_6": "高潮来得突然，$self$在梦中蜷了蜷手指，嘴唇微张着大口喘气。",
+                "pb_com_sex_oral_kiss_Climax_7": "$self$脸颊透着深红，嘴里漏出几声断断续续的呓语，人却还沉在梦里没醒。",
+                "pb_com_sex_oral_kiss_49": "$self$喘着气靠在你肩头，耳根烫得厉害：“你亲得也太急了。”",
+                "pb_com_sex_oral_kiss_50": "$self$伸手勾住你的后颈，顺势又贴上来蹭了下：“再来一会儿。”",
+                "pb_com_sex_oral_kiss_Refuse_6": "“滚开……”$self$拧着眉推开凑过来的脸，眼神里带着没散尽的火气和困惑。",
+                "pb_com_sex_oral_kiss_Refuse_7": "$self$被吓了一跳，连忙抬手捂住嘴：“别趁我刚醒就乱来！”",
+                "pb_com_sex_oral_kiss_51": "$self$脸颊发烫，手足无措地退开半寸：“第一回亲，节奏完全没掌握好。”",
+                "pb_com_sex_oral_kiss_52": "“唔，好丢人……”$self$小声抱怨着，目光躲躲闪闪的。",
+                "pb_com_sex_oral_kiss_53": "第一次就这么交出去让$self$又气又委屈，眼泪在眼眶里打转：“……混蛋。”",
+                "pb_com_sex_oral_kiss_54": "$self$偏过头大口喘气，声音带着哭腔却硬撑着：“别以为这样就算完了。”",
+                "pb_com_sex_oral_kiss_Begin_17": "停滞的时间里，$self$脸上的神情凝固着，对这第一次落下来的吻毫无察觉。",
+                "pb_com_sex_oral_kiss_Begin_18": "$self$维持着刚才的姿势定在半空，嘴唇微凉，没有半点回应。",
+                "pb_com_sex_oral_kiss_Begin_19": "$self$双目紧闭，呼吸又浅又慢，对贴上来的温度全无反应。",
+                "pb_com_sex_oral_kiss_Begin_20": "昏迷中的$self$毫无知觉，下颌松垮地垂着，任由人摆弄。",
+                "pb_com_sex_oral_kiss_Climax_8": "快感顺着相贴的嘴唇涌上来，$self$手指收紧抓住了你的衣领，呼吸彻底乱了。",
+                "pb_com_sex_oral_kiss_Climax_9": "$self$含混地哼了一声，眼尾泛红，在亲吻的间隙勉强喘出热气：“别、别停……”",
+                "pb_com_sex_oral_kiss_55": "眼泪还是顺着眼角滑了下来，$self$咬牙瞪着你：“……真恶心。”",
+                "pb_com_sex_oral_kiss_56": "$self$别过脸去大口呼吸，胸口起伏剧烈，满脸都是屈辱和不甘。",
+                "pb_com_sex_oral_kiss_Begin_21": "$self$闭着眼不敢看你，脸烫得像要烧起来，笨拙地学着去含你的嘴唇。",
+                "pb_com_sex_oral_kiss_Begin_22": "“唔……”$self$心跳快得乱了拍子，手心全是汗，却还是认真地贴着你。",
+                "pb_com_sex_oral_kiss_57": "$self$心情很好地弯起嘴角，指腹轻轻擦过你的下唇。",
+                "pb_com_sex_oral_kiss_58": "“你今天特别配合呢。”$self$笑了一声，呼吸还带着刚才的热度。",
+                "pb_com_sex_oral_kiss_59": "亲完后$self$略微退开些，呼吸还没平复：“刚才……应该不算太差吧。”",
+                "pb_com_sex_oral_kiss_60": "$self$移开视线咳了一声，掩饰着自己泛红的耳根：“下次我会注意点的。”",
+                "pb_com_sex_oral_kiss_Begin_23": "$self$试着往后仰了仰脖子，却被束缚带扯住，只好咬住下唇忍着。",
+                "pb_com_sex_oral_kiss_Begin_24": "动弹不得的$self$喘了口气，声音从齿缝里漏出来：“你趁人之危有意思吗？”",
+                "pb_com_sex_oral_kiss_61": "$self$眯着眼靠在你身上，满足地呼出一口气：“睡迷糊的时候亲你，感觉特别软。”",
+                "pb_com_sex_oral_kiss_62": "“唔……还要再赖一会儿。”$self$懒洋洋地弯起嘴角，顺势把你搂得更紧。",
+                "pb_com_sex_oral_kiss_Refuse_8": "$self$耳根有点发热，小声嘀咕着摆手：“别这样，我们还不到那一步吧。”",
+                "pb_com_sex_oral_kiss_Refuse_9": "“停一下……”$self$叹了口气，虽然没发火，还是抬手挡在了两人中间。",
+                "pb_com_sex_oral_kiss_63": "虽然动作还有些生疏，$self$眼里却亮晶晶的：“好像没有想象中那么难。”",
+                "pb_com_sex_oral_kiss_64": "“……再给我多练几次就好了。”$self$小声嘀咕着，嘴角藏不住笑意。",
+                "pb_com_sex_oral_kiss_65": "$self$呼吸变得有些急促，唇瓣随着呼吸微微翕动，却还是沉在睡乡里。",
+                "pb_com_sex_oral_kiss_66": "熟睡的$self$嘴边似乎有些发闷，嘟囔着往旁边躲了躲。",
+                "pb_com_sex_oral_kiss_Ongoing_4": "被旁人这么看着让$self$有些不自在，唇上的回应也跟着迟疑了一瞬。",
+                "pb_com_sex_oral_kiss_Ongoing_5": "$self$呼吸微促，余光扫过你的方向，没出声只是加快了换气。",
+                "pb_com_sex_oral_kiss_Begin_25": "$self$脸红到了脖子根，笨手笨脚地扶住你的肩，生怕磕到牙齿。",
+                "pb_com_sex_oral_kiss_Begin_26": "“这、这样对吗？”$self$含糊问了一声，声音里带着掩不住的局促。",
+                "pb_com_sex_oral_kiss_67": "“居然完全不会换气啊……”$self$失笑一声，伸手替你理了理领口。",
+                "pb_com_sex_oral_kiss_68": "$self$略感惊讶地停下来：“早说你没经验，我就温柔点了。”",
+                "pb_com_sex_oral_kiss_Begin_27": "$self$微微蹙起眉头，像是嘴边有点痒，偏过头蹭了蹭又安静下来。",
+                "pb_com_sex_oral_kiss_Begin_28": "熟睡中的$self$呼吸匀长，没有睁眼，只顺着唇上的力道轻微仰起了下巴。",
+                "pb_com_sex_oral_kiss_Begin_29": "“别、别笑我……”$self$小声嘟囔了一句，生涩地调整着角度贴近你。",
+                "pb_com_sex_oral_kiss_Begin_30": "$self$眼睫轻颤，握紧拳头又松开，小心翼翼地把初吻交了出去。",
+                "pb_com_sex_oral_kiss_69": "“……真够糟心的。”$self$冷冷撇下嘴角，抬手狠狠擦过唇瓣。",
+                "pb_com_sex_oral_kiss_70": "$self$眼眶发红地瞪了你一眼，沉默着退后拉开距离。",
+                "pb_com_sex_oral_kiss_71": "$self$微微偏开脸换了口气，手还搭在你腰侧没松开。",
+                "pb_com_sex_oral_kiss_72": "“嗯……”$self$轻声应了一句，神色平静地等着你下一步动作。",
+                "pb_com_sex_oral_kiss_Ongoing_6": "$self$注意到你在旁边看着，耳根泛红却只是含糊哼了一声，继续贴着对方。",
+                "pb_com_sex_oral_kiss_Ongoing_7": "“……别光在旁边站着看啊。”$self$抽空冲你低声说了一句，很快又合上唇。",
+                "pb_com_sex_oral_kiss_73": "被绑住手脚没法推开你，$self$反倒被亲得有点发软，低声道：“嘴唇都要被你磨破了。”",
+                "pb_com_sex_oral_kiss_74": "$self$喉咙里溢出一声短促的喘息，被缚住的手腕轻轻晃了下，没再躲。",
+                "pb_com_sex_oral_kiss_Climax_10": "$self$双目紧闭，额角沁出细汗，身体在高潮的冲击下轻轻颤了两下。",
+                "pb_com_sex_oral_kiss_Climax_11": "没有恢复清醒的$self$喉咙里滚出一声模糊的闷哼，呼吸急促了几秒才慢慢放缓。",
+                "pb_com_sex_oral_kiss_Refuse_10": "$self$有些不好意思地笑了下，别开脸：“先等会儿吧，我现在没那个心情。”",
+                "pb_com_sex_oral_kiss_Refuse_11": "“抱歉啦，”$self$往后退开一点距离，神色有些为难，“这次先算了。”",
+                "pb_com_sex_oral_kiss_Ongoing_8": "$self$嘴角还被含着，只能腾出一只手朝你摆了摆，示意你别一直盯着看。",
+                "pb_com_sex_oral_kiss_Ongoing_9": "“唔……”$self$抽空往你这边看了一眼，脸颊发烫，显然不太自在。",
+                "pb_com_sex_oral_kiss_75": "在静止的空气里，$self$初次被人这样亲吻，却连眨眼都做不到。",
+                "pb_com_sex_oral_kiss_76": "$self$的唇色被蹭得泛红，整个人却像木偶一样维持着原本的姿势不动。",
+                "pb_com_sex_oral_kiss_77": "$self$有些不好意思地笑了下，嗓音沙哑：“刚才没吵醒你吧？”",
+                "pb_com_sex_oral_kiss_78": "“早……”$self$含糊应了一声，眼神温和地落在你脸上。",
+                "pb_com_sex_oral_kiss_Begin_31": "时间停住后，$self$安静得像尊人偶，任凭嘴唇被贴上也没有任何反应。",
+                "pb_com_sex_oral_kiss_Begin_32": "$self$垂着眼帘停在原地，脸上看不出半点波动，整个人彻底静止着。",
+                "pb_com_sex_oral_kiss_Begin_33": "“抱歉、我没忍住……”$self$声音发虚，嘴唇却还没舍得立刻移开。",
+                "pb_com_sex_oral_kiss_Begin_34": "$self$自己也吓了一跳，顿在原地小声喘气，不知下一步该往哪儿放手。",
+                "pb_com_sex_oral_kiss_79": "“看来我把你的第一次拿走了？”$self$挑了下眉，眼神里满是意外。",
+                "pb_com_sex_oral_kiss_80": "$self$放柔了声音，轻轻拍了拍你的背：“慢慢换口气，别憋着。”",
+                "pb_com_sex_oral_kiss_Begin_35": "$self$害怕得嘴唇直哆嗦，勉强凑近完成这个吻，眼神里全是惊惶。",
+                "pb_com_sex_oral_kiss_Begin_36": "“对不起……”$self$忍着喉头的哽咽，动作慌乱而无措。",
+                "pb_com_sex_oral_kiss_81": "嘴唇被磕到一下，$self$皱着眉往后退了半步：“太粗鲁了，我不想亲了。”",
+                "pb_com_sex_oral_kiss_82": "$self$没再迎合，轻轻推开你的肩膀，喘了口气把脸别向一边。",
+                "pb_com_sex_oral_kiss_83": "刚睡醒的$self$还有点迷糊，靠在你肩头低笑一声：“算了，亲都亲了。”",
+                "pb_com_sex_oral_kiss_84": "$self$打了个小小的哈欠，眼角带着水光，看起来心情还算松快。",
+                "pb_com_sex_oral_kiss_Begin_37": "$self$手掌扶上你的肩头，闭上眼睛把呼吸放轻。",
+                "pb_com_sex_oral_kiss_Begin_38": "“唔……”$self$含糊应了一声，主动迎上去贴紧了些。",
+                "pb_com_sex_oral_kiss_85": "即使被这样亲吻，$self$的眼皮也毫无动静，整个人沉沉地垂着头。",
+                "pb_com_sex_oral_kiss_86": "$self$毫无反抗地被含住嘴唇，脸色发白，连一声闷哼都发不出来。",
+                "pb_com_sex_oral_kiss_Begin_39": "$self$有些意外地睁大眼，放缓了力道，低声安抚：“别紧张，跟着我呼吸就行。”",
+                "pb_com_sex_oral_kiss_Begin_40": "“原来你还没试过啊。”$self$嘴角带起一点笑意，放轻了动作。",
+                "pb_com_sex_oral_kiss_87": "“第一次做这种事……”$self$声音细弱，“谢谢你没有推开我。”",
+                "pb_com_sex_oral_kiss_88": "$self$轻喘着平复心跳，眼神却还黏在你唇上舍不得挪开。",
+                "pb_com_sex_oral_kiss_Climax_12": "高潮的余韵在体表一晃而过，$self$却连嘴角都没能牵动一下，静静停在原地。",
+                "pb_com_sex_oral_kiss_Climax_13": "$self$定在原地没有发出半点声响，只留下一片近乎人偶般的寂静。",
+                "pb_com_sex_oral_kiss_Begin_41": "被迫亲上去的时候，$self$脸色惨白，强忍着眼泪没掉下来，动作生涩又僵硬。",
+                "pb_com_sex_oral_kiss_Begin_42": "$self$咬紧牙关，恨意和委屈全写在发抖的肩膀上：“……你满意了吗？”",
+                "pb_com_sex_oral_kiss_89": "“刚才那下不算数，”$self$嘴硬地撇开脸，耳尖却红得明显，“太生疏了。”",
+                "pb_com_sex_oral_kiss_90": "$self$抿了抿唇，低声嘟囔：“早知道不该这么急的。”",
+                "pb_com_sex_oral_kiss_91": "$self$凝固在半途的动作没变半分，只留嘴唇被动承受着摩挲。",
+                "pb_com_sex_oral_kiss_92": "时间没恢复流动，$self$脸上没有任何表情，安静地任由动作继续。",
+                "pb_com_sex_oral_kiss_Begin_43": "睡得正沉的$self$没醒过来，只是眉尖稍微松开些，无意识地抿了下唇。",
+                "pb_com_sex_oral_kiss_Begin_44": "$self$呼吸平缓，在熟睡中糊里糊涂地迎上了这第一回碰触，唇角微微发软。",
+                "pb_com_sex_oral_kiss_Begin_45": "$self$脸颊发烫，手掌顺势扶住你的后颈，生怕你退开。",
+                "pb_com_sex_oral_kiss_Begin_46": "贴上去的那一刻，$self$喉咙里发出一声满足的轻叹。",
+                "pb_com_sex_oral_kiss_Climax_14": "明明不想沉沦，身体却还是在这阵吻里泄了力，$self$咬住唇把声音咽回去。",
+                "pb_com_sex_oral_kiss_Climax_15": "$self$急促地喘着气偏开脸，眼眶湿润，连站都有些站不稳。",
+                "pb_com_sex_oral_kiss_Begin_47": "$self$闭着眼睛咬了下牙，鼓起勇气贴上去，嘴唇碰得又轻又急。",
+                "pb_com_sex_oral_kiss_Begin_48": "贴上之后$self$整个人都在晃，脸颊通红，连手该放哪里都不知道。",
+                "pb_com_sex_oral_kiss_93": "$self$抬手抹了下嘴角，神色平淡地转开了视线。",
+                "pb_com_sex_oral_kiss_94": "“……就这样吧。”$self$低声说了一句，退开半步恢复了距离。",
+                "pb_com_sex_oral_kiss_Refuse_12": "“你有病吧？”$self$眼神厌恶地退后两步，抬手擦了擦嘴边。",
+                "pb_com_sex_oral_kiss_Refuse_13": "$self$冷冷盯着你，声音压得很低：“别把你的嘴凑过来，找打吗？”",
+                "pb_com_sex_oral_kiss_95": "$self$声音软绵绵的，贴着你的脸颊喘气：“刚才好像做了个挺甜的梦。”",
+                "pb_com_sex_oral_kiss_96": "“抱歉，睡懵了有点控制不住……”$self$嘴上这么说，眼里却满是笑意。",
+                "pb_com_sex_oral_kiss_97": "“唔……”$self$嘴角带着笑意，闭着眼又贴近了些，“再让我靠一会儿。”",
+                "pb_com_sex_oral_kiss_98": "刚睡醒的$self$整个人暖烘烘的，神态放松地看着你。",
+                "pb_com_sex_oral_kiss_Refuse_14": "“唔……抱歉，”$self$迷糊地摇了摇头，“让我先清醒一下好不好？”",
+                "pb_com_sex_oral_kiss_Refuse_15": "$self$打了个哈欠把脸转开，声音含糊：“刚睡醒脑子还是晕的，先别亲。”",
+                "pb_com_sex_oral_kiss_99": "嘴唇被硌得生疼，$self$咬紧牙关忍着没吭声，眼神冷了下来。",
+                "pb_com_sex_oral_kiss_100": "“……放开。”$self$被绑着退无可退，干脆闭紧嘴不再配合。",
+                "pb_com_sex_oral_kiss_101": "刚睡醒的$self$脑子还没转过来，呆呆地看了你两秒才移开视线。",
+                "pb_com_sex_oral_kiss_102": "$self$揉着后脑勺叹了口气：“唉，睡糊涂了。”"
             },
             "en-us": {}
         }

@@ -5,39 +5,821 @@
         "list": [
             {
                 "ID": "campaign_erav",
-                "extraOptions": [
+                "requirePlayerRaceID": "humanRace_human",
+                "requireRaceTemplate": "default",
+                "subOptions": [
                     {
-                        "ID": "campaign_erav_custom",
-                        "_doc_option": "No forbidPCSelect: the protagonist is created in the custom character editor, then its baseID/family name are forced by the initializers below.",
-                        "initializers": [
-                            { 
-                                "initClass": "campaign_init_playerNameIDs", 
-                                "initArguments": ["ErAV_Player", "", "", "ErAV_Miyama_lastname", "chara_fullname_lastToFirst"] 
+                        "ID": "jp_opt_starting_gift",
+                        "type": "choice",
+                        "choices": [
+                            {
+                                "ID": "jp_gift_none",
+                                "initializers": []
                             },
                             {
-                                "initClass":"campaign_init_playerPortrait_fromBaseID",
-                                "initArguments":["Campaign1_Sensei_Template"]
+                                "ID": "jp_gift_outsider",
+                                "liftRaceAndTemplateRestrictions": true,
+                                "initializers": []
+                            }
+                        ]
+                    }
+                ],
+                "extraOptions": [
+                    {
+                        "ID": "campaign_jp_sandbox_free",
+                        "_doc_option": "Free JP Sandbox: choose starting home and optional companion (male or female). Family relationships require a player family name.",
+                        "initializers": [
+                            {
+                                "initClass": "campaign_init_playerNameIDs",
+                                "initArguments": ["JP_Sandbox_Player"]
                             },
-                            { 
-                                "initClass": "campaign_init_world", 
-                                "initArguments": ["world_erav_modern_jp", "true"] 
+                            {
+                                "initClass": "campaign_init_playerPortrait_fromBaseID",
+                                "initArguments": ["Campaign1_Sensei_Template"]
+                            },
+                            {
+                                "initClass": "campaign_init_world",
+                                "initArguments": ["world_erav_modern_jp", "true"]
+                            }
+                        ],
+                        "subOptions": [
+                            {
+                                "ID": "jp_opt_home",
+                                "type": "choice",
+                                "choices": [
+                                    {
+                                        "ID": "jp_home_apt_1ldk",
+                                        "initializers": [
+                                            { "initClass": "campaign_init_playerHome", "initArguments": ["jp_district_budget_apartment", "jp_home_tpl_apt_1ldk"] },
+                                            { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "80000"] },
+                                            { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "consumable_emergency_ration", "", "3"] }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_home_apt_2ldk",
+                                        "initializers": [
+                                            { "initClass": "campaign_init_playerHome", "initArguments": ["jp_district_apartment", "jp_home_tpl_apt_2ldk"] },
+                                            { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "150000"] },
+                                            { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "consumable_emergency_ration", "", "5"] }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_home_apt_4ldk",
+                                        "initializers": [
+                                            { "initClass": "campaign_init_playerHome", "initArguments": ["jp_district_luxury_apartment", "jp_home_tpl_apt_4ldk"] },
+                                            { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "350000"] },
+                                            { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "consumable_emergency_ration", "", "8"] }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_home_house_4ldk",
+                                        "initializers": [
+                                            { "initClass": "campaign_init_playerHome", "initArguments": ["jp_district_houses", "jp_home_tpl_house_4ldk"] },
+                                            { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "500000"] },
+                                            { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "consumable_emergency_ration", "", "10"] }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "ID": "jp_opt_player_social",
+                                "type": "choice",
+                                "choices": [
+                                    {
+                                        "ID": "jp_social_none",
+                                        "initializers": []
+                                    },
+                                    {
+                                        "ID": "jp_social_work_fulltime",
+                                        "initializers": [],
+                                        "subOptions": [
+                                            {
+                                                "ID": "jp_opt_player_job_fulltime",
+                                                "type": "choice",
+                                                "choices": [
+                                                    {
+                                                        "ID": "jp_job_ft_convenience",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_fullTime", "membertype_jp_convenience_store_fulltime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_ft_hotel",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_fullTime", "membertype_jp_hotel_fulltime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_ft_hospital_frontdesk",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_fullTime", "membertype_jp_hospital_frontdesk", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_ft_hospital_pharmacy",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_fullTime", "membertype_jp_hospital_pharmacy", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_social_work_parttime",
+                                        "initializers": [],
+                                        "subOptions": [
+                                            {
+                                                "ID": "jp_opt_player_job_parttime",
+                                                "type": "choice",
+                                                "choices": [
+                                                    {
+                                                        "ID": "jp_job_pt_convenience",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_jp_convenience_store_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_mall",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_jp_mall_clerk_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_hotel",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_jp_hotel_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_library",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_jp_librarian_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_petcafe",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_jp_petcafe_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_maidcafe",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_otaku_maid_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_izakaya",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_neon_izakaya_waiter", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_bartender",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_neon_bartender", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_social_university",
+                                        "initializers": [
+                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "student_fullTime", "membertype_jp_university_student", "exp_jp_life_university_m", "exp_jp_life_university_f"] }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_social_highschool",
+                                        "initializers": [
+                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "student_fullTime", "membertype_jp_high_school_student", "exp_jp_life_highschool_m", "exp_jp_life_highschool_f"] }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "ID": "jp_opt_companion_mode",
+                                "type": "choice",
+                                "choices": [
+                                    {
+                                        "ID": "jp_companion_none",
+                                        "initializers": []
+                                    },
+                                    {
+                                        "ID": "jp_companion_with",
+                                        "initializers": [
+                                            {
+                                                "initClass": "campaign_init_companion",
+                                                "initArguments": ["companion", "JP_Sandbox_Companion", "membertype_family_member", ""]
+                                            }
+                                        ],
+                                        "subOptions": [
+                                            {
+                                                "ID": "jp_slot_companion",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "companion",
+                                                    "required": true,
+                                                    "requireAppearance": "",
+                                                    "allowCustom": true,
+                                                    "allowNPC": false,
+                                                    "presets": [
+                                                        {
+                                                            "baseID": "ErAV_Kanade",
+                                                            "fixedSubOptions": {
+                                                                "jp_opt_companion_rel": "jp_rel_younger_sibling",
+                                                                "jp_opt_companion_social": "jp_comp_social_highschool"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "ID": "jp_opt_companion_social",
+                                                "type": "choice",
+                                                "lockedByCharacterSlotKey": "companion",
+                                                "choices": [
+                                                    {
+                                                        "ID": "jp_comp_social_none",
+                                                        "initializers": []
+                                                    },
+                                                    {
+                                                        "ID": "jp_comp_social_work_fulltime",
+                                                        "initializers": [],
+                                                        "subOptions": [
+                                                            {
+                                                                "ID": "jp_opt_companion_job_fulltime",
+                                                                "type": "choice",
+                                                                "choices": [
+                                                                    {
+                                                                        "ID": "jp_job_ft_convenience",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_fullTime", "membertype_jp_convenience_store_fulltime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_ft_hotel",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_fullTime", "membertype_jp_hotel_fulltime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_ft_hospital_frontdesk",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_fullTime", "membertype_jp_hospital_frontdesk", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_ft_hospital_pharmacy",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_fullTime", "membertype_jp_hospital_pharmacy", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_comp_social_work_parttime",
+                                                        "initializers": [],
+                                                        "subOptions": [
+                                                            {
+                                                                "ID": "jp_opt_companion_job_parttime",
+                                                                "type": "choice",
+                                                                "choices": [
+                                                                    {
+                                                                        "ID": "jp_job_pt_convenience",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_jp_convenience_store_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_mall",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_jp_mall_clerk_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_hotel",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_jp_hotel_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_library",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_jp_librarian_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_petcafe",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_jp_petcafe_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_maidcafe",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_otaku_maid_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_izakaya",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_neon_izakaya_waiter", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_bartender",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_neon_bartender", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_comp_social_university",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "student_fullTime", "membertype_jp_university_student", "exp_jp_life_university_m", "exp_jp_life_university_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_comp_social_highschool",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "student_fullTime", "membertype_jp_high_school_student", "exp_jp_life_highschool_m", "exp_jp_life_highschool_f"] }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "ID": "jp_opt_companion_rel",
+                                                "type": "choice",
+                                                "lockedByCharacterSlotKey": "companion",
+                                                "choices": [
+                                                    {
+                                                        "ID": "jp_rel_younger_sibling",
+                                                        "requirePlayerFamilyName": true,
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "relationship_sibling", "false", "relationship_housemate", "false", "true"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_rel_elder_sibling",
+                                                        "requirePlayerFamilyName": true,
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "relationship_sibling", "true", "relationship_housemate", "false", "true"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_rel_parent",
+                                                        "requirePlayerFamilyName": true,
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "relationship_parent", "true", "relationship_housemate", "false", "true"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_rel_lover",
+                                                        "requirePlayerFamilyName": false,
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "", "false", "relationship_couple", "false", "false"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_rel_spouse",
+                                                        "requirePlayerFamilyName": true,
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "", "false", "relationship_marriage", "false", "true"] }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_companion_ba",
+                                        "initializers": [
+                                            {
+                                                "initClass": "campaign_init_companion",
+                                                "initArguments": ["companion_ba", "", "membertype_family_member", ""]
+                                            },
+                                            {
+                                                "initClass": "campaign_init_companionRelationship",
+                                                "initArguments": ["companion_ba", "", "false", "relationship_friend", "false", "false"]
+                                            }
+                                        ],
+                                        "subOptions": [
+                                            {
+                                                "ID": "jp_slot_companion_ba",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "companion_ba",
+                                                    "required": true,
+                                                    "requireAppearance": "",
+                                                    "allowCustom": false,
+                                                    "allowNPC": false,
+                                                    "extraBaseIDs": [
+                                                        "Campaign1_Char_Ako",
+                                                        "Campaign1_Char_Ayane",
+                                                        "Campaign1_Char_Ayumu",
+                                                        "Campaign1_Char_Hanako",
+                                                        "Campaign1_Char_Himari",
+                                                        "Campaign1_Char_Kayoko",
+                                                        "Campaign1_Char_Momoka",
+                                                        "Campaign1_Char_Rin",
+                                                        "Campaign1_Char_Yuuka"
+                                                    ],
+                                                    "presets": []
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_companion_pet",
+                                        "initializers": [
+                                            {
+                                                "initClass": "campaign_init_companion",
+                                                "initArguments": ["companion_pet", "", "membertype_house_pet", ""]
+                                            }
+                                        ],
+                                        "subOptions": [
+                                            {
+                                                "ID": "jp_slot_companion_pet",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "companion_pet",
+                                                    "required": true,
+                                                    "requireAppearance": "",
+                                                    "allowCustom": false,
+                                                    "allowNPC": false,
+                                                    "extraBaseIDs": [
+                                                        "creature_animal_dog_template_1",
+                                                        "creature_animal_dog_template_2",
+                                                        "creature_animal_dog_template_3",
+                                                        "creature_animal_dog_template_4",
+                                                        "creature_animal_dog_large_template_1",
+                                                        "creature_animal_dog_large_template_2",
+                                                        "creature_animal_dog_large_template_3"
+                                                    ],
+                                                    "presets": []
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
                     {
-                        "ID": "campaign_erav_custom_noreplace",
+                        "ID": "campaign_jp_sandbox_erav",
+                        "_doc_option": "ErAV Debt Start: fixed owned 4LDK home, default surname Miyama if empty, companion choice (default preset Kanade, or custom female with chosen relationship), and Kiryu-gumi debt.",
+                        "providesDefaultPlayerFamilyName": true,
                         "initializers": [
-                            { 
-                                "initClass": "campaign_init_playerNameIDs", 
-                                "initArguments": ["ErAV_Player", "", "", "", ""] 
+                            {
+                                "initClass": "campaign_init_playerNameIDs",
+                                "initArguments": ["ErAV_Player", "", "", "ErAV_Miyama_lastname", "chara_fullname_lastToFirst", "ifEmpty"]
                             },
                             {
-                                "initClass":"campaign_init_playerPortrait_fromBaseID",
-                                "initArguments":["Campaign1_Sensei_Template"]
+                                "initClass": "campaign_init_playerPortrait_fromBaseID",
+                                "initArguments": ["Campaign1_Sensei_Template"]
                             },
-                            { 
-                                "initClass": "campaign_init_world", 
-                                "initArguments": ["world_erav_modern_jp", "true"] 
+                            {
+                                "initClass": "campaign_init_world",
+                                "initArguments": ["world_erav_modern_jp", "true"]
+                            }
+                        ],
+                        "subOptions": [
+                            {
+                                "ID": "jp_opt_home",
+                                "type": "choice",
+                                "choices": [
+                                    {
+                                        "ID": "jp_home_house_4ldk",
+                                        "initializers": []
+                                    }
+                                ]
+                            },
+                            {
+                                "ID": "jp_opt_player_social",
+                                "type": "choice",
+                                "choices": [
+                                    {
+                                        "ID": "jp_social_none",
+                                        "initializers": []
+                                    },
+                                    {
+                                        "ID": "jp_social_work_fulltime",
+                                        "initializers": [],
+                                        "subOptions": [
+                                            {
+                                                "ID": "jp_opt_player_job_fulltime",
+                                                "type": "choice",
+                                                "choices": [
+                                                    {
+                                                        "ID": "jp_job_ft_convenience",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_fullTime", "membertype_jp_convenience_store_fulltime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_ft_hotel",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_fullTime", "membertype_jp_hotel_fulltime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_ft_hospital_frontdesk",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_fullTime", "membertype_jp_hospital_frontdesk", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_ft_hospital_pharmacy",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_fullTime", "membertype_jp_hospital_pharmacy", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_social_work_parttime",
+                                        "initializers": [],
+                                        "subOptions": [
+                                            {
+                                                "ID": "jp_opt_player_job_parttime",
+                                                "type": "choice",
+                                                "choices": [
+                                                    {
+                                                        "ID": "jp_job_pt_convenience",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_jp_convenience_store_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_mall",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_jp_mall_clerk_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_hotel",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_jp_hotel_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_library",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_jp_librarian_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_petcafe",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_jp_petcafe_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_maidcafe",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_otaku_maid_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_izakaya",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_neon_izakaya_waiter", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_job_pt_bartender",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "work_partTime", "membertype_neon_bartender", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_social_university",
+                                        "initializers": [
+                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "student_fullTime", "membertype_jp_university_student", "exp_jp_life_university_m", "exp_jp_life_university_f"] }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_social_highschool",
+                                        "initializers": [
+                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["player", "student_fullTime", "membertype_jp_high_school_student", "exp_jp_life_highschool_m", "exp_jp_life_highschool_f"] }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "ID": "jp_opt_companion_mode",
+                                "type": "choice",
+                                "choices": [
+                                    {
+                                        "ID": "erav_companion_kanade",
+                                        "initializers": [
+                                            {
+                                                "initClass": "campaign_init_companion",
+                                                "initArguments": ["preset:ErAV_Kanade", "ErAV_Companion", "membertype_family_member", "4ldk_floor_2L_roomsingle1", "ErAV_Kanade", "jp_high_school", "membertype_jp_high_school_student"]
+                                            },
+                                            {
+                                                "initClass": "campaign_init_companionRelationship",
+                                                "initArguments": ["companion", "relationship_sibling", "false", "relationship_housemate", "false", "true"]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "erav_companion_custom",
+                                        "initializers": [
+                                            {
+                                                "initClass": "campaign_init_companion",
+                                                "initArguments": ["companion", "ErAV_Companion", "membertype_family_member", "4ldk_floor_2L_roomsingle1"]
+                                            }
+                                        ],
+                                        "subOptions": [
+                                            {
+                                                "ID": "erav_slot_companion",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "companion",
+                                                    "required": true,
+                                                    "requireAppearance": "Female",
+                                                    "allowCustom": true,
+                                                    "allowNPC": false,
+                                                    "presets": []
+                                                }
+                                            },
+                                            {
+                                                "ID": "jp_opt_companion_social",
+                                                "type": "choice",
+                                                "choices": [
+                                                    {
+                                                        "ID": "jp_comp_social_none",
+                                                        "initializers": []
+                                                    },
+                                                    {
+                                                        "ID": "jp_comp_social_work_fulltime",
+                                                        "initializers": [],
+                                                        "subOptions": [
+                                                            {
+                                                                "ID": "jp_opt_companion_job_fulltime",
+                                                                "type": "choice",
+                                                                "choices": [
+                                                                    {
+                                                                        "ID": "jp_job_ft_convenience",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_fullTime", "membertype_jp_convenience_store_fulltime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_ft_hotel",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_fullTime", "membertype_jp_hotel_fulltime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_ft_hospital_frontdesk",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_fullTime", "membertype_jp_hospital_frontdesk", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_ft_hospital_pharmacy",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_fullTime", "membertype_jp_hospital_pharmacy", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_comp_social_work_parttime",
+                                                        "initializers": [],
+                                                        "subOptions": [
+                                                            {
+                                                                "ID": "jp_opt_companion_job_parttime",
+                                                                "type": "choice",
+                                                                "choices": [
+                                                                    {
+                                                                        "ID": "jp_job_pt_convenience",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_jp_convenience_store_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_mall",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_jp_mall_clerk_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_hotel",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_jp_hotel_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_library",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_jp_librarian_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_petcafe",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_jp_petcafe_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_maidcafe",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_otaku_maid_parttime", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_izakaya",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_neon_izakaya_waiter", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "ID": "jp_job_pt_bartender",
+                                                                        "initializers": [
+                                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "work_partTime", "membertype_neon_bartender", "exp_jp_life_adult_m", "exp_jp_life_adult_f"] }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_comp_social_university",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "student_fullTime", "membertype_jp_university_student", "exp_jp_life_university_m", "exp_jp_life_university_f"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_comp_social_highschool",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_socialIdentity", "initArguments": ["companion", "student_fullTime", "membertype_jp_high_school_student", "exp_jp_life_highschool_m", "exp_jp_life_highschool_f"] }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "ID": "erav_opt_companion_rel",
+                                                "type": "choice",
+                                                "choices": [
+                                                    {
+                                                        "ID": "erav_rel_younger_sister",
+                                                        "requirePlayerFamilyName": true,
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "relationship_sibling", "false", "relationship_housemate", "false", "true"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "erav_rel_elder_sister",
+                                                        "requirePlayerFamilyName": true,
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "relationship_sibling", "true", "relationship_housemate", "false", "true"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "erav_rel_mother",
+                                                        "requirePlayerFamilyName": true,
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "relationship_parent", "true", "relationship_housemate", "false", "true"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "erav_rel_girlfriend",
+                                                        "requirePlayerFamilyName": false,
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "", "false", "relationship_couple", "false", "false"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "erav_rel_wife",
+                                                        "requirePlayerFamilyName": true,
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "", "false", "relationship_marriage", "false", "true"] }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     }
@@ -82,7 +864,10 @@
                     }
                 ],
                 "activeHoursStart": 7,
-                "activeHoursEnd": 22
+                "activeHoursEnd": 22,
+                "itemDistributions": [
+                    { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
+                ]
             }
 
         ],
@@ -210,12 +995,95 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "campaign_erav": "ErAV",
-                "campaign_erav_tooltip": "双亲因事故离世，留下巨额连带保证债务。在黑道千金桐生歌音的最后通牒下，你必须在毕业前还清——接手AV事务所，还是自己另寻出路？",
-                "campaign_erav_custom": "自订主角",
-                "campaign_erav_custom_tooltip": "以可自定义的主角（强制姓氏「宫间」）开始游戏",
-                "campaign_erav_custom_noreplace": "自订主角（不改姓氏）",
-                "campaign_erav_custom_noreplace_tooltip": "以可自定义的主角开始游戏",
+                "campaign_erav": "日本沙盒",
+                "campaign_erav_tooltip": "现代日本都市沙盒世界。你可以自由选择起始住所与同居家人，或挑战 ErAV 还债开局。",
+                "campaign_jp_sandbox_free": "自由沙盒",
+                "campaign_jp_sandbox_free_tooltip": "自由选择起始住所，并可选一位同居家人或伴侣开始生活。",
+                "campaign_jp_sandbox_erav": "ErAV（还债开局）",
+                "campaign_jp_sandbox_erav_tooltip": "双亲因事故离世，留下巨额连带保证债务。与一位女性家人/伴侣共同背负债务，在黑道千金桐生歌音的最后通牒下接手AV事务所，或另寻出路（未填姓氏时默认「宫间」）。",
+                "ui_newgame_starting_option": "起始选项",
+                "ui_newgame_companion": "同行角色",
+                "jp_slot_companion": "同居家人/伴侣",
+                "jp_slot_companion_ba": "同居同伴（BA）",
+                "jp_slot_companion_pet": "家庭宠物",
+                "erav_slot_companion": "同居家人/伴侣（女）",
+                "jp_opt_home": "起始住所",
+                "jp_home_apt_1ldk": "经济公寓（1LDK）",
+                "jp_home_apt_1ldk_tooltip": "初始资金 ¥80,000，应急口粮 x3。",
+                "jp_home_apt_2ldk": "普通公寓（2LDK）",
+                "jp_home_apt_2ldk_tooltip": "初始资金 ¥150,000，应急口粮 x5。",
+                "jp_home_apt_4ldk": "高级公寓（4LDK）",
+                "jp_home_apt_4ldk_tooltip": "初始资金 ¥350,000，应急口粮 x8。",
+                "jp_home_house_4ldk": "独栋住宅（4LDK）",
+                "jp_home_house_4ldk_tooltip": "独栋四室住宅（自由沙盒初始资金 ¥500,000，应急口粮 x10）。",
+                "jp_opt_player_social": "主角社会身份",
+                "jp_opt_starting_gift": "开局特质",
+                "jp_gift_none": "普通人（无）",
+                "jp_gift_none_tooltip": "默认仅限无种族模板的普通人类作为主角。",
+                "jp_gift_outsider": "外界来客",
+                "jp_gift_outsider_tooltip": "解除所有角色选择器的种族与种族模板限制。",
+                "jp_opt_companion_social": "同行角色社会身份",
+                "jp_social_none": "无业",
+                "jp_social_none_tooltip": "开局不安排全职工作或学业。",
+                "jp_social_work_fulltime": "全职工作",
+                "jp_social_work_fulltime_tooltip": "选择一份具体的全职工作，满足条件时开局入职并初始化对应经历。",
+                "jp_social_work_parttime": "兼职工作",
+                "jp_social_work_parttime_tooltip": "选择一份具体的兼职工作，满足条件时开局入职并初始化对应经历。",
+                "jp_opt_player_job_fulltime": "全职岗位",
+                "jp_opt_player_job_parttime": "兼职岗位",
+                "jp_opt_companion_job_fulltime": "同行全职岗位",
+                "jp_opt_companion_job_parttime": "同行兼职岗位",
+                "jp_job_ft_convenience": "便利店全职店员",
+                "jp_job_ft_hotel": "酒店全职员工",
+                "jp_job_ft_hospital_frontdesk": "医院前台",
+                "jp_job_ft_hospital_pharmacy": "医院药房职员",
+                "jp_job_pt_convenience": "便利店兼职",
+                "jp_job_pt_mall": "商场店员兼职",
+                "jp_job_pt_hotel": "酒店兼职",
+                "jp_job_pt_library": "图书馆兼职",
+                "jp_job_pt_petcafe": "宠物咖啡厅兼职",
+                "jp_job_pt_maidcafe": "女仆咖啡厅兼职",
+                "jp_job_pt_izakaya": "居酒屋侍者",
+                "jp_job_pt_bartender": "酒吧调酒师",
+                "jp_comp_social_work_fulltime": "全职工作",
+                "jp_comp_social_work_fulltime_tooltip": "为同行角色选择一份具体的全职工作。",
+                "jp_comp_social_work_parttime": "兼职工作",
+                "jp_comp_social_work_parttime_tooltip": "为同行角色选择一份具体的兼职工作。",
+                "jp_social_university": "大学生",
+                "jp_social_university_tooltip": "若满足入学条件，开局作为全日制大学生入学并初始化对应经历。",
+                "jp_social_highschool": "高中生",
+                "jp_social_highschool_tooltip": "若满足入学条件，开局作为全日制高中生入学并初始化对应经历。",
+                "jp_comp_social_none": "无业",
+                "jp_comp_social_none_tooltip": "开局不为同行角色安排全职工作或学业。",
+                "jp_comp_social_university": "大学生",
+                "jp_comp_social_university_tooltip": "若满足入学条件，开局为同行角色安排全日制大学并初始化对应经历。",
+                "jp_comp_social_highschool": "高中生",
+                "jp_comp_social_highschool_tooltip": "若满足入学条件，开局为同行角色安排全日制高中并初始化对应经历。",
+                "jp_opt_companion_mode": "同居角色",
+                "jp_companion_none": "独自开始",
+                "jp_companion_with": "携带家人/伴侣（预设）",
+                "jp_companion_with_tooltip": "从预设角色中选择一位同居家人或伴侣。",
+                "jp_companion_ba": "携带家人/伴侣（BA）",
+                "jp_companion_ba_tooltip": "从蔚蓝档案角色中选择一位同居同伴，初始关系设为好友。",
+                "jp_companion_pet": "携带宠物",
+                "jp_companion_pet_tooltip": "选择一只狗或大型犬作为家庭宠物共同开始生活。",
+                "jp_opt_companion_rel": "关系",
+                "jp_rel_younger_sibling": "弟弟/妹妹",
+                "jp_rel_elder_sibling": "哥哥/姐姐",
+                "jp_rel_parent": "父亲/母亲",
+                "jp_rel_lover": "恋人",
+                "jp_rel_spouse": "配偶",
+                "erav_opt_companion_mode": "同伴角色",
+                "erav_companion_kanade": "宫间奏（预设·妹妹）",
+                "erav_companion_kanade_tooltip": "以预设角色宫间奏（主角的亲妹妹）共同开始还债生活。",
+                "erav_companion_custom": "自订同伴（女）",
+                "erav_companion_custom_tooltip": "自行选择一位女性角色并设定她与主角的关系。",
+                "erav_opt_companion_rel": "同伴关系",
+                "erav_rel_younger_sister": "妹妹",
+                "erav_rel_elder_sister": "姐姐",
+                "erav_rel_mother": "母亲",
+                "erav_rel_girlfriend": "女友",
+                "erav_rel_wife": "妻子",
                 "ErAV_miyama_Household": "宫间家",
                 "ErAV_miyama_Household_Home": "宫间家宅",
                 "ErAV_roomNameOverride_parents": "父母的房间",
@@ -228,7 +1096,7 @@
 
                 "ErAV_Kanon_firstname": "歌音",
                 "ErAV_Kanon_lastname": "桐生",
-                "ErAV_Kanon_charaComment": "黑社会桐生组的掌上明珠，直爽的学生会长，辩论与谈判能力极高。是将主角卷入债务事件的罪魁祸首，也是事务所一切委托的发放者。公私有别：职场完全服从的女优，私下是不肯认输的大小姐。",
+                "ErAV_Kanon_charaComment": "黑社会桐生组的掌上明珠，全职经营桐生组事务所的强势千金，辩论与谈判能力极高。是将主角卷入债务事件的罪魁祸首，也是事务所一切委托的发放者。公私有别：职场精明果断，私下是不肯认输的大小姐。",
 
                 "ErAV_kimono": "和服",
                 "ErAV_Kanon_school_shirt": "学园衬衫",
@@ -263,8 +1131,8 @@
                 "ErAV_personality_Kanon_displayName": "歌音"
             },
             "en-us": {
-                "campaign_erav": "ErAV: Repayment",
-                "campaign_erav_tooltip": "Your parents died in an accident, leaving a crushing joint-guarantor debt. Under yakuza princess Kiryu Kanon's ultimatum, you must repay it before graduation — take over the AV agency, or find your own way out.",
+                "campaign_erav": "JP Sandbox",
+                "campaign_erav_tooltip": "Modern Japanese city sandbox. Start freely with your choice of residence and optional family member, or take on the ErAV debt repayment scenario.",
                 "ErAV_miyama_Household_Home": "Miyama Residence",
                 
                 "ErAV_Kanade_firstname": "Kanade",
@@ -273,7 +1141,7 @@
 
                 "ErAV_Kanon_firstname": "Kanon",
                 "ErAV_Kanon_lastname": "Kiryu",
-                "ErAV_Kanon_charaComment": "The pampered daughter of the Kiryu-gumi syndicate; a blunt student council president with formidable negotiation skills. She is the architect of the protagonist's debt entanglement and the issuer of every agency commission. Strictly separates public and private: an utterly compliant actress on set, a proud, unyielding ojou-sama off it.",
+                "ErAV_Kanon_charaComment": "The pampered daughter of the Kiryu-gumi syndicate who manages the Kiryu-gumi office full-time with formidable negotiation skills. She is the architect of the protagonist's debt entanglement and the issuer of every agency commission.",
 
                 "ErAV_kimono": "Kimono",
                 "membertype_erav_miyama_household_actor": "Household Actress",

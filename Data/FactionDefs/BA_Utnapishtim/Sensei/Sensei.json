@@ -110,9 +110,7 @@
     "lastName": "%%Campaign1_player_lastname%%",
     "title":"sensei",
     "nameDisplayFormat": "%%chara_fullname_firstToLast%%",
-    "origin": "charOrigin_TraveleracrossGates",
     "race": "humanRace_human",
-    "raceTemplate": "humanRaceAddon_Magician",
-    "startingGift": "charOriginGift_none"
+    "raceTemplate": "humanRaceAddon_Magician"
   }
     

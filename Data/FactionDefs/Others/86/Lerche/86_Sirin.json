@@ -58,9 +58,7 @@
     "lastName": "",
     "title":"Sirin",
     "nameDisplayFormat": "chara_fullname_firstToLast",
-    "origin": "charOrigin_none",
     "race": "humanRace_android_simple",
-    "raceTemplate": "humanRaceAddon_Android_Sirin",
-    "startingGift": "charOriginGift_none"
+    "raceTemplate": "humanRaceAddon_Android_Sirin"
 }
     

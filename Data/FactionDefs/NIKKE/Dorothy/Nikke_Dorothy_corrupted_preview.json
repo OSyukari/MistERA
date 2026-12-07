@@ -112,9 +112,7 @@
     "middleName": "",
     "lastName": "",
     "nameDisplayFormat": "chara_fullname_firstToLast",
-    "origin": "charOrigin_none",
     "race": "humanRace_android_complex",
-    "raceTemplate": "humanRaceAddon_Android_Nikke",
-    "startingGift": "charOriginGift_none"
+    "raceTemplate": "humanRaceAddon_Android_Nikke"
 }
     

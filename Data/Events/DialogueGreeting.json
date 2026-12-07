@@ -1,0 +1,215 @@
+{
+    "_doc": "Face-to-face dialogue greeting event launched by DialogueGreetingUtility.TryStartFaceToFaceDialogue when opening Canvas_ChangeRel from scr_panel_COMmanager. Self = player, Targets.target = [CurrentTarget]. If target cannot respond (time-stopped, unconscious, or sleeping), stores a localized status dictionary key in AppendStrings.dialogueGreetingKey. Otherwise classifies target's live state (sex_raped / sex_group / sex_duo / sex_solo / traveling / job / activity / recreation / idle) and fetches the matching response-templated DialogueGreeting_* kojo into AppendStrings.dialogueGreeting. Finally invokes FunctionCalls.openFaceToFaceDialogue to open Canvas_ChangeRel with greetingMSG injected.",
+    "Events": {
+        "list": [
+            {
+                "ID": "DialogueGreeting",
+                "allowDuplicate": true,
+                "trigger": "None",
+                "UISpec": { "displayMode": "AVG" },
+                "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "exists" ] }
+                    ]
+                },
+                "TargetValidators": [],
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "check_responsive",
+                        "options": [
+                            {
+                                "option": "_time_stopped",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "exists" ] },
+                                        { "parameters": [ "isTimeStopped" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "SetAppendString", "arguments": [ "dialogueGreetingKey", "event_DialogueGreeting_timeStopped" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_unconscious",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "exists" ] },
+                                        { "parameters": [ "isUnconscious" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "SetAppendString", "arguments": [ "dialogueGreetingKey", "event_DialogueGreeting_unconscious" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_sleeping",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "exists" ] },
+                                        { "parameters": [ "isSleeping" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "SetAppendString", "arguments": [ "dialogueGreetingKey", "event_DialogueGreeting_sleeping" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_responsive",
+                                "target_chara_conditions": {
+                                    "target": [
+                                        { "parameters": [ "exists" ] }
+                                    ]
+                                },
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "pick_greeting" ] }
+                                ]
+                            },
+                            {
+                                "option": "_fallback_open",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "pick_greeting",
+                        "options": [
+                            {
+                                "option": "_sex_raped",
+                                "target_chara_conditions": {
+                                    "target": [ { "parameters": [ "greetingState", "sex_raped" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DialogueGreeting_Sex_Raped", "dialogueGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_sex_group",
+                                "target_chara_conditions": {
+                                    "target": [ { "parameters": [ "greetingState", "sex_group" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DialogueGreeting_Sex_Group", "dialogueGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_sex_duo",
+                                "target_chara_conditions": {
+                                    "target": [ { "parameters": [ "greetingState", "sex_duo" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DialogueGreeting_Sex_Duo", "dialogueGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_sex_solo",
+                                "target_chara_conditions": {
+                                    "target": [ { "parameters": [ "greetingState", "sex_solo" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DialogueGreeting_Sex_Solo", "dialogueGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_traveling",
+                                "target_chara_conditions": {
+                                    "target": [ { "parameters": [ "greetingState", "traveling" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DialogueGreeting_Traveling", "dialogueGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_job",
+                                "target_chara_conditions": {
+                                    "target": [ { "parameters": [ "greetingState", "job" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DialogueGreeting_Job", "dialogueGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_activity",
+                                "target_chara_conditions": {
+                                    "target": [ { "parameters": [ "greetingState", "activity" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DialogueGreeting_Activity", "dialogueGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_recreation",
+                                "target_chara_conditions": {
+                                    "target": [ { "parameters": [ "greetingState", "recreation" ] } ]
+                                },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DialogueGreeting_Recreation", "dialogueGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_idle",
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "target", "self", "DialogueGreeting_Idle", "dialogueGreeting", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            },
+                            {
+                                "option": "_fallback_open",
+                                "Results": [
+                                    { "Type": "JumpToLabel", "arguments": [ "", "open_canvas" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "open_canvas",
+                        "options": [
+                            {
+                                "option": "_open",
+                                "Results": [
+                                    { "Type": "ExecuteCallbackPermissive", "arguments": [ "openFaceToFaceDialogue" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "end" ] }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "end",
+                        "line": "",
+                        "isLast": true
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "event_DialogueGreeting_timeStopped": "$target.name$在静止的时间中毫无反应。",
+                "event_DialogueGreeting_unconscious": "$target.name$失去了意识，没有回应。",
+                "event_DialogueGreeting_sleeping": "$target.name$正在熟睡，没有回应。"
+            },
+            "en-us": {
+                "event_DialogueGreeting_timeStopped": "$target.name$ is frozen in stopped time and does not respond.",
+                "event_DialogueGreeting_unconscious": "$target.name$ is unconscious and does not respond.",
+                "event_DialogueGreeting_sleeping": "$target.name$ is fast asleep and does not respond."
+            }
+        }
+    }
+}

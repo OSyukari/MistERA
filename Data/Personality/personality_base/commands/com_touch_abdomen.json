@@ -21,7 +21,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_touch_abdomen_Begin_3"
+                                "pb_com_touch_abdomen_Begin_3",
+                                "pb_com_touch_abdomen_Begin_21",
+                                "pb_com_touch_abdomen_Begin_22"
                             ]
                         },
                         {
@@ -37,7 +39,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_touch_abdomen_Begin_4"
+                                "pb_com_touch_abdomen_Begin_4",
+                                "pb_com_touch_abdomen_Begin_17",
+                                "pb_com_touch_abdomen_Begin_18"
                             ]
                         },
                         {
@@ -58,7 +62,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_abdomen_Begin_5"
+                                        "pb_com_touch_abdomen_Begin_5",
+                                        "pb_com_touch_abdomen_Begin_19",
+                                        "pb_com_touch_abdomen_Begin_20"
                                     ]
                                 }
                             ]
@@ -74,7 +80,9 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_abdomen_Begin_7"
+                                        "pb_com_touch_abdomen_Begin_7",
+                                        "pb_com_touch_abdomen_Begin_25",
+                                        "pb_com_touch_abdomen_Begin_26"
                                     ]
                                 },
                                 {
@@ -88,7 +96,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被抚摸腹部 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_abdomen_Begin_8"
+                                        "pb_com_touch_abdomen_Begin_8",
+                                        "pb_com_touch_abdomen_Begin_11",
+                                        "pb_com_touch_abdomen_Begin_12"
                                     ]
                                 },
                                 {
@@ -100,13 +110,17 @@
                                     ],
                                     "_comment": "2.2.1 开始被抚摸腹部 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_touch_abdomen_Begin_9"
+                                        "pb_com_touch_abdomen_Begin_9",
+                                        "pb_com_touch_abdomen_Begin_13",
+                                        "pb_com_touch_abdomen_Begin_14"
                                     ]
                                 }
                             ],
                             "_comment": "2.2.2 开始被抚摸腹部 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_touch_abdomen_Begin_6"
+                                "pb_com_touch_abdomen_Begin_6",
+                                "pb_com_touch_abdomen_Begin_23",
+                                "pb_com_touch_abdomen_Begin_24"
                             ],
                             "extraSelfPortraitTags": [
                                 "fear",
@@ -125,7 +139,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_abdomen_Begin_10"
+                                "pb_com_touch_abdomen_Begin_10",
+                                "pb_com_touch_abdomen_Begin_15",
+                                "pb_com_touch_abdomen_Begin_16"
                             ]
                         }
                     ],
@@ -152,7 +168,9 @@
                             ],
                             "_comment": "2.3.1 时停中 被抚摸腹部 口上文",
                             "responses": [
-                                "pb_com_touch_abdomen_5"
+                                "pb_com_touch_abdomen_5",
+                                "pb_com_touch_abdomen_23",
+                                "pb_com_touch_abdomen_24"
                             ],
                             "variants": [
                                 {
@@ -168,7 +186,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被抚摸腹部 口上文",
                                     "responses": [
-                                        "pb_com_touch_abdomen_6"
+                                        "pb_com_touch_abdomen_6",
+                                        "pb_com_touch_abdomen_49",
+                                        "pb_com_touch_abdomen_50"
                                     ]
                                 }
                             ]
@@ -186,7 +206,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 被抚摸腹部 口上文",
                             "responses": [
-                                "pb_com_touch_abdomen_7"
+                                "pb_com_touch_abdomen_7",
+                                "pb_com_touch_abdomen_21",
+                                "pb_com_touch_abdomen_22"
                             ],
                             "variants": [
                                 {
@@ -200,7 +222,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被抚摸腹部 口上文",
                                     "responses": [
-                                        "pb_com_touch_abdomen_8"
+                                        "pb_com_touch_abdomen_8",
+                                        "pb_com_touch_abdomen_51",
+                                        "pb_com_touch_abdomen_52"
                                     ]
                                 }
                             ]
@@ -222,7 +246,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_touch_abdomen_9"
+                                        "pb_com_touch_abdomen_9",
+                                        "pb_com_touch_abdomen_33",
+                                        "pb_com_touch_abdomen_34"
                                     ]
                                 }
                             ]
@@ -250,7 +276,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_abdomen_12"
+                                                "pb_com_touch_abdomen_12",
+                                                "pb_com_touch_abdomen_29",
+                                                "pb_com_touch_abdomen_30"
                                             ]
                                         },
                                         {
@@ -260,7 +288,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_abdomen_13"
+                                                "pb_com_touch_abdomen_13",
+                                                "pb_com_touch_abdomen_41",
+                                                "pb_com_touch_abdomen_42"
                                             ]
                                         },
                                         {
@@ -274,7 +304,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被抚摸腹部 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_abdomen_14"
+                                                "pb_com_touch_abdomen_14",
+                                                "pb_com_touch_abdomen_47",
+                                                "pb_com_touch_abdomen_48"
                                             ]
                                         }
                                     ],
@@ -287,7 +319,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_touch_abdomen_11"
+                                        "pb_com_touch_abdomen_11",
+                                        "pb_com_touch_abdomen_31",
+                                        "pb_com_touch_abdomen_32"
                                     ]
                                 },
                                 {
@@ -303,7 +337,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_abdomen_16"
+                                                "pb_com_touch_abdomen_16",
+                                                "pb_com_touch_abdomen_37",
+                                                "pb_com_touch_abdomen_38"
                                             ]
                                         },
                                         {
@@ -318,12 +354,16 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被抚摸腹部 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_abdomen_17"
+                                                "pb_com_touch_abdomen_17",
+                                                "pb_com_touch_abdomen_35",
+                                                "pb_com_touch_abdomen_36"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_touch_abdomen_15"
+                                        "pb_com_touch_abdomen_15",
+                                        "pb_com_touch_abdomen_25",
+                                        "pb_com_touch_abdomen_26"
                                     ]
                                 },
                                 {
@@ -333,12 +373,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_touch_abdomen_18"
+                                        "pb_com_touch_abdomen_18",
+                                        "pb_com_touch_abdomen_45",
+                                        "pb_com_touch_abdomen_46"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_touch_abdomen_10"
+                                "pb_com_touch_abdomen_10",
+                                "pb_com_touch_abdomen_27",
+                                "pb_com_touch_abdomen_28"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -353,7 +397,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_abdomen_19"
+                                "pb_com_touch_abdomen_19",
+                                "pb_com_touch_abdomen_43",
+                                "pb_com_touch_abdomen_44"
                             ],
                             "variants": [
                                 {
@@ -362,7 +408,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_touch_abdomen_20"
+                                        "pb_com_touch_abdomen_20",
+                                        "pb_com_touch_abdomen_39",
+                                        "pb_com_touch_abdomen_40"
                                     ]
                                 }
                             ]
@@ -410,7 +458,9 @@
                                     },
                                     "useActiveTags": false,
                                     "responses": [
-                                        "pb_com_touch_abdomen_Refuse_2"
+                                        "pb_com_touch_abdomen_Refuse_2",
+                                        "pb_com_touch_abdomen_Refuse_10",
+                                        "pb_com_touch_abdomen_Refuse_11"
                                     ]
                                 },
                                 {
@@ -430,7 +480,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被抚摸腹部 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_abdomen_Refuse_3"
+                                        "pb_com_touch_abdomen_Refuse_3",
+                                        "pb_com_touch_abdomen_Refuse_6",
+                                        "pb_com_touch_abdomen_Refuse_7"
                                     ]
                                 },
                                 {
@@ -449,7 +501,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被抚摸腹部 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_touch_abdomen_Refuse_4"
+                                        "pb_com_touch_abdomen_Refuse_4",
+                                        "pb_com_touch_abdomen_Refuse_12",
+                                        "pb_com_touch_abdomen_Refuse_13"
                                     ]
                                 }
                             ],
@@ -468,7 +522,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_touch_abdomen_Refuse_5"
+                                "pb_com_touch_abdomen_Refuse_5",
+                                "pb_com_touch_abdomen_Refuse_8",
+                                "pb_com_touch_abdomen_Refuse_9"
                             ]
                         }
                     ],
@@ -490,13 +546,17 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_touch_abdomen_Ongoing_2"
+                                        "pb_com_touch_abdomen_Ongoing_2",
+                                        "pb_com_touch_abdomen_Ongoing_6",
+                                        "pb_com_touch_abdomen_Ongoing_7"
                                     ]
                                 }
                             ],
                             "_comment": "受方 → NPC ｜ 结束",
                             "responses": [
-                                "pb_com_touch_abdomen_Ongoing_1"
+                                "pb_com_touch_abdomen_Ongoing_1",
+                                "pb_com_touch_abdomen_Ongoing_4",
+                                "pb_com_touch_abdomen_Ongoing_5"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -511,7 +571,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_abdomen_Ongoing_3"
+                                "pb_com_touch_abdomen_Ongoing_3",
+                                "pb_com_touch_abdomen_Ongoing_8",
+                                "pb_com_touch_abdomen_Ongoing_9"
                             ]
                         }
                     ]
@@ -522,42 +584,104 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_touch_abdomen_Begin_3": "(unimplemented)",
-                "pb_com_touch_abdomen_Begin_4": "(unimplemented)",
-                "pb_com_touch_abdomen_Begin_5": "(unimplemented)",
-                "pb_com_touch_abdomen_Begin_6": "(unimplemented)",
-                "pb_com_touch_abdomen_Begin_7": "(unimplemented)",
-                "pb_com_touch_abdomen_Begin_8": "(unimplemented)",
-                "pb_com_touch_abdomen_Begin_9": "(unimplemented)",
-                "pb_com_touch_abdomen_Begin_10": "(unimplemented)",
-                "pb_com_touch_abdomen_5": "(unimplemented)",
-                "pb_com_touch_abdomen_6": "(unimplemented)",
-                "pb_com_touch_abdomen_7": "(unimplemented)",
-                "pb_com_touch_abdomen_8": "(unimplemented)",
-                "pb_com_touch_abdomen_9": "(unimplemented)",
-                "pb_com_touch_abdomen_10": "(unimplemented)",
-                "pb_com_touch_abdomen_11": "(unimplemented)",
-                "pb_com_touch_abdomen_12": "(unimplemented)",
-                "pb_com_touch_abdomen_13": "(unimplemented)",
-                "pb_com_touch_abdomen_14": "(unimplemented)",
-                "pb_com_touch_abdomen_15": "(unimplemented)",
-                "pb_com_touch_abdomen_16": "(unimplemented)",
-                "pb_com_touch_abdomen_17": "(unimplemented)",
-                "pb_com_touch_abdomen_18": "(unimplemented)",
-                "pb_com_touch_abdomen_19": "(unimplemented)",
-                "pb_com_touch_abdomen_20": "(unimplemented)",
+                "pb_com_touch_abdomen_Begin_3": "$self$停在原地一动不动，腹部顺着掌心微微陷下去一点，神色毫无变化。",
+                "pb_com_touch_abdomen_Begin_4": "$self$在睡梦里轻哼了一声，肚皮随呼吸一起一伏，依旧没睁眼。",
+                "pb_com_touch_abdomen_Begin_5": "$self$昏迷未醒，腹部柔软地任人按压，没有半点回应。",
+                "pb_com_touch_abdomen_Begin_6": "$self$腹部骤然抽紧，声音发颤地往后缩：\"别、别碰我！你要干嘛？\"",
+                "pb_com_touch_abdomen_Begin_7": "$self$被绑得躲无可躲，小腹被按住时瞬间绷紧腹肌，咬牙道：\"……拿开！\"",
+                "pb_com_touch_abdomen_Begin_8": "$self$闭上眼放松腹肌，呼出一口气：\"……手挺暖的，揉着挺舒服。\"",
+                "pb_com_touch_abdomen_Begin_9": "$self$下意识收紧了肚子，脸很快热起来：\"喂、突然摸肚子干嘛，怪痒的。\"",
+                "pb_com_touch_abdomen_Begin_10": "$self$掌心贴着$target$的小腹慢慢揉开，低声问：\"肚子这样摸着舒服吗？\"",
+                "pb_com_touch_abdomen_5": "停滞的时间里，$self$既没有躲闪也没有呼吸起伏，像尊石膏像。",
+                "pb_com_touch_abdomen_6": "时间依旧静止，$self$的腹部任人揉按，脸上没有任何神色变化。",
+                "pb_com_touch_abdomen_7": "熟睡中的$self$呼吸平稳，腹部的肌肉在暖意里彻底松弛下来。",
+                "pb_com_touch_abdomen_8": "$self$在睡梦里舒服地蹭了蹭被角，呼吸变得又轻又缓。",
+                "pb_com_touch_abdomen_9": "$self$仍旧昏迷不醒，腹部软绵绵地随着按压起伏，全无反应。",
+                "pb_com_touch_abdomen_10": "$self$等$target$松了手，平淡地整了整衣摆：\"……行了，摸够了吧。\"",
+                "pb_com_touch_abdomen_11": "小腹被揉得泛起一阵燥热，$self$呼吸乱了半拍，耳尖通红：\"……手、手别再往下滑了啊。\"",
+                "pb_com_touch_abdomen_12": "小腹被揉得发烫，原本绷紧的腹肌渐渐软下来，$self$咬牙别开眼：\"……别往下摸。\"",
+                "pb_com_touch_abdomen_13": "$self$刚醒就被这么揉着肚子，迷糊地眨眨眼：\"……好暖和，差点又睡过去了。\"",
+                "pb_com_touch_abdomen_14": "掌心的热意一路渗进小腹深处，$self$呼吸发软，低声道：\"……再往下一点也没关系。\"",
+                "pb_com_touch_abdomen_15": "$self$啪地拍开肚子上的手，沉下脸：\"别瞎按，顶得胃疼！\"",
+                "pb_com_touch_abdomen_16": "肚子被戳得生疼，$self$被绑着没法躲，怒道：\"嘶——你是想一拳打穿我胃吗？！\"",
+                "pb_com_touch_abdomen_17": "$self$嘶了一声捂住肚子：\"……太用力了，刚吃饱的话非吐出来不可。\"",
+                "pb_com_touch_abdomen_18": "$self$刚醒过来就被按着肚子，迷糊地推开手：\"……干嘛啊，我肚子又没闹毛病。\"",
+                "pb_com_touch_abdomen_19": "$self$手指不小心按得太深，连忙松开：\"……哎，顶疼你了？\"",
+                "pb_com_touch_abdomen_20": "掌心下的小腹渐渐发烫，$self$指尖又往下探了半寸，低笑道：\"都开始发抖了。\"",
                 "pb_com_touch_abdomen_Refuse_1": "(unimplemented)",
-                "pb_com_touch_abdomen_Refuse_rec_1": "$self$避开了$target$伸向腹部的手。\n\"别碰我的小腹，现在不太方便。\"",
-                "pb_com_touch_abdomen_Refuse_rec_2": "$self$把小腹往回一缩，摇头拒绝。\n\"不要随便摸这里。\"",
-                "pb_com_touch_abdomen_Refuse_fb_1": "$self$皱起眉，护住自己的腹部。\n\"别乱碰。\"",
-                "pb_com_touch_abdomen_Refuse_fb_2": "$self$冷下脸推开那只手。\n\"我说过了，不行。\"",
-                "pb_com_touch_abdomen_Refuse_2": "(unimplemented)",
-                "pb_com_touch_abdomen_Refuse_3": "(unimplemented)",
-                "pb_com_touch_abdomen_Refuse_4": "(unimplemented)",
-                "pb_com_touch_abdomen_Refuse_5": "(unimplemented)",
-                "pb_com_touch_abdomen_Ongoing_1": "(unimplemented)",
-                "pb_com_touch_abdomen_Ongoing_2": "(unimplemented)",
-                "pb_com_touch_abdomen_Ongoing_3": "(unimplemented)"
+                "pb_com_touch_abdomen_Refuse_rec_1": "$self$侧身避开$target$伸向腹部的手，沉声道：\"别碰我的小腹，现在不方便。\"",
+                "pb_com_touch_abdomen_Refuse_rec_2": "$self$把腰往回一缩，抬手挡开：\"不要随便摸这里。\"",
+                "pb_com_touch_abdomen_Refuse_fb_1": "$self$皱起眉护住肚子：\"别乱碰。\"",
+                "pb_com_touch_abdomen_Refuse_fb_2": "$self$冷下脸拍开那只手：\"我说过了，不行。\"",
+                "pb_com_touch_abdomen_Refuse_2": "$self$刚醒过来，直接捂住肚子往后缩：\"别碰，胃里还空着呢，摸着难受。\"",
+                "pb_com_touch_abdomen_Refuse_3": "$self$笑着按住$target$的手腕：\"这会儿肚子有点胀，下次再让你摸。\"",
+                "pb_com_touch_abdomen_Refuse_4": "$self$往后退了半步护住腹部，干笑两声：\"别突然摸肚子啊，怪不自在的。\"",
+                "pb_com_touch_abdomen_Refuse_5": "$self$收回扑空的手，耸耸肩：\"好吧，不让摸就不摸。\"",
+                "pb_com_touch_abdomen_Ongoing_1": "$self$小腹被揉得发软发烫，呼出一口长气：\"……手别再往下滑了。\"",
+                "pb_com_touch_abdomen_Ongoing_2": "$self$被揉着小腹，余光瞥见$target$在看，耳根一下子烧起来，下意识想挡住肚子。",
+                "pb_com_touch_abdomen_Ongoing_3": "$self$掌心还贴在对方腹部，指腹沿着小腹边缘缓慢地揉按着。",
+                "pb_com_touch_abdomen_Refuse_6": "$self$叹了口气往后靠了靠：\"现在不太方便，待会儿再说吧。\"",
+                "pb_com_touch_abdomen_Refuse_7": "$self$有些不好意思地摆摆手：\"别在这种时候摸这儿，怪痒的。\"",
+                "pb_com_touch_abdomen_21": "$self$没有醒，只是微微蜷起一点腰，像是在找更舒服的姿势。",
+                "pb_com_touch_abdomen_22": "$self$在睡意里含糊嘟囔了半句，随即又沉入安稳的睡眠。",
+                "pb_com_touch_abdomen_Begin_11": "小腹传来的触感让$self$耳根泛红，低声笑道：\"怎么突然摸这儿？\"",
+                "pb_com_touch_abdomen_Begin_12": "$self$任由$target$的掌心贴着肚子打转，身体慢慢软下来：\"轻点儿啊。\"",
+                "pb_com_touch_abdomen_23": "$self$维持着原样，任由手指在自己肚子上慢慢打转。",
+                "pb_com_touch_abdomen_24": "周遭静悄悄的，$self$丝毫不知道自己的腹部正被人抚摸。",
+                "pb_com_touch_abdomen_25": "$self$猛地往后退了半步护住腹部：\"离远点，少碰这儿。\"",
+                "pb_com_touch_abdomen_26": "腹肌被戳得生疼，$self$啧了一声，直接侧身躲开。",
+                "pb_com_touch_abdomen_27": "$self$往旁错开半步，声音冷淡：\"别随便摸别人肚子。\"",
+                "pb_com_touch_abdomen_28": "被按了几下，$self$只瞥了$target$一眼：\"有事直说。\"",
+                "pb_com_touch_abdomen_29": "挣不开束缚，$self$喘息越来越沉，喉咙里挤出一声闷哼：\"……够了没。\"",
+                "pb_com_touch_abdomen_30": "温热的指腹在小腹下游走，让$self$耳根红透，声音发哑：\"……混蛋，手拿开。\"",
+                "pb_com_touch_abdomen_31": "指腹隔着衣料打转，带起一串细碎的战栗，$self$偏开视线小声道：\"……怎么摸起来没完没了的。\"",
+                "pb_com_touch_abdomen_32": "$self$嘴上嘟囔着\"别乱碰\"，身子却没躲开，任由那只手贴在肚子上。",
+                "pb_com_touch_abdomen_Refuse_8": "见对方护着肚子，$self$干笑两声退开：\"我就随手一摸，别紧张。\"",
+                "pb_com_touch_abdomen_Refuse_9": "$self$把手指插回裤袋：\"行，当我没问。\"",
+                "pb_com_touch_abdomen_33": "失去意识的$self$没有任何表情变化，只剩极浅的喘息。",
+                "pb_com_touch_abdomen_34": "任凭这番揉按持续着，$self$始终没有转醒的迹象。",
+                "pb_com_touch_abdomen_Ongoing_4": "掌心贴着肚子来回摩挲，$self$喉间溢出一声轻哼，腰线跟着塌下半分。",
+                "pb_com_touch_abdomen_Ongoing_5": "$self$咬住下唇忍住痒意，低声道：\"……差不多行了。\"",
+                "pb_com_touch_abdomen_Begin_13": "被这么按上小腹，$self$有点不自在地偏开眼：\"……别老往下面滑啊。\"",
+                "pb_com_touch_abdomen_Begin_14": "$self$抬手虚虚按住$target$的手背，却没真推开：\"就摸一下行了吧。\"",
+                "pb_com_touch_abdomen_Begin_15": "$self$指腹顺着$target$的腹肌线条滑过，笑道：\"挺紧实的嘛。\"",
+                "pb_com_touch_abdomen_Begin_16": "$self$放轻力道覆在$target$腹部，声音放柔：\"别绷着，放松点。\"",
+                "pb_com_touch_abdomen_35": "手劲又重又急，完全没有放松的感觉，$self$叹了口气拍开$target$的手：\"算了，越按越难受。\"",
+                "pb_com_touch_abdomen_36": "$self$皱眉揉了揉发痛的小腹：\"你这手法……还是别按了。\"",
+                "pb_com_touch_abdomen_Begin_17": "暖融融的手心贴在肚子上，$self$眉心舒展开，睡得更安稳了。",
+                "pb_com_touch_abdomen_Begin_18": "$self$半梦半醒间含糊地咕哝了半句，翻了个身又没动静了。",
+                "pb_com_touch_abdomen_37": "生硬的力道顶得$self$胃里翻腾，咬牙骂道：\"拿开你的臭手！\"",
+                "pb_com_touch_abdomen_38": "$self$狠狠拧过腰想避开按压，脸色难看：\"故意折腾我是吧？\"",
+                "pb_com_touch_abdomen_Refuse_10": "$self$迷糊地推开$target$的手：\"等等，先别按我肚子。\"",
+                "pb_com_touch_abdomen_Refuse_11": "$self$皱眉躲开那只手：\"刚醒别闹。\"",
+                "pb_com_touch_abdomen_39": "$self$顺着$target$的腹部线条轻揉着，语气带着几分笑意：\"皮肤真软。\"",
+                "pb_com_touch_abdomen_40": "察觉到$target$呼吸变慢，$self$掌心稳稳贴住没急着撤：\"很舒服对吧？\"",
+                "pb_com_touch_abdomen_41": "睡意顺着腹部的热意散开，$self$打了个哈欠笑起来：\"手劲还挺舒服的。\"",
+                "pb_com_touch_abdomen_42": "$self$揉了揉眼睛，懒洋洋地任$target$继续按：\"……再揉两下吧。\"",
+                "pb_com_touch_abdomen_43": "见$target$一下子绷紧肚子，$self$尴尬地收回手：\"抱歉，手重了。\"",
+                "pb_com_touch_abdomen_44": "$self$摸了摸鼻尖撤开手掌：\"行，我不乱按了。\"",
+                "pb_com_touch_abdomen_45": "睡意还没褪，$self$捂住腹部打了个哈欠：\"等下，让我先坐起来。\"",
+                "pb_com_touch_abdomen_46": "$self$睡眼惺忪地盯着$target$：\"大清早摸我肚子干什么？\"",
+                "pb_com_touch_abdomen_Ongoing_6": "腹部的热意越来越明显，$self$偏开视线冲$target$那边小声道：\"……别一直盯着这儿看。\"",
+                "pb_com_touch_abdomen_Ongoing_7": "察觉到$target$的目光，$self$有些局促地收紧腰腹，呼吸也乱了半拍。",
+                "pb_com_touch_abdomen_47": "$self$放松身体任由$target$揉按，眼尾带着笑意：\"肚子被你摸得暖洋洋的。\"",
+                "pb_com_touch_abdomen_48": "指尖擦过敏感的下腹边缘，$self$轻颤着呼出热气：\"……别挑逗人了。\"",
+                "pb_com_touch_abdomen_Ongoing_8": "$self$低头看着掌下微微起伏的肚子，手上的动作放得很轻。",
+                "pb_com_touch_abdomen_Ongoing_9": "$self$指尖在对方发热的小腹上又画了个圈，呼吸随之沉了半分。",
+                "pb_com_touch_abdomen_Begin_19": "失去意识的$self$脸色发白，连小腹被揉按也毫无察觉。",
+                "pb_com_touch_abdomen_Begin_20": "$self$一动不动地躺着，只剩胸腹间极浅的起伏。",
+                "pb_com_touch_abdomen_Begin_21": "时间凝固着，$self$对小腹传来的触碰全无知觉，目光直直停在半空。",
+                "pb_com_touch_abdomen_Begin_22": "$self$连呼吸都没有起伏，安静得像尊人偶。",
+                "pb_com_touch_abdomen_Begin_23": "掌心压在小腹上让$self$浑身发抖，呼吸一下子乱了：\"放开我！\"",
+                "pb_com_touch_abdomen_Begin_24": "$self$脸色煞白地护住肚子，眼神惊慌地盯着$target$：\"走开……\"",
+                "pb_com_touch_abdomen_49": "$self$定在原地，连腹肌的张弛都停在被触碰前的那一刻。",
+                "pb_com_touch_abdomen_50": "$self$目光空茫地望着前方，对腹部的触感一无所知。",
+                "pb_com_touch_abdomen_51": "温暖的掌心覆在肚子上，$self$嘴角微松，睡得更香了。",
+                "pb_com_touch_abdomen_52": "手指顺着腹部滑过时，$self$只是轻叹了一声，依旧没睁眼。",
+                "pb_com_touch_abdomen_Refuse_12": "$self$抬手虚虚挡了一下：\"现在还是算了吧。\"",
+                "pb_com_touch_abdomen_Refuse_13": "$self$耳根微红地偏开视线：\"……这地方还是别随便碰。\"",
+                "pb_com_touch_abdomen_Begin_25": "挣不开束缚，$self$只能拧过腰想避开掌心，声音发沉：\"别碰我肚子。\"",
+                "pb_com_touch_abdomen_Begin_26": "温热的手贴上小腹让$self$呼吸一紧，冷冷瞪向$target$：\"想干什么？\""
             },
             "en-us": {}
         }

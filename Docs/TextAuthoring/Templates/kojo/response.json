@@ -4,7 +4,7 @@
   "label": "回应（许可 / 关系 / 选项）",
 
   "_comment_bind": "Entries proposed for this template (templateBind, reviewed): own entries whose key starts with one of these, without a template field yet.",
-  "bind": ["permission_", "relationship_", "Opt_"],
+  "bind": ["permission_", "relationship_", "Opt_", "RemoteGreeting_", "DialogueGreeting_"],
 
   "_comment_fallback": "The mandatory last branch: default requirement, no role / master / strong flags, no keepLooking, own lines.",
   "fallback": {

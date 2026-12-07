@@ -30,7 +30,7 @@
       },
       { "ID": "clothing_jp_aoy_polo_shirt" },
       { "ID": "clothing_jp_aoy_denim_jeans" },
-      { "ID": "clothing_jp_aoy_casual_sneakers" }
+      { "ID": "clothing_jp_casual_sneakers" }
     ],
     "_comment_defaultHairstyle": "Neat short dark-brown hair (character card).",
     "defaultHairstyle": {
@@ -44,8 +44,6 @@
   "middleName": "",
   "lastName": "MTSP_Char_Yuu_LastName",
   "nameDisplayFormat": "chara_fullname_lastToFirst",
-  "origin": "charOrigin_none",
   "race": "humanRace_human",
-  "raceTemplate": "humanRaceAddon_standard",
-  "startingGift": "charOriginGift_none"
+  "raceTemplate": "humanRaceAddon_standard"
 }

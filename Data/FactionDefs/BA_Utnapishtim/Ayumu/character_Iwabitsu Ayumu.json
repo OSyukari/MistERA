@@ -167,9 +167,7 @@
     "middleName": "",
     "lastName": "Campaign1_Char_Ayumu_LastName",
     "nameDisplayFormat": "chara_fullname_lastToFirst",
-    "origin": "charOrigin_KivotosStudent",
     "race": "humanRace_angel",
-    "raceTemplate": "humanRaceAddon_Kivotos_GSC",
-    "startingGift": "charOriginGift_none"
+    "raceTemplate": "humanRaceAddon_Kivotos_GSC"
 }
     

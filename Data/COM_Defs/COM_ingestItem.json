@@ -103,6 +103,7 @@
                                         "treatDoerAsReceiver": true
                                     }
                                 },
+                                "kojoID": "com_furniture_ingestStomach_self",
                                 "displayName": "com_furniture_ingestStomach_self",
                                 "useBaseDescription": false,
                                 "description_begin": {
@@ -175,6 +176,7 @@
                                         "receiverCount": 1
                                     }
                                 },
+                                "kojoID": "com_furniture_ingestStomach_onTarget",
                                 "displayName": "com_furniture_ingestStomach_onTarget"
                             }
                         ],

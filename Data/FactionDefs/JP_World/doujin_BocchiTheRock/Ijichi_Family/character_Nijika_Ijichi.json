@@ -53,8 +53,6 @@
   "middleName": "",
   "lastName": "BocchiRock_Char_Ijichi_lastname",
   "nameDisplayFormat": "chara_fullname_lastToFirst",
-  "origin": "charOrigin_none",
   "race": "humanRace_human",
-  "raceTemplate": "humanRaceAddon_standard",
-  "startingGift": "charOriginGift_none"
+  "raceTemplate": "humanRaceAddon_standard"
 }

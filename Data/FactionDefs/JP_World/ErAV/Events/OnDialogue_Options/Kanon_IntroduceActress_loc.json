@@ -14,6 +14,13 @@
                 "kia_L01": "\"I do have a few candidates. Want to see?\"\nKanon takes the list out of a drawer and spreads it on the desk.",
                 "kia_Q01_op2": "Never mind",
 
+                "Kanon_IntroduceActress_Kanade": "$kanade.name$",
+                "Kanon_IntroduceActress_Kanade_Intro": "$self.name$ opens the roster Kanon hands over. On the first page is a photo of $kanade.name$.\nIn the notes column there is only a single line: \"Volunteered of her own accord.\"",
+                "Kanon_IntroduceActress_Kanade_Monologue": "\"$self.name$ is in trouble... I have to think of something.\"\n\"Thirty million in debt. On part-time jobs alone, the two of us could never pay it off. That woman's terms are hard to even say out loud — yet it's still better than having no way out at all.\"\n\"There isn't much else I can do to help... but maybe this body of mine can.\"\n\"$self.name$ is bound to object. Still — my mind is made up. Even if $self.name$ gets angry, I'm going to do it.\"",
+                "Kanon_IntroduceActress_Kanade_Comment": "$kanon.name$ closes the roster.\n\"Someone closest to you stepping in front of the camera of her own free will — there's never a shortage of buyers for that angle. That bond itself is the selling point.\"",
+                "Kanon_IntroduceActress_Kanade_Choice": "Candidate: $kanade.name$\nIntroduction fee: 0",
+                "Kanon_IntroduceActress_Kanade_Select": "$kanon.name$ checks off $kanade.name$'s name on the roster.\n\"Fine. I'll handle the paperwork on my end. Once it's settled, she's yours to direct — how you use her from here on is your call.\"",
+
                 "Kanon_IntroduceActress_Graves": "The %%TCoAaL_Graves_lastname%% siblings",
                 "Kanon_IntroduceActress_Graves_Advice": "As $self.name$ is about to leave, $kanon.name$ calls out once more.\n\"One last thing. Those two will do as they're told, as long as you don't push them to the limit. What happens if you do, nobody can say.\"",
                 "Kanon_IntroduceActress_Graves_Andrew_SelfIntro": "$andrew.name$ doesn't look at anyone; his eyes stay on the desk.\n\"I get the situation. We can't run, and there's no point trying.\"\nHis tone is flat, as if he's talking about something that has nothing to do with him.\n\"But let me make one thing clear. Pile whatever work you can onto me. Her—\" he glances to the side, \"—keep her out of it as much as you can. I can take it.\"\nHe pauses, a note of weary sarcasm in his voice: \"Not that I can stop you if you don't listen. Just don't say I didn't warn you when something goes wrong.\"",

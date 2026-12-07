@@ -47,6 +47,27 @@ public class FactionGenAssignment
 }
 
 /// <summary>
+/// Distributes inventory items to generated household characters matching the configured actor tag / scopeKey filters.
+/// </summary>
+public class FactionGenItemDistribution
+{
+    /// <summary>Match characters carrying ANY of these actor tags (UtilityEX.GetActorTag). Empty = no any-tag filter.</summary>
+    public List<string> actorTags_any = new List<string>();
+    /// <summary>Match characters carrying ALL of these actor tags. Empty = no all-tag filter.</summary>
+    public List<string> actorTags_all = new List<string>();
+    /// <summary>Exclude characters carrying ANY of these actor tags (e.g. "animal", "child").</summary>
+    public List<string> excludeActorTags = new List<string>();
+    /// <summary>Optional scopeKey whitelist within this generator (empty = all characters).</summary>
+    public List<string> scopeKeys = new List<string>();
+    /// <summary>Items instantiated and added to each matching character's inventory.</summary>
+    public List<ItemEntry> items = new List<ItemEntry>();
+    /// <summary>Per-character probability (0..100, default 100).</summary>
+    public int chance = 100;
+    /// <summary>Backward generation only: whether this distribution also applies to the pre-existing target character.</summary>
+    public bool applyToExistingTarget = false;
+}
+
+/// <summary>
 /// Data template that generates a household: its characters, home, room groups, relationships, experience plug bindings,
 /// and optional temp-home / work / activity memberships. Registered in Index_MapPlan.factionGenerator.
 /// </summary>
@@ -68,6 +89,9 @@ public class FactionGenerator
     public List<FactionGenAssignment> tempHomeFactions = new List<FactionGenAssignment>();
     public List<FactionGenAssignment> workFactions = new List<FactionGenAssignment>();
     public List<FactionGenAssignment> activityFactions = new List<FactionGenAssignment>();
+
+    /// <summary>Per-character inventory item distributions filtered by actor tags / scopeKeys.</summary>
+    public List<FactionGenItemDistribution> itemDistributions = new List<FactionGenItemDistribution>();
 }
 
 public static class FactionGeneratorUtility
@@ -492,6 +516,151 @@ public static class FactionGeneratorUtility
         }
     }
 
+    public static bool MatchesItemDistribution(FactionGenItemDistribution dist, string scopeKey, List<string> actorTags)
+    {
+        if (dist == null) return false;
+        if (dist.scopeKeys != null && dist.scopeKeys.Count > 0 && !dist.scopeKeys.Contains(scopeKey))
+            return false;
+
+        if (dist.actorTags_any != null && dist.actorTags_any.Count > 0)
+        {
+            if (actorTags == null || !Utility.ListContainsLoose(actorTags, dist.actorTags_any))
+                return false;
+        }
+
+        if (dist.actorTags_all != null && dist.actorTags_all.Count > 0)
+        {
+            if (actorTags == null || !Utility.ListContainsStrict(actorTags, dist.actorTags_all))
+                return false;
+        }
+
+        if (dist.excludeActorTags != null && dist.excludeActorTags.Count > 0)
+        {
+            if (actorTags != null && Utility.ListContainsLoose(actorTags, dist.excludeActorTags))
+                return false;
+        }
+
+        return true;
+    }
+
+    static void RunItemDistributions(
+        List<FactionGenItemDistribution> distributions,
+        Dictionary<string, Character_Trainable> byScopeKey,
+        Character_Trainable existingTarget)
+    {
+        if (distributions == null || distributions.Count == 0 || byScopeKey == null || byScopeKey.Count == 0) return;
+
+        var tagCache = new Dictionary<int, List<string>>();
+        foreach (var kvp in byScopeKey)
+        {
+            var c = kvp.Value;
+            if (c == null || c.Inventory == null) continue;
+
+            if (!tagCache.TryGetValue(c.RefID, out var actorTags))
+            {
+                actorTags = new List<string>();
+                UtilityEX.GetActorTag(ref actorTags, c);
+                tagCache[c.RefID] = actorTags;
+            }
+
+            for (int i = 0; i < distributions.Count; i++)
+            {
+                var dist = distributions[i];
+                if (dist == null || dist.items == null || dist.items.Count == 0) continue;
+                if (existingTarget != null && c == existingTarget && !dist.applyToExistingTarget) continue;
+                if (!MatchesItemDistribution(dist, kvp.Key, actorTags)) continue;
+                if (dist.chance < 100 && UnityEngine.Random.Range(0, 100) >= dist.chance) continue;
+
+                for (int k = 0; k < dist.items.Count; k++)
+                {
+                    var itemEntry = dist.items[k];
+                    if (itemEntry == null || string.IsNullOrEmpty(itemEntry.itemID)) continue;
+                    int count = itemEntry.randomCount_max > 0
+                        ? UnityEngine.Random.Range(System.Math.Max(0, itemEntry.randomCount_min), itemEntry.randomCount_max + 1)
+                        : (itemEntry.itemCount > 0 ? itemEntry.itemCount : 1);
+                    if (count <= 0) continue;
+
+                    var instance = WorldManager.Instantiate(
+                        itemEntry.itemID,
+                        itemEntry.itemCountOverride ? "" : itemEntry.itemNameOverwrite,
+                        count);
+                    if (instance != null) c.Inventory.AddItem(instance);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Applies a MapPlan's itemDistributions to every managed character of faction.
+    /// Idempotent: skips any itemID the character already carries in their inventory so running on
+    /// both floor instantiation and post-npcInit / save-load reconciliation never duplicates items.
+    /// </summary>
+    public static void ApplyMapPlanItemDistributions(Manageable faction, MapPlan map)
+    {
+        if (faction == null || map == null || map.itemDistributions == null || map.itemDistributions.Count == 0) return;
+        var members = faction.ManagedChara;
+        if (members == null || members.Count == 0) return;
+
+        for (int m = 0; m < members.Count; m++)
+        {
+            var c = members[m];
+            if (c == null || c.Inventory == null) continue;
+
+            var actorTags = new List<string>();
+            UtilityEX.GetActorTag(ref actorTags, c);
+
+            for (int i = 0; i < map.itemDistributions.Count; i++)
+            {
+                var dist = map.itemDistributions[i];
+                if (dist == null || dist.items == null || dist.items.Count == 0) continue;
+                if (!MatchesItemDistribution(dist, c.BaseID, actorTags)) continue;
+                if (dist.chance < 100 && UnityEngine.Random.Range(0, 100) >= dist.chance) continue;
+
+                for (int k = 0; k < dist.items.Count; k++)
+                {
+                    var itemEntry = dist.items[k];
+                    if (itemEntry == null || string.IsNullOrEmpty(itemEntry.itemID)) continue;
+                    if (c.Inventory.GetItemCount(itemEntry.itemID) > 0) continue;
+
+                    int count = itemEntry.randomCount_max > 0
+                        ? UnityEngine.Random.Range(System.Math.Max(0, itemEntry.randomCount_min), itemEntry.randomCount_max + 1)
+                        : (itemEntry.itemCount > 0 ? itemEntry.itemCount : 1);
+                    if (count <= 0) continue;
+
+                    var instance = WorldManager.Instantiate(
+                        itemEntry.itemID,
+                        itemEntry.itemCountOverride ? "" : itemEntry.itemNameOverwrite,
+                        count);
+                    if (instance != null) c.Inventory.AddItem(instance);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Runs MapPlan.itemDistributions across all active factions whose MapPlan (matched by mapPlanID,
+    /// falling back to faction ID) defines distributions.
+    /// Safe to call after campaign init / companion placement and on save-load reconciliation.
+    /// </summary>
+    public static void ApplyAllMapPlanItemDistributions()
+    {
+        var cm = scr_System_CampaignManager.current;
+        var mapPlans = scr_System_Serializer.current?.MasterList?.MapPlans;
+        if (cm == null || mapPlans == null) return;
+
+        var factions = cm.Factions;
+        for (int i = 0; i < factions.Count; i++)
+        {
+            var faction = factions[i];
+            if (faction == null) continue;
+            string planID = !string.IsNullOrEmpty(faction.mapPlanID) ? faction.mapPlanID : faction.ID;
+            if (string.IsNullOrEmpty(planID)) continue;
+            var plan = mapPlans.GetByID_MapPlan(planID);
+            if (plan == null || plan.itemDistributions == null || plan.itemDistributions.Count == 0) continue;
+            ApplyMapPlanItemDistributions(faction, plan);
+        }
+    }
+
     public static bool Run(
         FactionGenerator gen,
         string mode,
@@ -619,6 +788,9 @@ public static class FactionGeneratorUtility
                 c.RestoreAll();
             }
         }
+
+        // Step 7b: inventory item distributions (after character templates & exp inits so actor tags are final)
+        RunItemDistributions(gen.itemDistributions, byScopeKey, existingTarget);
 
         // Step 8: explicit relationships (overwrites slots set by plugs)
         if (gen.relationships != null)

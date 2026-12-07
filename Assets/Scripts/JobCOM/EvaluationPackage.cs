@@ -1528,7 +1528,13 @@ public partial class EvaluationPackage : I_ResultStorage
             if (Doer != null)
             {
                 var doerLocaleMemberType = Doer.FactionManager.CurrentLocaleMemberType != Doer.FactionManager.CurrentActiveMemberType ? Doer.FactionManager.CurrentLocaleMemberType : null;
-                Doer.Relationships.Personality.CollectApplicableAcceptanceMods(Doer, true, Receiver, this, ref tooltip, _doerAcceptanceMods, Doer.FactionManager.CurrentActiveMemberType?.AcceptanceMods, doerLocaleMemberType?.AcceptanceMods, Doer.FactionManager.CurrentActiveActivity?.AcceptanceMods);
+                List<PersonalityAcceptanceMod> doerQuestMods = null;
+                if (Doer.HasQuestOverride(QuestOverrideType.AcceptanceMod))
+                {
+                    doerQuestMods = new List<PersonalityAcceptanceMod>();
+                    Doer.CollectQuestAcceptanceMods(doerQuestMods);
+                }
+                Doer.Relationships.Personality.CollectApplicableAcceptanceMods(Doer, true, Receiver, this, ref tooltip, _doerAcceptanceMods, Doer.FactionManager.CurrentActiveMemberType?.AcceptanceMods, doerLocaleMemberType?.AcceptanceMods, Doer.FactionManager.CurrentActiveActivity?.AcceptanceMods, doerQuestMods);
             }
         }
         foreach (var mod in _doerAcceptanceMods) mod.Apply(this, Doer, Receiver);
@@ -1539,7 +1545,13 @@ public partial class EvaluationPackage : I_ResultStorage
             {
                 _receiverAcceptanceMods = new List<PersonalityAcceptanceMod>();
                 var receiverLocaleMemberType = Receiver.FactionManager.CurrentLocaleMemberType != Receiver.FactionManager.CurrentActiveMemberType ? Receiver.FactionManager.CurrentLocaleMemberType : null;
-                Receiver.Relationships.Personality.CollectApplicableAcceptanceMods(Receiver, false, Doer, this, ref tooltip, _receiverAcceptanceMods, Receiver.FactionManager.CurrentActiveMemberType?.AcceptanceMods, receiverLocaleMemberType?.AcceptanceMods, Receiver.FactionManager.CurrentActiveActivity?.AcceptanceMods);
+                List<PersonalityAcceptanceMod> receiverQuestMods = null;
+                if (Receiver.HasQuestOverride(QuestOverrideType.AcceptanceMod))
+                {
+                    receiverQuestMods = new List<PersonalityAcceptanceMod>();
+                    Receiver.CollectQuestAcceptanceMods(receiverQuestMods);
+                }
+                Receiver.Relationships.Personality.CollectApplicableAcceptanceMods(Receiver, false, Doer, this, ref tooltip, _receiverAcceptanceMods, Receiver.FactionManager.CurrentActiveMemberType?.AcceptanceMods, receiverLocaleMemberType?.AcceptanceMods, Receiver.FactionManager.CurrentActiveActivity?.AcceptanceMods, receiverQuestMods);
             }
             foreach (var mod in _receiverAcceptanceMods) mod.Apply(this, Receiver, Doer);
         }
@@ -2254,12 +2266,15 @@ public partial class EvaluationPackage : I_ResultStorage
             List<string> newlist1 = isReceiverFucked ? ReceiverSelfTag : DoerSelfTag;
             List<string> newlist2 = isReceiverFucked ? DoerSelfTag : ReceiverSelfTag;
 
+            // a worn strap-on on either side (licked, stroked) is felt by its wearer instead (StimulateWearer)
             if (internal_fucked != null && internal_fucked.canBeStimulated) Stimulate(m,isReceiverFucked ? false : true, ref newlist1, targetCOM, VariantID, ref fuckedPleasure, internal_fucked, fucker, baseStrength, internal_fucker);
+            else if (internal_fucked != null && internal_fucked.IsArtificial && StimulateWearer(m, !isReceiverFucked, ref fuckedPleasure, internal_fucked, internal_fucker, fucker, baseStrength, false)) { }
             else UtilityEX.CheckExperienceGainNoStimulate(Receiver, 1, false, ReceiverSelfTag, DoerTargetTag, m.exp);
 
             // no organ on the other side (a command without that side's BodyTags): the other actor is still the source
             var fuckedOwner = internal_fucked != null ? internal_fucked.Owner : (isReceiverFucked ? (Receiver ?? Doer) : Doer);
             if (internal_fucker != null && internal_fucker.canBeStimulated) Stimulate(m,isReceiverFucked ? true : false, ref newlist2, targetCOM, VariantID, ref fuckerPleasure, internal_fucker, fuckedOwner, baseStrength, internal_fucked);
+            else if (internal_fucker != null && internal_fucker.IsArtificial && StimulateWearer(m, isReceiverFucked, ref fuckerPleasure, internal_fucker, internal_fucked, fuckedOwner, baseStrength, false)) { }
             else UtilityEX.CheckExperienceGainNoStimulate(Doer, 1, true, DoerSelfTag, ReceiverTargetTag, m.exp);
         }
 
@@ -2395,25 +2410,9 @@ public partial class EvaluationPackage : I_ResultStorage
             UtilityEX.CheckExperienceGainNoStimulate(fucked.Owner, 1, !isReceiverFucked, fuckedTags, isReceiverFucked ? DoerTargetTag : ReceiverTargetTag, m.exp);
         if (history.Count <= 1 && fucker.HasTraces && fucked.canContain && (!fucked.IsLiquidSealed || (p is ActionPackage_ItemSex itemSexLube && itemSexLube.ExemptsOccupiedOrgan(fucked))))
             TraceUtility.TransferSurfaceLiquidIntoOrgan(fucker, fucked, 0.5f);
-        // Double strap-on: stimulate the wearer's occupied organ (e.g. vagina) once per committed penetration round.
-        if (fucker.IsArtificial && fucker.sourceItemRef >= 0 && history.Count <= 1 && fucker.Owner?.Body != null)
-        {
-            var bodyComp = fucker.Owner.Body.ResolveEquip(fucker.sourceItemRef)?.Comp_BodyInternal;
-            if (bodyComp != null && bodyComp.StimulatesWearerOrgan)
-            {
-                var wearerOrgan = fucker.Owner.Body.GetInternalByEquipRef(fucker.sourceItemRef);
-                if (wearerOrgan != null && wearerOrgan.canBeStimulated)
-                {
-                    var wearerTags = OrganStimulationTags(!isReceiverFucked);
-                    wearerTags.AddRange(wearerOrgan.Base.tags);
-                    wearerTags.Add("penetration");
-                    float wearerStrength = Math.Max(0f, fuckerPl * bodyComp.WearerStimulationRatio);
-                    Stimulate(m, isReceiverFucked ? true : false, ref wearerTags, targetCOM, VariantID, ref fuckerPleasure, wearerOrgan, fucked.Owner, wearerStrength, null, 0, 0);
-                    MergeStimulationTags(!isReceiverFucked, wearerTags);
-                    fuckerStimulated = true;
-                }
-            }
-        }
+        // Worn strap-on: the wearer feels it once per committed penetration round.
+        if (fucker.IsArtificial && history.Count <= 1 && StimulateWearer(m, isReceiverFucked, ref fuckerPleasure, fucker, fucked, fucked.Owner, fuckerPl, true))
+            fuckerStimulated = true;
         if (!fuckerStimulated && history.Count <= 1 && fucker.Owner != null)
             UtilityEX.CheckExperienceGainNoStimulate(fucker.Owner, 1, isReceiverFucked, fuckerTags, isReceiverFucked ? ReceiverTargetTag : DoerTargetTag, m.exp);
         MergeStimulationTags(!isReceiverFucked, fuckerTags);
@@ -2524,6 +2523,56 @@ public partial class EvaluationPackage : I_ResultStorage
     /// <param name="sourceBody"></param>
     /// <param name="pain"></param>
     /// <param name="expansion"></param>
+    /// <summary>
+    /// A worn strap-on (no sensitivity of its own) used in an act: its wearer feels it, at strength * wearerStimulationRatio -
+    /// the organ the item occupies when penetrating (double strap-on, stimulatesWearerOrgan), and, for one that ejaculates
+    /// (cumOrganBaseID), the wearer's organs of that organ base's sensitivity class (penis: C - the clit), whose climax
+    /// makes it cum. The partner organ is logged on the strap-on so its load finds it (Character_Body.CheckClimaxCore).
+    /// False (nothing done) for a handheld toy or a strap-on with neither.
+    /// </summary>
+    bool StimulateWearer(MessageCollect m, bool wearerIsDoer, ref int pleasureTotal, BodyInternal_Instance worn, BodyInternal_Instance partnerOrgan, Character_Trainable source, float strength, bool penetration)
+    {
+        var comp = worn.WornItemComp;
+        if (comp == null) return false;
+        var body = worn.Owner.Body;
+        float wearerStrength = Math.Max(0f, strength * comp.WearerStimulationRatio);
+        bool stimulated = false;
+
+        if (penetration && comp.StimulatesWearerOrgan)
+        {
+            var occupied = body.GetInternalByEquipRef(worn.sourceItemRef);
+            if (occupied != null && occupied.canBeStimulated)
+            {
+                StimulateWearerOrgan(m, wearerIsDoer, ref pleasureTotal, occupied, source, wearerStrength, penetration);
+                stimulated = true;
+            }
+        }
+
+        string cumClass = worn.CumSensitivityClass;
+        if (cumClass != "")
+        {
+            var organs = body.Internals;
+            for (int i = 0; i < organs.Count; i++)
+            {
+                var organ = organs[i];
+                if (organ == null || organ.IsArtificial || !organ.canBeStimulated || organ.Base.sensitivityClassString != cumClass) continue;
+                StimulateWearerOrgan(m, wearerIsDoer, ref pleasureTotal, organ, source, wearerStrength, penetration);
+                stimulated = true;
+            }
+            if (partnerOrgan != null) worn.LogLastInteractedRef(partnerOrgan);
+        }
+        return stimulated;
+    }
+
+    void StimulateWearerOrgan(MessageCollect m, bool wearerIsDoer, ref int pleasureTotal, BodyInternal_Instance organ, Character_Trainable source, float strength, bool penetration)
+    {
+        var wearerTags = OrganStimulationTags(!wearerIsDoer);
+        wearerTags.AddRange(organ.Base.tags);
+        if (penetration) wearerTags.Add("penetration");
+        Stimulate(m, wearerIsDoer, ref wearerTags, targetCOM, VariantID, ref pleasureTotal, organ, source, strength, null, 0, 0);
+        MergeStimulationTags(!wearerIsDoer, wearerTags);
+    }
+
     private void Stimulate(MessageCollect m,bool isDoer, ref List<string> ownerTags, COM com, int variantID, ref int pleasureTotal, BodyInternal_Instance body, Character_Trainable source, double pleasure, BodyInternal_Instance sourceBody = null, double pain = 0, float expansion = 0)
     {
         string debug = "Stimulating body part [" + body.DisplayName + "] from [" + body.Owner.FirstName + "], error ";

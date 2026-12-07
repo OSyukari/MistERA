@@ -135,8 +135,21 @@ public static class EventUtility
     /// </summary>
     public static EventInstance ResolveDialogueOverride(EventInstance defaultInstance, string defaultEventID, Character_Trainable talkTarget)
     {
-        var personality = talkTarget?.Relationships?.Personality;
-        if (defaultInstance == null || personality == null) return defaultInstance;
+        if (defaultInstance == null || talkTarget == null) return defaultInstance;
+
+        if (talkTarget.HasQuestOverride(QuestOverrideType.DialogueEvent))
+        {
+            var questOverrideIDs = new List<string>();
+            talkTarget.CollectQuestDialogueEventOverrides(defaultEventID, questOverrideIDs);
+            for (int i = 0; i < questOverrideIDs.Count; i++)
+            {
+                var candidate = new EventInstance(defaultInstance.Self, questOverrideIDs[i], "", forbidGeneration: true);
+                if (candidate.isValid) return candidate;
+            }
+        }
+
+        var personality = talkTarget.Relationships?.Personality;
+        if (personality == null) return defaultInstance;
         foreach (var overrideID in personality.GetDialogueEventOverrides(defaultEventID))
         {
             if (string.IsNullOrEmpty(overrideID)) continue;
@@ -364,7 +377,7 @@ public static class EventUtility
             int scopeBefore = reasons.Count;
             if (scope.baseScope == TargetScope.CurrentTarget)
             {
-                var target = scr_System_CampaignManager.current.CurrentTarget;
+                var target = RemoteCommunicationUtility.ActiveRemoteTarget ?? scr_System_CampaignManager.current.CurrentTarget;
                 if (target == null) reasons.Add(LocalizeDictionary.QueryThenParse("ui_eventDiag_noCurrentTarget"));
                 else
                 {
@@ -680,6 +693,13 @@ public static class EventUtility
                 return c.isMale;
             case "isSleeping":
                 return c.Stats.isSleeping;
+            case "allowRemoteComm":
+                return RemoteCommunicationUtility.CanRemoteCommunicate(c);
+            case "canAnswerRemoteComm":
+                return RemoteCommunicationUtility.CanAnswerCall(c);
+            case "remoteCommState":
+            case "greetingState":
+                return r.parameters.Count >= 2 && RemoteCommunicationUtility.GetRemoteGreetingState(c) == r.parameters[1];
             case "isRoomOwner":
                 if (r.parameters.Count >= 2 && bool.TryParse(r.parameters[1], out bool isRoomOwner))
                 {
@@ -1206,7 +1226,7 @@ public static class EventUtility
             switch (scope.baseScope)
             {
                 case TargetScope.CurrentTarget:
-                    var currentTarget = scr_System_CampaignManager.current.CurrentTarget;
+                    var currentTarget = RemoteCommunicationUtility.ActiveRemoteTarget ?? scr_System_CampaignManager.current.CurrentTarget;
                     if (currentTarget != null)
                     {
                         bool isvalid = true;
@@ -1695,7 +1715,13 @@ public static class EventUtility
         var fm = self.FactionManager;
         var active = fm?.CurrentActiveMemberType;
         var locale = fm != null && fm.CurrentLocaleMemberType != active ? fm.CurrentLocaleMemberType : null;
-        var overrideID = personality.FindKojoFetchOverride(self, target, kojoID, active?.AcceptanceMods, locale?.AcceptanceMods, fm?.CurrentActiveActivity?.AcceptanceMods);
+        List<PersonalityAcceptanceMod> questMods = null;
+        if (self.HasQuestOverride(QuestOverrideType.KojoFetch))
+        {
+            questMods = new List<PersonalityAcceptanceMod>();
+            self.CollectQuestAcceptanceMods(questMods);
+        }
+        var overrideID = personality.FindKojoFetchOverride(self, target, kojoID, active?.AcceptanceMods, locale?.AcceptanceMods, fm?.CurrentActiveActivity?.AcceptanceMods, questMods);
         return overrideID == "" ? kojoID : overrideID;
     }
 
@@ -5007,6 +5033,46 @@ public static class EventUtility
                         }
                         return true;
                     }
+                }
+                return false;
+            case Event.EventEntry.ExecutionType.BindQuestTarget:
+                /// [questID, questRefKey, sourceEventKey ("self" or event target refKey), optional mode ("replace" default | "append")]
+                if (exec.arguments.Count >= 3)
+                {
+                    var questID = exec.arguments[0];
+                    var questRefKey = exec.arguments[1];
+                    var sourceKey = exec.arguments[2];
+                    bool append = exec.arguments.Count >= 4 && string.Equals(exec.arguments[3], "append", StringComparison.OrdinalIgnoreCase);
+
+                    if (!string.IsNullOrEmpty(questID) && !string.IsNullOrEmpty(questRefKey))
+                    {
+                        var sourceCharas = new List<Character_Trainable>();
+                        if (sourceKey == "self" && owner.Self != null) sourceCharas.Add(owner.Self);
+                        else if (owner.Targets.TryGetValue(sourceKey, out var found) && found != null) sourceCharas.AddRange(found);
+                        else return false;
+
+                        var ids = new List<int>(sourceCharas.Count);
+                        for (int i = 0; i < sourceCharas.Count; i++)
+                        {
+                            if (sourceCharas[i] != null && !ids.Contains(sourceCharas[i].RefID)) ids.Add(sourceCharas[i].RefID);
+                        }
+                        if (ids.Count == 0) return false;
+
+                        scr_System_CampaignManager.current?.QuestStates.SetTargets(questID, questRefKey, ids, append);
+                        QuestOverrideService.NotifyQuestTargetsChanged(questID);
+                        return true;
+                    }
+                }
+                return false;
+            case Event.EventEntry.ExecutionType.ClearQuestTarget:
+                /// [questID, optional questRefKey (empty = clear all saved targets for questID)]
+                if (exec.arguments.Count >= 1 && !string.IsNullOrEmpty(exec.arguments[0]))
+                {
+                    var questID = exec.arguments[0];
+                    var questRefKey = exec.arguments.Count >= 2 ? exec.arguments[1] : null;
+                    scr_System_CampaignManager.current?.QuestStates.ClearTargets(questID, questRefKey);
+                    QuestOverrideService.NotifyQuestTargetsChanged(questID);
+                    return true;
                 }
                 return false;
             case Event.EventEntry.ExecutionType.ModRelKojoVariable:

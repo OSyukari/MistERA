@@ -15,7 +15,8 @@
         "mealHours": [7, 12, 18],
         "initializers": [
           { "initClass": "campaign_init_factionInventory", "initArguments": ["", "consumable_bento_box", "", "1"] }
-        ]
+        ],
+        "itemDistributions": [{ "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }]
       }
     ],
     "worldInitAddons": [

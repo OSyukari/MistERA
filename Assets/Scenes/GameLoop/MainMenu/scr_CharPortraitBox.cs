@@ -116,7 +116,13 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
        // box_Xray.gameObject.SetActive(false);
        // ActivateOvumBox(false);
 
-        InitializeWithArgument(0);
+        if ((isCurrentTargetBox || isCurrentTargetEXBox)
+            && portrait == null
+            && scr_System_CampaignManager.current != null
+            && scr_System_CampaignManager.current.FindInstanceByID(0) != null)
+        {
+            InitializeWithArgument(0);
+        }
     }
 
     

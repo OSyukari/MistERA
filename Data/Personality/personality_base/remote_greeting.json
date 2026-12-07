@@ -1,0 +1,72 @@
+{
+    "_doc": "口上loose entry文件：远程通讯接听问候口上（男性，personality_base，全年龄部分）。由 Data/Events/RemoteCommunication.json 按目标当前状态分别调用 RemoteGreeting_Idle / _Traveling / _Job / _Activity / _Recreation。性行为分支见 remote_greeting_nsfw.json。模板：response。",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "RemoteGreeting_Idle",
+                    "_comment": "$self$空闲时接听$target$打来的电话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"喂？找我有什么事？\"",
+                        "\"嗯，我在听。怎么突然打过来了？\"",
+                        "\"喂，是我。说吧，什么事？\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "RemoteGreeting_Traveling",
+                    "_comment": "$self$正在赶路移动中接听$target$的电话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"喂？我现在正在路上走着，长话短说吧。\"",
+                        "\"喂，风有点大，我正在赶路，怎么了？\"",
+                        "\"嗯，我在路上呢，边走边听，你说吧。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "RemoteGreeting_Job",
+                    "_comment": "$self$正在工作中抽空接听$target$的电话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"喂？我现在正忙着干活呢，有急事吗？\"",
+                        "\"抱歉，我手头还在上班，只能简单说两句。\"",
+                        "\"喂，我现在在工作，有什么事快点说吧。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "RemoteGreeting_Activity",
+                    "_comment": "$self$正在参加活动时接听$target$的电话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"喂？我这边正在参加活动呢，稍微有点吵。\"",
+                        "\"喂，我现在正跟人一起忙着活动，怎么了？\"",
+                        "\"嗯，我抽空接一下，这边活动还没结束呢。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "RemoteGreeting_Recreation",
+                    "_comment": "$self$正在休闲娱乐时接听$target$的电话。男性说话者。",
+                    "variants": [ { "responses": [
+                        "\"喂？正好在歇着呢，有什么事？\"",
+                        "\"哟，我正闲着打发时间呢，怎么想起打给我了？\"",
+                        "\"喂，在听呢。我刚放松一会儿，说吧。\""
+                    ] } ],
+                    "template": "response"
+                }
+            }
+        ]
+    }
+}

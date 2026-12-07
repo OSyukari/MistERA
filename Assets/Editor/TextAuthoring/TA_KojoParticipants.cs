@@ -28,6 +28,30 @@ public static class TA_KojoParticipants
         return KojoParticipants.SoloOnly;
     }
 
+    /// <summary>Participants for one specific COM variant (used when a variant has its own kojoID override).</summary>
+    public static KojoParticipants ResolveVariant(COM com, COM.COM_Variant variant)
+    {
+        if (com == null) return KojoParticipants.SoloOrPairDistinct;
+        if (com.kojoParticipants != KojoParticipants.Auto) return com.kojoParticipants;
+        if (com.selfOnly) return KojoParticipants.SoloOnly;
+        var r = variant?.requirements?.requirement;
+        if (r == null) return Resolve(com);
+
+        var baseReq = com.requirements?.requirement;
+        bool treatAll = r.TreatReceiverAsDoer || r.TreatDoerAsReceiver
+            || (baseReq != null && (baseReq.TreatReceiverAsDoer || baseReq.TreatDoerAsReceiver));
+        if (treatAll)
+        {
+            bool alone = r.minDoerCount <= 1 && r.minReceiverCount <= 0;
+            bool group = r.doerCount != 1 && r.receiverCount != 0;
+            if (alone && group) return KojoParticipants.SoloOrGroupMutual;
+            return alone ? KojoParticipants.SoloOnly : KojoParticipants.PairMutual;
+        }
+        if (r.receiverCount == 0) return KojoParticipants.SoloOnly;
+        if (r.receiverCount < 0 && r.minReceiverCount <= 0) return KojoParticipants.SoloOrPairDistinct;
+        return KojoParticipants.PairDistinct;
+    }
+
     /// <summary>What one requirement set allows: alone (solo), a distinct receiver, equivalent participants (pair-only or solo-capable).</summary>
     static void Add(COM_Requirements.Requirement r, ref bool solo, ref bool distinct, ref bool mutualPair, ref bool mutualSolo)
     {

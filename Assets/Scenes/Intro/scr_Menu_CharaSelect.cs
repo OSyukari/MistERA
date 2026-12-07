@@ -27,16 +27,43 @@ public class scr_Menu_CharaSelect : scr_Menu
     public scr_MenuCanvas_NewGame responseCatcher;
     Action<Character_Trainable> responseHandler;
 
-    string filterByOrigin = "";
+    public class CharaSelectFilter
+    {
+        public string filterByOrigin = "";
+        public string requireAppearance = "";
+        public string requireRaceID = "";
+        public string requireRaceTemplate = "";
+        public List<string> extraPresetBaseIDs = null;
+        public HashSet<string> excludedBaseIDs = null;
+        public bool allowCreateCustom = true;
+        public bool allowNPC = false;
+        public List<string> includeTags_any = null;
+        public List<string> includeTags_all = null;
+        public List<string> excludeTags = null;
+    }
 
-    public void InitializeWithArguments(scr_MenuCanvas_NewGame responseCatcher, Action<Character_Trainable> responseHandler, string filterByOrigin = "")
+    public static bool MatchesRaceTemplateRequirement(Character_Trainable c, string requireRaceTemplate)
+    {
+        if (string.IsNullOrEmpty(requireRaceTemplate) || c == null) return true;
+        if (string.Equals(requireRaceTemplate, "default", StringComparison.OrdinalIgnoreCase))
+        {
+            return c.RaceTemplates == null || !c.RaceTemplates.Any(t => t != null && t.ID != "humanRaceAddon_standard");
+        }
+        return c.RaceTemplates != null && c.RaceTemplates.Any(t => t != null && t.ID == requireRaceTemplate);
+    }
+
+    string filterByOrigin = "";
+    CharaSelectFilter activeFilter = null;
+
+    public void InitializeWithArguments(scr_MenuCanvas_NewGame responseCatcher, Action<Character_Trainable> responseHandler, string filterByOrigin = "", CharaSelectFilter filter = null)
     {
         if (!initialized) Initialize();
         //Debug.Log("Initialize Menu CharaSelect with arguments");
         this.responseCatcher = responseCatcher;
         this.responseHandler = responseHandler;
 
-        this.filterByOrigin = filterByOrigin;
+        this.activeFilter = filter;
+        this.filterByOrigin = !string.IsNullOrEmpty(filter?.filterByOrigin) ? filter.filterByOrigin : filterByOrigin;
 
 
         ValidateAll();
@@ -64,9 +91,83 @@ public class scr_Menu_CharaSelect : scr_Menu
 
         foreach(var preset in scr_System_Serializer.current.MasterList.Character_Bases.baseCharacters)
         {
-            if (preset.playable) BuildSinglePreset(preset);
+            if (ShouldIncludePreset(preset))
+            {
+                BuildSinglePreset(preset);
+            }
         }
 
+    }
+
+    private static HashSet<string> CollectPresetTags(Character_SerializableBase preset)
+    {
+        var tags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (preset == null) return tags;
+        if (preset.tags != null) foreach (var t in preset.tags) if (!string.IsNullOrEmpty(t)) tags.Add(t);
+        if (!string.IsNullOrEmpty(preset.race)) tags.Add(preset.race);
+        if (!string.IsNullOrEmpty(preset.raceTemplate)) tags.Add(preset.raceTemplate);
+        if (preset.raceTemplates != null) foreach (var rt in preset.raceTemplates) if (!string.IsNullOrEmpty(rt)) tags.Add(rt);
+
+        CharaTemplate tpl = null;
+        if (preset is Character_SerializableTrainable tr) tpl = tr.Template;
+        else if (preset is Character_SerializableSafe sf) tpl = sf.Template;
+        if (tpl != null)
+        {
+            if (tpl.actorKeyword != null) foreach (var k in tpl.actorKeyword) if (!string.IsNullOrEmpty(k)) tags.Add(k);
+            if (tpl.traits != null) foreach (var t in tpl.traits) if (!string.IsNullOrEmpty(t)) tags.Add(t);
+            if (tpl.traits_body != null) foreach (var t in tpl.traits_body) if (!string.IsNullOrEmpty(t)) tags.Add(t);
+        }
+        return tags;
+    }
+
+    private bool ShouldIncludePreset(Character_SerializableBase preset)
+    {
+        if (preset == null) return false;
+        if (activeFilter == null) return preset.playable;
+
+        bool isExtraPreset = activeFilter.extraPresetBaseIDs != null && activeFilter.extraPresetBaseIDs.Contains(preset.baseID);
+        bool hasTagFilters = (activeFilter.includeTags_any != null && activeFilter.includeTags_any.Count > 0)
+            || (activeFilter.includeTags_all != null && activeFilter.includeTags_all.Count > 0);
+        bool hasExcludeTags = activeFilter.excludeTags != null && activeFilter.excludeTags.Count > 0;
+
+        HashSet<string> presetTags = (hasTagFilters || hasExcludeTags) ? CollectPresetTags(preset) : null;
+        if (hasExcludeTags && presetTags != null)
+        {
+            foreach (var ex in activeFilter.excludeTags)
+            {
+                if (!string.IsNullOrEmpty(ex) && presetTags.Contains(ex)) return false;
+            }
+        }
+
+        if (isExtraPreset) return true;
+        if (preset.playable && activeFilter.allowCreateCustom) return true;
+
+        if (activeFilter.allowNPC || hasTagFilters)
+        {
+            if (activeFilter.includeTags_all != null && activeFilter.includeTags_all.Count > 0)
+            {
+                foreach (var req in activeFilter.includeTags_all)
+                {
+                    if (!string.IsNullOrEmpty(req) && (presetTags == null || !presetTags.Contains(req))) return false;
+                }
+            }
+            if (activeFilter.includeTags_any != null && activeFilter.includeTags_any.Count > 0)
+            {
+                bool matchedAny = false;
+                foreach (var any in activeFilter.includeTags_any)
+                {
+                    if (!string.IsNullOrEmpty(any) && presetTags != null && presetTags.Contains(any))
+                    {
+                        matchedAny = true;
+                        break;
+                    }
+                }
+                if (!matchedAny) return false;
+            }
+            return true;
+        }
+
+        return false;
     }
 
     protected override void Awake()
@@ -98,7 +199,7 @@ public class scr_Menu_CharaSelect : scr_Menu
                     }
                     else
                     {
-                        button.Initialize(this, button_alwaysValid);
+                        button.Initialize(this, new ButtonValidator_newChar(this));
                     }
                     break;
                 default:
@@ -248,7 +349,51 @@ public class scr_Menu_CharaSelect : scr_Menu
             
             bool returnVal = true;
 
-            if (parent.filterByOrigin != "" && c.Origin.ID != parent.filterByOrigin) returnVal = false;
+            if (parent.filterByOrigin != "" && (c.Origin == null || c.Origin.ID != parent.filterByOrigin)) returnVal = false;
+            if (returnVal && parent.activeFilter != null && !string.IsNullOrEmpty(parent.activeFilter.requireAppearance))
+            {
+                var appearance = c.Template != null ? c.Template.Appearance : c.Appearance;
+                if (!string.Equals(appearance.ToString(), parent.activeFilter.requireAppearance, StringComparison.OrdinalIgnoreCase))
+                {
+                    tooltip = $"Requires {parent.activeFilter.requireAppearance}";
+                    returnVal = false;
+                }
+            }
+            if (returnVal && parent.activeFilter != null && !string.IsNullOrEmpty(parent.activeFilter.requireRaceID))
+            {
+                if (c.Race == null || c.Race.ID != parent.activeFilter.requireRaceID)
+                {
+                    var reqRace = scr_System_Serializer.current.MasterList.humanoid_Races.GetByID(parent.activeFilter.requireRaceID);
+                    tooltip = $"Requires race: {(reqRace != null ? reqRace.DisplayName : parent.activeFilter.requireRaceID)}";
+                    returnVal = false;
+                }
+            }
+            if (returnVal && parent.activeFilter != null && !string.IsNullOrEmpty(parent.activeFilter.requireRaceTemplate))
+            {
+                if (!MatchesRaceTemplateRequirement(c, parent.activeFilter.requireRaceTemplate))
+                {
+                    if (string.Equals(parent.activeFilter.requireRaceTemplate, "default", StringComparison.OrdinalIgnoreCase))
+                    {
+                        tooltip = "Requires standard character with no race template";
+                    }
+                    else
+                    {
+                        var reqTpl = scr_System_Serializer.current.MasterList.humanoid_RaceTemplates.GetByID(parent.activeFilter.requireRaceTemplate);
+                        tooltip = $"Requires race template: {(reqTpl != null ? reqTpl.DisplayName : parent.activeFilter.requireRaceTemplate)}";
+                    }
+                    returnVal = false;
+                }
+            }
+            if (returnVal && parent.activeFilter != null && parent.activeFilter.excludedBaseIDs != null && parent.activeFilter.excludedBaseIDs.Count > 0)
+            {
+                if (parent.activeFilter.excludedBaseIDs.Contains(filename.baseID)
+                    || (!string.IsNullOrEmpty(c.BaseID) && parent.activeFilter.excludedBaseIDs.Contains(c.BaseID))
+                    || (!string.IsNullOrEmpty(c.baseTemplateID) && parent.activeFilter.excludedBaseIDs.Contains(c.baseTemplateID)))
+                {
+                    tooltip = "Character already selected in another slot";
+                    returnVal = false;
+                }
+            }
                 
             return returnVal;
 
@@ -302,6 +447,20 @@ public class scr_Menu_CharaSelect : scr_Menu
             var c = scr_System_Serializer.current.MasterList.Character_Bases.GetChara(filename.baseID);
             if (c == null) return;
             parent.OpenCharacterEditor(c);
+        }
+    }
+
+    public class ButtonValidator_newChar : ButtonValidator
+    {
+        new scr_Menu_CharaSelect parent;
+        public ButtonValidator_newChar(scr_Menu parent) : base(parent)
+        {
+            this.parent = parent as scr_Menu_CharaSelect;
+        }
+
+        public override bool IsButtonValid()
+        {
+            return parent.activeFilter == null || parent.activeFilter.allowCreateCustom;
         }
     }
 

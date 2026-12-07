@@ -21,7 +21,9 @@
                             ],
                             "_comment": "2.3.3 开始 时停中 口上文（开工时已时停）",
                             "responses": [
-                                "pb_com_touch_hair_Begin_3"
+                                "pb_com_touch_hair_Begin_3",
+                                "pb_com_touch_hair_Begin_15",
+                                "pb_com_touch_hair_Begin_16"
                             ]
                         },
                         {
@@ -37,7 +39,9 @@
                             ],
                             "_comment": "2.3.4 开始 睡眠中 口上文（开工时已睡着）",
                             "responses": [
-                                "pb_com_touch_hair_Begin_4"
+                                "pb_com_touch_hair_Begin_4",
+                                "pb_com_touch_hair_Begin_21",
+                                "pb_com_touch_hair_Begin_22"
                             ]
                         },
                         {
@@ -58,7 +62,9 @@
                                     },
                                     "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_hair_Begin_5"
+                                        "pb_com_touch_hair_Begin_5",
+                                        "pb_com_touch_hair_Begin_13",
+                                        "pb_com_touch_hair_Begin_14"
                                     ]
                                 }
                             ]
@@ -74,7 +80,9 @@
                                     },
                                     "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
                                     "responses": [
-                                        "pb_com_touch_hair_Begin_7"
+                                        "pb_com_touch_hair_Begin_7",
+                                        "pb_com_touch_hair_Begin_23",
+                                        "pb_com_touch_hair_Begin_24"
                                     ]
                                 },
                                 {
@@ -88,7 +96,9 @@
                                     ],
                                     "_comment": "2.1.1 开始被抚摸头发 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_hair_Begin_8"
+                                        "pb_com_touch_hair_Begin_8",
+                                        "pb_com_touch_hair_Begin_25",
+                                        "pb_com_touch_hair_Begin_26"
                                     ]
                                 },
                                 {
@@ -100,13 +110,17 @@
                                     ],
                                     "_comment": "2.2.1 开始被抚摸头发 未允许 好意 口上文",
                                     "responses": [
-                                        "pb_com_touch_hair_Begin_9"
+                                        "pb_com_touch_hair_Begin_9",
+                                        "pb_com_touch_hair_Begin_11",
+                                        "pb_com_touch_hair_Begin_12"
                                     ]
                                 }
                             ],
                             "_comment": "2.2.2 开始被抚摸头发 未允许 敌意 口上文",
                             "responses": [
-                                "pb_com_touch_hair_Begin_6"
+                                "pb_com_touch_hair_Begin_6",
+                                "pb_com_touch_hair_Begin_19",
+                                "pb_com_touch_hair_Begin_20"
                             ],
                             "extraSelfPortraitTags": [
                                 "fear",
@@ -125,7 +139,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_hair_Begin_10"
+                                "pb_com_touch_hair_Begin_10",
+                                "pb_com_touch_hair_Begin_17",
+                                "pb_com_touch_hair_Begin_18"
                             ]
                         }
                     ],
@@ -152,7 +168,9 @@
                             ],
                             "_comment": "2.3.1 时停中 被抚摸头发 口上文",
                             "responses": [
-                                "pb_com_touch_hair_5"
+                                "pb_com_touch_hair_5",
+                                "pb_com_touch_hair_51",
+                                "pb_com_touch_hair_52"
                             ],
                             "variants": [
                                 {
@@ -168,7 +186,9 @@
                                     ],
                                     "_comment": "2.3.1 时停中 被抚摸头发 口上文",
                                     "responses": [
-                                        "pb_com_touch_hair_6"
+                                        "pb_com_touch_hair_6",
+                                        "pb_com_touch_hair_31",
+                                        "pb_com_touch_hair_32"
                                     ]
                                 }
                             ]
@@ -186,7 +206,9 @@
                             ],
                             "_comment": "2.3.2 睡眠中 被抚摸头发 口上文",
                             "responses": [
-                                "pb_com_touch_hair_7"
+                                "pb_com_touch_hair_7",
+                                "pb_com_touch_hair_25",
+                                "pb_com_touch_hair_26"
                             ],
                             "variants": [
                                 {
@@ -200,7 +222,9 @@
                                     ],
                                     "_comment": "2.3.2 睡眠中 被抚摸头发 口上文",
                                     "responses": [
-                                        "pb_com_touch_hair_8"
+                                        "pb_com_touch_hair_8",
+                                        "pb_com_touch_hair_43",
+                                        "pb_com_touch_hair_44"
                                     ]
                                 }
                             ]
@@ -222,7 +246,9 @@
                                         "requireSelfAction": false
                                     },
                                     "responses": [
-                                        "pb_com_touch_hair_9"
+                                        "pb_com_touch_hair_9",
+                                        "pb_com_touch_hair_23",
+                                        "pb_com_touch_hair_24"
                                     ]
                                 }
                             ]
@@ -250,7 +276,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_hair_12"
+                                                "pb_com_touch_hair_12",
+                                                "pb_com_touch_hair_39",
+                                                "pb_com_touch_hair_40"
                                             ]
                                         },
                                         {
@@ -260,7 +288,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_hair_13"
+                                                "pb_com_touch_hair_13",
+                                                "pb_com_touch_hair_37",
+                                                "pb_com_touch_hair_38"
                                             ]
                                         },
                                         {
@@ -274,7 +304,9 @@
                                             ],
                                             "_comment": "2.1.3 ($self$) 被抚摸头发 结果正面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_hair_14"
+                                                "pb_com_touch_hair_14",
+                                                "pb_com_touch_hair_49",
+                                                "pb_com_touch_hair_50"
                                             ]
                                         }
                                     ],
@@ -287,7 +319,9 @@
                                         "aroused"
                                     ],
                                     "responses": [
-                                        "pb_com_touch_hair_11"
+                                        "pb_com_touch_hair_11",
+                                        "pb_com_touch_hair_45",
+                                        "pb_com_touch_hair_46"
                                     ]
                                 },
                                 {
@@ -303,7 +337,9 @@
                                                 ]
                                             },
                                             "responses": [
-                                                "pb_com_touch_hair_16"
+                                                "pb_com_touch_hair_16",
+                                                "pb_com_touch_hair_35",
+                                                "pb_com_touch_hair_36"
                                             ]
                                         },
                                         {
@@ -318,12 +354,16 @@
                                             ],
                                             "_comment": "2.1.4 ($self$) 被抚摸头发 结果负面 有允许 口上文",
                                             "responses": [
-                                                "pb_com_touch_hair_17"
+                                                "pb_com_touch_hair_17",
+                                                "pb_com_touch_hair_21",
+                                                "pb_com_touch_hair_22"
                                             ]
                                         }
                                     ],
                                     "responses": [
-                                        "pb_com_touch_hair_15"
+                                        "pb_com_touch_hair_15",
+                                        "pb_com_touch_hair_41",
+                                        "pb_com_touch_hair_42"
                                     ]
                                 },
                                 {
@@ -333,12 +373,16 @@
                                         ]
                                     },
                                     "responses": [
-                                        "pb_com_touch_hair_18"
+                                        "pb_com_touch_hair_18",
+                                        "pb_com_touch_hair_33",
+                                        "pb_com_touch_hair_34"
                                     ]
                                 }
                             ],
                             "responses": [
-                                "pb_com_touch_hair_10"
+                                "pb_com_touch_hair_10",
+                                "pb_com_touch_hair_47",
+                                "pb_com_touch_hair_48"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -353,7 +397,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_hair_19"
+                                "pb_com_touch_hair_19",
+                                "pb_com_touch_hair_27",
+                                "pb_com_touch_hair_28"
                             ],
                             "variants": [
                                 {
@@ -362,7 +408,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受·判定成功",
                                     "responses": [
-                                        "pb_com_touch_hair_20"
+                                        "pb_com_touch_hair_20",
+                                        "pb_com_touch_hair_29",
+                                        "pb_com_touch_hair_30"
                                     ]
                                 }
                             ]
@@ -410,7 +458,9 @@
                                     },
                                     "useActiveTags": false,
                                     "responses": [
-                                        "pb_com_touch_hair_Refuse_2"
+                                        "pb_com_touch_hair_Refuse_2",
+                                        "pb_com_touch_hair_Refuse_10",
+                                        "pb_com_touch_hair_Refuse_11"
                                     ]
                                 },
                                 {
@@ -430,7 +480,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.1.2 指令失败拒绝 被抚摸头发 有允许 口上文",
                                     "responses": [
-                                        "pb_com_touch_hair_Refuse_3"
+                                        "pb_com_touch_hair_Refuse_3",
+                                        "pb_com_touch_hair_Refuse_6",
+                                        "pb_com_touch_hair_Refuse_7"
                                     ]
                                 },
                                 {
@@ -449,7 +501,9 @@
                                     "useActiveTags": false,
                                     "_comment": "2.2.3 指令失败拒绝 被抚摸头发 无允许 善意 口上文",
                                     "responses": [
-                                        "pb_com_touch_hair_Refuse_4"
+                                        "pb_com_touch_hair_Refuse_4",
+                                        "pb_com_touch_hair_Refuse_8",
+                                        "pb_com_touch_hair_Refuse_9"
                                     ]
                                 }
                             ],
@@ -468,7 +522,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "pb_com_touch_hair_Refuse_5"
+                                "pb_com_touch_hair_Refuse_5",
+                                "pb_com_touch_hair_Refuse_12",
+                                "pb_com_touch_hair_Refuse_13"
                             ]
                         }
                     ],
@@ -490,13 +546,17 @@
                                     },
                                     "_comment": "受方 → 玩家 ｜ 进行中",
                                     "responses": [
-                                        "pb_com_touch_hair_Ongoing_2"
+                                        "pb_com_touch_hair_Ongoing_2",
+                                        "pb_com_touch_hair_Ongoing_4",
+                                        "pb_com_touch_hair_Ongoing_5"
                                     ]
                                 }
                             ],
                             "_comment": "受方 → NPC ｜ 结束",
                             "responses": [
-                                "pb_com_touch_hair_Ongoing_1"
+                                "pb_com_touch_hair_Ongoing_1",
+                                "pb_com_touch_hair_Ongoing_6",
+                                "pb_com_touch_hair_Ongoing_7"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -511,7 +571,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "pb_com_touch_hair_Ongoing_3"
+                                "pb_com_touch_hair_Ongoing_3",
+                                "pb_com_touch_hair_Ongoing_8",
+                                "pb_com_touch_hair_Ongoing_9"
                             ]
                         }
                     ]
@@ -522,42 +584,104 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "pb_com_touch_hair_Begin_3": "(unimplemented)",
-                "pb_com_touch_hair_Begin_4": "(unimplemented)",
-                "pb_com_touch_hair_Begin_5": "(unimplemented)",
-                "pb_com_touch_hair_Begin_6": "(unimplemented)",
-                "pb_com_touch_hair_Begin_7": "(unimplemented)",
-                "pb_com_touch_hair_Begin_8": "(unimplemented)",
-                "pb_com_touch_hair_Begin_9": "(unimplemented)",
-                "pb_com_touch_hair_Begin_10": "(unimplemented)",
-                "pb_com_touch_hair_5": "(unimplemented)",
-                "pb_com_touch_hair_6": "(unimplemented)",
-                "pb_com_touch_hair_7": "(unimplemented)",
-                "pb_com_touch_hair_8": "(unimplemented)",
-                "pb_com_touch_hair_9": "(unimplemented)",
-                "pb_com_touch_hair_10": "(unimplemented)",
-                "pb_com_touch_hair_11": "(unimplemented)",
-                "pb_com_touch_hair_12": "(unimplemented)",
-                "pb_com_touch_hair_13": "(unimplemented)",
-                "pb_com_touch_hair_14": "(unimplemented)",
-                "pb_com_touch_hair_15": "(unimplemented)",
-                "pb_com_touch_hair_16": "(unimplemented)",
-                "pb_com_touch_hair_17": "(unimplemented)",
-                "pb_com_touch_hair_18": "(unimplemented)",
-                "pb_com_touch_hair_19": "(unimplemented)",
-                "pb_com_touch_hair_20": "(unimplemented)",
+                "pb_com_touch_hair_Begin_3": "$self$站在原地一动不动，发丝从指缝间滑落也全无反应。",
+                "pb_com_touch_hair_Begin_4": "$self$睡得正香，头顶传来的轻抚让他含糊哼了一声，眉心舒展开。",
+                "pb_com_touch_hair_Begin_5": "$self$昏迷未醒，任凭手指穿过发间也没有半点动静。",
+                "pb_com_touch_hair_Begin_6": "$self$肩膀猛地一缩，声音发颤：\"别、别碰我……你要干嘛？\"",
+                "pb_com_touch_hair_Begin_7": "$self$被绑得躲无可躲，只能低着头咬牙道：\"……别拿这种哄小孩的架势摸我。\"",
+                "pb_com_touch_hair_Begin_8": "$self$舒服地眯起眼，顺势低下头方便$target$摸：\"……手挺轻的嘛。\"",
+                "pb_com_touch_hair_Begin_9": "$self$愣了愣，脸很快热起来：\"喂、突然摸头干嘛，弄乱了怎么办。\"",
+                "pb_com_touch_hair_Begin_10": "$self$放缓了指间的力道，低声道：\"别乱动，我帮你理顺。\"",
+                "pb_com_touch_hair_5": "停滞的时间里，$self$既没有偏头也没有眨眼，安静得像一具人偶。",
+                "pb_com_touch_hair_6": "时间依旧凝固，$self$的头发任人梳理，脸上没有任何神色变化。",
+                "pb_com_touch_hair_7": "熟睡的$self$微微歪过头，任由掌心停在发顶。",
+                "pb_com_touch_hair_8": "$self$在睡梦里舒服地蹭了蹭那只手，呼吸变得又轻又缓。",
+                "pb_com_touch_hair_9": "$self$仍旧昏迷不醒，发丝顺着指缝滑落时没有任何回应。",
+                "pb_com_touch_hair_10": "$self$抬手顺了顺被摸过的头发，平静地看着$target$：\"摸够了吗？\"",
+                "pb_com_touch_hair_11": "被手指穿进发间揉按头皮，$self$耳根热得厉害，小声道：\"……怎么摸起来没完了。\"",
+                "pb_com_touch_hair_12": "被反复顺着头发安抚，$self$紧绷的肩线总算松了些，低声道：\"……够了吧。\"",
+                "pb_com_touch_hair_13": "$self$刚醒过来就被这么顺毛似的摸着，迷糊地眯起眼：\"……好困，别催我起来。\"",
+                "pb_com_touch_hair_14": "$self$彻底放松下来，闭着眼靠向$target$：\"……真舒服，差点又睡着了。\"",
+                "pb_com_touch_hair_15": "$self$拍开$target$的手，皱眉整理着被弄乱的头发：\"别瞎抓，扯疼我了。\"",
+                "pb_com_touch_hair_16": "头发被手指扯住，$self$疼得倒吸口气，怒道：\"你不会梳就别乱拽！\"",
+                "pb_com_touch_hair_17": "$self$嘶了一声按住头皮：\"……喂，打结的地方别硬扯啊。\"",
+                "pb_com_touch_hair_18": "$self$揉着乱糟糟的脑袋，一脸没睡醒的茫然：\"……怎么突然摸我头？\"",
+                "pb_com_touch_hair_19": "$self$手指不小心卡在打结处，连忙松开：\"哎，抱歉，扯疼你了？\"",
+                "pb_com_touch_hair_20": "$self$指尖顺着$target$发丝一路梳下来，唇角带笑：\"软绵绵的，摸着真上瘾。\"",
                 "pb_com_touch_hair_Refuse_1": "(unimplemented)",
-                "pb_com_touch_hair_Refuse_rec_1": "$self$避开了$target$伸向头发的手。\n\"别碰我的脑袋，现在不太方便。\"",
-                "pb_com_touch_hair_Refuse_rec_2": "$self$把脑袋往回一缩，摇头拒绝。\n\"不要随便摸这里。\"",
-                "pb_com_touch_hair_Refuse_fb_1": "$self$皱起眉，护住自己的头发。\n\"别乱碰。\"",
-                "pb_com_touch_hair_Refuse_fb_2": "$self$冷下脸推开那只手。\n\"我说过了，不行。\"",
-                "pb_com_touch_hair_Refuse_2": "(unimplemented)",
-                "pb_com_touch_hair_Refuse_3": "(unimplemented)",
-                "pb_com_touch_hair_Refuse_4": "(unimplemented)",
-                "pb_com_touch_hair_Refuse_5": "(unimplemented)",
-                "pb_com_touch_hair_Ongoing_1": "(unimplemented)",
-                "pb_com_touch_hair_Ongoing_2": "(unimplemented)",
-                "pb_com_touch_hair_Ongoing_3": "(unimplemented)"
+                "pb_com_touch_hair_Refuse_rec_1": "$self$偏头避开$target$伸向头顶的手：\"别碰我的头发，现在不方便。\"",
+                "pb_com_touch_hair_Refuse_rec_2": "$self$把脑袋往回一缩，沉声道：\"不要随便摸这里。\"",
+                "pb_com_touch_hair_Refuse_fb_1": "$self$皱起眉往后退开半步：\"别乱碰。\"",
+                "pb_com_touch_hair_Refuse_fb_2": "$self$冷下脸抬手挡开：\"我说过了，不行。\"",
+                "pb_com_touch_hair_Refuse_2": "$self$刚醒过来，直接按住自己的头往后退：\"别碰，头发乱成这样还摸什么。\"",
+                "pb_com_touch_hair_Refuse_3": "$self$无奈地笑笑，轻轻按住$target$的手腕：\"这会儿真不行，回头再让你摸。\"",
+                "pb_com_touch_hair_Refuse_4": "$self$往后仰头避开手掌，干笑两声：\"别摸头啊，又不是小狗。\"",
+                "pb_com_touch_hair_Refuse_5": "$self$收回伸到半空的手，耸耸肩：\"行吧，不摸就不摸。\"",
+                "pb_com_touch_hair_Ongoing_1": "$self$微微眯起眼，任由那只手穿过发间：\"……还挺舒服的。\"",
+                "pb_com_touch_hair_Ongoing_2": "$self$低着头任人摸着头发，余光瞥见$target$在看，耳尖悄悄红了。",
+                "pb_com_touch_hair_Ongoing_3": "$self$手指还在对方发间慢慢顺着，指腹擦过耳畔时放得更轻。",
+                "pb_com_touch_hair_Refuse_6": "$self$叹了口气往后偏头：\"刚整理好没多久呢，别弄乱了。\"",
+                "pb_com_touch_hair_Refuse_7": "$self$有些不好意思地摆摆手：\"换个时候吧，我现在不太方便。\"",
+                "pb_com_touch_hair_21": "头发被揉得乱糟糟的，$self$无奈叹气：\"你这哪是摸头，简直是揉鸡窝。\"",
+                "pb_com_touch_hair_22": "$self$偏头躲开那只手，语气有点泄气：\"算了，我自己理吧。\"",
+                "pb_com_touch_hair_Begin_11": "被这么轻抚着，$self$有点不自在地缩了缩脖子，却没把头偏开：\"……也就你敢这么乱摸。\"",
+                "pb_com_touch_hair_Begin_12": "$self$耳尖发红，低声嘀咕：\"……别把我当小孩子啊。\"",
+                "pb_com_touch_hair_Ongoing_4": "$self$被摸得有点犯懒，冲$target$那边微不可察地摆了摆手。",
+                "pb_com_touch_hair_Ongoing_5": "发现$target$正盯着这边，$self$干脆把头偏开一点假装没看见。",
+                "pb_com_touch_hair_23": "$self$苍白的脸毫无血色，对头顶的抚摸全无感知。",
+                "pb_com_touch_hair_24": "昏沉中的$self$一动不动，只剩微弱的呼吸起伏。",
+                "pb_com_touch_hair_25": "$self$鼻息均匀，眉眼在轻抚下彻底舒展开来。",
+                "pb_com_touch_hair_26": "$self$在睡意里含糊咕哝了半句，翻了个小身又不动了。",
+                "pb_com_touch_hair_Refuse_8": "$self$抬手护住发顶，语气有些局促：\"……算了吧，怪怪的。\"",
+                "pb_com_touch_hair_Refuse_9": "$self$耳根微红地偏开视线：\"别随便碰我脑袋，弄乱了麻烦。\"",
+                "pb_com_touch_hair_27": "$self$收回手咳了一声：\"……好像越理越乱了，算了。\"",
+                "pb_com_touch_hair_28": "见$target$皱眉，$self$赶紧放轻手撤开：\"失误失误，下次轻点。\"",
+                "pb_com_touch_hair_29": "见$target$没躲，$self$干脆多揉了两把头顶：\"乖，挺听话的。\"",
+                "pb_com_touch_hair_30": "$self$轻轻拢起一缕头发绕在指尖，眼神柔和地看着$target$：\"好了，顺多了。\"",
+                "pb_com_touch_hair_Ongoing_6": "头皮传来的轻揉让$self$肩膀松了下来，嘴里含糊地应了一声。",
+                "pb_com_touch_hair_Ongoing_7": "$self$等手指从发间滑开些，才偏头小声道：\"……摸够了吧。\"",
+                "pb_com_touch_hair_31": "$self$定在原地，连被撩起的发丝都像定格了一样纹丝不动。",
+                "pb_com_touch_hair_32": "$self$眼神空洞地望着前方，对头上的触碰一无所知。",
+                "pb_com_touch_hair_33": "刚睁眼就被按住脑袋，$self$含糊地推了推$target$：\"等会儿，让我先醒醒神。\"",
+                "pb_com_touch_hair_34": "$self$打着哈欠偏开脸：\"别弄乱了，待会儿还得整理呢。\"",
+                "pb_com_touch_hair_Begin_13": "失去意识的$self$头微微垂着，连眼皮都不曾颤动一下。",
+                "pb_com_touch_hair_Begin_14": "$self$毫无知觉地承受着抚摸，呼吸浅得几乎听不见。",
+                "pb_com_touch_hair_35": "被绑着躲不开，$self$只能忍着头皮生疼拧起眉：\"故意的吧？\"",
+                "pb_com_touch_hair_36": "$self$甩头想挣开纠缠的手指，语气火大：\"松手！\"",
+                "pb_com_touch_hair_37": "$self$打了个哈欠，懒洋洋地任$target$揉着头发：\"手劲还挺舒服的……\"",
+                "pb_com_touch_hair_38": "睡意顺着轻抚一点点散开，$self$眨眨眼笑起来：\"早啊。\"",
+                "pb_com_touch_hair_Begin_15": "时间停在原地，$self$连呼吸都没有起伏，只留下一张静止的脸。",
+                "pb_com_touch_hair_Begin_16": "$self$目光直直停在前方，对头顶落下的手掌毫无察觉。",
+                "pb_com_touch_hair_39": "挣不开束缚，$self$干脆闭上眼不再看$target$，鼻息却慢慢稳了下来。",
+                "pb_com_touch_hair_40": "$self$咽了口唾沫，别扭地偏开头：\"……少来这套。\"",
+                "pb_com_touch_hair_41": "$self$烦躁地往后退了半步：\"手这么重就别碰我脑袋。\"",
+                "pb_com_touch_hair_42": "头皮被扯得生疼，$self$拉下脸：\"有完没完？\"",
+                "pb_com_touch_hair_Begin_17": "$self$掌心贴着$target$的发顶轻揉了两下，笑道：\"手感挺软的。\"",
+                "pb_com_touch_hair_Begin_18": "$self$指腹顺着发丝滑到耳后，声音放轻：\"这样摸着舒服吗？\"",
+                "pb_com_touch_hair_43": "$self$嘴角微微松开，像是梦到了什么安稳的事，睡得更沉了。",
+                "pb_com_touch_hair_44": "手指顺过发丝时，$self$只是轻叹了一声，依旧没睁眼。",
+                "pb_com_touch_hair_Begin_19": "头顶落下的手掌让$self$浑身发抖，呼吸陡然急促：\"放开！\"",
+                "pb_com_touch_hair_Begin_20": "$self$惊慌地想往后躲，眼神里满是戒备：\"离我远点……\"",
+                "pb_com_touch_hair_45": "指腹不经意掠过耳侧和发根，带起一阵微妙的躁意，$self$呼出一口气别开了眼。",
+                "pb_com_touch_hair_46": "$self$脸颊发烫，嘴上却说不出拒绝的话：\"……就、就摸到这儿吧。\"",
+                "pb_com_touch_hair_Refuse_10": "$self$睡眼惺忪地挡开$target$的手：\"刚醒别闹，头还晕着呢。\"",
+                "pb_com_touch_hair_Refuse_11": "$self$皱眉躲开那只手，含糊道：\"……让我自己理一理。\"",
+                "pb_com_touch_hair_47": "$self$微微低头避开余下的触碰：\"……行了，别弄乱了。\"",
+                "pb_com_touch_hair_48": "$self$没说什么，只是等$target$收回手后自己拨了拨刘海：\"有事直说。\"",
+                "pb_com_touch_hair_Begin_21": "$self$没有醒，反倒顺着手掌的力道微微偏过头，睡相安静。",
+                "pb_com_touch_hair_Begin_22": "发间传来的温度让$self$呼出一口长气，很快又沉回梦乡。",
+                "pb_com_touch_hair_49": "指尖擦过头皮带起一阵轻痒的麻意，$self$低笑出声：\"再多摸一会儿也没事。\"",
+                "pb_com_touch_hair_50": "$self$唇角带着笑，伸手轻轻搭上$target$的手背：\"别停啊。\"",
+                "pb_com_touch_hair_Begin_23": "挣不开束缚，$self$偏过头避开指尖，声音发闷：\"拿开你的手。\"",
+                "pb_com_touch_hair_Begin_24": "$self$紧绷着肩膀硬生生受着，目光阴沉地盯着地面。",
+                "pb_com_touch_hair_51": "$self$维持着原样，任由手指一次次掠过头顶。",
+                "pb_com_touch_hair_52": "周遭静悄悄的，$self$对发间的动作毫无察觉。",
+                "pb_com_touch_hair_Begin_25": "发间传来的触感让人犯懒，$self$耳根微红，小声道：\"再多摸两下。\"",
+                "pb_com_touch_hair_Begin_26": "$self$闭上眼享受着头皮传来的温热，唇角弯起：\"怎么突然这么温柔？\"",
+                "pb_com_touch_hair_Ongoing_8": "$self$低头看着掌心下的发丝，嘴角微微弯起，没急着收手。",
+                "pb_com_touch_hair_Ongoing_9": "$self$又轻拍了两下对方的头顶，掌心留着点余温。",
+                "pb_com_touch_hair_Refuse_12": "被躲开后$self$摸了摸后脑勺，干笑道：\"我就随手一摸，别紧张。\"",
+                "pb_com_touch_hair_Refuse_13": "$self$把手指收回来揣进兜里：\"这么护着头发啊。\""
             },
             "en-us": {}
         }

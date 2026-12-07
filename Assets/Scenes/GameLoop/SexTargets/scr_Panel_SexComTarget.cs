@@ -8,7 +8,7 @@ using System;
 
 public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
-    public enum SubPanel { None, SexCom, Equipment, History, Internals, Schedule, SpriteStates }
+    public enum SubPanel { None, SexCom, Equipment, History, Internals, Schedule, SpriteStates, Phone }
     public enum InternalsTab { Internals, Wombs }
 
     private const int ID_ToggleSexCom = -3;
@@ -20,6 +20,7 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
     private const int ID_Hide = -9;
     private const int ID_ToggleSchedule = -10;
     private const int ID_ToggleSpriteStates = -11;     // debug mode only: tree ImageSprite state axes of the target portrait
+    private const int ID_TogglePhone = -12;            // shown when player carries an allow_remote_communication item
 
     public RectTransform child;     // SexCom content root
     private Image image_bg;
@@ -48,6 +49,9 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
     public scr_box_SpriteState prefab_SpriteState;
     private PortraitManager.CharaPortrait_ImageSprite builtStatesFor = null;
     private readonly List<scr_box_SpriteState> spriteStateRows = new List<scr_box_SpriteState>();
+
+    // cellphone panel (player remote communication UI inside the side rect)
+    public scr_panel_Cellphone panel_Phone;
 
     private bool hovered = false;
     private bool forceShown = false;    // post-update reminder, sex only
@@ -231,7 +235,8 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         bool debug = scr_System_CampaignManager.current.DebugMode;
         var stateHandler = debug ? SpriteStateHandler(SpriteStateBox()) : null;
         if (stateHandler == null && activePanel == SubPanel.SpriteStates) activePanel = SubPanel.None;
-        if (activePanel == SubPanel.None) lastCenteredPanel = SubPanel.None;
+        bool canPhone = RemoteCommunicationUtility.CanRemoteCommunicate(scr_System_CampaignManager.current.Player);
+        if (!canPhone && activePanel == SubPanel.Phone) activePanel = SubPanel.None;
 
         bool barVisible = roomView && (hovered || (inSex && forceShown));
         bool contentVisible = barVisible && !userHidden;
@@ -243,6 +248,7 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         SetActive(panel_Internals, contentVisible && activePanel == SubPanel.Internals);
         SetActive(panel_Schedules, contentVisible && activePanel == SubPanel.Schedule);
         SetActive(panel_SpriteStates, contentVisible && activePanel == SubPanel.SpriteStates);
+        SetActive(panel_Phone, contentVisible && activePanel == SubPanel.Phone);
         SetActive(content_Internals, internalsTab == InternalsTab.Internals);
         SetActive(content_Wombs, internalsTab == InternalsTab.Wombs);
         if (buttonsByID != null && buttonsByID.TryGetValue(ID_ToggleSpriteStates, out var stateToggle)) SetActive(stateToggle.SelfRect, debug);
@@ -251,6 +257,7 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         {
             if (activePanel == SubPanel.SexCom) SyncSexRows();
             else if (activePanel == SubPanel.SpriteStates) RebuildSpriteStatesIfStale(stateHandler);
+            else if (activePanel == SubPanel.Phone) panel_Phone?.RefreshPhone();
             else if (activePanel != SubPanel.None) RebuildIfStale(activePanel);
         }
 
@@ -259,9 +266,24 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
 
     public void TogglePanel(SubPanel p)
     {
+        if (p == SubPanel.Phone && activePanel == SubPanel.Phone && !userHidden && panel_Phone != null && !panel_Phone.IsOnHomeScreen)
+        {
+            panel_Phone.GoHome();
+            return;
+        }
         activePanel = activePanel == p ? SubPanel.None : p;
         userHidden = false;
         ApplyVisibility();
+    }
+
+    public void ClosePhone()
+    {
+        if (activePanel == SubPanel.Phone)
+        {
+            activePanel = SubPanel.None;
+            userHidden = false;
+            ApplyVisibility();
+        }
     }
 
     public void SetInternalsTab(InternalsTab tab)
@@ -430,31 +452,6 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         return Instantiate(prefab_DaySplit);
     }
 
-    public Scrollbar horizontal;
-    public RectTransform horizontalViewRect;    // RectTransform of the scrollview holding the panel toggle buttons, size only
-    private SubPanel lastCenteredPanel = SubPanel.None;
-
-    /// <summary>
-    /// Set the toggle bar scrollbar value so the active panel's button is centered. Only on active panel change.
-    /// Content width is derived from scrollbar size (= view / content).
-    /// </summary>
-    private void CenterTabButton(SubPanel panel, RectTransform button)
-    {
-        if (panel == SubPanel.None || panel == lastCenteredPanel) return;
-        if (horizontal == null || horizontalViewRect == null || !button.gameObject.activeInHierarchy) return;   // retry on next validate
-        if (horizontal.size >= 1f) return;  // nothing to scroll (or scrollbar not yet updated), retry on next validate
-        lastCenteredPanel = panel;
-
-        float viewWidth = horizontalViewRect.rect.width;
-        float scrollable = viewWidth / horizontal.size - viewWidth;
-        if (scrollable <= 0) return;
-
-        // button center relative to view's left edge, then shift by current scroll offset to get its position in content
-        float buttonInView = horizontalViewRect.InverseTransformPoint(button.TransformPoint(button.rect.center)).x - horizontalViewRect.rect.xMin;
-        float buttonInContent = buttonInView + horizontal.value * scrollable;
-
-        horizontal.value = Mathf.Clamp01((buttonInContent - viewWidth / 2) / scrollable);
-    }
     private scr_memoryBox AddMemoryEntry()
     {
         return Instantiate(prefab_MemoryEntry);
@@ -713,6 +710,7 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
 
         foreach (scr_SelectableText button in GetComponentsInChildren<scr_SelectableText>(true))
         {
+            if (panel_Phone != null && button.transform.IsChildOf(panel_Phone.transform)) continue;
 
             switch (button.optionID)
             {
@@ -751,6 +749,9 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
                     break;
                 case ID_ToggleSpriteStates:
                     button.Initialize(this, new ButtonValidator_TogglePanel(this, SubPanel.SpriteStates, button));
+                    break;
+                case ID_TogglePhone:
+                    button.Initialize(this, new ButtonValidator_TogglePanel(this, SubPanel.Phone, button));
                     break;
                 default:
                     button.Initialize(this, button_alwaysValid);
@@ -947,7 +948,6 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         public override bool IsButtonValid()
         {
             button.Toggle(true, parent.activePanel == panel);
-            if (parent.activePanel == panel) parent.CenterTabButton(panel, button.SelfRect);
             if (panel == SubPanel.SexCom && parent.sexJob == null)
             {
                 state = ButtonValidator_States.Invalid;
@@ -958,6 +958,13 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
                 state = ButtonValidator_States.Invalid;
                 return false;
             }
+            if (panel == SubPanel.Phone && !RemoteCommunicationUtility.CanRemoteCommunicate(scr_System_CampaignManager.current.Player))
+            {
+                tooltip = LocalizeDictionary.QueryThenParse("phone_player_noDevice");
+                state = ButtonValidator_States.Invalid;
+                return false;
+            }
+            tooltip = "";
             state = ButtonValidator_States.Valid;
             return true;
         }

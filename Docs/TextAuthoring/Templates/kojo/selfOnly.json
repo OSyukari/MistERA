@@ -1,0 +1,28 @@
+{
+  "_comment": "Kojo template `selfOnly`: non-command (event / code-fetched) kojo where the speaker talks to themselves (self -> self, e.g. solo sex scene aftermath, waking up alone). Because ResponseEntry.Variant rejects non-requireSelfOnly branches whenever target == self, every branch (including the fallback) must carry `requireSelfOnly: true`. No target / relationship / consent / attitude axes apply. Every branch is optional except the fallback. Edit freely, then Update store.",
+  "id": "selfOnly",
+  "label": "独自 / 自言自语（无对方）",
+  "selfOnly": true,
+
+  "bind": [],
+
+  "_comment_fallback": "Mandatory last branch: requireSelfOnly true (enforced by selfOnly: true), plus these requirement fields and nothing else.",
+  "fallback": {
+    "label": "兜底（独自，任何状态）",
+    "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false }
+  },
+  "placeholder": "(unimplemented)",
+
+  "axes": [
+    {
+      "id": "speakerStatus", "kind": "selfStatus", "label": "说话者状态",
+      "tags": ["timestop", "timestopped", "sleeping", "unconscious", "restrained", "carried"],
+      "examples": [
+        { "label": "时停中", "requirement": { "selfTags": ["timestop"], "requireSelfAction": false } },
+        { "label": "睡眠中", "requirement": { "selfTags": ["sleeping"], "requireSelfAction": false } },
+        { "label": "昏迷（非睡眠）", "requirement": { "selfTags": ["unconscious"], "excludeSelfTags": ["sleeping"], "requireSelfAction": false } },
+        { "label": "被束缚", "requirement": { "selfTags": ["restrained"] } }
+      ]
+    }
+  ]
+}
