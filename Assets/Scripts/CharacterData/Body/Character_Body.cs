@@ -1067,7 +1067,7 @@ public class Character_Body
             for (int c = 0; c < candidates[i].Count; c++)
             {
                 int occupant = candidates[i][c].GetRef(keys[i]);
-                if (occupant == -1 || occupant == item.RefID) { keyFits = true; break; }
+                if (occupant == -1 || occupant == item.RefID || (BodyPart_Instance.SimulatedOff != null && BodyPart_Instance.SimulatedOff.Contains(occupant))) { keyFits = true; break; }
                 if (preserveProtected && !CanReplaceOutfitEquipment(occupant)) continue;
                 keyFits = true;
                 replaces = true;

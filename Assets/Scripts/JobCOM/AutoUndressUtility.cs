@@ -16,11 +16,17 @@ internal static class AutoUndressUtility
     }
 
     /// <summary>
-    /// The package runs in a sex scene, where acts take off what is in their way: sex acts, and fitting body equipment
-    /// (COM_UseBodyEquipment = the com_bodyEquipment_fit_* insertion commands, ActionPackage_Interaction in the scene).
+    /// The package runs in a sex scene, where acts take off what is in their way: sex acts, and in-scene item/body
+    /// interactions (COM_UseBodyEquipment, COM_UseTattooTool, COM_UseEnema, COM_LubeToy, COM_IngestItem).
     /// </summary>
     internal static bool Allows(ActionPackage p)
-        => p != null && (p is ActionPackage_Sex || p.targetCOM is COM_UseBodyEquipment) && p.job is Job_Sex_Group;
+        => p != null && p.job is Job_Sex_Group
+            && (p is ActionPackage_Sex
+                || p.targetCOM is COM_UseBodyEquipment
+                || p.targetCOM is COM_UseTattooTool
+                || p.targetCOM is COM_UseEnema
+                || p.targetCOM is COM_LubeToy
+                || p.targetCOM is COM_IngestItem);
 
     /// <summary> taking it off runs an unequip event (lockable / unequipEventID), which may refuse </summary>
     internal static bool MayRefuse(Character_Trainable wearer, int itemRefID)
@@ -241,7 +247,7 @@ internal static class AutoUndressUtility
         return result;
     }
 
-    static void AddPiece(List<Piece> list, int wearerRef, int itemRefID)
+    internal static void AddPiece(List<Piece> list, int wearerRef, int itemRefID)
     {
         for (int i = 0; i < list.Count; i++)
             if (list[i].wearerRef == wearerRef && list[i].itemRefID == itemRefID) return;

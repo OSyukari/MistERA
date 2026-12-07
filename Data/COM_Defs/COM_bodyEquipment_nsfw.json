@@ -2782,6 +2782,12 @@
                         "requirements": {
                             "requirement": {
                                 "req_Receivers": {
+                                    "BodyTags": [
+                                        "lower"
+                                    ],
+                                    "requireSlots": [
+                                        "Lower"
+                                    ],
                                     "minRevealingScore": 0,
                                     "requireAction": false,
                                     "requireConscious": false

@@ -85,7 +85,7 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
         foreach (var wearer in wearers)
         {
             if (sexOnlyWhenBorrowed && !inSex && !IsOwnedByWearer(wearer)) return false;
-            if (!CanApply(wearer)) return false;
+            if (!CanApply(wearer, p)) return false;
         }
         return true;
     }
@@ -98,15 +98,44 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
         if (variant == null) return true;
         bool inSex = p?.job is Job_Sex_Group || scr_System_CampaignManager.current?.displaySex == true;
         if (sexOnlyWhenBorrowed && !inSex && !IsOwnedByWearer(doer)) return false;
-        return CanApply(doer);
+        return CanApply(doer, p);
     }
 
-    bool CanApply(Character_Trainable wearer)
+    static bool CanAutoUndressLowerSkin(Character_Trainable wearer, int itemRefID, ActionPackage p)
+    {
+        if (itemRefID == -1 || p == null || !p.AutoUndressPass || !AutoUndressUtility.Allows(p)) return false;
+        var item = wearer?.Body?.ResolveEquip(itemRefID);
+        var comp = item?.Comp_Equippable;
+        if (comp == null) return false;
+        // Covering clothing (panties/briefs) or underwear (crotchless panties) on Skin||Lower can come off in sex;
+        // another worn device (strap-on, bandage) is not auto-undressed.
+        if ((int)comp.revealing <= 0 && (item.Tags == null || !item.Tags.Contains("underwear"))) return false;
+        return AutoUndressUtility.IsRemovable(wearer, itemRefID, p);
+    }
+
+    static bool CanEquipWithAutoUndress(Character_Trainable wearer, Item_Instance probe, int clearLowerSkin)
+    {
+        if (clearLowerSkin == -1) return wearer.Body.CanEquipWithoutReplacing(probe);
+        var previous = BodyPart_Instance.SimulatedOff;
+        var off = previous != null ? new HashSet<int>(previous) : new HashSet<int>();
+        off.Add(clearLowerSkin);
+        BodyPart_Instance.SimulatedOff = off;
+        try
+        {
+            return wearer.Body.CanEquipWithoutReplacing(probe);
+        }
+        finally
+        {
+            BodyPart_Instance.SimulatedOff = previous;
+        }
+    }
+
+    bool CanApply(Character_Trainable wearer, ActionPackage p = null)
     {
         if (wearer?.Body == null || string.IsNullOrEmpty(skinKey)) return false;
         if (targetSlot == BodyPartEquipSlot.Lower)
         {
-            if (FindLowerSlot(wearer) == null) return false;
+            if (FindLowerSlot(wearer, p, out int clearLowerSkin) == null) return false;
             if (fittedItemIDs.Count > 0)
             {
                 if (fittingEvents != null)
@@ -116,8 +145,10 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
                     if (i >= fittingEvents.Count) return false;
                 }
                 var probe = new Item_Instance(fittedItemIDs[0], "");
-                if (probe.Comp_Equippable != null && !wearer.Body.CanEquipWithoutReplacing(probe)) return false;
+                if (probe.Comp_Equippable != null && !CanEquipWithAutoUndress(wearer, probe, clearLowerSkin)) return false;
             }
+            if (clearLowerSkin != -1 && p?.AutoUndressCollector != null)
+                AutoUndressUtility.AddPiece(p.AutoUndressCollector, wearer.RefID, clearLowerSkin);
             return true;
         }
         bool primaryAvailable = true;
@@ -137,16 +168,31 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
                 if (primaryAvailable && IsSlotEmpty(organ)) return true;
             }
         }
-        return HasLowerRoute && !hasPrimarySlot && FindLowerSlot(wearer) != null;
+        if (HasLowerRoute && !hasPrimarySlot && FindLowerSlot(wearer, p, out int fallbackLowerSkin) != null)
+        {
+            if (fallbackLowerSkin != -1 && p?.AutoUndressCollector != null)
+                AutoUndressUtility.AddPiece(p.AutoUndressCollector, wearer.RefID, fallbackLowerSkin);
+            return true;
+        }
+        return false;
     }
 
-    BodyPart_Instance FindLowerSlot(Character_Trainable wearer)
+    BodyPart_Instance FindLowerSlot(Character_Trainable wearer, ActionPackage p = null) => FindLowerSlot(wearer, p, out _);
+
+    BodyPart_Instance FindLowerSlot(Character_Trainable wearer, ActionPackage p, out int clearLowerSkin)
     {
+        clearLowerSkin = -1;
         if (EquipmentEventUtility.IsCoolingDown(wearer, fallbackEquipEventID)) return null;
         foreach (var part in wearer.Body.Body)
         {
-            if (part.availableSlots.Contains(BodyPartEquipSlot.Lower) && part.GetLowerSkinEquipment() == -1)
+            if (!part.availableSlots.Contains(BodyPartEquipSlot.Lower)) continue;
+            int lowerSkin = part.GetLowerSkinEquipment();
+            if (lowerSkin == -1) return part;
+            if (CanAutoUndressLowerSkin(wearer, lowerSkin, p))
+            {
+                clearLowerSkin = lowerSkin;
                 return part;
+            }
         }
         return null;
     }
