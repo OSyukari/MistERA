@@ -39,6 +39,8 @@ public class Index_MapPlan : I_IndexHasID, I_IndexMergeable, I_SerializationCall
     // also, if there is no memberrelationship applicable, then we store null value so that we dont do the same query next time
     public List<MemberRelations> memberRelations = new List<MemberRelations>();
     public List<FactionGenerator> factionGenerator = new List<FactionGenerator>();
+    /// <summary>Reusable spare-room furniture presets referenced by MapPlan.houseAdaptation.spareRoomPresets.</summary>
+    public List<HouseRoomPreset> houseRoomPresets = new List<HouseRoomPreset>();
 
     public void RegisterAllID(List<string> message)
     {
@@ -154,6 +156,13 @@ public class Index_MapPlan : I_IndexHasID, I_IndexMergeable, I_SerializationCall
             if (o == null || string.IsNullOrEmpty(o.ID)) continue;
             if (!ID_Dictionary_FactionGenerator.TryAdd(o.ID, o)) Debug.Log($"failed to add Index_FactionGenerator id [{o.ID}] due to duplicate");
         }
+
+        message.Add("Index_HouseRoomPreset : registering ID with list length [" + houseRoomPresets.Count + "]");
+        foreach (HouseRoomPreset o in this.houseRoomPresets)
+        {
+            if (o == null || string.IsNullOrEmpty(o.ID)) continue;
+            if (!ID_Dictionary_HouseRoomPreset.TryAdd(o.ID, o)) Debug.Log($"failed to add Index_HouseRoomPreset id [{o.ID}] due to duplicate");
+        }
     }
     Dictionary<string, MapPlan> ID_Dictionary_Map = new Dictionary<string, MapPlan>();
     /// <summary>
@@ -266,6 +275,9 @@ public class Index_MapPlan : I_IndexHasID, I_IndexMergeable, I_SerializationCall
     Dictionary<string, FactionGenerator> ID_Dictionary_FactionGenerator = new Dictionary<string, FactionGenerator>();
     public FactionGenerator GetByID_FactionGenerator(string id) { return !string.IsNullOrEmpty(id) && ID_Dictionary_FactionGenerator.TryGetValue(id, out var result) ? result : null; }
 
+    Dictionary<string, HouseRoomPreset> ID_Dictionary_HouseRoomPreset = new Dictionary<string, HouseRoomPreset>();
+    public HouseRoomPreset GetByID_HouseRoomPreset(string id) { return !string.IsNullOrEmpty(id) && ID_Dictionary_HouseRoomPreset.TryGetValue(id, out var result) ? result : null; }
+
     public void MergeWith(I_IndexMergeable list)
     {
         var l = list as Index_MapPlan;
@@ -282,6 +294,7 @@ public class Index_MapPlan : I_IndexHasID, I_IndexMergeable, I_SerializationCall
         if (l.sharedAssignableMemberTypes != null) this.sharedAssignableMemberTypes.AddRange(l.sharedAssignableMemberTypes);
         if (l.memberRelations != null) this.memberRelations.AddRange(l.memberRelations);
         if (l.factionGenerator != null) this.factionGenerator.AddRange(l.factionGenerator);
+        if (l.houseRoomPresets != null) this.houseRoomPresets.AddRange(l.houseRoomPresets);
         houseActivityCache.Clear();
     }
 
@@ -336,6 +349,42 @@ public class CampaignSettings_Initializer
 }
 
 /// <summary>
+/// MapPlan.gainContact entry: members in groupA and members in groupB get each other's remote contact. The same group on
+/// both sides = its members get each other's.
+/// </summary>
+public class FactionContactRule
+{
+    public FactionContactGroup groupA = null;
+    public FactionContactGroup groupB = null;
+
+    public bool Pairs(MemberType x, MemberType y)
+    {
+        if (groupA == null || groupB == null) return false;
+        return (groupA.Matches(x) && groupB.Matches(y)) || (groupA.Matches(y) && groupB.Matches(x));
+    }
+}
+
+/// <summary>
+/// One side of a FactionContactRule: every manager MemberType (isManager) and/or the listed MemberType IDs (a parent ID
+/// stands for every type under it, e.g. all shifts of one post).
+/// </summary>
+public class FactionContactGroup
+{
+    public bool isManager = false;
+    public List<string> memberTypes = null;
+
+    public bool Matches(MemberType type)
+    {
+        if (type == null) return false;
+        if (isManager && type.isManager) return true;
+        if (memberTypes == null || memberTypes.Count == 0) return false;
+        for (var t = type; t != null; t = t.Parent)
+            if (memberTypes.Contains(t.ID)) return true;
+        return false;
+    }
+}
+
+/// <summary>
 /// Assets\Data\Defs\MapDefs\MapDefs.json
 /// </summary>
 
@@ -383,7 +432,7 @@ public class MapPlan
     /// </summary>
     public bool listConnectedFloors = false;
 
-    /// <summary>Floor-panel buttons for this faction: null uses automatic visibility, true forces show, false forces hide (including debug mode). Does not change access, grouping or world-map pins.</summary>
+    /// <summary>Floor-panel buttons for this faction: null uses automatic visibility, true always keeps its own button (even behind a district hub, e.g. STARRY in 繁华街) but still not while hiddenOnWorldMap, false forces hide (including debug mode). Does not change access, grouping or world-map pins.</summary>
     public bool? overrideMapFloorDisplay = null;
 
     /// <summary>
@@ -391,6 +440,12 @@ public class MapPlan
     /// from this template when needed, never saved. Null = not a district.
     /// </summary>
     public ResidentialSpec residential = null;
+
+    /// <summary>
+    /// Post-assignment house adaptation rules (pet beds, prisoner containment spots, bed upgrades, spare-room presets).
+    /// Read from this home template when needed, never saved. Null = no automatic house adaptation.
+    /// </summary>
+    public HouseAdaptationSpec houseAdaptation = null;
 
     /// <summary>
     /// Hotel: the guest MemberTypes (JoinHandler_HotelGuest, one per room type) characters can be checked in as. Lets code
@@ -492,6 +547,15 @@ public class MapPlan
 
     public ActivityOrganizationSpec activityOrganization = null;
     public List<VenueRentalOfferDef> venueRentalOffers = new List<VenueRentalOfferDef>();
+
+    /// <summary>
+    /// Which members of this faction get each other's personal remote contact (Character_Relationship.hasRemoteContact,
+    /// RemoteCommunicationUtility.FactionGrantsContact): each entry pairs two member groups, and a member of one side
+    /// gets the contact of every member of the other side. Null / empty = membership grants no contact. Keep it narrow
+    /// (typically managers <-> workers): reaching members on the faction's behalf is a separate faction-held contact
+    /// system, not this. Read from this template, never saved.
+    /// </summary>
+    public List<FactionContactRule> gainContact = null;
 
     /// <summary>
     /// Per-shift staffing targets for this (non-player) faction, one entry per shift MemberType. Each hour

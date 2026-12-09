@@ -10,6 +10,10 @@
             "assignableMemberTypes": ["membertype_band_performer", "membertype_band_manager", "membertype_band_support_staff", "membertype_jp_band_member"],
             "joinableMemberTypes": ["membertype_band_performer", "membertype_band_manager", "membertype_band_support_staff", "membertype_jp_band_member"],
             "mealHours": [], "managerBaseIDs": [], "workModules": [],
+            "_comment_gainContact": "Personal remote contacts (MapPlan.gainContact): the band's members <-> each other (the manager has everyone's built in).",
+            "gainContact": [
+                { "groupA": { "memberTypes": ["membertype_band_performer", "membertype_jp_band_member"] }, "groupB": { "memberTypes": ["membertype_band_performer", "membertype_jp_band_member"] } }
+            ],
             "activityOrganization": {
                 "memberTypeIDs": ["membertype_band_performer", "membertype_jp_band_member"], "minMembers": 2,
                 "activities": [

@@ -272,7 +272,13 @@ public class MessageCollect
             list = new List<string>();
             table.Add(refID, list);
         }
-        list.AddRange(tags);
+        // A later snapshot (e.g. live tags at settlement) must not add a second outfit to a captured one.
+        if (list.Contains(PortraitManager.EquipmentSnapshotKey) && tags.Contains(PortraitManager.EquipmentSnapshotKey))
+        {
+            foreach (var tag in tags)
+                if (!PortraitManager.IsEquipmentSnapshotTag(tag)) list.Add(tag);
+        }
+        else list.AddRange(tags);
     }
 
     /// <summary>

@@ -1,0 +1,3039 @@
+{
+  "_comment": "Sleep Event Extension events (Plans/SleepEventExtension.md): solo masturbation (2.1), partner invitation (2.1.2), awake bedtime intimacy loop & sex request (2.2), joining a sleeping partner / sleep sex (2.3), summarized fast-forward sex (skip_sex_select), post-sex end handler (OnSleepSexEnd), and player join-ongoing-sex prompt (OnJoinOngoingSex).",
+  "Events": {
+    "list": [
+      {
+        "ID": "SleepSexEvents",
+        "allowDuplicate": true,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "solo_masturbate",
+            "line": "sleep_sex_solo_masturbate",
+            "Results": [
+              {
+                "Type": "SleepSexAction",
+                "arguments": [
+                  "start_masturbate"
+                ]
+              }
+            ],
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "solo_masturbate_invite",
+            "options": [
+              {
+                "option": "remote text message",
+                "Results": [
+                  {
+                    "Type": "AppendStringEquals",
+                    "arguments": [
+                      "sleep_invite_mode",
+                      "remote"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "solo_invite_remote"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "face to face",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "solo_invite_face"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "solo_invite_remote",
+            "line": "sleep_sex_invite_remote",
+            "Results": [
+              {
+                "Type": "SleepSexAction",
+                "arguments": [
+                  "start_masturbate",
+                  "sleep_invite_target"
+                ]
+              }
+            ],
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "solo_invite_face",
+            "line": "sleep_sex_invite_face",
+            "Results": [
+              {
+                "Type": "SleepSexAction",
+                "arguments": [
+                  "start_masturbate",
+                  "sleep_invite_target"
+                ]
+              }
+            ],
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "bedtime_intimacy_start",
+            "options": [
+              {
+                "option": "init counter",
+                "Results": [
+                  {
+                    "Type": "CopyTargets",
+                    "arguments": [
+                      "self",
+                      "doer"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sleepIntimacyCount",
+                      "0"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "lastBedtimeAction",
+                      "none"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "skip_return_mode",
+                      "sleep_end"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_intimacy_gate"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "bedtime_intimacy_gate",
+            "options": [
+              {
+                "option": "under 3 rounds",
+                "Results": [
+                  {
+                    "Type": "CompareAppendNumber",
+                    "arguments": [
+                      "sleepIntimacyCount",
+                      "lt",
+                      "3"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_intimacy_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "limit reached",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_to_sleep_bridge"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "bedtime_intimacy_q",
+            "question": "sleep_intimacy_question",
+            "npcDecides": true,
+            "options": [
+              {
+                "option": "sleep_intimacy_opt_chat",
+                "forEachTargetKey": "awake_companions",
+                "bindTargetKey": "picked",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "picked",
+                    "com": "com_interaction_talk"
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ModAppendNumber",
+                    "arguments": [
+                      "sleepIntimacyCount",
+                      "1"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "bedtime_chat_ok",
+                "apFailureLabel": "bedtime_intimacy_gate"
+              },
+              {
+                "option": "sleep_intimacy_opt_hug",
+                "forEachTargetKey": "awake_companions",
+                "bindTargetKey": "picked",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "picked",
+                    "com": "com_touch_hug"
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ModAppendNumber",
+                    "arguments": [
+                      "sleepIntimacyCount",
+                      "1"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "bedtime_hug_ok",
+                "apFailureLabel": "bedtime_intimacy_gate"
+              },
+              {
+                "option": "sleep_intimacy_opt_kiss",
+                "forEachTargetKey": "awake_companions",
+                "bindTargetKey": "picked",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "picked",
+                    "com": "com_sex_oral_kiss"
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ModAppendNumber",
+                    "arguments": [
+                      "sleepIntimacyCount",
+                      "1"
+                    ]
+                  }
+                ],
+                "apSuccessLabel": "bedtime_deep_kiss_ok",
+                "apFailureLabel": "bedtime_intimacy_gate"
+              },
+              {
+                "option": "sleep_intimacy_opt_request_sex",
+                "forEachTargetKey": "awake_companions",
+                "bindTargetKey": "picked",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "picked",
+                    "com": "com_interaction_initiateSex"
+                  }
+                ],
+                "apSuccessLabel": "bedtime_sex_start_sandbox",
+                "apFailureLabel": "bedtime_sex_refused"
+              },
+              {
+                "option": "sleep_intimacy_opt_request_sex_skip",
+                "forEachTargetKey": "awake_companions",
+                "bindTargetKey": "picked",
+                "hideIfInvalid": false,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "isPlayer"
+                    ]
+                  }
+                ],
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "picked",
+                    "com": "com_interaction_initiateSex"
+                  }
+                ],
+                "apSuccessLabel": "skip_sex_prepare",
+                "apFailureLabel": "bedtime_sex_refused"
+              },
+              {
+                "option": "sleep_kiss_yes",
+                "forEachTargetKey": "kiss_candidates",
+                "bindTargetKey": "kissTarget",
+                "Results": [
+                  {
+                    "Type": "ModAppendNumber",
+                    "arguments": [
+                      "sleepIntimacyCount",
+                      "1"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_forehead_kiss"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_kiss_no",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_to_sleep_bridge"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_opt_cancel_sleep",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "isPlayer"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "cancelSleepPlayer"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_cancel_sleep"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_forehead_kiss",
+            "line": "sleep_kiss_narration"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "options": [
+              {
+                "option": "sleeping target stays asleep",
+                "target_chara_conditions": {
+                  "kissTarget": [
+                    {
+                      "parameters": [
+                        "isSleeping"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_kiss_sleeping"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "conscious NPC reaction",
+                "target_chara_conditions": {
+                  "kissTarget": [
+                    {
+                      "parameters": [
+                        "isConscious"
+                      ]
+                    },
+                    {
+                      "parameters": [
+                        "excludePlayer"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "GetKojoEntry",
+                    "arguments": [
+                      "kissTarget",
+                      "kissDoer",
+                      "OnSleepComplete_GoodnightKiss",
+                      "sleepKissKojo",
+                      "replace"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_kiss_text"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "back to sleep",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_to_sleep_forehead"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_kiss_sleeping",
+            "line": "sleep_kiss_sleeping",
+            "nextEntryLabel": "bedtime_to_sleep_forehead_sleeping"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_kiss_text",
+            "line": "$sleepKissKojo$",
+            "nextEntryLabel": "bedtime_to_sleep_forehead"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_chat_ok",
+            "line": "sleep_intimacy_chat_line",
+            "nextEntryLabel": "bedtime_intimacy_gate",
+            "Results": [
+              {
+                "Type": "SetAppendString",
+                "arguments": [
+                  "lastBedtimeAction",
+                  "chat"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_hug_ok",
+            "line": "sleep_intimacy_hug_line",
+            "nextEntryLabel": "bedtime_intimacy_gate",
+            "Results": [
+              {
+                "Type": "SetAppendString",
+                "arguments": [
+                  "lastBedtimeAction",
+                  "hug"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_deep_kiss_ok",
+            "line": "sleep_intimacy_kiss_line",
+            "nextEntryLabel": "bedtime_intimacy_gate",
+            "Results": [
+              {
+                "Type": "SetAppendString",
+                "arguments": [
+                  "lastBedtimeAction",
+                  "kiss"
+                ]
+              },
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_sex_refused",
+            "line": "sleep_sex_refused_line",
+            "nextEntryLabel": "jump_to_sleep_end"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "bedtime_sex_start_sandbox",
+            "options": [
+              {
+                "option": "start sandbox sex",
+                "Results": [
+                  {
+                    "Type": "SleepSexAction",
+                    "arguments": [
+                      "start_bedtime_sex",
+                      "picked",
+                      "false"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_sex_started"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_sex_started",
+            "line": "sleep_sex_started_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "sleep_sex_join_sleeper",
+            "options": [
+              {
+                "option": "player joining sleeping partner",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "isPlayer"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "CopyTargets",
+                    "arguments": [
+                      "self",
+                      "doer"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "sleep_sex_join_sleeper_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "NPC always starts sleep sex",
+                "Results": [
+                  {
+                    "Type": "SleepSexAction",
+                    "arguments": [
+                      "start_bedtime_sex",
+                      "sleeping_companions",
+                      "true"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "sleep_sex_stealth_started"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "sleep_sex_join_sleeper_q",
+            "question": "sleep_sex_join_sleeper_question",
+            "npcDecides": false,
+            "options": [
+              {
+                "option": "sleep_kiss_yes",
+                "forEachTargetKey": "sleeping_companions",
+                "bindTargetKey": "kissTarget",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_forehead_kiss"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_sex_opt_stealth_sandbox",
+                "forEachTargetKey": "sleeping_companions",
+                "bindTargetKey": "picked",
+                "Results": [
+                  {
+                    "Type": "SleepSexAction",
+                    "arguments": [
+                      "start_bedtime_sex",
+                      "picked",
+                      "true"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "sleep_sex_stealth_started"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_sex_opt_stealth_skip",
+                "forEachTargetKey": "sleeping_companions",
+                "bindTargetKey": "picked",
+                "hideIfInvalid": false,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "isPlayer"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "skip_sex_prepare_passive"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_kiss_no",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_to_sleep_nothing_sleeping"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_opt_cancel_sleep",
+                "target_chara_conditions": {
+                  "awake_player": [
+                    {
+                      "parameters": [
+                        "exists"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "cancelSleepPlayer"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_cancel_sleep"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "sleep_sex_stealth_started",
+            "line": "sleep_sex_stealth_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "skip_sex_prepare",
+            "options": [
+              {
+                "option": "prepare active simplified_sex",
+                "Results": [
+                  {
+                    "Type": "SleepSexAction",
+                    "arguments": [
+                      "end_active_sex_for_skip"
+                    ]
+                  },
+                  {
+                    "Type": "CopyTargets",
+                    "arguments": [
+                      "picked",
+                      "partner"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_return_event",
+                      "SleepSexEvents"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_return_label",
+                      "skip_sex_after"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_loc_prefix",
+                      "sleep_skip"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_allow_bed_positions",
+                      "true"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_foreplay_mode",
+                      "sleep"
+                    ]
+                  },
+                  {
+                    "Type": "RemoveAppendStrings",
+                    "arguments": [
+                      "sex_passive"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "skip_sex_select_kojo_gate"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "skip_sex_prepare_passive",
+            "options": [
+              {
+                "option": "prepare passive simplified_sex",
+                "Results": [
+                  {
+                    "Type": "CopyTargets",
+                    "arguments": [
+                      "picked",
+                      "partner"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "skip_return_mode",
+                      "sleep_end"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_return_event",
+                      "SleepSexEvents"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_return_label",
+                      "skip_sex_after"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_loc_prefix",
+                      "sleep_passive_sex"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_allow_bed_positions",
+                      "true"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_foreplay_mode",
+                      "sleep"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "sex_passive",
+                      "true"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "simplified_sex",
+                      "start"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "skip_sex_select_kojo_gate",
+            "options": [
+              {
+                "option": "picked kojo",
+                "target_chara_conditions": {
+                  "picked": [
+                    {
+                      "parameters": [
+                        "isConscious"
+                      ]
+                    },
+                    {
+                      "parameters": [
+                        "excludePlayer"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "GetKojoEntry",
+                    "arguments": [
+                      "picked",
+                      "doer",
+                      "com_interaction_initiateSex",
+                      "sleepSkipSelectKojo",
+                      "replace"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "skip_sex_select_kojo_line"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "no kojo",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "simplified_sex",
+                      "start"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "skip_sex_select_kojo_line",
+            "UISpec": {
+              "portraitRefKey": "picked",
+              "selfTags": [
+                "sex"
+              ]
+            },
+            "line": "$sleepSkipSelectKojo$",
+            "nextEventID": "simplified_sex",
+            "nextEntryLabel": "start"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "skip_sex_after",
+            "options": [
+              {
+                "option": "completed sex aftermath",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_completed",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "SleepSexAction",
+                    "arguments": [
+                      "apply_skip_sex_aftermath",
+                      "picked"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "skip_sex_return"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "cancelled or failed",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "skip_sex_return"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "skip_sex_return",
+            "options": [
+              {
+                "option": "queue sleep end (FIFO after result_events like oral swallow)",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "skip_return_mode",
+                      "sleep_end"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "SleepSexAction",
+                    "arguments": [
+                      "queue_sleep_end"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "skip_sex_done"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "done",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "skip_sex_done"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "skip_sex_done",
+            "line": "",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "bedtime_to_sleep_bridge",
+            "options": [
+              {
+                "option": "from chat",
+                "Results": [
+                  {
+                    "Type": "AppendStringEquals",
+                    "arguments": [
+                      "lastBedtimeAction",
+                      "chat"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_to_sleep_chat"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "from hug",
+                "Results": [
+                  {
+                    "Type": "AppendStringEquals",
+                    "arguments": [
+                      "lastBedtimeAction",
+                      "hug"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_to_sleep_hug"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "from kiss",
+                "Results": [
+                  {
+                    "Type": "AppendStringEquals",
+                    "arguments": [
+                      "lastBedtimeAction",
+                      "kiss"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_to_sleep_kiss"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "from nothing",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_to_sleep_nothing"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_to_sleep_chat",
+            "line": "sleep_bridge_chat",
+            "nextEntryLabel": "jump_to_sleep_boundary"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_to_sleep_hug",
+            "line": "sleep_bridge_hug",
+            "nextEntryLabel": "jump_to_sleep_boundary"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_to_sleep_kiss",
+            "line": "sleep_bridge_kiss",
+            "nextEntryLabel": "jump_to_sleep_boundary"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_to_sleep_forehead",
+            "line": "sleep_bridge_forehead",
+            "nextEntryLabel": "jump_to_sleep_boundary"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_to_sleep_forehead_sleeping",
+            "line": "sleep_bridge_forehead_sleeping",
+            "nextEntryLabel": "jump_to_sleep_boundary"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_to_sleep_nothing",
+            "line": "sleep_bridge_nothing",
+            "nextEntryLabel": "jump_to_sleep_boundary"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_to_sleep_nothing_sleeping",
+            "line": "sleep_bridge_nothing_sleeping",
+            "nextEntryLabel": "jump_to_sleep_boundary"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "jump_to_sleep_boundary",
+            "options": [
+              {
+                "option": "return to OnSleepComplete player_sleep_boundary",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "OnSleepComplete",
+                      "player_sleep_boundary"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "jump_to_sleep_end",
+            "options": [
+              {
+                "option": "return to OnSleepComplete end",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "OnSleepComplete",
+                      "end"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "bedtime_cancel_sleep",
+            "options": [
+              {
+                "option": "redressed",
+                "Results": [
+                  {
+                    "Type": "ExistAppendStrings",
+                    "arguments": [
+                      "sleepRedressed"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_cancel_redress"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "nothing to put on",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_cancel_stay_awake"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_cancel_redress",
+            "line": "sleep_cancel_redress",
+            "nextEntryLabel": "bedtime_cancel_companions_new"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_cancel_stay_awake",
+            "line": "sleep_cancel_stay_awake"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "bedtime_cancel_companions_new",
+            "options": [
+              {
+                "option": "awake companions still go to sleep",
+                "target_chara_conditions": {
+                  "awake_npcs": [
+                    {
+                      "parameters": [
+                        "exists"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_cancel_new_sleep_line"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "none",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_cancel_companions_asleep"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_cancel_new_sleep_line",
+            "line": "sleep_cancel_companions_sleep"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "bedtime_cancel_companions_asleep",
+            "options": [
+              {
+                "option": "already asleep companions sleep on",
+                "target_chara_conditions": {
+                  "sleeping_companions": [
+                    {
+                      "parameters": [
+                        "exists"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_cancel_asleep_line"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "none",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "bedtime_cancel_done"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_cancel_asleep_line",
+            "line": "sleep_cancel_companions_asleep",
+            "nextEntryLabel": "bedtime_cancel_done"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "bedtime_cancel_done",
+            "line": "",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "join_sex_kojo_gate",
+            "options": [
+              {
+                "option": "partner initSex kojo",
+                "target_chara_conditions": {
+                  "sex_partner": [
+                    {
+                      "parameters": [
+                        "isConscious"
+                      ]
+                    },
+                    {
+                      "parameters": [
+                        "excludePlayer"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "SleepSexAction",
+                    "arguments": [
+                      "fetch_join_kojo",
+                      "sex_partner",
+                      "doer",
+                      "joinSexKojo"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "join_sex_kojo_line"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "no kojo",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "join_sex_kojo_done"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "join_sex_kojo_line",
+            "UISpec": {
+              "portraitRefKey": "sex_partner",
+              "selfTags": [
+                "sex",
+                "blush"
+              ]
+            },
+            "line": "$joinSexKojo$",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "join_sex_kojo_done",
+            "line": "",
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "OnSleepSexEnd",
+        "allowDuplicate": true,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "settle",
+                "Results": [
+                  {
+                    "Type": "SleepSexAction",
+                    "arguments": [
+                      "handle_sex_end"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "done"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "done",
+            "line": "",
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "OnJoinOngoingSex",
+        "allowDuplicate": true,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "start",
+            "question": "join_ongoing_sex_question",
+            "npcDecides": false,
+            "options": [
+              {
+                "option": "join_ongoing_sex_opt_join",
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "joinSandbox"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "joined"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "join_ongoing_sex_opt_skip",
+                "hideIfInvalid": false,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "stEnPercentGte",
+                      "0.5"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "joinAndSkip"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "skip_return_mode",
+                      "end_only"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "SleepSexEvents",
+                      "skip_sex_prepare"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "join_ongoing_sex_opt_cancel",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "done"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "joined",
+            "line": "join_ongoing_sex_joined_line",
+            "nextEventID": "SleepSexEvents",
+            "nextEntryLabel": "join_sex_kojo_gate"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "done",
+            "line": "",
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "SleepSexEndTail",
+        "allowDuplicate": true,
+        "cooldownRestrictSelf": false,
+        "cooldownRestrictTarget": false,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "end sex kojo (satisfied)",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_completed",
+                      "true"
+                    ]
+                  },
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_receiver_climaxed",
+                      "true"
+                    ]
+                  }
+                ],
+                "target_chara_conditions": {
+                  "picked": [
+                    {
+                      "parameters": [
+                        "isConscious"
+                      ]
+                    },
+                    {
+                      "parameters": [
+                        "excludePlayer"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "GetKojoEntry",
+                    "arguments": [
+                      "picked",
+                      "doer",
+                      "SexScene_EndSummary_Kojo_satisfied",
+                      "sleepEndSexKojo",
+                      "replace"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "end_kojo_line"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "end sex kojo (non-climax)",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_completed",
+                      "true"
+                    ]
+                  }
+                ],
+                "target_chara_conditions": {
+                  "picked": [
+                    {
+                      "parameters": [
+                        "isConscious"
+                      ]
+                    },
+                    {
+                      "parameters": [
+                        "excludePlayer"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "GetKojoEntry",
+                    "arguments": [
+                      "picked",
+                      "doer",
+                      "SexScene_EndSummary_Kojo_contentNonpenetrative",
+                      "sleepEndSexKojo",
+                      "replace"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "end_kojo_line"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "continue to transition",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "transition_gate"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "end_kojo_line",
+            "UISpec": {
+              "portraitRefKey": "picked",
+              "selfTags": [
+                "relaxed"
+              ]
+            },
+            "line": "$sleepEndSexKojo$",
+            "nextEntryLabel": "transition_gate"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "transition_gate",
+            "options": [
+              {
+                "option": "passive post-sex transition",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_completed",
+                      "true"
+                    ]
+                  },
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_passive",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "transition_passive"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "conscious post-sex transition",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "sex_completed",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "transition_conscious"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "skip transition (cancelled)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "sleep_end"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "transition_passive",
+            "UISpec": {
+              "portraitRefKey": "picked"
+            },
+            "line": "sleep_post_sex_transition_passive",
+            "nextEntryLabel": "sleep_end"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "transition_conscious",
+            "UISpec": {
+              "portraitRefKey": "picked",
+              "selfTags": [
+                "relaxed"
+              ]
+            },
+            "line": "sleep_post_sex_transition",
+            "nextEntryLabel": "goodnight_kiss_gate"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "goodnight_kiss_gate",
+            "options": [
+              {
+                "option": "ask player for goodnight kiss",
+                "target_chara_conditions": {
+                  "awake_player": [
+                    {
+                      "parameters": [
+                        "exists"
+                      ]
+                    }
+                  ],
+                  "picked": [
+                    {
+                      "parameters": [
+                        "isConscious"
+                      ]
+                    },
+                    {
+                      "parameters": [
+                        "excludePlayer"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "goodnight_kiss_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "go straight to sleep",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "sleep_end"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "goodnight_kiss_q",
+            "question": "sleep_post_sex_kiss_question",
+            "npcDecides": false,
+            "options": [
+              {
+                "option": "sleep_post_sex_kiss_yes",
+                "apPreviews": [
+                  {
+                    "doer": "doer",
+                    "receiver": "picked",
+                    "com": "com_sex_oral_kiss"
+                  }
+                ],
+                "apSuccessLabel": "goodnight_kiss_ok",
+                "apFailureLabel": "sleep_end"
+              },
+              {
+                "option": "sleep_post_sex_kiss_no",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "sleep_end"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "goodnight_kiss_ok",
+            "line": "",
+            "Results": [
+              {
+                "Type": "FlushMessageAll",
+                "arguments": [
+                  "dc",
+                  "before",
+                  "kojo",
+                  "exp",
+                  "kojo_after",
+                  "after"
+                ]
+              }
+            ],
+            "nextEntryLabel": "goodnight_kiss_after"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "goodnight_kiss_after",
+            "UISpec": {
+              "portraitRefKey": "picked",
+              "selfTags": [
+                "relaxed"
+              ]
+            },
+            "line": "sleep_post_sex_kiss_line",
+            "nextEntryLabel": "sleep_end"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "sleep_end",
+            "line": "sleep_end",
+            "nextEntryLabel": "boundary"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "boundary",
+            "options": [
+              {
+                "option": "player falls asleep",
+                "target_chara_conditions": {
+                  "awake_player": [
+                    {
+                      "parameters": [
+                        "exists"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "separator"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "NPC bedtime",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "done"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "separator",
+            "line": "sleep_player_separator",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "done",
+            "line": "",
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "OnSleepSexInvitePlayer",
+        "allowDuplicate": true,
+        "cooldownRestrictSelf": false,
+        "cooldownRestrictTarget": false,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "remote text message",
+                "Results": [
+                  {
+                    "Type": "AppendStringEquals",
+                    "arguments": [
+                      "invite_mode",
+                      "remote"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "remote_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "face to face",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "face_q"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "remote_q",
+            "question": "sleep_invite_player_remote_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "inviter",
+              "selfTags": [
+                "blush"
+              ]
+            },
+            "options": [
+              {
+                "option": "sleep_invite_player_opt_interrupt",
+                "hideIfInvalid": true,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "can_interrupt_ap",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "interruptCurrentAP"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "interrupted"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_invite_player_opt_later",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dismiss"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "face_q",
+            "question": "sleep_invite_player_face_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "inviter",
+              "selfTags": [
+                "blush"
+              ]
+            },
+            "options": [
+              {
+                "option": "sleep_invite_player_opt_interrupt",
+                "hideIfInvalid": true,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "can_interrupt_ap",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "interruptCurrentAP"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "interrupted"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_invite_player_opt_later",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dismiss"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "interrupted",
+            "line": "sleep_invite_player_interrupted",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "dismiss",
+            "line": "sleep_invite_player_dismiss",
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "OnEnterRoom_SleepSexInvited",
+        "allowDuplicate": true,
+        "cooldownTime": 5,
+        "cooldownRestrictSelf": true,
+        "cooldownRestrictTarget": false,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "isPlayer"
+              ]
+            },
+            {
+              "parameters": [
+                "isConscious"
+              ]
+            },
+            {
+              "parameters": [
+                "hasInvitedSexInRoom"
+              ]
+            }
+          ]
+        },
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "bind invited scene",
+                "Results": [
+                  {
+                    "Type": "SleepSexAction",
+                    "arguments": [
+                      "bind_enter_invited_sex"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "mode_branch"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "no scene",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "done"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "mode_branch",
+            "options": [
+              {
+                "option": "already having sex (invitee)",
+                "Results": [
+                  {
+                    "Type": "AppendStringEquals",
+                    "arguments": [
+                      "sex_invited_mode",
+                      "sex"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "tempt_group_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "masturbating (invitee)",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "tempt_q"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "tempt_group_q",
+            "question": "sleep_invited_enter_group_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "sex_partner",
+              "selfTags": [
+                "sex",
+                "blush"
+              ]
+            },
+            "options": [
+              {
+                "option": "join_ongoing_sex_opt_join",
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "joinSandbox"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "joined"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_invited_enter_opt_decline",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "declined"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "tempt_q",
+            "question": "sleep_invited_enter_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "sex_partner",
+              "selfTags": [
+                "sex",
+                "blush"
+              ]
+            },
+            "options": [
+              {
+                "option": "join_ongoing_sex_opt_join",
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "joinSandbox"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "joined"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "join_ongoing_sex_opt_skip",
+                "hideIfInvalid": false,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "stEnPercentGte",
+                      "0.5"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "joinAndSkip"
+                    ]
+                  },
+                  {
+                    "Type": "SetAppendString",
+                    "arguments": [
+                      "skip_return_mode",
+                      "end_only"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "SleepSexEvents",
+                      "skip_sex_prepare"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_invited_enter_opt_decline",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "declined"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "joined",
+            "UISpec": {
+              "portraitRefKey": "sex_partner",
+              "selfTags": [
+                "sex",
+                "blush"
+              ]
+            },
+            "line": "sleep_invited_enter_joined_line",
+            "nextEventID": "SleepSexEvents",
+            "nextEntryLabel": "join_sex_kojo_gate"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "declined",
+            "line": "sleep_invited_enter_declined_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "done",
+            "line": "",
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "OnEnterRoom_SexEncounter",
+        "allowDuplicate": true,
+        "cooldownTime": 5,
+        "cooldownRestrictSelf": true,
+        "cooldownRestrictTarget": false,
+        "SelfValidator": {
+          "chara_conditions": [
+            {
+              "parameters": [
+                "isPlayer"
+              ]
+            },
+            {
+              "parameters": [
+                "isConscious"
+              ]
+            },
+            {
+              "parameters": [
+                "hasUninvitedSexInRoom"
+              ]
+            }
+          ]
+        },
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              {
+                "option": "bind uninvited sex scene",
+                "Results": [
+                  {
+                    "Type": "SleepSexAction",
+                    "arguments": [
+                      "bind_enter_uninvited_sex"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "mode_branch"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "no scene",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "done"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "mode_branch",
+            "options": [
+              {
+                "option": "forced sex / rape newcomer",
+                "Results": [
+                  {
+                    "Type": "AppendStringEquals",
+                    "arguments": [
+                      "sex_encounter_mode",
+                      "rape"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "rape_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "masturbating non-invitee",
+                "Results": [
+                  {
+                    "Type": "AppendStringEquals",
+                    "arguments": [
+                      "sex_encounter_mode",
+                      "masturbate"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "masturbate_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "consensual sex non-invitee",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "sex_q"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "rape_q",
+            "question": "sleep_enter_rape_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "sex_partner",
+              "selfTags": [
+                "sex",
+                "worry"
+              ]
+            },
+            "options": [
+              {
+                "option": "join_ongoing_sex_opt_join",
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "joinSandbox"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "joined_rape"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_enter_opt_interrupt",
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "interruptScene"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "interrupted_rape"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_enter_opt_nothing",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "do_nothing"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "masturbate_q",
+            "question": "sleep_enter_masturbate_uninvited_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "sex_partner",
+              "selfTags": [
+                "blush",
+                "worry"
+              ]
+            },
+            "options": [
+              {
+                "option": "sleep_enter_opt_leave",
+                "hideIfInvalid": true,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "canLeave",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "InterruptAP",
+                    "arguments": [
+                      "self",
+                      "true",
+                      ""
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "leave_room"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "join_ongoing_sex_opt_join",
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "joinSandbox"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "joined_uninvited"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_enter_opt_nothing",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "do_nothing"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "sex_q",
+            "question": "sleep_enter_sex_uninvited_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "sex_partner",
+              "selfTags": [
+                "blush",
+                "worry"
+              ]
+            },
+            "options": [
+              {
+                "option": "sleep_enter_opt_leave",
+                "hideIfInvalid": true,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "canLeave",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "InterruptAP",
+                    "arguments": [
+                      "self",
+                      "true",
+                      ""
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "leave_room"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "join_ongoing_sex_opt_join",
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "joinSandbox"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "joined_uninvited"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_enter_opt_interrupt",
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "interruptScene"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "interrupted_sex"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_enter_opt_nothing",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "do_nothing"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "leave_room",
+            "line": "sleep_enter_left_line",
+            "Results": [
+              {
+                "Type": "LeaveRoom"
+              },
+              {
+                "Type": "FlushLogs"
+              }
+            ],
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "joined_rape",
+            "line": "sleep_enter_joined_rape_line",
+            "nextEventID": "SleepSexEvents",
+            "nextEntryLabel": "join_sex_kojo_gate"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "joined_uninvited",
+            "line": "sleep_enter_joined_uninvited_line",
+            "nextEventID": "SleepSexEvents",
+            "nextEntryLabel": "join_sex_kojo_gate"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "interrupted_rape",
+            "line": "sleep_enter_interrupted_rape_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "interrupted_sex",
+            "line": "sleep_enter_interrupted_sex_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "do_nothing",
+            "line": "sleep_enter_nothing_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "done",
+            "line": "",
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  },
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "sleep_sex_solo_masturbate": "$self.name$躺在被窝里辗转反侧，难以压抑体内的燥热，索性悄悄将手探向自己的私处。",
+        "sleep_sex_invite_remote": "$self.name$在床上按捺不住躁动，给$sleep_invite_target.name$发去了一条暧昧的消息，一边等待一边抚弄起自己。",
+        "sleep_sex_invite_face": "$self.name$在睡前按捺不住躁动，向$sleep_invite_target.name$发出邀请后，独自躺回床上抚弄起自己。",
+        "sleep_sex_invite_notify_remote": "【消息】$inviter$发来消息，说自己睡不着，正待在$room$里等你过去。",
+        "sleep_sex_invite_notify_face": "$inviter$低声邀请你去$room$陪她。",
+        "sleep_intimacy_opt_chat": "和$callname$轻声聊会儿天",
+        "sleep_intimacy_opt_hug": "轻轻抱住$callname$",
+        "sleep_intimacy_opt_kiss": "亲吻$callname$",
+        "sleep_intimacy_opt_request_sex": "推倒$callname$（自由互动）",
+        "sleep_intimacy_opt_request_sex_skip": "推倒$callname$（跳过过程）",
+        "sleep_intimacy_chat_line": "夜色安静下来，$self.name$和$picked.name$窝在被子里低声聊着天。",
+        "sleep_intimacy_hug_line": "$self.name$凑近被窝，轻轻拥住了$picked.name$。",
+        "sleep_intimacy_kiss_line": "$self.name$靠近$picked.name$，在黑暗中交换了一个温热的吻。",
+        "sleep_bridge_chat": "低语声渐渐稀疏，困意悄悄漫了上来。两人轻声道过晚安，在被褥间找好舒服的姿势，缓缓合上了眼。",
+        "sleep_bridge_hug": "在彼此温热的怀抱中，一天的疲惫渐渐散去。两人轻声互道晚安，相拥着闭上了眼。",
+        "sleep_bridge_kiss": "唇瓣缓缓分开，黑暗中还残留着彼此轻促的呼吸。两人平复下心跳，轻声道了晚安，在余温中渐渐合上了眼。",
+        "sleep_bridge_forehead": "温柔的晚安吻落下后，房间重归宁静，两人在彼此身旁缓缓闭上了眼。",
+        "sleep_bridge_forehead_sleeping": "伴着身旁平稳的呼吸声，$kissDoer.name$拉好被角，缓缓合上了眼。",
+        "sleep_bridge_nothing": "夜色静谧，没有人再多说什么。轻声道过晚安后，各自拉好被子，在黑暗中闭上了眼。",
+        "sleep_bridge_nothing_sleeping": "没有惊动熟睡的人，$self.name$轻轻拉好被角，伴着身旁平稳的呼吸闭上了眼。",
+        "sleep_sex_refused_line": "$picked.name$轻轻推开了$self.name$，示意今晚还是早点休息。",
+        "sleep_sex_mode_question": "$picked.name$默许了你的邀请。要怎么继续？",
+        "sleep_sex_opt_sandbox": "顺势开始（自由互动）",
+        "sleep_sex_opt_skip": "快速温存（跳过过程）",
+        "sleep_sex_started_line": "被褥间气温渐升，两人不再掩饰彼此的渴望。",
+        "sleep_sex_opt_stealth_sandbox": "趁$callname$熟睡悄悄动手（自由互动）",
+        "sleep_sex_stealth_line": "$self.name$压低呼吸，趁着$sleeping_companions.name$熟睡，悄悄将手伸进了被窝。",
+        "sleep_skip_opt_missionary": "正常位",
+        "sleep_skip_opt_cowgirl": "骑乘位",
+        "sleep_skip_opt_oral_P": "让对方口交",
+        "sleep_skip_opt_finger_V": "手指爱抚",
+        "sleep_skip_opt_caress_C": "轻抚阴蒂",
+        "sleep_skip_opt_cancel": "算了",
+        "sleep_skip_sex_climax_line": "两人在被褥间缠绵了一阵，直到满足地迎来高潮。",
+        "join_ongoing_sex_opt_join": "加入（自由互动）",
+        "join_ongoing_sex_opt_skip": "加入并跳过",
+        "join_ongoing_sex_opt_cancel": "算了，不打扰",
+        "join_ongoing_sex_joined_line": "$self.name$顺势加入了$sex_partner.name$。",
+        "sleep_lube_opt_item": "使用润滑剂",
+        "sleep_lube_opt_oral": "用口舌润滑",
+        "sleep_lube_opt_none": "不润滑，直接开始",
+        "sleep_lube_doggy_question": "$sex_receiver.name$似乎还不够润滑。要先润滑一下吗？",
+        "sleep_lube_doggy_item_line": "$sex_doer.name$取出润滑剂，仔细涂抹在$sex_receiver.name$紧致湿热的花径周围。",
+        "sleep_lube_doggy_oral_line": "$sex_doer.name$俯下身，用温热的唇舌细细舔舐着$sex_receiver.name$的私处，直到渐渐湿润。",
+        "sleep_lube_doggy_anal_question": "$sex_receiver.name$的后庭似乎还不够润滑。要先润滑一下吗？",
+        "sleep_lube_doggy_anal_item_line": "$sex_doer.name$取出润滑剂，仔细涂抹在$sex_receiver.name$的后庭周围并轻轻揉开。",
+        "sleep_lube_doggy_anal_oral_line": "$sex_doer.name$俯下身，用温热的唇舌轻轻舔舐湿润着$sex_receiver.name$的后庭。",
+        "sleep_skip_lube_opt_vagina": "使用润滑剂（阴道）",
+        "sleep_skip_lube_opt_anus": "使用润滑剂（后庭）",
+        "sleep_skip_main_lube_line": "涂抹润滑剂后，湿润的触感让接下来的亲密顺畅了许多。",
+        "sleep_skip_opt_give_missionary": "正常位",
+        "sleep_skip_opt_recv_missionary": "让$picked.firstname$正常位",
+        "sleep_skip_opt_give_doggy": "后背位",
+        "sleep_skip_opt_recv_doggy": "让$picked.firstname$后背位",
+        "sleep_skip_opt_give_cowgirl": "骑乘位",
+        "sleep_skip_opt_recv_cowgirl": "让$picked.firstname$骑乘位",
+        "sleep_skip_opt_give_doggy_anal": "后背位肛交",
+        "sleep_skip_opt_recv_doggy_anal": "让$picked.firstname$后背位肛交",
+        "sleep_skip_opt_give_handjob": "手交",
+        "sleep_skip_opt_recv_handjob": "让$picked.firstname$手交",
+        "sleep_skip_opt_give_blowjob": "口交",
+        "sleep_skip_opt_recv_blowjob": "让$picked.firstname$口交",
+        "sleep_skip_opt_give_paizuri": "口交乳交",
+        "sleep_skip_opt_recv_paizuri": "让$picked.firstname$口交乳交",
+        "sleep_skip_cowgirl_climax": "在最后几下紧贴到底的深坐研磨中，剧烈的痉挛席卷全身，两人同时达到了炽热的顶峰。",
+        "sleep_skip_cowgirl_s2": "$sex_doer.firstname$撑在对方胸膛上自主起伏摆腰，紧致的蜜壁随着每一次坐落紧密绞住柱身，引出阵阵低哑的喘息。",
+        "sleep_skip_blowjob_s1": "$sex_doer.firstname$钻进被窝俯下身，温润的唇瓣含住$sex_receiver.firstname$挺立的顶端，用舌尖细细舔舐着敏感的马眼。",
+        "sleep_sex_join_sleeper_question": "$sleeping_companions.name$在昏暗的床榻上呼吸平稳地熟睡着，毫无防备的睡颜近在咫尺。",
+        "sleep_skip_missionary_s3": "床榻随着激烈的动作吱呀作响，每一次深顶都精准撞在最敏感的深处，惹得$sex_receiver.firstname$紧紧勾住对方的腰背。",
+        "sleep_skip_question": "前戏已将两人的情欲彻底点燃，湿热的肌肤紧贴着凌乱的床单，彼此都已按捺不住。",
+        "sleep_skip_handjob_climax": "积蓄已久的快感终于冲破临界点，在$sex_doer.firstname$灵巧而紧致的手指套弄下直奔高潮。",
+        "sleep_skip_missionary_climax": "随着最后几下毫无保留的深沉冲刺，滚烫的快感在彼此紧贴的躯体间轰然炸开。",
+        "sleep_skip_cowgirl_s3": "被褥间热气蒸腾，$sex_doer.firstname$愈发急促地上下套弄着，耻骨相撞的闷响与甜腻的呻吟在夜色中不断回荡。",
+        "sleep_skip_handjob_s1": "$sex_doer.firstname$在被窝里轻轻握住$sex_receiver.firstname$发烫挺立的肉棒，指腹顺着湿润的先走汁缓缓套弄起来。",
+        "sleep_skip_paizuri_climax": "在柔软双乳与湿热唇舌的交织攻势下，炽热的快感终于彻底决堤。",
+        "sleep_skip_foreplay_question": "褪去衣物的躯体紧贴在柔软的被褥间，炽热的体温与急促的呼吸彼此交融。",
+        "join_ongoing_sex_question": "压抑的喘息与床褥摩擦声从室内传来，$sex_partner.name$正沉溺在滚烫的情欲之中。",
+        "sleep_skip_missionary_s1": "$sex_receiver.firstname$仰躺在凌乱的床单上敞开双腿，$sex_doer.firstname$俯身贴近，将滚烫的肉棒抵住湿润的蜜穴缓缓挺入深处。",
+        "sleep_skip_doggy_anal_s1": "$sex_receiver.firstname$伏在床褥上敞开臀瓣，$sex_doer.firstname$从身后将坚挺的肉棒抵住紧致的后庭，耐心地一点点顶入深处。",
+        "sleep_intimacy_question": "灯光熄灭后的卧室里格外安静，被褥间透着身旁人温暖的气息。",
+        "sleep_skip_sex_undress_line": "昏暗的卧室里衣料窸窣滑落，$doer.name$与$picked.name$褪去身上残留的衣物，赤裸而发烫的躯体在柔软的被褥间紧贴在一起。",
+        "sleep_skip_blowjob_s3": "节奏越发急促，$sex_doer.firstname$深深含入柱身不断套弄，舌面紧贴着敏感的背面反复刮擦刺激。",
+        "sleep_skip_paizuri_s2": "借着唾液与先走汁的润滑，柔软的双乳上下夹紧起伏摩擦，温热的唇舌不断吮吻着从乳沟间探出的敏感顶端。",
+        "sleep_skip_doggy_anal_s2": "狭紧的肠壁紧紧绞住侵入的热铁，$sex_doer.firstname$稳住腰胯逐渐加快抽插，异样的充实感引得身前人连连轻颤。",
+        "sleep_skip_missionary_s2": "两人在被褥间十指相扣，$sex_doer.firstname$扣紧腰肢由浅入深地抽送，湿滑的交合声与压抑的喘息在耳畔交织。",
+        "sleep_skip_doggy_s3": "动作越来越猛烈，每一次深顶都撞在最敏感的花心深处，炽热的喘息与肌肤拍击声几乎填满了整个房间。",
+        "sleep_skip_handjob_s3": "昏暗的卧室里弥漫着浓烈的情欲气息，$sex_doer.firstname$紧贴在耳畔低喘着，手上愈发用力地快速套弄。",
+        "sleep_skip_doggy_anal_s3": "急促的肉体拍击声在夜里回荡，背德而强烈的刺激顺着尾椎不断向上攀升，将理智彻底吞没。",
+        "sleep_skip_doggy_climax": "随着最后几下毫无保留的深沉冲刺，滚烫的快感在彼此紧贴的躯体间轰然炸开。",
+        "sleep_skip_cowgirl_s1": "$sex_doer.firstname$跨坐在$sex_receiver.firstname$腰间，扶着滚烫挺立的肉棒对准湿润的穴口，缓缓沉腰吞没至根部。",
+        "sleep_skip_doggy_s1": "$sex_receiver.firstname$双手撑在柔软的床褥上微翘臀部，$sex_doer.firstname$从身后贴近，将滚烫的肉棒缓缓推入湿润紧致的蜜穴。",
+        "sleep_skip_doggy_s2": "床垫随着两人的动作轻轻晃动，$sex_doer.firstname$扣紧腰肢开始前后抽送，湿滑的撞击声在寂静的卧室里格外清晰。",
+        "sleep_skip_cancel_line": "炽热的念头渐渐平息，两人各自拾起散落的衣物穿好，重新拉起被角躺回床上。",
+        "sleep_skip_blowjob_s2": "$sex_doer.firstname$扶着腰胯缓缓吞吐起来，湿热的口腔紧密包裹着火热的肉棒，在寂静的夜里发出清晰黏腻的吮吸声。",
+        "sleep_skip_after": "尽管没能彻底推上最后的绝顶，凌乱的被褥间仍弥漫着滚烫的余温，两人轻喘着慢慢平复呼吸。",
+        "sleep_skip_blowjob_climax": "滚烫的呼吸与紧致的吮吸瞬间将快感推至顶点，$sex_doer.firstname$含着剧烈颤动的肉棒迎来了炽热的爆发。",
+        "sleep_skip_doggy_anal_climax": "紧致的后庭在剧烈抽送中不断痉挛收缩，终于将双方一同卷入炽热的高潮。",
+        "sleep_skip_sex_redress_line": "待滚烫的肌肤稍稍降温，两人各自整理好衣物，在残留着余温的被窝里重新躺下。",
+        "sleep_skip_handjob_s2": "随着掌心黏腻的摩擦声响起，$sex_doer.firstname$加快了上下撸动的节奏，指尖刻意摩挲着敏感的冠状沟。",
+        "sleep_skip_paizuri_s3": "温软的挤压与湿热的吮吸双重夹击，床垫轻晃间$sex_doer.firstname$愈发卖力地挺动双乳侍奉着。",
+        "sleep_skip_paizuri_s1": "$sex_doer.firstname$在床榻上俯身拢起丰满的双乳，将$sex_receiver.firstname$火热的肉棒夹入温软的乳沟，同时凑上前轻舔龟头。",
+        "sleep_sex_opt_stealth_skip": "趁$callname$熟睡悄悄动手（跳过过程）",
+        "sleep_passive_sex_foreplay_question": "$partner.firstname$在昏暗的床榻上呼吸平稳地熟睡着，要如何悄悄触碰？",
+        "sleep_passive_sex_question": "趁着$partner.firstname$毫无防备地熟睡着，要选择什么体位？",
+        "sleep_passive_sex_after_climax": "高潮的余韵渐渐散去，昏暗的被窝里$partner.firstname$仍在沉睡中微微轻颤。",
+        "sleep_passive_sex_after": "你轻手轻脚地平复呼吸，替熟睡中的$partner.firstname$拉好被角。",
+        "sleep_passive_sex_cancel_line": "你收回手，没有惊动熟睡中的$partner.firstname$，重新躺回被窝。",
+        "sleep_skip_after_climax": "高潮后的余韵仍在四肢百骸间轻轻震颤，两人在汗湿的床单上相拥着平复急促的呼吸。",
+        "sleep_skip_after_cuddle": "两人就着汗湿的床单紧贴在一起，静静倾听着彼此逐渐平稳的心跳。",
+        "sleep_post_sex_transition": "余温尚存的被褥间，两人贴着彼此微微发烫的身躯慢慢安静下来，倦意随着平稳的呼吸悄然袭来。",
+        "sleep_post_sex_transition_passive": "你轻手轻脚地替熟睡中的$picked.firstname$拉好被角，在昏暗安静的床榻上躺回身旁。",
+        "sleep_post_sex_kiss_question": "相拥着准备入睡前，要吻一下$picked.firstname$道晚安吗？",
+        "sleep_post_sex_kiss_yes": "吻一下$picked.firstname$，道晚安",
+        "sleep_post_sex_kiss_no": "相拥着直接入睡",
+        "sleep_post_sex_kiss_line": "唇瓣缓缓分开，昏暗中两人的呼吸渐渐趋于平稳，拉紧被角依偎着闭上了眼。",
+        "sleep_opt_cancel_sleep": "不睡了",
+        "sleep_cancel_redress": "$awake_player.name$打消了睡意，从$sleepBedName$上起身，把脱下的衣服重新穿好。",
+        "sleep_cancel_stay_awake": "$awake_player.name$打消了睡意，从$sleepBedName$上起身。",
+        "sleep_cancel_companions_sleep": "$awake_npcs.name$没有再等，拉好被子，在$sleepBedName$上渐渐睡着了。",
+        "sleep_cancel_companions_asleep": "$sleeping_companions.name$仍在$sleepBedName$上熟睡，没有被惊动。",
+        "sleep_invite_player_remote_question": "<align=\"center\">【 深夜讯息 】</align>\n夜深人静之际，你的手机屏幕忽然亮了起来。$inviter.name$发来一条带着几分燥热与暧昧的讯息——她说自己躺在床上怎么也睡不着，正独自待在$invite_room$里，希望你能过去陪她。",
+        "sleep_invite_player_face_question": "<align=\"center\">【 深夜邀约 】</align>\n临睡前，$inviter.name$面带绯红地凑近你身旁，压低声音在你耳边轻声诉说着难以排遣的燥热。她轻轻拉了拉你的衣角，邀请你一会儿去$invite_room$里陪她。",
+        "sleep_invite_player_opt_interrupt": "停下手头的事",
+        "sleep_invite_player_opt_later": "知道了，继续手头的事",
+        "sleep_invite_player_interrupted": "你停下了手头的动作，打算这就去$invite_room$看看。",
+        "sleep_invite_player_dismiss": "你记下了$inviter.name$的邀约，先把手头的事做完再说。",
+        "sleep_invited_enter_question": "<align=\"center\">【 应约而至 】</align>\n你推开门走进房间，昏暗的灯光下，压抑的喘息与被褥摩挲声清晰地传入耳中。$sex_partner.name$面色潮红地半倚在床榻上，正按捺不住地抚弄着自己。\n听到你的脚步声，她非但没有停下，反而抬起迷离湿润的双眼望向你，唇角勾起一抹带着渴望的浅笑，轻轻向你招了招手：“你终于来了……快过来帮帮我吧？”",
+        "sleep_invited_enter_opt_decline": "先不打扰，退开一步",
+        "sleep_invited_enter_joined_line": "你顺势走上前去，$sex_partner.name$轻喘着迎上你的怀抱，将温热发烫的身躯贴了过来。",
+        "sleep_invited_enter_declined_line": "你暂时按捺住念头，没有立刻上前；$sex_partner.name$轻咬下唇，眼神仍带着几分期待望向你。",
+        "sleep_invited_enter_group_question": "<align=\"center\">【 应约而至 】</align>\n你推开门走进房间，昏暗的室内早已充斥着炽热的喘息与纠缠的声响——$sex_actors.name$正难分难舍地亲热着。\n察觉到你如约而至，$sex_partner.name$抬起迷离的双眼望向你，潮红的脸上露出带着邀请意味的浅笑：“你也来了……要不要一起？”",
+        "sleep_enter_rape_question": "<align=\"center\">【 撞见施暴 】</align>\n你推门走进房间，眼前的景象让你脚步一顿——$sex_actors.name$正纠缠在一起，空气中弥漫着压抑的挣扎与粗重的喘息，显然有人正在被强行侵犯。",
+        "sleep_enter_masturbate_uninvited_question": "<align=\"center\">【 撞见私密 】</align>\n你推门走进房间，迎面撞见$sex_partner.name$面色潮红地正沉溺在自慰之中。\n发现突然闯入的你，她浑身一僵，慌忙扯过被角遮住身子，又羞又急地开口催促道：“你、你怎么突然进来了……请先出去一下！”",
+        "sleep_enter_sex_uninvited_question": "<align=\"center\">【 撞见亲热 】</align>\n你推门走进房间，室内的喘息声戛然而止——$sex_actors.name$正赤身纠缠在一起。\n被你撞个正着，$sex_partner.name$脸色涨红，略显狼狈地拉起被褥挡住身子，连忙催促你离开：“别站在那里看……快出去！”",
+        "sleep_enter_opt_leave": "道歉并离开房间",
+        "sleep_enter_opt_interrupt": "上前制止并打断他们",
+        "sleep_enter_opt_nothing": "什么也不做",
+        "sleep_enter_left_line": "你识趣地退出了房间，顺手替里面的人带上了门。",
+        "sleep_enter_joined_rape_line": "你没有阻止，反而迈步上前加入了这场混乱的纠缠。",
+        "sleep_enter_joined_uninvited_line": "你没有理会驱赶，反而径直上前加入了其中。",
+        "sleep_enter_interrupted_rape_line": "你立刻上前厉声喝止并将人拉开，强行打断了这场侵犯。",
+        "sleep_enter_interrupted_sex_line": "你走上前出声打断了两人，室内的旖旎气氛顿时散去。",
+        "sleep_enter_nothing_line": "你停在原地没有插手，只是静静地待在一旁。"
+      },
+      "en-us": {
+        "sleep_sex_solo_masturbate": "$self.name$ toss and turn beneath the covers, unable to quiet the heat inside, and quietly slip a hand down to touch themselves.",
+        "sleep_sex_invite_remote": "Restless in bed, $self.name$ send a suggestive message to $sleep_invite_target.name$, then begin touching themselves while waiting.",
+        "sleep_sex_invite_face": "Unable to hold back before bed, $self.name$ invite $sleep_invite_target.name$ to join them, then lie back and begin touching themselves.",
+        "sleep_sex_invite_notify_remote": "[Message] $inviter$ texted that they can't sleep and are waiting for you in $room$.",
+        "sleep_sex_invite_notify_face": "$inviter$ softly invited you to join them in $room$.",
+        "sleep_intimacy_opt_chat": "Chat quietly with $callname$",
+        "sleep_intimacy_opt_hug": "Embrace $callname$",
+        "sleep_intimacy_opt_kiss": "Kiss $callname$",
+        "sleep_intimacy_opt_request_sex": "Ask $callname$ for sex (sandbox)",
+        "sleep_intimacy_opt_request_sex_skip": "Ask $callname$ for sex (skip)",
+        "sleep_intimacy_chat_line": "As the room settles into quiet, $self.name$ and $picked.name$ chat softly beneath the covers.",
+        "sleep_intimacy_hug_line": "$self.name$ move closer under the covers and gently embrace $picked.name$.",
+        "sleep_intimacy_kiss_line": "$self.name$ lean in to $picked.name$, sharing a warm kiss in the dark.",
+        "sleep_bridge_chat": "Their quiet conversation trails off as drowsiness settles in. Exchanging a soft goodnight, they get comfortable under the covers and slowly close their eyes.",
+        "sleep_bridge_hug": "In the warmth of each other's embrace, the day's fatigue melts away. Murmuring goodnight, they close their eyes together.",
+        "sleep_bridge_kiss": "Their lips slowly part, leaving soft, lingering breaths in the dark. Letting their heartbeats settle, they share a quiet goodnight and close their eyes in the lingering warmth.",
+        "sleep_bridge_forehead": "After the gentle goodnight kiss, quiet returns to the room, and they slowly close their eyes beside one another.",
+        "sleep_bridge_forehead_sleeping": "Beside the sleeper's steady breathing, $kissDoer.name$ draws up the covers and slowly closes their eyes.",
+        "sleep_bridge_nothing": "In the quiet dark, no one says anything more. After a soft goodnight, they draw up the covers and close their eyes.",
+        "sleep_bridge_nothing_sleeping": "Without disturbing the sleeper, $self.name$ gently draws up the covers and closes their eyes beside their steady breathing.",
+        "sleep_sex_refused_line": "$picked.name$ gently turn $self.name$ down, suggesting they get some rest tonight.",
+        "sleep_sex_mode_question": "$picked.name$ accept your advance. How would you like to proceed?",
+        "sleep_sex_opt_sandbox": "Start sex (sandbox)",
+        "sleep_sex_opt_skip": "Quick intimacy (skip)",
+        "sleep_sex_started_line": "Warmth rises beneath the covers as neither of them holds back any longer.",
+        "sleep_sex_opt_stealth_sandbox": "Touch $callname$ while they sleep (sandbox)",
+        "sleep_sex_stealth_line": "$self.name$ steady their breathing and quietly slip a hand beneath the covers while $sleeping_companions.name$ sleep.",
+        "sleep_skip_opt_missionary": "Missionary",
+        "sleep_skip_opt_cowgirl": "Cowgirl",
+        "sleep_skip_opt_oral_P": "Receive oral",
+        "sleep_skip_opt_finger_V": "Finger stimulation",
+        "sleep_skip_opt_caress_C": "Caress clit",
+        "sleep_skip_opt_cancel": "Never mind",
+        "sleep_skip_sex_climax_line": "They tangle together under the covers until both reach a satisfying climax.",
+        "join_ongoing_sex_opt_join": "Join (sandbox)",
+        "join_ongoing_sex_opt_skip": "Join and skip",
+        "join_ongoing_sex_opt_cancel": "Leave them be",
+        "join_ongoing_sex_joined_line": "$self.name$ step in to join $sex_partner.name$.",
+        "sleep_lube_opt_item": "Use lubricant",
+        "sleep_lube_opt_oral": "Oral lubrication",
+        "sleep_lube_opt_none": "Proceed without lubrication",
+        "sleep_lube_doggy_question": "$sex_receiver.name$ does not seem sufficiently lubricated yet. Lubricate first?",
+        "sleep_lube_doggy_item_line": "$sex_doer.name$ apply lubricant carefully around $sex_receiver.name$ before beginning.",
+        "sleep_lube_doggy_oral_line": "$sex_doer.name$ lean down and gently use their mouth and tongue to prepare $sex_receiver.name$.",
+        "sleep_lube_doggy_anal_question": "$sex_receiver.name$'s rear does not seem sufficiently lubricated yet. Lubricate first?",
+        "sleep_lube_doggy_anal_item_line": "$sex_doer.name$ apply lubricant carefully to $sex_receiver.name$'s rear and work it in gently.",
+        "sleep_lube_doggy_anal_oral_line": "$sex_doer.name$ lean down and gently lick $sex_receiver.name$'s rear to moisten it.",
+        "sleep_skip_lube_opt_vagina": "Apply lubricant (vagina)",
+        "sleep_skip_lube_opt_anus": "Apply lubricant (anus)",
+        "sleep_skip_main_lube_line": "With lubricant applied, everything feels slick and ready.",
+        "sleep_skip_opt_give_missionary": "Missionary",
+        "sleep_skip_opt_recv_missionary": "Receive Missionary",
+        "sleep_skip_opt_give_doggy": "Doggy Style",
+        "sleep_skip_opt_recv_doggy": "Receive Doggy Style",
+        "sleep_skip_opt_give_cowgirl": "Cowgirl",
+        "sleep_skip_opt_recv_cowgirl": "Receive Cowgirl",
+        "sleep_skip_opt_give_doggy_anal": "Anal Doggy",
+        "sleep_skip_opt_recv_doggy_anal": "Receive Anal Doggy",
+        "sleep_skip_opt_give_handjob": "Handjob",
+        "sleep_skip_opt_recv_handjob": "Receive Handjob",
+        "sleep_skip_opt_give_blowjob": "Blowjob",
+        "sleep_skip_opt_recv_blowjob": "Receive Blowjob",
+        "sleep_skip_opt_give_paizuri": "Oral Paizuri",
+        "sleep_skip_opt_recv_paizuri": "Receive Oral Paizuri",
+        "sleep_skip_cowgirl_climax": "Grinding deep down to the hilt, intense spasms sweep through them both as they peak together.",
+        "sleep_skip_cowgirl_s2": "Braced on their chest, $sex_doer.firstname$ roll and bounce steadily, tight wet walls gripping the shaft on every stroke.",
+        "sleep_skip_blowjob_s1": "$sex_doer.firstname$ duck beneath the covers and close warm lips over $sex_receiver.firstname$'s rigid tip, teasing it with their tongue.",
+        "sleep_sex_join_sleeper_question": "$sleeping_companions.name$ breathe evenly in deep sleep on the dim bed, completely unguarded beside you.",
+        "sleep_skip_missionary_s3": "The bedframe creaks with each deep drive straight against their most sensitive spot, making $sex_receiver.firstname$ cling tightly.",
+        "sleep_skip_question": "Foreplay has kindled their desire to a fever pitch, slick skin pressed against the rumpled sheets.",
+        "sleep_skip_handjob_climax": "Pent-up pleasure finally breaks its limit, surging straight into climax in $sex_doer.firstname$'s deft grip.",
+        "sleep_skip_missionary_climax": "A final flurry of unrestrained thrusts sends molten pleasure crashing through both tangled bodies.",
+        "sleep_skip_cowgirl_s3": "Heat rises under the covers as $sex_doer.firstname$ ride faster, soft slaps and sweet moans echoing in the dark.",
+        "sleep_skip_handjob_s1": "$sex_doer.firstname$ wrap their fingers around $sex_receiver.firstname$'s hot, stiff shaft beneath the covers, stroking slowly with slick precum.",
+        "sleep_skip_paizuri_climax": "Overwhelmed by soft breasts and hot lips together, fiery pleasure finally bursts free.",
+        "sleep_skip_foreplay_question": "Bare skin presses close beneath the soft covers, hot breath and quickening pulses mingling in the dark.",
+        "join_ongoing_sex_question": "Stifled gasps and rustling sheets carry through the room as $sex_partner.name$ lose themselves in the heat of arousal.",
+        "sleep_skip_missionary_s1": "$sex_receiver.firstname$ part their legs on the rumpled sheets as $sex_doer.firstname$ press close and sink their hot shaft deep into slick, welcoming heat.",
+        "sleep_skip_doggy_anal_s1": "$sex_receiver.firstname$ arch forward on the bed as $sex_doer.firstname$ align against their tight rear and press patiently inside.",
+        "sleep_intimacy_question": "The darkened bedroom is quiet, warm with the body heat of the person beside you.",
+        "sleep_skip_sex_undress_line": "Fabric whispers to the floor in the dim room as $doer.name$ and $picked.name$ strip off their remaining clothes and press bare, flushed skin together beneath the covers.",
+        "sleep_skip_blowjob_s3": "The pace accelerates as $sex_doer.firstname$ take them deeper, dragging their tongue firmly along the sensitive underside.",
+        "sleep_skip_paizuri_s2": "Slick with saliva and precum, soft breasts glide tightly up and down while warm lips suck at the sensitive head.",
+        "sleep_skip_doggy_anal_s2": "Tight walls clench around the invading heat as $sex_doer.firstname$ steady their hips and pick up the pace, drawing shivers from ahead.",
+        "sleep_skip_missionary_s2": "Fingers laced beneath the covers, $sex_doer.firstname$ grip their waist and thrust steadily, wet sounds and hushed gasps tangling in the dark.",
+        "sleep_skip_doggy_s3": "Thrusts grow fiercer, driving deep into their core until hot gasps and skin-on-skin fill the entire room.",
+        "sleep_skip_handjob_s3": "Heavy arousal fills the dim bedroom as $sex_doer.firstname$ breathe hot against their ear, pumping faster and tighter.",
+        "sleep_skip_doggy_anal_s3": "Rapid slaps echo through the dark as intense, forbidden pleasure climbs up the spine and sweeps away reason.",
+        "sleep_skip_doggy_climax": "With a final series of deep, unrestrained thrusts, molten pleasure erupts between their pressed bodies.",
+        "sleep_skip_cowgirl_s1": "$sex_doer.firstname$ straddle $sex_receiver.firstname$'s waist, guiding the stiff shaft to their slick entrance and sinking slowly to the hilt.",
+        "sleep_skip_doggy_s1": "$sex_receiver.firstname$ brace on the soft bedding with hips raised as $sex_doer.firstname$ press behind and push slowly into tight, wet heat.",
+        "sleep_skip_doggy_s2": "The mattress sways as $sex_doer.firstname$ grip their waist and thrust rhythmically, slick slaps ringing clearly in the quiet bedroom.",
+        "sleep_skip_cancel_line": "The heat gradually subsides as both gather their scattered clothes, slip them back on, and settle under the covers.",
+        "sleep_skip_blowjob_s2": "Gripping their hips, $sex_doer.firstname$ bob steadily, wet sucking sounds echoing through the quiet night as their mouth wraps tight around the hot shaft.",
+        "sleep_skip_after": "Though the final peak stayed just out of reach, warm heat lingers beneath the tousled sheets as they slowly catch their breath.",
+        "sleep_skip_blowjob_climax": "Hot breath and tight suction drive pleasure over the peak, bringing a shuddering release right in $sex_doer.firstname$'s mouth.",
+        "sleep_skip_doggy_anal_climax": "Spasming tightly around each fierce thrust, their rear pulls both of them into a blazing climax.",
+        "sleep_skip_sex_redress_line": "Once their flushed skin cools, both straighten their clothes and lie back down in the lingering warmth of the bed.",
+        "sleep_skip_handjob_s2": "Wet friction sounds rise from under the blanket as $sex_doer.firstname$ quicken their strokes, thumbing the sensitive ridge.",
+        "sleep_skip_paizuri_s3": "Caught between plush pressure and wet suction, the mattress shifts as $sex_doer.firstname$ work their chest faster.",
+        "sleep_skip_paizuri_s1": "$sex_doer.firstname$ lean over on the bed, pressing full breasts around $sex_receiver.firstname$'s hot shaft while licking the exposed tip.",
+        "sleep_sex_opt_stealth_skip": "Touch $callname$ while they sleep (skip)",
+        "sleep_passive_sex_foreplay_question": "$partner.firstname$ sleeps soundly in the dim bedroom. How will you touch them?",
+        "sleep_passive_sex_question": "With $partner.firstname$ fast asleep and defenseless, which position do you choose?",
+        "sleep_passive_sex_after_climax": "As aftershocks subside in the dim bed, $partner.firstname$ shivers faintly in their sleep.",
+        "sleep_passive_sex_after": "Catching your breath quietly, you tuck the covers back around sleeping $partner.firstname$.",
+        "sleep_passive_sex_cancel_line": "You pull back without waking $partner.firstname$ and settle back under the covers.",
+        "sleep_skip_after_climax": "Aftershocks still tremble through their limbs as they hold each other on the damp sheets, catching their breath.",
+        "sleep_skip_after_cuddle": "They stay nestled close on the damp sheets, listening to each other's heartbeats gradually slow.",
+        "sleep_post_sex_transition": "Beneath the warm covers, their flushed bodies gradually settle close together as a comfortable drowsiness washes over them.",
+        "sleep_post_sex_transition_passive": "Moving quietly, you tuck the covers back around sleeping $picked.firstname$ and lie back down beside them.",
+        "sleep_post_sex_kiss_question": "Before drifting off together, share a goodnight kiss with $picked.firstname$?",
+        "sleep_post_sex_kiss_yes": "Kiss $picked.firstname$ goodnight",
+        "sleep_post_sex_kiss_no": "Hold each other and go to sleep",
+        "sleep_post_sex_kiss_line": "Their lips slowly part as breathing settles in the dark; pulling the covers close, they nestle together and close their eyes.",
+        "sleep_opt_cancel_sleep": "Don't sleep",
+        "sleep_cancel_redress": "$awake_player.name$ shook off the urge to sleep, got up from $sleepBedName$, and put their clothes back on.",
+        "sleep_cancel_stay_awake": "$awake_player.name$ shook off the urge to sleep and got up from $sleepBedName$.",
+        "sleep_cancel_companions_sleep": "$awake_npcs.name$ did not wait any longer, pulling up the covers and drifting off to sleep on $sleepBedName$.",
+        "sleep_cancel_companions_asleep": "$sleeping_companions.name$ remained fast asleep on $sleepBedName$, undisturbed.",
+        "sleep_invite_player_remote_question": "<align=\"center\">[ Late-Night Message ]</align>\nIn the quiet of the night, your phone lights up with a restless, suggestive message from $inviter.name$. She says she can't fall asleep alone in $invite_room$ and is waiting for you to come keep her company.",
+        "sleep_invite_player_face_question": "<align=\"center\">[ Late-Night Invitation ]</align>\nBefore turning in, $inviter.name$ leans close with a warm flush, murmuring softly that she can't quiet the heat inside. Tugging lightly at your sleeve, she invites you to join her in $invite_room$ shortly.",
+        "sleep_invite_player_opt_interrupt": "Stop what you're doing",
+        "sleep_invite_player_opt_later": "Acknowledge and continue",
+        "sleep_invite_player_interrupted": "You stop what you're doing, ready to head over to $invite_room$.",
+        "sleep_invite_player_dismiss": "You acknowledge $inviter.name$'s invitation and let your current task finish.",
+        "sleep_invited_enter_question": "<align=\"center\">[ Answering the Invitation ]</align>\nYou push open the door to stifled gasps and the soft rustle of sheets. In the dim light, $sex_partner.name$ is flushed and breathless on the bed, unable to stop touching herself.\nHearing your footsteps, she doesn't pull away—instead, she looks up at you with hazy, glistening eyes and beckons you closer with a needy smile. \"You finally came... won't you come help me?\"",
+        "sleep_invited_enter_opt_decline": "Step back for now",
+        "sleep_invited_enter_joined_line": "You step right over, and $sex_partner.name$ lets out a soft gasp as she melts into your embrace.",
+        "sleep_invited_enter_declined_line": "You hold off for now; $sex_partner.name$ bites her lip, still watching you with lingering anticipation.",
+        "sleep_invited_enter_group_question": "<align=\"center\">[ Answering the Invitation ]</align>\nYou push open the door to find the dim room already filled with heated breaths—$sex_actors.name$ are tangled together in the middle of sex.\nNoticing you arrive as invited, $sex_partner.name$ looks over with hazy, flushed eyes and a beckoning smile. \"You're here... want to join us?\"",
+        "sleep_enter_rape_question": "<align=\"center\">[ Witnessing an Assault ]</align>\nYou step into the room and stop short—$sex_actors.name$ are tangled together amid stifled struggles and harsh breathing. Someone is clearly being forced.",
+        "sleep_enter_masturbate_uninvited_question": "<align=\"center\">[ Caught in a Private Moment ]</align>\nYou open the door and walk right in on $sex_partner.name$, flushed and lost in touching herself.\nStartled by your sudden entry, she freezes and scrambles to pull the covers over herself, flustered and urgent: \"W-what are you doing barging in?! Please leave!\"",
+        "sleep_enter_sex_uninvited_question": "<align=\"center\">[ Caught in the Act ]</align>\nYou push open the door and the heavy breathing stops dead—$sex_actors.name$ are tangled together on the bed.\nCaught off guard, $sex_partner.name$ flushes bright red, pulling the sheets up and urgently telling you to step out: \"Don't just stand there—please leave!\"",
+        "sleep_enter_opt_leave": "Apologize and leave the room",
+        "sleep_enter_opt_interrupt": "Step in and interrupt them",
+        "sleep_enter_opt_nothing": "Do nothing",
+        "sleep_enter_left_line": "You excuse yourself and step back out, closing the door behind you.",
+        "sleep_enter_joined_rape_line": "Instead of stopping them, you step forward and join in.",
+        "sleep_enter_joined_uninvited_line": "Ignoring the protest, you step right forward and join in.",
+        "sleep_enter_interrupted_rape_line": "You immediately step in and pull them apart, putting an end to the assault.",
+        "sleep_enter_interrupted_sex_line": "You step in and break them up, bringing the moment to an abrupt halt.",
+        "sleep_enter_nothing_line": "You stay where you are without interfering."
+      }
+    }
+  }
+}

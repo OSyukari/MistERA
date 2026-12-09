@@ -271,6 +271,8 @@ public class Memory_Entry
     public bool explicitTitleOverride = false;
     // Presentation only: null preserves the original interaction/supplemental narrative.
     [JsonProperty] public string descriptionOverride = null;
+    // Optional lightweight talk-topic reference created by ExpEvents (expedition or command).
+    public TalkTopicMemory talkTopic = null;
 
     /// <summary>
     /// deferDisplay: only the merge-relevant state is built (UpdateMergeState) - a candidate that merges into the
@@ -285,7 +287,7 @@ public class Memory_Entry
         this.ownerRef = c.RefID;
         this.interactions.Add(mem);
 
-        this.duration = selfTags != null && selfTags.Contains("important") ? -1 : duration < -1 ? -2 : Owner.Stats.MemoryLength; 
+        this.duration = selfTags != null && selfTags.Contains("important") ? -1 : duration < -1 ? -2 : duration > 0 ? duration : Owner.Stats.MemoryLength; 
         this.roomRef = roomRef;
         if (selfTags != null) AddDistinct(this.selfTags, selfTags);
         this.entryDescription = entryDescription;

@@ -59,6 +59,16 @@ public class MemoryManager
 
     public MemoryPackage timestopMemory = null;
     public MemoryPackage consciousnessMemory = null;
+    /// <summary>Partner RefIDs this character had conscious bedtime sex with before falling asleep; consumed on wake-up.</summary>
+    public List<int> bedtimeSexPartnerRefs = new List<int>();
+
+    public void RecordBedtimeSexPartner(int partnerRef)
+    {
+        if (partnerRef < 0 || (Owner != null && partnerRef == Owner.RefID)) return;
+        bedtimeSexPartnerRefs ??= new List<int>();
+        if (!bedtimeSexPartnerRefs.Contains(partnerRef)) bedtimeSexPartnerRefs.Add(partnerRef);
+    }
+
     public void TimestopStart()
     {
         timestopMemory = new MemoryPackage(Owner);
@@ -77,6 +87,7 @@ public class MemoryManager
     public void ConsciousnessRegained_End()
     {
         consciousnessMemory = null;
+        bedtimeSexPartnerRefs?.Clear();
     }
     //public ExperienceManager Experience;
     //public SexLogManager SexLogManager;
@@ -554,6 +565,27 @@ public class MemoryManager
     }
 
     /// <summary>
+    /// Returns all non-expired Memory_Entry records carrying a TalkTopicMemory that at least one listener
+    /// in listenerRefs has not yet discussed (newest first).
+    /// </summary>
+    public List<Memory_Entry> GetValidTalkTopics(List<int> listenerRefs = null)
+    {
+        var result = new List<Memory_Entry>();
+        if (entries == null || entries.Count == 0) return result;
+        var keys = entries.Keys;
+        for (int i = keys.Count - 1; i >= 0; i--)
+        {
+            var e = entries[keys[i]];
+            if (e == null || e.talkTopic == null || string.IsNullOrEmpty(e.talkTopic.topicID)) continue;
+            if (e.talkTopic.HasUndiscussedListener(listenerRefs))
+            {
+                result.Add(e);
+            }
+        }
+        return result;
+    }
+
+    /// <summary>
     /// Shared tail of the AddEntry paths: merge candidate into Last, else finish its display and store it.
     /// candidate must have been built with deferDisplay. Returns the entry now holding the memory.
     /// </summary>
@@ -569,6 +601,10 @@ public class MemoryManager
 
         if (scr_System_CentralControl.current.LogPrefs.DLog_Memory) Debug.Log("memory new entry");
         candidate.BuildDisplay();
+        while (this.entries.ContainsKey(candidate.EndTime.Ticks))
+        {
+            candidate.EndTime = candidate.EndTime.AddTicks(1);
+        }
         this.entries.Add(candidate.EndTime.Ticks, candidate);
         if (lastRef < candidate.EndTime.Ticks) lastRef = candidate.EndTime.Ticks;
         if (room != null && room.isNameDynamic) candidate.roomNameOverride = room.DisplayName;

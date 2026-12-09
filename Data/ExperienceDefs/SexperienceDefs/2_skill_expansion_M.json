@@ -29,7 +29,7 @@
                         "stat_modifiers":
                         [
                             { 
-                                "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"10"
+                                "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"0.1"
                             }
                         ],
                         "DisplayName":"1"
@@ -41,7 +41,7 @@
                          "stat_modifiers":
                          [
                              { 
-                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"20"
+                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"0.2"
                              }
                          ],
                         "DisplayName":"2"
@@ -53,7 +53,7 @@
                          "stat_modifiers":
                          [
                              { 
-                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"30"
+                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"0.3"
                              }
                          ],
                         "DisplayName":"3"
@@ -65,7 +65,7 @@
                          "stat_modifiers":
                          [
                              { 
-                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"40"
+                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"0.4"
                              }
                          ],
                         "DisplayName":"4"
@@ -77,7 +77,7 @@
                          "stat_modifiers":
                          [
                              { 
-                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"50"
+                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"0.5"
                              }
                          ],
                         "DisplayName":"5"
@@ -89,7 +89,7 @@
                          "stat_modifiers":
                          [
                              { 
-                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"60"
+                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"0.6"
                              }
                          ],
                         "DisplayName":"6"
@@ -101,7 +101,7 @@
                          "stat_modifiers":
                          [
                              { 
-                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"70"
+                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"0.7"
                              }
                          ],
                         "DisplayName":"7"
@@ -113,7 +113,7 @@
                          "stat_modifiers":
                          [
                              { 
-                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"80"
+                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"0.8"
                              }
                          ],
                         "DisplayName":"8"
@@ -125,7 +125,7 @@
                          "stat_modifiers":
                          [
                              { 
-                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"90"
+                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"0.9"
                              }
                          ],
                         "DisplayName":"9"
@@ -137,7 +137,7 @@
                          "stat_modifiers":
                          [
                              { 
-                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"100"
+                                 "statID":"stats_derived_maxSensitivity_M", "modKey":"skill_expansion_M", "type":"setBase", "valueType":"number", "valueString":"1.0"
                              }
                          ],
                         "DisplayName":"10"

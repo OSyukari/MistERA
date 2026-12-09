@@ -370,12 +370,21 @@ public static class ExpeditionUtility
         var actorRefs = new List<int>();
         foreach (var i in actors) actorRefs.Add(i.RefID);
 
+        var inline = ExpEventRunner.EvaluateInline(result, actors);
+        string resolvedResultText = ExpEventRunner.CombineTexts(
+            string.IsNullOrEmpty(result.resultText) ? "" : LocalizeDictionary.QueryThenParse(result.resultText),
+            inline.outcomeText);
+
         // A scene needs its own stored entry, not AddResult's merged, unstored return value.
         // mirrored into the party members' memory (logCharaMemory: per-result opt-out)
-        var r = jobb.AddResult($"{LocalizeDictionary.QueryThenParse(result.resultText)}", new List<string>(), new List<int>(actorRefs),
-            registerMemory: result.logCharaMemory, merge: string.IsNullOrEmpty(result.eventID));
+        bool hasTopic = inline.effectiveTalkTopic != null && !string.IsNullOrEmpty(inline.effectiveTalkTopic.topicID);
+        var r = jobb.AddResult(resolvedResultText, new List<string>(), new List<int>(actorRefs),
+            registerMemory: result.logCharaMemory || hasTopic, merge: string.IsNullOrEmpty(result.eventID) && !hasTopic);
         // also covers the later syncs of a scene entry (banked resolve, silent run)
-        if (!result.logCharaMemory) r.mirrorMemory = false;
+        if (!result.logCharaMemory && !hasTopic) r.mirrorMemory = false;
+
+        if (r != null && !string.IsNullOrEmpty(inline.checkTooltip))
+            r.Tooltips.Add(inline.checkTooltip);
 
         foreach (var i in actors)
         {
@@ -385,6 +394,13 @@ public static class ExpeditionUtility
             {
                 ResultCharaUtility.Apply(j, jobb.FactionOwner_Party, i, r == null ? null : r.Tooltips);
             }
+            if (inline.extraCharaResults != null)
+            {
+                foreach (var j in inline.extraCharaResults)
+                {
+                    ResultCharaUtility.Apply(j, jobb.FactionOwner_Party, i, r == null ? null : r.Tooltips);
+                }
+            }
         }
 
         foreach (var j in result.results_factions)
@@ -393,6 +409,19 @@ public static class ExpeditionUtility
         }
         // cost/result tooltip lines - only a stored entry shows them (a merged line's r is not in the log)
         if (jobb.OwnsLogEntry(r)) jobb.SyncLogMemory(r);
+
+        if (hasTopic && r != null)
+        {
+            var expCtx = new Dictionary<string, string>();
+            if (expedition?.Base != null) expCtx["$location$"] = expedition.Base.DisplayName;
+            foreach (var i in actors)
+            {
+                var memEntry = jobb.ResolveLogMemory(r, i, createIfMissing: true);
+                if (memEntry == null) continue;
+                var topicMem = ExpEventRunner.BuildTalkTopicMemory(inline.effectiveTalkTopic, i, actors, expCtx, out _);
+                if (topicMem != null) memEntry.talkTopic = topicMem;
+            }
+        }
 
         if (result.eventID != "")
         {

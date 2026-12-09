@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -158,14 +158,11 @@ public static class ReproductionUtility
     }
 
     /// <summary>
-    /// 危险日 (danger day): the character can conceive right now - the cycle is in its ovulation phase (menstrual
-    /// Ovulation, or estrus), or a released, unfertilized egg (OvumState.Default) is waiting in a womb.
+    /// 危险日 (danger day): the character's reproductive cycle is in its ovulation phase (menstrual Ovulation, or estrus).
     /// </summary>
     public static bool IsDangerDay(Character_Trainable c)
     {
-        if (c == null) return false;
-        if (c.ReproCycle != null && c.ReproCycle.CanOvulate) return true;
-        return FindOvum(c, OvumState.Default) != null;
+        return c != null && c.ReproCycle != null && c.ReproCycle.CanOvulate;
     }
 
     /// <summary>c has a registered womb that can conceive (not a Womb_Infertile). Womb types are set when the body part is

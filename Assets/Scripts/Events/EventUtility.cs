@@ -1149,20 +1149,63 @@ public static class EventUtility
                 var st = c.Stats?.FindStatusEXByExactID(r.parameters[1]);
                 return st != null && st.Severity >= minVal;
             }
+            case "isHighLust":
+            {
+                bool want = r.parameters.Count < 2 || !r.parameters[1].Equals("false", StringComparison.OrdinalIgnoreCase);
+                return c.IsHighLust == want;
+            }
+            case "hasInvitedSexInRoom":
+            {
+                bool want = r.parameters.Count < 2 || !r.parameters[1].Equals("false", StringComparison.OrdinalIgnoreCase);
+                return (SleepSexUtility.FindInvitedSexSceneInRoom(c) != null) == want;
+            }
+            case "hasUninvitedSexInRoom":
+            {
+                bool want = r.parameters.Count < 2 || !r.parameters[1].Equals("false", StringComparison.OrdinalIgnoreCase);
+                return (SleepSexUtility.FindUninvitedSexSceneInRoom(c) != null) == want;
+            }
+            case "stEnPercentGte":
+            {
+                float minPct = 0.5f;
+                if (r.parameters.Count >= 2)
+                    float.TryParse(r.parameters[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out minPct);
+                bool stOk = c.Stats?.Stamina != null && c.Stats.Stamina.ValuePercentile + 1e-4f >= minPct;
+                bool enOk = c.Stats?.Energy != null && c.Stats.Energy.ValuePercentile + 1e-4f >= minPct;
+                return stOk && enOk;
+            }
+            case "hasLubeFor":
+            {
+                if (r.parameters.Count < 3 || !TryResolveExecTargets(ev, r.parameters[1], out var lubeTargets)
+                    || lubeTargets == null || lubeTargets.Count == 0 || lubeTargets[0] == null) return false;
+                return SleepSexUtility.HasLubeItem(c, lubeTargets[0], r.parameters[2]);
+            }
+            case "wantSexWith":
+            {
+                if (r.parameters.Count < 2 || !TryResolveExecTargets(ev, r.parameters[1], out var sexTargets)
+                    || sexTargets == null || sexTargets.Count == 0) return false;
+                bool want = r.parameters.Count < 3 || !r.parameters[2].Equals("false", StringComparison.OrdinalIgnoreCase);
+                bool anyMatch = false;
+                for (int i = 0; i < sexTargets.Count; i++)
+                {
+                    if (c.WantSexWith(sexTargets[i])) { anyMatch = true; break; }
+                }
+                return anyMatch == want;
+            }
             case "hasSexualRelationshipWith":
             {
                 if (r.parameters.Count < 2 || !TryResolveExecTargets(ev, r.parameters[1], out var relTargets)
                     || relTargets == null || relTargets.Count != 1 || relTargets[0] == null || relTargets[0] == c) return false;
                 var rel = c.Relationships?.PeekRelationshipWith(relTargets[0]);
-                return rel != null && (rel.HasRelationshipType(SexualRelationshipTypeIDs) || rel.HasPermission_Intimacy_High());
+                return rel != null && (rel.HasRelationshipType(Character_Trainable.SexualRelationshipTypeIDs) || rel.HasPermission_Intimacy_High());
             }
             case "canExecuteCOM":
             {
-                // canExecuteCOM [comID, receiverKey ("" or "none" for solo)]
+                // canExecuteCOM [comID, receiverKey ("" or "none" for solo), optional "autoUndress"|"true"]
                 if (r.parameters.Count < 2 || string.IsNullOrEmpty(r.parameters[1])) return false;
                 var comDef = scr_System_Serializer.current?.MasterList?.COMs?.GetByID(r.parameters[1]);
                 if (comDef == null) return false;
                 string recvKey = r.parameters.Count >= 3 ? r.parameters[2] : "";
+                bool autoUndress = r.parameters.Count >= 4 && (r.parameters[3] == "autoUndress" || r.parameters[3] == "true");
                 bool solo = string.IsNullOrEmpty(recvKey) || recvKey == "none";
                 List<int> recvRefs;
                 Job checkJob;
@@ -1182,7 +1225,14 @@ public static class EventUtility
                 var pkg = comDef.MakePackage(checkJob, new List<int>() { c.RefID }, recvRefs, -1);
                 if (pkg == null) return false;
                 pkg.IgnoreStatCost = true;
+                pkg.AllowAutoUndress = autoUndress;
                 return pkg.Validate();
+            }
+            case "appendStringEquals":
+            {
+                // appendStringEquals [key, expectedValue]
+                if (r.parameters.Count < 3 || string.IsNullOrEmpty(r.parameters[1])) return false;
+                return string.Equals(GetFirstAppendString(ev, r.parameters[1]), r.parameters[2], StringComparison.Ordinal);
             }
             default:
                 return true;
@@ -1975,6 +2025,11 @@ public static class EventUtility
         lines.Add(shown.GetTooltips(LocalizeDictionary.QueryThenParse("ui_ap_onHoverTooltip")).Trim('\n'));
         // the evaluation's own notes (personality / membertype acceptance mods), as the forced-retry option lists them
         foreach (var note in shown.tooltip) if (!string.IsNullOrEmpty(note)) lines.Add(note);
+        if (ap.AllowAutoUndress)
+        {
+            var autoUndressPreview = ap.AutoUndressPreview;
+            if (!string.IsNullOrEmpty(autoUndressPreview)) lines.Add(autoUndressPreview);
+        }
         if (forceAccept) lines.Add(LocalizeDictionary.QueryThenParse("ui_event_apPreview_forceAccept"));
         if (ap.SkipPermissions)
         {
@@ -2156,6 +2211,8 @@ public static class EventUtility
             ap.IgnoreStatCost = !op.RunsAP || preview.ignoreStatCost;
             ap.OptionalStatCost = optionalStatCost && !ap.IgnoreStatCost;
             ap.SkipPermissions = OptionAPPermissions(op, preview) == PermissionModeSkip;
+            ap.AllowAutoUndress = preview.autoUndress;
+            ap.IgnoreRequireExisting = preview.ignoreRequireExisting;
         }
         return ap;
     }
@@ -2439,8 +2496,9 @@ public static class EventUtility
         Debug.LogWarning($"[Event {owner.CurrentEventID} / {owner.CurrentEntryLabel ?? "<none>"}] {line}");
         if (owner.EntryResultsSilentActive) return;
 
-        var desc = new DescriptionCollector(line, owner.RelevantActors);
-        desc.message_excludeRelated = line;
+        string dimLine = $"<color=#888888>{line}</color>";
+        var desc = new DescriptionCollector(dimLine, owner.RelevantActors);
+        desc.message_excludeRelated = dimLine;
         owner.message.AddMessage_After(desc, owner.Self?.CurrentRoom);
         if (owner.silent)
         {
@@ -2538,7 +2596,7 @@ public static class EventUtility
             exec.arguments.Add(config.forceAccept.ToString());
             exec.arguments.Add(OptionAPPermissions(option, config));
             string captured = "";
-            bool ok = ExecuteAPOnSingleChara(owner, exec, resolveInEvent: true, requesterRefOverride: PreviewRequesterRef(owner, option, config), optionalStatCost: optionalStatCost, onFailure: r => captured = r);
+            bool ok = ExecuteAPOnSingleChara(owner, exec, resolveInEvent: true, requesterRefOverride: PreviewRequesterRef(owner, option, config), optionalStatCost: optionalStatCost, onFailure: r => captured = r, autoUndress: config.autoUndress, ignoreRequireExisting: config.ignoreRequireExisting, allowUpgrade: config.allowUpgrade);
             failureReason = captured;
             return ok;
         }
@@ -2768,7 +2826,7 @@ public static class EventUtility
     }
 
     /// <param name="requesterRefOverride">option APs: the requester EventAPPreview.requester resolved to (else event self / -1)</param>
-    static bool ExecuteAPOnSingleChara(EventInstance owner, Event.EventEntry.Executor exec, bool resolveInEvent = false, int? requesterRefOverride = null, bool optionalStatCost = false, Action<string> onFailure = null)
+    static bool ExecuteAPOnSingleChara(EventInstance owner, Event.EventEntry.Executor exec, bool resolveInEvent = false, int? requesterRefOverride = null, bool optionalStatCost = false, Action<string> onFailure = null, bool autoUndress = false, bool ignoreRequireExisting = false, bool allowUpgrade = false)
     {
         bool untilClimax = exec.Type == Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax;
         List<Character_Trainable> doers = null, receivers = null;
@@ -2962,7 +3020,28 @@ public static class EventUtility
             {
                 attempted = iteration + 1;
                 bool firstEventRound = resolveInEvent && iteration == 0;
-                var ap = com.MakePackage(job, doerRefs, isSolo ? new List<int>() : new List<int>() { receiver.RefID }, requesterRef);
+                COM iterCom = com;
+                bool iterIgnoreRequireExisting = ignoreRequireExisting;
+                if (allowUpgrade && com.HasUpgrades)
+                {
+                    int pickIdx = UnityEngine.Random.Range(0, 1 + com.upgrades.Count);
+                    if (pickIdx > 0)
+                    {
+                        var candidate = com.upgrades[pickIdx - 1];
+                        if (candidate != null)
+                        {
+                            iterCom = candidate;
+                            iterIgnoreRequireExisting = true;
+                        }
+                    }
+                }
+                var ap = iterCom.MakePackage(job, doerRefs, isSolo ? new List<int>() : new List<int>() { receiver.RefID }, requesterRef);
+                if (ap == null && iterCom != com)
+                {
+                    iterCom = com;
+                    iterIgnoreRequireExisting = ignoreRequireExisting;
+                    ap = com.MakePackage(job, doerRefs, isSolo ? new List<int>() : new List<int>() { receiver.RefID }, requesterRef);
+                }
                 if (ap == null) return Fail("package null", untilClimax);
                 if (untilClimax && !(ap is ActionPackage_Sex)) return Fail($"package wrong type: {ap.GetType().Name}; expected ActionPackage_Sex", true);
                 ap.IgnoreStatCost = ignoreStatCost;
@@ -2973,6 +3052,8 @@ public static class EventUtility
                 ap.ForceAccept = forceAccept || (resolveInEvent && iteration > 0);
                 // set before Validate: every evaluation of this package (validation, ForceExecute1, execution) skips the rules
                 ap.SkipPermissions = permissionMode == PermissionModeSkip;
+                ap.AllowAutoUndress = autoUndress;
+                if (iterIgnoreRequireExisting) ap.IgnoreRequireExisting = true;
                 // a fit event's insertion act: the device is already in the organ, under whatever is worn over it
                 ap.IgnoreCoverage = EquipmentEventUtility.IsEquipEvent(owner);
                 // asked in ForceExecute1 (inside InjectPackageAndExecute), its kojo into this collector
@@ -3003,7 +3084,32 @@ public static class EventUtility
                     ap.devicePulseOrgan = EquipmentEventUtility.GetEventEquipmentOrgan(owner);
                     ap.IgnoreRequireExisting = true;
                 }
-                if (!ap.Validate()) return Fail("validation failed: " + (ap.tooltip == null ? "<null tooltip>" : string.Join(" | ", ap.tooltip)), true);
+                if (!ap.Validate())
+                {
+                    if (iterCom != com)
+                    {
+                        // Selected upgrade did not validate for this pair (e.g. size/anatomy gate); fall back to base COM.
+                        ap = com.MakePackage(job, doerRefs, isSolo ? new List<int>() : new List<int>() { receiver.RefID }, requesterRef);
+                        if (ap == null) return Fail("package null", untilClimax);
+                        ap.IgnoreStatCost = ignoreStatCost;
+                        ap.OptionalStatCost = !ignoreStatCost && (!resolveInEvent || optionalStatCost || iteration > 0);
+                        ap.ForceAccept = forceAccept || (resolveInEvent && iteration > 0);
+                        ap.SkipPermissions = permissionMode == PermissionModeSkip;
+                        ap.AllowAutoUndress = autoUndress;
+                        if (ignoreRequireExisting) ap.IgnoreRequireExisting = true;
+                        ap.IgnoreCoverage = EquipmentEventUtility.IsEquipEvent(owner);
+                        ap.RequestPermissions = permissionMode == PermissionModeRequest && (!resolveInEvent || iteration == 0);
+                        ap.ResolveInEvent = firstEventRound;
+                        ap.AuthoredSexSceneEntry = sceneEntry;
+                        if (!ap.Validate()) return Fail("validation failed: " + (ap.tooltip == null ? "<null tooltip>" : string.Join(" | ", ap.tooltip)), true);
+                    }
+                    else
+                    {
+                        return Fail("validation failed: " + (ap.tooltip == null ? "<null tooltip>" : string.Join(" | ", ap.tooltip)), true);
+                    }
+                }
+                if (autoUndress && iteration == 0 && !ap.TryApplyAutoUndressImmediate(owner.EntryResultsSilentActive ? owner.message : collector))
+                    return Fail(ap.FailureReason ?? "auto-undress failed", untilClimax);
                 // before injection: ForceExecute1 rebuilds the EPs, so this round already runs with the permissions held
                 if (permissionMode == PermissionModeGrant) GrantMissingPermissions(owner, ap, owner.EntryResultsSilentActive ? null : collector);
 
@@ -4741,7 +4847,9 @@ public static class EventUtility
                 foreach (var c in sleepTargets.Distinct().ToList())
                 {
                     if (c?.Body == null || c.Stats.isConsciousnessUnconscious) continue;
-                    var before = c.EquippedItemRefs.ToDictionary(id => id, id => c.Body.ResolveEquip(id));
+                    var before = new Dictionary<int, Item_Instance>();
+                    foreach (var id in c.EquippedItemRefs)
+                        if (!before.ContainsKey(id)) before[id] = c.Body.ResolveEquip(id);
                     if (c == scr_System_CampaignManager.current.Player)
                     {
                         if (!scr_System_CentralControl.current.isSafeMode)
@@ -4751,8 +4859,9 @@ public static class EventUtility
                         }
                     }
                     else c.Wardrobe?.PrepareForSleep();
-                    if (before.Count != c.EquippedItemRefs.Count
-                        || c.EquippedItemRefs.Any(id => !before.TryGetValue(id, out var item) || !ReferenceEquals(item, c.Body.ResolveEquip(id))))
+                    var afterIds = new HashSet<int>(c.EquippedItemRefs);
+                    if (before.Count != afterIds.Count
+                        || afterIds.Any(id => !before.TryGetValue(id, out var item) || !ReferenceEquals(item, c.Body.ResolveEquip(id))))
                         changedSleepTargets.Add(c);
                 }
                 if (exec.arguments.Count >= 2) owner.Targets[exec.arguments[1]] = changedSleepTargets;
@@ -5738,6 +5847,8 @@ public static class EventUtility
                 }
                 return movedAny;
             }
+            case Event.EventEntry.ExecutionType.SleepSexAction:
+                return SleepSexUtility.Execute(owner, exec.arguments);
             case Event.EventEntry.ExecutionType.DisruptSleep:
             {
                 if (exec.arguments.Count < 1) return false;
@@ -5914,6 +6025,10 @@ public static class EventUtility
                 string targetEv = GetFirstAppendString(owner, exec.arguments[0]);
                 if (string.IsNullOrEmpty(targetEv)) return false;
                 string targetLabel = exec.arguments.Count >= 2 ? exec.arguments[1] : "";
+                if (!string.IsNullOrEmpty(targetLabel) && targetLabel.Length > 2 && targetLabel[0] == '$' && targetLabel[targetLabel.Length - 1] == '$')
+                {
+                    targetLabel = GetFirstAppendString(owner, targetLabel.Substring(1, targetLabel.Length - 2)) ?? "";
+                }
                 owner.LoadNext(targetEv, targetLabel);
                 return true;
             }

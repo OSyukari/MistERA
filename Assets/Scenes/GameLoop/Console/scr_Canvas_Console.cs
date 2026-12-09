@@ -133,6 +133,8 @@ public class scr_Canvas_Console : scr_Menu, IPointerClickHandler
     string[] validConsoleCommands = new string[]
     {
         "modstatderived",
+        "modstatus",
+        "statusrankup",
         "resetAllActorJobs",
         "spawnChara",
         "spawnResident",

@@ -445,6 +445,32 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
     public bool COMRepeat = false;
     public bool HideWhenInvalid = false;
     public string ID = "";
+
+    /// <summary>Optional ExpEvents config rolled on command completion (for abstract behavior commands like work/play).</summary>
+    public COM_ExpEventConfig expEventConfig = null;
+
+    [System.Serializable]
+    public class COM_ExpEventConfig
+    {
+        /// <summary>Pool of ExpEvents IDs eligible on command success (or on failure if allowOnFailure is true).</summary>
+        public List<string> expEventIDs = new List<string>();
+
+        /// <summary>Optional separate pool used when the command DC fails. If empty and allowOnFailure is true, falls back to expEventIDs.</summary>
+        public List<string> expEventIDs_onFailure = new List<string>();
+
+        /// <summary>Probability [0..1] to roll an ExpEvent when this command completes.</summary>
+        public float triggerChance = 1f;
+
+        /// <summary>If true, ExpEvents may still roll when the command's main DC fails.</summary>
+        public bool allowOnFailure = false;
+    }
+
+    public COM_ExpEventConfig GetEffectiveExpEventConfig(int variantID)
+    {
+        if (variantID >= 0 && variants != null && variantID < variants.Count && variants[variantID]?.expEventConfig != null)
+            return variants[variantID].expEventConfig;
+        return expEventConfig;
+    }
     /// <summary>
     /// Dictionary key of the hover tooltip (command panel / management link text): the `tooltip` key when set, else the
     /// ID when the dictionary has an entry for it; without either - or with own text off - the text source's
@@ -1573,6 +1599,7 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
         public Result_Event result_event_EP = null;
         public bool useDefaultEventResult_AP = true;
         public bool useDefaultEventResult_EP = true;
+        public COM_ExpEventConfig expEventConfig = null;
 
         // Entry points (ActionPackage / EvaluationPackage call these): own text first, then the owner's text source - the
         // source's variant of the same index, else its command-level text (Plan_GeneratedCommands.md §4.2).

@@ -1223,6 +1223,7 @@ public class Character_Body
     {
         _equippedItemRefs = null;
         Owner?.ClearRedressCache();
+        Owner?.PortraitManager?.InvalidateEquipmentPortraits();
     }
     List<int> _equippedItemRefs = null;
     [JsonIgnore] public List<int> EquippedItemRefs
@@ -1235,12 +1236,14 @@ public class Character_Body
                 var refs = new List<int>();
                 foreach (BodyPart_Instance i in this.Body)
                 {
-                    refs.AddRange(i.EquippedRefIDs);
+                    foreach (int id in i.EquippedRefIDs)
+                        if (!refs.Contains(id)) refs.Add(id);
                 }
                 //Debug.LogError("EQUIPPEDREFS after BODY");
                 foreach (BodyInternal_Instance i in this.Internals)
                 {
-                    refs.AddRange(i.EquippedRefIDs);
+                    foreach (int id in i.EquippedRefIDs)
+                        if (!refs.Contains(id)) refs.Add(id);
                 }
                 _equippedItemRefs = refs;
             }

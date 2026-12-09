@@ -129,7 +129,7 @@
             "id":"clothing_jp_bomber_jacket",
             "promptTags":["bomber jacket","black jacket","zipper"],
             "displayName":"Bomber Jacket",
-            "Tags":["rarity_common","menswear"],
+            "Tags":["rarity_common","menswear","clothing_winter_outerwear"],
             "value":8900,
             "itemComps_Template":[
                 {

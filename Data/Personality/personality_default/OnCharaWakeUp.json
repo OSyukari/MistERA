@@ -35,6 +35,25 @@
             },
             {
                 "ID": "personality_default",
+                "Entry": { "template": "none", "templateNote": "code-fetched kojo; dedicated template later", "ID":"OnCharaWakeUp_AfterBedtimeSex", "variants": [
+                    {
+                        "hideWhenNotFocused": false, "displayType": "AlwaysDisplay",
+                        "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "selfReq": { "requireConscious": false, "requireAction": false, "requireStatusValue": [{ "statusID": "chara_status_sleep_deprived", "checkExistOnly": true }] } },
+                        "variants": [
+                            { "hideWhenNotFocused": false, "displayType": "AlwaysDisplay", "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": ["relationship_marriage"] }, "responses": ["kojo_wake_after_sex_tired_marriage"] },
+                            { "hideWhenNotFocused": false, "displayType": "AlwaysDisplay", "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": ["relationship_couple"] }, "responses": ["kojo_wake_after_sex_tired_couple"] },
+                            { "hideWhenNotFocused": false, "displayType": "AlwaysDisplay", "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": ["relationship_fwb"] }, "responses": ["kojo_wake_after_sex_tired_fwb"] },
+                            { "hideWhenNotFocused": false, "displayType": "AlwaysDisplay", "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false }, "responses": ["kojo_wake_after_sex_tired_other"] }
+                        ]
+                    },
+                    { "hideWhenNotFocused": false, "displayType": "AlwaysDisplay", "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": ["relationship_marriage"] }, "responses": ["kojo_wake_after_sex_rested_marriage"] },
+                    { "hideWhenNotFocused": false, "displayType": "AlwaysDisplay", "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": ["relationship_couple"] }, "responses": ["kojo_wake_after_sex_rested_couple"] },
+                    { "hideWhenNotFocused": false, "displayType": "AlwaysDisplay", "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": ["relationship_fwb"] }, "responses": ["kojo_wake_after_sex_rested_fwb"] },
+                    { "hideWhenNotFocused": false, "displayType": "AlwaysDisplay", "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false }, "responses": ["kojo_wake_after_sex_rested_other"] }
+                ] }
+            },
+            {
+                "ID": "personality_default",
                 "Entry": { "template": "none", "templateNote": "code-fetched kojo; dedicated template later", "ID":"OnCharaWakeUp_BesideSleepingPartner", "variants": [
                     { "hideWhenNotFocused": false, "displayType": "AlwaysDisplay", "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": ["relationship_marriage"] }, "responses": ["kojo_wake_sleeper_marriage"] },
                     { "hideWhenNotFocused": false, "displayType": "AlwaysDisplay", "requirement": { "requireSelfAction": false, "requireTargetAction": false, "requireEPSuccess": false, "requireRelationshipTypes": ["relationship_couple"] }, "responses": ["kojo_wake_sleeper_couple"] },
@@ -121,6 +140,14 @@
                 "kojo_wake_together_rested_couple": "\"$target$，我们差不多一起醒了呢。看见你就觉得安心。\"",
                 "kojo_wake_together_rested_fwb": "\"$target$，这回倒是一起醒了。一起歇着还挺舒服。\"",
                 "kojo_wake_together_rested_other": "\"$target$，你也醒了啊。一起歇了一会儿，感觉好多了。\"",
+                "kojo_wake_after_sex_tired_marriage": "\"$target$……昨晚被你折腾得现在还有点发软……再抱我一会儿嘛。\"",
+                "kojo_wake_after_sex_tired_couple": "\"唔……$target$，昨晚太闹腾了，浑身都还懒洋洋的……不过睡得很安心。\"",
+                "kojo_wake_after_sex_tired_fwb": "\"$target$，早啊……昨晚动静可真不小，我现在腰还有点酸呢。\"",
+                "kojo_wake_after_sex_tired_other": "\"……$target$，你也醒了。昨晚之后……身体还是有点发软。\"",
+                "kojo_wake_after_sex_rested_marriage": "\"早安，亲爱的。昨晚那么舒服，一觉睡到醒真好……$target$，今天也请多指教。\"",
+                "kojo_wake_after_sex_rested_couple": "\"$target$，早安……想到昨晚的事还有点脸热，不过睡得特别香。\"",
+                "kojo_wake_after_sex_rested_fwb": "\"$target$，早。昨晚之后睡得倒是很沉，感觉神清气爽。\"",
+                "kojo_wake_after_sex_rested_other": "\"$target$，早……昨晚之后意外地睡得挺安稳。\"",
                 "kojo_wake_sleeper_marriage": "$self$望着仍在熟睡的$target$，低低呢喃：\"亲爱的，再睡一会儿吧。\"",
                 "kojo_wake_sleeper_couple": "$self$望着$target$，声音压得很轻：\"你睡你的，我不吵你。\"",
                 "kojo_wake_sleeper_fwb": "$self$瞧着熟睡的$target$，低声道：\"睡得真沉……不闹你了。\"",
@@ -148,6 +175,14 @@
                 "kojo_wake_together_rested_couple": "\"$target$, we woke almost together. Seeing you is comforting.\"",
                 "kojo_wake_together_rested_fwb": "\"$target$, awake together this time. Resting together was rather nice.\"",
                 "kojo_wake_together_rested_other": "\"$target$, you're awake too. That rest did me some good.\"",
+                "kojo_wake_after_sex_tired_marriage": "\"$target$...I'm still a little sore from last night... hold me a bit longer, darling.\"",
+                "kojo_wake_after_sex_tired_couple": "\"Mm...$target$, you wore me out last night, I still feel so languid... slept wonderfully though.\"",
+                "kojo_wake_after_sex_tired_fwb": "\"Morning, $target$... quite the night we had. My body's still feeling it.\"",
+                "kojo_wake_after_sex_tired_other": "\"...$target$, you're awake. After last night... I'm still feeling a little weak.\"",
+                "kojo_wake_after_sex_rested_marriage": "\"Good morning, darling. After a night like that, waking up beside you feels wonderful, $target$.\"",
+                "kojo_wake_after_sex_rested_couple": "\"Morning, $target$... thinking of last night still makes me blush, though I slept so soundly.\"",
+                "kojo_wake_after_sex_rested_fwb": "\"Morning, $target$. Slept like a rock after last night — feel surprisingly refreshed.\"",
+                "kojo_wake_after_sex_rested_other": "\"Morning, $target$... I slept more soundly than expected after last night.\"",
                 "kojo_wake_sleeper_marriage": "$self$ watches the still-sleeping $target$ and murmurs, \"Sleep a little longer, darling.\"",
                 "kojo_wake_sleeper_couple": "$self$ looks at $target$, speaking very softly. \"You keep sleeping. I won't disturb you.\"",
                 "kojo_wake_sleeper_fwb": "$self$ glances at the sleeping $target$ and whispers, \"Out like a light...I'll leave you be.\"",

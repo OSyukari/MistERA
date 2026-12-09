@@ -605,14 +605,17 @@ public abstract partial class ActionPackage
     }
 
     // Per execution, not per AP: repeat rounds must not share continuation state or actor lists.
-    // The player falling asleep short of their sleep need is first asked how long to sleep (PlayerSleepChoice): the
-    // bedtime events wait for the answer; staying awake leaves the player out and drops them, the others still sleep.
+    // Bedtime events (OnSleepComplete) run first and may divert some or all actors out of sleep (masturbation, sex,
+    // night assault) via ExecuteCallbackPermissive("divertSleep" / "divertSleepSelf"). Once bedtime events finish,
+    // if the player is still slated to sleep and PlayerSleepChoice.ShouldAsk is true, the length choice runs before
+    // committing Sleep() for the remaining non-diverted actors.
     Action SnapshotSleepTransition(out Action<EventInstance, Action> prepareEvent)
     {
         var doers = new List<Character_Trainable>(doer);
         var receivers = new List<Character_Trainable>(receiver);
         var actors = doers.Concat(receivers).Where(c => c != null).Distinct().ToList();
         var undisturbed = new HashSet<Character_Trainable>(actors.Where(IsUndisturbedSleeper));
+        var diverted = new HashSet<Character_Trainable>();
         var bed = job as Job_Furniture;
         var companions = new List<Character_Trainable>(actors);
         if (bed != null)
@@ -628,58 +631,56 @@ public abstract partial class ActionPackage
         var sleeping = companions.Where(c => c.Stats.isSleeping).ToList();
         if (doers.Count > 0) companions.Remove(doers[0]);
         string bedName = bed?.ParentInstance?.DisplayName ?? "";
+        int bedJobRef = bed != null ? bed.RefID : -1;
         if (bed != null && !bed.HoldsUnconscious) bed = null;
         string commandName = targetCOM.DisplayName(COMVariantID);
         int pending = 0;
         bool ready = false, completed = false;
+        bool askChecked = false, sawSilentEvent = false;
 
         var player = scr_System_CampaignManager.current.Player;
-        // those falling asleep with the player now, and those already asleep beside them (their sleep stays as it is)
-        var newSleepers = new List<Character_Trainable>();
-        foreach (var c in actors)
-            if (c != player && !undisturbed.Contains(c) && c.hasSleepNeed && !c.Stats.isSleeping) newSleepers.Add(c);
-        var asleepCompanions = new List<Character_Trainable>();
-        foreach (var c in sleeping) if (c != player) asleepCompanions.Add(c);
-        var sleepCompanions = new List<Character_Trainable>(newSleepers);
-        sleepCompanions.AddRange(asleepCompanions);
-        bool asks = player != null && actors.Contains(player) && !undisturbed.Contains(player) && PlayerSleepChoice.ShouldAsk(player, sleepCompanions);
-        bool asking = false, abandoned = false;
         var playerLength = Character_Trainable.SleepLength.Scheduled;
         Character_Trainable playerWakeWith = null;
-        var heldEvents = new List<EventInstance>();
-        var heldStarts = new List<Action>();
 
-        void ReleaseHeld()
+        void TryAskOrFinish()
         {
-            for (int i = 0; i < heldEvents.Count; i++)
+            if (!ready || pending != 0 || completed) return;
+            if (!askChecked)
             {
-                if (abandoned) heldEvents[i].CompleteCallbacks();
-                else heldStarts[i]();
-            }
-            heldEvents.Clear();
-            heldStarts.Clear();
-        }
-
-        void AskOnce()
-        {
-            if (!asks) return;
-            asks = false;
-            asking = true;
-            pending++;
-            PlayerSleepChoice.Ask(player, newSleepers, asleepCompanions, bedName, (answer, companion) =>
-            {
-                asking = false;
-                if (answer == PlayerSleepChoice.Answer.StayAwake)
+                askChecked = true;
+                bool playerStillSleeping = player != null && actors.Contains(player)
+                    && !undisturbed.Contains(player) && !diverted.Contains(player);
+                if (playerStillSleeping && !sawSilentEvent)
                 {
-                    abandoned = true;
-                    actors.Remove(player);
+                    var newSleepers = new List<Character_Trainable>();
+                    foreach (var c in actors)
+                        if (c != player && !undisturbed.Contains(c) && !diverted.Contains(c) && c.hasSleepNeed && !c.Stats.isSleeping)
+                            newSleepers.Add(c);
+                    var asleepCompanions = new List<Character_Trainable>();
+                    foreach (var c in sleeping)
+                        if (c != player && !diverted.Contains(c)) asleepCompanions.Add(c);
+                    var sleepCompanions = new List<Character_Trainable>(newSleepers);
+                    sleepCompanions.AddRange(asleepCompanions);
+
+                    if (PlayerSleepChoice.ShouldAsk(player, sleepCompanions))
+                    {
+                        pending++;
+                        PlayerSleepChoice.Ask(player, newSleepers, asleepCompanions, bedName, (answer, companion) =>
+                        {
+                            if (answer == PlayerSleepChoice.Answer.StayAwake)
+                            {
+                                actors.Remove(player);
+                            }
+                            else if (answer == PlayerSleepChoice.Answer.UntilRested) playerLength = Character_Trainable.SleepLength.UntilRested;
+                            else if (answer == PlayerSleepChoice.Answer.WithCompanion) playerWakeWith = companion;
+                            pending--;
+                            Finish();
+                        });
+                        return;
+                    }
                 }
-                else if (answer == PlayerSleepChoice.Answer.UntilRested) playerLength = Character_Trainable.SleepLength.UntilRested;
-                else if (answer == PlayerSleepChoice.Answer.WithCompanion) playerWakeWith = companion;
-                ReleaseHeld();
-                pending--;
-                Finish();
-            });
+            }
+            Finish();
         }
 
         void Finish()
@@ -692,6 +693,7 @@ public abstract partial class ActionPackage
             // Preserve the receiver sleeper's original timing; Enter itself is idempotent.
             foreach (var c in actors)
             {
+                if (diverted.Contains(c)) continue;
                 if (undisturbed.Contains(c))
                 {
                     if (bed != null) FurnitureOccupancyUtility.Enter(c, bed, OccupancyReason.Sleep);
@@ -714,16 +716,26 @@ public abstract partial class ActionPackage
             ev.Targets["bedtime_sleeping"] = new List<Character_Trainable>(sleeping);
             ev.Targets["bedtime_companions"] = new List<Character_Trainable>(companions);
             ev.AppendStrings["sleepBedName"] = new List<string> { bedName };
+            if (bedJobRef >= 0) ev.AppendStrings["sleepBedJobRef"] = new List<string> { bedJobRef.ToString() };
+            ev.FunctionCalls["divertSleep"] = new List<Action> { () => { foreach (var c in awake) diverted.Add(c); } };
+            ev.FunctionCalls["divertSleepSelf"] = new List<Action> { () => { if (doers.Count > 0 && doers[0] != null) diverted.Add(doers[0]); } };
+            ev.FunctionCalls["cancelSleepPlayer"] = new List<Action>
+            {
+                () =>
+                {
+                    if (player == null) return;
+                    diverted.Add(player);
+                    if (!player.canRedress) return;
+                    player.Redress();
+                    ev.AppendStrings["sleepRedressed"] = new List<string>() { "true" };
+                }
+            };
             pending++;
-            ev.OnCompleted(() => { pending--; Finish(); });
-            // a silent run (no start) is never held
-            if (start == null) return;
-            AskOnce();
-            heldEvents.Add(ev);
-            heldStarts.Add(start);
-            if (!asking) ReleaseHeld();
+            ev.OnCompleted(() => { pending--; TryAskOrFinish(); });
+            if (start == null) { sawSilentEvent = true; return; }
+            start();
         };
-        return () => { AskOnce(); ready = true; Finish(); };
+        return () => { ready = true; TryAskOrFinish(); };
     }
 
     // furniture command name ("sleep (A's bed)" / "sleep with A" / "put down on X") - rebuilt only when its inputs change
@@ -994,7 +1006,26 @@ public abstract partial class ActionPackage
         {
             if (AuthoredSexSceneEntry)
                 scene.AddAuthoredParticipants(null, actorRefs.Where(id => !scene.actorRefID.Contains(id)).ToList());
-            else if (!scene.TryJoinActors(actorRefs, out reason)) return false;
+            else
+            {
+                var player = manager.Player;
+                if (JoinsExistingSexScene && player != null && doer.Contains(player) && !scene.actorRefID.Contains(player.RefID))
+                {
+                    if (SleepSexUtility.LaunchJoinOngoingSex(player, scene))
+                    {
+                        sexEntryCommitted = true;
+                        toggleRepeat = false;
+                        reason = "";
+                        return true;
+                    }
+                }
+                if (JoinsExistingSexScene && doer.Count > 0 && doer[0] != null && doer[0] != player && !SleepSexUtility.NPCMeetsJoinThreshold(doer[0]))
+                {
+                    reason = "ui_sexEntry_exhausted";
+                    return false;
+                }
+                if (!scene.TryJoinActors(actorRefs, out reason)) return false;
+            }
         }
         else
         {
@@ -1187,6 +1218,8 @@ public abstract partial class ActionPackage
     public bool repeated = false;
     public virtual void Repeat()
     {
+        mcol.Clear();
+        packageStateChanged = false;
         RemakePackages();
         this.duration = this.targetCOM.TimeScale;
         this.LoggedBegin = false;
@@ -2450,6 +2483,49 @@ public abstract partial class ActionPackage
         else if (playerDesc != null && !logging) packageStateChanged = true;
     }
 
+    protected void TryRunCommandExpEvent(MessageCollect m = null)
+    {
+        if (isTemporaryAP || targetCOM == null) return;
+        if (epjson != null && epjson.Any(e => e != null && e.outcomeMode == LLMOutcomeMode.LLMVerdict)) return;
+
+        var cfg = targetCOM.GetEffectiveExpEventConfig(COMVariantID);
+        if (cfg == null) return;
+
+        List<string> pool = null;
+        if (executeSuccessful)
+        {
+            pool = cfg.expEventIDs;
+        }
+        else if (cfg.expEventIDs_onFailure != null && cfg.expEventIDs_onFailure.Count > 0)
+        {
+            pool = cfg.expEventIDs_onFailure;
+        }
+        else if (cfg.allowOnFailure)
+        {
+            pool = cfg.expEventIDs;
+        }
+
+        if (pool == null || pool.Count == 0) return;
+        if (cfg.triggerChance < 1f && !Utility.RandomChance(cfg.triggerChance)) return;
+
+        var ev = ExpEventRunner.PickEventForCommand(pool, Actors);
+        if (ev == null) return;
+
+        var runtimeCtx = new Dictionary<string, string>();
+        if (!string.IsNullOrEmpty(targetCOM.generatorItemID))
+        {
+            var itemBase = Masterlist_Items.Instance?.Index?.GetByID(targetCOM.generatorItemID);
+            if (itemBase != null) runtimeCtx["$item$"] = itemBase.DisplayName;
+        }
+        if (job != null && job.ParentRoom != null)
+        {
+            runtimeCtx["$location$"] = job.ParentRoom.DisplayName;
+        }
+
+        var ran = ExpEventRunner.RunForCommand(this, ev, m, runtimeCtx, RecordingRoom);
+        if (ran != null && m == null) packageStateChanged = true;
+    }
+
     public virtual void LogAcceptanceCheck(MessageCollect m = null)
     {
         if (this.job == null)
@@ -2939,6 +3015,7 @@ public abstract partial class ActionPackage
         }
 
         LogResultCheck();
+        TryRunCommandExpEvent(m);
 
         var actors = new List<Character_Trainable>();
         actors.AddRange(this.doer);

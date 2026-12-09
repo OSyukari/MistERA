@@ -1,6 +1,62 @@
 {
     "_doc": "Home templates of the residential districts (Docs/Locations/Plan_ResidentialDistricts.md). Factions built from these are NEVER listed in initializeFactions: ResidenceUtility.CreateResidence instantiates one per generated home under a new ID (<districtID>_res_<n>) and links its mainExit room (or the district entry's linkRoomID) to a district attach room with a runtime floor door (hidden runtime exits). Authored households can count as one of these templates without being built from it (world.json initializeResidences, ResidenceUtility.AdoptResidence). isPublic false + showLockedFloors true = the player sees the home's floor button but generated-home access only opens its rooms to residents, visit passes (GrantVisitAccess), bookings there and the player's followers, without room-level flags on shared floor plans. A generated home is named after its leader by AssignResidence; nameOverwrite below is only the placeholder until then. Meals: a non-player faction hands out a fresh copy of an inventory item without depleting stock, so one bento covers every meal at furniture_marker_getmeal (hospital pattern).",
     "MapPlans": {
+        "houseRoomPresets": [
+            {
+                "ID": "house_room_study",
+                "displayNameOverwrite": "map_house_study",
+                "clearExistingFurniture": true,
+                "maxPerHouse": 1,
+                "furnitureIDs": [
+                    "furniture_table_1_chair_1",
+                    "furniture_bookshelves",
+                    "furniture_computer_terminal"
+                ]
+            },
+            {
+                "ID": "house_room_gym",
+                "displayNameOverwrite": "map_house_gym",
+                "clearExistingFurniture": true,
+                "maxPerHouse": 1,
+                "furnitureIDs": [
+                    "furniture_treadmill",
+                    "furniture_weight_rack",
+                    "furniture_yoga_mat"
+                ]
+            },
+            {
+                "ID": "house_room_storage",
+                "displayNameOverwrite": "map_house_storage",
+                "clearExistingFurniture": true,
+                "maxPerHouse": 1,
+                "furnitureIDs": [
+                    "furniture_lockers",
+                    "furniture_bookshelves"
+                ]
+            },
+            {
+                "ID": "house_room_hobby",
+                "displayNameOverwrite": "map_house_hobby",
+                "clearExistingFurniture": true,
+                "maxPerHouse": 1,
+                "furnitureIDs": [
+                    "furniture_sofa_1",
+                    "furniture_TV_flatscreen",
+                    "furniture_cafe_table_2"
+                ]
+            },
+            {
+                "ID": "house_room_music",
+                "displayNameOverwrite": "map_house_music",
+                "clearExistingFurniture": true,
+                "maxPerHouse": 1,
+                "furnitureIDs": [
+                    "furniture_piano",
+                    "furniture_sofa_1",
+                    "furniture_bookshelves"
+                ]
+            }
+        ],
         "factionInit": [
             {
                 "ID": "jp_home_tpl_apt_1ldk",
@@ -18,7 +74,30 @@
                 "activeHoursEnd": 22,
                 "itemDistributions": [
                     { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
-                ]
+                ],
+                "houseAdaptation": {
+                    "memberRules": [
+                        {
+                            "memberTypeIDs": ["membertype_house_pet"],
+                            "roomID": "floor_1ldk_1_kitchen",
+                            "onlyWhenFull": true,
+                            "furnitureIDs": ["furniture_pet_house"]
+                        },
+                        {
+                            "memberTypeIDs": ["membertype_prisoner"],
+                            "fallbackRoomIDs": ["floor_1ldk_1_kitchen"],
+                            "furnitureIDs": ["furniture_prison_containment_spot"]
+                        },
+                        {
+                            "actorTags_any": ["human", "humanoid"],
+                            "roomID": "floor_1ldk_1_room",
+                            "onlyWhenFull": true,
+                            "replaceFurnitureID": "furniture_bed_single",
+                            "furnitureIDs": ["furniture_bed_double"]
+                        }
+                    ],
+                    "spareRoomPresets": []
+                }
             },
             {
                 "ID": "jp_home_tpl_apt_2ldk",
@@ -36,7 +115,30 @@
                 "activeHoursEnd": 22,
                 "itemDistributions": [
                     { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
-                ]
+                ],
+                "houseAdaptation": {
+                    "memberRules": [
+                        {
+                            "memberTypeIDs": ["membertype_house_pet"],
+                            "roomID": "floor_2ldk_2floor_1_2L_living",
+                            "onlyWhenFull": true,
+                            "furnitureIDs": ["furniture_pet_house"]
+                        },
+                        {
+                            "memberTypeIDs": ["membertype_prisoner"],
+                            "fallbackRoomIDs": ["floor_2ldk_2floor_1_2L_living"],
+                            "clearSpareRoom": true,
+                            "spareRoomDisplayName": "map_house_prison_room",
+                            "furnitureIDs": ["furniture_prison_containment_spot"]
+                        }
+                    ],
+                    "spareRoomPresets": [
+                        { "presetID": "house_room_study", "weight": 3 },
+                        { "presetID": "house_room_storage", "weight": 2 },
+                        { "presetID": "house_room_gym", "weight": 1 },
+                        { "presetID": "house_room_hobby", "weight": 2 }
+                    ]
+                }
             },
             {
                 "ID": "jp_home_tpl_apt_4ldk",
@@ -54,7 +156,31 @@
                 "activeHoursEnd": 22,
                 "itemDistributions": [
                     { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
-                ]
+                ],
+                "houseAdaptation": {
+                    "memberRules": [
+                        {
+                            "memberTypeIDs": ["membertype_house_pet"],
+                            "roomID": "4ldk_floor_1L_living",
+                            "onlyWhenFull": true,
+                            "furnitureIDs": ["furniture_pet_house"]
+                        },
+                        {
+                            "memberTypeIDs": ["membertype_prisoner"],
+                            "fallbackRoomIDs": ["4ldk_floor_1L_living"],
+                            "clearSpareRoom": true,
+                            "spareRoomDisplayName": "map_house_prison_room",
+                            "furnitureIDs": ["furniture_prison_containment_spot"]
+                        }
+                    ],
+                    "spareRoomPresets": [
+                        { "presetID": "house_room_study", "weight": 3 },
+                        { "presetID": "house_room_gym", "weight": 2 },
+                        { "presetID": "house_room_storage", "weight": 2 },
+                        { "presetID": "house_room_hobby", "weight": 2 },
+                        { "presetID": "house_room_music", "weight": 1 }
+                    ]
+                }
             },
             {
                 "ID": "jp_home_tpl_house_4ldk",
@@ -73,7 +199,31 @@
                 "activeHoursEnd": 22,
                 "itemDistributions": [
                     { "actorTags_any": ["human", "humanoid"], "items": [{ "itemID": "item_cellphone", "itemCount": 1 }] }
-                ]
+                ],
+                "houseAdaptation": {
+                    "memberRules": [
+                        {
+                            "memberTypeIDs": ["membertype_house_pet"],
+                            "roomID": "4ldk_floor_1L_living",
+                            "onlyWhenFull": true,
+                            "furnitureIDs": ["furniture_pet_house"]
+                        },
+                        {
+                            "memberTypeIDs": ["membertype_prisoner"],
+                            "fallbackRoomIDs": ["4ldk_floor_1L_living"],
+                            "clearSpareRoom": true,
+                            "spareRoomDisplayName": "map_house_prison_room",
+                            "furnitureIDs": ["furniture_prison_containment_spot"]
+                        }
+                    ],
+                    "spareRoomPresets": [
+                        { "presetID": "house_room_study", "weight": 3 },
+                        { "presetID": "house_room_gym", "weight": 2 },
+                        { "presetID": "house_room_storage", "weight": 2 },
+                        { "presetID": "house_room_hobby", "weight": 2 },
+                        { "presetID": "house_room_music", "weight": 1 }
+                    ]
+                }
             }
         ]
     },
@@ -81,6 +231,12 @@
         "jp_home_tpl_apt_1ldk": "1LDK住户",
         "jp_home_tpl_apt_2ldk": "2LDK住户",
         "jp_home_tpl_apt_4ldk": "4LDK公寓住户",
-        "jp_home_tpl_house_4ldk": "4LDK独栋住宅"
+        "jp_home_tpl_house_4ldk": "4LDK独栋住宅",
+        "map_house_study": "书房",
+        "map_house_gym": "健身房",
+        "map_house_storage": "储藏室",
+        "map_house_hobby": "娱乐室",
+        "map_house_music": "音乐室",
+        "map_house_prison_room": "拘禁室"
     } } }
 }

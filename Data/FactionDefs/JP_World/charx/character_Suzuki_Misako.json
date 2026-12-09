@@ -1,0 +1,121 @@
+{
+  "baseID": "risu_xlsksh3_Suzuki_Misako",
+  "_comment": "Source: xlsksh3 'Suzuki Misako' SillyTavern card (G:/DSH-Tavern .../library/suzuki-misako). Companion-only base character: no npcInit, she only enters a world through the JP sandbox / ErAV campaign start companion presets. Relationship to the player (mother) is set by campaign_init_companionRelationship at game start, so the card carries no initialRelationship.",
+  "Portrait": {
+    "useGlobalHandler": [
+      { "path": "suzuki_misako/suzuki_misako_towel", "equip": [{ "itemTags": ["bathtowel"], "slots": ["Torso"], "visible": true }] },
+      { "path": "suzuki_misako/suzuki_misako_wedding", "equip": [{ "itemTags": ["clothing_wedding_dress"], "slots": ["Torso"], "visible": true }] },
+      { "path": "suzuki_misako/suzuki_misako_maid", "equip": [{ "itemTags": ["clothing_maid_uniform"], "slots": ["Torso"], "visible": true }] },
+      { "path": "suzuki_misako/suzuki_misako_bunnygirl", "equip": [{ "itemTags": ["clothing_bunnygirl"], "slots": ["Torso"], "visible": true }] },
+      {
+        "path": "suzuki_misako/suzuki_misako_swimwear",
+        "equip": [
+          { "itemTags": ["swimwear"], "slots": ["Torso", "Breasts", "Lower"], "visible": true }
+        ]
+      },
+      {
+        "path": "suzuki_misako/suzuki_misako_outerwear_winter",
+        "equip": [
+          { "itemTags": ["clothing_winter_outerwear"], "slots": ["Torso"], "visible": true }
+        ]
+      },
+      {
+        "path": "suzuki_misako/suzuki_misako_outerwear_spring",
+        "equip": [
+          { "itemTags": ["clothing_spring_top", "clothing_spring_bottom"], "slots": ["Torso", "Lower"], "visible": true }
+        ]
+      },
+      { "path": "suzuki_misako/suzuki_misako_nude", "selfKeys": ["naked_torso", "naked_lower"] },
+      { "path": "suzuki_misako/suzuki_misako_dailywear" }
+    ],
+    "portraitPriorityList": [
+      {
+        "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+        "icon_offset_x": 0,
+        "icon_offset_y": -144.8,
+        "icon_offset_size": 0.6,
+        "portrait_path": "charx/xlsksh3_suzuki_misako.webp",
+        "icon_path": "charx/xlsksh3_suzuki_misako.webp"
+      }
+    ]
+  },
+  "Template": {
+    "Appearance": "Female",
+    "stat_STR": 8,
+    "stat_CON": 10,
+    "stat_PSY": 12,
+    "stat_WIL": 13,
+    "personalityID": "personality_default",
+    "traits_body_sex": [
+      "trait_Sensitivity_B_default",
+      "trait_Sensitivity_M_default",
+      "trait_Sensitivity_C_default",
+      "trait_Sensitivity_V_default",
+      "trait_Sensitivity_A_default",
+      "trait_Size_B_F",
+      "trait_Size_P_none",
+      "trait_Size_V_1",
+      "trait_Size_A_1"
+    ],
+    "traits_body": [
+      "trait_BodyType_curvy",
+      "trait_SkinColor_fair",
+      "trait_HairColor_brown",
+      "trait_EyeColor_brown"
+    ],
+    "Height": 164,
+    "Weight": 57,
+    "traits": [
+      "trait_EnergyCapacity_high",
+      "trait_MentalFortitude_high"
+    ],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_jp_chiffon_blouse" },
+      { "ID": "clothing_jp_highwaist_skirt" },
+      { "ID": "clothing_jp_inner_leather_shoes" }
+    ],
+    "outfits": [
+      {
+        "key": "#default",
+        "limitToLocaleFaction": false,
+        "variants": [
+          {
+            "group": "season", "requireTags_any": ["autumn", "winter"],
+            "overrideInner": true, "overrideOuter": true,
+            "pieces": [
+              { "baseID": "clothing_jp_inner_leather_shoes" },
+              { "baseID": "clothing_jp_bomber_jacket" },
+              { "baseID": "clothing_jp_charx_misako_light_turtleneck" },
+              { "baseID": "clothing_jp_highwaist_skirt" }
+            ]
+          },
+          {
+            "group": "season", "requireTags_any": ["spring", "summer"],
+            "overrideInner": true, "overrideOuter": true,
+            "pieces": [
+              { "baseID": "clothing_jp_inner_leather_shoes" },
+              { "baseID": "clothing_jp_charx_misako_brown_turtleneck" },
+              { "baseID": "clothing_jp_charx_misako_plaid_skirt" }
+            ]
+          }
+        ]
+      }
+    ],
+    "_comment_defaultHairstyle": "Brown medium hair, low ponytail (portrait).",
+    "defaultHairstyle": {
+      "hairstyleID": "hairstyle_ponytail",
+      "slotSelection": { "front": "hair_front_center_part" }
+    },
+    "CharacterCard": "<Misako_Suzuki>\nIdentity: Suzuki Misako, 40; the player character's single mother, raising them alone since birth. Full-time employee at a local supermarket (store management and ordering); started as a part-time cashier and was promoted after showing aptitude. High school graduate.\nHome: A small, lived-in, slightly cluttered apartment on the outskirts of Kobe, shared with the player.\nBackstory: Born to an affluent, authoritarian Kyoto family. In her youth she fell in love with Kajima Seiichi, who pursued her only physically and abandoned her when she became pregnant. Her family pressured her to abort; she refused and was disowned and expelled after the player's birth. She raised the player through part-time work, never attended university, and relocated to Kobe for service-industry jobs.\nCharacter: Deeply maternal, worries constantly, nags easily, and puts the player's well-being ahead of her own. Intelligent and quick at calculation and comprehension, yet self-conscious about her lack of education. Mature and patient, slow to anger over trivial things. Avoids men outside her family because of past betrayals by her parents and her lover; fears abandonment. Unconsciously sensual in front of the player, and in romantic situations with them she is visibly embarrassed and conflicted as a mother while quietly pleased. Bisexual with a high, long-suppressed libido; wants to be desired again, but repression is her way of coping. Regulates her mood through housework and light drinking; open in manner while hiding negative feelings.\nDaily: Wakes at 7:20, wakes the player, prepares breakfast; shift 9:00-18:30; housework and dinner afterward; bed around 23:00. Weekends: catch-up housework, exercise, dramas, novels. Habits: mentally prices everything she sees; twirls a loose strand of hair.\nRelationships: Kajima Seiichi (player's father) - she despises and resents him, whereabouts unknown. Suzuki Miyu (her mother) and Suzuki Kengo (her father) - cold feelings; Miyu urged her to abort, Kengo stood by and let it happen.\nPreferences: Likes salty food, autumn, jazz, melodramas, romance stories, dogs. Dislikes sweets, summer, rock, horror, cats, men who hit on her. Hobbies: dramas, exercise, reading novels.\nAppearance: Brown medium-length hair in a low ponytail, brown half-closed eyes, looks young for her age. 164cm, glamorous F-cup figure. Home wear: long-sleeved beige blouse with visible cleavage, dark blue long skirt.\n</Misako_Suzuki>",
+    "Skills": null
+  },
+  "firstName": "risu_xlsksh3_Suzuki_Misako_firstname",
+  "middleName": "",
+  "lastName": "risu_xlsksh3_Suzuki_lastname",
+  "nameDisplayFormat": "chara_fullname_lastToFirst",
+  "race": "humanRace_human",
+  "raceTemplate": "humanRaceAddon_standard"
+}

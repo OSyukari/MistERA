@@ -560,23 +560,38 @@ public partial class EvaluationPackage : I_ResultStorage
         if (result.labels) result.AddModifier(self.RefID, LocalizeDictionary.QueryThenParse("ui_actAcceptance_arousal"), value);
     }
 
-    void ApplyActAcceptanceModifiers(Modifiers result, bool isDoer, Character_Trainable self, bool isThreat)
+    void ApplyActAcceptanceModifiers(Modifiers result, bool isDoer, Character_Trainable self, Character_Trainable checkTarget, bool isThreat)
     {
         if (isThreat || result.RateValue <= 0 || result.RateValue >= 100 || Package == null
-            || Doer == null || Receiver == null || Doer == Receiver || Doer.RefID < 0 || Receiver.RefID < 0
-            || Package.DoerRefs.Count != 1 || Package.ReceiverRefs.Count != 1
-            || Package.DoerRefs[0] != Doer.RefID || Package.ReceiverRefs[0] != Receiver.RefID
-            || !Doer.canAct || !Receiver.canAct || Doer.isSleeping || Receiver.isSleeping
-            || Doer.isRestrained || Receiver.isRestrained || Package.isForced
+            || Doer == null || Doer.RefID < 0
+            || !Doer.canAct || Doer.isSleeping || Doer.isRestrained || Package.isForced
             || (Package is ActionPackage_Sex sex && (sex.UsesForcedSexSelection || sex.isStrongPenetration))
             || DoerSelfTag.Contains("raped") || DoerSelfTag.Contains("rapist")
             || ReceiverSelfTag.Contains("raped") || ReceiverSelfTag.Contains("rapist")
             || VariantID < 0 || VariantID >= targetCOM.variants.Count || targetCOM.variants[VariantID].setForce) return;
 
+        Character_Trainable partner;
+        if (Receiver != null)
+        {
+            if (Doer == Receiver || Receiver.RefID < 0
+                || Package.DoerRefs.Count != 1 || Package.ReceiverRefs.Count != 1
+                || Package.DoerRefs[0] != Doer.RefID || Package.ReceiverRefs[0] != Receiver.RefID
+                || !Receiver.canAct || Receiver.isSleeping || Receiver.isRestrained) return;
+            partner = isDoer ? Receiver : Doer;
+            if (self != (isDoer ? Doer : Receiver)) return;
+        }
+        else
+        {
+            // Mutual / treatReceiverAsDoer commands (e.g. com_furniture_sleep): Receiver is null and checkTarget is Master.
+            if (!isDoer || self != Doer || !targetCOM.requirements.TreatReceiverAsDoer
+                || checkTarget == null || checkTarget == self || checkTarget.RefID < 0
+                || !Package.actorRefs.Contains(checkTarget.RefID)
+                || !checkTarget.canAct || checkTarget.isSleeping || checkTarget.isRestrained) return;
+            partner = checkTarget;
+        }
+
         var definition = targetCOM.GetActAcceptanceModifiers();
         if (definition == null || definition.totalMin > definition.totalMax) return;
-        var partner = isDoer ? Receiver : Doer;
-        if (self != (isDoer ? Doer : Receiver)) return;
 
         var relationship = self.Relationships.FindRelationshipWith(partner);
         // labelled rows only when labels are collected (Modifiers.labels)
@@ -709,7 +724,7 @@ public partial class EvaluationPackage : I_ResultStorage
         // the COM's own permissionBonus list can also clear hasPermission; a skipping event package runs as permitted
         if (p.SkipPermissions) copy.hasPermission = true;
 
-        ApplyActAcceptanceModifiers(copy, isDoer, self, isThreat);
+        ApplyActAcceptanceModifiers(copy, isDoer, self, target, isThreat);
         ApplyArousalAcceptance(copy, isDoer, self);
 
         if (scr_System_CampaignManager.current.DebugMode && self.isImprisoned)

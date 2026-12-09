@@ -332,7 +332,8 @@ public class tab_dialogue : MonoBehaviour
             if (query != null && !PermissionService.CanRequest(target, player, query))
                 reasons.Add(PermissionService.RequestTooltip(target, player, query));
 
-            if (query != null && query.Error.Length == 0 && query.HasPermission)
+            // a today-only grant does not block asking for the lasting one once a request would store Normal
+            if (query != null && query.Error.Length == 0 && query.HasPermission && !PermissionService.CanUpgradeToPermanent(query))
                 reasons.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_alreadyGranted")
                     .Replace("$sources$", EventUtility.DescribePermissionSources(query)));
 
@@ -367,6 +368,8 @@ public class tab_dialogue : MonoBehaviour
             {
                 stateKey = query.Sources == PermissionEffectiveSource.TemporaryGrant ? "ui_permissionBox_state_temporary" : "ui_permissionBox_state_granted";
                 lines?.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_sources").Replace("$sources$", EventUtility.DescribePermissionSources(query)));
+                if (PermissionService.CanUpgradeToPermanent(query) && PermissionService.CanRequest(granter, holder, query))
+                    lines?.Add(LocalizeDictionary.QueryThenParse("ui_permissionBox_upgradeable"));
             }
             else
             {

@@ -8,7 +8,7 @@
         "intimacyTags": "A command can ask for an intimacy tier explicitly with the comTag permission_intimacy_low / _medium / _high (e.g. the condom commands, which carry no 'sex' tag); the lower tiers exclude the higher tags so only the strongest applies.",
         "animalContact": "Granters with the animal race keyword use one contact permission for all physical interaction categories and explicit intimacy tiers. Its request requirements and modifiers match Friendly Contact.",
         "commandTags": "Commands needing anal permission carry the comTag permission_anal (A positions, finger insert, oral A, anal item insertion), vaginal ones permission_vaginal (V positions, finger insert, oral V, vaginal item insertion). The body_anus / body_vagina owner tag picks which side is the granter. Caress-only commands (legs caress C, P_V outside) carry neither; finger caress A carries permission_anal (2026-11-06). permission_sex_oral needs no command tag: its granter is whoever's own mouth the command uses (owner tag body_mouth) on any sex or condom command - a kiss asks both sides.",
-        "dangerDay": "sex_dangerday_creampie (危险日生中出合意): penis-in-vagina while the vagina's owner is on a danger day - actor tag dangerDay from UtilityEX.GetActorTag (ReproductionUtility.IsDangerDay: ovulation phase / estrus, or a released unfertilized egg in a womb). It stacks with sex_vaginal. SoftEvent: an accepted act still missing it plays the condom demand OnAPRefuse_DangerDay (same answers as OnAPRefuse_Unprotected); ignoring it lets the act go on, and a creampie applies the consequences.",
+        "dangerDay": "sex_dangerday_creampie (危险日生中出合意): penis-in-vagina while the vagina's owner is on a danger day - actor tag dangerDay from UtilityEX.GetActorTag (ReproductionUtility.IsDangerDay: ovulation phase / estrus). It stacks with sex_vaginal. SoftEvent: an accepted act still missing it plays the condom demand OnAPRefuse_DangerDay (same answers as OnAPRefuse_Unprotected); ignoring it lets the act go on, and a creampie applies the consequences.",
         "protection": "Context tag condom / partner_condom: the granter's / partner's organ in this act wears an empty condom (EvaluationPackage.IsActOrganProtected, EVP_ActOrgans - the chosen organ, or the one the pick will prefer). sex_unprotected and sex_dangerday_creampie exclude partner_condom, sex_unprotected_penis excludes condom (the granter's own penis); a filled condom is not protection.",
         "charaReq": "Optional CharaReq: what the granter's body needs for the permission to concern them at all - body-aware, never gender (Docs/Interactions/Plan_PermissionApplicability.md). Not met = the rules never match, no consequences, not requestable, and the dialogue box is hidden for that target (PermissionService.IsApplicable). A futa meets both [vagina] and [penis]; each act only matches the side it uses. Structural fields only (BodyTags, requireSlots, requireFertileWomb, race keywords, actor baseID, allowPlayer / allowNPC): cached per character until its body's parts change (Character_Body.IsPermissionApplicable); requireConscious / requireAction are turned off on load and other live fields are reported. requireFertileWomb = a registered womb that is not Womb_Infertile.",
         "penisSide": "permission_sex_unprotected_penis: the penis owner's side of going raw (granter = body_penis, partner_body_vagina, own organ without condom). SoftEvent: the demand OnAPRefuse_Unprotected_Penis (granter asks for a condom: put it on them / they put it on themselves, ignore, give up). No safe-day claim here: it would repeat the ordinary request that already failed. permission_sex_dangerday_creampie_penis (危险日内射, same request requirements as the vagina owner's danger-day permission) adds the context tag partner_dangerDay (the partner is on a danger day with a fertile womb - EVP_Permissions.CollectPermissionPartnerTags); listed first so its demand OnAPRefuse_DangerDay_Penis plays when both are missing. Its safe-day claim is always a lie and decides as permission_sex_unprotected_penis (safeDayClaimDecisionID - he believes it is safe): existing effective ordinary permission suffices, otherwise its request requirements decide, no roll. Accepted = every missing permission the demand covers granted as Temporary (ends with the scene), preserving existing ordinary permission. No consequences (fixed penalty only); lie fallout on a later pregnancy is not implemented. Penile acts otherwise stay under intimacy_high.",
@@ -127,6 +127,30 @@
                 "rules": [
                     { "RequiredCOMTags": ["sex"], "ExcludeCOMTags": ["followRequest"] },
                     { "RequiredCOMTags": ["permission_intimacy_high"], "ExcludeCOMTags": ["followRequest"] }
+                ]
+            },
+            {
+                "$type": "PermissionDefinition_ShareBed, Assembly-CSharp",
+                "ID": "permission_share_bed",
+                "displayName": "permission_share_bed_displayName",
+                "charaReq": { "forbidRaceKeywords": ["animal"] },
+                "normalGrantRelationshipTags": ["sexual_partner"],
+                "requestable": true,
+                "requestRequirements": [ {
+                    "requireScore": [ { "requireScoreID": "Trust", "operand": "gte", "value": 25 }, { "requireScoreID": "Goodwill", "operand": "gte", "value": 40 } ],
+                    "requireScoreCompare": [ { "requireScoreID": "Goodwill", "operand": "gt", "compareScoreID": "Badwill", "compareScoreMult": 1.0 } ]
+                } ],
+                "requestModifiers": [
+                    { "displayName": "permission_request_partner", "relationshipTags": ["sexual_partner"], "thresholdScale": 0.8 },
+                    { "displayName": "permission_request_caring_medium", "traitID": "trait_Chastity_caring", "thresholdScale": 1.25 },
+                    { "displayName": "permission_request_indifferent_medium", "traitID": "trait_Chastity_indifferent", "thresholdScale": 0.75 },
+                    { "displayName": "permission_request_innocent", "traitID": "trait_Chastity_innocent", "thresholdScale": 0.25 }
+                ],
+                "forcedAttitudePenalty": 35,
+                "missingPermissionPenalty": -10,
+                "holderRole": "CheckTarget",
+                "rules": [
+                    { "RequiredOwnerTags": ["sleep_together"], "RequiredCOMTags": ["sleep"] }
                 ]
             },
             {

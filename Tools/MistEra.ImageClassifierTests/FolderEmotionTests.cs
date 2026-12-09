@@ -7,6 +7,46 @@ using Newtonsoft.Json.Linq;
 
 static class FolderEmotionTests
 {
+    public static void RunFolderFilenameHints(ImageRules rules, Assertions checks)
+    {
+        checks.Test("kissing is lovestruck only when the portrait folder decides", () =>
+        {
+            var folder = Path.Combine(Path.GetTempPath(), "mistera_folder_hint_" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+            try
+            {
+                var store = new ImageTagStore(folder);
+                foreach (var path in new[] { "sample_kissing.webp", "portrait/sample_kissing.webp", "human/sample_kissing.webp" })
+                {
+                    var absolute = store.AbsolutePath(path);
+                    Directory.CreateDirectory(Path.GetDirectoryName(absolute));
+                    File.WriteAllText(absolute, "isolated dummy");
+                    var info = new FileInfo(absolute);
+                    var record = RegressionTests.Record(("1girl", 0.99f), ("solo", 0.99f));
+                    record.path = path;
+                    record.originalName = "sample_kissing.webp";
+                    record.size = info.Length;
+                    record.mtime = new DateTimeOffset(info.LastWriteTimeUtc, TimeSpan.Zero).ToUnixTimeMilliseconds();
+                    store.Append(record);
+                }
+
+                foreach (var folderDecides in new[] { true, false })
+                {
+                    var analysis = ImageAnalysis.Run(folder, rules.sourcePath, rules.CollectTags(), folderDecides);
+                    checks.Equal(3, analysis.results.Count, "All isolated records analyzed");
+                    foreach (var row in analysis.results)
+                    {
+                        bool portrait = folderDecides && row.record.path.StartsWith("portrait/", StringComparison.Ordinal);
+                        Named(checks, row, portrait ? "portrait" : "human", portrait ? "lovestruck" : "kissing_oral_tongue");
+                        checks.Equal("human", row.byFolder ? row.rulesCategoryId : row.CategoryId, "Automatic routing still sees the action hint");
+                        checks.Equal("kissing", row.filenameHint, "Matched alias");
+                    }
+                }
+            }
+            finally { Directory.Delete(folder, true); }
+        });
+    }
+
     public static void Run(ImageClassifierEngine engine, ImageRules rules, ImageTagStore store, Assertions checks)
     {
         var tentacle = rules.categories.Single(c => c.id == "tentacle");
@@ -15,6 +55,7 @@ static class FolderEmotionTests
         var storeBefore = JsonConvert.SerializeObject(store.Records);
 
         PerformFolderTests(rules, checks);
+        RunFolderFilenameHints(rules, checks);
 
         // State sets are sorted by hand into their own work folder (user decision 2026-11-13): a detected state never selects a folder.
         foreach (var state in new[] { "sleeping", "pregnant", "mindcontrolled" })

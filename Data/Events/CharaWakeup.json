@@ -41,10 +41,12 @@
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "wake_mode",
                         "options": [
                             { "option": "follower callbacks only", "self_chara_conditions": [{ "parameters": ["isInTargets", "wake_followers"] }], "Results": [{ "Type": "JumpToLabel", "arguments": ["", "callbacks"] }] },
+                            { "option": "same bed group after bedtime sex", "self_chara_conditions": [{ "parameters": ["appendStringEquals", "wake_after_bedtime_sex", "true"] }], "target_chara_conditions": { "wake_bedtime_sex_partners": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "wake_together_after_sex"] }] },
                             { "option": "same bed group", "target_chara_conditions": { "waking_together": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "wake_together"] }] },
                             { "option": "singleton including no bed", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "wake_solo"] }] }
                         ]
                     },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "wake_together_after_sex", "line": "wake_group_after_bedtime_sex", "nextEntryLabel": "callbacks" },
                     { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "wake_together", "line": "wake_group", "nextEntryLabel": "callbacks" },
                     { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "wake_solo", "line": "event_OnCharaWakeUp_ev01", "nextEntryLabel": "callbacks" },
                     {
@@ -102,6 +104,15 @@
                         "label": "greeting_prior",
                         "options": [
                             {
+                                "option": "NPC leader to bedtime sex partner",
+                                "self_chara_conditions": [{ "parameters": ["excludePlayer"] }, { "parameters": ["isConscious"] }, { "parameters": ["appendStringEquals", "wake_after_bedtime_sex", "true"] }],
+                                "target_chara_conditions": { "wake_bedtime_sex_partners": [{ "parameters": ["exists"] }] },
+                                "Results": [
+                                    { "Type": "GetKojoEntry", "arguments": [ "self", "wake_bedtime_sex_partners", "OnCharaWakeUp_AfterBedtimeSex", "wakeTogetherSelfKojo", "replace" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "greeting" ] }
+                                ]
+                            },
+                            {
                                 "option": "NPC leader to actual waking companion",
                                 "self_chara_conditions": [{ "parameters": ["excludePlayer"] }, { "parameters": ["isConscious"] }],
                                 "target_chara_conditions": { "waking_together": [{ "parameters": ["exists"] }] },
@@ -125,6 +136,7 @@
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "together_reply_prior",
                         "options": [
+                            { "option": "NPC bedtime sex partner to conscious leader", "self_chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["appendStringEquals", "wake_after_bedtime_sex", "true"] }], "target_chara_conditions": { "wake_bedtime_sex_partners": [{ "parameters": ["exists"] }, { "parameters": ["excludePlayer"] }, { "parameters": ["isConscious"] }] }, "Results": [{ "Type": "GetKojoEntry", "arguments": ["wake_bedtime_sex_partners", "self", "OnCharaWakeUp_AfterBedtimeSex", "wakeTogetherReplyKojo", "replace"] }, { "Type": "JumpToLabel", "arguments": ["", "together_reply"] }] },
                             { "option": "NPC companions to conscious leader", "self_chara_conditions": [{ "parameters": ["isConscious"] }], "target_chara_conditions": { "together_npcs": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "GetKojoEntry", "arguments": ["together_npcs", "self", "OnCharaWakeUp_WakeTogetherGreeting", "wakeTogetherReplyKojo", "replace"] }, { "Type": "JumpToLabel", "arguments": ["", "together_reply"] }] },
                             { "option": "no reply", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "sleepers_prior"] }] }
                         ]
@@ -213,6 +225,7 @@
                 "wake_player_separator": "<align=\"center\">----- 醒来 -----</align>",
                 "event_OnCharaWakeUp_ev01":"$currentTime$ - $self.name$睁开眼睛，周围的轮廓逐渐清晰。",
                 "wake_group": "$currentTime$ - $waking_group.name$在$wakeBedName$上相继醒来，身旁的睡意与轻微动静交织在一起。",
+                "wake_group_after_bedtime_sex": "$currentTime$ - $waking_group.name$在$wakeBedName$上相继醒来，凌乱的被褥间仍残留着昨夜缠绵后的温热与慵懒。",
                 "wake_tired_description": "$wake_tired.name$的头发睡得凌乱，衣着也有些不整，眼皮沉重，仍是一副没睡醒的模样。",
                 "wake_rested_description": "$wake_rested.name$的神色舒缓，目光渐渐清亮，比入睡前多了几分精神。",
                 "wake_sleepers": "$still_sleeping.name$仍在$wakeBedName$上安睡，姿势未变，没有醒来，也没有出声。",
@@ -224,6 +237,7 @@
                 "wake_player_separator": "<align=\"center\">----- Waking Up -----</align>",
                 "event_OnCharaWakeUp_ev01":"$currentTime$ - $self.name$ opens their eyes as the surroundings gradually come into focus.",
                 "wake_group": "$currentTime$ - $waking_group.name$ wake close together on $wakeBedName$, amid lingering drowsiness and small sounds nearby.",
+                "wake_group_after_bedtime_sex": "$currentTime$ - $waking_group.name$ wake close together on $wakeBedName$, a warm, languid glow from last night still lingering beneath the tangled sheets.",
                 "wake_tired_description": "$wake_tired.name$ have tousled hair, disordered clothing and heavy eyes, still looking far from properly awake.",
                 "wake_rested_description": "$wake_rested.name$ look more at ease, their gaze gradually clearing, with a little more freshness than before sleep.",
                 "wake_sleepers": "$still_sleeping.name$ remain asleep on $wakeBedName$, unmoving, without waking or speaking.",

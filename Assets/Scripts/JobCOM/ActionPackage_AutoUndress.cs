@@ -11,6 +11,9 @@ using System.Linq;
 /// </summary>
 public abstract partial class ActionPackage
 {
+    /// <summary>Opt-in for event-driven sex APs (EventAPPreview.autoUndress / canExecuteCOM): enables AutoUndressUtility
+    /// outside Job_Sex_Group for non-event-gated covering/occupying equipment.</summary>
+    [JsonIgnore] public bool AllowAutoUndress = false;
     /// <summary>
     /// GetValidVariant's second pass (Evaluate): the strict pass found no variant, so coverage over minRevealingScore counts
     /// as met when the covering pieces can come off (AutoUndressUtility.TryClearCoverage). True after Evaluate = this
@@ -188,6 +191,53 @@ public abstract partial class ActionPackage
             scene.InjectPackage(resume, true);
             resume = null;
         });
+        return true;
+    }
+
+    /// <summary>
+    /// Event-driven auto-undress (ExecuteAPOnSingleChara): synchronously removes covering/occupying non-event-gated
+    /// pieces right before executing the AP. Returns false (with FailureReason set) if a piece could not be removed.
+    /// </summary>
+    internal bool TryApplyAutoUndressImmediate(MessageCollect m)
+    {
+        if (!AllowAutoUndress || !AutoUndressUtility.Allows(this)) return true;
+        var plan = GetAutoUndressPlan();
+        var room = PackageRoom;
+        if (AutoUndressIncomplete)
+        {
+            FailureReason = LocalizeDictionary.QueryThenParse("ui_sex_autoUndressStale");
+            tooltip.Add(FailureReason);
+            return false;
+        }
+        if (plan.Count == 0) return true;
+
+        var campaign = scr_System_CampaignManager.current;
+        var firstDoer = doer.Count > 0 ? doer[0] : null;
+        var changed = new List<Character_Trainable>();
+        foreach (var piece in plan)
+        {
+            var wearer = campaign.FindInstanceByID(piece.wearerRef);
+            int itemRef = piece.itemRefID;
+            if (wearer?.Body == null || !wearer.Body.IsEquipped(itemRef)) continue;
+            var item = wearer.Body.ResolveEquip(itemRef);
+            string itemName = item?.DisplayName ?? "";
+            var initiator = DoerRefs.Contains(wearer.RefID) || firstDoer == null ? wearer : firstDoer;
+            wearer.RequestUnequipItem(itemRef, -1, true, initiator == wearer, null, null, initiator);
+            if (!wearer.Body.IsEquipped(itemRef))
+            {
+                if (!changed.Contains(wearer)) changed.Add(wearer);
+                m?.AddMessage_Before(new DescriptionCollector(LocalizeDictionary.QueryThenParse("ui_sex_autoUndressLog")
+                    .Replace("$doer$", initiator.FirstName).Replace("$name$", wearer.FirstName).Replace("$item$", itemName),
+                    new List<int>() { wearer.RefID, initiator.RefID }), room);
+                continue;
+            }
+            foreach (var c in changed) c.NotifyConsciousClothingChange(BodyEquipLayer.None);
+            FailureReason = LocalizeDictionary.QueryThenParse("ui_sex_autoUndressFailed")
+                .Replace("$items$", LocalizeDictionary.QueryThenParse("ui_sex_autoUndressPiece").Replace("$name$", wearer.FirstName).Replace("$item$", itemName));
+            tooltip.Add(FailureReason);
+            return false;
+        }
+        foreach (var c in changed) c.NotifyConsciousClothingChange(BodyEquipLayer.None);
         return true;
     }
 

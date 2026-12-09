@@ -14,6 +14,41 @@
                     { "floorID": "floor_jp_camp_single", "roomID": "camp_single_room" }
                 ],
                 "mealHours": []
+            },
+            {
+                "ID": "jp_home_tpl_camp_tent",
+                "overrideMapFloorDisplay": false,
+                "isPublic": false,
+                "showLockedFloors": true,
+                "isRentingFloor": false,
+                "setPrivateRoomOwner": false,
+                "mainExit": { "roomID": "camp_tent_room", "exitCost": 1 },
+                "rooms": [
+                    { "floorID": "floor_jp_camp_tent", "roomID": "camp_tent_room" }
+                ],
+                "mealHours": [],
+                "houseAdaptation": {
+                    "memberRules": [
+                        {
+                            "memberTypeIDs": ["membertype_house_pet"],
+                            "roomID": "camp_tent_room",
+                            "onlyWhenFull": true,
+                            "furnitureIDs": ["furniture_pet_house"]
+                        },
+                        {
+                            "memberTypeIDs": ["membertype_prisoner"],
+                            "roomID": "camp_tent_room",
+                            "furnitureIDs": ["furniture_prison_containment_spot"]
+                        },
+                        {
+                            "actorTags_any": ["human", "humanoid"],
+                            "roomID": "camp_tent_room",
+                            "onlyWhenFull": true,
+                            "furnitureIDs": ["furniture_camp_sleeping_bag"]
+                        }
+                    ],
+                    "spareRoomPresets": []
+                }
             }
         ],
         "floorPlans": [
@@ -28,6 +63,26 @@
                         "ID": "camp_single_room",
                         "displayName": "camp_single_room",
                         "allowPublicAccess": true,
+                        "hideOnMap": true,
+                        "noCleaning": true,
+                        "connects": [],
+                        "furnitureIDs": ["furniture_camp_sleeping_bag", "furniture_marker_camp_rest"],
+                        "roomImagePath": "Media_UI_Scenario_Background/BG_RiversideRoad.jpg",
+                        "roomImagePath_Night": "Media_UI_Scenario_Background/BG_RiversideRoad.jpg"
+                    }
+                ]
+            },
+            {
+                "ID": "floor_jp_camp_tent",
+                "_comment_art": "Room definition container, not an instantiated floor. Placeholder background; the tent attaches directly to its district without a separate entrance room.",
+                "imagePath": "Media_UI_Scenario_Background/BG_RiversideRoad.jpg",
+                "isFloorPlan": false,
+                "mapExit": "camp_tent_room",
+                "rooms": [
+                    {
+                        "ID": "camp_tent_room",
+                        "displayName": "camp_tent_room",
+                        "allowPublicAccess": false,
                         "hideOnMap": true,
                         "noCleaning": true,
                         "connects": [],
@@ -67,6 +122,8 @@
             "zh-cn": {
                 "jp_home_tpl_camp_single": "单人营地",
                 "camp_single_room": "营地",
+                "jp_home_tpl_camp_tent": "帐篷营地",
+                "camp_tent_room": "帐篷",
                 "furniture_camp_sleeping_bag": "睡袋",
                 "furniture_marker_camp_rest": "休息处"
             }

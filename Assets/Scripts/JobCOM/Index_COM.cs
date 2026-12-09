@@ -313,6 +313,8 @@ public class Index_COM : I_IndexHasID, I_SerializationCallbackReceiver, I_NeedLa
                         newCOM1.generatorTemplatePath = "GenerateCOM.targetCOMClass";
                         newCOM1.generatorItemID = item.ID;
                         newCOM1.InitializeChildCOM(com, item);
+                        if (item.expEventConfig != null) newCOM1.expEventConfig = item.expEventConfig;
+                        else if (newCOM1.expEventConfig == null && com.expEventConfig != null) newCOM1.expEventConfig = com.expEventConfig;
 
                         if (hideChild) newCOM1.isHiddenChild = true;
 

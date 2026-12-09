@@ -1,0 +1,53 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_talk_topic_complaining",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_owner"],
+                                "requireEPSuccessGTE": "Success"
+                            },
+                            "_comment": "倾诉方（话题拥有者）｜对方认真倾听（判定成功）",
+                            "responses": [
+                                "com_interaction_talk_topic_complaining_Owner_Success_1",
+                                "com_interaction_talk_topic_complaining_Owner_Success_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "selfTags": ["topic_owner"],
+                                "requireEPSuccessLTE": "Failure"
+                            },
+                            "_comment": "倾诉方（话题拥有者）｜对方敷衍走神（判定失败）",
+                            "responses": [
+                                "com_interaction_talk_topic_complaining_Owner_Fail_1",
+                                "com_interaction_talk_topic_complaining_Owner_Fail_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_interaction_talk_topic_complaining_Owner_Success_1": "「唉，跟你吐完槽心里舒服多了……」",
+                "com_interaction_talk_topic_complaining_Owner_Success_2": "「对吧对吧！你也觉得太过分了对吧！」",
+                "com_interaction_talk_topic_complaining_Owner_Fail_1": "「……你根本就没在听嘛。」",
+                "com_interaction_talk_topic_complaining_Owner_Fail_2": "「喂，我正吐槽呢，你走什么神啊……」"
+            },
+            "en-us": {
+                "com_interaction_talk_topic_complaining_Owner_Success_1": "\"Sigh... venting to you made me feel a lot better.\"",
+                "com_interaction_talk_topic_complaining_Owner_Success_2": "\"Right?! You think that was totally unreasonable too, right?!\"",
+                "com_interaction_talk_topic_complaining_Owner_Fail_1": "\"...You weren't even listening, were you.\"",
+                "com_interaction_talk_topic_complaining_Owner_Fail_2": "\"Hey, I'm in the middle of venting here, stop zoning out...\""
+            }
+        }
+    }
+}

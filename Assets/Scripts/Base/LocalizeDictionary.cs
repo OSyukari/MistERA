@@ -30,6 +30,12 @@ public class LocalizeDictionary : MonoBehaviour
         _cacheResult[ID] = result;
         return result;
     }
+    public static bool HasKey(string ID)
+    {
+        if (string.IsNullOrEmpty(ID) || Instance?.Index == null) return false;
+        return Instance.Index.HasKey(ID);
+    }
+
     public static void ClearCache()
     {
         _cacheResult.Clear();
@@ -86,6 +92,13 @@ public class Dictionary_Index : I_IndexMergeable
             //this.Entries[entry.Key] = new SortedDictionary<string, string>(tempdic);
         }
         
+    }
+
+    public bool HasKey(string ID)
+    {
+        if (string.IsNullOrEmpty(ID) || Entries == null) return false;
+        return (Entries.ContainsKey(cachedLang) && Entries[cachedLang].ContainsKey(ID))
+            || (Entries.ContainsKey(defaultLang) && Entries[defaultLang].ContainsKey(ID));
     }
 
     /// <summary>

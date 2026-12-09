@@ -58,6 +58,7 @@ public class MasterList
                 list.Add(Ranks);
                 list.Add(ReputationClasses);
                 list.Add(PermissionDefinitions);
+                list.Add(TalkTopics);
             }
             return list;
         }
@@ -124,6 +125,7 @@ public class MasterList
     /// <summary> world reputation mod classes (Reputation.cs) </summary>
     public Index_ReputationClasses ReputationClasses = new Index_ReputationClasses();
     public Index_PermissionDefinitions PermissionDefinitions = new Index_PermissionDefinitions();
+    public Index_TalkTopics TalkTopics = new Index_TalkTopics();
     public void MergeWith(MasterList list)
     {
         for (int i = 0; i < this.List.Count; i++)

@@ -13,7 +13,7 @@
     "floors": [],
     "mealHours": [],
     "salesCurrency": "currency_JPY",
-    "_comment_salesInventory": "Common womenswear is stocked by tag. The basic bra and panties are stocked by ID.",
+    "_comment_salesInventory": "Common womenswear is stocked by tag; basics and specialty outfits are stocked by ID.",
     "salesInventory": [
         {
             "matchByTags": [
@@ -22,7 +22,11 @@
             ]
         },
         { "matchByID": "clothing_skin_bra" },
-        { "matchByID": "clothing_skin_panty" }
+        { "matchByID": "clothing_skin_panty" },
+        { "matchByID": "clothing_jp_inner_leather_shoes" },
+        { "matchByID": "clothing_jp_inner_maid_uniform" },
+        { "matchByID": "clothing_jp_charx_hikari_yukata" },
+        { "matchByID": "clothing_jp_charx_wedding_gown" }
     ],
     "workModules": [],
     "managerBaseIDs": [

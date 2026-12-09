@@ -427,6 +427,22 @@ public class Character_Personality
     /// </summary>
     public MessageCollect_KojoEntry GetKOJOMessage(KojoCollector kol)
     {
+        if (kol.Owner.RefID != 0 && kol.kojoFallbackKeys != null && kol.kojoFallbackKeys.Count > 0)
+        {
+            var originalEventID = kol.eventID;
+            for (int i = 0; i < kol.kojoFallbackKeys.Count; i++)
+            {
+                kol.eventID = kol.kojoFallbackKeys[i];
+                var tiered = GetKOJOMessage_Command(kol);
+                if (HasKojoText(tiered))
+                {
+                    kol.eventID = originalEventID;
+                    return tiered;
+                }
+            }
+            kol.eventID = originalEventID;
+        }
+
         var message = GetKOJOMessage_Command(kol);
         if (kol.Owner.RefID == 0 || HasKojoText(message)) return message;
 

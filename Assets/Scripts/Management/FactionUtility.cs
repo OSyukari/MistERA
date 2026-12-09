@@ -622,13 +622,16 @@ public static class FactionUtility
                 if (preferredBedType != null)
                 {
                     var bedType = job.ParentInstance?.FurnitureBase?.BedTypeID;
-                    if (string.IsNullOrEmpty(bedType)) bedTier = 4;
+                    if (string.IsNullOrEmpty(bedType)) bedTier = 8;
                     else
                     {
                         // IsOwner performs the existing lazy ownership initialization before the local gate.
                         bool owned = job.IsOwner(chara.RefID);
                         if (!job.CanAutonomouslyUseBed(chara)) continue;
-                        bedTier = bedType == preferredBedType ? (owned ? 0 : 1) : (owned ? 2 : 3);
+                        bool joinPartner = job.HasPermittedSleepPartner(chara);
+                        bool occupiedUnowned = !owned && job.OccupantRefs.Count > 0 && !job.OccupantRefs.Contains(chara.RefID);
+                        int rank = joinPartner ? 0 : (owned ? 1 : (occupiedUnowned ? 3 : 2));
+                        bedTier = bedType == preferredBedType ? rank : rank + 4;
                     }
                 }
                 float value = heuristic(job, chara, cachedResult);

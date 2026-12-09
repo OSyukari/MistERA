@@ -357,9 +357,47 @@ public static class UtilityEX
     /// <param name="s"></param>
     /// <param name="separator"></param>
     /// <returns></returns>
+    static string ResolveLocalizedLookupKey(EventInstance owner, string s)
+    {
+        if (string.IsNullOrEmpty(s) || owner == null || owner.AppendStrings == null) return s;
+
+        string ExpandAppendTokens(string raw)
+        {
+            if (raw.IndexOf('$') < 0) return raw;
+            string expanded = raw;
+            foreach (var kvp in owner.AppendStrings)
+            {
+                if (kvp.Value == null || kvp.Value.Count < 1) continue;
+                expanded = expanded.Replace($"${kvp.Key}$", String.Join(",", kvp.Value));
+            }
+            return expanded;
+        }
+
+        if (s.IndexOf('|') >= 0)
+        {
+            var candidates = s.Split('|');
+            string lastExpanded = s;
+            for (int i = 0; i < candidates.Length; i++)
+            {
+                string candidate = ExpandAppendTokens(candidates[i].Trim());
+                lastExpanded = candidate;
+                if (LocalizeDictionary.HasKey(candidate)) return candidate;
+            }
+            return lastExpanded;
+        }
+
+        if (s.IndexOf('$') >= 0 && !LocalizeDictionary.HasKey(s))
+        {
+            string expanded = ExpandAppendTokens(s);
+            if (expanded != s && LocalizeDictionary.HasKey(expanded)) return expanded;
+        }
+
+        return s;
+    }
+
     public static string ParseEventEntry(EventInstance owner, string s, string separator = ",")
     {
-        var newString = LocalizeDictionary.QueryThenParse( s);
+        var newString = LocalizeDictionary.QueryThenParse(ResolveLocalizedLookupKey(owner, s));
         newString = newString.Replace("$currentDate$", scr_System_Time.current.getCurrentTime().ToString());
         newString = newString.Replace("$currentDateShort$", scr_System_Time.current.getCurrentTime().ToString("MM/dd hh:mm tt"));
         newString = newString.Replace("$currentTime$", scr_System_Time.current.getCurrentTime().ToString("hh:mm tt"));
@@ -1262,6 +1300,7 @@ public static class UtilityEX
         if (role != "") tags.Add(role);
         if (owner.isRestrained) tags.Add("restrained");
         if (owner.Body != null) tags.AddRange(owner.Body.ExposedPortraitKeys);
+        owner.PortraitManager?.AddGlobalEquipmentTags(tags);
         if (ep.targetCOM != null) ep.targetCOM.AddPortraitTags(tags, role);
         AddPortraitDisplayTags(tags);
         Utility.DistinctInPlace(tags);
@@ -1328,6 +1367,127 @@ public static class UtilityEX
                     {
                         targetStat.Debug_ModFinalValue(numbers);
                         parsedSuccessful = true;
+                    }
+                }
+                break;
+            case "modstatus": // modify a character Status (exact ID) or StatusEx (debug severity mod) by ID
+                {
+                    var cm = scr_System_CampaignManager.current;
+                    var target = cm != null && cm.ConsoleTargetEX && cm.CurrentTargetEX != null
+                        ? cm.CurrentTargetEX
+                        : cm?.CurrentTarget;
+                    if (target == null || target.Stats == null)
+                    {
+                        Debug.LogError("modstatus: error target null");
+                        break;
+                    }
+                    if (parsed.Count() < 3 || !float.TryParse(parsed[2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float statusValue))
+                    {
+                        Debug.LogError("modstatus: expected [str statusID] [float value] [optional int duration]");
+                        break;
+                    }
+                    bool hasDuration = parsed.Count() >= 4;
+                    int statusDuration = -1;
+                    if (hasDuration && !int.TryParse(parsed[3], out statusDuration))
+                    {
+                        Debug.LogError("modstatus: invalid duration argument (expected int)");
+                        break;
+                    }
+
+                    string statusID = parsed[1];
+                    var existingStatus = target.Stats.FindStatusByExactID(statusID);
+                    if (existingStatus != null || scr_System_Serializer.current.GetByNameOrID_Status_Base(statusID) != null)
+                    {
+                        float before = existingStatus?.Severity ?? 0f;
+                        var modded = target.Stats.ModStatusByExactID(statusID, statusValue, statusDuration, hasDuration);
+                        if (modded != null)
+                        {
+                            Debug.Log($"modstatus [{target.RefID} {target.FullName}] Status [{statusID}]: {before} -> {modded.Severity} (delta {statusValue}, index {modded.SeverityIndex}, duration {modded.duration})");
+                            parsedSuccessful = true;
+                        }
+                    }
+                    else
+                    {
+                        var statusEx = target.Stats.FindStatusEXByExactID(statusID);
+                        if (statusEx != null)
+                        {
+                            float before = statusEx.Severity;
+                            statusEx.DebugSeverityMod += statusValue;
+                            statusEx.MarkStatDirty();
+                            statusEx.ClearCache();
+                            target.Stats.NotifyStatModsChanged();
+                            Debug.Log($"modstatus [{target.RefID} {target.FullName}] StatusEx [{statusID}]: {before} -> {statusEx.Severity} (debugMod {statusEx.DebugSeverityMod}, index {statusEx.SeverityIndex})");
+                            parsedSuccessful = true;
+                        }
+                        else
+                        {
+                            Debug.LogError($"modstatus: cannot find status or statusEx [{statusID}] on [{target.RefID} {target.FullName}]");
+                        }
+                    }
+                }
+                break;
+            case "statusrankup": // shift a character Status or StatusEx by +rank severity tiers, setting severity to the target tier's max threshold
+                {
+                    var cm = scr_System_CampaignManager.current;
+                    var target = cm != null && cm.ConsoleTargetEX && cm.CurrentTargetEX != null
+                        ? cm.CurrentTargetEX
+                        : cm?.CurrentTarget;
+                    if (target == null || target.Stats == null)
+                    {
+                        Debug.LogError("statusrankup: error target null");
+                        break;
+                    }
+                    if (parsed.Count() < 3 || !int.TryParse(parsed[2], out int rankDelta))
+                    {
+                        Debug.LogError("statusrankup: expected [str statusID] [int rank]");
+                        break;
+                    }
+
+                    string statusID = parsed[1];
+                    var existingStatus = target.Stats.FindStatusByExactID(statusID);
+                    if (existingStatus != null || scr_System_Serializer.current.GetByNameOrID_Status_Base(statusID) != null)
+                    {
+                        float before = existingStatus?.Severity ?? 0f;
+                        var ranked = target.Stats.RankUpStatusByExactID(statusID, rankDelta, out int oldIndex, out int targetIndex);
+                        if (ranked != null)
+                        {
+                            Debug.Log($"statusrankup [{target.RefID} {target.FullName}] Status [{statusID}]: tier {oldIndex} -> {ranked.SeverityIndex} (target {targetIndex}, severity {before} -> {ranked.Severity})");
+                            parsedSuccessful = true;
+                        }
+                        else
+                        {
+                            Debug.LogError($"statusrankup: Status [{statusID}] has no variants");
+                        }
+                    }
+                    else
+                    {
+                        var statusEx = target.Stats.FindStatusEXByExactID(statusID);
+                        if (statusEx != null)
+                        {
+                            var variants = statusEx.BaseRef?.variants;
+                            if (variants == null || variants.Count == 0)
+                            {
+                                Debug.LogError($"statusrankup: StatusEx [{statusID}] has no variants");
+                                break;
+                            }
+                            float before = statusEx.Severity;
+                            int oldIndex = statusEx.SeverityIndex;
+                            int targetIndex = Math.Clamp(oldIndex + rankDelta, 0, variants.Count - 1);
+                            float baseValue = statusEx.UnclampedSeverity - statusEx.DebugSeverityMod;
+                            float targetValue = statusEx.BaseRef.variationMode.variationType == StatusEx_Base.Status_Variation_Type.summation_capmod
+                                ? targetIndex
+                                : variants[targetIndex].threshold;
+                            statusEx.DebugSeverityMod = targetValue - baseValue;
+                            statusEx.MarkStatDirty();
+                            statusEx.ClearCache();
+                            target.Stats.NotifyStatModsChanged();
+                            Debug.Log($"statusrankup [{target.RefID} {target.FullName}] StatusEx [{statusID}]: tier {oldIndex} -> {statusEx.SeverityIndex} (target {targetIndex}, severity {before} -> {statusEx.Severity}, debugMod {statusEx.DebugSeverityMod})");
+                            parsedSuccessful = true;
+                        }
+                        else
+                        {
+                            Debug.LogError($"statusrankup: cannot find status or statusEx [{statusID}] on [{target.RefID} {target.FullName}]");
+                        }
                     }
                 }
                 break;
@@ -1730,7 +1890,7 @@ public static class UtilityEX
                 break;
             case "remotecall":
                 {
-                    // remotecall [optional int refID] [optional bool bypassItemCheck] - initiates a remote phone call from player to target (or CurrentTarget)
+                    // remotecall [optional int refID] [optional bool bypassItemCheck] - initiates a remote phone call from player to target (or CurrentTarget); never checks the remote contact
                     var cm = scr_System_CampaignManager.current;
                     var player = cm?.Player;
                     Character_Trainable callTarget = cm != null && cm.ConsoleTargetEX && cm.CurrentTargetEX != null
@@ -1747,8 +1907,8 @@ public static class UtilityEX
                         Debug.LogError("remotecall: valid non-player target required (remotecall [optional int refID] [optional bool true/false])");
                         break;
                     }
-                    bool ok = RemoteCommunicationUtility.TryStartCall(player, callTarget, bypassItemCheck: bypassItemCheck);
-                    Debug.Log($"remotecall -> [{callTarget.RefID} {callTarget.FullName}] state={RemoteCommunicationUtility.GetRemoteGreetingState(callTarget)} canAnswer={RemoteCommunicationUtility.CanAnswerCall(callTarget)} bypassItemCheck={bypassItemCheck} started={ok}");
+                    bool ok = RemoteCommunicationUtility.TryStartCall(player, callTarget, bypassItemCheck: bypassItemCheck, bypassContactCheck: true);
+                    Debug.Log($"remotecall -> [{callTarget.RefID} {callTarget.FullName}] state={RemoteCommunicationUtility.GetRemoteGreetingState(callTarget)} canAnswer={RemoteCommunicationUtility.CanAnswerCall(callTarget)} hasContact={RemoteCommunicationUtility.HasRemoteContact(player, callTarget)} bypassItemCheck={bypassItemCheck} started={ok}");
                     parsedSuccessful = ok;
                 }
                 break;

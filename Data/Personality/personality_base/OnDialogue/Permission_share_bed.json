@@ -1,0 +1,72 @@
+{
+    "_doc": "口上loose entry文件：许可「同床共枕」（share_bed，允许与对方同床入睡）的请求口上。供 Data/Events/OnDialogue_Permissions 与 EvaluationPackage.RequestMissingPermissions 检索，无通用兜底。",
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "permission_share_bed_Request",
+                    "_comment": "玩家想请求同床共枕许可，刚开口、尚未说明。男性NPC对此的反应。全年龄。",
+                    "variants": [ { "responses": [
+                        "\"嗯？怎么了，想商量什么？\"",
+                        "\"睡觉的事？说说看。\"",
+                        "\"有话直说就好。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "permission_share_bed_Granted",
+                    "_comment": "答应给予同床共枕许可（菜单请求获准，或一起睡觉指令中被自动请求获准）。男性说话者。全年龄。",
+                    "variants": [ { "responses": [
+                        "\"……行，一起睡吧，我不介意。\"\n%%permission_share_bed_consent%%",
+                        "\"床够大，你想一起睡就过来吧。\"\n%%permission_share_bed_consent%%",
+                        "\"可以，有你在旁边睡得也踏实些。\"\n%%permission_share_bed_consent%%"
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "permission_share_bed_Refused",
+                    "_comment": "拒绝给予同床共枕许可。男性NPC，委婉为主，不过度激烈。全年龄。",
+                    "variants": [ { "responses": [
+                        "\"抱歉，我还是习惯一个人睡。\"",
+                        "\"同床共枕……现在还不太合适吧。\"",
+                        "\"还是算了，各自睡比较自在。\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "permission_share_bed_LowConsciousness",
+                    "_comment": "意识模糊时被拉去同床入睡，迷迷糊糊地察觉。男性说话者。全年龄。",
+                    "variants": [ { "responses": [
+                        "\"……嗯？……谁在旁边……\"",
+                        "\"……困死了……随便吧……\"",
+                        "\"……唔……别占太多地方……\""
+                    ] } ],
+                    "template": "response"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "permission_share_bed_LowConsciousness_Climax",
+                    "_comment": "意识模糊且正处于高潮时。男性说话者。全年龄、含蓄。",
+                    "variants": [ { "responses": [
+                        "\"……哈……等……\"",
+                        "\"……现在……别……\"",
+                        "\"……唔……什么……\""
+                    ] } ],
+                    "template": "response"
+                }
+            }
+        ]
+    }
+}

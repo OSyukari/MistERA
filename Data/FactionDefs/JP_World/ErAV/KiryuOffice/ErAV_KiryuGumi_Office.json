@@ -17,6 +17,12 @@
                         "nameOverwrite": "ErAV_KiryuGumi_Office"
                     }
                 ],
+                "_comment_downtown": "Lives in Downtown (繁华街), no world door of its own: South exit <-> jp_downtown hidden exit to_ErAV_KiryuGumi_Office (same as the STARRY livehouse). The film studio, when spawned, door-connects to this floor's East exit.",
+                "floorListHostFactionID": "jp_downtown",
+                "overrideMapFloorDisplay": true,
+                "floorDoors": [
+                    { "sourceFloor": "erav_kiryu_office", "sourceExit": "South", "targetFaction": "jp_downtown", "targetFloor": "floor_jp_downtown", "targetExit": "to_ErAV_KiryuGumi_Office", "cost": 1 }
+                ],
                 "mealHours": [7, 12, 18],
                 "activeHoursStart": 7,
                 "activeHoursEnd": 22,

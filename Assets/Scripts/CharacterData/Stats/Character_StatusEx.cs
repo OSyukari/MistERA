@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Newtonsoft.Json;
@@ -365,7 +365,7 @@ public class StatusEx_Instance : I_CacheValues, I_StatNode
             _extraTooltipsDirty = true;
             storage.SetExternalTooltip(_extraTooltips);
 
-            _capmodIndexOverride = clampedIndex;
+            _capmodIndexOverride = Math.Clamp(clampedIndex + (int)MathF.Round(DebugSeverityMod), 0, BaseRef.variants.Count - 1);
             _cached = true;
         }
         else if (this.BaseRef.variationMode.variationType == StatusEx_Base.Status_Variation_Type.statModifiers)
@@ -441,7 +441,7 @@ public class StatusEx_Instance : I_CacheValues, I_StatNode
         return BaseRef.variants.Count - 1;
     }
 
-    [JsonIgnore] public int DebugSeverityMod = 0;
+    [JsonIgnore] public float DebugSeverityMod = 0f;
 
     /// <summary>The stored base severity, without evaluating modifiers.</summary>
     [JsonIgnore] public float StoredSeverity { get { return severity; } }

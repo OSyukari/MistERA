@@ -2322,10 +2322,10 @@ public class scr_System_CampaignManager : MonoBehaviour
     int peekRef = -1;
     /// <summary> the character whose activity portrait the target box shows instead of the target's; -1 = none </summary>
     public int PeekRef { get { return peekRef; } }
-    /// <summary> peek started (refID) or ended (-1): the target box redraws, the character list / icons relabel </summary>
+    /// <summary> peek started (refID) or ended (-1): the target box and target info panel redraw, the character list / icons relabel </summary>
     public event Action<int> Observer_Peek;
 
-    /// <summary> shows refID's activity portrait in the target box; the current target is unset (no target while peeking) </summary>
+    /// <summary> shows refID's activity portrait and target info panel; the current target is unset (no target while peeking) </summary>
     public void PeekCharacter(int refID)
     {
         if (refID < 0 || !Index_referenceID.ContainsKey(refID)) return;
@@ -2698,6 +2698,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         var postHomeInventoryInitializers = new List<CampaignSettings_Initializer>();
         var postRelInitializers = new List<CampaignSettings_Initializer>();
         var postSocialIdentityInitializers = new List<CampaignSettings_Initializer>();
+        var pendingCompanionRooms = new List<(Character_Trainable comp, string preferredRoomID)>();
 
         if (allInitializers.Count > 0 || camp_ex != null)
         {
@@ -2766,7 +2767,7 @@ public class scr_System_CampaignManager : MonoBehaviour
                             && FactionUtility.TryGetMemberType("membertype_family_member", out var memberType))
                         {
                             var household = new List<Character_Trainable> { Player };
-                            var home = ResidenceUtility.AssignResidence(household, district, leaderType, memberType, templateID, false);
+                            var home = ResidenceUtility.AssignResidence(household, district, leaderType, memberType, templateID, false, false);
                             if (home != null)
                             {
                                 Room_Instance spawnRoom = null;
@@ -2909,7 +2910,8 @@ public class scr_System_CampaignManager : MonoBehaviour
                 }
             }
 
-            // Post-home companion initializers: place chosen companions (or preset:<baseID>) into the player's home faction
+            // Post-home companion initializers: instantiate and join player's home faction (room assignment runs after
+            // companion relationships are applied so bed-sharing willingness is known)
             foreach (var ini in postHomeInitializers)
             {
                 if (ini.initArguments == null || ini.initArguments.Count < 1) continue;
@@ -2943,24 +2945,7 @@ public class scr_System_CampaignManager : MonoBehaviour
                 if (playerHome != null && FactionUtility.TryGetMemberType(guestStatusID, out var compMemberType))
                 {
                     comp.FactionManager.SetHomeFaction(playerHome.ID, compMemberType, false);
-                    Room_Instance compRoom = null;
-                    if (!string.IsNullOrEmpty(preferredRoomID))
-                    {
-                        compRoom = playerHome.ManagedRooms.Values.FirstOrDefault(r => r.Base != null && r.Base.ID == preferredRoomID);
-                    }
-                    if (compRoom == null)
-                    {
-                        var playerOwned = playerHome.GetOwnedRooms(Player);
-                        compRoom = playerHome.ManagedRooms.Values.FirstOrDefault(r =>
-                            r != null && r.roomTypeTags != null && r.roomTypeTags.Contains("bedroom")
-                            && (playerOwned == null || !playerOwned.Contains(r.RefID)));
-                    }
-                    if (compRoom == null) compRoom = Map.FindRoomByChara(Player.RefID);
-                    if (compRoom != null)
-                    {
-                        playerHome.AddRoomOwnership(comp.RefID, compRoom.RefID);
-                        MoveCharacterTo(comp, compRoom, true);
-                    }
+                    pendingCompanionRooms.Add((comp, preferredRoomID));
                 }
 
                 if (!string.IsNullOrEmpty(workFactionID) && !string.IsNullOrEmpty(workMemberTypeID))
@@ -3009,6 +2994,32 @@ public class scr_System_CampaignManager : MonoBehaviour
             {
                 compToPlayer.ChangePersonalRelationship(personalRelID, personalIsA);
                 playerToComp.ChangePersonalRelationship(personalRelID, !personalIsA);
+            }
+        }
+
+        // Assign companion rooms now that relationships (and permission_share_bed) are active, then adapt the
+        // player's home (pet beds, prisoner spots, overcrowded bed upgrades, spare room presets).
+        {
+            var playerHome = Player.FactionManager.Faction_Home;
+            if (playerHome != null)
+            {
+                for (int i = 0; i < pendingCompanionRooms.Count; i++)
+                {
+                    var (comp, preferredRoomID) = pendingCompanionRooms[i];
+                    var compRoom = ResidenceUtility.AssignCompanionRoom(playerHome, Player, comp, preferredRoomID);
+                    if (compRoom != null) MoveCharacterTo(comp, compRoom, true);
+                }
+                HouseAdaptationUtility.AdaptHouse(playerHome);
+                var fallbackRoom = Map.FindRoomByChara(Player.RefID) ?? playerHome.MainExit;
+                if (fallbackRoom != null)
+                {
+                    for (int i = 0; i < pendingCompanionRooms.Count; i++)
+                    {
+                        var comp = pendingCompanionRooms[i].comp;
+                        if (Map.FindRoomByChara(comp.RefID) == debugRoom)
+                            MoveCharacterTo(comp, fallbackRoom, true);
+                    }
+                }
             }
         }
 

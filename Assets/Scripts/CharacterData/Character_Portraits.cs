@@ -171,12 +171,16 @@ public class PortraitManager
         /// folder used while that character is (one of) the target(s)
         /// </summary>
         public List<string> targetKeys = new List<string>();
+        /// <summary>All selectors must match currently equipped items when the portrait context is captured.</summary>
+        public List<ImageSpriteEquipSelector> equip = null;
         /// <summary>
         /// optional second folder (same path rules) merged into this entry, one layer: per variant, this folder's images first, then the
         /// fallback's for the same variant, so a fitting fallback image beats a less specific own one. Gated by this entry's keys.
         /// eg. dress + fallback naked = dress U naked
         /// </summary>
         public string fallback = "";
+
+        internal string EquipmentKey(int index) => EquipmentKeyPrefix + path + ":" + index;
     }
 
     /// <summary>
@@ -545,7 +549,7 @@ public class PortraitManager
     /// <param name="forIcon">Exclude landscape-only handlers and return the handler that actually draws the icon.</param>
     protected void GetValidPortraitInner(List<string> keywords, List<string> keywords_target, out CharaPortrait handler, out string portrait, out string icon, scr_CharPortraitBox box = null, bool anyBox = false, bool forIcon = false)
     {
-        keywords = GlobalPortraitTemplate.WithStateKeys(keywords);
+        keywords = GlobalPortraitTemplate.WithStateKeys(WithGlobalEquipmentTags(keywords));
         handler = null;
         portrait = "";
         icon = "";
@@ -637,7 +641,7 @@ public class PortraitManager
 
     protected void GetValidPortraitWithHandler(List<string> keywords, List<string> target, in CharaPortrait handler, out string portrait, out string icon, scr_CharPortraitBox box = null)
     {
-        keywords = GlobalPortraitTemplate.WithStateKeys(keywords);
+        keywords = GlobalPortraitTemplate.WithStateKeys(WithGlobalEquipmentTags(keywords));
         if (handler == null || handler == Transparent || !handler.isValid() || !handler.isValidForBox(box) 
             || (keywords.Count < 1 && handler.RequireSelfContextKeys.Count > 0)
             || !Utility.ListContainsStrict(keywords, handler.RequireSelfContextKeys)
@@ -948,6 +952,50 @@ public class PortraitManager
 
     }
 
+    internal const string EquipmentSnapshotKey = "portrait_equipment_snapshot";
+    const string EquipmentKeyPrefix = "portrait_equipment:";
+
+    internal static bool IsEquipmentSnapshotTag(string tag)
+        => tag == EquipmentSnapshotKey || (tag != null && (tag.StartsWith(EquipmentKeyPrefix, StringComparison.Ordinal)
+            || tag.StartsWith("naked_", StringComparison.Ordinal)));
+
+    internal void AddGlobalEquipmentTags(List<string> tags)
+        => AddGlobalEquipmentTags(tags, GlobalHandlerEntries);
+
+    List<string> WithGlobalEquipmentTags(List<string> tags)
+    {
+        if (Owner == null || tags?.Contains(EquipmentSnapshotKey) == true) return tags;
+        var entries = GlobalHandlerEntries;
+        if (!HasEquipmentSelectors(entries)) return tags;
+        var result = tags == null ? new List<string>() : new List<string>(tags);
+        AddGlobalEquipmentTags(result, entries);
+        return result;
+    }
+
+    static bool HasEquipmentSelectors(List<GlobalHandlerEntry> entries) => entries.Exists(entry => entry?.equip?.Count > 0);
+
+    internal void InvalidateEquipmentPortraits()
+    {
+        if (!HasEquipmentSelectors(GlobalHandlerEntries)) return;
+        ResetGeneratedAssetHandlers();
+        tags_active = new List<string>();
+        tags_active_target = new List<string>();
+    }
+
+    void AddGlobalEquipmentTags(List<string> tags, List<GlobalHandlerEntry> entries)
+    {
+        if (Owner == null || !HasEquipmentSelectors(entries)) return;
+        // A snapshot with no matches still records that equipment was evaluated.
+        tags.Add(EquipmentSnapshotKey);
+        if (Owner.Body == null || ImageSpriteEquipSelector.AssumeNeutralClothing(Owner)) return;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var entry = entries[i];
+            if (entry?.equip?.Count > 0 && entry.equip.All(selector => selector != null && selector.Matches(Owner.Body)))
+                tags.Add(entry.EquipmentKey(i));
+        }
+    }
+
     public List<string> GetOwnerActionTagsByPriority()
     {
         var result = new List<string>();
@@ -957,6 +1005,7 @@ public class PortraitManager
         // portrait-only bare part keys (naked_torso, naked_lower) - skip when assuming neutral clothing (e.g. CharacterEditor)
         if (Owner.Body != null && !ImageSpriteEquipSelector.AssumeNeutralClothing(Owner))
             result.AddRange(Owner.Body.ExposedPortraitKeys);
+        AddGlobalEquipmentTags(result);
         var packages = new List<ActionPackage>();
         if (Owner.InteractionJob != null && Owner.InteractionJob.isActive)
         {

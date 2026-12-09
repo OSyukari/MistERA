@@ -3,6 +3,12 @@
         "jp_home_tpl_apt_1ldk": "1LDK Residence",
         "jp_home_tpl_apt_2ldk": "2LDK Residence",
         "jp_home_tpl_apt_4ldk": "4LDK Apartment",
-        "jp_home_tpl_house_4ldk": "4LDK House"
+        "jp_home_tpl_house_4ldk": "4LDK House",
+        "map_house_study": "Study",
+        "map_house_gym": "Home Gym",
+        "map_house_storage": "Storage Room",
+        "map_house_hobby": "Hobby Room",
+        "map_house_music": "Music Room",
+        "map_house_prison_room": "Detention Room"
     } } }
 }

@@ -167,6 +167,8 @@ public class NameRule
     public bool fallback;
     /// <summary>Eligible for explicit filename ids only, never automatic tag matching.</summary>
     public bool filenameOnly;
+    /// <summary>Additional aliases used only when naming within an authoritative category folder.</summary>
+    public List<string> folderFilenameHints = new List<string>();
     /// <summary>Automatic action placement uses the category's performer folder; manual folder decisions remain authoritative.</summary>
     public bool isperform;
     /// <summary>Overrides settings.tierMinScore for this entry: the score it needs to claim the image for its tier.</summary>

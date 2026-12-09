@@ -78,6 +78,8 @@
                 "socialStandingKey": "membertype_jp_hotel_guest",
                 "Tags": ["jp_hotel_guest"],
                 "isMember": true, "isPrisoner": false, "isManager": false, "isHidden": false,
+                "_comment_homeGrantsContact": "a homeless guest's PERMANENT home is the hotel: that must not make them every guest's / staff's phone contact (RemoteCommunicationUtility.HomeGrantsContact). Inherited by the room-type children.",
+                "homeGrantsContact": false,
                 "canBeTransferred": true, "canBeLiberated": false, "canBeRescued": false,
                 "skipsJobDispatch": false, "isPurgedOnPartyCleanup": false, "isDisplayableInFactionUI": true, "participatesInCombat": false,
                 "leaveHandler": {

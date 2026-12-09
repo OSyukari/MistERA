@@ -81,11 +81,6 @@
         "doors":
         [
             {
-                "offset_x":650, "offset_y":260,
-                "factionID":"ErAV_KiryuGumi_Office",
-                "floorExitID":"erav_kiryu_office_frontDoor"
-            },
-            {
                 "_comment":"placeholder - no factionInit yet",
                 "offset_x":470, "offset_y":130,
                 "factionID":"jp_high_school",

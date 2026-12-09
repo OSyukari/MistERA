@@ -56,6 +56,9 @@ public class PortraitManager
     public class PortraitVariant
     {
         public int templateIndex;
+        public string templateId;
+        public List<string> templateSources;
+        public bool stopRecursion;
         public List<string> ImagePaths = new List<string>();
         public List<string> tagsMatch = new List<string>();
         public List<string> tagsExclude = new List<string>();
@@ -82,5 +85,12 @@ public class PortraitManager
         public float icon_offset_x, icon_offset_y, icon_offset_size;
         public ImageOrientation image_orientation;
     }
+}
+
+public static class ImageClassifierSettings
+{
+    // The standalone report harness does not use Unity EditorPrefs or game exports.
+    public static string MasterListPath => "";
+    public static string CharacterDbPath => "";
 }
 #endif

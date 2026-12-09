@@ -1023,7 +1023,9 @@ public static partial class RecreationUtility
         if (rels == null) return;
         for (int i = 0; i < rels.Count; i++)
         {
-            var t = rels[i]?.Target;
+            // an extra participant is reached remotely: only owner's remote contacts
+            if (rels[i] == null || !rels[i].hasRemoteContact) continue;
+            var t = rels[i].Target;
             if (t == null || seen.Contains(t.RefID)) continue;
             if (t.Stats == null || t.Stats.isConsciousnessUnconscious || !CanTakeBookings(t)) continue;
             seen.Add(t.RefID);

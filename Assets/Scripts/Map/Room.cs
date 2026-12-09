@@ -273,6 +273,13 @@ public class Room_Instance: IDisposable, I_Disposable
 
     public string displayNameOverwrite = "";
 
+    public void SetDisplayNameOverwrite(string name)
+    {
+        displayNameOverwrite = name ?? "";
+        _displayNameCache = "";
+        _displayNameShortCache = "";
+    }
+
     [JsonIgnore] public Floor_Instance parentFloor = null;
 
     [JsonIgnore] public bool connectedInFloor = false;
@@ -615,11 +622,24 @@ public class Room_Instance: IDisposable, I_Disposable
         return true;
     }
 
+    /// <summary>Number of non-cell ownership beds currently in this room.</summary>
+    public int CountOwnershipBeds()
+    {
+        if (roomJobFurnitures == null) return 0;
+        var faction = FactionOwner as Manageable;
+        int count = 0;
+        for (int i = 0; i < roomJobFurnitures.Count; i++)
+            if (roomJobFurnitures[i].JobGiver is Job_Furniture jf && jf.AssignsOwnership
+                && (faction == null || !faction.IsCellBed(RefID, jf.RefID))) count++;
+        return count;
+    }
+
     /// <summary>
     /// Furniture removal, or a bed becoming a cell (Manageable.AssignCell): a room owner no remaining bed can take
-    /// (capacity / bed type) loses the room. Matched
-    /// ignoring occupancy, so an owner only kept out by a sleeper stays. A room left without any ownership bed is
-    /// RemoveFurniture's ClearRoomOwnership case, not this one.
+    /// (capacity / bed type) loses the room, and any non-player owner now forced to share a remaining bed without
+    /// permanent permission_share_bed also loses the room when another empty assignable room exists in the faction.
+    /// Matched ignoring occupancy, so an owner only kept out by a sleeper stays. A room left without any ownership
+    /// bed is RemoveFurniture's ClearRoomOwnership case, not this one.
     /// </summary>
     internal void ReleaseOwnersWithoutBed()
     {
@@ -636,6 +656,38 @@ public class Room_Instance: IDisposable, I_Disposable
                 if (work.Assigned.Contains(work.Owners[i])) continue;
                 if (release == null) release = new List<int>();
                 release.Add(work.Owners[i]);
+            }
+
+            // If another empty assignable room exists in the faction, release unwilling co-sharers forced onto a bed.
+            if (faction.HasEmptyAssignableRoom(RefID))
+            {
+                var campaign = scr_System_CampaignManager.current;
+                int playerRef = campaign?.Player != null ? campaign.Player.RefID : -1;
+                for (int b = 0; b < work.Beds.Count; b++)
+                {
+                    var list = work.Ideal[b];
+                    if (list.Count <= 1) continue;
+                    for (int j = list.Count - 1; j >= 0 && list.Count > 1; j--)
+                    {
+                        int actorRef = list[j];
+                        if (actorRef == playerRef) continue;
+                        var actor = campaign?.FindInstanceByID(actorRef);
+                        if (actor == null) continue;
+                        bool willing = false;
+                        for (int k = 0; k < list.Count; k++)
+                        {
+                            if (k == j) continue;
+                            var other = campaign.FindInstanceByID(list[k]);
+                            if (other != null && PermissionService.HasPermanentShareBed(actor, other)) { willing = true; break; }
+                        }
+                        if (!willing)
+                        {
+                            list.RemoveAt(j);
+                            if (release == null) release = new List<int>();
+                            if (!release.Contains(actorRef)) release.Add(actorRef);
+                        }
+                    }
+                }
             }
         }
         finally
@@ -686,6 +738,174 @@ public class Room_Instance: IDisposable, I_Disposable
                 result[best].Add(actorRef);
                 assigned.Add(actorRef);
             }
+
+        SeparateUnpermittedBedSharers(work, result, preserveOccupied);
+        ConsolidatePermittedBedPartners(work, result, preserveOccupied);
+    }
+
+    /// <summary>
+    /// When a room gains a new empty bed, owners who were forced to share a bed without permanent permission_share_bed
+    /// move onto an empty bed of their own (respecting bed preference and occupied-bed freeze).
+    /// </summary>
+    static void SeparateUnpermittedBedSharers(OwnershipWorkspace work, List<List<int>> result, bool preserveOccupied)
+    {
+        var beds = work.Beds;
+        if (beds.Count < 2) return;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return;
+
+        for (int b = 0; b < beds.Count; b++)
+        {
+            var list = result[b];
+            if (list.Count <= 1) continue;
+            if (preserveOccupied && beds[b].OccupantRefs.Count > 0) continue;
+
+            for (int j = list.Count - 1; j >= 0 && list.Count > 1; j--)
+            {
+                int actorRef = list[j];
+                var actor = campaign.FindInstanceByID(actorRef);
+                if (actor == null) continue;
+
+                bool hasPartnerOnBed = false;
+                for (int k = 0; k < list.Count; k++)
+                {
+                    if (k == j) continue;
+                    var other = campaign.FindInstanceByID(list[k]);
+                    if (other != null && (PermissionService.HasPermanentShareBed(actor, other)
+                        || PermissionService.HasPermanentShareBed(other, actor)))
+                    { hasPartnerOnBed = true; break; }
+                }
+                if (hasPartnerOnBed) continue;
+
+                var pref = work.Preferences[actorRef];
+                var priority = BedPreferenceUtility.GetPriority(pref);
+                int emptyBed = -1;
+                for (int t = 0; t < beds.Count; t++)
+                {
+                    if (t == b || result[t].Count > 0) continue;
+                    if (preserveOccupied && beds[t].OccupantRefs.Count > 0) continue;
+                    if (!BedPreferenceUtility.Allows(priority, beds[t])) continue;
+                    bool matchesPref = beds[t].ParentInstance?.FurnitureBase?.BedTypeID == pref;
+                    if (matchesPref) { emptyBed = t; break; }
+                    if (emptyBed < 0) emptyBed = t;
+                }
+                if (emptyBed < 0) continue;
+
+                list.RemoveAt(j);
+                result[emptyBed].Add(actorRef);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Room owners who granted permanent permission_share_bed to another room owner prefer sharing that partner's bed
+    /// (preferring the player when applicable), provided capacity, bed preference and occupancy rules allow it.
+    /// </summary>
+    static void ConsolidatePermittedBedPartners(OwnershipWorkspace work, List<List<int>> result, bool preserveOccupied)
+    {
+        var beds = work.Beds;
+        if (work.Owners.Count < 2 || beds.Count < 1) return;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return;
+        int playerRef = campaign.Player != null ? campaign.Player.RefID : -1;
+
+        for (int i = 0; i < work.Owners.Count; i++)
+        {
+            int actorRef = work.Owners[i];
+            int myBed = -1;
+            for (int b = 0; b < beds.Count; b++)
+                if (result[b].Contains(actorRef)) { myBed = b; break; }
+            if (myBed < 0) continue;
+            if (preserveOccupied && beds[myBed].OccupantRefs.Count > 0) continue;
+
+            var actor = campaign.FindInstanceByID(actorRef);
+            if (actor == null) continue;
+
+            // Already sharing a bed with a permanent share-bed partner -> keep it.
+            bool alreadySharing = false;
+            var myList = result[myBed];
+            for (int j = 0; j < myList.Count; j++)
+            {
+                int otherRef = myList[j];
+                if (otherRef == actorRef) continue;
+                var other = campaign.FindInstanceByID(otherRef);
+                if (other != null && PermissionService.HasPermanentShareBed(actor, other)) { alreadySharing = true; break; }
+            }
+            if (alreadySharing) continue;
+
+            var actorPriority = BedPreferenceUtility.GetPriority(work.Preferences[actorRef]);
+            int bestMoveToBed = -1;
+            bool bestMoveIsPlayer = false;
+            int bestPullBed = -1;
+            int bestPullPartnerRef = -1;
+            bool bestPullIsPlayer = false;
+            int bestSwapBed = -1;
+            int bestSwapOtherRef = -1;
+            bool bestSwapIsPlayer = false;
+
+            for (int b = 0; b < beds.Count; b++)
+            {
+                if (b == myBed) continue;
+                if (preserveOccupied && beds[b].OccupantRefs.Count > 0) continue;
+                var list = result[b];
+                for (int j = 0; j < list.Count; j++)
+                {
+                    int partnerRef = list[j];
+                    var partner = campaign.FindInstanceByID(partnerRef);
+                    if (partner == null || !PermissionService.HasPermanentShareBed(actor, partner)) continue;
+                    bool isPlayer = partnerRef == playerRef;
+
+                    if (list.Count < beds[b].Capacity && BedPreferenceUtility.Allows(actorPriority, beds[b]))
+                    {
+                        if (bestMoveToBed < 0 || (isPlayer && !bestMoveIsPlayer))
+                        { bestMoveToBed = b; bestMoveIsPlayer = isPlayer; }
+                    }
+                    else if (result[myBed].Count < beds[myBed].Capacity
+                        && (isPlayer || PermissionService.HasPermanentShareBed(partner, actor))
+                        && work.Preferences.TryGetValue(partnerRef, out var partnerPref)
+                        && BedPreferenceUtility.Allows(BedPreferenceUtility.GetPriority(partnerPref), beds[myBed]))
+                    {
+                        if (bestPullBed < 0 || (isPlayer && !bestPullIsPlayer))
+                        { bestPullBed = b; bestPullPartnerRef = partnerRef; bestPullIsPlayer = isPlayer; }
+                    }
+                    else if (BedPreferenceUtility.Allows(actorPriority, beds[b]))
+                    {
+                        // Partner's bed is full: swap with a non-partner occupant on that bed if they fit on myBed.
+                        for (int k = 0; k < list.Count; k++)
+                        {
+                            int candidateRef = list[k];
+                            if (candidateRef == partnerRef) continue;
+                            var candidate = campaign.FindInstanceByID(candidateRef);
+                            if (candidate == null) continue;
+                            if (PermissionService.HasPermanentShareBed(candidate, partner) || PermissionService.HasPermanentShareBed(partner, candidate)) continue;
+                            if (!work.Preferences.TryGetValue(candidateRef, out var candPref)
+                                || !BedPreferenceUtility.Allows(BedPreferenceUtility.GetPriority(candPref), beds[myBed])) continue;
+                            if (bestSwapBed < 0 || (isPlayer && !bestSwapIsPlayer))
+                            { bestSwapBed = b; bestSwapOtherRef = candidateRef; bestSwapIsPlayer = isPlayer; }
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (bestMoveToBed >= 0)
+            {
+                result[myBed].Remove(actorRef);
+                result[bestMoveToBed].Add(actorRef);
+            }
+            else if (bestPullBed >= 0)
+            {
+                result[bestPullBed].Remove(bestPullPartnerRef);
+                result[myBed].Add(bestPullPartnerRef);
+            }
+            else if (bestSwapBed >= 0)
+            {
+                result[myBed].Remove(actorRef);
+                result[bestSwapBed].Remove(bestSwapOtherRef);
+                result[bestSwapBed].Add(actorRef);
+                result[myBed].Add(bestSwapOtherRef);
+            }
+        }
     }
 
     /// <summary>Ownership eligibility is not room privacy: a typed pet bed need not make a living room private.</summary>

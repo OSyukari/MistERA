@@ -7,6 +7,11 @@
                 "displayName":"Deep Soul 3",
                 "Tags":["furniture_playVideoGames","videogame","rarity_common"],
                 "value":2980,
+                "expEventConfig":{
+                    "expEventIDs":["exp_event_game_DS3"],
+                    "triggerChance":0.5,
+                    "allowOnFailure":true
+                },
                     "itemComps_Template":[
                         {
                             "compType":"ItemComponent_Knowledges",

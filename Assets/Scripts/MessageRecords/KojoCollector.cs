@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
@@ -112,6 +112,8 @@ public class KojoCollector : I_ResultStorage, I_Records
     }
 
     public string tooltip = "";
+    /// <summary>Optional ordered kojo keys (e.g. topicID -> moodKeyword -> default) tried before normal command lookup.</summary>
+    [JsonIgnore] public List<string> kojoFallbackKeys = null;
     public bool VisibleTo(Character_Trainable c, Room_Instance room = null)
     {
         if (c == null) return true;
@@ -546,6 +548,16 @@ public class KojoCollector : I_ResultStorage, I_Records
         {
             this.selfTags = new List<string>(this.selfTags);
             this.selfTags.AddRange(firstExpTags);
+        }
+
+        if (ep.Package is ActionPackage_Talk talkAP)
+        {
+            this.kojoFallbackKeys = talkAP.GetKojoFallbackKeys(this.eventID);
+            if (talkAP.TopicOwnerRef >= 0 && Owner != null)
+            {
+                this.selfTags = new List<string>(this.selfTags);
+                this.selfTags.Add(Owner.RefID == talkAP.TopicOwnerRef ? "topic_owner" : "topic_listener");
+            }
         }
 
         isPlayerInvolved = isPlayerInvolved || ep.Package.actorRefs.Contains(scr_System_CampaignManager.current.Player.RefID);

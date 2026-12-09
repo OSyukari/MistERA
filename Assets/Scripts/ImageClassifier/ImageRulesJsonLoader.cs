@@ -18,7 +18,7 @@ public static class ImageRulesJsonLoader
 {
     static readonly Regex WeightSuffix = new Regex(@"^(.*)\*([0-9]*\.?[0-9]+)$", RegexOptions.Compiled);
     static readonly HashSet<string> CategoryKeys = new HashSet<string> { "id", "group", "all", "any", "none", "threshold", "hold", "holdFilenameHints", "nameSet", "allowedNames", "allowedVariants", "moveLowConfidence", "rename", "refines", "manual", "filenameConfirmedNearMisses", "filenameFirst" };
-    static readonly HashSet<string> NameEntryKeys = new HashSet<string> { "tier", "hasVariants", "defaultVariant", "filenameOnly", "isperform", "none", "noneAll", "onlyInCategories", "fallback", "tierMinScore", "threshold", "noneThreshold", "filenameRequires" };
+    static readonly HashSet<string> NameEntryKeys = new HashSet<string> { "tier", "hasVariants", "defaultVariant", "filenameOnly", "isperform", "none", "noneAll", "onlyInCategories", "fallback", "tierMinScore", "threshold", "noneThreshold", "filenameRequires", "folderFilenameHints" };
     static readonly HashSet<string> EmotionPassKeys = new HashSet<string> { "categories", "labels", "prompt" };
 
     public static ImageRules Load(string path)
@@ -262,6 +262,7 @@ public static class ImageRulesJsonLoader
                 tier = e["tier"]?.Value<float>() ?? 1,
                 fallback = e["fallback"]?.Value<bool>() ?? false,
                 filenameOnly = e["filenameOnly"]?.Value<bool>() ?? false,
+                folderFilenameHints = (e["folderFilenameHints"] as JArray)?.Values<string>().ToList() ?? new List<string>(),
                 isperform = e["isperform"]?.Value<bool>() ?? false,
                 tierMinScore = e["tierMinScore"]?.Value<float>(),
                 threshold = e["threshold"]?.Value<float>(),

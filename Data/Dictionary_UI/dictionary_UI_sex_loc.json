@@ -25,6 +25,7 @@
                 "charaDetail_panel_cycle_ovumFertility": "<link=\"charaDetail_panel_cycle_ovumFertility_tooltip\">Average egg conception rate $fertility$%</link>",
                 "charaDetail_panel_cycle_ovumFertility_tooltip": "/ml of semen /hour",
                 "charaDetail_panel_cycle_ovumLists": "Eggs $total$: $content$",
+                "charaDetail_panel_cycle_OvumState_Aborted": "Expired $count$",
                 "charaDetail_panel_cycle_OvumState_Default": "Unfertilized $count$",
                 "charaDetail_panel_cycle_OvumState_Fertilized": "Fertilized $count$",
                 "charaDetail_panel_cycle_OvumState_Foetus": "Foetus $count$",

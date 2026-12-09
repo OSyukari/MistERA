@@ -30,7 +30,13 @@
                 "permission_intimacy_high_question_plain": "Ask $person.name$ for permission: \"%%permission_intimacy_high_displayName%%\"?",
                 "permission_intimacy_high_question": "$kojo_ask$\n\n%%permission_intimacy_high_question_plain%%",
                 "permission_intimacy_high_granted": "$person.name$ gave you permission: %%permission_intimacy_high_displayName%%$permission_grant_type$.",
-                "permission_intimacy_high_granted_temporary": "$person.name$ gave you permission: %%permission_intimacy_high_displayName%%. Your relationship does not meet its prerequisites, so it only lasts for today."
+                "permission_intimacy_high_granted_temporary": "$person.name$ gave you permission: %%permission_intimacy_high_displayName%%. Your relationship does not meet its prerequisites, so it only lasts for today.",
+
+                "permission_share_bed": "Ask for: %%permission_share_bed_displayName%%",
+                "permission_share_bed_question_plain": "Ask $person.name$ for permission: \"%%permission_share_bed_displayName%%\"?",
+                "permission_share_bed_question": "$kojo_ask$\n\n%%permission_share_bed_question_plain%%",
+                "permission_share_bed_granted": "$person.name$ gave you permission: %%permission_share_bed_displayName%%$permission_grant_type$.",
+                "permission_share_bed_granted_temporary": "$person.name$ gave you permission: %%permission_share_bed_displayName%%. Your relationship does not meet its prerequisites, so it only lasts for today."
             }
         }
     }

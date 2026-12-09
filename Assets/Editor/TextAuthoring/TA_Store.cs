@@ -154,7 +154,8 @@ public static class TA_Store
             // command cases (Plan_CommandCases.md): a template edit or new kojo elsewhere changes them -> Scan reports it
             .Append(Str(s.shared["cases"]))
             .Append(Str(s.shared["generatorGroup"]))
-            .Append(Str(s.shared["categoryGroup"]));
+            .Append(Str(s.shared["categoryGroup"]))
+            .Append(Str(s.shared["expEventConfig"]));
         for (int i = 0; i < layerIDs.Count; i++)
         {
             var l = s.layers[layerIDs[i]];

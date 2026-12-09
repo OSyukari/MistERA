@@ -2344,6 +2344,18 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         return managedRoomRefs.TryGetValue(roomRef, out var owners) && owners.Count > 0;
     }
 
+    /// <summary>True when this faction has another unowned private room with an assignable bed (not prison).</summary>
+    public bool HasEmptyAssignableRoom(int excludeRoomRef = -1)
+    {
+        foreach (var room in ManagedRooms.Values)
+        {
+            if (room == null || room.RefID == excludeRoomRef) continue;
+            if (room.isRoomPrison || !room.isRoomPrivate || !room.CanAssignBedOwnership) continue;
+            if (!HasRoomOwners(room.RefID)) return true;
+        }
+        return false;
+    }
+
     public void AddToFaction(Floor_Instance floor, bool addAllCharaToFaction = false, bool setRoomOwnership = false, bool isRenting = true, string landlordFactionID = "")
     {
         foreach (Room_Instance ri in floor.rooms)
@@ -2552,6 +2564,8 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         KeepLockAddedMember(c.RefID);
         // set manager roles
         NotifyFactionMemberChange();
+        // joining / a new MemberType (e.g. promoted to manager): the remote contacts this faction gives
+        if (statusChanged) RemoteCommunicationUtility.GrantFactionContacts(this, c);
         // a member / MemberType change: the visits held here re-validate (an offered type or house activity may be gone)
         RecreationUtility.RevalidateVenueActivities(this);
         RecreationUtility.RevalidateOrganizationActivities(this);
@@ -4460,6 +4474,17 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             var plan = string.IsNullOrEmpty(mapPlanID) ? null
                 : scr_System_Serializer.current.MasterList.MapPlans.GetByID_MapPlan(mapPlanID);
             return plan?.activityOrganization;
+        }
+    }
+
+    /// <summary>This faction's template MapPlan.gainContact. Null = every member gets every other member's remote contact.</summary>
+    [JsonIgnore] public List<FactionContactRule> GainContactRules
+    {
+        get
+        {
+            var plan = string.IsNullOrEmpty(mapPlanID) ? null
+                : scr_System_Serializer.current.MasterList.MapPlans.GetByID_MapPlan(mapPlanID);
+            return plan?.gainContact;
         }
     }
 

@@ -52,4 +52,43 @@ public class ExpResults
 
     public List<Event.GenerationParameters> TargetGenerations = new List<Event.GenerationParameters>();
     public bool overrideTargetGeneration = false;
+
+    /// <summary>Optional lightweight inline d20 skill check with pass/fail sub-outcomes.</summary>
+    public ExpResult_SkillCheck skillCheck = null;
+
+    /// <summary>Optional talk topic attached to the resulting Memory_Entry (both expeditions and commands).</summary>
+    public ExpResult_TalkTopic talkTopic = null;
+}
+
+[System.Serializable]
+public class ExpResult_SkillCheck
+{
+    public int baseD20Check = 10;
+    /// <summary>Explicit skill IDs (e.g., "skill_social") added to the roll.</summary>
+    public List<string> skillIDs = new List<string>();
+    /// <summary>Skill/COM tags (e.g., "social", "work") used via Skills.GetRelevantSkills.</summary>
+    public List<string> skillTags = new List<string>();
+
+    public ExpResult_Outcome onSuccess = new ExpResult_Outcome();
+    public ExpResult_Outcome onFailure = new ExpResult_Outcome();
+}
+
+[System.Serializable]
+public class ExpResult_Outcome
+{
+    public string resultText = "";
+    public List<Result_Character> results_characters = new List<Result_Character>();
+    public ExpResult_TalkTopic talkTopic = null;
+}
+
+[System.Serializable]
+public class ExpResult_TalkTopic
+{
+    public string topicID = "";
+    /// <summary>Optional: force a specific mood keyword instead of rolling from TalkTopicDef.moods.</summary>
+    public string moodOverride = "";
+    /// <summary>If true, records co-actors' RefIDs into TalkTopicMemory.relevantRefs.</summary>
+    public bool trackCoActors = true;
+    /// <summary>Optional context strings copied into TalkTopicMemory.contextStrings (e.g. "$item$").</summary>
+    public Dictionary<string, string> contextStrings = new Dictionary<string, string>();
 }

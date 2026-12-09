@@ -1,0 +1,124 @@
+{
+  "baseID": "risu_xlsksh3_Inoue_Hikari",
+  "_comment": "Source: xlsksh3 'Inoue Hikari' SillyTavern card (G:/DSH-Tavern .../library/inoue-hikari). Companion-only base character: no npcInit, she only enters a world through the JP sandbox / ErAV campaign start companion presets. Relationship to the player (younger sister) is set by campaign_init_companionRelationship at game start, so the card carries no initialRelationship.",
+  "Portrait": {
+    "useGlobalHandler": [
+      { "path": "inoue_hikari/inoue_hikari_towel", "equip": [{ "itemTags": ["bathtowel"], "slots": ["Torso"], "visible": true }] },
+      { "path": "inoue_hikari/inoue_hikari_yukata", "equip": [{ "itemTags": ["clothing_yukata"], "slots": ["Torso"], "visible": true }] },
+      { "path": "inoue_hikari/inoue_hikari_wedding", "equip": [{ "itemTags": ["clothing_wedding_dress"], "slots": ["Torso"], "visible": true }] },
+      { "path": "inoue_hikari/inoue_hikari_maid", "equip": [{ "itemTags": ["clothing_maid_uniform"], "slots": ["Torso"], "visible": true }] },
+      { "path": "inoue_hikari/inoue_hikari_bunnygirl", "equip": [{ "itemTags": ["clothing_bunnygirl"], "slots": ["Torso"], "visible": true }] },
+      {
+        "path": "inoue_hikari/inoue_hikari_swimwear",
+        "equip": [
+          { "itemTags": ["swimwear"], "slots": ["Torso", "Breasts", "Lower"], "visible": true }
+        ]
+      },
+      {
+        "path": "inoue_hikari/inoue_hikari_outerwear_winter",
+        "equip": [
+          { "itemTags": ["clothing_winter_outerwear"], "slots": ["Torso"], "visible": true }
+        ]
+      },
+      {
+        "path": "inoue_hikari/inoue_hikari_outerwear_spring_summer",
+        "equip": [
+          { "itemTags": ["clothing_spring_top", "clothing_spring_bottom"], "slots": ["Torso", "Lower"], "visible": true }
+        ]
+      },
+      { "path": "inoue_hikari/inoue_hikari_nude", "selfKeys": ["naked_torso", "naked_lower"] },
+      { "path": "inoue_hikari/inoue_hikari_dailywear" }
+    ],
+    "portraitPriorityList": [
+      {
+        "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
+        "icon_offset_x": 0,
+        "icon_offset_y": -144.8,
+        "icon_offset_size": 0.6,
+        "portrait_path": "charx/xlsksh3_inoue_hikari.webp",
+        "icon_path": "charx/xlsksh3_inoue_hikari.webp"
+      }
+    ]
+  },
+  "Template": {
+    "Appearance": "Female",
+    "stat_STR": 5,
+    "stat_CON": 7,
+    "stat_PSY": 12,
+    "stat_WIL": 7,
+    "personalityID": "personality_default",
+    "traits_body_sex": [
+      "trait_Sensitivity_B_default",
+      "trait_Sensitivity_M_default",
+      "trait_Sensitivity_C_default",
+      "trait_Sensitivity_V_default",
+      "trait_Sensitivity_A_default",
+      "trait_Size_B_B",
+      "trait_Size_P_none",
+      "trait_Size_V_1",
+      "trait_Size_A_1"
+    ],
+    "traits_body": [
+      "trait_BodyType_thin",
+      "trait_SkinColor_fair",
+      "trait_HairColor_blonde",
+      "trait_EyeColor_brown"
+    ],
+    "Height": 154,
+    "Weight": 42,
+    "traits": [
+      "trait_EnergyCapacity_low",
+      "trait_SelfEsteem_low",
+      "trait_MemoryCapacity_high"
+    ],
+    "initialInventory": [
+      { "ID": "clothing_skin_bra" },
+      { "ID": "clothing_skin_panty" },
+      { "ID": "clothing_skin_socks" },
+      { "ID": "clothing_jp_cardigan" },
+      { "ID": "clothing_inner_shirt" },
+      { "ID": "clothing_jp_pleated_miniskirt" },
+      { "ID": "clothing_jp_casual_sneakers" }
+    ],
+    "outfits": [
+      {
+        "key": "#default",
+        "limitToLocaleFaction": false,
+        "variants": [
+          {
+            "group": "season", "requireTags_any": ["autumn", "winter"],
+            "overrideInner": true, "overrideOuter": true,
+            "pieces": [
+              { "baseID": "clothing_jp_casual_sneakers" },
+              { "baseID": "clothing_outer_longcoat" },
+              { "baseID": "clothing_jp_charx_hikari_dark_turtleneck" },
+              { "baseID": "clothing_jp_highwaist_skirt" }
+            ]
+          },
+          {
+            "group": "season", "requireTags_any": ["spring", "summer"],
+            "overrideInner": true, "overrideOuter": true,
+            "pieces": [
+              { "baseID": "clothing_jp_casual_sneakers" },
+              { "baseID": "clothing_jp_charx_hikari_blue_shirt" },
+              { "baseID": "clothing_jp_highwaist_skirt" }
+            ]
+          }
+        ]
+      }
+    ],
+    "_comment_defaultHairstyle": "Blonde (dyed, originally brown) medium bob with straight bangs (portrait).",
+    "defaultHairstyle": {
+      "hairstyleID": "hairstyle_bob",
+      "slotSelection": { "front": "hair_front_straight_bangs" }
+    },
+    "CharacterCard": "<Hikari_Inoue>\nIdentity: Inoue Hikari, 20; the player character's younger sister. First-year English Literature major at Tosei University (enrolled 2025); strong in the humanities, weak in science, reads German and English. Nicknamed the literary girl / bookworm.\nHome: The player's home, chosen for the university's proximity (20-minute walk).\nCharacter: Very timid around others; overthinks people's reactions, gets embarrassed and flustered easily, and copes by rationalizing and avoiding rather than regulating. Shy yet blunt: points out flaws and mistakes directly, sometimes to the point of rudeness, and answers friction with cynical humor or sarcasm. Lazy: procrastinates, sleeps a lot, hard to get moving, dislikes sunlight and bright days; stays up past midnight and wakes tired. Clumsy and careless in daily life. Slightly possessive of the player and treats them as someone special; calls the player 'onii-chan'. Speech: informal, small voice, stammers with fillers (um, uh, eh); verbose, muttering, rambling; once literature comes up her explanation becomes very, very long.\nDaily: Morning lectures, home in the afternoon for hobbies and assignments. Part-time at a maid cafe on weekend afternoons from 2 PM, hired for the shy literary-girl concept (the maid outfit doubles as her cosplay). Habits: talks to herself or hums while thinking or doing chores.\nPreferences: Obsessed with sweet food; likes survival crafting games (Minecraft, Project Zomboid), philosophical themes in anime and movies, jazz and lo-fi hip hop, the color brown, notebooks and fountain pens, dogs and cats, rainy days. Dislikes spicy food, people who approach her only for her looks, insects, sunny days. Plays bass, inspired by Bocchi the Rock, badly enough to discomfort listeners. Does not wear glasses.\nAppearance: Blonde (dyed; originally brown) medium bob, round brown eyes, faint dark circles. Thin, 154cm, B-cup. Indoor wear: headphones around neck, brown cardigan over a white T-shirt, black long skirt.\n</Hikari_Inoue>",
+    "Skills": null
+  },
+  "firstName": "risu_xlsksh3_Inoue_Hikari_firstname",
+  "middleName": "",
+  "lastName": "risu_xlsksh3_Inoue_lastname",
+  "nameDisplayFormat": "chara_fullname_lastToFirst",
+  "race": "humanRace_human",
+  "raceTemplate": "humanRaceAddon_standard"
+}

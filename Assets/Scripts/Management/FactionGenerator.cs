@@ -113,6 +113,18 @@ public static class FactionGeneratorUtility
         public string roomIDPrefix;
     }
 
+    static bool NeedsHumanBedroom(FactionGenCharacter entry)
+    {
+        if (entry == null) return false;
+        string mtID = string.IsNullOrEmpty(entry.memberTypeID) ? ResidenceUtility.MemberMemberTypeID : entry.memberTypeID;
+        if (FactionUtility.TryGetMemberType(mtID, out var mt) && mt != null)
+        {
+            if (mt.isPrisoner || mt.preferredBedTypeID == BedPreferenceUtility.PetType)
+                return false;
+        }
+        return true;
+    }
+
     static int CountRoomGroups(FactionGenerator gen)
     {
         if (gen == null || gen.characters == null || gen.characters.Count == 0) return 0;
@@ -139,7 +151,7 @@ public static class FactionGeneratorUtility
         for (int i = 0; i < gen.characters.Count; i++)
         {
             var c = gen.characters[i];
-            if (c != null && !string.IsNullOrEmpty(c.scopeKey) && !covered.Contains(c.scopeKey))
+            if (c != null && !string.IsNullOrEmpty(c.scopeKey) && !covered.Contains(c.scopeKey) && NeedsHumanBedroom(c))
                 count++;
         }
         return count > 0 ? count : 1;
@@ -416,6 +428,7 @@ public static class FactionGeneratorUtility
         {
             var entry = gen.characters[i];
             if (entry == null || string.IsNullOrEmpty(entry.scopeKey) || covered.Contains(entry.scopeKey)) continue;
+            if (!NeedsHumanBedroom(entry)) continue;
             if (byScopeKey.TryGetValue(entry.scopeKey, out var c) && c != null)
             {
                 covered.Add(entry.scopeKey);
@@ -810,7 +823,7 @@ public static class FactionGeneratorUtility
         RunAssignments(gen.workFactions, PostKind.Work, loc.worldID, byScopeKey, existingTarget, owner);
         RunAssignments(gen.activityFactions, PostKind.Activity, loc.worldID, byScopeKey, existingTarget, owner);
 
-        // Step 10: home bookkeeping + register remaining open plugs
+        // Step 10: home bookkeeping + house adaptation + register remaining open plugs
         if (loc.mode == "own" || loc.mode == "district")
         {
             home.generatorID = gen.ID;
@@ -819,6 +832,7 @@ public static class FactionGeneratorUtility
             foreach (var kvp in byScopeKey)
                 if (kvp.Value != null) home.householdKeys[kvp.Key] = kvp.Value.RefID;
             if (allCharacters.Count > 0) ResidenceUtility.NameAfter(home, allCharacters[0]);
+            HouseAdaptationUtility.AdaptHouse(home);
         }
 
         for (int i = 0; i < allCharacters.Count; i++)

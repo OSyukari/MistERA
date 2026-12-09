@@ -1,0 +1,129 @@
+{
+    "TalkTopics": {
+        "list": [
+            {
+                "id": "topic_work_demanding_customer",
+                "displayName": "topic_work_demanding_customer_text",
+                "subjectTags": ["work", "service"],
+                "moods": [
+                    { "mood": "complaining", "weight": 65 },
+                    { "mood": "tired", "weight": 25 },
+                    { "mood": "amused", "weight": 10 }
+                ]
+            },
+            {
+                "id": "topic_game_ds3_boss",
+                "displayName": "topic_game_ds3_boss_text",
+                "subjectTags": ["game", "genre_fantasy", "genre_action", "genre_rpg"],
+                "moods": [
+                    { "mood": "complaining", "weight": 45 },
+                    { "mood": "excited", "weight": 35 },
+                    { "mood": "amused", "weight": 20 }
+                ]
+            }
+        ]
+    },
+    "ExplorationEvents": {
+        "list": [
+            {
+                "eventID": "exp_event_work_clerk",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_work_clerk_customer_intro",
+                        "skillCheck": {
+                            "baseD20Check": 12,
+                            "skillTags": ["social"],
+                            "onSuccess": {
+                                "resultText": "exp_event_work_clerk_customer_pass",
+                                "talkTopic": {
+                                    "topicID": "topic_work_demanding_customer",
+                                    "moodOverride": "amused"
+                                }
+                            },
+                            "onFailure": {
+                                "resultText": "exp_event_work_clerk_customer_fail",
+                                "results_characters": [
+                                    {
+                                        "entry_results": {
+                                            "type": "statMod_ST",
+                                            "value": "-5"
+                                        }
+                                    }
+                                ],
+                                "talkTopic": {
+                                    "topicID": "topic_work_demanding_customer",
+                                    "moodOverride": "complaining"
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "eventID": "exp_event_game_DS3",
+                "baseWeight": 10,
+                "possibleResults": [
+                    {
+                        "baseWeight": 10,
+                        "resultText": "exp_event_game_DS3_boss_intro",
+                        "skillCheck": {
+                            "baseD20Check": 12,
+                            "onSuccess": {
+                                "resultText": "exp_event_game_DS3_boss_pass",
+                                "results_characters": [
+                                    {
+                                        "entry_results": {
+                                            "type": "statMod_EN",
+                                            "value": "3"
+                                        }
+                                    }
+                                ],
+                                "talkTopic": {
+                                    "topicID": "topic_game_ds3_boss",
+                                    "moodOverride": "excited"
+                                }
+                            },
+                            "onFailure": {
+                                "resultText": "exp_event_game_DS3_boss_fail",
+                                "talkTopic": {
+                                    "topicID": "topic_game_ds3_boss",
+                                    "moodOverride": "complaining"
+                                }
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "exp_event_work_clerk": "店员日常",
+                "exp_event_game_DS3": "《Deep Soul 3》Boss战",
+                "topic_work_demanding_customer_text": "工作时遇到的难缠客人",
+                "topic_game_ds3_boss_text": "在《$item$》里卡关的Boss",
+                "exp_event_work_clerk_customer_intro": "工作期间，$names$遇到了一位格外挑剔的客人。",
+                "exp_event_work_clerk_customer_pass": "好在$names$耐心地化解了对方的问题，事后想想还有点好笑。",
+                "exp_event_work_clerk_customer_fail": "$names$被对方反复刁难了好一阵，心里憋了一肚子气。",
+                "exp_event_game_DS3_boss_intro": "在游玩《$item$》时，$names$遭遇了棘手的Boss战。",
+                "exp_event_game_DS3_boss_pass": "经过一番惊险的周旋，$names$成功击败了强敌，畅快极了！",
+                "exp_event_game_DS3_boss_fail": "$names$在Boss的连招下屡次翻车，差点把手柄都摔了。"
+            },
+            "en-us": {
+                "exp_event_work_clerk": "Clerk Shift",
+                "exp_event_game_DS3": "Deep Soul 3 Boss Fight",
+                "topic_work_demanding_customer_text": "the demanding customer at work",
+                "topic_game_ds3_boss_text": "the boss they got stuck on in $item$",
+                "exp_event_work_clerk_customer_intro": "During the shift, $names$ ran into an unusually demanding customer.",
+                "exp_event_work_clerk_customer_pass": "$names$ patiently defused the situation and found it a little funny afterward.",
+                "exp_event_work_clerk_customer_fail": "$names$ got nitpicked over and over, leaving them thoroughly frustrated.",
+                "exp_event_game_DS3_boss_intro": "While playing $item$, $names$ hit a brutal boss encounter.",
+                "exp_event_game_DS3_boss_pass": "After a tense back-and-forth, $names$ took the boss down with a rush of triumph!",
+                "exp_event_game_DS3_boss_fail": "$names$ kept getting wiped out by the boss's combo and nearly threw the controller."
+            }
+        }
+    }
+}

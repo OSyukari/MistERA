@@ -12,7 +12,7 @@ using UnityEngine.UI;
 /// - Status bar (clock + current app header)
 /// - Navigation buttons wired by optionID: 100 = Home, 101 = Back
 /// - Home screen populated via prefab_AppIcon (scr_phone_appicon: click on selfRect + icon + appname)
-/// - Contacts screen listing all player relationships via RemoteCommunicationUtility.GetContacts,
+/// - Contacts screen listing the player's remote contacts (Character_Relationship.hasRemoteContact) via RemoteCommunicationUtility.GetContacts,
 ///   using a single scr_SelectableText button prefab (reusing parent canvas prefab_text_linkbutton).
 /// </summary>
 public class scr_panel_Cellphone : scr_Menu, IPointerClickHandler

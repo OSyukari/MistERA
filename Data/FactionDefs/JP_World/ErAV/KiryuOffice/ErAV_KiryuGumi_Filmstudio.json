@@ -10,6 +10,9 @@
                 "setPrivateRoomOwner": false,
                 "isRentingFloor": true,
                 "landlordFactionID": "ErAV_KiryuGumi_Office",
+                "_comment_floorList": "listed under 繁华街 next to the office (its floor-list host), button only once revealed",
+                "floorListHostFactionID": "jp_downtown",
+                "overrideMapFloorDisplay": true,
                 "_comment_isRentingFloor": "rents its space from the Kiryu-gumi office",
                 "mainExit": { "roomID": "erav_kiryu_filmstudio_lounge", "exitCost": 5 },
                 "floors": [

@@ -215,6 +215,8 @@ public class Item_Base
     [JsonIgnore][NonSerialized] public bool canBePackaged = false;
     public int cleanlinessMod = 0;
     public List<string> Tags = new List<string>();
+    /// <summary>Optional ExpEvents config inherited by per-item generated COMs (e.g. per-game video game events).</summary>
+    public COM.COM_ExpEventConfig expEventConfig = null;
     public ItemComponentTemplate GetCompTemplateByID(string id)
     {
         return itemComps_Template.Find(x => x.compType == id);

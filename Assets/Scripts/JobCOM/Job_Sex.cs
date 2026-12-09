@@ -78,6 +78,13 @@ public class Job_Sex_Group : Job
 
     public int restrictDuration = -1;
     public string onJobEndEventID = "", onJobEndEventLabel = "";
+    [JsonProperty] public int initiatorRef = -1;
+    [JsonProperty] public int invitedActorRef = -1;
+    [JsonProperty] public bool invitedWasJoined = false;
+    [JsonProperty] public bool returnToSleepOnEnd = false;
+    [JsonProperty] public int returnBedJobRef = -1;
+    [JsonIgnore] public bool suppressEndEvent = false;
+    [JsonIgnore] public bool suppressEndSummary = false;
 
     public List<string> restrictTags = new List<string>();
     /// <summary>
@@ -524,7 +531,7 @@ public class Job_Sex_Group : Job
 
     void QueueSummary(EventInstance ev)
     {
-        if (ev == null) return;
+        if (ev == null || suppressEndSummary) return;
         var handler = scr_UpdateHandler.current;
         if (handler == null || handler.EventHandler == null) return;
         Action dispatch = () =>
@@ -718,13 +725,34 @@ public class Job_Sex_Group : Job
     {
         var previous = preservePackagesOnJoin;
         preservePackagesOnJoin = true;
+        bool playerJoined = false;
         try
         {
-            foreach (var actor in newcomers) actor.ChangeCurrentJob(this);
+            foreach (var actor in newcomers)
+            {
+                if (actor.RefID == 0) playerJoined = true;
+                actor.ChangeCurrentJob(this);
+            }
         }
         finally
         {
             preservePackagesOnJoin = previous;
+        }
+        if (playerJoined)
+        {
+            var campaign = scr_System_CampaignManager.current;
+            int curTarget = campaign.CurrentTargetRef;
+            if (curTarget <= 0 || !actorRefID.Contains(curTarget))
+            {
+                for (int i = 0; i < actorRefID.Count; i++)
+                {
+                    if (actorRefID[i] != 0)
+                    {
+                        campaign.ChangeCurrentTarget(actorRefID[i]);
+                        break;
+                    }
+                }
+            }
         }
     }
 
@@ -832,6 +860,35 @@ public class Job_Sex_Group : Job
 
         var newList = actorRefID.ToList();
 
+        // Snapshot metadata for onJobEndEventID before RemoveActor clears actorRefID.
+        string endEventID = suppressEndEvent ? "" : onJobEndEventID;
+        string endEventLabel = onJobEndEventLabel ?? "";
+        var campaign = scr_System_CampaignManager.current;
+        var endParticipants = new List<Character_Trainable>();
+        var endSatisfied = new List<Character_Trainable>();
+        bool endInvitedJoined = invitedWasJoined;
+        Character_Trainable endInitiator = initiatorRef >= 0 ? campaign.FindInstanceByID(initiatorRef) : null;
+        Character_Trainable endInvited = invitedActorRef >= 0 ? campaign.FindInstanceByID(invitedActorRef) : null;
+        if (!string.IsNullOrEmpty(endEventID))
+        {
+            lock (summaryLock)
+            {
+                if (invitedActorRef >= 0 && summaryRecords.ContainsKey(invitedActorRef)) endInvitedJoined = true;
+                foreach (var id in newList)
+                {
+                    var ch = campaign.FindInstanceByID(id);
+                    if (ch == null) continue;
+                    endParticipants.Add(ch);
+                    bool climaxed = summaryRecords.TryGetValue(id, out var rec) && rec.climaxes > 0;
+                    if (climaxed || (ch.Stats?.Lust != null && ch.Stats.Lust.Severity < 1f))
+                        endSatisfied.Add(ch);
+                }
+            }
+            if (endInitiator == null && endParticipants.Count > 0) endInitiator = endParticipants[0];
+        }
+        bool endReturnToSleep = returnToSleepOnEnd;
+        int endReturnBedRef = returnBedJobRef;
+
         //for (int i = actorRefID.Count - 1; i >= 0; i--)
         foreach (var i in newList)
         {
@@ -868,6 +925,23 @@ public class Job_Sex_Group : Job
         if (!scr_UpdateHandler.current.Updating || this.m.displayOverride) this.NotifyDescriptionsOutOfUpdate();
         //else this.NotifyDescriptionsOutOfUpdate
         scr_System_CampaignManager.current.NotifyEndJob(this);
+
+        if (!string.IsNullOrEmpty(endEventID) && endInitiator != null)
+        {
+            scr_UpdateHandler.current.AddEventCallback(() =>
+            {
+                var ev = new EventInstance(endInitiator, endEventID, endEventLabel, immediateInit: false);
+                ev.Targets["sex_initiator"] = new List<Character_Trainable> { endInitiator };
+                ev.Targets["sex_participants"] = endParticipants;
+                ev.Targets["sex_satisfied"] = endSatisfied;
+                if (endInvited != null) ev.Targets["sex_invited"] = new List<Character_Trainable> { endInvited };
+                ev.AppendStrings["sex_invitedJoined"] = new List<string> { endInvitedJoined ? "true" : "false" };
+                ev.AppendStrings["sex_returnToSleep"] = new List<string> { endReturnToSleep ? "true" : "false" };
+                if (endReturnBedRef >= 0) ev.AppendStrings["sex_returnBedJobRef"] = new List<string> { endReturnBedRef.ToString() };
+                ev.LoadNext(endEventID, endEventLabel);
+                if (ev.isValid) scr_UpdateHandler.current.EventHandler.StartEvent(ev, false);
+            });
+        }
     }
 
     public override string GetJobDescription(int charaRef)
@@ -2156,6 +2230,27 @@ public class Job_Sex_Group : Job
                 }
                 if (validTarget.Count < 1)
                 {
+                    // Solo masturbation scene: pick a valid solo sex COM instead of aborting.
+                    if (actorRefID.Count == 1)
+                    {
+                        if (actionCount > 0) return true;
+                        var soloCOMs = this.allusableCOMs.FindAll(x => !x.IsUpgrade
+                            && !x.comTags.Contains("no_masturbation")
+                            && !x.comTags.Contains("noAction")
+                            && (restrictTags.Count < 1 || Utility.ListContainsStrict(x.comTags, restrictTags))
+                            && (occupiedBodyTags.Count < 1 || !Utility.ListContainsLoose(x.requirements.requirement.doerBodyTags, occupiedBodyTags)));
+                        Utility.ShuffleList(soloCOMs);
+                        for (int i = 0; i < soloCOMs.Count; i++)
+                        {
+                            ActionPackage_Sex soloP = new ActionPackage_Sex(this, soloCOMs[i], new List<int>() { c.RefID }, new List<int>(), c.RefID, false);
+                            if (soloP.Validate())
+                            {
+                                AddPackage(new List<ActionPackage>() { soloP });
+                                SetForced(new List<int>() { c.RefID });
+                                return true;
+                            }
+                        }
+                    }
                     if (actorRefIDStorage.ContainsKey(c.RefID) && actorRefIDStorage[c.RefID].comID == "com_interaction_endOngoingSex")
                     {
                         ss += "|job has no valid target, already waited, aborting|";
@@ -2248,14 +2343,16 @@ public class Job_Sex_Group : Job
     {
         if (actorRefID.Contains(0) || actorRefID.Count == 0) return false;
 
-        // Only current aggressors determine completion in a forced scene; otherwise everyone does.
+        // Only current aggressors determine completion in a forced scene; otherwise conscious participants do
+        // (so a sleeping partner in sleep sex does not block completion once the initiator climaxes or exhausts).
         var rapists = Rapist;
         bool hasRapists = false;
+        bool anyConscious = false;
         foreach (var actorRef in actorRefID)
         {
-            if (!rapists.Contains(actorRef)) continue;
-            hasRapists = true;
-            break;
+            if (rapists.Contains(actorRef)) hasRapists = true;
+            var ch = scr_System_CampaignManager.current.FindInstanceByID(actorRef);
+            if (ch != null && !ch.Stats.isConsciousnessUnconscious) anyConscious = true;
         }
 
         bool allExhausted = true;
@@ -2265,8 +2362,10 @@ public class Job_Sex_Group : Job
             foreach (var actorRef in actorRefID)
             {
                 if (hasRapists && !rapists.Contains(actorRef)) continue;
+                var ch = scr_System_CampaignManager.current.FindInstanceByID(actorRef);
+                if (!hasRapists && anyConscious && (ch == null || ch.Stats.isConsciousnessUnconscious)) continue;
 
-                var stamina = scr_System_CampaignManager.current.FindInstanceByID(actorRef)?.Stats.Stamina;
+                var stamina = ch?.Stats.Stamina;
                 if (stamina == null || !(stamina.Value <= 0)) allExhausted = false;
                 if (!summaryRecords.TryGetValue(actorRef, out var record)
                     || record.settled || record.climaxes <= 0) allClimaxed = false;

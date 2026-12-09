@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -122,6 +122,7 @@ public class Ovum
 
     public void Fertilize(Item_Instance_Cum fertilizer)
     {
+        if (State != OvumState.Default) return;
         var masterlist = scr_System_Serializer.current.MasterList.humanoid_Races;
 
         var fatherf = masterlist.CollectValidFoetus(fertilizer.raceID, fertilizer.baseID);

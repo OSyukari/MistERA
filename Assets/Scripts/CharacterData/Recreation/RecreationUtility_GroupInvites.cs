@@ -25,8 +25,8 @@ public static partial class RecreationUtility
 
     /// <summary>
     /// t can receive inviter's group invitation to g: a member of g who is still answering or attending (nothing new is
-    /// sent), or a new one who can take bookings, passes g's booking check and is not on inviter's refusal list. Never
-    /// the inviter, and never a performer of the show g is the audience of.
+    /// sent), or a new one inviter has the remote contact of, who can take bookings, passes g's booking check and is not
+    /// on inviter's refusal list. Never the inviter, and never a performer of the show g is the audience of.
     /// </summary>
     internal static bool CanReceiveGroupInvite(RecreationGroup g, Character_Trainable inviter, Character_Trainable t)
     {
@@ -42,6 +42,7 @@ public static partial class RecreationUtility
         if (m != null) return m.state == RecreationMemberState.Invited || m.state == RecreationMemberState.Attending || m.reason == NoInviteReason
             || ReopensOnInvite(m);
         if (inviter?.FactionManager != null && inviter.FactionManager.HasRefusedInvite(t.RefID)) return false;
+        if (!RemoteCommunicationUtility.HasRemoteContact(inviter, t)) return false;
         return CanTakeBookings(t) && BookingCheck.For(g).Passes(t, out _);
     }
 

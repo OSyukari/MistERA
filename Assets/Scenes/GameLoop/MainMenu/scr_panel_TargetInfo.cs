@@ -50,6 +50,7 @@ public class scr_panel_TargetInfo : scr_Menu
         campaignManager.Observer_CurrentTarget += ReadCurrentChar;
         campaignManager.Observer_UpdateNotice += OnNotifyUpdate;
         campaignManager.Observer_CurrentViewMode += OnViewChange;
+        campaignManager.Observer_Peek += OnPeek;
     }
 
     protected override void OnDestroy()
@@ -59,12 +60,15 @@ public class scr_panel_TargetInfo : scr_Menu
             campaignManager.Observer_CurrentTarget -= ReadCurrentChar;
             campaignManager.Observer_UpdateNotice -= OnNotifyUpdate;
             campaignManager.Observer_CurrentViewMode -= OnViewChange;
+            campaignManager.Observer_Peek -= OnPeek;
             campaignManager = null;
         }
         base.OnDestroy();
     }
 
     private void OnViewChange(ViewMode v, bool b) { Refresh(); }
+
+    private void OnPeek(int refID) { Refresh(); }
 
     private void ReadCurrentChar(int id, bool foceUpdate)
     {
@@ -90,8 +94,8 @@ public class scr_panel_TargetInfo : scr_Menu
     Character_Relationship rel;
     private void Refresh()
     {
-
-        chara = scr_System_CampaignManager.current.CurrentTarget;
+        var campaign = scr_System_CampaignManager.current;
+        chara = campaign.PeekRef > 0 ? campaign.FindInstanceByID(campaign.PeekRef) : campaign.CurrentTarget;
 
         var turnOff = false;
         if (chara != null && chara.RefID > 0)

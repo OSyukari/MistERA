@@ -33,7 +33,9 @@ public class Floor_Base
     public List<FloorPlan_Exit> exits = new List<FloorPlan_Exit>();
     public List<Room_Base> rooms = new List<Room_Base>();
     public List<Door_Base> doors = new List<Door_Base>();
-    /// <summary>Optional room base IDs of main bedrooms on this floor, in priority order (ResidenceUtility.AssignRoomGroups).</summary>
+    /// <summary>Room base IDs of bedrooms on this floor in priority order: highest priority first (assigned to residents first), lowest priority last (left spare / repurposed first). Replaces legacy mainRoomIDs.</summary>
+    public List<string> roomPriorityOrder = new List<string>();
+    /// <summary>Legacy alias for roomPriorityOrder (consulted only when roomPriorityOrder is empty).</summary>
     public List<string> mainRoomIDs = new List<string>();
 
     /// <summary>

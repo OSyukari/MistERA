@@ -1379,6 +1379,7 @@ public class Job : IDisposable, I_Disposable
             TakeCompletionLogHold(p, ref holds);
             if (p.Duration != 0) continue;
             if (visible || p.isOwnRoomVisibleToPlayer) { CollectLogs(p); anyLogged = true; }
+            else if (p.packageStateChanged) p.CaptureRecording();
         }
 
         packages_completed.Clear();
@@ -1391,6 +1392,7 @@ public class Job : IDisposable, I_Disposable
             var p = packages_previous[i];
             TakeCompletionLogHold(p, ref holds);
             if (visible || p.isOwnRoomVisibleToPlayer) { CollectLogs(p); anyLogged = true; }
+            else if (p.packageStateChanged) p.CaptureRecording();
             // Duration 0 meaning they just run, meaning
             if (p.Duration <= 0)
             {

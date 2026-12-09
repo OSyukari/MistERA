@@ -1,0 +1,139 @@
+{
+  "Items": {
+    "list": [
+      {
+        "id": "clothing_jp_charx_hikari_blue_shirt",
+        "Tags": ["womenswear", "rarity_common", "clothing_spring_top"],
+        "value": 3900,
+        "promptTags": ["sky blue shirt"],
+        "itemComps_Template": [{
+          "compType": "ItemComponent_Equippable",
+          "comp_Equippable": {
+            "requireActorTags_any": ["humanrace", "humanoid", "android"],
+            "intendedFor": { "appearance": ["Female"] },
+            "equipSlot": ["Torso"], "equipLayer": "Inner",
+            "coverSlot": ["Shoulder", "Shoulder", "Arm", "Arm"]
+          }
+        }]
+      },
+      {
+        "id": "clothing_jp_charx_hikari_dark_turtleneck",
+        "Tags": ["womenswear", "rarity_common"],
+        "value": 4900,
+        "promptTags": ["dark turtleneck", "knit sweater"],
+        "itemComps_Template": [{
+          "compType": "ItemComponent_Equippable",
+          "comp_Equippable": {
+            "requireActorTags_any": ["humanrace", "humanoid", "android"],
+            "intendedFor": { "appearance": ["Female"] },
+            "equipSlot": ["Torso"], "equipLayer": "Inner",
+            "coverSlot": ["Neck", "Shoulder", "Shoulder", "Arm", "Arm"]
+          }
+        }]
+      },
+      {
+        "id": "clothing_jp_charx_misako_brown_turtleneck",
+        "Tags": ["womenswear", "rarity_common", "clothing_spring_top"],
+        "value": 4900,
+        "promptTags": ["brown turtleneck", "ribbed sweater"],
+        "itemComps_Template": [{
+          "compType": "ItemComponent_Equippable",
+          "comp_Equippable": {
+            "requireActorTags_any": ["humanrace", "humanoid", "android"],
+            "intendedFor": { "appearance": ["Female"] },
+            "equipSlot": ["Torso"], "equipLayer": "Inner",
+            "coverSlot": ["Neck", "Shoulder", "Shoulder", "Arm", "Arm"]
+          }
+        }]
+      },
+      {
+        "id": "clothing_jp_charx_misako_light_turtleneck",
+        "Tags": ["womenswear", "rarity_common"],
+        "value": 4900,
+        "promptTags": ["light-colored turtleneck", "knit sweater"],
+        "itemComps_Template": [{
+          "compType": "ItemComponent_Equippable",
+          "comp_Equippable": {
+            "requireActorTags_any": ["humanrace", "humanoid", "android"],
+            "intendedFor": { "appearance": ["Female"] },
+            "equipSlot": ["Torso"], "equipLayer": "Inner",
+            "coverSlot": ["Neck", "Shoulder", "Shoulder", "Arm", "Arm"]
+          }
+        }]
+      },
+      {
+        "id": "clothing_jp_charx_misako_plaid_skirt",
+        "Tags": ["womenswear", "rarity_common", "clothing_spring_bottom"],
+        "value": 4900,
+        "promptTags": ["brown plaid skirt"],
+        "itemComps_Template": [{
+          "compType": "ItemComponent_Equippable",
+          "comp_Equippable": {
+            "requireActorTags_any": ["humanrace", "humanoid", "android"],
+            "intendedFor": { "appearance": ["Female"] },
+            "equipSlot": ["Lower"], "equipLayer": "Inner", "revealing": "ShapeReveal"
+          }
+        }]
+      },
+      {
+        "id": "clothing_jp_charx_hikari_yukata",
+        "Tags": ["womenswear", "clothing_yukata"],
+        "value": 8900,
+        "promptTags": ["white yukata", "blue obi"],
+        "itemComps_Template": [{
+          "compType": "ItemComponent_Equippable",
+          "comp_Equippable": {
+            "requireActorTags_any": ["humanrace", "humanoid", "android"],
+            "intendedFor": { "appearance": ["Female"] },
+            "equipSlot": ["Torso", "Lower"], "equipLayer": "Inner",
+            "coverSlot": ["Shoulder", "Shoulder", "Arm", "Arm", "Thigh", "Thigh", "Leg", "Leg"]
+          }
+        }]
+      },
+      {
+        "id": "clothing_jp_charx_wedding_gown",
+        "Tags": ["womenswear", "clothing_wedding_dress"],
+        "value": 29800,
+        "promptTags": ["white wedding gown"],
+        "itemComps_Template": [{
+          "compType": "ItemComponent_Equippable",
+          "comp_Equippable": {
+            "requireActorTags_any": ["humanrace", "humanoid", "android"],
+            "intendedFor": { "appearance": ["Female"] },
+            "equipSlot": ["Torso", "Lower"], "equipLayer": "Inner",
+            "coverSlot": ["Thigh", "Thigh", "Leg", "Leg"]
+          }
+        }]
+      }
+    ]
+  },
+  "Dictionary": {
+    "Entries": {
+      "en-us": {
+        "clothing_jp_charx_hikari_blue_shirt": "Sky Blue Shirt",
+        "clothing_jp_charx_hikari_dark_turtleneck": "Dark Turtleneck",
+        "clothing_jp_charx_misako_brown_turtleneck": "Brown Ribbed Turtleneck",
+        "clothing_jp_charx_misako_light_turtleneck": "Light Turtleneck",
+        "clothing_jp_charx_misako_plaid_skirt": "Brown Plaid Skirt",
+        "clothing_jp_charx_hikari_yukata": "White Yukata with Blue Obi",
+        "clothing_jp_charx_wedding_gown": "White Wedding Gown"
+      },
+      "zh-cn": {
+        "clothing_jp_charx_hikari_blue_shirt": "天蓝色衬衫",
+        "clothing_jp_charx_hikari_blue_shirt_tooltip": "天蓝色的日常衬衫，适合春天穿着。",
+        "clothing_jp_charx_hikari_dark_turtleneck": "深色高领毛衣",
+        "clothing_jp_charx_hikari_dark_turtleneck_tooltip": "深色针织毛衣，高领能护住脖颈。",
+        "clothing_jp_charx_misako_brown_turtleneck": "棕色罗纹高领毛衣",
+        "clothing_jp_charx_misako_brown_turtleneck_tooltip": "棕色高领毛衣，采用罗纹针织。",
+        "clothing_jp_charx_misako_light_turtleneck": "浅色高领毛衣",
+        "clothing_jp_charx_misako_light_turtleneck_tooltip": "浅色针织毛衣，领口包住脖颈。",
+        "clothing_jp_charx_misako_plaid_skirt": "棕色格纹裙",
+        "clothing_jp_charx_misako_plaid_skirt_tooltip": "棕色格纹的日常半身裙，适合春天搭配衬衫。",
+        "clothing_jp_charx_hikari_yukata": "白色浴衣配蓝色腰带",
+        "clothing_jp_charx_hikari_yukata_tooltip": "白色日式浴衣，配蓝色腰带。",
+        "clothing_jp_charx_wedding_gown": "白色婚纱",
+        "clothing_jp_charx_wedding_gown_tooltip": "婚礼上穿着的白色长裙。"
+      }
+    }
+  }
+}

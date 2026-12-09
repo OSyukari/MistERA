@@ -31,6 +31,15 @@ public class EventInstance
         else completion += callback;
     }
 
+    /// <summary>Moves pending completion callbacks onto a follow-up queued event (e.g. deferred sleep end after queued result events).</summary>
+    public void TransferCompletionTo(EventInstance target)
+    {
+        if (target == null || target == this || completionInvoked || completion == null) return;
+        var callbacks = completion;
+        completion = null;
+        target.OnCompleted(callbacks);
+    }
+
     public void CompleteCallbacks()
     {
         if (completionInvoked) return;

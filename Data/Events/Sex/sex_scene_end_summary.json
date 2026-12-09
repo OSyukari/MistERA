@@ -26,68 +26,201 @@
                             {
                                 "option": "_relieved",
                                 "Results": [
-                                    { "Type": "ExistAppendStrings", "arguments": ["sex_summary_wasForced"] },
-                                    { "Type": "ExistAppendStrings", "arguments": ["sex_summary_entryKnown"] },
-                                    { "Type": "CompareAppendNumber", "arguments": ["sex_summary_acts", "eq", "0"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "relieved"] }
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "sex_summary_wasForced"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "sex_summary_entryKnown"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "CompareAppendNumber",
+                                        "arguments": [
+                                            "sex_summary_acts",
+                                            "eq",
+                                            "0"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo_relieved"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "_forcedAftermath",
                                 "Results": [
-                                    { "Type": "ExistAppendStrings", "arguments": ["sex_summary_wasForced"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "forcedAftermath"] }
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "sex_summary_wasForced"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo_forcedAftermath"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "_painful",
                                 "Results": [
-                                    { "Type": "CompareAppendNumber", "arguments": ["sex_summary_painLevel", "gte", "4"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "painful"] }
+                                    {
+                                        "Type": "CompareAppendNumber",
+                                        "arguments": [
+                                            "sex_summary_painLevel",
+                                            "gte",
+                                            "4"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo_painful"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "_satisfiedRough",
                                 "Results": [
-                                    { "Type": "ExistAppendStrings", "arguments": ["sex_summary_hadClimax"] },
-                                    { "Type": "CompareAppendNumber", "arguments": ["sex_summary_painPeak", "gte", "2"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "satisfiedRough"] }
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "sex_summary_hadClimax"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "CompareAppendNumber",
+                                        "arguments": [
+                                            "sex_summary_painPeak",
+                                            "gte",
+                                            "2"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo_satisfiedRough"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "_satisfied",
                                 "Results": [
-                                    { "Type": "ExistAppendStrings", "arguments": ["sex_summary_hadClimax"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "satisfied"] }
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "sex_summary_hadClimax"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo_satisfied"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "_sore",
                                 "Results": [
-                                    { "Type": "CompareAppendNumber", "arguments": ["sex_summary_painPeak", "gte", "2"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "sore"] }
+                                    {
+                                        "Type": "CompareAppendNumber",
+                                        "arguments": [
+                                            "sex_summary_painPeak",
+                                            "gte",
+                                            "2"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo_sore"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "_contentNonpenetrative",
                                 "Results": [
-                                    { "Type": "CompareAppendNumber", "arguments": ["sex_summary_pleasure", "gt", "0"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "contentNonpenetrative"] }
+                                    {
+                                        "Type": "CompareAppendNumber",
+                                        "arguments": [
+                                            "sex_summary_pleasure",
+                                            "gt",
+                                            "0"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo_contentNonpenetrative"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "_unsatisfied",
                                 "Results": [
-                                    { "Type": "ExistAppendStrings", "arguments": ["sex_summary_entryKnown"] },
-                                    { "Type": "CompareAppendNumber", "arguments": ["sex_summary_entryLust", "gte", "2"] },
-                                    { "Type": "CompareAppendNumber", "arguments": ["sex_summary_climaxes", "eq", "0"] },
-                                    { "Type": "JumpToLabel", "arguments": ["", "unsatisfied"] }
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "sex_summary_entryKnown"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "CompareAppendNumber",
+                                        "arguments": [
+                                            "sex_summary_entryLust",
+                                            "gte",
+                                            "2"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "CompareAppendNumber",
+                                        "arguments": [
+                                            "sex_summary_climaxes",
+                                            "eq",
+                                            "0"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo_unsatisfied"
+                                        ]
+                                    }
                                 ]
                             },
                             {
                                 "option": "_neutral",
                                 "Results": [
-                                    { "Type": "JumpToLabel", "arguments": ["", "neutral"] }
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo_neutral"
+                                        ]
+                                    }
                                 ]
                             }
                         ]
@@ -96,143 +229,716 @@
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "relieved",
                         "line": "SexScene_EndSummary_relieved",
-                        "nextEntryLabel": "kojo_relieved"
+                        "nextEntryLabel": "end"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "kojo_relieved",
                         "_comment": "Forced needs a partner, so no solo fetch.",
                         "options": [
-                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_relieved", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                            {
+                                "option": "_paired",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "partners",
+                                            "SexScene_EndSummary_Kojo_relieved",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_none",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "relieved"
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "forcedAftermath",
                         "line": "SexScene_EndSummary_forcedAftermath",
-                        "nextEntryLabel": "kojo_forcedAftermath"
+                        "nextEntryLabel": "end"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "kojo_forcedAftermath",
                         "_comment": "Forced needs a partner, so no solo fetch. Climax picks the forcedAftermathClimax entry.",
                         "options": [
-                            { "option": "_pairedClimax", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "ExistAppendStrings", "arguments": ["sex_summary_hadClimax"] }, { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_forcedAftermathClimax", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_forcedAftermath", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                            {
+                                "option": "_pairedClimax",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "ExistAppendStrings",
+                                        "arguments": [
+                                            "sex_summary_hadClimax"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "partners",
+                                            "SexScene_EndSummary_Kojo_forcedAftermathClimax",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_paired",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "partners",
+                                            "SexScene_EndSummary_Kojo_forcedAftermath",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_none",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "forcedAftermath"
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "painful",
                         "line": "SexScene_EndSummary_painful",
-                        "nextEntryLabel": "kojo_painful"
+                        "nextEntryLabel": "end"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "kojo_painful",
                         "options": [
-                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_painful", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
-                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_painful_Solo", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                            {
+                                "option": "_paired",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "partners",
+                                            "SexScene_EndSummary_Kojo_painful",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_pairedNone",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "painful"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_solo",
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "self",
+                                            "SexScene_EndSummary_Kojo_painful_Solo",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_none",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "painful"
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "satisfiedRough",
                         "line": "SexScene_EndSummary_satisfiedRough",
-                        "nextEntryLabel": "kojo_satisfiedRough"
+                        "nextEntryLabel": "end"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "kojo_satisfiedRough",
                         "options": [
-                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_satisfiedRough", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
-                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_satisfiedRough_Solo", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                            {
+                                "option": "_paired",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "partners",
+                                            "SexScene_EndSummary_Kojo_satisfiedRough",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_pairedNone",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "satisfiedRough"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_solo",
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "self",
+                                            "SexScene_EndSummary_Kojo_satisfiedRough_Solo",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_none",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "satisfiedRough"
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "satisfied",
                         "line": "SexScene_EndSummary_satisfied",
-                        "nextEntryLabel": "kojo_satisfied"
+                        "nextEntryLabel": "end"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "kojo_satisfied",
                         "options": [
-                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_satisfied", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
-                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_satisfied_Solo", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                            {
+                                "option": "_paired",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "partners",
+                                            "SexScene_EndSummary_Kojo_satisfied",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_pairedNone",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "satisfied"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_solo",
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "self",
+                                            "SexScene_EndSummary_Kojo_satisfied_Solo",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_none",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "satisfied"
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "sore",
                         "line": "SexScene_EndSummary_sore",
-                        "nextEntryLabel": "kojo_sore"
+                        "nextEntryLabel": "end"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "kojo_sore",
                         "options": [
-                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_sore", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
-                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_sore_Solo", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                            {
+                                "option": "_paired",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "partners",
+                                            "SexScene_EndSummary_Kojo_sore",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_pairedNone",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sore"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_solo",
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "self",
+                                            "SexScene_EndSummary_Kojo_sore_Solo",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_none",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "sore"
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "contentNonpenetrative",
                         "line": "SexScene_EndSummary_contentNonpenetrative",
-                        "nextEntryLabel": "kojo_contentNonpenetrative"
+                        "nextEntryLabel": "end"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "kojo_contentNonpenetrative",
                         "options": [
-                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_contentNonpenetrative", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
-                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_contentNonpenetrative_Solo", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                            {
+                                "option": "_paired",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "partners",
+                                            "SexScene_EndSummary_Kojo_contentNonpenetrative",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_pairedNone",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "contentNonpenetrative"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_solo",
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "self",
+                                            "SexScene_EndSummary_Kojo_contentNonpenetrative_Solo",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_none",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "contentNonpenetrative"
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "unsatisfied",
                         "line": "SexScene_EndSummary_unsatisfied",
-                        "nextEntryLabel": "kojo_unsatisfied"
+                        "nextEntryLabel": "end"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "kojo_unsatisfied",
                         "options": [
-                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_unsatisfied", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
-                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_unsatisfied_Solo", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                            {
+                                "option": "_paired",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "partners",
+                                            "SexScene_EndSummary_Kojo_unsatisfied",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_pairedNone",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "unsatisfied"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_solo",
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "self",
+                                            "SexScene_EndSummary_Kojo_unsatisfied_Solo",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_none",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "unsatisfied"
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "neutral",
                         "line": "SexScene_EndSummary_neutral",
-                        "nextEntryLabel": "kojo_neutral"
+                        "nextEntryLabel": "end"
                     },
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "kojo_neutral",
                         "options": [
-                            { "option": "_paired", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "partners", "SexScene_EndSummary_Kojo_neutral", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_pairedNone", "target_chara_conditions": { "partners": [] }, "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] },
-                            { "option": "_solo", "Results": [ { "Type": "GetKojoEntry", "arguments": ["self", "self", "SexScene_EndSummary_Kojo_neutral_Solo", "summaryKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo"] } ] },
-                            { "option": "_none", "Results": [ { "Type": "JumpToLabel", "arguments": ["", "end"] } ] }
+                            {
+                                "option": "_paired",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "partners",
+                                            "SexScene_EndSummary_Kojo_neutral",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_pairedNone",
+                                "target_chara_conditions": {
+                                    "partners": []
+                                },
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "neutral"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_solo",
+                                "Results": [
+                                    {
+                                        "Type": "GetKojoEntry",
+                                        "arguments": [
+                                            "self",
+                                            "self",
+                                            "SexScene_EndSummary_Kojo_neutral_Solo",
+                                            "summaryKojo"
+                                        ]
+                                    },
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "kojo"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "option": "_none",
+                                "Results": [
+                                    {
+                                        "Type": "JumpToLabel",
+                                        "arguments": [
+                                            "",
+                                            "neutral"
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     },
                     {
@@ -240,7 +946,12 @@
                         "label": "kojo",
                         "line": "$summaryKojo$",
                         "Results": [
-                            { "Type": "FlushMessageExpAll", "arguments": ["false"] }
+                            {
+                                "Type": "FlushMessageExpAll",
+                                "arguments": [
+                                    "false"
+                                ]
+                            }
                         ],
                         "isLast": true
                     },
@@ -249,7 +960,12 @@
                         "label": "end",
                         "line": "",
                         "Results": [
-                            { "Type": "FlushMessageExpAll", "arguments": ["false"] }
+                            {
+                                "Type": "FlushMessageExpAll",
+                                "arguments": [
+                                    "false"
+                                ]
+                            }
                         ],
                         "isLast": true
                     }

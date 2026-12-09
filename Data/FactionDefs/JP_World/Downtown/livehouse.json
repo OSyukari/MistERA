@@ -14,8 +14,7 @@
             ],
             "_joinableMemberTypes": [
                 "membertype_neon_live_staff"
-            ],
-            "_comment_fallbackWorkers": "Only the counter gets a fallback worker. PA/soundcheck is optional flavor. Organization bookings use venueRentalOffers, with temporary activity tags rather than venue employee membership. No fallback band or automatic empty-stage audience.",
+            ],            "_comment_fallbackWorkers": "Only the counter gets a fallback worker. PA/soundcheck is optional flavor. Organization bookings use venueRentalOffers, with temporary activity tags rather than venue employee membership. No fallback band or automatic empty-stage audience.",
             "fallbackWorkers": [
                 { "memberTypeID": "membertype_neon_live_counter", "coversMemberTypes": ["membertype_starry_manager", "membertype_starry_parttime"], "headcount": 1, "maxFallback": 1, "templateID": "jp_store_clerk" }
             ],

@@ -181,6 +181,18 @@ public class PermissionDefinition
     public List<PermissionConsequence> consequences = new List<PermissionConsequence>();
 
     /// <summary>
+    /// Optional per-permission act validator called by EvaluationPackage.ApplyPermissionRules after a rule matches.
+    /// hasEffectivePermission is true when the granter already grants this permission (or a preview would grant it).
+    /// Return true to handle the check directly (skipping the default missing-permission penalty; missing permissions
+    /// are still tracked when !hasEffectivePermission so RequestMissingPermissions can ask first on real turns).
+    /// </summary>
+    public virtual bool EvaluateActPermission(EvaluationPackage ep, EvaluationPackage.Modifiers result,
+        Character_Trainable self, Character_Trainable holder, PermissionQueryResult query, bool hasEffectivePermission)
+    {
+        return false;
+    }
+
+    /// <summary>
     /// charaReq is cached per character until the body's parts change, so it may only use fields that depend on the body's
     /// structure. The live defaults (requireConscious / requireAction) are turned off; any other live field is reported.
     /// </summary>
@@ -305,6 +317,39 @@ public class PermissionDefinition
         foreach (var m in requestModifiers)
             if (m != null && m.Matches(rel)) lines.Add(LocalizeDictionary.QueryThenParse(m.displayName));
         return string.Join("\n", lines);
+    }
+}
+
+/// <summary>
+/// Validator for permission_share_bed (同床共枕):
+/// - When both characters are assigned to the same bed, skips the permission check (no missing-permission penalty,
+///   no auto-request); if permission_share_bed is still missing, lowers attitude (+neg / -pos) to encourage adding beds.
+/// - Otherwise (joining/inviting sleep not on a co-owned assigned bed), falls through to the standard permission check.
+/// </summary>
+[Serializable]
+public class PermissionDefinition_ShareBed : PermissionDefinition
+{
+    /// <summary>Attitude shift applied when co-owners share an assigned bed without permission (+neg, -pos).</summary>
+    public int forcedAttitudePenalty = 35;
+
+    public override bool EvaluateActPermission(EvaluationPackage ep, EvaluationPackage.Modifiers result,
+        Character_Trainable self, Character_Trainable holder, PermissionQueryResult query, bool hasEffectivePermission)
+    {
+        if (hasEffectivePermission) return false;
+
+        var bed = ep?.job as Job_Furniture;
+        if (bed == null || !bed.HoldsUnconscious || !bed.AssignsOwnership) return false;
+        bed.ParentRoom?.EnsureFurnitureOwnership();
+        if (!bed.IsOwner(self.RefID) || !bed.IsOwner(holder.RefID)) return false;
+
+        if (result.labels) result.AddModifier(self.RefID, $"[{LocalizeDictionary.QueryThenParse("ui_permission_share_bed_forced_sameBed")}]", 0);
+        result.hasPermission = false;
+        if (forcedAttitudePenalty > 0)
+        {
+            result.attitudeRate_neg = Math.Clamp(result.attitudeRate_neg + forcedAttitudePenalty, 0, 100);
+            result.attitudeRate_pos = Math.Clamp(result.attitudeRate_pos - forcedAttitudePenalty, 0, 100);
+        }
+        return true;
     }
 }
 

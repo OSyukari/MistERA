@@ -732,6 +732,7 @@ public class TA_ScenarioTextWindow : EditorWindow
                 ["events"] = NodesToJson(eventGroups)
             };
             File.WriteAllText(TreeCachePath, o.ToString(Formatting.None), new UTF8Encoding(false));
+            TA_ExpEventStore.Export();
         }
         catch (Exception e) { Debug.LogWarning("TA: tree cache not saved: " + e.Message); }
     }

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using QuikGraph;
 using QuikGraph.Algorithms.Observers;
 using QuikGraph.Algorithms.ShortestPath;
@@ -19,6 +19,7 @@ public class Map_Instance
         
         this.dirtyCharaAPRef.Clear();
         this.dirtyCharaRef.Clear();
+        this.dirtyWakeupCharaRef.Clear();
     }
     public void AddMapTemplate(string mapTemplateID, string factionOverride = "", bool disablePlayerInit = false, bool disableCharaInstantiation = false)
     {
@@ -640,6 +641,12 @@ public class Map_Instance
     }
 
     [JsonIgnore] public List<int> dirtyCharaRef = new List<int>();
+    [JsonIgnore] public List<int> dirtyWakeupCharaRef = new List<int>();
+
+    public void MarkCharaWakeupDirty(int charaRef)
+    {
+        if (charaRef >= 0 && !dirtyWakeupCharaRef.Contains(charaRef)) dirtyWakeupCharaRef.Add(charaRef);
+    }
 
     /// <summary>
     /// Campaignmanager will inject dirty ap when registering new AP
@@ -688,7 +695,7 @@ public class Map_Instance
         {
             var c = chara[i];
             if (c == null) continue;
-            if (dirtyCharaRef.Contains(c.RefID)) return true;
+            if (dirtyCharaRef.Contains(c.RefID) || dirtyWakeupCharaRef.Contains(c.RefID)) return true;
             if (timeResume && c.CanActInTimeStop && c.MovedInTimeStop) return true;
         }
         for (int i = 0; i < dirtyCharaAPRef.Count; i++)
@@ -750,6 +757,7 @@ public class Map_Instance
 
             bool interrupted = false;
             bool isDirty = dirtyCharaRef.Contains(xx.RefID) || (xx.CanActInTimeStop && xx.MovedInTimeStop && scr_System_Time.current.TimeResume);
+            bool isInterruptDirty = isDirty || dirtyWakeupCharaRef.Contains(xx.RefID);
 
             List<string> selfTags = new List<string>();
             foreach (var i in xxEPs)
@@ -762,7 +770,27 @@ public class Map_Instance
             List<int> ignoreList = new List<int>();
 
             // check interrupt
-            var checkInterruptAPs = isDirty ? scr_System_CampaignManager.current.GetRegisteredAPByRoom(ri.RefID, true) : new List<ActionPackage>(dirtyCharaAPRef);
+            var checkInterruptAPs = isInterruptDirty ? scr_System_CampaignManager.current.GetRegisteredAPByRoom(ri.RefID, true) : new List<ActionPackage>(dirtyCharaAPRef);
+
+            // Unified sex-witness interrupt for the player (runs even while player.InteractionJob is active from PathTo).
+            if (xx.RefID == 0 && !xx.Stats.isConsciousnessUnconscious)
+            {
+                foreach (var i in checkInterruptAPs)
+                {
+                    if (i.RoomKey != ri.RefID) continue;
+                    if (i.job == null || i.job.actorRefID.Contains(xx.RefID)) continue;
+                    if (Utility.ListContainsStrict(ignoreList, i.actorRefs)) continue;
+                    if (i.timestopTick && !xx.CanActInTimeStop) continue;
+                    bool invitedAcrossDivider = i.job is Job_Sex_Group invSex && !invSex.IsEnded && invSex.invitedActorRef == xx.RefID;
+                    if (!MapUtility.CanSee(xx, i) && !invitedAcrossDivider) continue;
+                    if (SleepSexUtility.TryHandleSexInterrupt(xx, i))
+                    {
+                        interrupted = true;
+                        ignoreList.AddRange(i.actorRefs);
+                        break;
+                    }
+                }
+            }
 
             // only check interrupt if not player
             // these are all ap that chara could react to
@@ -891,6 +919,7 @@ public class Map_Instance
 
             bool interrupted = false;
             bool isDirty = dirtyCharaRef.Contains(xx.RefID) || (xx.CanActInTimeStop && xx.MovedInTimeStop && scr_System_Time.current.TimeResume);
+            bool isInterruptDirty = isDirty || dirtyWakeupCharaRef.Contains(xx.RefID);
 
             List<string> selfTags = new List<string>();
             foreach (var i in xxEPs) selfTags.AddRange(i.ActorTargetTags(xx.RefID));
@@ -899,7 +928,7 @@ public class Map_Instance
             List<int> ignoreList = new List<int>();
 
             // check interrupt
-            var checkInterruptAPs = isDirty ? scr_System_CampaignManager.current.GetRegisteredAPByRoom(ri.RefID, true) : new List<ActionPackage>(dirtyCharaAPRef);
+            var checkInterruptAPs = isInterruptDirty ? scr_System_CampaignManager.current.GetRegisteredAPByRoom(ri.RefID, true) : new List<ActionPackage>(dirtyCharaAPRef);
 
             // only check interrupt if not player
             // these are all ap that chara could react to
@@ -1179,6 +1208,7 @@ public class Map_Instance
     {
         this.dirtyCharaAPRef.Clear();
         this.dirtyCharaRef.Clear();
+        this.dirtyWakeupCharaRef.Clear();
     }
 
     public List<int> CharaInRoom(int roomRef)

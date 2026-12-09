@@ -8,6 +8,7 @@
                 "floorHeight": 482,
                 "AnchorType": "TopLeft",
                 "mapExit": "4ldk_floor_1L_frontDoor",
+                "roomPriorityOrder": ["4ldk_floor_2L_roomdouble", "4ldk_floor_2L_roomsingle1", "4ldk_floor_2L_roomsingle2", "4ldk_floor_1L_room"],
                 "_comment_wholeBuildingRent": "4LDK house/apartment lease, charged monthly",
                 "wholeBuildingRent": {
                     "maintenanceFee": { "itemID": "currency_JPY", "itemCount": 15000 },

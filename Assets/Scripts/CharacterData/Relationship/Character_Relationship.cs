@@ -131,6 +131,13 @@ public class Character_Relationship
     [JsonIgnore] public bool displayable { get { return targetRefID != -1 && this.Owner.RefID != targetRefID; } }
 
     /// <summary>
+    /// Owner can reach Target remotely (cellphone contacts, remote activity invitations). Granted on events only, both
+    /// directions at once, never revoked - see RemoteCommunicationUtility.GrantRemoteContact for the rules.
+    /// </summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public bool hasRemoteContact = false;
+
+    /// <summary>
     /// Debug relationship-score breakdown (Goodwill/Badwill/Fear/Trust/Desire raw|mult|final, Pride).
     /// Genuinely relationship-scoped (unlike the old per-relationship attitude this used to be named
     /// after), kept for the UI's obedience/score debug tooltip - see StatsManager/Character_Attitude
@@ -636,6 +643,10 @@ public class Character_Relationship
         return false;
     }
 
+    static readonly string[] RemoteContactTags = { RemoteCommunicationUtility.Tag_GrantsRemoteContact };
+    /// <summary>The current personal relationship type (Owner's side) carries grants_remote_contact.</summary>
+    [JsonIgnore] public bool PersonalGrantsRemoteContact { get { return TypeHasTag(Relationship_Personal, !isA_Personal, RemoteContactTags); } }
+
     static bool TypeHasTag(RelationshipType type, bool isB, ICollection<string> tags)
     {
         if (type == null) return false;
@@ -715,6 +726,7 @@ public class Character_Relationship
         this.isA_Personal = isA;
 
         OnRelationshioChange();
+        if (a != null && !hasRemoteContact && PersonalGrantsRemoteContact) RemoteCommunicationUtility.GrantRemoteContact(Owner, Target);
         if (propagate) this.Target.Relationships.FindRelationshipWith(this.Owner).SetPersonalRelationship(a, !isA, sendKojo, false);
     }
 
@@ -743,6 +755,7 @@ public class Character_Relationship
         _Relationship_Personal = null;
         this.isA_Personal = isA;
         OnRelationshioChange();
+        if (!hasRemoteContact && PersonalGrantsRemoteContact) RemoteCommunicationUtility.GrantRemoteContact(Owner, Target);
     }
 
     public void ChangeBiologicalRelationship(string newID, bool isA = false)

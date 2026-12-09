@@ -78,6 +78,7 @@
                 "isPrisoner": true,
                 "isManager": false,
                 "isHidden": false,
+                "homeGrantsContact": false,
                 "canBeTransferred": true,
                 "canBeLiberated": true,
                 "canBeRescued": true,

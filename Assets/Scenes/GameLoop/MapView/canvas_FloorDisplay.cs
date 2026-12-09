@@ -316,6 +316,14 @@ public class canvas_RoomDisplay : scr_Menu, IPointerClickHandler
 
         foreach (var hostFloor in host.ManagedFloors)
             if (hostFloor != f && HasExitTo(hostFloor, f)) return hostFloor;
+
+        // an annex behind a venue of the host (繁华街 -> 桐生组事务所 -> 摄影工作室): its door-connected neighbor in the same block
+        foreach (var connected in owner.factionConnection)
+        {
+            if (connected == host || ResolveHost(connected, new Dictionary<Manageable, Manageable>(), new HashSet<Manageable>()) != host) continue;
+            foreach (var connectedFloor in connected.ManagedFloors)
+                if (connectedFloor != f && HasExitTo(connectedFloor, f)) return connectedFloor;
+        }
         return null;
     }
 
@@ -619,7 +627,8 @@ public class canvas_RoomDisplay : scr_Menu, IPointerClickHandler
         // trackedWorld) but its own floors stay undrawn unless debug mode is on - matches the world-map door
         // pin visibility rule (canvas_FloorDisplay.cs addWorldDoor). A template with showLockedFloors (generated homes)
         // is still drawn - visible but locked: its rooms refuse entry without access (Room_Instance.CanBeAccessedBy).
-        if (displayOverride == null && faction is Manageable m && m.hiddenOnWorldMap && !m.ShowLockedFloors && !scr_System_CampaignManager.current.DebugMode) return;
+        // overrideMapFloorDisplay true does not bypass this: it only keeps the button once revealed (桐生组事务所).
+        if (faction is Manageable m && m.hiddenOnWorldMap && !m.ShowLockedFloors && !scr_System_CampaignManager.current.DebugMode) return;
 
         foreach(var floor in faction.ManagedFloors)
         {

@@ -10,17 +10,19 @@ static class Program
     static int Main(string[] args)
     {
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-        if (args.Contains("--help") && !args.Contains("--refresh-report") && !args.Contains("--emotion-tests") && !args.Contains("--group-tests"))
+        if (args.Contains("--help") && !args.Contains("--refresh-report") && !args.Contains("--emotion-tests") && !args.Contains("--group-tests") && !args.Contains("--folder-hint-tests"))
         {
             Console.WriteLine("Usage: dotnet run --project Tools/MistEra.ImageClassifierTests -- [config.json] [folder/_image_tags.jsonl]");
             Console.WriteLine("       dotnet run --project Tools/MistEra.ImageClassifierTests -- --refresh-report");
             Console.WriteLine("       dotnet run --project Tools/MistEra.ImageClassifierTests -- --emotion-tests");
             Console.WriteLine("       dotnet run --project Tools/MistEra.ImageClassifierTests -- --group-tests");
+            Console.WriteLine("       dotnet run --project Tools/MistEra.ImageClassifierTests -- --folder-hint-tests");
             Console.WriteLine("Defaults: repository Mods/Assetpacks/Image_Generation_Config.json and Mods/ppatch_addon/Assetpacks/yerin_nude/_image_tags.jsonl.");
             Console.WriteLine("Normal mode: read-only tag predictions, mapping checks and synthetic regressions; no Unity, image access, tagging or moving.");
             Console.WriteLine("--refresh-report must be used alone: reads existing folder caches and writes only repository Mods/_image_database.html, with selection support.");
             Console.WriteLine("--emotion-tests must be used alone: runs emotion pool tests with the default repository config, without a tag cache.");
             Console.WriteLine("--group-tests must be used alone: runs group pool tests with the default repository config, without a tag cache.");
+            Console.WriteLine("--folder-hint-tests must be used alone: runs folder-scoped filename hint tests with temporary fixtures.");
             Console.WriteLine("Refresh does not analyze, tag, move images or write caches, config or the selection file. All modes may produce normal build artifacts.");
             return 0;
         }
@@ -47,14 +49,15 @@ static class Program
                 Console.WriteLine($"Refreshed report from existing caches ({folders.Count} work folders): {reportPath}");
                 return 0;
             }
-            if (args.Contains("--emotion-tests") || args.Contains("--group-tests"))
+            if (args.Contains("--emotion-tests") || args.Contains("--group-tests") || args.Contains("--folder-hint-tests"))
             {
-                var mode = args.Contains("--group-tests") ? "--group-tests" : "--emotion-tests";
+                var mode = args.First(a => a == "--emotion-tests" || a == "--group-tests" || a == "--folder-hint-tests");
                 if (args.Length != 1) throw new ArgumentException(mode + " must be used alone; use --help.");
                 var poolConfig = Path.Combine(FindRoot(), "Mods", "Assetpacks", GlobalPortraitTemplate.ConfigFileName);
                 var poolRules = ImageRulesJsonLoader.Load(poolConfig);
                 var poolChecks = new Assertions();
                 if (mode == "--group-tests") GlobalPortraitTemplateTests.RunGroupPools(poolRules, poolChecks);
+                else if (mode == "--folder-hint-tests") FolderEmotionTests.RunFolderFilenameHints(poolRules, poolChecks);
                 else GlobalPortraitTemplateTests.RunEmotionPools(poolRules, poolChecks);
                 Console.WriteLine($"RESULT: {poolChecks.Passed} passed, {poolChecks.Failed} failed");
                 return poolChecks.Failed == 0 ? 0 : 1;

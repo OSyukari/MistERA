@@ -138,7 +138,8 @@ public abstract partial class TA_DocBuilderBase
     ///     text; an upgrade without its own narration is covered by its parent's (COM.UsesUpgradeParentText).
     /// 55: eventAPNoFallback lint on events (unguarded EventEntry_Branch APs without fallback option or apFailureLabel,
     ///     and Question options with missing apFailureLabel or raw ExecuteAPOnSingleChara/TillClimax in Results).
-    public const int ExtractorVersion = 55;
+    /// 56: command snapshots include expEventConfig (attached ExpEvents for command/variants/item members).
+    public const int ExtractorVersion = 56;
 
     /// <summary>Personalities whose kojo layers are extracted (any order; [0] first in docs).</summary>
     public List<string> personalities = new List<string>();

@@ -1,0 +1,21 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "risu_xlsksh3_Suzuki_Misako":"%%risu_xlsksh3_Suzuki_lastname%%%%risu_xlsksh3_Suzuki_Misako_firstname%%",
+        "risu_xlsksh3_Suzuki_Misako_firstname": "美沙子",
+        "risu_xlsksh3_Suzuki_lastname": "铃木",
+
+        "risu_xlsksh3_Inoue_Hikari":"%%risu_xlsksh3_Inoue_lastname%%%%risu_xlsksh3_Inoue_Hikari_firstname%%",
+        "risu_xlsksh3_Inoue_Hikari_firstname": "光",
+        "risu_xlsksh3_Inoue_lastname": "井上"
+      },
+      "en-us": {
+        "risu_xlsksh3_Suzuki_Misako_firstname": "Misako",
+        "risu_xlsksh3_Suzuki_lastname": "Suzuki",
+        "risu_xlsksh3_Inoue_Hikari_firstname": "Hikari",
+        "risu_xlsksh3_Inoue_lastname": "Inoue"
+      }
+    }
+  }
+}

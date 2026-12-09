@@ -146,6 +146,8 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
             // wrapper); mirror = item member without itemOverrides (its text is the group's)
             if (unitID == com.ID && IsNonExecutableShell(com)) snap.shared["role"] = "shell";
             else if (isMember && !HasItemOverride(com)) snap.shared["role"] = "mirror";
+            var expEvMeta = TA_ExpEventStore.BuildCommandExpEventMetadata(com);
+            if (expEvMeta != null) snap.shared["expEventConfig"] = expEvMeta;
         }
         return snap;
     }
@@ -318,6 +320,27 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
             sb.Text("doc.command.itemName", "itemTag", com.GenerateAP.itemTag);
         var effects = Effects();
         sb.Text("doc.command.effects", "effects", effects.Count > 0 ? string.Join("；", effects) : "@@doc.command.noEffects");
+        var expEvHeader = TA_ExpEventStore.BuildCommandExpEventMetadata(com);
+        if (expEvHeader != null)
+        {
+            var ids = new List<string>();
+            if (expEvHeader["expEventIDs"] is JArray a1) foreach (var x in a1) ids.Add((string)x);
+            if (expEvHeader["expEventIDs_onFailure"] is JArray a2) foreach (var x in a2) ids.Add((string)x + "(fail)");
+            if (expEvHeader["itemMembers"] is JArray im)
+            {
+                foreach (var m in im)
+                {
+                    var mIds = m["expEventIDs"] as JArray;
+                    if (mIds != null && mIds.Count > 0)
+                    {
+                        var names = new List<string>();
+                        foreach (var x in mIds) names.Add((string)x);
+                        ids.Add($"{(string)m["displayName"]}: {string.Join(", ", names)}");
+                    }
+                }
+            }
+            if (ids.Count > 0) sb.AppendLine($"- **附加随机事件 (ExpEvents)：** {string.Join("；", ids)}");
+        }
         WriteCommonHeaderFooter();
     }
 

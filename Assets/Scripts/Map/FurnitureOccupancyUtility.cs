@@ -425,6 +425,7 @@ public static class FurnitureOccupancyUtility
     /// <summary> furniture keeps fewer than its capacity, not counting charaRef. No allocation. </summary>
     public static bool HasRoomFor(Job_Furniture furniture, int charaRef)
     {
+        if (furniture != null && SleepSexUtility.HasNightAssaultBypass(charaRef, furniture.RefID)) return true;
         PruneStale(furniture);
         int others = 0;
         var occupants = furniture.OccupantRefs;

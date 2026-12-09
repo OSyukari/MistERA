@@ -404,7 +404,7 @@ public static class ResidenceUtility
         return false;
     }
 
-    static int RoomHumanBedCapacity(Room_Instance room)
+    public static int RoomHumanBedCapacity(Room_Instance room)
     {
         if (room == null || room.Furnitures == null) return 0;
         int cap = 0;
@@ -420,7 +420,7 @@ public static class ResidenceUtility
 
     /// <summary>
     /// Free private rooms of home matching roomIDPrefix (empty = any), ordered by:
-    /// 1) rooms whose base ID is listed in their floor's mainRoomIDs (in mainRoomIDs order),
+    /// 1) rooms whose base ID is listed in their floor's roomPriorityOrder (or legacy mainRoomIDs), in list order,
     /// 2) remaining free private rooms with a double bed first, then authored order.
     /// </summary>
     public static List<Room_Instance> OrderFreePrivateRooms(Manageable home, string roomIDPrefix = "")
@@ -432,6 +432,7 @@ public static class ResidenceUtility
         foreach (var room in home.ManagedRooms.Values)
         {
             if (room == null || !room.isRoomPrivate || home.RoomOwners(room.RefID).Count > 0) continue;
+            if (HouseAdaptationUtility.RoomHasHeldPrisoner(home, room)) continue;
             if (!string.IsNullOrEmpty(roomIDPrefix) && (room.Base == null || !room.Base.ID.StartsWith(roomIDPrefix))) continue;
             free.Add(room);
         }
@@ -439,7 +440,7 @@ public static class ResidenceUtility
 
         var used = new bool[free.Count];
 
-        // 1) mainRoomIDs per floor, in each floor's mainRoomIDs priority order
+        // 1) roomPriorityOrder (falling back to legacy mainRoomIDs) per floor, in priority order
         var seenFloors = new List<Floor_Instance>();
         for (int i = 0; i < free.Count; i++)
         {
@@ -448,11 +449,14 @@ public static class ResidenceUtility
         }
         for (int f = 0; f < seenFloors.Count; f++)
         {
-            var mainIDs = seenFloors[f].FloorBase?.mainRoomIDs;
-            if (mainIDs == null || mainIDs.Count == 0) continue;
-            for (int m = 0; m < mainIDs.Count; m++)
+            var fb = seenFloors[f].FloorBase;
+            var priorityIDs = (fb?.roomPriorityOrder != null && fb.roomPriorityOrder.Count > 0)
+                ? fb.roomPriorityOrder
+                : fb?.mainRoomIDs;
+            if (priorityIDs == null || priorityIDs.Count == 0) continue;
+            for (int m = 0; m < priorityIDs.Count; m++)
             {
-                string targetID = mainIDs[m];
+                string targetID = priorityIDs[m];
                 if (string.IsNullOrEmpty(targetID)) continue;
                 for (int i = 0; i < free.Count; i++)
                 {
@@ -571,12 +575,70 @@ public static class ResidenceUtility
     }
 
     /// <summary>
+    /// Assigns a room in home for a companion joining primary's household, respecting member role, explicit
+    /// preferredRoomID, permanent bed-sharing willingness (permission_share_bed), and available spare bedrooms:
+    /// - Pets (preferredBedTypeID == "pet") and prisoners (isPrisoner == true) do not take bedroom ownership (returns null).
+    /// - Explicit preferredRoomID wins when found.
+    /// - If companion has permanent permission_share_bed toward primary and primary's room has spare bed capacity, shares it.
+    /// - Otherwise takes the first free private room from OrderFreePrivateRooms(home).
+    /// - Falls back to sharing primary's room only when no free bedroom exists (e.g. 1LDK).
+    /// </summary>
+    public static Room_Instance AssignCompanionRoom(Manageable home, Character_Trainable primary, Character_Trainable companion, string preferredRoomID = "")
+    {
+        if (home == null || companion == null) return null;
+        if (home.GetMemberType(companion)?.isPrisoner == true) return null;
+        if (BedPreferenceUtility.GetEffectiveType(companion, home) == BedPreferenceUtility.PetType) return null;
+
+        Room_Instance chosen = null;
+        if (!string.IsNullOrEmpty(preferredRoomID))
+        {
+            foreach (var r in home.ManagedRooms.Values)
+                if (r != null && r.Base != null && r.Base.ID == preferredRoomID) { chosen = r; break; }
+        }
+
+        Room_Instance primaryRoom = null;
+        if (primary != null)
+        {
+            var owned = home.GetOwnedRooms(primary);
+            if (owned != null)
+            {
+                var map = scr_System_CampaignManager.current.Map;
+                for (int i = 0; i < owned.Count; i++)
+                {
+                    var r = map.GetRoomByRef(owned[i]);
+                    if (r != null && r.isRoomPrivate) { primaryRoom = r; break; }
+                }
+            }
+            if (primaryRoom == null)
+                primaryRoom = scr_System_CampaignManager.current.Map.FindRoomByChara(primary.RefID);
+        }
+
+        if (chosen == null && primary != null && primaryRoom != null && primaryRoom.isRoomPrivate
+            && PermissionService.HasPermanentShareBed(companion, primary)
+            && RoomHumanBedCapacity(primaryRoom) > home.RoomOwners(primaryRoom.RefID).Count)
+        {
+            chosen = primaryRoom;
+        }
+
+        if (chosen == null)
+        {
+            var freeRooms = OrderFreePrivateRooms(home);
+            if (freeRooms.Count > 0) chosen = freeRooms[0];
+        }
+
+        if (chosen == null) chosen = primaryRoom;
+        if (chosen != null) home.AddRoomOwnership(companion.RefID, chosen.RefID);
+        return chosen;
+    }
+
+    /// <summary>
     /// Builds a new home in district for household (first = leader; CreateResidence picks a template with a
     /// bedroom each, templateID optional), makes it their home (leader / member types), gives each a private room (leader:
     /// mainRoom / double bed first), names it after the leader and seeds their relationships. Null with nothing created when
     /// the district is full or nothing fits. sendEvent false = no join events (load-time rehousing, FactionLoadCleanup).
+    /// adaptHouse false = caller will run HouseAdaptationUtility.AdaptHouse after adding more members (e.g. player companions).
     /// </summary>
-    public static Manageable AssignResidence(List<Character_Trainable> household, Manageable district, MemberType leaderType, MemberType memberType, string templateID = null, bool sendEvent = true)
+    public static Manageable AssignResidence(List<Character_Trainable> household, Manageable district, MemberType leaderType, MemberType memberType, string templateID = null, bool sendEvent = true, bool adaptHouse = true)
     {
         if (household == null || household.Count == 0 || leaderType == null || memberType == null) return null;
         var home = CreateResidence(district, household.Count, string.IsNullOrEmpty(templateID) ? null : templateID);
@@ -586,14 +648,19 @@ public static class ResidenceUtility
         var mainFlags = new List<bool>(household.Count);
         for (int i = 0; i < household.Count; i++)
         {
-            household[i].FactionManager.SetHomeFaction(home.ID, i == 0 ? leaderType : memberType, sendEvent);
-            groups.Add(new List<Character_Trainable>() { household[i] });
-            mainFlags.Add(i == 0);
+            var mt = i == 0 ? leaderType : memberType;
+            household[i].FactionManager.SetHomeFaction(home.ID, mt, sendEvent);
+            if (!mt.isPrisoner && mt.preferredBedTypeID != BedPreferenceUtility.PetType)
+            {
+                groups.Add(new List<Character_Trainable>() { household[i] });
+                mainFlags.Add(i == 0);
+            }
         }
-        AssignRoomGroups(home, groups, mainFlags);
+        if (groups.Count > 0) AssignRoomGroups(home, groups, mainFlags);
         NameAfter(home, household[0]);
         InitializeRelationshipsBetween(household);
         FactionGeneratorUtility.ApplyMapPlanItemDistributions(home, GetPlan(home.mapPlanID));
+        if (adaptHouse) HouseAdaptationUtility.AdaptHouse(home);
         return home;
     }
 

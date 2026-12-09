@@ -29,6 +29,7 @@ public class ImageSpriteEquipSelector
     /// <summary>Item has any of these tags; null/empty = any item.</summary>
     public List<string> itemTags = null;
     public List<string> itemTagsExclude = null;
+    public List<string> itemBaseIDs = null;
     /// <summary>true = must be visible, false = must be hidden, null = ignore visibility.</summary>
     public bool? visible = null;
 
@@ -47,7 +48,7 @@ public class ImageSpriteEquipSelector
     /// <summary>Matches as if wearing a generic visible Inner-layer outfit covering Torso and Lower (no special item tags).</summary>
     public bool MatchesNeutral()
     {
-        if (itemTags != null && itemTags.Count > 0) return false;
+        if (itemTags?.Count > 0 || itemBaseIDs?.Count > 0) return false;
         if (visible.HasValue && !visible.Value) return false;
         if (!LayerAllowed(BodyEquipLayer.Inner)) return false;
         return SlotAllowed(BodyPartEquipSlot.Torso) || SlotAllowed(BodyPartEquipSlot.Lower);
@@ -133,7 +134,7 @@ public class ImageSpriteEquipSelector
     /// </summary>
     public bool MatchesItem(Item_Instance item)
     {
-        if (itemTags == null || itemTags.Count == 0 || !ItemAllowed(item)) return false;
+        if (!(itemTags?.Count > 0 || itemBaseIDs?.Count > 0) || !ItemAllowed(item)) return false;
         var comp = item.Comp_Equippable;
         if (comp == null || System.Array.IndexOf(WearLayers, comp.equipLayer) < 0 || !LayerAllowed(comp.equipLayer)) return false;
         return AnySlotAllowed(comp.equipSlot) || AnySlotAllowed(comp.coverSlot);
@@ -153,6 +154,7 @@ public class ImageSpriteEquipSelector
     bool ItemAllowed(Item_Instance item)
     {
         if (item == null) return false;
+        if (itemBaseIDs?.Count > 0 && !itemBaseIDs.Contains(item.BaseID)) return false;
         var tags = item.Tags;
         if (itemTags != null && itemTags.Count > 0 && (tags == null || !ImageSpriteGate.ContainsAny(tags, itemTags))) return false;
         if (itemTagsExclude != null && tags != null && ImageSpriteGate.ContainsAny(tags, itemTagsExclude)) return false;

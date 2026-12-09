@@ -18,6 +18,10 @@
         "mealHours": [],
         "managerBaseIDs": [],
         "workModules": [],
+        "_comment_gainContact": "Personal remote contacts (MapPlan.gainContact): the performers <-> each other (the manager has everyone's built in).",
+        "gainContact": [
+          { "groupA": { "memberTypes": [ "membertype_band_performer" ] }, "groupB": { "memberTypes": [ "membertype_band_performer" ] } }
+        ],
         "activityOrganization": {
           "memberTypeIDs": [
             "membertype_band_performer"

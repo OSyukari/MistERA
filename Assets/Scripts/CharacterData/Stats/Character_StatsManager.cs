@@ -340,6 +340,66 @@ public class StatsManager : I_StatsManager
     }
 
     /// <summary>
+    /// Adds a delta to an existing Status_Instance matched by exact ID, or creates it from Status_Base if valid.
+    /// Returns the modified/created instance, or null if statusID is not a known Status_Base.
+    /// </summary>
+    public Status_Instance ModStatusByExactID(string statusID, float modSeverity, int modDuration = -1, bool applyDuration = false)
+    {
+        if (string.IsNullOrEmpty(statusID)) return null;
+        var instance = FindStatusByExactID(statusID);
+        if (instance != null)
+        {
+            instance.SeverityAdd(modSeverity);
+            if (applyDuration) instance.duration = modDuration;
+            RefreshAllStats();
+            return instance;
+        }
+        if (scr_System_Serializer.current.GetByNameOrID_Status_Base(statusID) != null)
+        {
+            AddStatus(statusID, 0f, applyDuration ? modDuration : -1);
+            instance = FindStatusByExactID(statusID);
+            instance?.SeveritySet(modSeverity);
+            RefreshAllStats();
+            return instance;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Moves a Status_Instance (by exact ID, creating it from Status_Base if not active) by rankDelta severity tiers,
+    /// setting its severity to the maximum threshold of the resulting tier.
+    /// Returns the modified/created instance, or null if statusID is not a known Status_Base.
+    /// </summary>
+    public Status_Instance RankUpStatusByExactID(string statusID, int rankDelta, out int oldIndex, out int targetIndex)
+    {
+        oldIndex = 0;
+        targetIndex = 0;
+        if (string.IsNullOrEmpty(statusID)) return null;
+        var instance = FindStatusByExactID(statusID);
+        if (instance == null)
+        {
+            if (scr_System_Serializer.current.GetByNameOrID_Status_Base(statusID) == null) return null;
+            AddStatus(statusID, 0f, -1);
+            instance = FindStatusByExactID(statusID);
+            if (instance == null) return null;
+        }
+        var variants = instance.BaseRef?.variants;
+        if (variants == null || variants.Count == 0) return null;
+
+        oldIndex = instance.SeverityIndex;
+        targetIndex = Math.Clamp(oldIndex + rankDelta, 0, variants.Count - 1);
+
+        float threshold = variants[targetIndex].threshold;
+        float thresholdMod = instance.VariantThresholdMod;
+        if (thresholdMod != 0f) threshold *= thresholdMod;
+        if (Math.Round(threshold, 1) > threshold) threshold = (float)(Math.Floor(threshold * 10.0) / 10.0);
+
+        instance.SeveritySet(threshold - instance.Variation);
+        RefreshAllStats();
+        return instance;
+    }
+
+    /// <summary>
     /// Set severity to a 0-1 position along the status' own [variants[0], variants[last]] threshold
     /// range, so the caller doesn't need to know or care whether that status is scaled 0-100, -100-0,
     /// etc. Creates the status (at ratio 0) first if it doesn't exist yet.
@@ -728,7 +788,7 @@ public class StatsManager : I_StatsManager
     }
     [JsonIgnore] public float Energy_InteractionCost { get { return -2f; } }
     [JsonIgnore] public float CumThreshold { get { return 100; } }
-    [JsonIgnore] public int SleepHours { get { return Owner.hasStatKeyword("sleep") ? (int)GetStatValue("stats_derived_sleepNeed") : 0; } }
+    [JsonIgnore] public int SleepHours { get { return Owner.hasStatKeyword("sleep") ? Math.Max(1, (int)GetStatValue("stats_derived_sleepNeed")) : 0; } }
     [JsonIgnore] public float SleepDepth { get { return Owner.hasStatKeyword("sleep") ? (float)GetStatValue("stats_derived_sleepDepth") : 0; } }
 
     Stats_Derived_Extended_Instance _hp = null;

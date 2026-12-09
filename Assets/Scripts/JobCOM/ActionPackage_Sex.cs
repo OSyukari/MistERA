@@ -146,12 +146,24 @@ public class ActionPackage_Sex : ActionPackage
     {
         if (!this.actorRefs.Contains(c)) return false;
         bool returnVal = false;
+        if (this.ListEP == null || this.ListEP.Count == 0)
+        {
+            if (targetCOM != null && DoerRefs.Contains(c))
+            {
+                occupiedBodyTags.AddRange(targetCOM.requirements.requirement.doerBodyTags);
+                if (COMVariantID >= 0 && COMVariantID < targetCOM.variants.Count)
+                    occupiedBodyTags.AddRange(targetCOM.variants[COMVariantID].requirements.requirement.doerBodyTags);
+                return true;
+            }
+            return false;
+        }
         foreach (var ep in this.ListEP)
         {
             if (ep.targetCOM == null || ep.VariantID < 0) continue;
-            if (ep.DoerRef == c && ep.Receiver != null)
+            if (ep.DoerRef == c)
             {
-                if (validTargets != null) validTargets.Add(ep.Receiver.RefID);
+                if (ep.Receiver != null && validTargets != null) validTargets.Add(ep.Receiver.RefID);
+                occupiedBodyTags.AddRange(ep.targetCOM.requirements.requirement.doerBodyTags);
                 occupiedBodyTags.AddRange(ep.targetCOM.variants[ep.VariantID].requirements.requirement.doerBodyTags);
                 if (ep.doerInternal?.Parent?.Base != null) occupiedBodyTags.AddRange(ep.doerInternal.Parent.Base.tags);
                 returnVal = true;
@@ -159,7 +171,8 @@ public class ActionPackage_Sex : ActionPackage
             else if (ep.ReceiverRef == c && ep.Doer != null)
             {
                 if (validTargets != null) validTargets.Add(ep.Doer.RefID);
-                occupiedBodyTags.AddRange(ep.targetCOM.variants[ep.VariantID].requirements.requirement.receiverBodyTags); 
+                occupiedBodyTags.AddRange(ep.targetCOM.requirements.requirement.receiverBodyTags);
+                occupiedBodyTags.AddRange(ep.targetCOM.variants[ep.VariantID].requirements.requirement.receiverBodyTags);
                 if (ep.receiverInternal?.Parent?.Base != null) occupiedBodyTags.AddRange(ep.receiverInternal.Parent.Base.tags);
                 returnVal = true;
             }

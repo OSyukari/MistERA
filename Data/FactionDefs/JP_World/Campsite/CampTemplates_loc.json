@@ -4,6 +4,8 @@
             "en-us": {
                 "jp_home_tpl_camp_single": "Single-Person Camp",
                 "camp_single_room": "Camp",
+                "jp_home_tpl_camp_tent": "Tent Camp",
+                "camp_tent_room": "Tent",
                 "furniture_camp_sleeping_bag": "Sleeping Bag",
                 "furniture_marker_camp_rest": "Resting Spot"
             }

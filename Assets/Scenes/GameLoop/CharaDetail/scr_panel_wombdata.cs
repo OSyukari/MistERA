@@ -59,6 +59,7 @@ public class scr_panel_wombdata : MonoBehaviour
         if (womb.source.canContain && womb.source.volume_capacity > 0.01f)
         {
             int ovum_ready = 0;
+            int ovum_aborted = 0;
             int ovum_fertilized = 0;
             int ovum_implanted = 0;
             int ovum_foetus_count = 0;
@@ -68,6 +69,7 @@ public class scr_panel_wombdata : MonoBehaviour
             {
                 // if ovum, compute fertility, lifespan, current status
                 if (i.State == OvumState.Default) ovum_ready += 1;
+                else if (i.State == OvumState.Aborted) ovum_aborted += 1;
                 else if (i.State == OvumState.Fertilized) ovum_fertilized += 1;
                 else if (i.State == OvumState.Implanted) ovum_implanted += 1;
                 else if (i.State > OvumState.Implanted) ovum_foetus_count += 1;
@@ -133,6 +135,7 @@ public class scr_panel_wombdata : MonoBehaviour
 
             var ovtext = "";
             if (ovum_ready > 0) ovtext += (ovtext.Length > 0 ? " " : "") + LocalizeDictionary.QueryThenParse("charaDetail_panel_cycle_OvumState_Default").Replace("$count$", $"{ovum_ready}");
+            if (ovum_aborted > 0) ovtext += (ovtext.Length > 0 ? " " : "") + LocalizeDictionary.QueryThenParse("charaDetail_panel_cycle_OvumState_Aborted").Replace("$count$", $"{ovum_aborted}");
             if (ovum_fertilized > 0) ovtext += (ovtext.Length > 0 ? " " : "") + LocalizeDictionary.QueryThenParse("charaDetail_panel_cycle_OvumState_Fertilized").Replace("$count$", $"{ovum_fertilized}");
             if (ovum_implanted > 0) ovtext += (ovtext.Length > 0 ? " " : "") + LocalizeDictionary.QueryThenParse("charaDetail_panel_cycle_OvumState_Implanted").Replace("$count$", $"{ovum_implanted}");
             if (ovum_foetus_count > 0) ovtext += (ovtext.Length > 0 ? " " : "") + LocalizeDictionary.QueryThenParse("charaDetail_panel_cycle_OvumState_Foetus").Replace("$count$", $"{ovum_foetus_count}");

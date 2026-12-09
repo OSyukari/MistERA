@@ -410,6 +410,13 @@ public class EventAPPreview
     /// <summary>Executable options: who requests the act (its master). "" = the event self (default), "none" = nobody
     /// (self-initiated), else a target key - e.g. the doer's key for an act between NPCs the event self does not order.</summary>
     public string requester = "";
+    /// <summary>Allows sandbox-style sex auto-undress (AutoUndressUtility): covering/occupying non-locked clothing
+    /// does not block validation and is removed automatically right before the act executes.</summary>
+    public bool autoUndress = false;
+    /// <summary>Allows upgrade COMs (e.g. com_sex_P_missionary_force) to run outside an ongoing base COM in Job_Sex_Group.</summary>
+    public bool ignoreRequireExisting = false;
+    /// <summary>When true, each iteration in ExecuteAPOnSingleChara randomly chooses between the base COM and any valid COM.upgrades (treating the base COM as existing).</summary>
+    public bool allowUpgrade = false;
 }
 
 /// <summary>
@@ -1794,6 +1801,9 @@ public class Event : I_SerializationCallbackReceiver
             /// changedKey, when supplied, receives only the actors whose equipment changed.</summary>
             PrepareForSleep,
 
+            /// <summary>[op, args...] — Sleep Event Extension runtime actions (SleepSexUtility.Execute).</summary>
+            SleepSexAction,
+
             /// <summary>
             /// [scopeKey, optional reportKey, optional bodyTag...]. Same as WashTraces, but wipes: solid traces off, liquids
             /// dry into their dried mark (no dried mark = off), dried marks stay. Restroom: ["self", key, "lower", "leg"].
@@ -1842,7 +1852,7 @@ public class Event : I_SerializationCallbackReceiver
             /// AppendStrings "exchangeResultText" = the localized result (ui_event_exchange_done). Disabled with the reason when the payer can't pay.
 /// A non-player payer (no money reserve; never charged - ChargeEntranceFee's rule) gets the grant without paying (ui_event_exchange_granted).</summary>
             AddExchangeOption,
-            /// <summary>[string eventAppendKey, optional string label] Jumps to the event ID stored in AppendStrings[eventAppendKey].</summary>
+            /// <summary>[string eventAppendKey, optional string labelOr$AppendKey$] Jumps to the event ID stored in AppendStrings[eventAppendKey]; if label is $key$, reads the label from AppendStrings[key].</summary>
             JumpToAppendEvent,
             /// <summary>
             /// [string sourceKey, string destKey, string mode, ...args] <br/>

@@ -470,15 +470,22 @@ public class initscript_roomEdit : MonoBehaviour
                 var o = scr_System_CampaignManager.current.FindInstanceByID(refID);
                 if (o != null) existingOwners.Add(o);
             }
+            var player = scr_System_CampaignManager.current.Player;
             foreach (var owner in existingOwners)
             {
+                if (owner == player) continue;
                 var others = new List<Character_Trainable> { chara };
                 foreach (var co in existingOwners) if (co != owner) others.Add(co);
-                if (!owner.WouldAgreeToShareRoom(others))
+                if (!owner.WouldAgreeToShareRoom(others, script.CurrentFaction, room))
                 {
                     tooltip = owner.FirstName + " does not agree to share the room";
                     return false;
                 }
+            }
+            if (chara != player && existingOwners.Count > 0 && !chara.WouldAgreeToShareRoom(existingOwners, script.CurrentFaction, room))
+            {
+                tooltip = chara.FirstName + " does not agree to share the room";
+                return false;
             }
             return true;
         }

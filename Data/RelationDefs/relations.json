@@ -305,7 +305,7 @@
                     ],
                     "requireMood":{"operand":"gte","value":0}
                 },
-                "MainEmotionKey":"Badwill", "tags":["Badwill","rel_positive"],
+                "MainEmotionKey":"Badwill", "tags":["Badwill","rel_positive","grants_remote_contact"],
                 "MaintenanceRequirements":
                 {
                     "requireRawScoreCompare":[
@@ -339,7 +339,7 @@
                     ],
                     "requireMood":{"operand":"gte","value":0}
                 },
-                "MainEmotionKey":"Badwill", "tags":["Badwill","rel_positive"],
+                "MainEmotionKey":"Badwill", "tags":["Badwill","rel_positive","grants_remote_contact"],
                 "MaintenanceRequirements":
                 {
                     "requireRawScore":[
@@ -379,7 +379,7 @@
                     ],
                     "requireMood":{"operand":"gte","value":0}
                 },
-                "MainEmotionKey":"Badwill", "tags":["Badwill","sexual_partner","rel_positive"],
+                "MainEmotionKey":"Badwill", "tags":["Badwill","sexual_partner","rel_positive","grants_remote_contact"],
                 "MaintenanceRequirements":
                 {
                     "requireRawScore":[
@@ -420,7 +420,7 @@
                     ],
                     "requireMood":{"operand":"gte","value":0}
                 },
-                "MainEmotionKey":"Badwill", "tags":["Badwill","unsafe","sexual_partner","rel_positive"],
+                "MainEmotionKey":"Badwill", "tags":["Badwill","unsafe","sexual_partner","rel_positive","grants_remote_contact"],
                 "MaintenanceRequirements":
                 {
                     "requireRawScore":[

@@ -50,6 +50,26 @@ public sealed class PermissionQueryResult
 /// <summary>Directed granter-to-holder queries. Reading never creates relationships or edits grant records.</summary>
 public static class PermissionService
 {
+    public const string ShareBedID = "permission_share_bed";
+
+    const PermissionEffectiveSource PermanentSources = PermissionEffectiveSource.NormalGrant
+        | PermissionEffectiveSource.BiologicalRelationship
+        | PermissionEffectiveSource.PersonalRelationship
+        | PermissionEffectiveSource.SocialRelationship;
+
+    /// <summary>True when granter currently gives holder a lasting (non-temporary) grant of permissionID.</summary>
+    public static bool HasPermanentPermission(Character_Trainable granter, Character_Trainable holder, string permissionID)
+    {
+        if (granter == null || holder == null || granter == holder) return false;
+        var query = Query(granter, holder, permissionID);
+        return query.Error.Length == 0 && (query.Sources & PermanentSources) != PermissionEffectiveSource.None;
+    }
+
+    public static bool HasPermanentShareBed(Character_Trainable granter, Character_Trainable holder)
+    {
+        return HasPermanentPermission(granter, holder, ShareBedID);
+    }
+
     public static PermissionQueryResult Query(Character_Trainable granter, Character_Trainable holder, string permissionID)
     {
         var definition = scr_System_Serializer.current?.MasterList?.PermissionDefinitions?.GetByID(permissionID);
@@ -155,7 +175,11 @@ public static class PermissionService
         if (now == default(DateTime)) return false;
         if (!scr_System_CampaignManager.current.PermissionGrants.TryStore(query.Definition,
             granter.RefID, holder.RefID, type, source, now, () => IsLivePair(granter, holder), out changed)) return false;
-        if (changed) InvalidatePair(granter, holder);
+        if (changed)
+        {
+            InvalidatePair(granter, holder);
+            if (string.Equals(permissionID, ShareBedID, StringComparison.Ordinal)) ReassignSharedRoomsForPair(granter, holder);
+        }
         return true;
     }
 
@@ -190,6 +214,16 @@ public static class PermissionService
         return query != null && query.Error.Length == 0 && query.Definition != null && query.Definition.requestable
             && query.MeetsRelationshipRequirements && IsLivePair(granter, holder)
             && granter.Stats != null && granter.canAct && IsApplicable(granter, query.Definition);
+    }
+
+    /// <summary>The permission is in effect only through a temporary grant (no lasting source) and a request would now
+    /// store a Normal grant - the dialogue request upgrades it. Requestability itself is still CanRequest.</summary>
+    public static bool CanUpgradeToPermanent(PermissionQueryResult query)
+    {
+        return query != null && query.Error.Length == 0 && query.Definition != null
+            && (query.Sources & PermissionEffectiveSource.TemporaryGrant) != PermissionEffectiveSource.None
+            && (query.Sources & PermanentSources) == PermissionEffectiveSource.None
+            && ResolveGrantType(query, PermissionGrantSource.Request) == PermissionGrantType.Normal;
     }
 
     public static bool AcceptsRequest(Character_Trainable granter, Character_Trainable holder, PermissionQueryResult query)
@@ -233,8 +267,33 @@ public static class PermissionService
         if (query.Error.Length != 0) return false;
         if (!scr_System_CampaignManager.current.PermissionGrants.Revoke(granter.RefID, holder.RefID, permissionID,
             () => IsLivePair(granter, holder), out changed)) return false;
-        if (changed) InvalidatePair(granter, holder);
+        if (changed)
+        {
+            InvalidatePair(granter, holder);
+            if (string.Equals(permissionID, ShareBedID, StringComparison.Ordinal)) ReassignSharedRoomsForPair(granter, holder);
+        }
         return true;
+    }
+
+    static void ReassignSharedRoomsForPair(Character_Trainable granter, Character_Trainable holder)
+    {
+        var map = scr_System_CampaignManager.current?.Map;
+        var factions = granter?.FactionManager?.Factions;
+        if (map == null || factions == null || holder == null) return;
+        for (int i = 0; i < factions.Count; i++)
+        {
+            var faction = factions[i];
+            if (faction == null) continue;
+            var rooms = faction.GetOwnedRooms(granter);
+            if (rooms == null) continue;
+            for (int r = 0; r < rooms.Count; r++)
+            {
+                int roomRef = rooms[r];
+                var owners = faction.RoomOwners(roomRef);
+                if (owners != null && owners.Contains(holder.RefID))
+                    map.GetRoomByRef(roomRef)?.ReassignFurnitureOwnership();
+            }
+        }
     }
 
     [ThreadStatic] static List<int> removedHoldersBuffer;

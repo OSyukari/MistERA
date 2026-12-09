@@ -810,8 +810,9 @@ public class scr_System_CentralControl : MonoBehaviour
     {
         var entries = template?.useGlobalHandler;
         if (entries == null) return;
-        foreach (var entry in entries)
+        for (int index = 0; index < entries.Count; index++)
         {
+            var entry = entries[index];
             if (entry == null || string.IsNullOrEmpty(entry.path)) continue;
             // set.Key = the entry's handlers for one state (merged with entry.fallback when given), set.Value = the state gate
             foreach (var set in GlobalPortraitTemplate.GetEntrySets(entry.path, entry.fallback))
@@ -826,6 +827,8 @@ public class scr_System_CentralControl : MonoBehaviour
                     copy.globalSet = token;
                     if (entry.selfKeys != null && entry.selfKeys.Count > 0)
                         copy.RequireSelfContextKeys = copy.RequireSelfContextKeys.Concat(entry.selfKeys).Distinct().ToList();
+                    if (entry.equip?.Count > 0)
+                        copy.RequireSelfContextKeys = copy.RequireSelfContextKeys.Concat(new[] { entry.EquipmentKey(index) }).ToList();
                     if (entry.targetKeys != null && entry.targetKeys.Count > 0)
                         copy.RequireTargetContextKeys = copy.RequireTargetContextKeys.Concat(entry.targetKeys).Distinct().ToList();
                     if (!string.IsNullOrEmpty(set.Value))

@@ -11,7 +11,8 @@
                     "furniture",
                     "bed",
                     "sleep",
-                    "privacy"
+                    "privacy",
+                    "eventHandledComplete"
                 ],
                 "requirements": {
                     "requirement": {
@@ -73,13 +74,21 @@
                     }
                 ],
                 "AcceptanceCheck": {
-                    "baseAcceptanceValue": 15
+                    "baseAcceptanceValue": 7,
+                    "actModifiers": {
+                        "enabled": true,
+                        "totalMin": 0,
+                        "totalMax": 6,
+                        "terms": [
+                            { "source": "PartnerGoodwill", "scale": 0.05, "offset": -1.0, "min": 0, "max": 4 },
+                            { "source": "PartnerTrust", "scale": 0.05, "offset": -0.5, "min": 0, "max": 3 }
+                        ]
+                    }
                 },
                 "DifficultyCheck": { "baseD20Check": 0 },
                 "description_begin":{ "Entries":[{"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_furniture_sleep_description_begin_ordered_1", "com_furniture_sleep_description_begin_ordered_2", "com_furniture_sleep_description_begin_ordered_3"]}, {"texts":["com_furniture_sleep_description_begin_1", "com_furniture_sleep_description_begin_2", "com_furniture_sleep_description_begin_3"]}], "keepLooking":false },
                 "description_ongoing":{ "Entries":[{"texts":["com_furniture_sleep_description_ongoing_1", "com_furniture_sleep_description_ongoing_2", "com_furniture_sleep_description_ongoing_3"]}], "keepLooking":false },
-                "description_remove":{ "Entries":[{"texts":["com_furniture_sleep_description_remove_1", "com_furniture_sleep_description_remove_2", "com_furniture_sleep_description_remove_3"]}], "keepLooking":false },
-                "description_onComplete":{ "Entries":[{"texts":["com_furniture_sleep_description_onComplete_1", "com_furniture_sleep_description_onComplete_2", "com_furniture_sleep_description_onComplete_3"]}], "keepLooking":false }
+                "description_remove":{ "Entries":[{"texts":["com_furniture_sleep_description_remove_1", "com_furniture_sleep_description_remove_2", "com_furniture_sleep_description_remove_3"]}], "keepLooking":false }
             },
             {
                 "ID": "com_furniture_divider_enter",
@@ -2715,15 +2724,12 @@
                 "com_furniture_prison_remove_onComplete_5": "$receiver.firstname$从$furniture$里走了出来",
                 "com_furniture_prison_remove_onComplete_6": "$doer.firstname$让$receiver.firstname$离开了$furniture$",
 
-                "com_furniture_sleep_description_begin_ordered_1": "$doer.firstname$依言躺下，闭上了眼",
-                "com_furniture_sleep_description_begin_ordered_2": "$doer.firstname$照做，往床上一躺",
-                "com_furniture_sleep_description_begin_ordered_3": "$doer.firstname$应下，躺下来合上了眼",
+                "com_furniture_sleep_description_begin_ordered_1": "$doer.firstname$依言来到床边，准备就寝",
+                "com_furniture_sleep_description_begin_ordered_2": "$doer.firstname$照做，走到床前准备睡觉",
+                "com_furniture_sleep_description_begin_ordered_3": "$doer.firstname$应下，来到床旁准备歇下",
                 "com_furniture_sleep_description_remove_1": "$doer.firstname$的睡眠中断了",
                 "com_furniture_sleep_description_remove_2": "$doer.firstname$的睡被打断",
                 "com_furniture_sleep_description_remove_3": "$doer.firstname$没睡成，停了下来",
-                "com_furniture_sleep_description_onComplete_1": "$doer.firstname$醒了过来",
-                "com_furniture_sleep_description_onComplete_2": "$doer.firstname$睁开了眼",
-                "com_furniture_sleep_description_onComplete_3": "$doer.firstname$醒转，动了动身子",
 
                 "com_furniture_takingBreak_description_begin_ordered_1": "$doer.firstname$依言找了个地方坐下",
                 "com_furniture_takingBreak_description_begin_ordered_2": "$doer.firstname$照做，坐下来歇着",
@@ -2817,7 +2823,7 @@
                 "com_furniture_sleep_begin_1": "$doer.firstname$舒服地把自己埋进被子里",
                 "com_furniture_sleep_begin_2": "$doer.firstname$关掉床头灯后缓缓闭上眼睛",
                 "com_furniture_sleep_onComplete_1": "$doer.firstname$睡着了",
-                "com_furniture_sleep_description_begin_1": "$doer.firstname$往床上一躺，闭上了眼",
+                "com_furniture_sleep_description_begin_1": "$doer.firstname$来到床边，准备就寝",
                 "com_furniture_sleep_description_ongoing_1": "$doer.firstname$还在睡",
 
                 "com_furniture_takingBreak": "休息一下，缓解角色压力",
@@ -3055,8 +3061,8 @@
                 "com_furniture_readBooks_description_variant_onComplete_3": "$doer.firstname$合上了$name$——$result$",
                 "com_furniture_readBooks_description_variant_ongoing_2": "$doer.firstname$低头看着$name$，手没停",
                 "com_furniture_readBooks_description_variant_ongoing_3": "$doer.firstname$还捧着$name$，没有抬头",
-                "com_furniture_sleep_description_begin_2": "$doer.firstname$把被子拉过来，合上了眼",
-                "com_furniture_sleep_description_begin_3": "$doer.firstname$在床上躺平，慢慢合上了眼",
+                "com_furniture_sleep_description_begin_2": "$doer.firstname$走到床前，开始准备睡觉",
+                "com_furniture_sleep_description_begin_3": "$doer.firstname$来到床旁，准备歇下",
                 "com_furniture_watchVideo_description_onComplete_2": "$doer.firstname$把画面看到了头——$result$",
                 "com_furniture_watchVideo_description_onComplete_3": "$doer.firstname$看到结尾——$result$",
                 "com_furniture_playVideoGames_description_onComplete_2": "$doer.firstname$把游戏打到了头——$result$",
@@ -3166,7 +3172,12 @@
                 "com_furniture_getmeal_begin_1": "$doer.firstname$ sat down at the table, picked up a portion of $name$ and began to eat.",
                 "com_furniture_getmeal_begin_2": "$doer.firstname$ brought the $name$ closer and began eating.",
 
-    "com_furniture_sleep_description_begin_1": "$doer.firstname$ starts sleeping",
+    "com_furniture_sleep_description_begin_1": "$doer.firstname$ heads to the bed to get ready for sleep",
+    "com_furniture_sleep_description_begin_2": "$doer.firstname$ walks over to the bed and prepares to turn in",
+    "com_furniture_sleep_description_begin_3": "$doer.firstname$ comes to the bedside, getting ready to rest",
+    "com_furniture_sleep_description_begin_ordered_1": "$doer.firstname$ complies and heads to the bed to get ready for sleep",
+    "com_furniture_sleep_description_begin_ordered_2": "$doer.firstname$ does as told and walks over to the bed to turn in",
+    "com_furniture_sleep_description_begin_ordered_3": "$doer.firstname$ agrees and comes to the bedside to get ready to rest",
     "com_furniture_sleep_description_ongoing_1": "$doer.firstname$ is sleeping",
 
     "com_furniture_takingBreak": "Take a break to relieve character stress",

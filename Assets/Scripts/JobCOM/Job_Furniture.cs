@@ -484,9 +484,13 @@ public class Job_Furniture : Job
         if (com.isSleepCOM && HoldsUnconscious)
         {
             if (occupantRefs.Contains(c.RefID)) return true;
-            if (AssignsOwnership && HasOwners) return IsOwner(c.RefID) && CountSeekers(c.RefID, IsDivider ? null : com) < Capacity;
-            if (occupantRefs.Count > 0) return false;
-            return CountSeekers(c.RefID, IsDivider ? null : com) < Capacity;
+            if (SleepSexUtility.HasNightAssaultBypass(c.RefID, RefID)) return true;
+            if (CountSeekers(c.RefID, IsDivider ? null : com) >= Capacity) return false;
+            if (HasPermittedSleepPartner(c)) return true;
+            if (AssignsOwnership && HasOwners) return IsOwner(c.RefID);
+            // Unowned bed with remaining capacity: allowed here and ranked in the lowest fallback tier
+            // (FactionUtility.GetValidPathsWithHeuristic) so NPCs only squeeze in when no empty/owned bed exists.
+            return true;
         }
         if (IsDivider)
         {
@@ -502,6 +506,44 @@ public class Job_Furniture : Job
     }
 
     /// <summary>
+    /// True when c has granted permanent permission_share_bed to someone currently sleeping in this bed (occupantRefs)
+    /// or actively starting sleep here (ActivePackages with isSleepCOM), and every current occupant / active sleeper
+    /// (other than c) has that permanent permission from c.
+    /// </summary>
+    public bool HasPermittedSleepPartner(Character_Trainable c)
+    {
+        if (c == null || !HoldsUnconscious) return false;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null) return false;
+        bool foundPartner = false;
+        for (int i = 0; i < occupantRefs.Count; i++)
+        {
+            int r = occupantRefs[i];
+            if (r == c.RefID) continue;
+            var other = campaign.FindInstanceByID(r);
+            if (other == null || other.FurnitureLocationRefRaw != RefID) continue;
+            if (!PermissionService.HasPermanentShareBed(c, other)) return false;
+            foundPartner = true;
+        }
+        var pkgs = ActivePackages;
+        for (int i = 0; i < pkgs.Count; i++)
+        {
+            var pkg = pkgs[i];
+            if (pkg == null || pkg.targetCOM == null || !pkg.targetCOM.isSleepCOM) continue;
+            var refs = pkg.actorRefs;
+            for (int j = 0; j < refs.Count; j++)
+            {
+                int r = refs[j];
+                if (r == c.RefID) continue;
+                var other = campaign.FindInstanceByID(r);
+                if (other == null || !PermissionService.HasPermanentShareBed(c, other)) return false;
+                foundPartner = true;
+            }
+        }
+        return foundPartner;
+    }
+
+    /// <summary>
     /// Autonomous rest selector only, after its source has ensured ownership. Local checks, no room/world scan;
     /// command validation still enforces access, reservations and scope. Explicit player actions are unchanged.
     /// </summary>
@@ -511,10 +553,11 @@ public class Job_Furniture : Job
         var bedType = ParentInstance?.FurnitureBase?.BedTypeID;
         if (string.IsNullOrEmpty(bedType)) return true;
         if (occupantRefs.Contains(c.RefID)) return true;
-        if (AssignsOwnership && ownerRefs.Count > 0)
-            return ownerRefs.Contains(c.RefID) && CountSeekers(c.RefID, null) < Capacity;
-        if (occupantRefs.Count > 0) return false;
-        return CountSeekers(c.RefID, null) < Capacity;
+        if (CountSeekers(c.RefID, null) >= Capacity) return false;
+        if (HasPermittedSleepPartner(c)) return true;
+        if (AssignsOwnership && ownerRefs.Count > 0) return ownerRefs.Contains(c.RefID);
+        // Unowned occupied bed with space stays available as the lowest-priority squeeze fallback.
+        return true;
     }
 
     /// <summary> occupants + actors registered on this job for com (any command when null - heading here), not counting self, no double count </summary>

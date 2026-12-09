@@ -360,6 +360,14 @@ public class MemberType
     [JsonProperty("isHidden")] bool? _isHidden = null;
     [JsonIgnore] public bool isHidden => _isHidden ?? false;
 
+    /// <summary>
+    /// Holding this type in one's permanent home faction makes one every member's remote contact there
+    /// (RemoteCommunicationUtility.HomeGrantsContact). Default true; false for types whose home can be the faction
+    /// without belonging to everyone there (prisoners, hotel guests).
+    /// </summary>
+    [JsonProperty("homeGrantsContact")] bool? _homeGrantsContact = null;
+    [JsonIgnore] public bool homeGrantsContact => _homeGrantsContact ?? true;
+
     // -- member transfer rules -- //
     [JsonProperty("canBeTransferred")] bool? _canBeTransferred = null;
     [JsonIgnore] public bool canBeTransferred => _canBeTransferred ?? true;

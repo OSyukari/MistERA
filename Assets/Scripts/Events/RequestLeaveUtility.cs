@@ -58,13 +58,26 @@ public static class RequestLeaveUtility
             // part of the action (e.g. joined it - TryJoinPrivacyAction). Inside a vision-blocking divider only the others in
             // it; elsewhere anyone in the room. A gendered room is shared by everyone who fits it, so only an opposite-sex
             // target can be asked
+            var sexJob = subject.CurrentJob as Job_Sex_Group;
+            bool inActiveSex = sexJob != null && !sexJob.IsEnded && !sexJob.actorRefID.Contains(target.RefID);
+            bool invitedToSex = inActiveSex && sexJob.invitedActorRef == target.RefID;
+            bool isRapeSex = inActiveSex && sexJob.Rapist.Count > 0;
+            // Player entering a room with an active Job_Sex_Group is handled by OnEnterRoom_SleepSexInvited /
+            // OnEnterRoom_SexEncounter (which includes request-leave options for uninvited consensual scenes).
+            bool handledBySexEncounter = inActiveSex && (target == cm.Player || isRapeSex);
             if (target.canMove && (room.GenderPreference == RoomGenderPreference.DontCare || room.IsOppositeSex(target))
                 && TryGetPrivacyAction(subject, room, out var privacyAP, out bool inBlockingDivider)
                 && !privacyAP.actorRefs.Contains(target.RefID)
                 && (!inBlockingDivider || target.ScopeRef == subject.ScopeRef))
                 reason = RequestLeaveReason.PrivateAction;
+            // Ongoing consensual sex/masturbation in a private room, standalone privacy room (bath/shower), or blocking divider:
+            // uninvited NPCs are asked to leave.
+            else if (conscious && target.canMove && inActiveSex && !invitedToSex && !handledBySexEncounter
+                && (room.isRoomPrivate || subject.IsInBlockingDivider || SleepSexUtility.RoomHasPrivacyFurniture(room))
+                && (!subject.IsInBlockingDivider || target.ScopeRef == subject.ScopeRef))
+                reason = RequestLeaveReason.PrivateAction;
             // PrivateRoom: subject owns the private room, target is a stranger not linked to them
-            else if (conscious && room.isRoomPrivate && isRoomOwner(subject, room) && !isLinkedTo(target, subject, room) && isStranger(subject, target))
+            else if (conscious && !invitedToSex && !handledBySexEncounter && room.isRoomPrivate && isRoomOwner(subject, room) && !isLinkedTo(target, subject, room) && isStranger(subject, target))
                 reason = RequestLeaveReason.PrivateRoom;
         }
         if (reason == RequestLeaveReason.None) return false;

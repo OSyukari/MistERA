@@ -205,12 +205,12 @@ public class ImageClassifierEngine
     }
 
     /// <summary>Classification with the category already decided (by the folder the image is in): only the name is chosen.</summary>
-    public ImageClassification ClassifyInCategory(ImageTagRecord r, CategoryRule category, bool useFilenameHints = false)
+    public ImageClassification ClassifyInCategory(ImageTagRecord r, CategoryRule category, bool useFilenameHints = false, bool useFolderFilenameHints = false)
     {
-        return NameInCategory(r, new ImageClassification { record = r, category = category }, useFilenameHints);
+        return NameInCategory(r, new ImageClassification { record = r, category = category }, useFilenameHints, useFolderFilenameHints);
     }
 
-    ImageClassification NameInCategory(ImageTagRecord r, ImageClassification result, bool useFilenameHints)
+    ImageClassification NameInCategory(ImageTagRecord r, ImageClassification result, bool useFilenameHints, bool useFolderFilenameHints = false)
     {
         if (!result.category.rename)
         {
@@ -227,7 +227,7 @@ public class ImageClassifierEngine
         }
         if (result.category.allowedNames != null) nameSet = nameSet.Where(n => result.category.allowedNames.Contains(n.name)).ToList();
         if (!useFilenameHints || result.category.hold
-            || !NameFromFilename(r, result, nameSet)) ClassifyName(r, result, nameSet, useFilenameHints);
+            || !NameFromFilename(r, result, nameSet, useFolderFilenameHints)) ClassifyName(r, result, nameSet, useFilenameHints);
         ApplyState(r, result, useFilenameHints);
         return result;
     }
@@ -258,7 +258,7 @@ public class ImageClassifierEngine
         return Regex.Matches(stem, body.Length == 0 ? "(?!)" : @"(?<![\p{L}\p{N}])" + body + @"(?![\p{L}\p{N}])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     }
 
-    bool NameFromFilename(ImageTagRecord r, ImageClassification result, List<NameRule> nameSet)
+    bool NameFromFilename(ImageTagRecord r, ImageClassification result, List<NameRule> nameSet, bool useFolderFilenameHints = false)
     {
         var matches = new List<(NameRule rule, Match match)>();
         foreach (var n in nameSet)
@@ -271,6 +271,7 @@ public class ImageClassifierEngine
             // Fallback labels are too generic for filename evidence; explicit configured aliases still identify an act.
             IEnumerable<string> aliases = n.fallback ? Enumerable.Empty<string>() : new[] { n.name };
             if (rules.filenameHints.TryGetValue(n.name, out var extra)) aliases = aliases.Concat(extra);
+            if (useFolderFilenameHints) aliases = aliases.Concat(n.folderFilenameHints);
             foreach (var alias in aliases)
             {
                 foreach (Match match in FilenameMatches(r, alias))

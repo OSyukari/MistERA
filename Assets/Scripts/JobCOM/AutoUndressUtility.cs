@@ -20,7 +20,7 @@ internal static class AutoUndressUtility
     /// interactions (COM_UseBodyEquipment, COM_UseTattooTool, COM_UseEnema, COM_LubeToy, COM_IngestItem).
     /// </summary>
     internal static bool Allows(ActionPackage p)
-        => p != null && p.job is Job_Sex_Group
+        => p != null && (p.job is Job_Sex_Group || p.AllowAutoUndress)
             && (p is ActionPackage_Sex
                 || p.targetCOM is COM_UseBodyEquipment
                 || p.targetCOM is COM_UseTattooTool
@@ -44,8 +44,13 @@ internal static class AutoUndressUtility
         if (comp == null || IsActTool(wearer, itemRefID, p)) return false;
         if (p?.job is Job_Sex_Group scene && scene.IsAutoUndressBlocked(wearer.RefID, itemRefID)) return false;
         var eventID = comp.UnequipEventID;
-        if (!string.IsNullOrEmpty(eventID) && (EquipmentEventUtility.IsCoolingDown(wearer, eventID)
-            || EquipmentEventUtility.IsPending(wearer, itemRefID, false))) return false;
+        if (!string.IsNullOrEmpty(eventID))
+        {
+            // Event-driven APs (outside Job_Sex_Group) cannot suspend for a nested unequip event: treat event-gated gear as non-removable
+            if (!(p?.job is Job_Sex_Group)) return false;
+            if (EquipmentEventUtility.IsCoolingDown(wearer, eventID)
+                || EquipmentEventUtility.IsPending(wearer, itemRefID, false)) return false;
+        }
         return true;
     }
 

@@ -802,11 +802,13 @@ public partial class Character_Wardrobe
                 visitStart ?? day, ref tags, ref preview);
         }
 
-        if (selected == null && !requiresAny && assigned == null) return true;
+        var supplied = GetAutomaticOutfit(key);
+        // A character-supplied activity outfit is optional even when the venue has no dress code.
+        if (selected == null && !requiresAny && assigned == null && supplied == null) return true;
 
         if (selected == null)
         {
-            var automatic = GetAutomaticOutfit(key);
+            var automatic = supplied;
             if (automatic == null || !ConditionalOutfit.CanWearOutfit(owner, automatic))
                 automatic = activity.ResolveOutfitFor(owner);
             if (automatic != null && ValidateOutfit(automatic, requirements, memberRequirements, venue, day, ref tags, ref preview,

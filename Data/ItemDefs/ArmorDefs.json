@@ -93,6 +93,7 @@
 },
 {
     "id":"clothing_outer_longcoat",
+    "Tags":["clothing_winter_outerwear"],
     "promptTags":["long coat","coat","outerwear"],
     "itemComps_Template":[
         {

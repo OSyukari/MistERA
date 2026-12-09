@@ -434,7 +434,7 @@ public static class GlobalPortraitTemplate
     }
 
     // file_names keys that are not the name (same as the classifier's ImageRulesJsonLoader.NameEntryKeys)
-    static readonly HashSet<string> NameEntryKeys = new HashSet<string> { "tier", "hasVariants", "defaultVariant", "none", "noneAll", "onlyInCategories", "fallback", "tierMinScore", "filenameOnly", "isperform", "threshold", "noneThreshold" };
+    static readonly HashSet<string> NameEntryKeys = new HashSet<string> { "tier", "hasVariants", "defaultVariant", "none", "noneAll", "onlyInCategories", "fallback", "tierMinScore", "filenameOnly", "isperform", "threshold", "noneThreshold", "folderFilenameHints" };
 
     static List<PortraitManager.CharaPortrait> Build(JObject config, out string debugOutput)
     {

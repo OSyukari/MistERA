@@ -412,6 +412,7 @@
       {
         "id": "clothing_jp_inner_maid_uniform",
         "Tags": ["sprite_jp_maid_uniform", "clothing_maid_uniform"],
+        "value": 6900,
         "promptTags": ["maid uniform"],
         "itemComps_Template": [
           {

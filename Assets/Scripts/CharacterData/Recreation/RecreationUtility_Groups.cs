@@ -262,6 +262,12 @@ public static partial class RecreationUtility
                         if (Traced(check)) Trace($"{TraceName(self)} role [{v.RoleID}] can't invite {TraceName(c)}: {ExplainCanBeInvited(c, self, session, taken, check)}");
                         continue;
                     }
+                    // a searched invitee is reached remotely: only a remote contact (the named fixedInvitee above is exempt)
+                    if (!RemoteCommunicationUtility.HasRemoteContact(self, c))
+                    {
+                        if (Traced(check)) Trace($"{TraceName(self)} role [{v.RoleID}] can't invite {TraceName(c)}: no remote contact");
+                        continue;
+                    }
                     taken.Add(c.RefID);
                     result.Add(new InviteTarget() { chara = c, role = v });
                     found++;

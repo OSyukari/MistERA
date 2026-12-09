@@ -2,9 +2,13 @@
     "_comment": "Bedtime only. Runtime binds bedtime_* before validators and deferred successful sleep starts after this event ends. Snapshot companions here; never search the room. PrepareForSleep reports actual equipment changes. Self addresses one actual conscious companion; each conscious NPC companion addresses self, never a random room actor. Sleeping companions first appear at lie-down, never undress or speak. Only an awake player chooses a narrative-only kiss; silent/NPC-only routes skip the question.",
     "Events": { "list": [{
         "ID": "OnSleepComplete",
+        "allowDuplicate": true,
+        "cooldownRestrictSelf": false,
+        "cooldownRestrictTarget": false,
         "TargetValidators": [
             { "refKeys": ["awake_companions"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["bedtime_companions"], "chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["excludeSelf"] }] },
             { "refKeys": ["npc_awake_companions"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["bedtime_companions"], "chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["excludeSelf"] }, { "parameters": ["excludePlayer"] }] },
+            { "refKeys": ["unwilling_awake_companions"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["bedtime_companions"], "chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["excludeSelf"] }, { "parameters": ["excludePlayer"] }, { "parameters": ["hasPermission", "permission_share_bed", "self", "false"] }] },
             { "refKeys": ["sleeping_companions"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["bedtime_sleeping"], "chara_conditions": [{ "parameters": ["isSleeping"] }, { "parameters": ["excludeSelf"] }] },
             { "refKeys": ["awake_npcs", "kiss_candidates"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["bedtime_awake"], "chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["excludePlayer"] }] },
             { "refKeys": ["kiss_candidates"], "baseScope": "ScopeWithinRef", "extraScopeArguments": ["bedtime_companions"], "chara_conditions": [{ "parameters": ["excludePlayer"] }] },
@@ -22,8 +26,7 @@
             {
                 "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "undress_mode",
                 "options": [
-                    { "option": "conscious company", "self_chara_conditions": [{ "parameters": ["isConscious"] }], "target_chara_conditions": { "awake_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "undress_together"] }] },
-                    { "option": "company not awake", "target_chara_conditions": { "bedtime_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "lie_down"] }] },
+                    { "option": "with company", "target_chara_conditions": { "bedtime_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "lie_down"] }] },
                     { "option": "solo", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "undress_solo"] }] }
                 ]
             },
@@ -35,27 +38,12 @@
                 ]
             },
             { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "undress_solo_text", "line": "$sleepUndressSoloKojo$", "nextEntryLabel": "lie_down" },
-            { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "undress_together", "line": "sleep_undress_together" },
-            {
-                "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "undress_self_together",
-                "options": [
-                    { "option": "self to companion", "self_chara_conditions": [{ "parameters": ["excludePlayer"] }], "Results": [{ "Type": "GetKojoEntry", "arguments": ["self", "awake_companions", "OnSleepComplete_UndressTogether", "sleepUndressSelfKojo", "replace"] }, { "Type": "JumpToLabel", "arguments": ["", "undress_self_text"] }] },
-                    { "option": "player", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "undress_companions"] }] }
-                ]
-            },
-            { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "undress_self_text", "line": "$sleepUndressSelfKojo$" },
-            {
-                "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "undress_companions",
-                "options": [
-                    { "option": "each conscious companion to self", "Results": [{ "Type": "GetKojoEntry", "arguments": ["npc_awake_companions", "self", "OnSleepComplete_UndressTogether", "sleepUndressCompanionsKojo", "replace"] }, { "Type": "JumpToLabel", "arguments": ["", "undress_companions_text"] }] },
-                    { "option": "no reaction", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "lie_down"] }] }
-                ]
-            },
-            { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "undress_companions_text", "line": "$sleepUndressCompanionsKojo$" },
             {
                 "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "lie_down",
                 "options": [
                     { "option": "join sleepers", "target_chara_conditions": { "sleeping_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "join_sleepers"] }] },
+                    { "option": "lie down together uncomfortable (companion unwilling)", "target_chara_conditions": { "unwilling_awake_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "lie_together_uncomfortable"] }] },
+                    { "option": "lie down together uncomfortable (self unwilling)", "self_chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["excludePlayer"] }, { "parameters": ["hasPermission", "permission_share_bed", "awake_companions", "false"] }], "target_chara_conditions": { "awake_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "lie_together_uncomfortable"] }] },
                     { "option": "lie down together", "target_chara_conditions": { "awake_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "lie_together"] }] },
                     { "option": "lie alone", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "lie_solo"] }] }
                 ]
@@ -78,6 +66,7 @@
                 ]
             },
             { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "solo_text", "line": "$sleepSoloKojo$", "nextEntryLabel": "kiss_gate" },
+            { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lie_together_uncomfortable", "line": "sleep_lie_together_uncomfortable", "nextEntryLabel": "kiss_gate" },
             { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "lie_together", "line": "sleep_lie_together" },
             {
                 "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
@@ -98,16 +87,25 @@
             {
                 "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "kiss_gate",
                 "options": [
-                    { "option": "silent defaults to no kiss", "self_chara_conditions": [{ "parameters": ["isSilent"] }], "Results": [{ "Type": "JumpToLabel", "arguments": ["", "end"] }] },
-                    { "option": "awake player including receiver", "target_chara_conditions": { "awake_player": [{ "parameters": ["exists"] }, { "parameters": ["isPlayer"] }], "kiss_candidates": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "CopyTargets", "arguments": ["awake_player", "kissDoer"] }, { "Type": "JumpToLabel", "arguments": ["", "kiss_question"] }] },
-                    { "option": "NPC only or alone", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "end"] }] }
+                    { "option": "silent defaults to no kiss", "self_chara_conditions": [{ "parameters": ["isSilent"] }], "Results": [{ "Type": "SleepSexAction", "arguments": ["clear_night_assault_bypass"] }, { "Type": "JumpToLabel", "arguments": ["", "end"] }] },
+                    { "option": "2.3 player joining sleeping companion (sex options shown, disabled if invalid)", "target_chara_conditions": { "awake_player": [{ "parameters": ["exists"] }, { "parameters": ["isPlayer"] }], "sleeping_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "SleepSexAction", "arguments": ["clear_night_assault_bypass"] }, { "Type": "CopyTargets", "arguments": ["awake_player", "kissDoer"] }, { "Type": "JumpToLabel", "arguments": ["SleepSexEvents", "sleep_sex_join_sleeper"] }] },
+                    { "option": "2.3 NPC joining sleeping sex partner while horny", "self_chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["excludePlayer"] }, { "parameters": ["isHighLust"] }, { "parameters": ["wantSexWith", "sleeping_companions"] }], "target_chara_conditions": { "sleeping_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "SleepSexAction", "arguments": ["clear_night_assault_bypass"] }, { "Type": "JumpToLabel", "arguments": ["SleepSexEvents", "sleep_sex_join_sleeper"] }] },
+                    { "option": "2.2 awake player with awake companions (3-loop with chat/intimacy)", "target_chara_conditions": { "awake_player": [{ "parameters": ["exists"] }, { "parameters": ["isPlayer"] }], "awake_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "SleepSexAction", "arguments": ["clear_night_assault_bypass"] }, { "Type": "CopyTargets", "arguments": ["awake_player", "kissDoer"] }, { "Type": "JumpToLabel", "arguments": ["SleepSexEvents", "bedtime_intimacy_start"] }] },
+                    { "option": "2.2 non-horny awake player with sleeping companions only (single goodnight kiss)", "target_chara_conditions": { "awake_player": [{ "parameters": ["exists"] }, { "parameters": ["isPlayer"] }], "kiss_candidates": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "SleepSexAction", "arguments": ["clear_night_assault_bypass"] }, { "Type": "CopyTargets", "arguments": ["awake_player", "kissDoer"] }, { "Type": "JumpToLabel", "arguments": ["", "kiss_question"] }] },
+                    { "option": "2.2 horny NPC with awake partner", "self_chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["excludePlayer"] }, { "parameters": ["isHighLust"] }, { "parameters": ["wantSexWith", "awake_companions"] }], "target_chara_conditions": { "awake_companions": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "SleepSexAction", "arguments": ["clear_night_assault_bypass"] }, { "Type": "CopyTargets", "arguments": ["self", "kissDoer"] }, { "Type": "JumpToLabel", "arguments": ["SleepSexEvents", "bedtime_intimacy_start"] }] },
+                    { "option": "2.1.2 shared bedroom partner away", "self_chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["isHighLust"] }], "Results": [{ "Type": "SleepSexAction", "arguments": ["clear_night_assault_bypass"] }, { "Type": "SleepSexAction", "arguments": ["check_shared_partner_away"] }, { "Type": "JumpToLabel", "arguments": ["SleepSexEvents", "solo_masturbate_invite"] }] },
+                    { "option": "2.1 solo private bedroom", "self_chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["isHighLust"] }], "Results": [{ "Type": "SleepSexAction", "arguments": ["clear_night_assault_bypass"] }, { "Type": "SleepSexAction", "arguments": ["check_solo_private"] }, { "Type": "JumpToLabel", "arguments": ["SleepSexEvents", "solo_masturbate"] }] },
+                    { "option": "3.1.1 night assault fallback", "self_chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["excludePlayer"] }, { "parameters": ["isHighLust"] }], "Results": [{ "Type": "SleepSexAction", "arguments": ["clear_night_assault_bypass"] }, { "Type": "SleepSexAction", "arguments": ["try_night_assault"] }, { "Type": "JumpToLabel", "arguments": ["", "sleep_complete"] }] },
+                    { "option": "3.2 private room or divider masturbation fallback", "self_chara_conditions": [{ "parameters": ["isConscious"] }, { "parameters": ["excludePlayer"] }, { "parameters": ["isHighLust"] }], "Results": [{ "Type": "SleepSexAction", "arguments": ["try_private_masturbate"] }, { "Type": "JumpToLabel", "arguments": ["", "sleep_complete"] }] },
+                    { "option": "NPC only or alone", "Results": [{ "Type": "SleepSexAction", "arguments": ["clear_night_assault_bypass"] }, { "Type": "JumpToLabel", "arguments": ["", "end"] }] }
                 ]
             },
             {
                 "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp", "label": "kiss_question", "question": "sleep_kiss_question", "npcDecides": false,
                 "options": [
                     { "option": "sleep_kiss_yes", "forEachTargetKey": "kiss_candidates", "bindTargetKey": "kissTarget", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "kiss"] }] },
-                    { "option": "sleep_kiss_no", "isDefaultCancel": true, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "end"] }] }
+                    { "option": "sleep_kiss_no", "isDefaultCancel": true, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "end"] }] },
+                    { "option": "sleep_opt_cancel_sleep", "target_chara_conditions": { "awake_player": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "ExecuteCallbackPermissive", "arguments": ["cancelSleepPlayer"] }, { "Type": "JumpToLabel", "arguments": ["SleepSexEvents", "bedtime_cancel_sleep"] }] }
                 ]
             },
             { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "kiss", "line": "sleep_kiss_narration" },
@@ -136,9 +134,9 @@
     "Dictionary": { "Entries": {
         "zh-cn": {
             "sleep_undress_changed": "$changedSleepActors.name$在$sleepBedName$旁整理睡前的穿着，将脱下的衣物收拢放好。衣料窸窣作响，很快又静了下来。",
-            "sleep_undress_together": "$self.name$和$awake_companions.name$在床边留出位置，将衣物放到被褥之外。",
             "sleep_join_sleepers": "$bedtime_awake.name$来到$sleepBedName$边。$sleeping_companions.name$已经睡着，呼吸平稳。新来的人放轻动作，在一旁躺下，小心拉好被子，没有惊动原先的睡伴。",
             "sleep_lie_together": "$bedtime_awake.name$在$sleepBedName$上各自找好位置，一起躺下。被子轻轻展开，身旁的人都留出了转身的余地。",
+            "sleep_lie_together_uncomfortable": "$bedtime_awake.name$有些拘谨地在$sleepBedName$上躺下，各自尽量往床沿靠，刻意留出一段生硬的距离，沉默着拉起被角。",
             "sleep_lie_solo": "$bedtime_awake.name$在$sleepBedName$上躺下，拉好被子，把枕头调整到舒服的位置。",
             "sleep_kiss_question": "入睡前，要给身旁的人一个晚安吻吗？",
             "sleep_kiss_yes": "轻吻$callname$的额头，道晚安",
@@ -150,9 +148,9 @@
         },
         "en-us": {
             "sleep_undress_changed": "Beside $sleepBedName$, $changedSleepActors.name$ prepare their clothing for sleep and set the removed garments aside. Fabric rustles, then falls quiet.",
-            "sleep_undress_together": "$self.name$ and $awake_companions.name$ make room at the bedside and set their clothing clear of the bedding.",
             "sleep_join_sleepers": "$bedtime_awake.name$ approach $sleepBedName$. $sleeping_companions.name$ are already asleep, breathing steadily. The newcomers lie down alongside them and draw up the covers gently, without disturbing the sleepers.",
             "sleep_lie_together": "$bedtime_awake.name$ find their places on $sleepBedName$ and lie down together. The covers unfold softly, with room left for everyone to turn comfortably.",
+            "sleep_lie_together_uncomfortable": "$bedtime_awake.name$ lie down awkwardly on $sleepBedName$, each edging toward their own side to keep a stiff distance as they pull up the covers in silence.",
             "sleep_lie_solo": "$bedtime_awake.name$ lie down on $sleepBedName$, draw up the covers, and adjust the pillow until comfortable.",
             "sleep_kiss_question": "Give someone beside you a goodnight kiss before sleeping?",
             "sleep_kiss_yes": "Kiss $callname$ gently on the forehead",

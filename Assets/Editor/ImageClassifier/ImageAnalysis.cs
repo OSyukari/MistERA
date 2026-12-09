@@ -97,7 +97,7 @@ public static class ImageAnalysis
                 if (!settledName && !performerFolder)
                     folderRule = rules.categories.FirstOrDefault(x => !x.hold && string.Equals(x.refines, folderRule.id, StringComparison.OrdinalIgnoreCase)
                                                                       && engine.MatchesRefinement(record, x)) ?? folderRule;
-                var byFolder = engine.ClassifyInCategory(record, folderRule, useFilenameHints: true);
+                var byFolder = engine.ClassifyInCategory(record, folderRule, useFilenameHints: true, useFolderFilenameHints: true);
                 byFolder.byFolder = true;
                 byFolder.rulesCategoryId = c.CategoryId;
                 c = byFolder;

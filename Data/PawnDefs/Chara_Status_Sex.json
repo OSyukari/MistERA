@@ -918,6 +918,29 @@
                 { "displayable":false,"threshold":84, "stat_modifiers":[ { "statID":"chara_status_lust", "modKey":"chara_status_sex__Mind", "type":"setBase", "valueType":"number", "valueString":"1" } ]  } ,
                 { "displayable":false,"threshold":100, "stat_modifiers":[ { "statID":"chara_status_lust", "modKey":"chara_status_sex__Mind", "type":"setBase", "valueType":"number", "valueString":"2" } ]  } 
             ]
+        },
+        {
+            "statusID":"chara_status_sex_sleep_satisfied",
+            "displayName":"chara_status_sex_sleep_satisfied",
+            "noDisplay":false,
+            "isPositive":true,
+            "constant":false,
+            "variants":[
+                {
+                    "displayable":true,
+                    "displayName":"chara_status_sex_sleep_satisfied",
+                    "threshold":0,
+                    "stat_modifiers":[
+                        {
+                            "statID":"stats_derived_sleepNeed",
+                            "modKey":"chara_status_sex_sleep_satisfied",
+                            "type":"setBase",
+                            "valueType":"number",
+                            "valueString":"-1"
+                        }
+                    ]
+                }
+            ]
         }
     ]
     },
@@ -986,6 +1009,9 @@
                 "chara_status_sexual_climax_after_high":"连续高潮瘫软",
                 "chara_status_sexual_climax_after_medium":"连续高潮瘫软",
                 "chara_status_sexual_climax_after_low":"高潮后余韵",
+
+                "chara_status_sex_sleep_satisfied":"事后安眠",
+                "chara_status_sex_sleep_satisfied_tooltip":"性爱后的满足感让人更容易进入深眠，减少所需睡眠时间。",
 
                 "chara_status_climax_count":"连续绝顶",
 
@@ -1076,6 +1102,9 @@
                 "chara_status_sexual_climax_after_high":"Limp from Multiple Climaxes",
                 "chara_status_sexual_climax_after_medium":"Exhausted from Climax",
                 "chara_status_sexual_climax_after_low":"Afterglow",
+
+                "chara_status_sex_sleep_satisfied":"Satisfied Rest",
+                "chara_status_sex_sleep_satisfied_tooltip":"Post-intimacy satisfaction eases rest and reduces sleep duration needed.",
 
                 "chara_status_climax_count":"Consecutive Climax",
 

@@ -26,7 +26,8 @@
                     "maxResidences": 30,
                     "attachRoomID": "campsite_homeless_hub",
                     "templates": [
-                        { "templateID": "jp_home_tpl_camp_single", "weight": 1 }
+                        { "templateID": "jp_home_tpl_camp_single", "weight": 1 },
+                        { "templateID": "jp_home_tpl_camp_tent", "weight": 1 }
                     ]
                 },
                 "managerBaseIDs": [],

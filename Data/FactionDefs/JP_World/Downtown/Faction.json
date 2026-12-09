@@ -1,5 +1,5 @@
 {
-    "_comment": "Downtown (繁华街): the merged entertainment district (ex Neon Street + Otaku Street, 2026-11-08) - nightlife and otaku shops (the Kiryu-gumi office keeps its own world door). Every venue is its own floor connected through its factionInit floorDoors (venue exit street <-> host hidden exit to_<venueID>, Docs/Locations/Plan_HiddenExitSockets.md). One world door (710,300), floorExitID downtown_entrance. All art is PLACEHOLDER, reused existing Generated backgrounds.",
+    "_comment": "Downtown (繁华街): the merged entertainment district (ex Neon Street + Otaku Street, 2026-11-08) - nightlife and otaku shops, plus the Kiryu-gumi office (moved in 2026-12-07; its film studio hangs off the office). Every venue is its own floor connected through its factionInit floorDoors (venue exit street <-> host hidden exit to_<venueID>, Docs/Locations/Plan_HiddenExitSockets.md). One world door (710,300), floorExitID downtown_entrance. All art is PLACEHOLDER, reused existing Generated backgrounds.",
     "MapPlans": {
         "factionInit": [
             { "ID": "jp_downtown", "isRentingFloor": false, "setPrivateRoomOwner": false, "mainExit": { "roomID": "downtown_entrance", "exitCost": 5 }, "floors": [{ "ID": "floor_jp_downtown", "nameOverwrite": "jp_downtown" }], "mealHours": [], "managerBaseIDs": [], "workModules": [] }
@@ -21,6 +21,7 @@
                     { "ID": "to_jp_neon_dispatch", "connectedRoom": "downtown_entrance", "hideOnMap": true },
                     { "ID": "to_jp_karaoke", "connectedRoom": "downtown_entrance", "hideOnMap": true },
                     { "ID": "to_jp_neon_livehouse", "connectedRoom": "downtown_entrance", "hideOnMap": true },
+                    { "ID": "to_ErAV_KiryuGumi_Office", "connectedRoom": "downtown_entrance", "hideOnMap": true },
                     { "ID": "to_jp_band_template", "connectedRoom": "downtown_entrance", "hideOnMap": true },
                     { "ID": "to_jp_neon_lovehotel", "connectedRoom": "downtown_entrance", "hideOnMap": true },
                     { "ID": "to_jp_cosplay_cafe", "connectedRoom": "downtown_entrance", "hideOnMap": true },

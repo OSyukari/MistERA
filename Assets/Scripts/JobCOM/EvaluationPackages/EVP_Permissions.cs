@@ -128,7 +128,11 @@ public partial class EvaluationPackage
 
             // an unusable pair counts as missing, as the legacy HasPermission_* wrappers did
             var query = PermissionService.Query(self, holder, definition.ID);
-            if (query.Error.Length == 0 && query.HasPermission) continue;
+            if (query.Error.Length == 0 && query.HasPermission)
+            {
+                definition.EvaluateActPermission(this, result, self, holder, query, true);
+                continue;
+            }
 
             // the requester asked for this act: never penalized, asked or demanded - granted when the act runs
             if (self == requester)
@@ -148,7 +152,13 @@ public partial class EvaluationPackage
             // Preview the same individual grants the action would receive, without storing them.
             if (query.Error.Length == 0 && (Package?.PreviewPermissionGrants == PermissionGrantSource.Event
                 || (Package?.PreviewPermissionGrants == PermissionGrantSource.Request && PermissionService.AcceptsRequest(self, holder, query))))
+            {
+                definition.EvaluateActPermission(this, result, self, holder, query, true);
                 continue;
+            }
+
+            // Custom validator skipped this permission (e.g. co-owned assigned bed): skip penalty and auto-request.
+            if (definition.EvaluateActPermission(this, result, self, holder, query, false)) continue;
 
             // label text only when collected (Modifiers.labels)
             string label = !result.labels ? "" : definition.missingTooltip != ""
@@ -225,7 +235,9 @@ public partial class EvaluationPackage
         if (permissionRequestsDone) return;
         permissionRequestsDone = true;
         permissionKojoTarget = kojoTarget;
-        if (Package == null || targetCOM == null || Doer == null || Receiver == null || Doer == Receiver) return;
+        if (Package == null || targetCOM == null || Doer == null) return;
+        if (Receiver == null && (Package.Master == null || Package.Master == Doer)) return;
+        if (Receiver != null && Doer == Receiver) return;
         // event-authored executions (ExecuteAPOnSingleChara...) are arranged, not voluntary - unless the event opts into
         // asking (permission mode "request", ActionPackage.RequestPermissions). A "forced" command still asks.
         if (forceAccept != Memory_Response.None || (Package.SourceEvent != null && !Package.RequestPermissions)) return;
@@ -384,6 +396,9 @@ public partial class EvaluationPackage
     {
         ownerTags.UnionWith(isDoer ? ep.DoerSelfTag : ep.ReceiverSelfTag);
         ownerTags.Add(isDoer ? "doer" : "receiver");
+        if (ep.targetCOM.isSleepCOM && ep.Package != null && ep.Package.actorRefs.Count > 1
+            && (ep.Receiver != null || (ep.Package.Master != null && ep.Package.actorRefs.Contains(ep.Package.Master.RefID))))
+            ownerTags.Add("sleep_together");
         comTags.UnionWith(ep.targetCOM.comTags);
         if (ep.targetCOM.ParentCOM != null) comTags.UnionWith(ep.targetCOM.ParentCOM.comTags);
     }

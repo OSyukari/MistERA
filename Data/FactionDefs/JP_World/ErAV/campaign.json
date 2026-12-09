@@ -78,6 +78,14 @@
                                             { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "500000"] },
                                             { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "consumable_emergency_ration", "", "10"] }
                                         ]
+                                    },
+                                    {
+                                        "ID": "jp_home_camp_tent",
+                                        "initializers": [
+                                            { "initClass": "campaign_init_playerHome", "initArguments": ["jp_campsite", "jp_home_tpl_camp_tent"] },
+                                            { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "10000"] },
+                                            { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "consumable_emergency_ration", "", "2"] }
+                                        ]
                                     }
                                 ]
                             },
@@ -232,6 +240,21 @@
                                                                 "jp_opt_companion_rel": "jp_rel_younger_sibling",
                                                                 "jp_opt_companion_social": "jp_comp_social_highschool"
                                                             }
+                                                        },
+                                                        {
+                                                            "baseID": "risu_xlsksh3_Inoue_Hikari",
+                                                            "fixedSubOptions": {
+                                                                "jp_opt_companion_rel": "jp_rel_younger_sibling",
+                                                                "jp_opt_companion_social": "jp_comp_social_university"
+                                                            }
+                                                        },
+                                                        {
+                                                            "baseID": "risu_xlsksh3_Suzuki_Misako",
+                                                            "fixedSubOptions": {
+                                                                "jp_opt_companion_rel": "jp_rel_parent",
+                                                                "jp_opt_companion_social": "jp_comp_social_work_fulltime",
+                                                                "jp_opt_companion_job_fulltime": "jp_job_ft_convenience"
+                                                            }
                                                         }
                                                     ]
                                                 }
@@ -252,6 +275,7 @@
                                                             {
                                                                 "ID": "jp_opt_companion_job_fulltime",
                                                                 "type": "choice",
+                                                                "lockedByCharacterSlotKey": "companion",
                                                                 "choices": [
                                                                     {
                                                                         "ID": "jp_job_ft_convenience",
@@ -655,12 +679,29 @@
                                                     "requireAppearance": "Female",
                                                     "allowCustom": true,
                                                     "allowNPC": false,
-                                                    "presets": []
+                                                    "presets": [
+                                                        {
+                                                            "baseID": "risu_xlsksh3_Inoue_Hikari",
+                                                            "fixedSubOptions": {
+                                                                "erav_opt_companion_rel": "erav_rel_younger_sister",
+                                                                "jp_opt_companion_social": "jp_comp_social_university"
+                                                            }
+                                                        },
+                                                        {
+                                                            "baseID": "risu_xlsksh3_Suzuki_Misako",
+                                                            "fixedSubOptions": {
+                                                                "erav_opt_companion_rel": "erav_rel_mother",
+                                                                "jp_opt_companion_social": "jp_comp_social_work_fulltime",
+                                                                "jp_opt_companion_job_fulltime": "jp_job_ft_convenience"
+                                                            }
+                                                        }
+                                                    ]
                                                 }
                                             },
                                             {
                                                 "ID": "jp_opt_companion_social",
                                                 "type": "choice",
+                                                "lockedByCharacterSlotKey": "companion",
                                                 "choices": [
                                                     {
                                                         "ID": "jp_comp_social_none",
@@ -673,6 +714,7 @@
                                                             {
                                                                 "ID": "jp_opt_companion_job_fulltime",
                                                                 "type": "choice",
+                                                                "lockedByCharacterSlotKey": "companion",
                                                                 "choices": [
                                                                     {
                                                                         "ID": "jp_job_ft_convenience",
@@ -779,6 +821,7 @@
                                             {
                                                 "ID": "erav_opt_companion_rel",
                                                 "type": "choice",
+                                                "lockedByCharacterSlotKey": "companion",
                                                 "choices": [
                                                     {
                                                         "ID": "erav_rel_younger_sister",
@@ -1009,13 +1052,15 @@
                 "erav_slot_companion": "同居家人/伴侣（女）",
                 "jp_opt_home": "起始住所",
                 "jp_home_apt_1ldk": "经济公寓（1LDK）",
-                "jp_home_apt_1ldk_tooltip": "初始资金 ¥80,000，应急口粮 x3。",
+                "jp_home_apt_1ldk_tooltip": "初始资金 ¥80,000，应急口粮 x3，住户各配发手机 x1。",
                 "jp_home_apt_2ldk": "普通公寓（2LDK）",
-                "jp_home_apt_2ldk_tooltip": "初始资金 ¥150,000，应急口粮 x5。",
+                "jp_home_apt_2ldk_tooltip": "初始资金 ¥150,000，应急口粮 x5，住户各配发手机 x1。",
                 "jp_home_apt_4ldk": "高级公寓（4LDK）",
-                "jp_home_apt_4ldk_tooltip": "初始资金 ¥350,000，应急口粮 x8。",
+                "jp_home_apt_4ldk_tooltip": "初始资金 ¥350,000，应急口粮 x8，住户各配发手机 x1。",
                 "jp_home_house_4ldk": "独栋住宅（4LDK）",
-                "jp_home_house_4ldk_tooltip": "独栋四室住宅（自由沙盒初始资金 ¥500,000，应急口粮 x10）。",
+                "jp_home_house_4ldk_tooltip": "独栋四室住宅，住户各配发手机 x1（自由沙盒初始资金 ¥500,000，应急口粮 x10）。",
+                "jp_home_camp_tent": "露宿",
+                "jp_home_camp_tent_tooltip": "在河畔露营地搭起帐篷露宿。免租金，不配发手机；初始资金 ¥10,000，应急口粮 x2。",
                 "jp_opt_player_social": "主角社会身份",
                 "jp_opt_starting_gift": "开局特质",
                 "jp_gift_none": "普通人（无）",

@@ -267,35 +267,25 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// occupants (the resulting roommate group, excluding themselves). Requirement is lower when the
     /// home faction has no other empty private room to fall back to - same gender needs at least
     /// intimacy_medium (or intimacy_low when there's no empty room to instead move into); different
-    /// gender needs intimacy_high (or intimacy_medium when there's no empty room).
+    /// <summary>
+    /// Whether this character agrees to share a room with others in faction/room:
+    /// - Enough separate beds in the room for everyone -> agrees.
+    /// - No other empty assignable room in the faction -> forced to share (agrees).
+    /// - Otherwise (would have to share a bed while another room is available) -> requires permanent permission_share_bed.
     /// </summary>
-    public bool WouldAgreeToShareRoom(List<Character_Trainable> others)
+    public bool WouldAgreeToShareRoom(List<Character_Trainable> others, Manageable faction = null, Room_Instance room = null)
     {
-        bool hasEmptyRoom = false;
-        var homeFaction = this.FactionManager.Faction_Home;
-        if (homeFaction != null)
-        {
-            foreach (var room in homeFaction.ManagedRooms.Values)
-            {
-                if (room.isRoomPrivate && homeFaction.RoomOwners(room.RefID).Count == 0)
-                {
-                    hasEmptyRoom = true;
-                    break;
-                }
-            }
-        }
+        if (others == null || others.Count == 0) return true;
+        if (room != null && room.CountOwnershipBeds() >= others.Count + 1) return true;
+
+        var checkFaction = faction ?? this.FactionManager?.Faction_Home;
+        if (checkFaction != null && !checkFaction.HasEmptyAssignableRoom(room != null ? room.RefID : -1))
+            return true;
 
         foreach (var other in others)
         {
-            if (other == this) continue;
-
-            var rel = this.Relationships.FindRelationshipWith(other);
-            bool sameGender = this.isMale == other.isMale && this.isFemale == other.isFemale;
-            bool agrees = sameGender
-                ? rel.HasPermission_Intimacy_Medium() || (!hasEmptyRoom && rel.HasPermission_Intimacy_Low())
-                : rel.HasPermission_Intimacy_High() || (!hasEmptyRoom && rel.HasPermission_Intimacy_Medium());
-
-            if (!agrees) return false;
+            if (other == null || other == this) continue;
+            if (!PermissionService.HasPermanentShareBed(this, other)) return false;
         }
         return true;
     }
@@ -3393,7 +3383,11 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 .Select(campaign.FindInstanceByID).Where(c => c != null && c != owner && c.FurnitureLocation == bed).Distinct().ToList();
             room = campaign.Map.FindRoomByChara(owner.RefID);
             roommates = room == null ? new List<Character_Trainable>() : new List<Character_Trainable>(room.RoomChara);
+            bedtimeSexPartners = owner.Memory?.bedtimeSexPartnerRefs != null && owner.Memory.bedtimeSexPartnerRefs.Count > 0
+                ? new HashSet<int>(owner.Memory.bedtimeSexPartnerRefs) : null;
         }
+
+        HashSet<int> bedtimeSexPartners;
 
         internal void Bind(List<WakeupRequest> batch)
         {
@@ -3417,6 +3411,15 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             notification.Targets["wake_tired"] = group.Where(c => c.Stats.HasStatusByStringMatch(StatsUtility.Status_SleepDeprived)).ToList();
             notification.Targets["wake_rested"] = group.Where(c => !c.Stats.HasStatusByStringMatch(StatsUtility.Status_SleepDeprived)).ToList();
             notification.AppendStrings["wakeBedName"] = new List<string> { bedName };
+            if (bedtimeSexPartners != null && bedtimeSexPartners.Count > 0)
+            {
+                var matchedPartners = group.Where(c => c != owner && bedtimeSexPartners.Contains(c.RefID)).ToList();
+                if (matchedPartners.Count > 0)
+                {
+                    notification.Targets["wake_bedtime_sex_partners"] = matchedPartners;
+                    notification.AppendStrings["wake_after_bedtime_sex"] = new List<string> { "true" };
+                }
+            }
 
             // The shared wake replaces today's first greeting, only for actual conscious waking bedmates.
             if (group.Count >= 2 && Awake(owner))
@@ -3635,6 +3638,8 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     {
         if (!notification.silent)
         {
+            if (notification.Self != null)
+                scr_System_CampaignManager.current?.Map?.MarkCharaWakeupDirty(notification.Self.RefID);
             notification.LoadNext("OnCharaWakeUp", "");
             if (!notification.isValid || !scr_UpdateHandler.current.EventHandler.StartEvent(notification, false))
                 notification.CompleteCallbacks();
@@ -3998,6 +4003,37 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         }
     }
 
+    /// <summary>Relationship types that count as an established sexual relationship.</summary>
+    public static readonly string[] SexualRelationshipTypeIDs = new[]
+    {
+        "relationship_couple", "relationship_marriage", "relationship_fwb", "relationship_slave"
+    };
+
+    /// <summary>True when the character is at high lust (发情, chara_status_lust severity >= 2).</summary>
+    [JsonIgnore]
+    public bool IsHighLust
+    {
+        get
+        {
+            var lust = Stats?.Lust;
+            return lust != null && lust.Severity >= 2f;
+        }
+    }
+
+    /// <summary>
+    /// Whether this character wants sex with target: requires non-null other character, safe mode off,
+    /// sexual attraction (CanBeAttractedTo), and an established sexual relationship or high-intimacy permission.
+    /// </summary>
+    public bool WantSexWith(Character_Trainable target)
+    {
+        if (target == null || target == this) return false;
+        if (scr_System_CentralControl.current != null && scr_System_CentralControl.current.isSafeMode) return false;
+        var rel = Relationships?.PeekRelationshipWith(target);
+        if (rel == null) return false;
+        if (!rel.CanBeAttractedTo) return false;
+        return rel.HasRelationshipType(SexualRelationshipTypeIDs) || rel.HasPermission_Intimacy_High();
+    }
+
     /// <summary>How long a sleep starting now lasts (Character_Trainable.Sleep): Scheduled = clipped by the schedule and
     /// bookings; UntilRested = the full sleep need (the player's PlayerSleepChoice).</summary>
     public enum SleepLength { Scheduled, UntilRested }
@@ -4109,6 +4145,10 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         if (scr_System_CampaignManager.current.Player == this)
         {
             scr_System_CampaignManager.current.party.DisbandParty();
+        }
+        else if (scr_System_CampaignManager.current.party.HasMember(this.RefID))
+        {
+            scr_System_CampaignManager.current.party.RemoveFromParty(this);
         }
         //Debug.Log($"{FirstName} sleep!");
         return sleepHour;

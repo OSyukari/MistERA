@@ -40,8 +40,7 @@
                 "_joinableMemberTypes": [
                     "membertype_neon_bartender",
                     "membertype_neon_hostess"
-                ],
-                "_comment_fallbackWorkers": "Only the manager (bar counter) gets a fallback worker. Hostess posts have no workCommands yet (standby wages, service not implemented) and are left open for real NPCs/the player, never generic fallback fillers.",
+                ],                "_comment_fallbackWorkers": "Only the manager (bar counter) gets a fallback worker. Hostess posts have no workCommands yet (standby wages, service not implemented) and are left open for real NPCs/the player, never generic fallback fillers.",
                 "fallbackWorkers": [
                     {
                         "memberTypeID": "membertype_neon_bar_manager",

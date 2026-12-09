@@ -97,6 +97,7 @@
 "charaDetail_panel_womb_content": "内容物（共 $volume$ml）",
 
 "charaDetail_panel_cycle_OvumState_Default": "待受精$count$",
+"charaDetail_panel_cycle_OvumState_Aborted": "失去活性$count$",
 "charaDetail_panel_cycle_OvumState_Fertilized": "已受精$count$",
 "charaDetail_panel_cycle_OvumState_Implanted": "已着床$count$",
 "charaDetail_panel_cycle_OvumState_Foetus": "胎儿$count$",

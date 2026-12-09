@@ -572,6 +572,7 @@ public class RelationshipManager
     {
         ReEstablishParent(c);
         this._personalityID = c.Template.personalityID;
+        remoteContactsInitialized = true;
     }
 
     /*
@@ -778,6 +779,32 @@ public class RelationshipManager
     public void PostReloadUpdate()
     {
         foreach (var i in relationships) i.Value.PostReloadUpdate();
+        if (!remoteContactsInitialized) InitializeRemoteContactsFromRules();
+    }
+
+    /// <summary>
+    /// Saves from before Character_Relationship.hasRemoteContact: false (field absent) runs the grant rules once on
+    /// load. New managers start true - their contacts are granted on events only.
+    /// </summary>
+    [JsonProperty] bool remoteContactsInitialized = false;
+
+    /// <summary>
+    /// One-time pass for saves without remote contacts: every relationship the grant rules qualify (preset, personal
+    /// type tag, shared faction) gets its contact. Own side only - the rules are symmetric, so the other side's own pass
+    /// sets theirs, and no relationship is created mid-load.
+    /// </summary>
+    void InitializeRemoteContactsFromRules()
+    {
+        remoteContactsInitialized = true;
+        if (Owner == null) return;
+        foreach (var rel in relationships.Values)
+        {
+            if (rel == null || rel.hasRemoteContact) continue;
+            var target = rel.Target;
+            if (target == null || target == Owner) continue;
+            if (rel.PersonalGrantsRemoteContact || RemoteCommunicationUtility.QualifiesForRemoteContact(Owner, target))
+                rel.hasRemoteContact = true;
+        }
     }
 
     public void IncreaseRelationshipWith(int targetRef, RelationshipScoreType relID, float amount, ExperienceLog exp = null, bool silent= true, bool ignoreOwnerStatus = false, float additiveUnscaledAmount = 0f)
@@ -1199,6 +1226,8 @@ public class RelationshipManager
             ba.SetRuntimePresetSlots(bioID, !bioIsA, personalID, !personalIsA);
             ba.InitializeScoresFromTypes(silent: true);
         }
+        // a runtime preset (household / experience plug / generator relationship) counts as a template preset
+        RemoteCommunicationUtility.GrantRemoteContact(Owner, other);
     }
 
     /// <summary>Returns true if this character holds any of the listed personal relationship type IDs with anyone.</summary>
@@ -1276,6 +1305,10 @@ public class RelationshipManager
         // accepts this if it doesn't already define its own explicit preset for Owner.
         if (template != null && chara != Owner) chara.Relationships.ReceivePropagatedPreset(Owner, template);
 
+        // creation is one of the remote-contact grant events (preset / personal type / shared faction)
+        if (!returnValue.hasRemoteContact && RemoteCommunicationUtility.QualifiesForRemoteContact(Owner, chara))
+            RemoteCommunicationUtility.GrantRemoteContact(Owner, chara);
+
         return returnValue;
     }
 
@@ -1284,7 +1317,7 @@ public class RelationshipManager
     /// ReceivePropagatedPreset to decide whether an incoming propagated preset should be allowed to
     /// fill in a relationship, or whether Owner's own explicit authoring takes priority instead.
     /// </summary>
-    bool HasOwnPreset(Character_Trainable other)
+    internal bool HasOwnPreset(Character_Trainable other)
     {
         if (Owner.Template == null || other == null) return false;
         bool otherIsPlayer = other.RefID == scr_System_CampaignManager.current.Player.RefID;

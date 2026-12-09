@@ -64,8 +64,9 @@ public class Requirement_Manageable_Party
         var team = new List<Character_Trainable>();
         if (debug_teamNameMatch != "")
         {
-            tooltip.Add($"Validate Requirement_Manageable_Party, factionName[{p.FactionDisplayName}] debugTeamName[{debug_teamNameMatch}] contains? {p.FactionDisplayName.Contains(debug_teamNameMatch)}");
-            if (!p.FactionDisplayName.Contains(debug_teamNameMatch)) return false;
+            string factionName = p != null ? p.FactionDisplayName : "";
+            tooltip.Add($"Validate Requirement_Manageable_Party, factionName[{factionName}] debugTeamName[{debug_teamNameMatch}] contains? {factionName.Contains(debug_teamNameMatch)}");
+            if (!factionName.Contains(debug_teamNameMatch)) return false;
         }
 
         var pp = p is Manageable_Party ? p as Manageable_Party : null;
@@ -95,21 +96,24 @@ public class Requirement_Manageable_Party
                 tooltip.Add($"{i.CallName} is asleep");
                 continue;
             }
-            var status = p.GetMemberType(i);
-            if (status.isPrisoner && !allowPrisoner)
+            var status = p != null ? p.GetMemberType(i) : null;
+            if (status != null)
             {
-                tooltip.Add($"{i.CallName} is prisoner and not allowed");
-                continue;
-            }
-            if (status.isHidden && !allowHidden)
-            {
-                tooltip.Add($"{i.CallName} is hidden and not allowed");
-                continue;
-            }
-            if (!status.isMember && !allowVisitor)
-            {
-                tooltip.Add($"{i.CallName} is visitor and not allowed");
-                continue;
+                if (status.isPrisoner && !allowPrisoner)
+                {
+                    tooltip.Add($"{i.CallName} is prisoner and not allowed");
+                    continue;
+                }
+                if (status.isHidden && !allowHidden)
+                {
+                    tooltip.Add($"{i.CallName} is hidden and not allowed");
+                    continue;
+                }
+                if (!status.isMember && !allowVisitor)
+                {
+                    tooltip.Add($"{i.CallName} is visitor and not allowed");
+                    continue;
+                }
             }
 
             if (!allowMIA && i.FactionManager.isPartyLocked)
@@ -125,7 +129,7 @@ public class Requirement_Manageable_Party
                     tooltip.Add($"{i.CallName} cannot fight and not allowed");
                     continue;
                 }
-                else if (!status.participatesInCombat)
+                else if (status != null && !status.participatesInCombat)
                 {
                     tooltip.Add($"{i.CallName} guest status not allowed to fight");
                     continue;
