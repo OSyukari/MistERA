@@ -1154,6 +1154,8 @@ public static class EventUtility
                 bool want = r.parameters.Count < 2 || !r.parameters[1].Equals("false", StringComparison.OrdinalIgnoreCase);
                 return c.IsHighLust == want;
             }
+            case "canInitiateAwakeBedtimeActivity":
+                return c == scr_System_CampaignManager.current.Player || c.Race?.ID == "humanRace_human";
             case "hasInvitedSexInRoom":
             {
                 bool want = r.parameters.Count < 2 || !r.parameters[1].Equals("false", StringComparison.OrdinalIgnoreCase);
@@ -1631,7 +1633,8 @@ public static class EventUtility
             return;
         }
 
-        if (block.npcDecides && owner.Self != null && owner.Self != scr_System_CampaignManager.current.Player)
+        if (block.npcDecides && owner.Self != null && owner.Self != scr_System_CampaignManager.current.Player
+            && !SleepSexUtility.RequiresPlayerChoice(owner))
         {
             NpcDecide(owner, block);
             return;
@@ -1940,6 +1943,30 @@ public static class EventUtility
             blocked.disabledReasonText = reason;
             result[i] = blocked;
         }
+        if (owner != null && SleepSexUtility.RequiresPlayerChoice(owner))
+        {
+            result.RemoveAll(option => option.isDefaultCancel);
+            if (!result.Exists(option => !option.IsDisabled && CanSelectOption(owner, option)))
+            {
+                string label = owner.CurrentEntryLabel;
+                string next = label == "foreplay_sleep_q" || label == "foreplay_q" || label == "foreplay_limit_q"
+                    ? "act_select"
+                    : label != null && label.EndsWith("_no_enjoy_q", StringComparison.Ordinal)
+                        ? "after_sex_outcome" : "return_to_caller";
+                result.Add(new Event.EventEntry.Options
+                {
+                    option = "sleep_required_continue",
+                    Results = new List<Event.EventEntry.Executor>
+                    {
+                        new Event.EventEntry.Executor
+                        {
+                            Type = Event.EventEntry.ExecutionType.JumpToLabel,
+                            arguments = new List<string> { "", next }
+                        }
+                    }
+                });
+            }
+        }
         return result;
     }
 
@@ -2202,6 +2229,7 @@ public static class EventUtility
                 if (!isValid(cond, owner, receiver)) return null;
 
         var com = scr_System_Serializer.current?.MasterList?.COMs?.GetByID(preview.com);
+        if (com != null && SleepSexUtility.IsRequiredPlayerSkip(owner) && com.comTags.Contains("initSex")) return null;
         var job = receiver == null ? doer.InteractionJob : receiver.InteractionJob;
         if (com == null || job == null || job.ParentRoom == null) return null;
         int requesterRef = op.RunsAP ? PreviewRequesterRef(owner, op, preview) : -1;
@@ -2959,6 +2987,7 @@ public static class EventUtility
         if (job.ParentRoom == null) return Fail("missing job room");
         if (com == null) return Fail("missing COM");
         bool sceneEntry = com.comTags.Contains("initSex");
+        if (sceneEntry && SleepSexUtility.IsRequiredPlayerSkip(owner)) return Fail("bedtime event does not allow sex scene entry");
         bool isDevicePulse = owner.Parameters.ContainsKey(EquipmentEventUtility.VibrationLevelParam);
         bool isItemSex = com.ActionPackageClass == "ActionPackage_ItemSex";
         bool isEquipEvent = owner.Parameters.ContainsKey(EquipmentEventUtility.ItemParam);
@@ -5225,6 +5254,7 @@ public static class EventUtility
                 }
                 return false;
             case Event.EventEntry.ExecutionType.StartSexJobInParty:
+                if (SleepSexUtility.IsRequiredPlayerSkip(owner)) return false;
                 if (exec.arguments.Count >= 8)
                 {
                     List<Character_Trainable> rapists = null, victims = null;

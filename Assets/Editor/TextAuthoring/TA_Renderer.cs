@@ -787,6 +787,15 @@ public class TA_Renderer
         else if (f["ops"] is JArray o && o.Count > 0) ops = TA_Text.F("doc.suggest.lint.ops", "count", o.Count.ToString());
         else if (rule == "epUnderFailure") ops = "。";
         var side = (string)f["side"];
+        if (rule == "emotionTags")
+        {
+            var paths = new List<string>();
+            if (f["nodes"] is JArray nodes)
+                for (int i = 0; i < nodes.Count; i++) paths.Add((string)nodes[i]["path"] + ((string)nodes[i]["issue"] == "noBase" ? "（缺基础兜底）" : ""));
+            return TA_Text.F("doc.suggest.lint.emotionTags", "provider", (string)f["provider"], "entry", (string)f["entry"],
+                "missing", ((int?)f["missing"] ?? 0).ToString(), "noBase", ((int?)f["noBase"] ?? 0).ToString(), "paths", string.Join("、", paths),
+                "ops", ((bool?)f["patchOnly"] ?? false) ? TA_Text.Get("doc.suggest.lint.patchOnly") : "。");
+        }
         return TA_Text.F("doc.suggest.lint." + rule,
             "provider", (string)f["provider"], "entry", (string)f["entry"], "path", (string)f["path"],
             "comment", comment == "" ? "" : TA_Text.F("doc.suggest.commentSuffix", "comment", comment),
@@ -800,7 +809,7 @@ public class TA_Renderer
 
     internal static string AnalysisType(string findingType, string rule = null)
     {
-        if (findingType == "lint" && rule == "activeTagsOff") return "portraitTags";
+        if (findingType == "lint" && (rule == "activeTagsOff" || rule == "emotionTags")) return "portraitTags";
         switch (findingType)
         {
             case "missingEntry": return "missingKojo";

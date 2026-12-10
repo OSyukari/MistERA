@@ -60,13 +60,11 @@ public class COM_LubeToy : COM
                 if (HasMatch(doers[i]?.Inventory)) return doers[i].Inventory;
         if (HasMatch(master?.Inventory)) return master.Inventory;
 
-        var probe = (doers != null && doers.Count > 0 ? doers[0] : null) ?? master ?? scr_System_CampaignManager.current?.Player;
-        if (job != null && probe != null)
+        if (job != null)
         {
-            var factions = job.GetValidInventoryFactions(probe);
-            if (factions != null)
-                for (int i = 0; i < factions.Count; i++)
-                    if (HasMatch(factions[i]?.Inventory)) return factions[i].Inventory;
+            var factions = job.GetValidInventoryFactionsOf(doers, receivers, master);
+            for (int i = 0; i < factions.Count; i++)
+                if (HasMatch(factions[i]?.Inventory)) return factions[i].Inventory;
         }
         var fallback = job?.ParentRoom?.FactionOwner ?? job?.FactionOwner ?? jobFaction;
         return HasMatch(fallback?.Inventory) ? fallback.Inventory : null;
@@ -109,13 +107,11 @@ public class COM_LubeToy : COM
                 for (int d = 0; d < doers.Count; d++)
                     if (doers[d]?.Inventory != null && doers[d].Inventory.Contains(item)) return item;
             if (master?.Inventory != null && master.Inventory.Contains(item)) return item;
-            var probe = (doers != null && doers.Count > 0 ? doers[0] : null) ?? master ?? scr_System_CampaignManager.current?.Player;
-            if (job != null && probe != null)
+            if (job != null)
             {
-                var factions = job.GetValidInventoryFactions(probe);
-                if (factions != null)
-                    for (int i = 0; i < factions.Count; i++)
-                        if (factions[i]?.Inventory != null && factions[i].Inventory.Contains(item)) return item;
+                var factions = job.GetValidInventoryFactionsOf(doers, receivers, master);
+                for (int i = 0; i < factions.Count; i++)
+                    if (factions[i]?.Inventory != null && factions[i].Inventory.Contains(item)) return item;
             }
             var fallback = job?.ParentRoom?.FactionOwner ?? job?.FactionOwner ?? jobFaction;
             return fallback?.Inventory != null && fallback.Inventory.Contains(item) ? item : null;
@@ -142,7 +138,7 @@ public class COM_LubeToy : COM
     internal bool HasRequiredItems(Job job, List<Character_Trainable> doers, List<Character_Trainable> receivers, Character_Trainable master, I_IsJobGiver jobFaction = null)
     {
         string lubeID = applyToWornOrgan && targetItem != null ? targetItem.ID : LubeItemID;
-        if (FindInventoryWithItem(lubeID, job, doers, master, jobFaction) == null) return false;
+        if (FindInventoryWithItem(lubeID, job, doers, master, jobFaction, receivers: receivers) == null) return false;
         if (!applyToWornOrgan && targetItem != null)
             return FindUnequippedToy(targetItem.ID, job, doers, receivers, master, jobFaction) != null;
         return true;
@@ -181,7 +177,7 @@ public class COM_LubeToy : COM
     internal void Apply(Job job, List<Character_Trainable> doers, List<Character_Trainable> receivers, Character_Trainable master, Character_Trainable actor, Character_Trainable target)
     {
         string lubeID = applyToWornOrgan && targetItem != null ? targetItem.ID : LubeItemID;
-        var lubeInv = FindInventoryWithItem(lubeID, job, doers, master, null);
+        var lubeInv = FindInventoryWithItem(lubeID, job, doers, master, null, receivers: receivers);
         if (lubeInv == null) return;
 
         if (applyToWornOrgan)
@@ -192,6 +188,7 @@ public class COM_LubeToy : COM
             var taken = lubeInv.RemoveItem(lubeID, 1);
             if (taken == null || taken.Count == 0 || taken[0] == null) return;
             var lubeItem = taken[0];
+            ItemUseNoteUtility.Note(lubeInv, actor, lubeID, 1, DisplayName());
             float amount = lubeItem.Comp_Ingestible != null && lubeItem.Comp_Ingestible.amount > 0f ? lubeItem.Comp_Ingestible.amount : 5f;
             TraceUtility.ApplyLiquidTrace(organ, LubeTraceID, amount, actor);
             scr_System_CampaignManager.current.Unregister(lubeItem);
@@ -202,7 +199,9 @@ public class COM_LubeToy : COM
         var toy = FindUnequippedToy(targetItem.ID, job, doers, receivers, master, null);
         var toyOrgan = toy?.Comp_BodyInternal?.GetOrCreateInternal(toy.RefID);
         if (toyOrgan == null) return;
-        if (job is Job_Sex_Group sg) sg.RegisterActiveSexToy(toy, -1);
+        // first use in this scene of a toy from storage: noted in that faction's daily report
+        if (job is Job_Sex_Group sg && sg.RegisterActiveSexToy(toy, -1))
+            ItemUseNoteUtility.NoteInPlace(toy, job, doers, receivers, master, actor, DisplayName());
 
         var removed = lubeInv.RemoveItem(lubeID, 1);
         if (removed == null || removed.Count == 0 || removed[0] == null) return;
@@ -210,12 +209,14 @@ public class COM_LubeToy : COM
         if (toyOrgan.canContain)
         {
             if (!toyOrgan.Ingest(consumed)) lubeInv.AddItem(consumed);
+            else ItemUseNoteUtility.Note(lubeInv, actor, lubeID, 1, DisplayName());
         }
         else if (toyOrgan.AllowTraces)
         {
             float amount = consumed.Comp_Ingestible != null && consumed.Comp_Ingestible.amount > 0f ? consumed.Comp_Ingestible.amount : 5f;
             TraceUtility.ApplyLiquidTrace(toyOrgan, LubeTraceID, amount, actor);
             scr_System_CampaignManager.current.Unregister(consumed);
+            ItemUseNoteUtility.Note(lubeInv, actor, lubeID, 1, DisplayName());
         }
         else
         {

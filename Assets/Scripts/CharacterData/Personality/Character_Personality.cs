@@ -241,6 +241,21 @@ public class Character_Personality
             return _behavior;
         } }
 
+    /// <summary> NPC act sequence in sex scenes (Index_SexBehaviors; Docs/Sex/Plan_SexActSelection.md) - "" = the parent personality's </summary>
+    [JsonProperty] string sexBehaviorID = "";
+
+    SexBehaviorRoot _sexBehavior = null;
+    [JsonIgnore]
+    public SexBehaviorRoot SexBehavior { get
+        {
+            if (_sexBehavior == null)
+            {
+                if (sexBehaviorID != "") _sexBehavior = scr_System_Serializer.current.MasterList.SexBehaviors.GetByID(sexBehaviorID);
+                else if (Fallback != null) _sexBehavior = Fallback.SexBehavior;
+            }
+            return _sexBehavior;
+        } }
+
     public double maxPrideValue = 100;
 
     public List<PersonalityAcceptanceMod> AcceptanceMods = new List<PersonalityAcceptanceMod>();
@@ -469,6 +484,26 @@ public class Character_Personality
             return entry.HasResponses();
         }
         return Fallback != null && Fallback.HasKojoEntry(key);
+    }
+
+    /// <summary>
+    /// Static check (HasKojoEntry) over the keys GetKOJOMessage tries for a command + suffix: its own kojo keys, its folder
+    /// parent, an upgrade's parent command. Lets optional suffixes (_After) skip building a KojoCollector when unauthored.
+    /// </summary>
+    public bool HasCommandKojo(COM com, int variantID, string suffix)
+    {
+        if (com == null) return false;
+        var keys = new List<string>();
+        com.GetKojoKeys(keys, variantID);
+        for (int i = 0; i < keys.Count; i++)
+            if (HasKojoEntry(keys[i] + suffix)) return true;
+        if (com.IsUpgrade)
+        {
+            var parentCom = scr_System_Serializer.current.MasterList.COMs.GetByID(com.upgradeFrom);
+            return parentCom != null && parentCom != com && HasCommandKojo(parentCom, -1, suffix);
+        }
+        var parent = com.KojoFolderParent;
+        return parent != null && HasKojoEntry(parent.ID + suffix);
     }
 
     static bool HasKojoText(MessageCollect_KojoEntry message)

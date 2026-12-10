@@ -772,16 +772,16 @@ public class Map_Instance
             // check interrupt
             var checkInterruptAPs = isInterruptDirty ? scr_System_CampaignManager.current.GetRegisteredAPByRoom(ri.RefID, true) : new List<ActionPackage>(dirtyCharaAPRef);
 
-            // Unified sex-witness interrupt for the player (runs even while player.InteractionJob is active from PathTo).
-            if (xx.RefID == 0 && !xx.Stats.isConsciousnessUnconscious)
+            // Sex witnesses are handled before the general room interrupts.
+            if (!xx.Stats.isConsciousnessUnconscious)
             {
                 foreach (var i in checkInterruptAPs)
                 {
                     if (i.RoomKey != ri.RefID) continue;
-                    if (i.job == null || i.job.actorRefID.Contains(xx.RefID)) continue;
+                    if (!(i.job is Job_Sex_Group scene) || scene.IsEnded || scene.actorRefID.Contains(xx.RefID)) continue;
                     if (Utility.ListContainsStrict(ignoreList, i.actorRefs)) continue;
                     if (i.timestopTick && !xx.CanActInTimeStop) continue;
-                    bool invitedAcrossDivider = i.job is Job_Sex_Group invSex && !invSex.IsEnded && invSex.invitedActorRef == xx.RefID;
+                    bool invitedAcrossDivider = xx.RefID == 0 && scene.invitedActorRef == xx.RefID;
                     if (!MapUtility.CanSee(xx, i) && !invitedAcrossDivider) continue;
                     if (SleepSexUtility.TryHandleSexInterrupt(xx, i))
                     {
@@ -1158,14 +1158,23 @@ public class Map_Instance
             {
                 var pathAp = charaRef.CurrentJob?.ActivePackages.Find(p => p.actorRefs.Contains(charaRef.RefID) && p is ActionPackage_PathTo) as ActionPackage_PathTo;
                 var destFaction = pathAp?.TargetRoom?.FactionOwner?.FactionOwnerRoot;
-                string msg = destFaction != null
-                    ? $"{charaRef.CallName} left {oldFaction.FactionDisplayName} for {destFaction.FactionDisplayName} at {time}"
-                    : $"{charaRef.CallName} left {oldFaction.FactionDisplayName} at {time}";
+                string key = destFaction != null ? "faction_report_departure_to" : "faction_report_departure";
+                string msg = LocalizeDictionary.QueryThenParse(key)
+                    .Replace("$time$", time)
+                    .Replace("$name$", charaRef.CallName)
+                    .Replace("$fromFaction$", oldFaction.FactionDisplayName)
+                    .Replace("$toFaction$", destFaction?.FactionDisplayName ?? "");
                 oldFaction.DailyReport.AddMiscRecord(msg, new List<string>());
             }
             if (newFaction != null && !silent)
             {
-                newFaction.DailyReport.AddMiscRecord($"{charaRef.CallName} arrived at {newFaction.FactionDisplayName} at {time}", new List<string>());
+                var homeFaction = charaRef.FactionManager?.Faction_Home?.FactionOwnerRoot;
+                string key = newFaction == homeFaction ? "faction_report_arrival_home" : "faction_report_arrival";
+                string msg = LocalizeDictionary.QueryThenParse(key)
+                    .Replace("$time$", time)
+                    .Replace("$name$", charaRef.CallName)
+                    .Replace("$faction$", newFaction.FactionDisplayName);
+                newFaction.DailyReport.AddMiscRecord(msg, new List<string>());
             }
         }
 

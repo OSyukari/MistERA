@@ -69,6 +69,10 @@
                         "mode":"FreeTime"
                     },
                     {
+                        "$type": "TryFindSleepSexNode, Assembly-CSharp",
+                        "_comment":"horny at sleep time: engage / ask someone, else masturbate in its own bedroom and invite a partner (Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.3). behaviorOverrideID behavior_sleep_sex / nsfw tag hardcoded in the C# ctor"
+                    },
+                    {
                         "$type": "TryFindSleepNode, Assembly-CSharp",
                         "behaviorOverrideID":"behavior_sleep",
                         "evaluationHeuristic":"ownership_Medium",

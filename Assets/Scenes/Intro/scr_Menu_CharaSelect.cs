@@ -33,6 +33,7 @@ public class scr_Menu_CharaSelect : scr_Menu
         public string requireAppearance = "";
         public string requireRaceID = "";
         public string requireRaceTemplate = "";
+        public bool hideRaceIneligiblePresets = false;
         public List<string> extraPresetBaseIDs = null;
         public HashSet<string> excludedBaseIDs = null;
         public bool allowCreateCustom = true;
@@ -50,6 +51,12 @@ public class scr_Menu_CharaSelect : scr_Menu
             return c.RaceTemplates == null || !c.RaceTemplates.Any(t => t != null && t.ID != "humanRaceAddon_standard");
         }
         return c.RaceTemplates != null && c.RaceTemplates.Any(t => t != null && t.ID == requireRaceTemplate);
+    }
+
+    public static bool MatchesRaceRequirements(Character_Trainable character, string raceID, string raceTemplate)
+    {
+        return character != null && (string.IsNullOrEmpty(raceID) || character.Race?.ID == raceID)
+            && MatchesRaceTemplateRequirement(character, raceTemplate);
     }
 
     string filterByOrigin = "";
@@ -91,10 +98,14 @@ public class scr_Menu_CharaSelect : scr_Menu
 
         foreach(var preset in scr_System_Serializer.current.MasterList.Character_Bases.baseCharacters)
         {
-            if (ShouldIncludePreset(preset))
+            if (!ShouldIncludePreset(preset)) continue;
+            if (activeFilter?.hideRaceIneligiblePresets == true
+                && (!string.IsNullOrEmpty(activeFilter.requireRaceID) || !string.IsNullOrEmpty(activeFilter.requireRaceTemplate)))
             {
-                BuildSinglePreset(preset);
+                var character = scr_System_Serializer.current.MasterList.Character_Bases.GetChara(preset.baseID);
+                if (!MatchesRaceRequirements(character, activeFilter.requireRaceID, activeFilter.requireRaceTemplate)) continue;
             }
+            BuildSinglePreset(preset);
         }
 
     }

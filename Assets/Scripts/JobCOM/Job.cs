@@ -161,6 +161,35 @@ public class Job : IDisposable, I_Disposable
         return _validInventoryFactionsCache;
     }
 
+    /// <summary>
+    /// GetValidInventoryFactions of every doer, every receiver and the master, in that order without repeats - for item
+    /// lookups that pool a package's actors instead of probing one of them. No actor at all: the player's.
+    /// </summary>
+    public List<I_IsJobGiver> GetValidInventoryFactionsOf(List<Character_Trainable> doers, List<Character_Trainable> receivers, Character_Trainable master)
+    {
+        var list = new List<I_IsJobGiver>();
+        bool anyActor = false;
+        if (doers != null)
+            for (int i = 0; i < doers.Count; i++)
+                anyActor |= AddInventoryFactionsOf(doers[i], list);
+        if (receivers != null)
+            for (int i = 0; i < receivers.Count; i++)
+                anyActor |= AddInventoryFactionsOf(receivers[i], list);
+        anyActor |= AddInventoryFactionsOf(master, list);
+        if (!anyActor) AddInventoryFactionsOf(scr_System_CampaignManager.current?.Player, list);
+        return list;
+    }
+
+    bool AddInventoryFactionsOf(Character_Trainable actor, List<I_IsJobGiver> list)
+    {
+        if (actor == null) return false;
+        var factions = GetValidInventoryFactions(actor);
+        if (factions == null) return true;
+        for (int i = 0; i < factions.Count; i++)
+            if (factions[i] != null && !list.Contains(factions[i])) list.Add(factions[i]);
+        return true;
+    }
+
     public virtual List<ActionPackage> GetConflictPackages(ActionPackage a)
     {
         return new List<ActionPackage>();
@@ -233,6 +262,9 @@ public class Job : IDisposable, I_Disposable
         
         return null;
     }
+
+    /// <summary> whether this job runs com (an injectOnly command) for an actor who requested it - furniture decides (Job_Furniture) </summary>
+    public virtual bool AcceptsInjected(COM com) { return false; }
 
     public bool HasAvailableCOMwithCOMTags(List<string> tags)
     {
@@ -406,6 +438,12 @@ public class Job : IDisposable, I_Disposable
         public List<COM> Match(Job job)
         {
             var targetList = job.allusableCOMs.FindAll(x => (comID == "" || x.ID == comID) && (tag == "" || x.comTags.Contains(tag)));
+            // a requested injectOnly command is never offered (allusableCOMs) - this actor gets it where the job accepts it
+            if (targetList.Count == 0 && !string.IsNullOrEmpty(comID))
+            {
+                var injected = scr_System_Serializer.current.MasterList.COMs.GetByID(comID);
+                if (injected != null && injected.injectOnly && job.AcceptsInjected(injected)) targetList.Add(injected);
+            }
             return targetList;
         }
 
@@ -1113,7 +1151,7 @@ public class Job : IDisposable, I_Disposable
     /// (Job_Furniture, Job_MediaSession): the player's package through the RequestJoin event (the player is asked, then
     /// JoinAP - c's own acceptance; an NPC booked for the same activity in the player's invite group is not asked - the
     /// event starts at its accept branch, Job_Activity.IsBookedGroupmateOfPlayer) - except the player's followers, who
-    /// join straight away (logged); anyone else's
+    /// join straight away (logged), as does anyone joining while the player is unconscious (asleep - nobody to ask); anyone else's
     /// directly through JoinAP (silent), with the join line when it already runs. A failed join is remembered; one into the player's activity package by a follower makes them leave the party
     /// (Job_Activity.OnJoinFailed). True while the join is under way / done (c keeps the job), false = c gets no package.
     /// </summary>
@@ -1130,7 +1168,9 @@ public class Job : IDisposable, I_Disposable
         }
         // the player's followers never ask: they join straight away (their own acceptance, logged)
         bool follower = scr_System_CampaignManager.current.PlayerPartyMembers.Contains(c.RefID);
-        if (!follower && pl2.actorRefs.Contains(scr_System_CampaignManager.current.Player.RefID))
+        // an unconscious (sleeping) player can't be asked - RequestJoin would silently fail and drop c: c joins directly
+        bool playerAwake = !scr_System_CampaignManager.current.Player.Stats.isConsciousnessUnconscious;
+        if (!follower && playerAwake && pl2.actorRefs.Contains(scr_System_CampaignManager.current.Player.RefID))
         {
             // booked for the same activity and in the player's invite group: not asked again - the event starts at its
             // accept branch (br_join_ops: the join, then the joined line with its kojo, logged)

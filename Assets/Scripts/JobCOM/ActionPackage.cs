@@ -703,6 +703,8 @@ public abstract partial class ActionPackage
                 {
                     if (c == player) c.Sleep(playerLength, playerMinutes);
                     else c.Sleep();
+                    // horny: wakes restless after a short sleep, once a night (not the player sleeping until a companion gets up)
+                    if (c != player || playerMinutes <= 0) SleepSexUtility.QueueRestlessWake(c);
                     if (bed != null && c.Stats.isConsciousnessUnconscious) FurnitureOccupancyUtility.Enter(c, bed, OccupancyReason.Sleep);
                     if (receivers.Contains(c)) Debug.Log($"{c.FirstName} is being set to sleep, current command {commandName}");
                 }
@@ -719,6 +721,12 @@ public abstract partial class ActionPackage
             if (bedJobRef >= 0) ev.AppendStrings["sleepBedJobRef"] = new List<string> { bedJobRef.ToString() };
             ev.FunctionCalls["divertSleep"] = new List<Action> { () => { foreach (var c in awake) diverted.Add(c); } };
             ev.FunctionCalls["divertSleepSelf"] = new List<Action> { () => { if (doers.Count > 0 && doers[0] != null) diverted.Add(doers[0]); } };
+            ev.FunctionCalls["divertSleepPair"] = new List<Action> { () =>
+            {
+                if (ev.Self != null) diverted.Add(ev.Self);
+                if (!ev.Targets.TryGetValue("picked", out var picked)) return;
+                foreach (var partner in picked) if (partner != null) diverted.Add(partner);
+            } };
             ev.FunctionCalls["cancelSleepPlayer"] = new List<Action>
             {
                 () =>
@@ -1974,6 +1982,7 @@ public abstract partial class ActionPackage
         // evaluate acceptance
 
         Execution(m, eventCollector);
+        LogMessage_AfterKojo(m);
         // first experience tags only apply to kojo fetched within this execution (result / climax / after)
         foreach (var ep in ListEP) ep.ClearFirstExperienceRegistry();
 
@@ -3100,7 +3109,8 @@ public abstract partial class ActionPackage
 
             if (!isForced)
             {
-                if (!ResolveInEvent) SendRefuseEvent(eventCollector);
+                // an NPC's refused sex initiation goes by its morality (force or give up), not the generic insist event
+                if (!ResolveInEvent && !SleepSexUtility.TryResolveRefusedSexEntry(this)) SendRefuseEvent(eventCollector);
             }
             else
             {   // force AP failed
@@ -3416,6 +3426,7 @@ public abstract partial class ActionPackage
                     {
                         if (!target.Body.ConsumeIngestible(instance, ingestCOM.ingestBodyTag, true))
                             itemFaction.Inventory.AddItem(instance);
+                        else ItemUseNoteUtility.Note(itemFaction, doer.Count > 0 ? doer[0] : target, ingestCOM.InnerItem.ID, 1, ingestCOM.DisplayName());
                     }
                 }
             }
@@ -3424,7 +3435,7 @@ public abstract partial class ActionPackage
         {
             // put on / take off a one-time-use wearable (condom) per accepted pair - the class gates dcGated commands
             // on each pair's DC and only takes an item when one is put on
-            var itemFaction = equipCOM.ItemRequirement.ResolveFaction(this.job, this.doer, this.receiver, this.Master);
+            var itemFaction = equipCOM.ResolveSource(this);
             // Successful equip/removal completes this act; failed DC attempts keep their existing repeat setting.
             if (equipCOM.ApplyExecution(this.ListEP, COMVariantID, itemFaction,
                 !m.accumulateExperience && !isTemporaryAP ? m : null, RecordingRoom))
@@ -3433,7 +3444,7 @@ public abstract partial class ActionPackage
         if (targetCOM != null && targetCOM.requirements.requireInventory != null
             && targetCOM.requirements.requireInventory.transferItemTo != InventoryTransferMode.None)
         {
-            targetCOM.requirements.requireInventory.ExecuteTransfer(this.job, this.doer, this.receiver, this.Master);
+            targetCOM.requirements.requireInventory.ExecuteTransfer(this.job, this.doer, this.receiver, this.Master, targetCOM.DisplayName());
         }
         if (targetCOM != null && targetCOM.ExitJobOnExecution)
         {
@@ -4077,6 +4088,27 @@ public abstract partial class ActionPackage
         this.LoggedBegin = true;
     }
 
+    /// <summary>
+    /// `&lt;COM&gt;_After` kojo: fetched once Execution returned, subclass work included (ActionPackage_Wardrobe changes the
+    /// clothes after base.Execution), so the speakers' portraits show the post-execution state. Printed in the after-kojo
+    /// section, like first-experience kojo. The result kojo (`&lt;COM&gt;`) is fetched before that work.
+    /// </summary>
+    protected void LogMessage_AfterKojo(MessageCollect m)
+    {
+        if (isTemporaryAP || targetCOM == null || !executeSuccessful) return;
+        if (m == null) m = this.job?.m;
+        if (m == null) return;
+        foreach (var ep in ListEP)
+        {
+            var responses = ep.LogMessage_AfterKojo(m);
+            foreach (var kol in responses)
+            {
+                m.AddKojoAfter(kol);
+                if (RecordingRoom != null && RecordingRoom.HasRecording) RecordingRoom.NotifyKojoCollect(kol, MessageCollect_Type.kojo_after);
+            }
+        }
+    }
+
     public virtual void LogMessage_After(MessageCollect m = null)
     {
         //if (!visible && recordingRoom == null) return;
@@ -4235,6 +4267,14 @@ public abstract partial class ActionPackage
 
         var targetDoer = this.doerRefs.Contains(0) ? scr_System_CampaignManager.current.Player : this.doer.Count == 1 ? this.doer[0] : null;
 
+        // nobody actually refused: every failing EP is unanswered (Response None - e.g. rebuilt at Execution after its
+        // Request) - "not asked" is no refusal to react to
+        if (!this.ListEP.Exists(ep => ep.Response > Memory_Response.None && ep.Response < Memory_Response.Accept))
+        {
+            Debug.Log($"SendRefuseEvent skipped for {this.DisplayName}: no EP answered with a refusal");
+            return;
+        }
+
         var targetEP = this.ListEP.Find(ep => ep.Doer == targetDoer && ep.Response == Memory_Response.Refuse)
             ?? this.ListEP.Find(ep => ep.Doer == targetDoer);
         bool doerCausedRefusal = targetEP != null && targetEP.RefusalCausedByDoer;
@@ -4268,6 +4308,13 @@ public abstract partial class ActionPackage
                 description.Add($"ep {ep.targetCOM.DisplayName()} Response[{ep.Response}] Doer[{ep.Doer.CallName} {ep.DoerAttitude}] Receiver[{(ep.Receiver == null ? "-" :ep.Receiver.CallName )} {ep.ReceiverAttitude}], results {ep.GetCheckResult(true)}");
             }
             Debug.Log($"SendRefuseEvent for package {this.DisplayName}, doer {this.doer.Count} receiver {this.receiver.Count}, isupdating? {scr_UpdateHandler.current.Updating}\n {String.Join("\n", description)}");
+        }
+
+        // an unconscious (sleeping) player can't be asked to insist - the refusal stays in the job's logs
+        if (targetDoer != null && targetDoer == scr_System_CampaignManager.current.Player && targetDoer.Stats.isConsciousnessUnconscious)
+        {
+            Debug.Log($"SendRefuseEvent skipped for {this.DisplayName}: player is unconscious");
+            return;
         }
 
         if (targetDoer != null && targetReceivers.Count > 0)
@@ -4407,6 +4454,11 @@ public abstract partial class ActionPackage
     }
     [JsonProperty] public ExternalAcceptanceBonus externalAcceptanceBonus = null;
     /// <summary>
+    /// A character outside the package's roles who may supply the item it takes (COM_EquipSingleUseItem): the condom
+    /// demand's partner on a put-it-on-yourself answer, so either side of the demand can provide the condom. -1 = none.
+    /// </summary>
+    [JsonProperty] public int itemProviderRef = -1;
+    /// <summary>
     /// Upgrade command (COM.upgradeFrom) only: the parent act this round replaced - the original package, disabled when the
     /// upgrade started and revived with its accepted result when the upgrade ends (Job_Sex_Group). Never copied.
     /// </summary>
@@ -4504,7 +4556,7 @@ public abstract partial class ActionPackage
         var mouth = scr_System_Serializer.current.GetByNameOrID_COM("com_condom_onTarget_mouth");
         if (wearer == requester)
         {
-            answers.Add(MakeCondomAnswer("event_OnAPRefuse_Unprotected_op_wearSelf", "br_condom_self", self, requester, null, true, wearer, null));
+            answers.Add(MakeCondomAnswer("event_OnAPRefuse_Unprotected_op_wearSelf", "br_condom_self", self, requester, null, true, wearer, null, provider: granter));
             answers.Add(MakeCondomAnswer("event_OnAPRefuse_Unprotected_op_targetHand", "br_condom_partner", hand, granter, requester, false, wearer, demandEvent));
             answers.Add(MakeCondomAnswer("event_OnAPRefuse_Unprotected_op_targetMouth", "br_condom_partner", mouth, granter, requester, false, wearer, demandEvent));
         }
@@ -4512,17 +4564,21 @@ public abstract partial class ActionPackage
         {
             answers.Add(MakeCondomAnswer("event_OnAPRefuse_Unprotected_op_wearTarget", "br_condom_target", hand, requester, granter, true, wearer, null));
             // the granter asked for it: they put it on themselves now
-            answers.Add(MakeCondomAnswer("event_OnAPRefuse_Unprotected_op_targetSelf", "br_condom_granter_self", self, granter, null, true, wearer, null));
+            answers.Add(MakeCondomAnswer("event_OnAPRefuse_Unprotected_op_targetSelf", "br_condom_granter_self", self, granter, null, true, wearer, null, provider: requester));
         }
         return answers;
     }
 
-    CondomAnswer MakeCondomAnswer(string textKey, string label, COM com, Character_Trainable doer, Character_Trainable receiver, bool immediate, Character_Trainable wearer, Event bonusEvent)
+    /// <param name="provider"> the other side of the demand on a put-it-on-yourself answer: may supply the condom too
+    /// (ActionPackage.itemProviderRef) </param>
+    CondomAnswer MakeCondomAnswer(string textKey, string label, COM com, Character_Trainable doer, Character_Trainable receiver, bool immediate, Character_Trainable wearer, Event bonusEvent, Character_Trainable provider = null)
     {
         var answer = new CondomAnswer { textKey = textKey, label = label, immediate = immediate, wearer = wearer, wornBySelf = doer == wearer };
         if (com == null || doer == null) return answer;
         var receivers = receiver == null ? new List<int>() : new List<int>() { receiver.RefID };
         var ap = com.MakePackage(this.job, new List<int>() { doer.RefID }, receivers, doer.RefID);
+        // set before validation: the item check already counts what the provider can supply
+        if (ap != null && provider != null && provider != doer) ap.itemProviderRef = provider.RefID;
         // the event's bonus goes on before validation, so the shown rate includes it (the doer decides: the granter)
         var bonus = bonusEvent?.GetCommandAcceptanceBonus(com.ID);
         if (ap != null && bonus != null)
@@ -4541,8 +4597,9 @@ public abstract partial class ActionPackage
     {
         var equipCOM = answer.command?.targetCOM as COM_EquipSingleUseItem;
         if (equipCOM == null) return false;
-        var source = equipCOM.ItemRequirement.ResolveFaction(answer.command.job, answer.command.doer, answer.command.receiver, answer.command.Master);
-        return SingleUseEquipUtility.TryEquipFrom(source, equipCOM.itemID, answer.wearer, answer.wornBySelf);
+        var source = equipCOM.ResolveSource(answer.command);
+        var takenBy = answer.command.doer != null && answer.command.doer.Count > 0 ? answer.command.doer[0] : answer.wearer;
+        return SingleUseEquipUtility.TryEquipFrom(source, equipCOM.itemID, answer.wearer, answer.wornBySelf, takenBy, equipCOM.DisplayName());
     }
 
     /// <summary>
@@ -4803,6 +4860,7 @@ public abstract partial class ActionPackage
             copy.sexEntryReceivers = new List<int>(sexEntryReceivers);
             copy.sexEntryCommitted = sexEntryCommitted;
             copy.externalAcceptanceBonus = externalAcceptanceBonus;
+            copy.itemProviderRef = itemProviderRef;
         }
         return copy;
     }

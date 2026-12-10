@@ -635,7 +635,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
     }
 
     /// <summary>Command kojo suffixes, longest first (a key is matched to the first one whose base is a command kojo key).</summary>
-    static readonly string[] commandSuffixes = { "_Join_Refused", "_JoinFailed", "_Interrupt", "_Tryjoin", "_Joined", "_Ongoing", "_Climax", "_Refuse", "_Begin", "_Join", "" };
+    static readonly string[] commandSuffixes = { "_Join_Refused", "_JoinFailed", "_Interrupt", "_Tryjoin", "_Joined", "_Ongoing", "_Climax", "_Refuse", "_Begin", "_After", "_Join", "" };
 
     /// <summary>The entry key as a command kojo key (base + suffix, with the base's facts), or null.</summary>
     static TA_KojoTemplate.CommandKey CommandKeyOf(string key, Dictionary<string, TA_KojoTemplate.CommandKey> bases)

@@ -76,7 +76,9 @@ public class Obligation_Salary : RecurringObligation
             && scr_System_CentralControl.current.debug_refuse_salary_payment
             && !owner.isPlayerFaction)
         {
-            warning = $"debug_refuse_salary_payment forced failure - Source[{owner.FactionDisplayName}] Target[{(TargetFaction != null ? TargetFaction.FactionDisplayName : "(expenditure)")}]";
+            warning = LocalizeDictionary.QueryThenParse("obligation_salary_debug_failure")
+                .Replace("$source$", owner.FactionDisplayName)
+                .Replace("$target$", TargetFaction?.FactionDisplayName ?? LocalizeDictionary.QueryThenParse("obligation_report_expenditure"));
             return false;
         }
         return base.AttemptPayment(manager, owner, attempt, out warning);

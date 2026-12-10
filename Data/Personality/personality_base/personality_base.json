@@ -12,6 +12,7 @@
                 ],
                 "maxPrideValue": 100,
                 "behaviorID": "behavior_default",
+                "sexBehaviorID": "sex_behavior_default",
                 "pride_increase": {
                     "High": { "mods": [{ "selfTags":[], "comTags":["job"] }] },
                     "Low":  { "mods": [{ "selfTags":[], "comTags":["social"] }] }
@@ -232,6 +233,14 @@
                         "debugLogging": true,
                         "variants": [
                             { "responses": ["OnNightAssaultFailure_1"], "keepLooking": true }
+                        ]
+                    },
+                    {
+                        "ID": "OnNightAssaultForced", "template": "none", "templateNote": "code-fetched kojo; dedicated template later",
+                        "tags": ["nsfw"],
+                        "debugLogging": true,
+                        "variants": [
+                            { "responses": ["OnNightAssaultForced_1"], "keepLooking": true }
                         ]
                     }
                 ]

@@ -2011,6 +2011,32 @@ public partial class EvaluationPackage : I_ResultStorage
 
     }
 
+    /// <summary>
+    /// `&lt;COM&gt;_After` kojo of an accepted EP (ActionPackage.LogMessage_AfterKojo): doer and receiver each speak once.
+    /// Skipped without a lookup when the speaker's personality has no _After entry for the command.
+    /// </summary>
+    public List<KojoCollector> LogMessage_AfterKojo(MessageCollect m)
+    {
+        var responses = new List<KojoCollector>();
+        if (targetCOM == null || Response < Memory_Response.Accept) return responses;
+
+        if (Doer != null && Doer.RefID != 0 && Doer.Relationships.Personality.HasCommandKojo(targetCOM, VariantID, "_After"))
+        {
+            var kol = new KojoCollector(Doer, targetCOM.ID, "_After");
+            kol.LoadEP(this, Receiver != null ? Receiver : Doer);
+            var msg = Doer.Relationships.GetKOJOMessage_Suffix(kol, m);
+            if (msg != null) responses.Add(msg);
+        }
+        if (Receiver != null && Receiver != Doer && Receiver.RefID != 0 && Receiver.Relationships.Personality.HasCommandKojo(targetCOM, VariantID, "_After"))
+        {
+            var kol = new KojoCollector(Receiver, targetCOM.ID, "_After");
+            kol.LoadEP(this, Doer);
+            var msg = Receiver.Relationships.GetKOJOMessage_Suffix(kol, m);
+            if (msg != null) responses.Add(msg);
+        }
+        return responses;
+    }
+
 
     //// SEX COM STUFF
     ///
@@ -2662,7 +2688,10 @@ public partial class EvaluationPackage : I_ResultStorage
 
 
         //if (sourceBody != null) tags.AddRange(sourceBody.Base.tags);
-        logExps.Add(new DelayedExpLogging( body, source.RefID,  sourceBody == null ? source.FirstName : sourceBody.DisplayNameFull, com.ID, com.DisplayName(variantID), 
+        // the package's own keys ($name$ = the item used, $furniture$...) - the bare command name would leave them in the text
+        string loggedComName = com.Replace(com.DisplayName(variantID));
+        if (Package != null) loggedComName = Package.keyReplace(loggedComName);
+        logExps.Add(new DelayedExpLogging( body, source.RefID,  sourceBody == null ? source.FirstName : sourceBody.DisplayNameFull, com.ID, loggedComName,
                                 targetCOM.comTags, sourceBody == null ? null : sourceBody.Base.tags )
         { targetActorName = source.FirstName, targetPartID = sourceBody == null ? "" : sourceBody.baseID, comVariant = variantID });
 

@@ -17,7 +17,8 @@
                         "overwritesNeedsIDs": []
                     }
                 ],
-                "RaceType":["animal","dog"]
+                "RaceType":["animal","dog"],
+                "defaultTraits":["trait_Morality_instinct"]
             }
         ]
     },

@@ -561,10 +561,12 @@ public partial class TA_CommandDocBuilder
                                     for (int s = 0; s < suffixes.Count; s++)
                                     {
                                         var res = outcomesList[r].result;
+                                        // COM.afterKojo: accepted result lines live at <COM>_After (refusals stay <COM>_Refuse)
+                                        var caseSuffix = suffixes[s] == "" && com.afterKojo && !IsRefusal(res) ? "_After" : suffixes[s];
                                         bool baseRequired = assign || required && (lState == "awake" || listener == "self");
                                         var spec = new KojoCaseSpec
                                         {
-                                            phase = id, label = (string)t["labelsByListener"]?[listener] ?? label, suffix = suffixes[s], fallback = (string)t["fallback"],
+                                            phase = id, label = (string)t["labelsByListener"]?[listener] ?? label, suffix = caseSuffix, fallback = (string)t["fallback"],
                                             speaker = speaker, speakerState = sState, listener = listener, listenerState = lState,
                                             outcome = res, outcomeLabel = (string)t["suffixLabels"]?[suffixes[s]],
                                             tierSet = IsRefusal(res) || IsJoinRefused(res) ? null : (string)t["tiers"], ordered = ordered,
@@ -572,7 +574,7 @@ public partial class TA_CommandDocBuilder
                                             noEP = speaker == "joiner",
                                             // only the reacting side's own situation is required; the other side's states are optional
                                             required = outcomesList[r].reqOverride ?? baseRequired,
-                                            lookupSuffix = suffixes[s] == "" && IsRefusal(res) ? "_Refuse" : suffixes[s],
+                                            lookupSuffix = suffixes[s] == "" && IsRefusal(res) ? "_Refuse" : caseSuffix,
                                             commandFlags = flags
                                         };
                                         spec.who = CaseCast(t, spec);

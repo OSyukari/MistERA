@@ -409,6 +409,8 @@ public static class TraceUtility
             return 0;
         }
         if (src != null && src.raceName != "") item.extraTooltip = LocalizeDictionary.QueryThenParse("Item_Instance_secretion_sourceRace").Replace("$race$", src.raceName);
+        if (itemID == ItemComponent_Ingestible.SalivaItemID && src != null && src.refID >= 0)
+            comp.SalivaSourceRefID = src.refID;
         comp.amount = add;
         if (!target.Ingest(item, internalProduction: internalProduction))
         {

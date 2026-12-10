@@ -55,6 +55,19 @@
     ],
     "traits_PSY_SEX": [
         {
+            "displayName": "Morality",
+            "ID": "trait_Morality",
+            "entries": [
+                { "trait_ID": "trait_Morality_instinct", "trait_displayname": "Follows instinct", "trait_score": 0 },
+                { "trait_ID": "trait_Morality_low", "trait_displayname": "Low", "trait_score": 0 },
+                { "trait_ID": "trait_Morality_medium", "trait_displayname": "Medium", "trait_score": 0 },
+                { "trait_ID": "trait_Morality_high", "trait_displayname": "High", "trait_score": 0 }
+            ],
+            "SortType": "UnsortedList",
+            "neutralID": "trait_Morality_medium",
+            "group_tooltip": "Determines how this character approaches partners at bedtime."
+        },
+        {
             "displayName":"Gender Preference",
             "ID": "trait_GenderPreference",
             "entries": [

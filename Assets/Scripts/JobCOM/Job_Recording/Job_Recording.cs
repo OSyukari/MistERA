@@ -279,6 +279,7 @@ public class Job_Recording : Job, I_CanEndJob, I_RequireSpecialTracker
                 {
                     // recycler need to recycle every removed item
                     foreach(var item in consumeItems) scr_System_CampaignManager.current.Unregister(item);
+                    ItemUseNoteUtility.Note(FactionOwner, cameraman, recordComp.Comp_Recorder.storeItemID, consumeItems.Count, useItem.DisplayName);
                 }
             }
 

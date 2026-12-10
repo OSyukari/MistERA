@@ -63,7 +63,8 @@ public static class FurnitureOccupancyUtility
 
     /// <summary>
     /// The scope (divider RefID, -1 = open area) c must be in to work on job. False = no requirement (no job, a sex
-    /// scene - phase 5). Following the player = the player's scope.
+    /// scene - phase 5). Following the player = the player's scope. Interacting with someone = their scope (an
+    /// interaction never crosses a divider - the actor goes to the target's side, Job_CharaCOM).
     /// </summary>
     public static bool TryGetRequiredScope(Job job, Character_Trainable c, out int scope)
     {
@@ -72,6 +73,7 @@ public static class FurnitureOccupancyUtility
         if (job is Job_Sex_Group sex) scope = sex.ScopeRef;
         else if (job is Job_Furniture f) scope = f.ScopeRef;
         else if (job is Job_FollowPlayer) scope = scr_System_CampaignManager.current.Player.ScopeRef;
+        else if (job is Job_CharaCOM interaction && interaction.Owner != null) scope = interaction.Owner.ScopeRef;
         return true;
     }
 

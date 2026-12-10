@@ -36,6 +36,27 @@ public class COM_EquipSingleUseItem : COM
         }
     }
 
+    /// <summary>
+    /// The doers searched for a new item: the package's, then its itemProviderRef (a condom demand's partner on a
+    /// put-it-on-yourself answer) - after the doers, so the wearer's own stock is used first.
+    /// </summary>
+    static List<Character_Trainable> WithItemProvider(List<Character_Trainable> doers, ActionPackage p)
+    {
+        if (p == null || p.itemProviderRef < 0) return doers;
+        var provider = scr_System_CampaignManager.current?.FindInstanceByID(p.itemProviderRef);
+        if (provider == null || (doers != null && doers.Contains(provider))) return doers;
+        var list = doers != null ? new List<Character_Trainable>(doers) : new List<Character_Trainable>(1);
+        list.Add(provider);
+        return list;
+    }
+
+    /// <summary>The faction a new item is taken from for this package (null when none has one).</summary>
+    public I_IsJobGiver ResolveSource(ActionPackage p)
+    {
+        if (p == null) return null;
+        return ItemRequirement.ResolveFaction(p.job, WithItemProvider(p.doer, p), p.receiver, p.Master);
+    }
+
     [JsonIgnore] Item_Base _itemBase = null;
     [JsonIgnore] Item_Base ItemBase
     {
@@ -97,7 +118,7 @@ public class COM_EquipSingleUseItem : COM
                 return false;
             }
         }
-        if (!remove && p != null && p.job != null && !ItemRequirement.Validate(p.job, doers, receivers, p.Master, out var inventoryTooltip))
+        if (!remove && p != null && p.job != null && !ItemRequirement.Validate(p.job, WithItemProvider(doers, p), receivers, p.Master, out var inventoryTooltip))
         {
             tooltip?.Add(inventoryTooltip);
             return false;
@@ -133,7 +154,7 @@ public class COM_EquipSingleUseItem : COM
             }
             // a failed attempt (e.g. with the mouth) equips and uses up nothing
             else if (!IsWornUnused(worn) && (!dcGated || ep.Response >= Memory_Response.Success))
-                succeeded = SingleUseEquipUtility.TryEquipFrom(source, itemID, wearer, bySelf);
+                succeeded = SingleUseEquipUtility.TryEquipFrom(source, itemID, wearer, bySelf, ep.Doer, DisplayName());
 
             completed |= succeeded;
             if (messages != null && variantIndex >= 0 && variantIndex < variants.Count)

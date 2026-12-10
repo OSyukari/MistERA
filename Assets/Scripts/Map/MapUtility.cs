@@ -35,6 +35,18 @@ public static class MapUtility
         return a.ScopeRef == b.ScopeRef;
     }
 
+    /// <summary>
+    /// a may go interact with b. An interaction never crosses a divider (CanInteract) - a who can move goes to b's room and
+    /// into b's divider instead (Job_CharaCOM; entering from the open area is never refused, the path is the caller's
+    /// check); a who can't move (restrained, Immobilized) only reaches b in its own room and scope.
+    /// </summary>
+    public static bool CanReachToInteract(Character_Trainable a, Character_Trainable b)
+    {
+        if (a == null || b == null) return false;
+        if (a.canMove) return true;
+        return a.CurrentRoom != null && a.CurrentRoom == b.CurrentRoom && CanInteract(a, b);
+    }
+
     /// <summary> a and b (same room) see each other </summary>
     public static bool CanSee(Character_Trainable a, Character_Trainable b)
     {

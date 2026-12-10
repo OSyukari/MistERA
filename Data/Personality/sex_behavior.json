@@ -1,0 +1,77 @@
+{
+    "_doc": "NPC act sequences in sex scenes (Docs/Sex/Plan_SexActSelection.md). A personality picks one with sexBehaviorID (inherited from its parent personality). Stages run in order; each picks its acts by command tags (comTagsAny / comTagsAll / comTagsNot) and act organs (doerBodyTagsAny, receiverBodyTagsAny / receiverBodyTagsNot) for minRounds-maxRounds rounds, one round per act. sustain: its act keeps running and the sequence stays there. alongside: a parallel act while the named stage's act runs (chance per round). lubeFirst: lube the penetrated orifice first (actors using items). rapist: true / false limits the stage to rapists / non-rapists of the scene. A stage with nothing valid 3 times in a row is skipped.",
+    "SexBehaviors": {
+        "list": [
+            {
+                "ID": "sex_behavior_animal",
+                "_comment": "licks the body, then the orifice, then mounts and keeps licking alongside. Only mouth and penis acts - no hands, no items.",
+                "stages": [
+                    {
+                        "ID": "lick_body",
+                        "doerBodyTagsAny": ["mouth"],
+                        "receiverBodyTagsNot": ["clit", "vagina", "anus", "penis", "testicle"],
+                        "minRounds": 2, "maxRounds": 4
+                    },
+                    {
+                        "ID": "lick_orifice",
+                        "doerBodyTagsAny": ["mouth"],
+                        "receiverBodyTagsAny": ["clit", "vagina", "anus"],
+                        "minRounds": 1, "maxRounds": 3
+                    },
+                    {
+                        "ID": "mount",
+                        "comTagsAll": ["penetration"],
+                        "doerBodyTagsAny": ["penis"],
+                        "receiverBodyTagsAny": ["vagina", "anus"],
+                        "sustain": true
+                    },
+                    {
+                        "ID": "lick_alongside",
+                        "alongside": "mount",
+                        "chance": 0.4,
+                        "doerBodyTagsAny": ["mouth"],
+                        "receiverBodyTagsNot": ["clit", "vagina", "anus", "penis", "testicle"]
+                    }
+                ]
+            },
+            {
+                "ID": "sex_behavior_default",
+                "_comment": "kiss, touch the chest, then the genitals, then penetrate (lubing first) and keep kissing / touching alongside",
+                "stages": [
+                    {
+                        "ID": "kiss",
+                        "receiverBodyTagsAny": ["mouth"],
+                        "comTagsNot": ["penetration"],
+                        "minRounds": 1, "maxRounds": 2
+                    },
+                    {
+                        "ID": "chest",
+                        "receiverBodyTagsAny": ["breast"],
+                        "comTagsNot": ["penetration"],
+                        "minRounds": 1, "maxRounds": 2
+                    },
+                    {
+                        "ID": "genitals",
+                        "receiverBodyTagsAny": ["clit", "vagina", "anus", "penis", "testicle"],
+                        "comTagsNot": ["penetration"],
+                        "minRounds": 1, "maxRounds": 3
+                    },
+                    {
+                        "ID": "penetration",
+                        "comTagsAll": ["penetration"],
+                        "doerBodyTagsAny": ["penis", "vagina", "anus"],
+                        "lubeFirst": true,
+                        "sustain": true
+                    },
+                    {
+                        "ID": "touch_alongside",
+                        "alongside": "penetration",
+                        "chance": 0.4,
+                        "receiverBodyTagsAny": ["mouth", "breast"],
+                        "comTagsNot": ["penetration"]
+                    }
+                ]
+            }
+        ]
+    }
+}

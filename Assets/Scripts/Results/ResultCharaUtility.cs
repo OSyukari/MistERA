@@ -87,6 +87,8 @@ public static class ResultCharaUtility
         {
             Item_Instance instance = null;
             if (jobOwner != null) instance = jobOwner.Inventory.RemoveItem(r.useItemFromTargetInventory, c);
+            // no command context here (results also run from events / furniture): noted without a purpose
+            if (instance != null) ItemUseNoteUtility.Note(jobOwner, c, r.useItemFromTargetInventory, 1, "");
             if (instance != null && instance.Comp_Ingestible != null) c.Body.ConsumeIngestible(instance, r.ingestBodyTag);
             // Debug.Log("Applying COM Result, useItemFromTargetInventory[" + useItemFromTargetInventory + "], factionOwner?[" + (m.job.FactionOwner != null) + "] instance?[" + (instance != null) + "]");
         }

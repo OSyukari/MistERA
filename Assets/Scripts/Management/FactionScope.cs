@@ -296,9 +296,23 @@ public class FactionScope
 
         if (matchFactions.Count == 0) return false;
         int idx = Random.Range(0, matchFactions.Count);
-        foundFaction = matchFactions[idx];
-        foundType = matchTypes[idx];
+        var pickedFaction = matchFactions[idx];
+        foundFaction = pickedFaction;
+        foundType = SpreadAmongSiblings(pickedFaction, matchTypes[idx], kind, null, t => MatchesPost(pickedFaction, t, kind));
         return true;
+    }
+
+    /// <summary>
+    /// type, or - when its parent spreads its holders (MemberType.targetHolders) - the sibling post at faction that
+    /// Manageable.PickSpreadPost prefers among those offered for kind and passing filter (null = any). The faction stays
+    /// the one already chosen; only which of its shifts is taken changes.
+    /// </summary>
+    public static MemberType SpreadAmongSiblings(Manageable faction, MemberType type, PostKind kind, Character_Trainable exclude, System.Predicate<MemberType> filter)
+    {
+        if (faction == null || type?.Parent == null || !type.Parent.SpreadsHolders) return type;
+        var offered = faction.OfferedPosts(kind);
+        var picked = faction.PickSpreadPost(type.Parent, exclude, t => offered.Contains(t) && (filter == null || filter(t)));
+        return picked ?? type;
     }
 
     /// <summary>

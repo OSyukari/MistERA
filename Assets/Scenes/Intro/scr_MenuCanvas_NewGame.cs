@@ -45,7 +45,6 @@ public class scr_MenuCanvas_NewGame : scr_Menu
     protected scr_Menu_CharaSelect charaSelect;
 
     public Character_Trainable c = null;
-    private Character_Trainable companion = null;
     private scr_SelectableText playerName;
     private scr_HoverableText playerNameButton;
 
@@ -55,6 +54,8 @@ public class scr_MenuCanvas_NewGame : scr_Menu
     // Modular nested sub-option runtime state
     private readonly Dictionary<string, CampaignSettings_ExtraOptions> selectedSubChoices = new Dictionary<string, CampaignSettings_ExtraOptions>();
     private readonly Dictionary<string, Character_Trainable> selectedCharactersBySlot = new Dictionary<string, Character_Trainable>();
+    private readonly Dictionary<string, Character_Trainable> fixedCharactersByBaseID = new Dictionary<string, Character_Trainable>();
+    private readonly Dictionary<CampaignCharacterSlotConfig, List<CampaignOptionGroup>> settingsByCharacterSlot = new Dictionary<CampaignCharacterSlotConfig, List<CampaignOptionGroup>>();
     private readonly List<GameObject> spawnedSubOptionRows = new List<GameObject>();
     private readonly List<int> spawnedSubOptionButtonIDs = new List<int>();
     private readonly Dictionary<string, CampaignCharacterSlotConfig> activeCharacterSlots = new Dictionary<string, CampaignCharacterSlotConfig>();
@@ -120,10 +121,6 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             if (playerName != null) playerName.SetText(chara.FullName);
         }
 
-        if (companion != null && !IsCompanionSlotActive())
-        {
-            SetCharacterForSlot("companion", null);
-        }
         if (GetButton_ConfirmCampaignStart != null) GetButton_ConfirmCampaignStart.Reset();
         lastDisplayedPortraitChara = null;
         RefreshTooltipPanel();
@@ -133,19 +130,17 @@ public class scr_MenuCanvas_NewGame : scr_Menu
     public void SetCharacterForSlot(string slotKey, Character_Trainable chara)
     {
         if (string.IsNullOrEmpty(slotKey)) return;
+        if (activeCharacterSlots.TryGetValue(slotKey, out var slot) && !string.IsNullOrEmpty(slot.fixedBaseID)) return;
 
         if (chara == null)
         {
             selectedCharactersBySlot.Remove(slotKey);
-            if (slotKey == "companion") companion = null;
         }
         else
         {
             selectedCharactersBySlot[slotKey] = chara;
-            if (slotKey == "companion") companion = chara;
         }
 
-        ApplyPresetLocksForSlot(slotKey, chara);
         lastDisplayedPortraitChara = null;
         RefreshSubOptionUI();
         if (GetButton_ConfirmCampaignStart != null) GetButton_ConfirmCampaignStart.Reset();
@@ -263,13 +258,8 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                         scr_System_SceneManager.current.UnloadLastCanvasFromScene();
                         break;
                     case 1000:
-                        if (currentCampaign.ID == "campaign_chalicedivers")
-                        {
-                            companion = null;
-                            selectedCharactersBySlot.Remove("companion");
-                        }
                         var selection = BuildStartSelection();
-                        scr_System_CampaignManager.current.StartNewGame(selection, c, companion);
+                        scr_System_CampaignManager.current.StartNewGame(selection, c);
                         break;
                     default:
                         break;
@@ -404,6 +394,22 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         ShowOverviewTooltip();
     }
 
+    // Character selection happens in a child canvas, so the pointer never re-enters the row; focus it explicitly
+    public void DrawTooltipForPlayer()
+    {
+        currentHoveredRect = rect_playerSelect != null ? rect_playerSelect : (player != null ? player.selfRect : null);
+        currentHoveredKey = null;
+        RefreshTooltipPanel();
+    }
+
+    public void DrawTooltipForCharacterSlot(string hoverKey)
+    {
+        if (string.IsNullOrEmpty(hoverKey) || !hoverRectByKey.TryGetValue(hoverKey, out var rect)) return;
+        currentHoveredRect = rect;
+        currentHoveredKey = hoverKey;
+        RefreshTooltipPanel();
+    }
+
     private void OnHoverRowEnter(RectTransform rect)
     {
         if (suppressHoverEvents) return;
@@ -456,6 +462,11 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         {
             if (group == null || group.type == "character") continue;
             string subTip = GetSubOptionHoverTooltip(group);
+            if (group.BoundCharacterSlot != null)
+            {
+                var character = GetCharacterForSlot(group.BoundCharacterSlot);
+                if (character != null) subTip = $"{character.FullName}\n{subTip}";
+            }
             if (!string.IsNullOrEmpty(subTip)) sections.Add(subTip);
         }
 
@@ -519,10 +530,24 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             if (tooltip_characterPortraitRect != null) tooltip_characterPortraitRect.gameObject.SetActive(true);
             if (lastDisplayedPortraitChara != chara)
             {
-                chara.PortraitManager.RebuildInternal(chara);
-                box.currentHandler = null;
-                box.currentPortrait = "";
-                box.InitializeWithArgument(chara);
+                // Pre-game preview: skip global portrait handlers (building them is expensive, ~250ms per useGlobalHandler entry);
+                // the game launch caches them behind its loading screen.
+                var central = scr_System_CentralControl.current;
+                bool prevSkip = central != null && central.skipGlobalPortraitHandlers;
+                if (central != null) central.skipGlobalPortraitHandlers = true;
+                try
+                {
+                    chara.PortraitManager.RebuildInternal(chara);
+                    box.currentHandler = null;
+                    box.currentPortrait = "";
+                    box.InitializeWithArgument(chara);
+                }
+                finally
+                {
+                    if (central != null) central.skipGlobalPortraitHandlers = prevSkip;
+                    // Selection caches were filled without global handlers; drop them so in-game draws reselect with them.
+                    chara.PortraitManager.InvalidateGeneratedAssetCache();
+                }
                 lastDisplayedPortraitChara = chara;
             }
         }
@@ -559,20 +584,24 @@ public class scr_MenuCanvas_NewGame : scr_Menu
     private string GetSubOptionHoverTooltip(CampaignOptionGroup group)
     {
         if (group == null) return "";
-        selectedSubChoices.TryGetValue(group.ID, out var chosen);
+        var chosen = GetSelectedSubChoice(group);
         string title = !string.IsNullOrEmpty(group.DisplayName) ? group.DisplayName : group.ID;
         string val = chosen != null ? chosen.DisplayName : "-";
         string body = "";
         string groupTip = group.Tooltip;
-        if (!string.IsNullOrEmpty(groupTip) && groupTip != group.ID + "_tooltip") body += groupTip + "\n";
+        if (!string.IsNullOrEmpty(groupTip) && groupTip != group.DefinitionID + "_tooltip") body += groupTip + "\n";
         if (chosen != null)
         {
             string choiceTip = chosen.Tooltip;
             if (!string.IsNullOrEmpty(choiceTip) && choiceTip != chosen.ID + "_tooltip") body += choiceTip;
         }
-        if (IsSubOptionGroupLocked(group))
+        if (GetPresetChoice(group) != null)
         {
             body += (string.IsNullOrEmpty(body) ? "" : "\n") + "(Locked by selected preset character)";
+        }
+        else if (group.BoundCharacterSlot != null && GetAvailableChoices(group).Count == 1)
+        {
+            body += (string.IsNullOrEmpty(body) ? "" : "\n") + LocalizeDictionary.QueryThenParse("jp_slot_setting_fixed");
         }
         return $"<b>{title}: {val}</b>" + (string.IsNullOrEmpty(body) ? "" : "\n" + body);
     }
@@ -580,12 +609,24 @@ public class scr_MenuCanvas_NewGame : scr_Menu
     private string GetCharacterSlotHoverTooltip(CampaignOptionGroup group, CampaignCharacterSlotConfig cfg)
     {
         if (cfg == null) return "";
-        selectedCharactersBySlot.TryGetValue(cfg.slotKey, out var chara);
-        if (chara != null) return GetCharacterHoverTooltip(chara, group != null ? group.DisplayName : cfg.slotKey);
+        var chara = GetCharacterForSlot(cfg);
+        if (chara != null)
+        {
+            var detail = GetCharacterHoverTooltip(chara, group != null ? group.DisplayName : cfg.slotKey);
+            var settings = new List<CampaignOptionGroup>();
+            CollectActiveSubGroupsFromList(GetSlotSettings(cfg), settings, new HashSet<string>());
+            foreach (var setting in settings)
+            {
+                var choice = GetSelectedSubChoice(setting);
+                if (choice != null) detail += $"\n{setting.DisplayName}: {choice.DisplayName}";
+            }
+            return detail;
+        }
 
         string title = group != null && !string.IsNullOrEmpty(group.DisplayName) && group.DisplayName != group.ID
             ? group.DisplayName
             : "Companion";
+        if (!string.IsNullOrEmpty(cfg.fixedBaseID)) return $"<b>{title}</b>\nCharacter unavailable ({cfg.fixedBaseID}).";
         string req = cfg.required ? "Required" : "Optional";
         string gender = !string.IsNullOrEmpty(cfg.requireAppearance) ? $", {cfg.requireAppearance} only" : "";
         return $"<b>{title} ({req}{gender})</b>\nClick to select a character.";
@@ -639,7 +680,6 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             this.currentCampaign_option = null;
             selectedSubChoices.Clear();
             selectedCharactersBySlot.Clear();
-            companion = null;
             RefreshSubOptionUI();
 
             if (prev != null && prev.forbidPCSelect != currentCampaign.forbidPCSelect) SetPlayerChar(currentCampaign.forbidPCSelect);
@@ -653,7 +693,6 @@ public class scr_MenuCanvas_NewGame : scr_Menu
 
         selectedSubChoices.Clear();
         selectedCharactersBySlot.Clear();
-        companion = null;
 
         RefreshSubOptionUI(focusOptionTooltip ? HoverKey_CampaignOption : null);
 
@@ -687,38 +726,75 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         spawnedSubOptionRows.Clear();
     }
 
-    private void CollectActiveSubGroupsFromList(List<CampaignOptionGroup> groups, List<CampaignOptionGroup> result, HashSet<string> visited)
+    private void CollectActiveSubGroupsFromList(List<CampaignOptionGroup> groups, List<CampaignOptionGroup> result, HashSet<string> visited,
+        List<CampaignSettings_ExtraOptions> selectedOptions = null)
     {
         if (groups == null) return;
         foreach (var group in groups)
         {
-            if (group == null || string.IsNullOrEmpty(group.ID) || !visited.Add(group.ID)) continue;
+            if (group == null || group.slotSettingTemplate || string.IsNullOrEmpty(group.ID) || !visited.Add(group.ID)) continue;
             result.Add(group);
 
             if (group.type == "choice" && group.choices != null && group.choices.Count > 0)
             {
-                if (!selectedSubChoices.TryGetValue(group.ID, out var chosen) || !group.choices.Contains(chosen))
-                {
-                    chosen = group.choices[0];
-                    selectedSubChoices[group.ID] = chosen;
-                }
-                CollectActiveSubGroups(chosen, result, visited);
+                CollectActiveSubGroups(GetSelectedSubChoice(group), result, visited, selectedOptions);
+            }
+            else if (group.type == "character" && group.characterSlot != null && GetCharacterForSlot(group.characterSlot) != null)
+            {
+                CollectActiveSubGroupsFromList(GetSlotSettings(group.characterSlot), result, visited, selectedOptions);
             }
         }
     }
 
-    private void CollectActiveSubGroups(CampaignSettings_ExtraOptions option, List<CampaignOptionGroup> result, HashSet<string> visited)
+    private List<CampaignSettings_ExtraOptions> GetOptionsWithIncludes(CampaignSettings_ExtraOptions option)
     {
-        if (option == null || option.subOptions == null) return;
-        CollectActiveSubGroupsFromList(option.subOptions, result, visited);
+        var options = new List<CampaignSettings_ExtraOptions>();
+        if (option == null) return options;
+        options.Add(option);
+        for (int index = 0; index < options.Count; index++)
+        {
+            var includes = options[index].includedOptionIDs;
+            if (includes == null) continue;
+            foreach (var optionID in includes)
+            {
+                var included = currentCampaign?.FindOption(optionID);
+                if (included != null && !options.Contains(included)) options.Add(included);
+            }
+        }
+        return options;
     }
 
-    private void CollectActiveCampaignSubGroups(List<CampaignOptionGroup> result, HashSet<string> visited)
+    private List<CampaignOptionGroup> GetOptionSubGroups(CampaignSettings_ExtraOptions option)
     {
-        CollectActiveSubGroups(currentCampaign_option, result, visited);
+        if (option?.includedOptionIDs == null || option.includedOptionIDs.Count == 0) return option?.subOptions;
+        var groups = new List<CampaignOptionGroup>();
+        foreach (var included in GetOptionsWithIncludes(option))
+        {
+            if (included.subOptions != null) groups.AddRange(included.subOptions);
+        }
+        return groups;
+    }
+
+    private void CollectActiveSubGroups(CampaignSettings_ExtraOptions option, List<CampaignOptionGroup> result, HashSet<string> visited,
+        List<CampaignSettings_ExtraOptions> selectedOptions)
+    {
+        if (selectedOptions != null)
+        {
+            foreach (var included in GetOptionsWithIncludes(option))
+            {
+                if (!selectedOptions.Contains(included)) selectedOptions.Add(included);
+            }
+        }
+        CollectActiveSubGroupsFromList(GetOptionSubGroups(option), result, visited, selectedOptions);
+    }
+
+    private void CollectActiveCampaignSubGroups(List<CampaignOptionGroup> result, HashSet<string> visited,
+        List<CampaignSettings_ExtraOptions> selectedOptions = null)
+    {
+        CollectActiveSubGroups(currentCampaign_option, result, visited, selectedOptions);
         if (currentCampaign != null && currentCampaign.subOptions != null)
         {
-            CollectActiveSubGroupsFromList(currentCampaign.subOptions, result, visited);
+            CollectActiveSubGroupsFromList(currentCampaign.subOptions, result, visited, selectedOptions);
         }
     }
 
@@ -733,32 +809,93 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         return null;
     }
 
-    private void ApplyPresetLocksForSlot(string slotKey, Character_Trainable chara)
+    private Character_Trainable GetCharacterForSlot(CampaignCharacterSlotConfig slot)
     {
-        if (string.IsNullOrEmpty(slotKey) || chara == null) return;
-        if (!activeCharacterSlots.TryGetValue(slotKey, out var slotCfg)) return;
-        var preset = FindMatchingPreset(slotCfg, chara);
-        if (preset == null || preset.fixedSubOptions == null) return;
-
-        var activeGroups = new List<CampaignOptionGroup>();
-        CollectActiveCampaignSubGroups(activeGroups, new HashSet<string>());
-        foreach (var g in activeGroups)
+        if (string.IsNullOrEmpty(slot.fixedBaseID))
         {
-            if (g.type == "choice" && preset.fixedSubOptions.TryGetValue(g.ID, out string forcedChoiceID))
-            {
-                var found = g.choices.Find(x => x.ID == forcedChoiceID);
-                if (found != null) selectedSubChoices[g.ID] = found;
-            }
+            if (string.IsNullOrEmpty(slot.slotKey)) return null;
+            selectedCharactersBySlot.TryGetValue(slot.slotKey, out var selected);
+            return selected;
         }
+
+        if (!fixedCharactersByBaseID.TryGetValue(slot.fixedBaseID, out var fixedCharacter))
+        {
+            fixedCharacter = scr_System_Serializer.current.index_Characters_Bases.GetChara(slot.fixedBaseID);
+            fixedCharactersByBaseID[slot.fixedBaseID] = fixedCharacter;
+        }
+        return fixedCharacter;
     }
 
-    private bool IsSubOptionGroupLocked(CampaignOptionGroup group)
+    private List<CampaignOptionGroup> GetSlotSettings(CampaignCharacterSlotConfig slot)
     {
-        if (group == null || string.IsNullOrEmpty(group.lockedByCharacterSlotKey)) return false;
-        if (!activeCharacterSlots.TryGetValue(group.lockedByCharacterSlotKey, out var slotCfg)) return false;
-        if (!selectedCharactersBySlot.TryGetValue(group.lockedByCharacterSlotKey, out var chara) || chara == null) return false;
-        var preset = FindMatchingPreset(slotCfg, chara);
-        return preset != null && preset.fixedSubOptions != null && preset.fixedSubOptions.ContainsKey(group.ID);
+        if (slot.settings == null || slot.settings.Count == 0) return null;
+        if (settingsByCharacterSlot.TryGetValue(slot, out var groups)) return groups;
+
+        groups = new List<CampaignOptionGroup>();
+        foreach (var setting in slot.settings)
+        {
+            if (setting == null) continue;
+            var source = currentCampaign?.FindOption(setting.sourceOptionID);
+            var group = source?.subOptions?.Find(candidate => candidate != null && candidate.ID == setting.groupID && candidate.type == "choice");
+            if (group == null)
+            {
+                Debug.LogWarning($"Campaign slot [{slot.slotKey}] cannot find option group [{setting.groupID}] in [{setting.sourceOptionID}].");
+                continue;
+            }
+            groups.Add(group.BindToCharacterSlot(slot, group.lockedByCharacterSlotKey, setting));
+        }
+        settingsByCharacterSlot[slot] = groups;
+        return groups;
+    }
+
+    private List<CampaignSettings_ExtraOptions> GetAvailableChoices(CampaignOptionGroup group)
+    {
+        if (group.choices == null) return new List<CampaignSettings_ExtraOptions>();
+        List<string> allowedTags = null;
+        if (!string.IsNullOrEmpty(group.choiceFilterSource))
+        {
+            var source = currentCampaign_option?.subOptions?.Find(candidate => candidate?.ID == group.choiceFilterSource);
+            if (source?.choices != null && source.choices.Count > 0)
+            {
+                if (!selectedSubChoices.TryGetValue(source.ID, out var selected) || !source.choices.Contains(selected))
+                    selected = source.choices[0];
+                selected?.allowedChoiceTagsByGroup?.TryGetValue(group.DefinitionID, out allowedTags);
+            }
+        }
+        return group.choices.FindAll(choice => choice != null
+            && (allowedTags == null || (choice.tags != null && choice.tags.Exists(allowedTags.Contains)))
+            && (string.IsNullOrEmpty(choice.requiredRelationshipID)
+                || scr_System_Serializer.current.MasterList.RelationshipTypes.GetByID(choice.requiredRelationshipID) != null));
+    }
+
+    private CampaignSettings_ExtraOptions GetPresetChoice(CampaignOptionGroup group, List<CampaignSettings_ExtraOptions> choices = null)
+    {
+        var slot = group.BoundCharacterSlot;
+        if (slot == null && (string.IsNullOrEmpty(group.lockedByCharacterSlotKey)
+            || !activeCharacterSlots.TryGetValue(group.lockedByCharacterSlotKey, out slot))) return null;
+        var preset = FindMatchingPreset(slot, GetCharacterForSlot(slot));
+        if (preset?.fixedSubOptions == null || !preset.fixedSubOptions.TryGetValue(group.DefinitionID, out var choiceID)) return null;
+        return (choices ?? GetAvailableChoices(group)).Find(choice => choice.ID == choiceID);
+    }
+
+    private CampaignSettings_ExtraOptions GetSelectedSubChoice(CampaignOptionGroup group, List<CampaignSettings_ExtraOptions> choices = null)
+    {
+        choices ??= GetAvailableChoices(group);
+        selectedSubChoices.TryGetValue(group.ID, out var selected);
+        if (selected != null && !choices.Contains(selected))
+        {
+            selectedSubChoices.Remove(group.ID);
+            selected = null;
+        }
+        if (choices.Count == 0) return null;
+        selected = GetPresetChoice(group, choices) ?? selected;
+        if (selected != null) return selected;
+        var defaultChoice = choices.Find(choice => choice.ID == group.DefaultChoiceID) ?? choices[0];
+        if (!choices.Exists(choice => !string.IsNullOrEmpty(choice.preferredWhenSlotOccupied))) return defaultChoice;
+        selected = choices.Find(choice => !string.IsNullOrEmpty(choice.preferredWhenSlotOccupied)
+            && selectedCharactersBySlot.ContainsKey(choice.preferredWhenSlotOccupied)) ?? defaultChoice;
+        selectedSubChoices[group.ID] = selected;
+        return selected;
     }
 
     public bool IsCompanionSlotActive()
@@ -779,40 +916,45 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         activeCharacterSlots.Clear();
 
         var activeGroups = new List<CampaignOptionGroup>();
-        CollectActiveCampaignSubGroups(activeGroups, new HashSet<string>());
+        var activeGroupIDs = new HashSet<string>();
+        CollectActiveCampaignSubGroups(activeGroups, activeGroupIDs);
+        foreach (string key in new List<string>(selectedSubChoices.Keys))
+        {
+            if (!activeGroupIDs.Contains(key)) selectedSubChoices.Remove(key);
+        }
 
         foreach (var g in activeGroups)
         {
-            if (g.type == "character" && g.characterSlot != null)
+            if (g.type == "character" && g.characterSlot != null && !string.IsNullOrEmpty(g.characterSlot.slotKey))
             {
                 activeCharacterSlots[g.characterSlot.slotKey] = g.characterSlot;
             }
         }
 
-        // Prune characters for slots that are no longer active or no longer satisfy gender constraints
+        // Recheck existing selections when the home, slot configuration or starting trait changes.
+        bool lifted = IsRaceAndTemplateRestrictionLifted();
         var staleSlots = new List<string>();
         foreach (var kv in selectedCharactersBySlot)
         {
-            if (!activeCharacterSlots.TryGetValue(kv.Key, out var slotCfg))
+            if (!activeCharacterSlots.TryGetValue(kv.Key, out var slotCfg) || !string.IsNullOrEmpty(slotCfg.fixedBaseID))
             {
                 staleSlots.Add(kv.Key);
             }
-            else if (kv.Value != null && !string.IsNullOrEmpty(slotCfg.requireAppearance)
-                && !string.Equals(GetCharaAppearance(kv.Value).ToString(), slotCfg.requireAppearance, StringComparison.OrdinalIgnoreCase))
+            else if (kv.Value != null)
             {
-                staleSlots.Add(kv.Key);
+                var (raceID, raceTemplate) = GetRaceRequirements(lifted, slotCfg);
+                if (!scr_Menu_CharaSelect.MatchesRaceRequirements(kv.Value, raceID, raceTemplate)
+                    || (!string.IsNullOrEmpty(slotCfg.requireAppearance)
+                        && !string.Equals(GetCharaAppearance(kv.Value).ToString(), slotCfg.requireAppearance, StringComparison.OrdinalIgnoreCase)))
+                {
+                    staleSlots.Add(kv.Key);
+                }
             }
         }
         foreach (string key in staleSlots)
         {
             selectedCharactersBySlot.Remove(key);
-            if (key == "companion") companion = null;
         }
-        foreach (var kv in selectedCharactersBySlot)
-        {
-            if (kv.Value != null) ApplyPresetLocksForSlot(kv.Key, kv.Value);
-        }
-
         // Spawn root campaign option + nested sub-options:
         // If a row's subRect is null (e.g. campaign/player have null subRect), spawn into container_subOptions.
         RectTransform rootHost = (campaign != null && campaign.subRect != null) ? campaign.subRect : container_subOptions;
@@ -822,6 +964,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             if (currentCampaign_option != null)
             {
                 RectTransform childHost = container_subOptions != null ? container_subOptions : rootHost;
+                var subGroups = GetOptionSubGroups(currentCampaign_option);
 
                 if (prefab_option != null)
                 {
@@ -837,7 +980,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                     RegisterSpawnedButton(rootRow.right, new ButtonValidator_selectCampaignOption(this, true));
                     RegisterHoverRect(rootRow.selfRect != null ? rootRow.selfRect : rootRow.GetComponent<RectTransform>(), GetCampaignOptionHoverTooltip, HoverKey_CampaignOption);
 
-                    bool hasChildren = currentCampaign_option.subOptions != null && currentCampaign_option.subOptions.Count > 0;
+                    bool hasChildren = subGroups != null && subGroups.Count > 0;
                     if (rootRow.subRect != null)
                     {
                         rootRow.subRect.gameObject.SetActive(hasChildren);
@@ -845,7 +988,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                     }
                 }
 
-                SpawnSubOptionsRecursive(currentCampaign_option.subOptions, childHost, spawnedVisited, rootHost);
+                SpawnSubOptionsRecursive(subGroups, childHost, spawnedVisited, rootHost);
             }
 
             if (currentCampaign != null && currentCampaign.subOptions != null && currentCampaign.subOptions.Count > 0)
@@ -872,15 +1015,12 @@ public class scr_MenuCanvas_NewGame : scr_Menu
 
         foreach (var group in groups)
         {
-            if (group == null || string.IsNullOrEmpty(group.ID) || !visited.Add(group.ID)) continue;
+            if (group == null || group.slotSettingTemplate || string.IsNullOrEmpty(group.ID) || !visited.Add(group.ID)) continue;
 
             if (group.type == "choice" && group.choices != null && group.choices.Count > 0 && prefab_option != null)
             {
-                if (!selectedSubChoices.TryGetValue(group.ID, out var chosen) || !group.choices.Contains(chosen))
-                {
-                    chosen = group.choices[0];
-                    selectedSubChoices[group.ID] = chosen;
-                }
+                var chosen = GetSelectedSubChoice(group);
+                if (chosen == null) continue;
 
                 var optRow = Instantiate(prefab_option, parentContainer);
                 optRow.gameObject.SetActive(true);
@@ -898,19 +1038,20 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                 var capturedGroup = group;
                 RegisterHoverRect(optRow.selfRect != null ? optRow.selfRect : optRow.GetComponent<RectTransform>(), () => GetSubOptionHoverTooltip(capturedGroup), group.ID);
 
-                bool hasChildren = chosen.subOptions != null && chosen.subOptions.Count > 0;
+                var subGroups = GetOptionSubGroups(chosen);
+                bool hasChildren = subGroups != null && subGroups.Count > 0;
                 if (optRow.subRect != null)
                 {
                     optRow.subRect.gameObject.SetActive(hasChildren);
                     if (hasChildren)
                     {
-                        SpawnSubOptionsRecursive(chosen.subOptions, optRow.subRect, visited, topLevelHost);
+                        SpawnSubOptionsRecursive(subGroups, optRow.subRect, visited, topLevelHost);
                     }
                 }
                 else if (hasChildren)
                 {
                     RectTransform fallbackHost = container_subOptions != null ? container_subOptions : parentContainer;
-                    SpawnSubOptionsRecursive(chosen.subOptions, fallbackHost, visited, topLevelHost);
+                    SpawnSubOptionsRecursive(subGroups, fallbackHost, visited, topLevelHost);
                 }
             }
             else if (group.type == "character" && group.characterSlot != null && prefab_characterselect != null)
@@ -926,11 +1067,11 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                     : LocalizeDictionary.QueryThenParse("ui_newgame_companion");
                 if (charRow.title != null) charRow.title.SetText(titleText);
 
-                selectedCharactersBySlot.TryGetValue(cfg.slotKey, out var chosenChar);
+                var chosenChar = GetCharacterForSlot(cfg);
                 if (charRow.option != null)
                 {
                     string display = chosenChar != null ? chosenChar.FullName : " - ";
-                    RegisterSpawnedButton(charRow.option, new ButtonValidator_selectCharacterSlot(this, cfg));
+                    RegisterSpawnedButton(charRow.option, new ButtonValidator_selectCharacterSlot(this, cfg, group.ID));
                     charRow.option.SetText(display);
                     charRow.option.Validate();
                 }
@@ -939,17 +1080,16 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                     RegisterSpawnedButton(charRow.clearSelection, new ButtonValidator_clearCharacterSlot(this, cfg));
                 }
 
-                if (charRow.subRect != null) charRow.subRect.gameObject.SetActive(false);
+                var settings = chosenChar != null ? GetSlotSettings(cfg) : null;
+                bool hasSettings = settings != null && settings.Count > 0;
+                if (charRow.subRect != null) charRow.subRect.gameObject.SetActive(hasSettings);
+                if (hasSettings) SpawnSubOptionsRecursive(settings, charRow.subRect != null ? charRow.subRect : parentContainer, visited, topLevelHost);
 
                 var capturedGroup = group;
                 var capturedCfg = cfg;
                 RegisterCharacterHoverRect(
                     charRow.selfRect != null ? charRow.selfRect : charRow.GetComponent<RectTransform>(),
-                    () =>
-                    {
-                        selectedCharactersBySlot.TryGetValue(capturedCfg.slotKey, out var ch);
-                        return ch;
-                    },
+                    () => GetCharacterForSlot(capturedCfg),
                     () => GetCharacterSlotHoverTooltip(capturedGroup, capturedCfg),
                     group.ID);
             }
@@ -959,6 +1099,8 @@ public class scr_MenuCanvas_NewGame : scr_Menu
     public void SelectSubOptionChoice(CampaignOptionGroup group, CampaignSettings_ExtraOptions choice)
     {
         if (group == null || choice == null) return;
+        var choices = GetAvailableChoices(group);
+        if (!choices.Contains(choice) || GetPresetChoice(group, choices) != null) return;
         selectedSubChoices[group.ID] = choice;
         RefreshSubOptionUI(group.ID);
         if (GetButton_ConfirmCampaignStart != null) GetButton_ConfirmCampaignStart.Reset();
@@ -972,25 +1114,21 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             campaign = currentCampaign,
             rootOption = currentCampaign_option
         };
-        if (currentCampaign_option != null) sel.selectedOptions.Add(currentCampaign_option);
-
         var activeGroups = new List<CampaignOptionGroup>();
-        CollectActiveCampaignSubGroups(activeGroups, new HashSet<string>());
+        CollectActiveCampaignSubGroups(activeGroups, new HashSet<string>(), sel.selectedOptions);
         foreach (var g in activeGroups)
         {
-            if (g.type == "choice" && selectedSubChoices.TryGetValue(g.ID, out var chosen) && chosen != null)
+            if (g.type == "choice")
             {
-                sel.selectedOptions.Add(chosen);
+                var chosen = GetSelectedSubChoice(g);
+                if (chosen == null) continue;
                 sel.selectedChoiceIDs[g.ID] = chosen.ID;
             }
-        }
-        foreach (var kv in selectedCharactersBySlot)
-        {
-            if (kv.Value != null) sel.selectedCharacters[kv.Key] = kv.Value;
-        }
-        if (companion != null && !sel.selectedCharacters.ContainsKey("companion"))
-        {
-            sel.selectedCharacters["companion"] = companion;
+            else if (g.type == "character" && g.characterSlot != null && !string.IsNullOrEmpty(g.characterSlot.slotKey))
+            {
+                var character = GetCharacterForSlot(g.characterSlot);
+                if (character != null) sel.selectedCharacters[g.characterSlot.slotKey] = character;
+            }
         }
         return sel;
     }
@@ -1006,20 +1144,14 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         return false;
     }
 
-    private bool MatchesPlayerRaceRestriction(Character_Trainable chara)
+    private (string raceID, string raceTemplate) GetRaceRequirements(bool lifted, CampaignCharacterSlotConfig slot = null)
     {
-        if (chara == null || currentCampaign == null) return true;
-        if (IsRaceAndTemplateRestrictionLifted()) return true;
-
-        if (!string.IsNullOrEmpty(currentCampaign.requirePlayerRaceID))
-        {
-            if (chara.Race == null || chara.Race.ID != currentCampaign.requirePlayerRaceID) return false;
-        }
-        if (!scr_Menu_CharaSelect.MatchesRaceTemplateRequirement(chara, currentCampaign.requireRaceTemplate))
-        {
-            return false;
-        }
-        return true;
+        bool inherit = !lifted && (slot == null || slot.inheritCampaignRaceRestrictions);
+        string raceID = slot?.requireRaceID;
+        string raceTemplate = slot?.requireRaceTemplate;
+        if (inherit && string.IsNullOrEmpty(raceID)) raceID = currentCampaign?.requirePlayerRaceID;
+        if (inherit && string.IsNullOrEmpty(raceTemplate)) raceTemplate = currentCampaign?.requireRaceTemplate;
+        return (raceID ?? "", raceTemplate ?? "");
     }
 
     private HashSet<string> BuildExcludedBaseIDs(string excludeSlotKey = null, bool excludePlayer = true)
@@ -1030,11 +1162,13 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             if (!string.IsNullOrEmpty(c.BaseID)) excluded.Add(c.BaseID);
             if (!string.IsNullOrEmpty(c.baseTemplateID)) excluded.Add(c.baseTemplateID);
         }
-        foreach (var kv in selectedCharactersBySlot)
+        foreach (var kv in activeCharacterSlots)
         {
-            if (kv.Key == excludeSlotKey || kv.Value == null) continue;
-            if (!string.IsNullOrEmpty(kv.Value.BaseID)) excluded.Add(kv.Value.BaseID);
-            if (!string.IsNullOrEmpty(kv.Value.baseTemplateID)) excluded.Add(kv.Value.baseTemplateID);
+            if (kv.Key == excludeSlotKey) continue;
+            var character = GetCharacterForSlot(kv.Value);
+            if (character == null) continue;
+            if (!string.IsNullOrEmpty(character.BaseID)) excluded.Add(character.BaseID);
+            if (!string.IsNullOrEmpty(character.baseTemplateID)) excluded.Add(character.baseTemplateID);
         }
         return excluded;
     }
@@ -1124,15 +1258,19 @@ public class scr_MenuCanvas_NewGame : scr_Menu
 
         public void OnClickButton()
         {
-            bool lifted = parent.IsRaceAndTemplateRestrictionLifted();
+            var (raceID, raceTemplate) = parent.GetRaceRequirements(parent.IsRaceAndTemplateRestrictionLifted());
             var filter = new scr_Menu_CharaSelect.CharaSelectFilter
             {
                 filterByOrigin = parent.currentCampaign != null ? parent.currentCampaign.requireOriginID : "",
-                requireRaceID = (!lifted && parent.currentCampaign != null) ? parent.currentCampaign.requirePlayerRaceID : "",
-                requireRaceTemplate = (!lifted && parent.currentCampaign != null) ? parent.currentCampaign.requireRaceTemplate : "",
+                requireRaceID = raceID,
+                requireRaceTemplate = raceTemplate,
                 excludedBaseIDs = parent.BuildExcludedBaseIDs(excludeSlotKey: null, excludePlayer: false)
             };
-            Action<Character_Trainable> act = delegate (Character_Trainable s) { parent.SetPlayerChar(s); };
+            Action<Character_Trainable> act = delegate (Character_Trainable s)
+            {
+                parent.SetPlayerChar(s);
+                parent.DrawTooltipForPlayer();
+            };
             parent.OpenCharaSelect(act, filter.filterByOrigin, filter);
         }
     }
@@ -1176,8 +1314,10 @@ public class scr_MenuCanvas_NewGame : scr_Menu
 
         public override bool IsButtonValid()
         {
-            if (group == null || group.choices == null || group.choices.Count <= 1) return false;
-            if (parent.IsSubOptionGroupLocked(group))
+            if (group == null) return false;
+            var choices = parent.GetAvailableChoices(group);
+            if (choices.Count <= 1) return false;
+            if (parent.GetPresetChoice(group, choices) != null)
             {
                 tooltip = "Locked by selected preset character";
                 return false;
@@ -1187,11 +1327,12 @@ public class scr_MenuCanvas_NewGame : scr_Menu
 
         public void OnClickButton()
         {
-            if (group == null || group.choices == null || group.choices.Count == 0) return;
+            if (!IsButtonValid()) return;
             parent.LockHoverEvents();
-            parent.selectedSubChoices.TryGetValue(group.ID, out var current);
-            var next = right ? group.GetNextChoice(current) : group.GetPreviousChoice(current);
-            parent.SelectSubOptionChoice(group, next);
+            var choices = parent.GetAvailableChoices(group);
+            int index = choices.IndexOf(parent.GetSelectedSubChoice(group, choices));
+            int offset = right ? 1 : choices.Count - 1;
+            parent.SelectSubOptionChoice(group, choices[(index + offset) % choices.Count]);
             parent.DrawTooltipForSubOption(group);
         }
     }
@@ -1200,21 +1341,22 @@ public class scr_MenuCanvas_NewGame : scr_Menu
     {
         protected new scr_MenuCanvas_NewGame parent;
         CampaignCharacterSlotConfig slotConfig;
-        public ButtonValidator_selectCharacterSlot(scr_Menu parent, CampaignCharacterSlotConfig slotConfig) : base(parent)
+        string hoverKey;
+        public ButtonValidator_selectCharacterSlot(scr_Menu parent, CampaignCharacterSlotConfig slotConfig, string hoverKey = null) : base(parent)
         {
             this.parent = parent as scr_MenuCanvas_NewGame;
             this.slotConfig = slotConfig;
+            this.hoverKey = hoverKey;
         }
 
         public override bool IsButtonValid()
         {
-            if (parent.currentCampaign != null && parent.currentCampaign.ID == "campaign_chalicedivers") return false;
-            return slotConfig != null;
+            return slotConfig != null && string.IsNullOrEmpty(slotConfig.fixedBaseID);
         }
 
         public void OnClickButton()
         {
-            if (slotConfig == null) return;
+            if (!IsButtonValid()) return;
             var extraIDs = new List<string>();
             if (slotConfig.presets != null)
             {
@@ -1226,15 +1368,16 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                 foreach (var id in slotConfig.extraBaseIDs)
                     if (!string.IsNullOrEmpty(id) && !extraIDs.Contains(id)) extraIDs.Add(id);
             }
-            bool lifted = parent.IsRaceAndTemplateRestrictionLifted();
+            var (raceID, raceTemplate) = parent.GetRaceRequirements(parent.IsRaceAndTemplateRestrictionLifted(), slotConfig);
             var filter = new scr_Menu_CharaSelect.CharaSelectFilter
             {
                 filterByOrigin = !string.IsNullOrEmpty(slotConfig.requireOriginID)
                     ? slotConfig.requireOriginID
                     : (parent.currentCampaign != null ? parent.currentCampaign.requireOriginID : ""),
                 requireAppearance = slotConfig.requireAppearance,
-                requireRaceID = lifted ? "" : slotConfig.requireRaceID,
-                requireRaceTemplate = lifted ? "" : slotConfig.requireRaceTemplate,
+                requireRaceID = raceID,
+                requireRaceTemplate = raceTemplate,
+                hideRaceIneligiblePresets = true,
                 allowCreateCustom = slotConfig.allowCustom,
                 allowNPC = slotConfig.allowNPC,
                 extraPresetBaseIDs = extraIDs.Count > 0 ? extraIDs : null,
@@ -1243,7 +1386,11 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                 excludeTags = slotConfig.excludeTags,
                 excludedBaseIDs = parent.BuildExcludedBaseIDs(excludeSlotKey: slotConfig.slotKey, excludePlayer: true)
             };
-            Action<Character_Trainable> act = delegate (Character_Trainable s) { parent.SetCharacterForSlot(slotConfig.slotKey, s); };
+            Action<Character_Trainable> act = delegate (Character_Trainable s)
+            {
+                parent.SetCharacterForSlot(slotConfig.slotKey, s);
+                parent.DrawTooltipForCharacterSlot(hoverKey);
+            };
             parent.OpenCharaSelect(act, filter.filterByOrigin, filter);
         }
     }
@@ -1260,14 +1407,13 @@ public class scr_MenuCanvas_NewGame : scr_Menu
 
         public override bool IsButtonValid()
         {
-            if (slotConfig == null) return false;
-            if (parent.currentCampaign != null && parent.currentCampaign.ID == "campaign_chalicedivers") return false;
+            if (slotConfig == null || !string.IsNullOrEmpty(slotConfig.fixedBaseID)) return false;
             return parent.selectedCharactersBySlot.TryGetValue(slotConfig.slotKey, out var chosen) && chosen != null;
         }
 
         public void OnClickButton()
         {
-            if (slotConfig == null) return;
+            if (!IsButtonValid()) return;
             parent.SetCharacterForSlot(slotConfig.slotKey, null);
         }
     }
@@ -1293,43 +1439,86 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                 this.state = ButtonValidator_States.Invalid;
                 return false;
             }
-            if (!parent.MatchesPlayerRaceRestriction(parent.c))
+            bool lifted = parent.IsRaceAndTemplateRestrictionLifted();
+            var (playerRaceID, playerRaceTemplate) = parent.GetRaceRequirements(lifted);
+            if (!scr_Menu_CharaSelect.MatchesRaceRequirements(parent.c, playerRaceID, playerRaceTemplate))
             {
                 AddTooltip("Player character must be a standard human with no race template (or select 外界来客)");
                 this.state = ButtonValidator_States.Invalid;
                 return false;
             }
 
-            foreach (var kv in parent.activeCharacterSlots)
+            var usedSlots = new HashSet<string>();
+            var usedCharacterIDs = new HashSet<string> { parent.c.BaseID, parent.c.baseTemplateID };
+            var activeGroups = new List<CampaignOptionGroup>();
+            parent.CollectActiveCampaignSubGroups(activeGroups, new HashSet<string>());
+            foreach (var group in activeGroups)
             {
-                var cfg = kv.Value;
-                if (cfg != null && cfg.required)
+                var cfg = group.characterSlot;
+                if (group.type != "character" || cfg == null) continue;
+                string title = group.DisplayName == group.ID ? cfg.slotKey : group.DisplayName;
+                if (string.IsNullOrEmpty(cfg.slotKey) || !usedSlots.Add(cfg.slotKey))
                 {
-                    if (!parent.selectedCharactersBySlot.TryGetValue(kv.Key, out var chosen) || chosen == null)
+                    AddTooltip($"Invalid or duplicate starting character slot ({title}).");
+                    this.state = ButtonValidator_States.Invalid;
+                    return false;
+                }
+                var chosen = parent.GetCharacterForSlot(cfg);
+                if (chosen == null)
+                {
+                    if (!cfg.required && string.IsNullOrEmpty(cfg.fixedBaseID)) continue;
+                    AddTooltip(string.IsNullOrEmpty(cfg.fixedBaseID)
+                        ? $"Select a character for {title}."
+                        : $"Starting character is unavailable ({cfg.fixedBaseID}).");
+                    this.state = ButtonValidator_States.Invalid;
+                    return false;
+                }
+                if (string.IsNullOrEmpty(cfg.fixedBaseID))
+                {
+                    var (raceID, raceTemplate) = parent.GetRaceRequirements(lifted, cfg);
+                    if (!scr_Menu_CharaSelect.MatchesRaceRequirements(chosen, raceID, raceTemplate))
                     {
-                        string genderNote = !string.IsNullOrEmpty(cfg.requireAppearance) ? $" ({cfg.requireAppearance})" : "";
-                        AddTooltip($"Companion selection required{genderNote}");
-                        this.state = ButtonValidator_States.Invalid;
-                        return false;
-                    }
-                    if (!string.IsNullOrEmpty(cfg.requireAppearance)
-                        && !string.Equals(GetCharaAppearance(chosen).ToString(), cfg.requireAppearance, StringComparison.OrdinalIgnoreCase))
-                    {
-                        AddTooltip($"Companion must be {cfg.requireAppearance}");
+                        AddTooltip($"{chosen.FullName} doesn't meet the race requirements for {title}.");
                         this.state = ButtonValidator_States.Invalid;
                         return false;
                     }
                 }
+                if (!string.IsNullOrEmpty(cfg.requireAppearance)
+                    && !string.Equals(GetCharaAppearance(chosen).ToString(), cfg.requireAppearance, StringComparison.OrdinalIgnoreCase))
+                {
+                    AddTooltip($"{title} requires {cfg.requireAppearance} appearance.");
+                    this.state = ButtonValidator_States.Invalid;
+                    return false;
+                }
+                if ((!string.IsNullOrEmpty(chosen.BaseID) && usedCharacterIDs.Contains(chosen.BaseID))
+                    || (!string.IsNullOrEmpty(chosen.baseTemplateID) && usedCharacterIDs.Contains(chosen.baseTemplateID)))
+                {
+                    AddTooltip($"{chosen.FullName} is already assigned to another starting role.");
+                    this.state = ButtonValidator_States.Invalid;
+                    return false;
+                }
+                usedCharacterIDs.Add(chosen.BaseID);
+                usedCharacterIDs.Add(chosen.baseTemplateID);
             }
 
             var sel = parent.BuildStartSelection();
             bool requiresFamilyName = false;
             bool hasDefaultFamilyName = false;
+            int homeBedrooms = 0;
+            int minimumBedrooms = 0;
             foreach (var opt in sel.selectedOptions)
             {
                 if (opt == null) continue;
                 if (opt.requirePlayerFamilyName) requiresFamilyName = true;
                 if (opt.providesDefaultPlayerFamilyName) hasDefaultFamilyName = true;
+                homeBedrooms = Math.Max(homeBedrooms, opt.startingHomeBedrooms);
+                minimumBedrooms = Math.Max(minimumBedrooms, opt.minimumStartingBedrooms);
+            }
+            if (homeBedrooms < minimumBedrooms)
+            {
+                AddTooltip(LocalizeDictionary.QueryThenParse("jp_start_minimum_bedrooms").Replace("$count$", minimumBedrooms.ToString()));
+                this.state = ButtonValidator_States.Invalid;
+                return false;
             }
             if (requiresFamilyName && !hasDefaultFamilyName && string.IsNullOrWhiteSpace(parent.c.LastName))
             {

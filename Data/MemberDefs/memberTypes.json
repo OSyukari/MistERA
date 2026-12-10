@@ -87,7 +87,7 @@
                 "isDisplayableInFactionUI": true,
                 "participatesInCombat": false,
                 "_comment_tags": "imprisonOption / lockOption: offered by the imprison and lock-in-place questions (PrisonUtility, Docs/Prison/Plan_PrisonRework.md §5.5). Further prisoner types: tag them the same way (children of this type inherit its fields).",
-                "Tags": ["imprisonOption", "lockOption"],
+                "Tags": ["imprisonOption", "lockOption", "sex_vulnerable"],
                 "_comment_outfit": "Prison garb (wardrobe outfit, copied into the prisoner's wardrobe under <captor faction>|membertype_prisoner). Replaces the inner and outer layers (shoes, accessories and coats come off too), underwear stays, locked items stay. Worn wherever the prisoner is (limitToLocaleFaction false: a party has no rooms) and kept on to sleep. Changed at com_furniture_changeOutfit - the prison cells offer it (FurnitureDefs_nsfw.json), the behavior_changeOutfit override below lets prisoners search prison rooms.",
                 "outfit": {
                     "pieces": [
@@ -100,7 +100,7 @@
                     "limitToLocaleFaction": false,
                     "sleepKeepLayers": [ "Skin", "Inner", "Outer" ]
                 },
-                "_comment_behaviorOverrides": "Narrows sleep/meal/cleaning/recreation/rest search to prison rooms upfront (via each node's own PrisonerJobRestriction.GetAllowedRoomRefs restrictRoomList) instead of relying on a blanket guestStatus-based check. Each override's filter mirrors its corresponding node's filter in Data/Personality/behavior.json, for otherwise-identical behavior (PathingRoomFilter.excludePrisonRooms defaults to false, so prison rooms are searched like any other room and no special flag is needed here - only nodes that want to actively exclude prison rooms would set excludePrisonRooms:true). Keys must match the behaviorOverrideID tagged on the corresponding node in Data/Personality/behavior.json. Deliberately NOT overridden: behavior_job (TryFindScheduledJobNode), the com_furniture_restroom TryFindJobByIDNode, and TryFindRestNode - prisoners aren't meant to be restricted for those (the latter two don't even have a behaviorOverrideID). Not yet consumed anywhere (the FindJobNodeRoot lookup that reads this dictionary isn't wired up yet) - this is staged ahead of that.",
+                "_comment_behaviorOverrides": "Narrows sleep/meal/cleaning/recreation/rest search to prison rooms upfront (via each node's own PrisonerJobRestriction.GetAllowedRoomRefs restrictRoomList) instead of relying on a blanket guestStatus-based check. Each override's filter mirrors its corresponding node's filter in Data/Personality/behavior.json, for otherwise-identical behavior (PathingRoomFilter.excludePrisonRooms defaults to false, so prison rooms are searched like any other room and no special flag is needed here - only nodes that want to actively exclude prison rooms would set excludePrisonRooms:true). Keys must match the behaviorOverrideID tagged on the corresponding node in Data/Personality/behavior.json. Deliberately NOT overridden: behavior_job (TryFindScheduledJobNode), the com_furniture_restroom TryFindJobByIDNode, and TryFindRestNode - prisoners aren't meant to be restricted for those (the latter two don't even have a behaviorOverrideID). Read by FindJobNodeRoot.TryGetJob: the node at that position of the tree is swapped for the override of the character's acting MemberType. behavior_sleep_sex / behavior_sleep_sex_animal: sleep sex (Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §0.1) with targets and spots inside the prison area only; the animal node has its own ID so an animal prisoner keeps engage-only and is never swapped onto the human node.",
                 "behaviorOverrides": {
                     "behavior_bedrest": {
                         "$type": "TryFindBedRestNode_Prisoner, Assembly-CSharp",
@@ -236,6 +236,14 @@
                             "searchJobList": false,
                             "searchNonJobList": true
                         }
+                    },
+                    "behavior_sleep_sex": {
+                        "$type": "TryFindSleepSexNode_Prisoner, Assembly-CSharp",
+                        "_comment": "sleep sex (engage / ask / masturbate at a spot) inside the prison area only; a prisoner's own cell bed is the last-resort spot"
+                    },
+                    "behavior_sleep_sex_animal": {
+                        "$type": "TryFindSleepSexNode_Animal_Prisoner, Assembly-CSharp",
+                        "_comment": "sleep sex of an animal held as a prisoner: engage inside the prison area only, as the base animal node"
                     }
                 }
             },

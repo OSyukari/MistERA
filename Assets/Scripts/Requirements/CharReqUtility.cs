@@ -12,7 +12,7 @@ public static class CharaReqUtility
     /// </summary>
     public static bool Validate(CharaReq q, ref List<string> _tooltip, Character_Trainable c, out bool hardlock, I_IsJobGiver jobFaction = null, ActionPackage p = null)
     {
-        bool logging = _tooltip != null && !scr_UpdateHandler.current.Updating;
+        bool logging = _tooltip != null && (!scr_UpdateHandler.current.Updating || scr_System_CentralControl.current.LogPrefs.DLog_Update);
         hardlock = false;
         bool skipStatCostCheck = p?.IgnoreStatCost == true || p?.OptionalStatCost == true;
         if (!skipStatCostCheck && q.cost_EN != 0 && (c.Stats.Energy.Value - q.cost_EN) < 0)

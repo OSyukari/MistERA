@@ -785,9 +785,15 @@ public class scr_System_CentralControl : MonoBehaviour
         new Dictionary<string, List<PortraitManager.CharaPortrait>[]>(StringComparer.OrdinalIgnoreCase);
     readonly List<PortraitManager.CharaPortrait> emptyGlobalPortraitHandlers = new List<PortraitManager.CharaPortrait>();
 
+    /// <summary>
+    /// Pre-game portrait previews (new game menu): GetGlobalPortraitHandlers returns nothing and builds/caches nothing.
+    /// Set only around a synchronous draw; the game launch's loading screen builds the handlers (PortraitManager.CacheInternal).
+    /// </summary>
+    [NonSerialized] public bool skipGlobalPortraitHandlers = false;
+
     public List<PortraitManager.CharaPortrait> GetGlobalPortraitHandlers(string templateID, bool generatedAssets = false)
     {
-        if (string.IsNullOrEmpty(templateID) || isSafeMode
+        if (string.IsNullOrEmpty(templateID) || isSafeMode || skipGlobalPortraitHandlers
             || string.IsNullOrEmpty(scr_System_Serializer.current?.GlobalPortraitTemplateJson)) return emptyGlobalPortraitHandlers;
         if (!globalPortraitHandlers.TryGetValue(templateID, out var lists))
         {

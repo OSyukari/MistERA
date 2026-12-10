@@ -1,10 +1,10 @@
 {
-  "_comment": "Command result kojo `<COM>` (Plan_KojoTemplates.md §7.11): fetched after execution (EvaluationPackage.LogMessage_Kojo). EP levels first - facts fixed per lookup - then each EP branch is a full `interaction` tree whose own lines are its fallback. Refusals belong in `<COM>_Refuse` (template commandRefuse; the engine call is not wired yet): refuse branches here are errors.",
+  "_comment": "Command result kojo `<COM>` (Plan_KojoTemplates.md §7.11): fetched after execution (EvaluationPackage.LogMessage_Kojo). `<COM>_After` uses the same tree: fetched once the package's subclass work is done too (ActionPackage.LogMessage_AfterKojo - eg. wardrobe clothes changed), printed after the EXP lines, so its portrait shows the post-execution state. EP levels first - facts fixed per lookup - then each EP branch is a full `interaction` tree whose own lines are its fallback. Refusals belong in `<COM>_Refuse` (template commandRefuse; the engine call is not wired yet): refuse branches here are errors.",
   "id": "commandResult",
   "label": "指令结果口上",
   "inner": "interaction",
   "beforeLevels": ["speakerStatus"],
-  "bindCommand": [""],
+  "bindCommand": ["", "_After"],
 
   "_comment_fallback": "Accepted results only: requireEPSuccess keeps its default (true) so a refusal never reaches the accept fallback. The receiver can be asleep / time-stopped, the target time-stopped.",
   "fallback": {

@@ -74,6 +74,7 @@ public class ActionPackage_ItemConsume : ActionPackage_ItemUse
         else
         {
             consumed = faction.Inventory.RemoveItem(ItemInstance.BaseID, actor);
+            if (consumed != null && targetCOM != null) ItemUseNoteUtility.Note(faction, actor, ItemInstance.BaseID, 1, targetCOM.DisplayName());
         }
 
         if (consumed != null && consumed.Comp_Ingestible != null) actor.Body.ConsumeIngestible(consumed);

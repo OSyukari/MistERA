@@ -623,15 +623,21 @@ public class Job_Sex_Group : Job
     }
 
     /// <summary>
-    /// Job_Sex_Group has no single character "owner" like Job_CharaCOM does, so item access can't be
-    /// resolved from any one participant's home/work factions - unlike an interaction job, this job
-    /// can't change rooms during its lifetime, so item availability is resolved against the current
-    /// room's own faction owner only.
+    /// The current room's faction owner first (local stock is used before anything else), then the actor's own
+    /// accessible factions (home, managed / on-shift work, member locale - Requirement_Inventory.GetActorAccessibleFactions,
+    /// the same set Job_CharaCOM uses), so a scene can borrow items from the doer's / receiver's / master's
+    /// factions instead of only where it takes place.
     /// </summary>
     public override List<I_IsJobGiver> GetValidInventoryFactions(Character_Trainable actor)
     {
+        var list = new List<I_IsJobGiver>();
         var faction = this.ParentRoom?.FactionOwner;
-        return faction != null ? new List<I_IsJobGiver> { faction } : new List<I_IsJobGiver>();
+        if (faction != null) list.Add(faction);
+        if (actor == null) return list;
+        var own = Requirement_Inventory.GetActorAccessibleFactions(actor);
+        for (int i = 0; i < own.Count; i++)
+            if (!list.Contains(own[i])) list.Add(own[i]);
+        return list;
     }
 
     public void SetForced(List<int> refID)
@@ -951,8 +957,15 @@ public class Job_Sex_Group : Job
             if (jobDescriptionOverride != "") return jobDescriptionOverride;
 
             Character_Trainable C = scr_System_CampaignManager.current.FindInstanceByID(charaRef);
-            if (C.isTimeStopped) return LocalizeDictionary.QueryThenParse("chara_currentjob_sex_timestop");
+            if (Rapist.Contains(charaRef))
+            {
+                if (AnyOtherActorIs(charaRef, x => x.isTimeStopped)) return LocalizeDictionary.QueryThenParse("chara_currentjob_sex_timestop_rapist");
+                else if (AnyOtherActorIs(charaRef, x => x.isSleeping)) return LocalizeDictionary.QueryThenParse("chara_currentjob_sex_sleeping_rapist");
+                else return LocalizeDictionary.QueryThenParse("chara_currentjob_sex_rapist");
+            }
+            else if (C.isTimeStopped) return LocalizeDictionary.QueryThenParse("chara_currentjob_sex_timestop");
             else if (C.isSleeping) return LocalizeDictionary.QueryThenParse("chara_currentjob_sex_sleeping");
+            else if (actorRefID.Count == 1) return LocalizeDictionary.QueryThenParse("chara_currentjob_sex_masturbating");
             else if (isActorGettingRaped(charaRef)) return LocalizeDictionary.QueryThenParse("chara_currentjob_sex_rape");
             else return LocalizeDictionary.QueryThenParse("chara_currentjob_sex");
         }
@@ -963,6 +976,17 @@ public class Job_Sex_Group : Job
 #endif
             return "error with chararef[" + charaRef + "] not present in job sex, current actor in job ";
         }
+    }
+
+    private bool AnyOtherActorIs(int charaRef, Func<Character_Trainable, bool> state)
+    {
+        foreach (int other in actorRefID)
+        {
+            if (other == charaRef) continue;
+            var c = scr_System_CampaignManager.current.FindInstanceByID(other);
+            if (c != null && state(c)) return true;
+        }
+        return false;
     }
 
     public override void Register(int id)
@@ -1733,7 +1757,12 @@ public class Job_Sex_Group : Job
         if (target == null || target == c || HasPenetrationBetween(c.RefID, targetRef)) return false;
 
         // upgrades (French kiss...) are player-only for now: NPC strong rounds stay SetForced / isStrongPenetration
+        bool usesItems = NPCUsesItems(c);
         var candidates = this.allusableCOMs.FindAll(x => !x.IsUpgrade
+            // same picker rule as UpdateActorPackage: built as plain ActionPackage_Sex - no event-run (hidden) device
+            // inserts, no item-sex commands; animals no toys
+            && !x.hidden && (string.IsNullOrEmpty(x.ActionPackageClass) || x.ActionPackageClass == "ActionPackage_Sex")
+            && (usesItems || !(x is COM_SexToy || x.comTags.Contains("toy")))
             && (restrictTags.Count < 1 || Utility.ListContainsStrict(x.comTags, restrictTags))
             && (occupiedBodyTags.Count < 1 || !Utility.ListContainsLoose(x.requirements.requirement.doerBodyTags, occupiedBodyTags))
             && (conflictTags.Count < 1 || !Utility.ListContainsLoose(x.comTags, conflictTags)));
@@ -1839,8 +1868,177 @@ public class Job_Sex_Group : Job
     /// consumable_lube) when the penetrated organ is not sufficiently lubricated. True also while one is pending, so the
     /// NPC waits for it instead of stacking another. False when not needed or no lubricant is usable.
     /// </summary>
+    // ---------------- personality act sequence (Docs/Sex/Plan_SexActSelection.md) ---------------- //
+
+    /// <summary> each NPC actor's place in its personality's SexBehaviorRoot, per scene </summary>
+    [JsonProperty] Dictionary<int, SexBehaviorProgress> sexBehaviorProgress = new Dictionary<int, SexBehaviorProgress>();
+    const int SexStageMaxStalls = 3;
+
+    /// <summary>
+    /// The NPC's act from its personality's sex behavior (SexBehaviorRoot), in place of the random pick and
+    /// TryNPCPreparedPenetration. Null = no profile (the old path runs). A one-round stage waits while its act runs, then
+    /// picks again until its rolled rounds are done; a sustain stage keeps its act running and adds alongside acts.
+    /// A stage that finds nothing valid a few times in a row is skipped; refused acts count as rounds (D3).
+    /// </summary>
+    bool? TryProfileAct(Character_Trainable c, List<int> validTarget, List<string> occupiedBodyTags, int actionCount, ref string ss)
+    {
+        var profile = c.Relationships?.Personality?.SexBehavior;
+        if (profile == null || profile.stages.Count < 1 || validTarget == null || validTarget.Count < 1) return null;
+        bool rapist = Rapist.Contains(c.RefID);
+        if (sexBehaviorProgress == null) sexBehaviorProgress = new Dictionary<int, SexBehaviorProgress>();
+        if (!sexBehaviorProgress.TryGetValue(c.RefID, out var prog))
+        {
+            prog = new SexBehaviorProgress();
+            sexBehaviorProgress[c.RefID] = prog;
+        }
+
+        // the same partner while still valid; a new partner starts the sequence over (D2)
+        int target = prog.target >= 0 && validTarget.Contains(prog.target) ? prog.target : Utility.GetRandomElement(validTarget);
+        if (target != prog.target)
+        {
+            prog.target = target;
+            prog.stage = NextStage(profile, -1, rapist);
+            StartStage(profile, prog);
+        }
+        if (prog.stage < 0 || prog.stage >= profile.stages.Count)
+        {
+            ss += "|sex behavior: no stage applies|";
+            return actionCount > 0;
+        }
+
+        var current = profile.stages[prog.stage];
+        var conflictTags = new List<string>();
+        if (!c.Climaxing) CollectConflictTags(c.RefID, target, out conflictTags);
+        var candidates = NPCPickerPool(c, occupiedBodyTags, conflictTags);
+        if (actionCount > 0)
+        {
+            // its sustained act runs: maybe an act alongside it, else keep going
+            if (current.sustain && HasOngoingStageAct(c, current))
+            {
+                for (int i = 0; i < profile.stages.Count; i++)
+                {
+                    var side = profile.stages[i];
+                    if (side.alongside != current.ID || !StageApplies(side, rapist)) continue;
+                    if (Utility.Random.NextDouble() >= side.chance) continue;
+                    if (TryAddStageAct(c, target, side, candidates, rapist, true, ref ss, out _)) return true;
+                }
+                return true;
+            }
+            // a one-round act still runs (or something else does): wait for it
+            ss += $"|sex behavior [{current.ID}]: act running|";
+            return true;
+        }
+
+        if (TryAddStageAct(c, target, current, candidates, rapist, !current.sustain, ref ss, out bool lubing))
+        {
+            prog.stalls = 0;
+            if (!lubing && !current.sustain && ++prog.rounds >= prog.goal)
+            {
+                prog.stage = NextStage(profile, prog.stage, rapist, prog.stage);
+                StartStage(profile, prog);
+            }
+            return true;
+        }
+        if (++prog.stalls >= SexStageMaxStalls)
+        {
+            ss += $"|sex behavior [{current.ID}]: nothing valid, skipping|";
+            prog.stage = NextStage(profile, prog.stage, rapist, prog.stage);
+            StartStage(profile, prog);
+        }
+        else ss += $"|sex behavior [{current.ID}]: nothing valid ({prog.stalls})|";
+        return actionCount > 0;
+    }
+
+    static bool StageApplies(SexBehaviorStage stage, bool rapist) => !stage.rapist.HasValue || stage.rapist.Value == rapist;
+
+    /// <summary> the next own (not alongside) stage after index that applies; none = stay at fallback </summary>
+    static int NextStage(SexBehaviorRoot profile, int index, bool rapist, int fallback = -1)
+    {
+        for (int i = index + 1; i < profile.stages.Count; i++)
+        {
+            var s = profile.stages[i];
+            if (!s.IsAlongside && StageApplies(s, rapist)) return i;
+        }
+        return fallback;
+    }
+
+    static void StartStage(SexBehaviorRoot profile, SexBehaviorProgress prog)
+    {
+        prog.rounds = 0;
+        prog.stalls = 0;
+        prog.goal = prog.stage >= 0 && prog.stage < profile.stages.Count ? profile.stages[prog.stage].RollRounds() : 1;
+    }
+
+    bool HasOngoingStageAct(Character_Trainable c, SexBehaviorStage stage)
+    {
+        var active = ActivePackages;
+        for (int i = 0; i < active.Count; i++)
+        {
+            var p = active[i];
+            if (p != null && p.DoerRefs.Contains(c.RefID) && stage.Matches(p.targetCOM)) return true;
+        }
+        return false;
+    }
+
+    /// <summary> the commands an NPC may pick from in this scene - plain ActionPackage_Sex ones (see UpdateActorPackage) </summary>
+    List<COM> NPCPickerPool(Character_Trainable c, List<string> occupiedBodyTags, List<string> conflictTags)
+    {
+        bool usesItems = NPCUsesItems(c);
+        return this.allusableCOMs.FindAll(x => !x.IsUpgrade
+            && !x.hidden && (string.IsNullOrEmpty(x.ActionPackageClass) || x.ActionPackageClass == "ActionPackage_Sex")
+            && (usesItems || !(x is COM_SexToy || x.comTags.Contains("toy")))
+            && (restrictTags.Count < 1 || Utility.ListContainsStrict(x.comTags, restrictTags))
+            && (occupiedBodyTags.Count < 1 || !Utility.ListContainsLoose(x.requirements.requirement.doerBodyTags, occupiedBodyTags))
+            && (conflictTags.Count < 1 || !Utility.ListContainsLoose(x.comTags, conflictTags)));
+    }
+
+    /// <summary>
+    /// A valid act from the stage's pool on target (up to 5 tries). lubeFirst: the penetrated orifice is lubed first
+    /// (lubing = that was this round). oneRound: the act runs one round only (the stored copy - AddPackage copies it).
+    /// </summary>
+    bool TryAddStageAct(Character_Trainable c, int target, SexBehaviorStage stage, List<COM> candidates, bool rapist, bool oneRound, ref string ss, out bool lubing)
+    {
+        lubing = false;
+        var pool = candidates.FindAll(stage.Matches);
+        if (pool.Count < 1) return false;
+        Utility.ShuffleList(pool);
+        for (int i = 0; i < 5 && i < pool.Count; i++)
+        {
+            var com = pool[i];
+            var p = new ActionPackage_Sex(this, com, new List<int>() { c.RefID }, new List<int>() { target }, c.RefID, rapist);
+            if (!p.Validate()) continue;
+            if (stage.lubeFirst && TryGetPenetratedSide(com, out bool doerPenetrated, out string orificeTag))
+            {
+                var penetrated = doerPenetrated ? c : scr_System_CampaignManager.current.FindInstanceByID(target);
+                if (penetrated != null && TryNPCLube(c, penetrated, orificeTag))
+                {
+                    lubing = true;
+                    ss += $"|sex behavior [{stage.ID}]: lubricating {orificeTag} before {com.ID}|";
+                    return true;
+                }
+            }
+            AddPackage(new List<ActionPackage>() { p });
+            SetForced(new List<int>() { c.RefID });
+            if (oneRound)
+            {
+                for (int k = packages_current.Count - 1; k >= 0; k--)
+                {
+                    var added = packages_current[k];
+                    if (added.targetCOM == com && added.DoerRefs.Contains(c.RefID)) { added.PackageRepeat = false; break; }
+                }
+            }
+            ss += $"|sex behavior [{stage.ID}]: {com.ID}|";
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary> whether an NPC acting in a scene uses items (lube, toys, devices): never an animal (user 2026-12-09) </summary>
+    static bool NPCUsesItems(Character_Trainable c) => c != null && !c.isAnimal;
+
     bool TryNPCLube(Character_Trainable c, Character_Trainable penetrated, string orificeTag)
     {
+        if (!NPCUsesItems(c)) return false;
         var organs = penetrated.Body.GetInternalsWithTags(new List<string>() { orificeTag });
         if (organs == null || organs.Count < 1 || organs.TrueForAll(x => x.IsSufficientlyLubricated || x.IsLiquidSealed)) return false;
         // one attempt per penetrated character per scene: a refused application keeps the item, so retrying every turn
@@ -1928,9 +2126,10 @@ public class Job_Sex_Group : Job
         RegisterActiveSexToy(item, wearer != null ? wearer.RefID : -1, source, prevBoundSlot, borrowed: source != null);
     }
 
-    internal void RegisterActiveSexToy(Item_Instance item, int wearerRef = -1, Inventory source = null, BodyPartEquipSlot prevBoundSlot = BodyPartEquipSlot.None, bool borrowed = false)
+    /// <returns> true when the toy was not yet tracked by this scene (first use here) </returns>
+    internal bool RegisterActiveSexToy(Item_Instance item, int wearerRef = -1, Inventory source = null, BodyPartEquipSlot prevBoundSlot = BodyPartEquipSlot.None, bool borrowed = false)
     {
-        if (item == null) return;
+        if (item == null) return false;
         for (int i = 0; i < tempSexEquips.Count; i++)
         {
             if (tempSexEquips[i].itemRef == item.RefID)
@@ -1943,7 +2142,7 @@ public class Job_Sex_Group : Job
                     if (source is CharacterInventory ci0 && ci0.FactionOwner != null) tempSexEquips[i].sourceCharaRef = ci0.FactionOwner.RefID;
                     else if (source is FactionInventory fi0 && fi0.FactionOwner?.Faction != null) tempSexEquips[i].sourceFactionID = fi0.FactionOwner.Faction.FactionID;
                 }
-                return;
+                return false;
             }
         }
         int srcChara = -1;
@@ -1960,6 +2159,7 @@ public class Job_Sex_Group : Job
             borrowed = borrowed,
             prevVibrationLevel = item.Comp_Vibrator != null ? item.Comp_Vibrator.vibrationLevel : -1
         });
+        return true;
     }
 
     internal List<int> GetActiveSexToyRefs()
@@ -2263,6 +2463,10 @@ public class Job_Sex_Group : Job
                         return true;
                     }
                 }
+                // the personality's act sequence, when it has one (Docs/Sex/Plan_SexActSelection.md) - else the random pick below
+                var profiled = TryProfileAct(c, validTarget, occupiedBodyTags, actionCount, ref ss);
+                if (profiled.HasValue) return profiled.Value;
+
                 var randomTarget = Utility.GetRandomElement(validTarget);
                 // gender doesnt matter, what matter is valid body tag
                 //Debug.Log($"OccupiedBodyTags {String.Join("|", occupiedBodyTags)}");
@@ -2297,7 +2501,13 @@ public class Job_Sex_Group : Job
                 if (TryNPCPreparedPenetration(c, randomTarget, occupiedBodyTags, conflictTags, actionCount, ref ss)) return true;
 
                 //Debug.Log($"actor {c.CallName} looking to add sex, actionCount {actionCount} tags {String.Join("|", occupiedBodyTags)}");
+                bool usesItems = NPCUsesItems(c);
                 var listAll = this.allusableCOMs.FindAll(x => !x.IsUpgrade
+                    // built below as a plain ActionPackage_Sex: never an event-run (hidden) command - device inserts /
+                    // vibrations - nor one needing its own package (item sex), which would run without its item and
+                    // resolve the doer's organ at random (no doer body tags)
+                    && !x.hidden && (string.IsNullOrEmpty(x.ActionPackageClass) || x.ActionPackageClass == "ActionPackage_Sex")
+                    && (usesItems || !(x is COM_SexToy || x.comTags.Contains("toy")))
                     && (restrictTags.Count < 1 || Utility.ListContainsStrict(x.comTags, restrictTags))
                     && (selected == null ? true : Utility.ListContainsLoose(selected.Base.tags, x.requirements.requirement.doerBodyTags))
                     && (occupiedBodyTags.Count < 1 || !Utility.ListContainsLoose(x.requirements.requirement.doerBodyTags, occupiedBodyTags))

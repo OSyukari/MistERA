@@ -2030,7 +2030,13 @@ public class Character_Body
                         }
                         else
                         {   // cum on ground
-                            scr_System_CampaignManager.current.Map.FindRoomByChara(ownerRefID).AddItem(cum);
+                            var groundRoom = scr_System_CampaignManager.current.Map.FindRoomByChara(ownerRefID);
+                            groundRoom.AddItem(cum);
+                            // always say how much and where it went (no insertion = the floor)
+                            exp.AppendClimaxMSG(Owner.RefID, LocalizeDictionary.QueryThenParse("experience_sex_cumtainer_ground")
+                                .Replace("$room$", groundRoom.DisplayNameShort)
+                                .Replace("$amount$", cumAmount.ToString("N0")));
+                            exp.PrependClimaxMSG(Owner.RefID, LocalizeDictionary.QueryThenParse("experience_sex_cumtainer_prepend"));
 
                             // ADDLOG CUM FOR SHOOTER
                             var desc = LocalizeDictionary.QueryThenParse("ui_entry_memory_description_cum");

@@ -85,6 +85,7 @@
                 
                 "experience_sex_cumtainer_prepend": "射精 $append$",
                 "experience_sex_cumtainer_none": "(体外 $amount$ml)",
+                "experience_sex_cumtainer_ground": "(射在了$room$的地上 $amount$ml)",
                 "experience_sex_cumtainer_single": "($partname$ $amount$ml)",
                 "experience_sex_cumtainer_ownerless": "($partname$被注入了$amount$ml的$sourcename$)",
                 "experience_sex_climax": "绝顶",
@@ -208,6 +209,7 @@
 
                 "experience_sex_cumtainer_prepend": "Cumshot $append$",
                 "experience_sex_cumtainer_none": "(Outside $amount$ml)",
+                "experience_sex_cumtainer_ground": "(Onto the floor of $room$, $amount$ml)",
                 "experience_sex_cumtainer_single": "($partname$ $amount$ml)",
                 "experience_sex_climax": "Climax",
                 "experience_sex_strong_climax": "$sensitivity$ Intense Climax $count$",

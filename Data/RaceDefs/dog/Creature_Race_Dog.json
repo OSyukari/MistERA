@@ -19,7 +19,8 @@
                         "overwritesNeedsIDs": []
                     }
                 ],
-                "RaceType":["animal", "dog"]
+                "RaceType":["animal", "dog"],
+                "defaultTraits":["trait_Morality_instinct"]
             },
             {
                 "ID": "creature_beastRace_dog_large",
@@ -36,7 +37,8 @@
                         "overwritesNeedsIDs": []
                     }
                 ],
-                "RaceType":["animal", "dog", "dog_large"]
+                "RaceType":["animal", "dog", "dog_large"],
+                "defaultTraits":["trait_Morality_instinct"]
             }
         ]
     },

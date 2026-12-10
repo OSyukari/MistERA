@@ -915,14 +915,15 @@ public class Manageable_Party : I_IsJobGiver
         return new List<Job_Furniture>();
     }
 
-    public List<Job_CharaCOM> GetValidCharaCOMByTag(Character_Trainable chara, string tag, ref string ss, bool restrainedOnly = true)
+    /// <param name="allDistances">keep every pathable target, not only those at the nearest distance (callers ranking by something else)</param>
+    public List<Job_CharaCOM> GetValidCharaCOMByTag(Character_Trainable chara, string tag, ref string ss, bool restrainedOnly = true, bool allDistances = false)
     {
         List<Job_CharaCOM> possibleJobs = new List<Job_CharaCOM>();
         foreach (var i in ManagedChara)
         {
             if (i.RefID != chara.RefID &&
                 !FurnitureOccupancyUtility.IsInCarry(i) &&   // carrying / being carried (携带): not sought out
-                MapUtility.CanInteract(chara, i) &&          // not across a room divider (PreEvaluate would refuse it)
+                MapUtility.CanReachToInteract(chara, i) &&   // never across a divider: a mover goes in, one who can't move stays in scope
                 (scr_System_CentralControl.current.CanInteractWith(chara.RefID, i.RefID)) &&
                 (!restrainedOnly || i.isImprisoned || i.isRestrained) &&
                 (i.InteractionJob.HasAvailableCOMwithCOMTags(new List<string>() { tag }))
@@ -932,20 +933,29 @@ public class Manageable_Party : I_IsJobGiver
             }
         }
 
-        if (GetValidPaths(ref possibleJobs, chara, ref ss))
+        // one who can't move only found targets in its own room and scope - nothing to path
+        if (!chara.canMove) return possibleJobs;
+        if (GetValidPaths(ref possibleJobs, chara, ref ss, false, allDistances))
         {
             return possibleJobs;
         }
         else return new List<Job_CharaCOM>();
     }
 
-    protected bool GetValidPaths(ref List<Job_CharaCOM> possibleJobs, Character_Trainable chara, ref string s, bool randInsteadofShortest = false)
+    protected bool GetValidPaths(ref List<Job_CharaCOM> possibleJobs, Character_Trainable chara, ref string s, bool randInsteadofShortest = false, bool allDistances = false)
     {
         string ss = "";
         List<int> rooms = new List<int>();
         foreach (var x in possibleJobs) rooms.Add(x.ParentRoom.RefID);
         SortedDictionary<int, Dictionary<int, IEnumerable<TaggedEdge<int, Door_Instance>>>> sortedList = scr_System_CampaignManager.current.Map.FilterValidPathsOptimized(chara, rooms, randInsteadofShortest);
-        var list = sortedList.Count > 0 ? sortedList.Last().Value : new Dictionary<int, IEnumerable<TaggedEdge<int, Door_Instance>>>();
+        Dictionary<int, IEnumerable<TaggedEdge<int, Door_Instance>>> list;
+        if (allDistances)
+        {
+            list = new Dictionary<int, IEnumerable<TaggedEdge<int, Door_Instance>>>();
+            foreach (var bucket in sortedList.Values)
+                foreach (var kv in bucket) list[kv.Key] = kv.Value;
+        }
+        else list = sortedList.Count > 0 ? sortedList.Last().Value : new Dictionary<int, IEnumerable<TaggedEdge<int, Door_Instance>>>();
         possibleJobs = possibleJobs.FindAll(x => list.ContainsKey(x.ParentRoom.RefID));
 
         for (var i = possibleJobs.Count - 1; i >= 0; i--)

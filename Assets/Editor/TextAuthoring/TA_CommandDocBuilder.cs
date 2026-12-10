@@ -455,6 +455,12 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         return com.TimeScale <= 1 ? "（与开始段同一批输出）" : $"（开始后 {com.TimeScale - 1} 分钟的那一批输出）";
     }
 
+    /// <summary>Result section timing; COM.afterKojo adds where the accepted result kojo (_After) prints.</summary>
+    string ResultTiming()
+    {
+        return Timing() + (com.afterKojo ? "（接受时的结果口上为 _After：在执行完成后、数值变化行之后打印，立绘为执行后的状态）" : "");
+    }
+
     void BuildPairScenarios()
     {
         bool climax = HasClimaxEntry();
@@ -465,7 +471,7 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         Section("开始段（旁白与口上合为同一段）");
         Narration("begin");
         Kojo("_Begin", "受方 NPC", "玩家", new TA_KojoContext { speakerIsReceiver = true });
-        Section("结果段" + Timing());
+        Section("结果段" + ResultTiming());
         if (com.HasAutoDC) System($"[判定] 「{com.DisplayName(-1)} D20 = … ≥? {com.baseD20Check}」（引擎生成，不写）");
         Kojo("", "受方 NPC", "玩家", new TA_KojoContext { speakerIsReceiver = true });
         Climax(climax, ("受方 NPC", "玩家", new TA_KojoContext { speakerIsReceiver = true }));
@@ -484,7 +490,7 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         Section("开始段");
         Narration("begin");
         Kojo("_Begin", "施方 NPC", "玩家", new TA_KojoContext { speakerIsDoer = true, speakerIsMaster = true });
-        Section("结果段" + Timing());
+        Section("结果段" + ResultTiming());
         Kojo("", "施方 NPC", "玩家", new TA_KojoContext { speakerIsDoer = true, speakerIsMaster = true });
         Climax(climax, ("施方 NPC", "玩家", new TA_KojoContext { speakerIsDoer = true, speakerIsMaster = true }));
         Section("结束段");
@@ -503,7 +509,7 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
             TemplateKojo("ongoing", "_Ongoing", "doer", "player", "accept", new TA_KojoContext { speakerIsDoer = true, speakerIsMaster = true, playerInvolved = false });
             TemplateKojo("ongoing", "_Ongoing", "receiver", "player", "accept", new TA_KojoContext { speakerIsReceiver = true, playerInvolved = false });
         }
-        Section("结果段" + Timing());
+        Section("结果段" + ResultTiming());
         Narration("onComplete");
         Kojo("", "施方 NPC", "受方 NPC", new TA_KojoContext { speakerIsDoer = true, speakerIsMaster = true, playerInvolved = false });
         Kojo("", "受方 NPC", "施方 NPC", new TA_KojoContext { speakerIsReceiver = true, playerInvolved = false });
@@ -533,7 +539,7 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         Narration("begin");
         TemplateKojo("orderedBegin", "_Begin", "doer", "npc", "accept", new TA_KojoContext { speakerIsDoer = true }, true);
         TemplateKojo("orderedBegin", "_Begin", "receiver", "npc", "accept", new TA_KojoContext { speakerIsReceiver = true }, true);
-        Section("结果段" + Timing());
+        Section("结果段" + ResultTiming());
         if (com.HasAutoDC) System($"[判定] 「{com.DisplayName(-1)} D20 = … ≥? {com.baseD20Check}」（引擎生成，不写）");
         TemplateKojo("orderedResult", "", "doer", "npc", "accept", new TA_KojoContext { speakerIsDoer = true }, true);
         TemplateKojo("orderedResult", "", "receiver", "npc", "accept", new TA_KojoContext { speakerIsReceiver = true }, true);
@@ -582,7 +588,7 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
             Section("开始段（旁白与口上合为同一段）");
             Narration("begin");
             Kojo("_Begin", "NPC", "玩家", new TA_KojoContext { speakerIsDoer = true });
-            Section("结果段" + Timing());
+            Section("结果段" + ResultTiming());
             Kojo("", "NPC", "玩家", new TA_KojoContext { speakerIsDoer = true });
             Climax(climax, ("NPC", "自己", new TA_KojoContext { speakerIsDoer = true, listenerIsSelf = true }));
             Section("结束段");
@@ -593,7 +599,7 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         System("[检定] 接受检定结果行（引擎生成）");
         Section("接受 → 开始段（NPC 没有听者，不查开始口上）");
         Narration("begin");
-        Section("接受 → 结果段" + Timing() + "：口上听者是自己（自言自语）");
+        Section("接受 → 结果段" + ResultTiming() + "：口上听者是自己（自言自语）");
         Kojo("", "NPC", "自己", new TA_KojoContext { speakerIsDoer = true, listenerIsSelf = true });
         Climax(climax, ("NPC", "自己", new TA_KojoContext { speakerIsDoer = true, listenerIsSelf = true }));
         Section("拒绝");
@@ -610,7 +616,7 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
             Narration("ongoing");
             TemplateKojo("ongoing", "_Ongoing", "self", "player", "accept", new TA_KojoContext { speakerIsDoer = true, speakerIsMaster = true, playerInvolved = false });
         }
-        Section("结果段" + Timing());
+        Section("结果段" + ResultTiming());
         Narration("onComplete");
         Kojo("", "NPC", "自己", new TA_KojoContext { speakerIsDoer = true, speakerIsMaster = true, listenerIsSelf = true, playerInvolved = false });
         Climax(climax, ("NPC", "自己", new TA_KojoContext { speakerIsDoer = true, speakerIsMaster = true, listenerIsSelf = true, playerInvolved = false }));
@@ -671,6 +677,8 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         // a refused result speaks from <COM>_Refuse first, then <COM> (RelationshipManager.GetKOJOMessage)
         if (KojoDropped) return;
         bool refusal = suffix == "" && !ctx.accepted;
+        // COM.afterKojo: the accepted result is <COM>_After (ActionPackage.LogMessage_AfterKojo)
+        if (suffix == "" && ctx.accepted && com.afterKojo) suffix = "_After";
         string key = KojoBase() + (refusal ? "_Refuse" : suffix);
         KojoBlock(key, (Character_Personality p, out string provider, out string entryID) =>
         {

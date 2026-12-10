@@ -774,7 +774,10 @@ public class SalesManager
 
                 float convergenceRate = target >= match.currentPopularity ? PopularityConvergenceRate_Rise : PopularityConvergenceRate_Decay;
                 match.currentPopularity += (target - match.currentPopularity) * convergenceRate;
-                debugs.Add($"curve target {target} current {match.currentPopularity} convergence {convergenceRate}");
+                debugs.Add(LocalizeDictionary.QueryThenParse("ui_management_sales_report_popularity")
+                    .Replace("$target$", target.ToString())
+                    .Replace("$current$", match.currentPopularity.ToString())
+                    .Replace("$rate$", convergenceRate.ToString()));
             }
 
             // demand kept per-clientele (per segment, for limitedAudience) from the start, not summed - see
@@ -805,13 +808,23 @@ public class SalesManager
                     float ratioMultiplier = def.ratio > 0f ? effectiveRatio / def.ratio : 1f;
                     instDemand += equalShare * ratioMultiplier;
 
-                    debugs.Add($"[{inst.clienteleID}] world {world.worldID} ratio {def.ratio} eff ratio {effectiveRatio} mult {ratioMultiplier} share {equalShare}");
+                    debugs.Add(LocalizeDictionary.QueryThenParse("ui_management_sales_report_market")
+                        .Replace("$clientele$", LocalizeDictionary.QueryThenParse(inst.clienteleID))
+                        .Replace("$world$", LocalizeDictionary.QueryThenParse(world.worldID))
+                        .Replace("$ratio$", def.ratio.ToString())
+                        .Replace("$effectiveRatio$", effectiveRatio.ToString())
+                        .Replace("$multiplier$", ratioMultiplier.ToString())
+                        .Replace("$share$", equalShare.ToString()));
                 }
 
                 float flatSeasonMult = def.seasonalMultiplier.Count == 12 ? def.seasonalMultiplier[today.Month - 1] : 1f;
                 instDemand += Utility.getRandwithVariation(def.flatAmountPerDay * flatSeasonMult, def.fluctuation);
 
-                debugs.Add($"[{inst.clienteleID}] flat {def.flatAmountPerDay} seasonMult {flatSeasonMult} fluctuation {def.fluctuation}");
+                debugs.Add(LocalizeDictionary.QueryThenParse("ui_management_sales_report_baseline")
+                    .Replace("$clientele$", LocalizeDictionary.QueryThenParse(inst.clienteleID))
+                    .Replace("$baseline$", def.flatAmountPerDay.ToString())
+                    .Replace("$season$", flatSeasonMult.ToString())
+                    .Replace("$fluctuation$", def.fluctuation.ToString()));
 
                 demandEntries.Add(new DemandEntry { inst = inst, soldKey = inst.clienteleID, demand = instDemand, limited = false });
             }
@@ -843,7 +856,11 @@ public class SalesManager
                 // never selling past it
                 if (entry.limited) wantToSell = Math.Min(wantToSell, Math.Max(0, Mathf.FloorToInt(entry.potential - registry.GetSold(entry.lineageID, entry.soldKey))));
                 if (!match.isVirtualGood) wantToSell = Math.Min(wantToSell, remainingBudget);
-                debugs.Add($"[{entry.soldKey}] demand {entry.demand} expectedSalesMultiplier {expectedSalesMultiplier} final {wantToSell}");
+                debugs.Add(LocalizeDictionary.QueryThenParse("ui_management_sales_report_demand")
+                    .Replace("$clientele$", LocalizeDictionary.QueryThenParse(entry.soldKey))
+                    .Replace("$demand$", entry.demand.ToString())
+                    .Replace("$multiplier$", expectedSalesMultiplier.ToString())
+                    .Replace("$final$", wantToSell.ToString()));
 
                 if (wantToSell <= 0) continue;
 
@@ -1078,7 +1095,17 @@ public class SalesManager
                 demand = Utility.getRandwithVariation(demand, def.fluctuation);
             }
 
-            debugs.Add($"[{soldKey}] limited audience: affinity {affinity:0.##} potential {potential:0.#} (quality x{representative.QualityModifier:0.##}) sold {sold} remaining {remaining:0.#} rate {def.dailyPurchaseRate} pop x{popularityMult:0.##} season x{seasonMult:0.##} -> demand {demand:0.##}");
+            debugs.Add(LocalizeDictionary.QueryThenParse("ui_management_sales_report_limitedAudience")
+                .Replace("$clientele$", LocalizeDictionary.QueryThenParse(soldKey))
+                .Replace("$affinity$", affinity.ToString("0.##"))
+                .Replace("$potential$", potential.ToString("0.#"))
+                .Replace("$quality$", representative.QualityModifier.ToString("0.##"))
+                .Replace("$sold$", sold.ToString())
+                .Replace("$remaining$", remaining.ToString("0.#"))
+                .Replace("$rate$", def.dailyPurchaseRate.ToString())
+                .Replace("$popularity$", popularityMult.ToString("0.##"))
+                .Replace("$season$", seasonMult.ToString("0.##"))
+                .Replace("$demand$", demand.ToString("0.##")));
             entries.Add(new DemandEntry { inst = inst, soldKey = soldKey, demand = demand, limited = true, lineageID = lineageID, potential = potential });
         }
         return entries;

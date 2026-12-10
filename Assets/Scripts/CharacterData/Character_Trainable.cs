@@ -1229,7 +1229,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             LocalizeDictionary.QueryThenParse("faction_report_givebirth")
                 .Replace("$count$", $"{names.Count}")
                 .Replace("$name$", FirstName)
-                .Replace($"room", CurrentRoom == null ? LocalizeDictionary.QueryThenParse("location_unknown") : CurrentRoom.DisplayName), names);
+                .Replace("$room$", CurrentRoom == null ? LocalizeDictionary.QueryThenParse("location_unknown") : CurrentRoom.DisplayName), names);
 
         scr_UpdateHandler.current.EventHandler.StartEvent(ev, false);
 
@@ -1479,6 +1479,11 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     [JsonProperty] protected int timeSinceLastSleep = 0;
     [JsonProperty] protected int timeSinceLastEat = 24;
     [JsonProperty] public int ScheduledSleepMissingMinutes = 0;
+    /// <summary>
+    /// Restless wake-up (SleepSexUtility.QueueRestlessWake): the remaining sleep minutes at which this sleep is interrupted by
+    /// the OnSleepRestless question (Character_StatsManager's sleep tick). -1 = none; reset by every Sleep.
+    /// </summary>
+    [JsonProperty] public int RestlessWakeAt = -1;
 
     // ── MIA snapshot ──────────────────────────────────────────────────────
     // A serialized copy of the character taken when first kidnapped onto an expedition with a homecoming
@@ -3752,6 +3757,8 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 var appends = new List<Action>();
 
                 List<Job> jobLists_refuse = new List<Job>();
+                var refusedBy = new Dictionary<Job, List<Character_Trainable>>();
+                var forcedBy = new List<Character_Trainable>();
                 List<Job> jobLists_accept = new List<Job>();
 
                 List<Action> apEventCollector = new List<Action>();
@@ -3760,11 +3767,29 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 {
                     // Retained execution history is not a live action to reconsider on waking.
                     if (ap.Duration <= 0) continue;
+                    // A sleep package whose other doers are all unconscious never ticked while this actor slept (Tick needs a
+                    // conscious doer) and holds no answers - re-requesting it accepts vacuously and it later resolves as a
+                    // refusal. A sleep package this actor is only a receiver of was someone lying down next to them while
+                    // asleep - accepting it on waking would put them straight back to sleep when it resolves. Waking up ends
+                    // either quietly: no execution, no refusal event (natural OnWakeUp path below); its doers re-plan sleep.
+                    if (IsFrozenSleepPackage(ap) || (ap.targetCOM != null && ap.targetCOM.isSleepCOM && !ap.DoerRefs.Contains(RefID)))
+                    {
+                        ap.DisablePackage();
+                        scr_System_CampaignManager.current.Unregister(ap);
+                        ap.job.RemovePackage_Current(ap);
+                        continue;
+                    }
                     var result = ap.retryRequest(this, "justWokenUp");
 
                     if (!result)
                     {
                         if (!jobLists_refuse.Contains(ap.job)) jobLists_refuse.Add(ap.job);
+                        // who was acting on this actor: on waking up refusing, their morality may force it (SleepSexUtility.TryForceOnWake)
+                        if (ap.job is Job_Sex_Group)
+                        {
+                            if (!refusedBy.TryGetValue(ap.job, out var by)) refusedBy[ap.job] = by = new List<Character_Trainable>();
+                            foreach (var d in ap.doer) if (d != null && d != this && !by.Contains(d)) by.Add(d);
+                        }
                         //Debug.LogError($"Wakeup revalidating ap {ap.targetCOM.displayName} on {this.FirstName}, isDoer {ap.doer.Contains(this)} isReceiver {ap.receiver.Contains(this)}, result {result}");
                         //ap.ExecutePackageOutsideUpdate();
                         ap.ExecutePackageOutsideUpdate(wakeupEV.silent ? wakeupEV.message : null, eventCollector: apEventCollector);
@@ -3820,7 +3845,13 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
                 foreach(var job in jobLists_refuse)
                 {
-                    if (job is Job_Sex_Group)
+                    if (job is Job_Sex_Group scene && refusedBy.TryGetValue(job, out var forcers)
+                        && SleepSexUtility.TryForceOnWake(scene, this, forcers, out var forcer))
+                    {
+                        // refused, but one of them takes it by force: stays in the scene as its victim (reaction below)
+                        if (!forcedBy.Contains(forcer)) forcedBy.Add(forcer);
+                    }
+                    else if (job is Job_Sex_Group)
                     {
                         var message = LocalizeDictionary.QueryThenParse("event_onNightAssaultFailed_jobD").Replace("$chara$", this.FirstName);
                         UtilityEX.StringReplace(ref message);
@@ -3858,9 +3889,73 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                     }
                 }
 
-                if (accepted.Count >= 1)
+                // woke up in a scene with nothing live to re-ask (e.g. started on the sleeper this very minute): answer its
+                // opening request now instead of quietly dropping out of it (SleepSexUtility.AskOnWakeInScene)
+                if (forcedBy.Count == 0 && accepted.Count == 0 && refused.Count == 0 && jobLists_accept.Count == 0
+                    && CurrentJob is Job_Sex_Group wakeScene)
+                {
+                    var answer = SleepSexUtility.AskOnWakeInScene(wakeScene, this, out var asker);
+                    var askerRel = asker == null ? null : this.Relationships.FindRelationshipWith(asker);
+                    if (askerRel != null && answer == SleepSexUtility.WakeAnswer.Forced)
+                    {
+                        forcedBy.Add(asker);
+                        callbacks.Add(() => CollectWakeupJob(wakeupEV, wakeScene));
+                    }
+                    else if (askerRel != null && answer == SleepSexUtility.WakeAnswer.Accepted)
+                    {
+                        accepted.Add(askerRel);
+                        jobLists_accept.Add(wakeScene);
+                        callbacks.Add(() => CollectWakeupJob(wakeupEV, wakeScene));
+                    }
+                    else if (askerRel != null && answer == SleepSexUtility.WakeAnswer.Refused)
+                    {
+                        refused.Add(askerRel);
+                        var leaveMessage = LocalizeDictionary.QueryThenParse("event_onNightAssaultFailed_jobD").Replace("$chara$", this.FirstName);
+                        UtilityEX.StringReplace(ref leaveMessage);
+                        wakeScene.FlagActorLeave(this.RefID, leaveMessage);
+                        callbacks.Add(() => CollectWakeupJob(wakeupEV, wakeScene));
+                    }
+                }
+
+                Character_Relationship forcedRel = null;
+                if (forcedBy.Count >= 1)
+                {
+                    var forcerChara = Utility.GetRandomElement(forcedBy);
+                    forcedRel = this.Relationships.FindRelationshipWith(forcerChara);
+                }
+                if (forcedRel != null)
+                {
+                    // refused on waking, but forced on (SleepSexUtility.TryForceOnWake): the refusal's consequences, its own text
+                    // CharaWakeup.json: no everyday waking flavour after this reaction (only who else is in the room)
+                    wakeupEV.AppendStrings["wake_after_assault"] = new List<string> { "forced" };
+                    var message = this.Relationships.Personality.GetKOJOMessage("OnNightAssaultForced", forcedRel, selfTags, new List<string>());
+                    if (message != null && message.message == "") message.message = $"(OnNightAssaultForced: {FirstName})";
+                    appends.Add(() => EmitWakeupReaction(wakeupEV, message));
+                    var logger = wakeupEV.silent ? wakeupEV.message.exp
+                        : scr_System_CampaignManager.current.isCharaVisibleToPlayer(this.RefID) ? scr_UpdateHandler.current.GetExpLogs() : null;
+                    this.Relationships.IncreaseRelationshipWith(forcedRel.TargetID, RelationshipScoreType.Trust, -30, logger);
+                    this.Relationships.IncreaseRelationshipWith(forcedRel.TargetID, RelationshipScoreType.Fear, 30, logger);
+
+                    // Accept as in the failure branch: a refused-response entry would feed the room blacklist (MemoryBase.FillBlacklist)
+                    memInst.ResetInternal(Memory_Response.Accept, Memory_Attitude.Hate);
+                    memInst.targets = new List<int>() { forcedRel.TargetID };
+                    memInst.description = LocalizeDictionary.QueryThenParse("memory_onNightAssaultForced").Replace("$target$", forcedRel.Target.FirstName);
+                    memInst.AddMoodletScore(-2, -4, 0);
+                    if (!memEntry.explicitTitleOverride && memEntry.descriptionOverride == null)
+                        memEntry.entryDescription = memInst.description;
+                    memEntry.Duration = Stats.MemoryLength * 10;
+                    memEntry.ReEstablishParent(this);
+
+                    var forcerMem = new MemInstance(new List<int>(), new List<string>(), "", -1, -1, true, Memory_Response.None, Memory_Attitude.None,
+                        LocalizeDictionary.QueryThenParse("memory_onNightAssaultForcedOn").Replace("$target$", this.FirstName));
+                    var forcerEntry = forcedRel.Target.Memory.AddEntry(forcerMem, new List<string>() { "forbidMerge" });
+                    if (!forcerEntry.explicitTitleOverride && forcerEntry.descriptionOverride == null)
+                        forcerEntry.entryDescription = forcerMem.description;
+                }
+                else if (accepted.Count >= 1)
                 {
                     var randRel = Utility.GetRandomElement(accepted);
+                    wakeupEV.AppendStrings["wake_after_assault"] = new List<string> { "success" };
                     var message = this.Relationships.Personality.GetKOJOMessage("OnNightAssaultSuccess", randRel, selfTags, new List<string>());
                     if (message != null && message.message == "") message.message = $"(OnNightAssaultSuccess: {FirstName})";
                     Debug.Log($"({FirstName}) detected night assault accept count {accepted.Count}, random select {randRel.TargetName}, message {message.message}");
@@ -3873,6 +3968,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 else if (refused.Count >= 1)
                 {
                     var randRel = Utility.GetRandomElement(refused);
+                    wakeupEV.AppendStrings["wake_after_assault"] = new List<string> { "failure" };
                     var message = this.Relationships.Personality.GetKOJOMessage("OnNightAssaultFailure", randRel, selfTags, new List<string>());
                     if (message != null && message.message == "") message.message = $"(OnNightAssaultFailure: {FirstName})";
                     Debug.Log($"({FirstName}) detected night assault refuse count {refused.Count}, random select {randRel.TargetName}, message {message}, apEventCollector {apEventCollector.Count}");
@@ -3966,6 +4062,20 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             }
 
             // scr_UpdateHandler.current.FlushCollectedLogs(true, false);
+    }
+
+    /// <summary>ApplyWakeup: ap is a sleep package and every doer besides this waking actor is unconscious.</summary>
+    bool IsFrozenSleepPackage(ActionPackage ap)
+    {
+        if (ap.targetCOM == null || !ap.targetCOM.isSleepCOM) return false;
+        var doers = ap.DoerRefs;
+        for (int i = 0; i < doers.Count; i++)
+        {
+            if (doers[i] == RefID) continue;
+            var other = scr_System_CampaignManager.current.FindInstanceByID(doers[i]);
+            if (other != null && !other.Stats.isConsciousnessUnconscious) return false;
+        }
+        return true;
     }
 
     private int ComputeSleepWindowMinutes()
@@ -4131,6 +4241,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             : length == SleepLength.UntilRested ? plan.naturalMinutes : plan.scheduledMinutes;
         SleepUntilRested = length == SleepLength.UntilRested;
         ScheduledSleepMissingMinutes = Math.Max(0, plan.needMinutes - sleepHour);
+        RestlessWakeAt = -1;
 
         Stats.AddOrModStatus("chara_status_sleeping", Stats.SleepDepth, sleepHour);
         Stats.RemoveStatusByStringMatch("chara_status_sleep_deprived");

@@ -110,17 +110,13 @@ public class COM_SexToy : COM_Sex
             var found = FindUnequippedInInventory(master.Inventory, targetItem.ID, doers, receivers);
             if (found != null) return found;
         }
-        var probeActor = (doers != null && doers.Count > 0 ? doers[0] : null) ?? master ?? scr_System_CampaignManager.current?.Player;
-        if (job != null && probeActor != null)
+        if (job != null)
         {
-            var factions = job.GetValidInventoryFactions(probeActor);
-            if (factions != null)
+            var factions = job.GetValidInventoryFactionsOf(doers, receivers, master);
+            for (int i = 0; i < factions.Count; i++)
             {
-                for (int i = 0; i < factions.Count; i++)
-                {
-                    var found = FindUnequippedInInventory(factions[i]?.Inventory, targetItem.ID, doers, receivers);
-                    if (found != null) return found;
-                }
+                var found = FindUnequippedInInventory(factions[i]?.Inventory, targetItem.ID, doers, receivers);
+                if (found != null) return found;
             }
         }
         var fallback = job?.ParentRoom?.FactionOwner ?? job?.FactionOwner ?? jobFaction;
@@ -144,13 +140,11 @@ public class COM_SexToy : COM_Sex
                 if (doers[i]?.Inventory != null && doers[i].Inventory.Contains(item)) return true;
         if (master?.Inventory != null && master.Inventory.Contains(item)) return true;
 
-        var probeActor = (doers != null && doers.Count > 0 ? doers[0] : null) ?? master ?? scr_System_CampaignManager.current?.Player;
-        if (job != null && probeActor != null)
+        if (job != null)
         {
-            var factions = job.GetValidInventoryFactions(probeActor);
-            if (factions != null)
-                for (int i = 0; i < factions.Count; i++)
-                    if (factions[i]?.Inventory != null && factions[i].Inventory.Contains(item)) return true;
+            var factions = job.GetValidInventoryFactionsOf(doers, receivers, master);
+            for (int i = 0; i < factions.Count; i++)
+                if (factions[i]?.Inventory != null && factions[i].Inventory.Contains(item)) return true;
         }
         var fallback = job?.ParentRoom?.FactionOwner ?? job?.FactionOwner;
         return fallback?.Inventory != null && fallback.Inventory.Contains(item);

@@ -143,6 +143,36 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         if (this.isCurrentTargetBox && vm == ViewMode.View_Room) ReadCurrentChar(scr_System_CampaignManager.current.CurrentTargetRef, false);
     }
 
+    Coroutine equipmentRefresh;
+    PortraitManager equipmentRefreshPortrait;
+
+    internal void QueueEquipmentRefresh(PortraitManager changedPortrait)
+    {
+        if (portrait != changedPortrait || !isActiveAndEnabled
+            || campaignManager.CurrentViewMode != ViewMode.View_Room) return;
+
+        equipmentRefreshPortrait = changedPortrait;
+        if (equipmentRefresh == null) equipmentRefresh = StartCoroutine(RefreshEquipmentAfterChanges());
+    }
+
+    IEnumerator RefreshEquipmentAfterChanges()
+    {
+        // Outfit changes can update several equipment slots before the final outfit is ready.
+        yield return null;
+        var changedPortrait = equipmentRefreshPortrait;
+        equipmentRefreshPortrait = null;
+        equipmentRefresh = null;
+        if (portrait == changedPortrait && campaignManager.CurrentViewMode == ViewMode.View_Room)
+            CheckCharaChange(changedPortrait);
+    }
+
+    private void OnDisable()
+    {
+        if (equipmentRefresh != null) StopCoroutine(equipmentRefresh);
+        equipmentRefresh = null;
+        equipmentRefreshPortrait = null;
+    }
+
     private void ReadCurrentLogImage(PortraitManager id, I_hasPortrait handler)
     {
         //Debug.Log("ReadCurrentChar");

@@ -124,6 +124,8 @@ public class ActionPackage_ItemSex : ActionPackage_Sex
         var organ = ResolveTargetOrgan();
         if (keyReplaceDictionary == null) keyReplaceDictionary = new Dictionary<string, string>();
         if (item != null) keyReplaceDictionary["$item$"] = item.DisplayName;
+        // item commands named "使用$name$" (com_useItem) - same item
+        if (item != null && !keyReplaceDictionary.ContainsKey("$name$")) keyReplaceDictionary["$name$"] = item.DisplayName;
         if (wearer != null) keyReplaceDictionary["$targetname$"] = wearer.FirstName;
         if (organ != null) keyReplaceDictionary["$organ$"] = organ.DisplayName;
         if (item != null && item.boundEquipSlot != BodyPartEquipSlot.None)

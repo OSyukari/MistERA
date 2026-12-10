@@ -789,8 +789,29 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
     public List<Event.EventEntry.Options> BuildJoinOptions(MemberType type, List<Character_Trainable> candidates, out string errorKey)
     {
         errorKey = "";
+        if (type == null || candidates == null) return new List<Event.EventEntry.Options>();
+        // a parent spreading its holders (targetHolders): each candidate is asked through the post picked for them
+        if (type.SpreadsHolders)
+        {
+            var spread = new List<Event.EventEntry.Options>();
+            foreach (var c in candidates)
+            {
+                if (c == null) continue;
+                var built = BuildJoinOptionsAs(PickSpreadPost(type, c), new List<Character_Trainable>() { c }, out var key);
+                if (built == null) continue;
+                if (built.Count == 0 && errorKey == "") errorKey = key ?? "";
+                spread.AddRange(built);
+            }
+            return spread;
+        }
         // a parent is joined as its first child - that child's handler answers
-        type = type?.ResolveJoinTarget();
+        return BuildJoinOptionsAs(type.ResolveJoinTarget(), candidates, out errorKey);
+    }
+
+    /// <summary>BuildJoinOptions for the post actually held (type is a leaf).</summary>
+    List<Event.EventEntry.Options> BuildJoinOptionsAs(MemberType type, List<Character_Trainable> candidates, out string errorKey)
+    {
+        errorKey = "";
         if (type == null || type.joinHandler == null || candidates == null) return new List<Event.EventEntry.Options>();
         var options = type.joinHandler.BuildOptions(this, type, candidates, out errorKey);
         if (type.assignRequirements != null && options != null)
@@ -1556,7 +1577,8 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             else if (isFinalPass)
             {
                 DailyReport.AddTradeWarning(text);
-                trade.TargetFaction.DailyReport.AddTradeWarning($"{FactionDisplayName} failed to process transaction: {text}");
+                trade.TargetFaction?.DailyReport.AddTradeWarning(LocalizeDictionary.QueryThenParse("msg_trade_counterpartyFailure")
+                    .Replace("$faction$", FactionDisplayName).Replace("$details$", text));
                 pendingTradeOrdersToday.RemoveAt(i);
             }
         }
@@ -1920,7 +1942,8 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             if (!trade.ProcessOrder(out string text))
             {
                 DailyReport.AddTradeWarning(text);
-                trade.TargetFaction.DailyReport.AddTradeWarning($"{FactionDisplayName} failed to process transaction: {text}");
+                trade.TargetFaction?.DailyReport.AddTradeWarning(LocalizeDictionary.QueryThenParse("msg_trade_counterpartyFailure")
+                    .Replace("$faction$", FactionDisplayName).Replace("$details$", text));
             }
             else if (kvp.Key.innerStock > 0)
             {
@@ -2007,14 +2030,15 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         craftUntilCount
     }
 
-    public List<Job_CharaCOM> GetValidCharaCOMByTag(Character_Trainable chara, string tag,  ref string ss, bool restrainedOnly = true)
+    /// <param name="allDistances">keep every pathable target, not only those at the nearest distance (callers ranking by something else)</param>
+    public List<Job_CharaCOM> GetValidCharaCOMByTag(Character_Trainable chara, string tag,  ref string ss, bool restrainedOnly = true, bool allDistances = false)
     {
         List<Job_CharaCOM> possibleJobs = new List<Job_CharaCOM>();
         foreach (var i in managedChara)
         {
             if (i.RefID != chara.RefID &&
                 !FurnitureOccupancyUtility.IsInCarry(i) &&   // carrying / being carried (携带): not sought out
-                MapUtility.CanInteract(chara, i) &&          // not across a room divider (PreEvaluate would refuse it)
+                MapUtility.CanReachToInteract(chara, i) &&   // never across a divider: a mover goes in, one who can't move stays in scope
                 ( scr_System_CentralControl.current.CanInteractWith(chara.RefID, i.RefID) ) &&
                 (!restrainedOnly || i.isRestrained) &&
                 (i.InteractionJob.HasAvailableCOMwithCOMTags (new List<string>() { tag  }))
@@ -2024,7 +2048,9 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             }
         }
 
-        if (GetValidPaths(ref possibleJobs, chara, ref ss))
+        // one who can't move only found targets in its own room and scope - nothing to path
+        if (!chara.canMove) return possibleJobs;
+        if (GetValidPaths(ref possibleJobs, chara, ref ss, false, allDistances))
         {
             return possibleJobs;
         }
@@ -2210,13 +2236,20 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
     public bool isMealHour { get { return isMealHourAt(scr_System_Time.current.getCurrentTime().Hour); } }
 
     
-    protected bool GetValidPaths(ref List<Job_CharaCOM> possibleJobs, Character_Trainable chara, ref string s, bool randInsteadofShortest = false)
+    protected bool GetValidPaths(ref List<Job_CharaCOM> possibleJobs, Character_Trainable chara, ref string s, bool randInsteadofShortest = false, bool allDistances = false)
     {
         string ss = "";
         List<int> rooms = new List<int>();
         foreach (var x in possibleJobs) rooms.Add(x.ParentRoom.RefID);
         SortedDictionary<int, Dictionary<int, IEnumerable<TaggedEdge<int, Door_Instance>>>> sortedList = scr_System_CampaignManager.current.Map.FilterValidPathsOptimized(chara, rooms, randInsteadofShortest);
-        var list = sortedList.Count > 0 ? sortedList.First().Value : new Dictionary<int, IEnumerable<TaggedEdge<int, Door_Instance>>>() ;
+        Dictionary<int, IEnumerable<TaggedEdge<int, Door_Instance>>> list;
+        if (allDistances)
+        {
+            list = new Dictionary<int, IEnumerable<TaggedEdge<int, Door_Instance>>>();
+            foreach (var bucket in sortedList.Values)
+                foreach (var kv in bucket) list[kv.Key] = kv.Value;
+        }
+        else list = sortedList.Count > 0 ? sortedList.First().Value : new Dictionary<int, IEnumerable<TaggedEdge<int, Door_Instance>>>() ;
         possibleJobs = possibleJobs.FindAll(x => list.ContainsKey(x.ParentRoom.RefID));
 
         for (var i = possibleJobs.Count - 1; i >= 0; i--)
@@ -2528,8 +2561,8 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
     /// <param name="guestStatus"></param>
     public void AddToFaction(Character_Trainable c, MemberType guestStatus, bool sendEvent = true)
     {
-        // a parent MemberType is never held: joining as it joins as its first child
-        guestStatus = guestStatus?.ResolveJoinTarget();
+        // a parent MemberType is never held: joining as it joins as its first child, or spreads over its posts (targetHolders)
+        guestStatus = PickSpreadPost(guestStatus, c);
         // once the player has a foothold in a faction, its world-map door should no longer stay hidden
         if (c.RefID == 0) hiddenOnWorldMap = false;
 
@@ -3711,7 +3744,10 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             }
             else
             {
-                warning = Utility.WrapTextColor($"transaction Source[{FactionOwner.FactionDisplayName}] Target[{TargetFaction.FactionDisplayName}] Content[{Display}] Failed", scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color);
+                warning = Utility.WrapTextColor(LocalizeDictionary.QueryThenParse("msg_trade_orderFailure")
+                    .Replace("$source$", FactionOwner.FactionDisplayName)
+                    .Replace("$target$", TargetFaction.FactionDisplayName)
+                    .Replace("$content$", Display), scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color);
                 return false;
             }
         }
@@ -4386,6 +4422,44 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         }
     }
 
+    /// <summary>
+    /// The post to hold when joining as group here. Without children: group itself. When no post under group has a
+    /// targetHolders (MemberType), its first child as before (ResolveJoinTarget). Otherwise the leaf post passing filter
+    /// (null = any) with the lowest holders / targetHolders (exclude not counted - e.g. the character joining; a post
+    /// without a target counts as target 1), ties random: posts below their target fill first, then overflow spreads
+    /// evenly - a target, never a cap. Null only when filter rejects every post.
+    /// </summary>
+    public MemberType PickSpreadPost(MemberType group, Character_Trainable exclude, Predicate<MemberType> filter = null)
+    {
+        if (group == null || group.Children.Count == 0) return group;
+        if (!group.SpreadsHolders) return group.ResolveJoinTarget();
+
+        var leaves = group.GetLeafDescendants();
+        MemberType best = null;
+        float bestScore = float.MaxValue;
+        int ties = 0;
+        for (int i = 0; i < leaves.Count; i++)
+        {
+            var leaf = leaves[i];
+            if (filter != null && !filter(leaf)) continue;
+            int holders = 0;
+            foreach (var kvp in charaGuestStatus)
+            {
+                if (exclude != null && kvp.Key == exclude.RefID) continue;
+                if (kvp.Value == leaf.ID) holders++;
+            }
+            float score = (float)holders / Mathf.Max(1, leaf.targetHolders);
+            if (score < bestScore)
+            {
+                best = leaf;
+                bestScore = score;
+                ties = 1;
+            }
+            else if (score == bestScore && UnityEngine.Random.Range(0, ++ties) == 0) best = leaf;
+        }
+        return best;
+    }
+
     static bool MatchesPostKind(MemberType type, PostKind kind)
     {
         if (type == null) return false;
@@ -4729,6 +4803,39 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             tradeRegistry.Clear();
             tradeWarnings.Clear();
             miscMessages.Clear();
+            itemUseNotes.Clear();
+        }
+
+        class ItemUseNote
+        {
+            public MiscMessageEntry entry;
+            public int count;
+        }
+        /// <summary> Today's item-use notes by time|user|item|purpose: repeats within the same minute share a line
+        /// (not saved - after a load a repeat starts a new line) </summary>
+        [JsonIgnore] readonly Dictionary<string, ItemUseNote> itemUseNotes = new Dictionary<string, ItemUseNote>();
+
+        /// <summary> Adds a timestamped item-use note to the misc messages. </summary>
+        public void AddItemUseRecord(Character_Trainable user, string itemID, int count, string purpose)
+        {
+            if (user == null || string.IsNullOrEmpty(itemID) || count <= 0) return;
+            if (purpose == null) purpose = "";
+            string time = scr_System_Time.current.getCurrentTime().ToString("HH:mm");
+            string key = time + "|" + user.RefID + "|" + itemID + "|" + purpose;
+            if (!itemUseNotes.TryGetValue(key, out var note) || !miscMessages.Contains(note.entry))
+            {
+                note = new ItemUseNote { entry = new MiscMessageEntry("", new List<string>()) };
+                itemUseNotes[key] = note;
+                miscMessages.Add(note.entry);
+            }
+            note.count += count;
+            var item = Masterlist_Items.GetByID(itemID);
+            note.entry.messageTitle = LocalizeDictionary.QueryThenParse(purpose.Length > 0 ? "faction_report_itemUse" : "faction_report_itemUse_noPurpose")
+                .Replace("$time$", time)
+                .Replace("$name$", user.FirstName)
+                .Replace("$item$", item == null ? itemID : item.DisplayName)
+                .Replace("$count$", note.count.ToString())
+                .Replace("$purpose$", purpose);
         }
 
         Dictionary<string, int> tradeRegistry = new Dictionary<string, int>();

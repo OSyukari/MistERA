@@ -255,7 +255,9 @@ public partial class EvaluationPackage
             if (bodyComp != null)
             {
                 sexToyItemRef = item.RefID;
-                if (job is Job_Sex_Group sexJob) sexJob.RegisterActiveSexToy(item, -1);
+                // first use in this scene of a toy from storage: noted in that faction's daily report
+                if (job is Job_Sex_Group sexJob && sexJob.RegisterActiveSexToy(item, -1))
+                    ItemUseNoteUtility.NoteInPlace(item, job, p?.doer, p?.receiver, p?.Master, Doer, targetCOM.DisplayName());
                 var organ = bodyComp.GetOrCreateInternal(item.RefID);
                 if (organ != null)
                 {

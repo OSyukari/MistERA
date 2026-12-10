@@ -22,6 +22,13 @@ public class CampaignSettings
 
     public string forbidPCSelect = "";
 
+    internal CampaignSettings_ExtraOptions FindOption(string optionID)
+    {
+        if (string.IsNullOrEmpty(optionID)) return null;
+        return CampaignSettings_ExtraOptions.Find(extraOptions, optionID)
+            ?? CampaignSettings_ExtraOptions.FindInGroups(subOptions, optionID);
+    }
+
     public CampaignSettings_ExtraOptions GetPreviousOption(CampaignSettings_ExtraOptions ex)
     {
         if (extraOptions.Contains(ex))
@@ -72,16 +79,98 @@ public class CampaignSettings_ExtraOptions
     /// <summary>If true, an initializer in this option supplies a fallback player LastName when empty (satisfies requirePlayerFamilyName).</summary>
     public bool providesDefaultPlayerFamilyName = false;
 
-    /// <summary>If true, lifts campaign race and race-template restrictions for all character selectors.</summary>
+    /// <summary>If true, lifts inherited campaign race and race-template restrictions in character selectors.</summary>
     public bool liftRaceAndTemplateRestrictions = false;
+
+    /// <summary>Bedroom count supplied by a starting home choice, or zero for other choices.</summary>
+    public int startingHomeBedrooms = 0;
+
+    /// <summary>Minimum bedroom count required by this starting option, or zero for no requirement.</summary>
+    public int minimumStartingBedrooms = 0;
+
+    /// <summary>Other options whose initializers and sub-options are applied with this choice.</summary>
+    public List<string> includedOptionIDs = new List<string>();
+
+    /// <summary>Allowed choice tags by group definition ID. Omitted groups are unrestricted.</summary>
+    public Dictionary<string, List<string>> allowedChoiceTagsByGroup = new Dictionary<string, List<string>>();
+
+    /// <summary>Prefer this default choice when the named character slot already has a selection.</summary>
+    public string preferredWhenSlotOccupied = "";
+
+    /// <summary>Only offer this choice when the named relationship is loaded.</summary>
+    public string requiredRelationshipID = "";
+
+    internal static CampaignSettings_ExtraOptions Find(List<CampaignSettings_ExtraOptions> options, string optionID)
+    {
+        if (options == null) return null;
+        foreach (var option in options)
+        {
+            if (option == null) continue;
+            if (option.ID == optionID) return option;
+            var nested = FindInGroups(option.subOptions, optionID);
+            if (nested != null) return nested;
+        }
+        return null;
+    }
+
+    internal static CampaignSettings_ExtraOptions FindInGroups(List<CampaignOptionGroup> groups, string optionID)
+    {
+        if (groups == null) return null;
+        foreach (var group in groups)
+        {
+            var found = Find(group?.choices, optionID);
+            if (found != null) return found;
+        }
+        return null;
+    }
+
+    internal CampaignSettings_ExtraOptions BindToCharacterSlot(CampaignCharacterSlotConfig slot, string sourceSlotKey)
+    {
+        var bound = (CampaignSettings_ExtraOptions)MemberwiseClone();
+        bound.initializers = new List<CampaignSettings_Initializer>();
+        if (initializers != null)
+        {
+            foreach (var initializer in initializers)
+            {
+                if (initializer == null) continue;
+                var args = initializer.initArguments;
+                // Slot settings bind the first initializer argument. Existing definitions name their source slot.
+                if (args != null && args.Count > 0
+                    && (args[0] == "$slot" || (!string.IsNullOrEmpty(sourceSlotKey) && args[0] == sourceSlotKey)))
+                {
+                    var boundArgs = new List<string>(args);
+                    boundArgs[0] = slot.slotKey;
+                    bound.initializers.Add(new CampaignSettings_Initializer
+                    {
+                        initClass = initializer.initClass,
+                        initArguments = boundArgs
+                    });
+                }
+                else bound.initializers.Add(initializer);
+            }
+        }
+        bound.subOptions = new List<CampaignOptionGroup>();
+        if (subOptions != null)
+        {
+            foreach (var group in subOptions)
+            {
+                if (group?.type == "choice") bound.subOptions.Add(group.BindToCharacterSlot(slot, sourceSlotKey));
+            }
+        }
+        return bound;
+    }
 }
 
 [System.Serializable]
 public class CampaignOptionGroup
 {
     public string ID = "";
-    [JsonIgnore] public string DisplayName { get { return LocalizeDictionary.QueryThenParse(ID); } }
-    [JsonIgnore] public string Tooltip { get { return LocalizeDictionary.QueryThenParse(ID + "_tooltip"); } }
+    [JsonIgnore] public string DisplayName { get { return LocalizeDictionary.QueryThenParse(DefinitionID); } }
+    [JsonIgnore] public string Tooltip { get { return LocalizeDictionary.QueryThenParse(DefinitionID + "_tooltip"); } }
+    private string sourceGroupID;
+    [JsonIgnore] internal string DefinitionID => sourceGroupID ?? ID;
+    [JsonIgnore] internal CampaignCharacterSlotConfig BoundCharacterSlot { get; private set; }
+    [JsonIgnore] internal string DefaultChoiceID { get; private set; }
 
     /// <summary>"choice" (left/right cycler of nested options) or "character" (character selection slot).</summary>
     public string type = "choice";
@@ -94,6 +183,33 @@ public class CampaignOptionGroup
 
     /// <summary>If set, when the referenced character slot holds a preset defining fixedSubOptions[ID], this choice group auto-selects and locks to that choice ID.</summary>
     public string lockedByCharacterSlotKey = "";
+
+    /// <summary>Root-level choice group whose selected option may restrict this group's choices by tag.</summary>
+    public string choiceFilterSource = "";
+
+    /// <summary>Hide this group from the menu while keeping its definitions available for reuse.</summary>
+    public bool slotSettingTemplate = false;
+
+    internal CampaignOptionGroup BindToCharacterSlot(CampaignCharacterSlotConfig slot, string sourceSlotKey, CampaignCharacterSlotSetting setting = null)
+    {
+        var bound = (CampaignOptionGroup)MemberwiseClone();
+        bound.sourceGroupID = ID;
+        bound.ID = slot.slotKey + "/" + ID;
+        bound.slotSettingTemplate = false;
+        bound.BoundCharacterSlot = slot;
+        bound.DefaultChoiceID = setting?.defaultChoiceID;
+        bound.choices = new List<CampaignSettings_ExtraOptions>();
+        if (choices != null)
+        {
+            foreach (var choice in choices)
+            {
+                if (choice == null) continue;
+                if (setting?.choiceIDs?.Count > 0 && !setting.choiceIDs.Contains(choice.ID)) continue;
+                bound.choices.Add(choice.BindToCharacterSlot(slot, sourceSlotKey));
+            }
+        }
+        return bound;
+    }
 
     public CampaignSettings_ExtraOptions GetPreviousChoice(CampaignSettings_ExtraOptions current)
     {
@@ -117,11 +233,16 @@ public class CampaignCharacterSlotConfig
 {
     public string slotKey = "companion";
     public bool required = false;
+    /// <summary>When set, this slot always contains the named character definition.</summary>
+    public string fixedBaseID = "";
     /// <summary>Optional: "Female" or "Male" (matches Humanoid_GenderAppearance). Empty = any gender.</summary>
     public string requireAppearance = "";
     public string requireOriginID = "";
+    /// <summary>Apply the campaign's default race restrictions to this selectable slot.</summary>
+    public bool inheritCampaignRaceRestrictions = true;
+    /// <summary>Slot-specific race requirement that also applies when campaign restrictions are lifted.</summary>
     public string requireRaceID = "";
-    /// <summary>Optional race-template restriction: "" = none, "default" = standard/no template only, or a specific template ID.</summary>
+    /// <summary>Slot-specific template requirement. Empty uses the campaign default when applicable.</summary>
     public string requireRaceTemplate = "";
     public bool allowCustom = true;
     /// <summary>Allow selecting non-playable NPC characters (filtered by includeTags_any / includeTags_all / excludeTags if set).</summary>
@@ -136,6 +257,19 @@ public class CampaignCharacterSlotConfig
     public List<string> excludeTags = new List<string>();
     /// <summary>Campaign-specific preset characters shown in CharaSelect even if not globally playable.</summary>
     public List<CampaignCharacterPreset> presets = new List<CampaignCharacterPreset>();
+    /// <summary>Reusable options displayed under the selected character.</summary>
+    public List<CampaignCharacterSlotSetting> settings = new List<CampaignCharacterSlotSetting>();
+}
+
+[System.Serializable]
+public class CampaignCharacterSlotSetting
+{
+    /// <summary>Starting option that defines the reusable choice group in its subOptions.</summary>
+    public string sourceOptionID = "";
+    public string groupID = "";
+    /// <summary>Choices this slot allows. One entry displays a fixed value. Empty allows all choices.</summary>
+    public List<string> choiceIDs = new List<string>();
+    public string defaultChoiceID = "";
 }
 
 [System.Serializable]

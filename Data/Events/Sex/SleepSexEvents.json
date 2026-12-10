@@ -250,6 +250,13 @@
                 "option": "sleep_intimacy_opt_request_sex",
                 "forEachTargetKey": "awake_companions",
                 "bindTargetKey": "picked",
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "canInitiateAwakeBedtimeActivity"
+                    ]
+                  }
+                ],
                 "apPreviews": [
                   {
                     "doer": "doer",
@@ -520,6 +527,43 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "npc_bedtime_request",
+            "options": [
+              {
+                "option": "request sex with the selected partner",
+                "Results": [{ "Type": "SleepSexAction", "arguments": ["validate_npc_awake_request"] }],
+                "apPreviews": [{ "doer": "doer", "receiver": "picked", "com": "com_interaction_initiateSex" }],
+                "apSuccessLabel": "npc_bedtime_request_accepted",
+                "apFailureLabel": "npc_bedtime_request_refused"
+              },
+              { "option": "request unavailable", "Results": [{ "Type": "JumpToLabel", "arguments": ["OnSleepComplete", "npc_bedtime_fallback"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "npc_bedtime_request_accepted",
+            "options": [
+              { "option": "continue accepted request", "Results": [{ "Type": "SleepSexAction", "arguments": ["start_bedtime_sex", "picked", "false"] }, { "Type": "JumpToLabel", "arguments": ["", "bedtime_sex_started"] }] },
+              { "option": "scene unavailable", "Results": [{ "Type": "JumpToLabel", "arguments": ["OnSleepComplete", "npc_bedtime_fallback"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "npc_bedtime_request_refused",
+            "line": "sleep_sex_refused_line",
+            "nextEventID": "OnSleepComplete",
+            "nextEntryLabel": "npc_bedtime_fallback"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "npc_direct_bedtime",
+            "options": [
+              { "option": "direct NPC initiation", "Results": [{ "Type": "SleepSexAction", "arguments": ["route_npc_direct"] }] },
+              { "option": "target unavailable", "Results": [{ "Type": "JumpToLabel", "arguments": ["OnSleepComplete", "npc_bedtime_fallback"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "bedtime_sex_start_sandbox",
             "options": [
               {
@@ -581,25 +625,12 @@
                 ]
               },
               {
-                "option": "NPC always starts sleep sex",
-                "Results": [
-                  {
-                    "Type": "SleepSexAction",
-                    "arguments": [
-                      "start_bedtime_sex",
-                      "sleeping_companions",
-                      "true"
-                    ]
-                  },
-                  {
-                    "Type": "JumpToLabel",
-                    "arguments": [
-                      "",
-                      "sleep_sex_stealth_started"
-                    ]
-                  }
-                ]
-              }
+                "option": "NPC joining selected sleeper",
+                "self_chara_conditions": [{ "parameters": ["excludePlayer"] }],
+                "target_chara_conditions": { "picked": [{ "parameters": ["exists"] }] },
+                "Results": [{ "Type": "SleepSexAction", "arguments": ["route_npc_sleeper"] }]
+              },
+              { "option": "target unavailable", "Results": [{ "Type": "JumpToLabel", "arguments": ["OnSleepComplete", "npc_bedtime_fallback"] }] }
             ]
           },
           {
@@ -1917,6 +1948,110 @@
         ]
       },
       {
+        "ID": "OnSleepRestless",
+        "_comment": "Restless wake-up (SleepSexUtility.QueueRestlessWake / OnRestless, Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §6): someone who fell asleep horny is roused 60-120 min in, once a night. Self = the sleeper. NPCs pick the default accept (wake up and do something); the player may keep sleeping.",
+        "allowDuplicate": true,
+        "cooldownRestrictSelf": false,
+        "cooldownRestrictTarget": false,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "restless_q",
+            "question": "sleep_restless_question",
+            "npcDecides": true,
+            "UISpec": { "portraitRefKey": "self", "selfTags": [ "blush" ] },
+            "options": [
+              { "option": "sleep_restless_opt_wake", "isDefaultAccept": true, "Results": [{ "Type": "SleepSexAction", "arguments": ["restless_wake"] }, { "Type": "JumpToLabel", "arguments": ["", "woke"] }] },
+              { "option": "sleep_restless_opt_sleep", "isDefaultCancel": true, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "kept_sleeping"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "woke",
+            "line": "sleep_restless_woke_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kept_sleeping",
+            "line": "sleep_restless_kept_line",
+            "isLast": true
+          }
+        ]
+      },
+      {
+        "ID": "OnNPCSexApproachPlayer",
+        "_comment": "An NPC's com_interaction_initiateSex reaching the player (SleepSexUtility.TryHandOffToPlayer, Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.6). Self = the NPC, doer = NPC, picked/partner = player. C# loads the entry label: sleeping_intro (appendStrings for passive simplified_sex already set) or request_q. Refusing goes by the NPC's morality (try_force_player -> forced_intro -> simplified_sex), as an NPC target's refusal does (SleepSexUtility.TryResolveRefusedSexEntry).",
+        "allowDuplicate": true,
+        "cooldownRestrictSelf": false,
+        "cooldownRestrictTarget": false,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "sleeping_intro",
+            "UISpec": { "portraitRefKey": "doer" },
+            "line": "npc_approach_sleeping_line",
+            "nextEventID": "simplified_sex",
+            "nextEntryLabel": "start"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "request_q",
+            "question": "npc_approach_request_question",
+            "npcDecides": false,
+            "UISpec": { "portraitRefKey": "doer", "selfTags": [ "blush" ] },
+            "options": [
+              { "option": "npc_approach_opt_accept", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "accept_branch"] }] },
+              { "option": "npc_approach_opt_refuse", "isDefaultCancel": true, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "refuse_branch"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "refuse_branch",
+            "options": [
+              { "option": "morality allows force", "Results": [{ "Type": "SleepSexAction", "arguments": ["try_force_player"] }, { "Type": "JumpToLabel", "arguments": ["", "forced_intro"] }] },
+              { "option": "request ends", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "refused"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "forced_intro",
+            "UISpec": { "portraitRefKey": "doer" },
+            "line": "npc_approach_forced_line",
+            "nextEventID": "simplified_sex",
+            "nextEntryLabel": "start"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "accept_branch",
+            "options": [
+              { "option": "start consensual scene", "Results": [{ "Type": "SleepSexAction", "arguments": ["start_player_request_sex"] }, { "Type": "JumpToLabel", "arguments": ["", "accepted"] }] },
+              { "option": "scene unavailable", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "unavailable"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "accepted",
+            "UISpec": { "portraitRefKey": "doer", "selfTags": [ "blush" ] },
+            "line": "npc_approach_accepted_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "refused",
+            "UISpec": { "portraitRefKey": "doer" },
+            "line": "npc_approach_refused_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "unavailable",
+            "line": "npc_approach_unavailable_line",
+            "isLast": true
+          }
+        ]
+      },
+      {
         "ID": "OnSleepSexInvitePlayer",
         "allowDuplicate": true,
         "cooldownRestrictSelf": false,
@@ -2346,11 +2481,6 @@
           "chara_conditions": [
             {
               "parameters": [
-                "isPlayer"
-              ]
-            },
-            {
-              "parameters": [
                 "isConscious"
               ]
             },
@@ -2366,6 +2496,16 @@
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "start",
             "options": [
+              {
+                "option": "NPC witness leaves",
+                "self_chara_conditions": [{ "parameters": ["excludePlayer"] }, { "parameters": ["canLeave", "true"] }],
+                "Results": [{ "Type": "SleepSexAction", "arguments": ["npc_witness_leave"] }, { "Type": "JumpToLabel", "arguments": ["", "leave_room"] }]
+              },
+              {
+                "option": "NPC witness unable to leave",
+                "self_chara_conditions": [{ "parameters": ["excludePlayer"] }],
+                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "done"] }]
+              },
               {
                 "option": "bind uninvited sex scene",
                 "Results": [
@@ -2771,7 +2911,7 @@
         "sleep_sex_opt_skip": "快速温存（跳过过程）",
         "sleep_sex_started_line": "被褥间气温渐升，两人不再掩饰彼此的渴望。",
         "sleep_sex_opt_stealth_sandbox": "趁$callname$熟睡悄悄动手（自由互动）",
-        "sleep_sex_stealth_line": "$self.name$压低呼吸，趁着$sleeping_companions.name$熟睡，悄悄将手伸进了被窝。",
+        "sleep_sex_stealth_line": "$self.name$压低呼吸，趁着$picked.name$熟睡，悄悄将手伸进了被窝。",
         "sleep_skip_opt_missionary": "正常位",
         "sleep_skip_opt_cowgirl": "骑乘位",
         "sleep_skip_opt_oral_P": "让对方口交",
@@ -2871,6 +3011,19 @@
         "sleep_invite_player_opt_later": "知道了，继续手头的事",
         "sleep_invite_player_interrupted": "你停下了手头的动作，打算这就去$invite_room$看看。",
         "sleep_invite_player_dismiss": "你记下了$inviter.name$的邀约，先把手头的事做完再说。",
+        "sleep_restless_question": "睡了没多久，$self.name$便被体内一阵难耐的燥热惊醒，在被窝里辗转反侧，怎么也静不下来。\n要起来做点什么吗？",
+        "sleep_restless_opt_wake": "起来",
+        "sleep_restless_opt_sleep": "继续睡",
+        "sleep_restless_woke_line": "$self.name$索性掀开被子坐了起来。",
+        "sleep_restless_kept_line": "$self.name$翻了个身，强迫自己闭上眼睛，渐渐又睡了过去。",
+        "npc_approach_sleeping_line": "睡梦中，你隐约感觉到被角被轻轻掀开——$doer.name$不知何时悄悄来到了你身边，带着一身燥热贴了上来。",
+        "npc_approach_forced_line": "$doer.name$却不肯就此罢休，呼吸粗重，一把将你按住，毫不理会你的拒绝便贴了上来。",
+        "npc_approach_request_question": "$doer.name$来到你身边，脸颊泛红，压低声音向你求欢。\n要答应吗？",
+        "npc_approach_opt_accept": "答应$doer.name$",
+        "npc_approach_opt_refuse": "拒绝",
+        "npc_approach_accepted_line": "你点了点头。$doer.name$迫不及待地拉住了你的手。",
+        "npc_approach_refused_line": "你摇了摇头。$doer.name$有些失落地退开了。",
+        "npc_approach_unavailable_line": "然而眼下已经不是合适的时机，$doer.name$只得作罢。",
         "sleep_invited_enter_question": "<align=\"center\">【 应约而至 】</align>\n你推开门走进房间，昏暗的灯光下，压抑的喘息与被褥摩挲声清晰地传入耳中。$sex_partner.name$面色潮红地半倚在床榻上，正按捺不住地抚弄着自己。\n听到你的脚步声，她非但没有停下，反而抬起迷离湿润的双眼望向你，唇角勾起一抹带着渴望的浅笑，轻轻向你招了招手：“你终于来了……快过来帮帮我吧？”",
         "sleep_invited_enter_opt_decline": "先不打扰，退开一步",
         "sleep_invited_enter_joined_line": "你顺势走上前去，$sex_partner.name$轻喘着迎上你的怀抱，将温热发烫的身躯贴了过来。",
@@ -2916,7 +3069,7 @@
         "sleep_sex_opt_skip": "Quick intimacy (skip)",
         "sleep_sex_started_line": "Warmth rises beneath the covers as neither of them holds back any longer.",
         "sleep_sex_opt_stealth_sandbox": "Touch $callname$ while they sleep (sandbox)",
-        "sleep_sex_stealth_line": "$self.name$ steady their breathing and quietly slip a hand beneath the covers while $sleeping_companions.name$ sleep.",
+        "sleep_sex_stealth_line": "$self.name$ steady their breathing and quietly slip a hand beneath the covers while $picked.name$ sleeps.",
         "sleep_skip_opt_missionary": "Missionary",
         "sleep_skip_opt_cowgirl": "Cowgirl",
         "sleep_skip_opt_oral_P": "Receive oral",
@@ -3016,6 +3169,19 @@
         "sleep_invite_player_opt_later": "Acknowledge and continue",
         "sleep_invite_player_interrupted": "You stop what you're doing, ready to head over to $invite_room$.",
         "sleep_invite_player_dismiss": "You acknowledge $inviter.name$'s invitation and let your current task finish.",
+        "sleep_restless_question": "Not long after falling asleep, $self.name$ wakes to a restless heat that won't settle, tossing and turning beneath the covers.\nGet up and do something?",
+        "sleep_restless_opt_wake": "Get up",
+        "sleep_restless_opt_sleep": "Keep sleeping",
+        "sleep_restless_woke_line": "$self.name$ gives up on sleep and sits up.",
+        "sleep_restless_kept_line": "$self.name$ rolls over, forces their eyes shut, and slowly drifts off again.",
+        "npc_approach_sleeping_line": "Half asleep, you feel the covers lift - $doer.name$ has slipped in beside you, pressing close with feverish heat.",
+        "npc_approach_forced_line": "$doer.name$ won't take no for an answer - breathing hard, they pin you down and press against you, ignoring your refusal.",
+        "npc_approach_request_question": "$doer.name$ comes to your side, cheeks flushed, and quietly asks you for sex.\nDo you accept?",
+        "npc_approach_opt_accept": "Accept $doer.name$",
+        "npc_approach_opt_refuse": "Refuse",
+        "npc_approach_accepted_line": "You nod. $doer.name$ eagerly takes your hand.",
+        "npc_approach_refused_line": "You shake your head. $doer.name$ steps back, a little disappointed.",
+        "npc_approach_unavailable_line": "But the moment has passed, and $doer.name$ lets it go.",
         "sleep_invited_enter_question": "<align=\"center\">[ Answering the Invitation ]</align>\nYou push open the door to stifled gasps and the soft rustle of sheets. In the dim light, $sex_partner.name$ is flushed and breathless on the bed, unable to stop touching herself.\nHearing your footsteps, she doesn't pull away—instead, she looks up at you with hazy, glistening eyes and beckons you closer with a needy smile. \"You finally came... won't you come help me?\"",
         "sleep_invited_enter_opt_decline": "Step back for now",
         "sleep_invited_enter_joined_line": "You step right over, and $sex_partner.name$ lets out a soft gasp as she melts into your embrace.",

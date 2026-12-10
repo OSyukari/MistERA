@@ -70,6 +70,9 @@
                         "label": "end",
                         "options": [
                             { "option": "follower scene already handled", "self_chara_conditions": [{ "parameters": ["isInTargets", "wake_followers"] }], "Results": [{ "Type": "JumpToLabel", "arguments": ["", "greeting_end"] }] },
+                            { "option": "after an accepted night assault: its reaction is the scene, no everyday waking flavour", "self_chara_conditions": [{ "parameters": ["appendStringEquals", "wake_after_assault", "success"] }], "Results": [{ "Type": "JumpToLabel", "arguments": ["", "greeting_end"] }] },
+                            { "option": "after a forced / refused night assault: no flavour or greetings, only who else is in the room", "self_chara_conditions": [{ "parameters": ["appendStringEquals", "wake_after_assault", "forced"] }], "Results": [{ "Type": "JumpToLabel", "arguments": ["", "assault_room_prior"] }] },
+                            { "option": "after a refused night assault", "self_chara_conditions": [{ "parameters": ["appendStringEquals", "wake_after_assault", "failure"] }], "Results": [{ "Type": "JumpToLabel", "arguments": ["", "assault_room_prior"] }] },
                             { "option": "leader scene", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "tired_prior"] }] }
                         ]
                     },
@@ -205,7 +208,15 @@
                             { "option": "no reply", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "greeting_end"] }] }
                         ]
                     },
-                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "room_reply", "line": "$wakeRoomReplyKojo$" },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "room_reply", "line": "$wakeRoomReplyKojo$", "nextEntryLabel": "greeting_end" },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp", "label": "assault_room_prior",
+                        "options": [
+                            { "option": "other awake room actors", "target_chara_conditions": { "awake_roommates": [{ "parameters": ["exists"] }] }, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "assault_room"] }] },
+                            { "option": "no others", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "greeting_end"] }] }
+                        ]
+                    },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "assault_room", "line": "wake_roommates", "nextEntryLabel": "greeting_end" },
                     {
                         "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
                         "label": "greeting_end",

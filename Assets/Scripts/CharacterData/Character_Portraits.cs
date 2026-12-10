@@ -549,10 +549,17 @@ public class PortraitManager
     /// <param name="forIcon">Exclude landscape-only handlers and return the handler that actually draws the icon.</param>
     protected void GetValidPortraitInner(List<string> keywords, List<string> keywords_target, out CharaPortrait handler, out string portrait, out string icon, scr_CharPortraitBox box = null, bool anyBox = false, bool forIcon = false)
     {
+        GetValidPortraitCore(keywords, keywords_target, out handler, out portrait, out icon, out _, box, anyBox, forIcon);
+    }
+
+    /// <param name="isFallback">the pick is a fallback: an image handler's fallback path (CharaPortrait_Image.PortraitPath) or the last-handler fallback</param>
+    protected void GetValidPortraitCore(List<string> keywords, List<string> keywords_target, out CharaPortrait handler, out string portrait, out string icon, out bool isFallback, scr_CharPortraitBox box = null, bool anyBox = false, bool forIcon = false)
+    {
         keywords = GlobalPortraitTemplate.WithStateKeys(WithGlobalEquipmentTags(keywords));
         handler = null;
         portrait = "";
         icon = "";
+        isFallback = false;
         if (portraitPriorityList.Count < 1 && GeneratedHandlers.Count < 1 && GeneratedAssetHandlers.Count < 1)
         {
             handler = Transparent;
@@ -592,9 +599,10 @@ public class PortraitManager
                     //Debug.Log($"portrait prioriry missing [{String.Join(" ",i.RequireContextKeys)}] from [{String.Join(" ", keywords)}]");
                     continue;
                 }
+                bool pathIsFallback = false;
                 if (i is CharaPortrait_Image image)
                 {
-                    portrait = image.PortraitPath(keywords, box, i.isGenerated ? Owner : image.Owner?.Owner, anyBox, out bool stopped);
+                    portrait = image.PortraitPath(keywords, box, i.isGenerated ? Owner : image.Owner?.Owner, anyBox, out bool stopped, out pathIsFallback);
                     // stopRecursion: no further fallback in this global handler set (the next set, then the original handlers)
                     if (stopped && i.globalSet != null) { stoppedSet = i.globalSet; continue; }
                 }
@@ -613,6 +621,7 @@ public class PortraitManager
                 if (portrait == "" || icon == "") continue;
 
                 handler = forIcon ? iconSource : i;
+                isFallback = pathIsFallback;
                 break;
             }
             if (handler == null)
@@ -626,6 +635,7 @@ public class PortraitManager
                     if (string.IsNullOrEmpty(icon)) icon = portrait;
                     if (forIcon && string.IsNullOrEmpty(icon)) continue;
                     handler = candidate;
+                    isFallback = true;
                     break;
                 }
             }
@@ -641,6 +651,13 @@ public class PortraitManager
 
     protected void GetValidPortraitWithHandler(List<string> keywords, List<string> target, in CharaPortrait handler, out string portrait, out string icon, scr_CharPortraitBox box = null)
     {
+        GetValidPortraitWithHandler(keywords, target, in handler, out portrait, out icon, out _, box);
+    }
+
+    /// <param name="isFallback">image handlers: the path is a fallback path (CharaPortrait_Image.PortraitPath)</param>
+    protected void GetValidPortraitWithHandler(List<string> keywords, List<string> target, in CharaPortrait handler, out string portrait, out string icon, out bool isFallback, scr_CharPortraitBox box = null)
+    {
+        isFallback = false;
         keywords = GlobalPortraitTemplate.WithStateKeys(WithGlobalEquipmentTags(keywords));
         if (handler == null || handler == Transparent || !handler.isValid() || !handler.isValidForBox(box) 
             || (keywords.Count < 1 && handler.RequireSelfContextKeys.Count > 0)
@@ -653,7 +670,9 @@ public class PortraitManager
             return;
         }
 
-        portrait = handler is CharaPortrait_Image image && handler.isGenerated ? image.PortraitPath(keywords, box, Owner) : handler.PortraitPath(keywords, box);
+        portrait = handler is CharaPortrait_Image image
+            ? image.PortraitPath(keywords, box, handler.isGenerated ? Owner : image.Owner?.Owner, false, out _, out isFallback)
+            : handler.PortraitPath(keywords, box);
         icon = handler.isGenerated ? IconPathOf(NeutralHandler) : handler.IconPath(keywords);
         if (string.IsNullOrEmpty(icon)) icon = portrait;
     }
@@ -871,13 +890,30 @@ public class PortraitManager
     }
     protected CharaPortrait _cache_ActivityPortrait = null;
     protected string _cache_ActivityPortrait_path = "";
+    /// <summary> _cache_ActivityPortrait_path is a fallback pick (GetValidPortraitCore isFallback) </summary>
+    bool _cache_ActivityPortrait_isFallback = false;
     CharaPortrait _cache_ActivityIcon;
     string _cache_ActivityIcon_path = "";
+    bool activityUsesMessageEquipment;
+
+    /// <summary>
+    /// A fallback pick of the cached activity handler does not replace its non-fallback selection when the handler is
+    /// keepSelectionOverFallback (eg. emotion handler: a kojo without emotion tag keeps the previous emotion image).
+    /// A pick from another handler always replaces.
+    /// </summary>
+    bool KeepsActivitySelection(CharaPortrait newHandler, bool newIsFallback)
+    {
+        return newIsFallback && !_cache_ActivityPortrait_isFallback && newHandler != null && newHandler == _cache_ActivityPortrait
+            && !string.IsNullOrEmpty(_cache_ActivityPortrait_path)
+            && newHandler is CharaPortrait_Image image && image.keepSelectionOverFallback;
+    }
+
     /// <summary>
     /// Draws the "current activity" portrait shown in the CurrentTarget box. Tag source depends on the call path:
     /// <br/>- handler != null (a dialogue/message line just fired, eg. from Log_TrySetChara): forces a refresh and adopts
     ///   that message's own SelfPortraitTag/TargetPortraitTag as the new tags_active/tags_active_target pair.
-    /// <br/>- handler == null and forceRefresh (portrait click): collect fresh paired tags from the current activity.
+    /// <br/>- handler == null, forceRefresh and useCachedTags (image portrait click): pick again with the cached tags_active/tags_active_target pair.
+    /// <br/>- handler == null and forceRefresh (live equipment refresh, tree / sprite click): collect fresh paired tags from the current activity.
     /// <br/>- handler == null, no forced refresh, and tags_active is already populated (left over from a previous handler-driven call, or a
     ///   previous fresh collect below): reuse tags_active/tags_active_target as-is. Does NOT re-collect and does NOT
     ///   wipe the paired target tags - they must survive together, since they describe the same moment.
@@ -886,8 +922,9 @@ public class PortraitManager
     ///   partner tags via GetOwnerActionTargetTagsByPriority.
     /// <br/>An activity portrait refresh invalidates the icon selection so it can use the same context, but
     /// the icon and portrait select their handlers independently.
+    /// <br/>KeepsActivitySelection: a same-handler fallback pick keeps the cached image and its tag pair.
     /// </summary>
-    protected void DrawActivityPortrait(scr_CharPortraitBox box, I_hasPortrait handler = null, bool forceRefresh = false, bool lowPriority = false)
+    protected void DrawActivityPortrait(scr_CharPortraitBox box, I_hasPortrait handler = null, bool forceRefresh = false, bool lowPriority = false, bool useCachedTags = false)
     {
         RefreshGeneratedAssetVersion();
         //Debug.Log($"{Owner.CallName} DrawActivityPortrait");
@@ -895,20 +932,40 @@ public class PortraitManager
         if (_cache_ActivityPortrait == null || forceRefresh)
         {
             if (box != null) { box.spriteClickVariant = 0; box.spriteClickValues = null; }
+            var prevTags = tags_active;
+            var prevTargetTags = tags_active_target;
+            bool prevUsesMessageEquipment = activityUsesMessageEquipment;
             if (handler != null)
             {
                 tags_active = handler.SelfPortraitTag;
                 tags_active_target = handler.TargetPortraitTag;
+                activityUsesMessageEquipment = tags_active?.Contains(EquipmentSnapshotKey) == true;
             }
-            else if (forceRefresh || tags_active.Count < 1)
+            else if ((forceRefresh && !useCachedTags) || tags_active.Count < 1)
             {
                 tags_active = GetOwnerActionTagsByPriority();
                 tags_active_target = GetOwnerActionTargetTagsByPriority();
+                activityUsesMessageEquipment = false;
             }
             // else: reuse the already-cached tags_active/tags_active_target pair as-is
 
-            GetValidPortrait(tags_active, tags_active_target, out _cache_ActivityPortrait, out _cache_ActivityPortrait_path, out _, box);
-            _cache_ActivityIcon = null;
+            GetValidPortraitCore(tags_active, tags_active_target, out var newHandler, out var newPath, out _, out bool newIsFallback, box);
+            if (KeepsActivitySelection(newHandler, newIsFallback))
+            {
+                // keep the cached image with the tags it was picked with (a click picks again from them)
+                if (scr_System_CentralControl.current.LogPrefs.DLog_Portraits) Debug.Log($"{Owner?.CallName} DrawActivityPortrait keeps selection [{_cache_ActivityPortrait_path}] over same-handler fallback [{newPath}], ignored tags [{String.Join(" ", tags_active)}]");
+                tags_active = prevTags;
+                tags_active_target = prevTargetTags;
+                // live equipment refresh leaves it false, so it is not repeated on every draw
+                if (handler != null) activityUsesMessageEquipment = prevUsesMessageEquipment;
+            }
+            else
+            {
+                _cache_ActivityPortrait = newHandler;
+                _cache_ActivityPortrait_path = newPath;
+                _cache_ActivityPortrait_isFallback = newIsFallback;
+                _cache_ActivityIcon = null;
+            }
         }
         if (box.currentHandler != _cache_ActivityPortrait || box.currentPortrait != _cache_ActivityPortrait_path)
         {
@@ -927,9 +984,10 @@ public class PortraitManager
         }
         else if (box.currentHandler != null && tags_active != null) 
         {
-            GetValidPortraitWithHandler(tags_active, tags_active_target, in _cache_ActivityPortrait, out var ppath, out var ipath, box);
-            if (ppath != "" && ppath != _cache_ActivityPortrait_path)
+            GetValidPortraitWithHandler(tags_active, tags_active_target, in _cache_ActivityPortrait, out var ppath, out var ipath, out bool pathIsFallback, box);
+            if (ppath != "" && ppath != _cache_ActivityPortrait_path && !KeepsActivitySelection(_cache_ActivityPortrait, pathIsFallback))
             {
+                _cache_ActivityPortrait_isFallback = pathIsFallback;
                 _cache_ActivityPortrait_path = ppath;
                 box.Draw(_cache_ActivityPortrait.DrawPortrait(box, _cache_ActivityPortrait_path, lowPriority));
             }
@@ -980,6 +1038,8 @@ public class PortraitManager
         ResetGeneratedAssetHandlers();
         tags_active = new List<string>();
         tags_active_target = new List<string>();
+        activityUsesMessageEquipment = false;
+        scr_System_CampaignManager.current?.CurrentTarget_Box?.QueueEquipmentRefresh(this);
     }
 
     void AddGlobalEquipmentTags(List<string> tags, List<GlobalHandlerEntry> entries)
@@ -1114,7 +1174,8 @@ public class PortraitManager
                 }
                 if (!string.IsNullOrEmpty(ppath) && variantCount > 2) return;
             }
-            DrawActivityPortrait(box, null, true, true);
+            // image handlers pick again from the cached tags (another image of the same context); others collect live tags
+            DrawActivityPortrait(box, null, true, true, box.currentHandler is CharaPortrait_Image);
            // _cache_ActivityPortrait.Click();
         }
     }
@@ -1140,7 +1201,13 @@ public class PortraitManager
     public void DrawPortrait(scr_CharPortraitBox box, I_hasPortrait handler = null)
     {
         if (box.isCurrentTargetEXBox) DrawNeutralPortrait(box);
-        else if (box.isCurrentTargetEXBox || box.isCurrentTargetBox) DrawActivityPortrait(box, handler);
+        else if (box.isCurrentTargetBox)
+        {
+            // A dialogue snapshot can describe an outfit the character has since changed out of.
+            bool refreshLiveEquipment = activityUsesMessageEquipment && handler == null
+                && scr_System_CampaignManager.current?.CurrentViewMode == ViewMode.View_Room;
+            DrawActivityPortrait(box, handler, refreshLiveEquipment);
+        }
         else
         {
             DrawNeutralPortrait(box);
@@ -1430,6 +1497,12 @@ public class PortraitManager
         public string random_portrait_folder = "";
         public string icon_path="";
         [JsonConverter(typeof(StringEnumConverter))] public ImageOrientation image_orientation = ImageOrientation.auto;
+        /// <summary>
+        /// Activity draw: a fallback pick of this handler (variant without tagsMatch, or the default portrait_path / random_portrait_path)
+        /// does not replace a non-fallback image of this handler already selected (PortraitManager.DrawActivityPortrait).
+        /// Generated handlers: portrait_global.keepSelectionOverFallback.
+        /// </summary>
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public bool keepSelectionOverFallback = false;
 
         public override void RebuildInternal()
         {
@@ -1456,6 +1529,7 @@ public class PortraitManager
             newEntry.Disable = this.Disable;
             newEntry.icon_path = this.icon_path;
             newEntry.image_orientation = this.image_orientation;
+            newEntry.keepSelectionOverFallback = this.keepSelectionOverFallback;
             newEntry.Variants = this.Variants;
             newEntry.RequireSelfContextKeys = this.RequireSelfContextKeys;
             newEntry.RequireTargetContextKeys = this.RequireTargetContextKeys;
@@ -1555,7 +1629,14 @@ public class PortraitManager
         /// handler's globalSet. The stop waits for the variants sharing its templateIndex (merged fallback folder copies) first.</param>
         internal string PortraitPath(List<string> tags, scr_CharPortraitBox box, Character_Trainable character, bool anyOrientation, out bool stopped)
         {
+            return PortraitPath(tags, box, character, anyOrientation, out stopped, out _);
+        }
+
+        /// <param name="isFallback">the path came from a variant without tagsMatch or the default portrait_path / random_portrait_path</param>
+        internal string PortraitPath(List<string> tags, scr_CharPortraitBox box, Character_Trainable character, bool anyOrientation, out bool stopped, out bool isFallback)
+        {
             stopped = false;
+            isFallback = false;
             bool portraitOnly = !anyOrientation && image_orientation == ImageOrientation.auto && !BoxAcceptsLandscape(box);
 
             if (this.Variants != null)
@@ -1567,11 +1648,16 @@ public class PortraitManager
                     if (i.ImagePaths.Count == 0 && !i.stopRecursion) continue;
                     if (!i.Validate(tags) || !i.Validate(character)) continue;
                     var paths = portraitOnly ? i.PortraitOnlyImagePaths : i.ImagePaths;
-                    if (paths.Count > 0) return Utility.GetRandomElement(paths);
+                    if (paths.Count > 0)
+                    {
+                        isFallback = i.tagsMatch == null || i.tagsMatch.Count < 1;
+                        return Utility.GetRandomElement(paths);
+                    }
                     if (i.stopRecursion) stopIndex = i.templateIndex;
                 }
                 if (stopIndex != int.MinValue) { stopped = true; return ""; }
             }
+            isFallback = true;
             var portraitOnlyRandom = portraitOnly ? PortraitOnlyRandomPaths : random_portrait_path;
             if (portraitOnlyRandom.Count > 0) return Utility.GetRandomElement(portraitOnlyRandom);
             else return portrait_path;

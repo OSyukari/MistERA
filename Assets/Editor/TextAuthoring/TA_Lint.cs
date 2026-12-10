@@ -6,7 +6,8 @@ using Newtonsoft.Json.Linq;
 /// (Docs/TextAuthoring/Plan_ChangeStore.md §8). Each variant's Requirement is validated on its own (children don't inherit),
 /// so a variant whose conditions contradict an ancestor's can never play. Only rules with a certain failure:
 /// L1 epUnderFailure, L2 epFailureUnderSuccess, L3 tagContradiction, L4 cooldownContradiction (Tree);
-/// L5 epInEventLookup (NoEPLookup: lookups without an action package read as accepted / Accept).
+/// L5 epInEventLookup (NoEPLookup: lookups without an action package read as accepted / Accept);
+/// L6 activeTagsOff (ActiveTags); L7 emotionTags (Emotion: printing nodes without a portrait emotion key).
 /// Findings are reported at the top-most dead variant; paths are relative to the entry ("variants[2].variants[0]"),
 /// ops carry a relative "node" path and a "field" path inside the variant (the builder adds file and JSON path).
 /// </summary>
@@ -232,6 +233,59 @@ public static class TA_Lint
             });
         if (v.variants != null)
             for (int i = 0; i < v.variants.Count; i++) ActiveTagsNode(v.variants[i], $"{path}.variants[{i}]", into);
+    }
+
+    /// <summary>
+    /// L7 emotionTags (TA_Emotions, Templates/emotions.json): a printing node (own responses, portrait not forbidden)
+    /// picks its portrait emotion from its own extraSelfPortraitTags only - no emotion key there = the neutral default
+    /// face (issue "missing"); an extended key without a base fallback = issue "noBase". Exempt: time-stop nodes carrying a
+    /// frozen marker, and nodes whose lines are all placeholders (isPlaceholder, judged by the builder on the texts).
+    /// One finding per entry listing its nodes; no ops - choosing the emotion means reading the lines (coder task).
+    /// </summary>
+    public static void Emotion(ResponseEntry entry, System.Func<List<string>, bool> isPlaceholder, List<JObject> into)
+    {
+        if (entry?.variants == null || !TA_Emotions.Loaded) return;
+        var nodes = new JArray();
+        int missing = 0, noBase = 0;
+        for (int i = 0; i < entry.variants.Count; i++) EmotionNode(entry.variants[i], $"variants[{i}]", isPlaceholder, nodes, ref missing, ref noBase);
+        if (nodes.Count < 1) return;
+        into.Add(new JObject { ["rule"] = "emotionTags", ["path"] = "", ["nodes"] = nodes, ["missing"] = missing, ["noBase"] = noBase });
+    }
+
+    static void EmotionNode(ResponseEntry.Variant v, string path, System.Func<List<string>, bool> isPlaceholder, JArray nodes, ref int missing, ref int noBase)
+    {
+        if (v == null) return;
+        if (v.responses != null && v.responses.Count > 0 && !v.forbidPortaitDisplay && !isPlaceholder(v.responses))
+        {
+            var tags = v.extraSelfPortraitTags;
+            bool frozen = false, anyBase = false, anyExtended = false;
+            if (tags != null)
+                for (int i = 0; i < tags.Count; i++)
+                {
+                    var t = tags[i];
+                    if (TA_Emotions.Frozen.Contains(t)) frozen = true;
+                    if (TA_Emotions.Base.Contains(t)) anyBase = true;
+                    if (TA_Emotions.Extended.Contains(t)) anyExtended = true;
+                }
+            string issue = frozen ? null : !anyBase && !anyExtended ? "missing" : !anyBase ? "noBase" : null;
+            if (issue != null)
+            {
+                if (issue == "missing") missing++; else noBase++;
+                var hints = new JArray();
+                if (tags != null)
+                    for (int i = 0; i < tags.Count; i++)
+                        if (TA_Emotions.LegacyHints.TryGetValue(tags[i], out var h)) hints.Add($"{tags[i]}→{h}");
+                nodes.Add(new JObject
+                {
+                    ["path"] = path, ["issue"] = issue,
+                    ["tags"] = new JArray(tags == null ? new string[0] : tags.ToArray()),
+                    ["keys"] = new JArray(v.responses.ToArray()),
+                    ["hints"] = hints
+                });
+            }
+        }
+        if (v.variants != null)
+            for (int i = 0; i < v.variants.Count; i++) EmotionNode(v.variants[i], $"{path}.variants[{i}]", isPlaceholder, nodes, ref missing, ref noBase);
     }
 
     /// <summary>

@@ -16,6 +16,10 @@
                         }
                     },
                     {
+                        "$type": "TryFindSleepSexNode_Animal, Assembly-CSharp",
+                        "_comment":"horny at sleep time: engage the best reachable target, awake or asleep (Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.4). behaviorOverrideID behavior_sleep_sex_animal / nsfw tag hardcoded in the C# ctor"
+                    },
+                    {
                         "$type": "TryFindSleepNode, Assembly-CSharp",
                         "behaviorOverrideID":"behavior_sleep",
                         "evaluationHeuristic":"ownership_Medium",

@@ -98,6 +98,7 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         //scr_UpdateHandler.current.Observer_PostUpdateTime_4 += InternalUpdate;
         scr_System_CampaignManager.current.Observer_UpdateNotice += OnCentralUpdate;
         scr_System_CampaignManager.current.Observer_CurrentTarget += OnCurrentTargetChange;
+        scr_System_CampaignManager.current.Observer_Peek += OnPeek;
 
         ApplyVisibility();
     }
@@ -208,6 +209,19 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
     {
         // data panels detect stale target themselves, only the visible one rebuilds
         ApplyVisibility();
+    }
+
+    // peek started / ended: the data panels follow the target box (stale ref -> rebuild when shown)
+    private void OnPeek(int refID)
+    {
+        ApplyVisibility();
+    }
+
+    /// <summary> the character the target box shows: the peeked one (scr_System_CampaignManager.PeekCharacter), else the current target </summary>
+    private static Character_Trainable DisplayedChara()
+    {
+        var campaign = scr_System_CampaignManager.current;
+        return campaign.PeekRef > 0 ? campaign.FindInstanceByID(campaign.PeekRef) : campaign.CurrentTarget;
     }
 
     private void InvalidateDataPanels()
@@ -370,7 +384,7 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
 
     private void RebuildIfStale(SubPanel p)
     {
-        Character_Trainable c = scr_System_CampaignManager.current.CurrentTarget;
+        Character_Trainable c = DisplayedChara();
         int view = ViewStamp();
         if (c == null || (builtForRef[p] == c.RefID && builtForView[p] == view)) return;
         builtForRef[p] = c.RefID;
@@ -510,7 +524,8 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
     }
     public void OnPointerClick(PointerEventData eventData)
     {
-        if ((activePanel == SubPanel.None || userHidden) && scr_System_CampaignManager.current.CurrentTarget != null)
+        // the target box runs the click on the portrait it draws - the peeked character's while peeking
+        if ((activePanel == SubPanel.None || userHidden) && DisplayedChara() != null)
         {
             scr_System_CampaignManager.current.NotifyCurrentTargetClick();//.PortraitManager.ActivityClick();
         }

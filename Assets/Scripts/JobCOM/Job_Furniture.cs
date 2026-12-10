@@ -253,6 +253,8 @@ public class Job_Furniture : Job
             if (enter != null) list.Add(enter);
             if (leave != null) list.Add(leave);
         }
+        // injectOnly commands are never offered - only run for the actor who requested them (AcceptsInjected)
+        list.RemoveAll(x => x.injectOnly);
         foreach (COM com in list)
         {
           //  if (com.ParentCOM != null) continue;
@@ -263,6 +265,43 @@ public class Job_Furniture : Job
         return list.Distinct().ToList();
     }
 
+
+    /// <summary>
+    /// An injectOnly command requested here (COM.injectOnly): accepted by a visibility-blocking divider
+    /// (acceptBlockingDividers), furniture tagged with one of acceptFurnitureTags, or furniture offering one of
+    /// acceptFurnitureCOMs. Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.7
+    /// </summary>
+    public override bool AcceptsInjected(COM com)
+    {
+        if (com == null || !com.injectOnly) return false;
+        if (com.acceptBlockingDividers && IsDivider && BlocksVisibility) return true;
+        var tags = ParentInstance?.FurnitureBase?.Tags;
+        if (tags != null)
+            for (int i = 0; i < com.acceptFurnitureTags.Count; i++)
+                if (tags.Contains(com.acceptFurnitureTags[i])) return true;
+        for (int i = 0; i < com.acceptFurnitureCOMs.Count; i++)
+            if (allusableCOM_Contains(com.acceptFurnitureCOMs[i])) return true;
+        return false;
+    }
+
+    /// <summary> per-character avoidance of one spot for one injected command (BehaviorCooldown key) - set on giving up there </summary>
+    public static string AvoidSpotKey(COM com, int furnitureRef) { return $"avoid_{com.ID}_{furnitureRef}"; }
+    public const int AvoidSpotHours = 8;
+
+    /// <summary> c is heading to / at this furniture for an injectOnly command it requested - that command, else null </summary>
+    public COM InjectedCOMFor(int charaRef)
+    {
+        if (!actorRefIDStorage.TryGetValue(charaRef, out var match) || string.IsNullOrEmpty(match.comID)) return null;
+        var com = scr_System_Serializer.current.MasterList.COMs.GetByID(match.comID);
+        return com != null && com.injectOnly ? com : null;
+    }
+
+    /// <summary> c gives up on this spot for its injected command: avoided for AvoidSpotHours (searches skip it) </summary>
+    public void AvoidSpot(Character_Trainable c, COM com)
+    {
+        if (c?.Relationships == null || com == null) return;
+        c.Relationships.BehaviorCooldown(AvoidSpotKey(com, RefID), AvoidSpotHours, 0);
+    }
 
     [NonSerialized][JsonIgnore] public bool hasProductionJob = false;   // public accessible value updated by UpdateAllUsableCOMs
     [NonSerialized][JsonIgnore] public bool isContainer = false;        // public accessible value updated by UpdateAllUsableCOMs
@@ -727,7 +766,8 @@ public class Job_Furniture : Job
 
             if (!allowInvalid)
             {
-                if (!ValidCOMs.Contains(com)) continue;
+                // an injected command is never in ValidCOMs (not offered) - the same room / job checks RefreshValidCOMs runs
+                if (com.injectOnly ? !(com.ValidateRoom(ParentRoom, out _) && com.ValidateJob(this, out _)) : !ValidCOMs.Contains(com)) continue;
                 if (!CanCOMAcceptMoreActor(com, c)) continue;
                 if (!ValidateFloorMaintenance(out var floorReason))
                 {
@@ -858,6 +898,13 @@ public class Job_Furniture : Job
             else if (actorJobComplete.Contains(c.RefID))
             {
                 ss += "actor has completed all commands";
+                return false;
+            }
+            else if (InjectedCOMFor(c.RefID) is COM injected)
+            {
+                // an injected command that can't run here: this spot is avoided, not the whole room blacklisted
+                ss += $"actor cannot run injected {injected.ID} here, avoiding this spot";
+                AvoidSpot(c, injected);
                 return false;
             }
             else

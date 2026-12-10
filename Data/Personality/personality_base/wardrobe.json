@@ -1,6 +1,6 @@
 {
     "_doc": {
-        "purpose": "Default male reactions to being undressed / redressed by someone else (Data/COM_Defs/COM_wardrobe.json). Same layout as personality_default/commands/com_wardrobe.json: <id>_Begin = accepted, <id> with requireEPFailure = refused, <id> otherwise = done; self is silent; redress and undress-all redirect to shared entries."
+        "purpose": "Default male reactions to being undressed / redressed by someone else (Data/COM_Defs/COM_wardrobe.json). Same layout as personality_default/commands/com_wardrobe.json: <id>_Begin = accepted, <id>_Refuse = refused, <id>_After = done (fetched after the clothes changed); self is silent; redress and undress-all redirect to shared entries."
     },
     "Character_Personalities": {
         "looselist": [
@@ -10,10 +10,94 @@
                     "ID": "com_undress_outer_Begin",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_outer_Begin_E_1",
+                                        "pb_com_undress_outer_Begin_E_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_outer_Begin_D_1",
+                                        "pb_com_undress_outer_Begin_D_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_outer_Begin_U_1",
+                                        "pb_com_undress_outer_Begin_U_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfDoer": true,
                             "requirement": {
                                 "requireTargetAction": false
                             },
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
                             "responses": [
                                 "pb_com_undress_outer_Begin_1"
                             ]
@@ -24,6 +108,22 @@
                                 "requireSelfAction": false
                             },
                             "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_outer_Begin_R_1",
+                                        "pb_com_undress_outer_Begin_R_2"
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requirePermission": true
@@ -62,6 +162,9 @@
                         },
                         {
                             "requireSelfOnly": true,
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_undress_outer_Begin_2"
                             ]
@@ -73,7 +176,8 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "ID": "com_undress_outer",
+                    "ID": "com_undress_outer_After",
+                    "templateNote": "accepted result kojo (COM.afterKojo): fetched after the clothes changed, printed after the stat lines - portrait shows the post-change outfit, so write the finished state. Refusals: _Refuse; no plain <COM> key.",
                     "variants": [
                         {
                             "requirement": {
@@ -83,7 +187,8 @@
                                 ]
                             },
                             "extraSelfPortraitTags": [
-                                "sleeping"
+                                "sleeping",
+                                "relaxed"
                             ],
                             "responses": [
                                 "pb_com_undress_outer_D_1"
@@ -107,12 +212,60 @@
                             ]
                         },
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_outer_U_1",
+                                        "pb_com_undress_outer_U_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfDoer": true,
                             "requirement": {
                                 "requireTargetAction": false
                             },
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
                             "responses": [
                                 "pb_com_undress_outer_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_outer_P_1",
+                                        "pb_com_undress_outer_P_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -124,11 +277,44 @@
                             "variants": [
                                 {
                                     "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_outer_R_1",
+                                        "pb_com_undress_outer_R_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（刚被弄醒） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "surprised"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_outer_W_1",
+                                        "pb_com_undress_outer_W_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requirePermission": true
                                     },
                                     "extraSelfPortraitTags": [
                                         "relaxed",
-                                        "smile"
+                                        "smile",
+                                        "confident"
                                     ],
                                     "responses": [
                                         "pb_com_undress_outer_I_1",
@@ -141,7 +327,8 @@
                                     },
                                     "extraSelfPortraitTags": [
                                         "fear",
-                                        "silence"
+                                        "silence",
+                                        "angry"
                                     ],
                                     "responses": [
                                         "pb_com_undress_outer_J_1",
@@ -151,7 +338,9 @@
                             ],
                             "extraSelfPortraitTags": [
                                 "troubled",
-                                "doubt"
+                                "doubt",
+                                "awkward",
+                                "surprised"
                             ],
                             "responses": [
                                 "pb_com_undress_outer_K_1",
@@ -160,6 +349,9 @@
                         },
                         {
                             "requireSelfOnly": true,
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_undress_outer_2"
                             ]
@@ -197,6 +389,24 @@
                             "useActiveTags": false,
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
                             "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（刚被弄醒） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_undress_outer_Refuse_W_1",
+                                        "pb_com_undress_outer_Refuse_W_2"
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requirePermission": true,
@@ -242,6 +452,10 @@
                                 "requireEPSuccess": false
                             },
                             "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
                             "responses": [
                                 "personality_base_com_undress_outer_Refuse_2"
                             ]
@@ -253,6 +467,10 @@
                                 "requireEPSuccess": false
                             },
                             "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ],
                             "responses": [
                                 "personality_base_com_undress_outer_Refuse_3"
                             ]
@@ -270,10 +488,94 @@
                     ],
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_inner_Begin_E_1",
+                                        "pb_com_undress_inner_Begin_E_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_inner_Begin_D_1",
+                                        "pb_com_undress_inner_Begin_D_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_inner_Begin_U_1",
+                                        "pb_com_undress_inner_Begin_U_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfDoer": true,
                             "requirement": {
                                 "requireTargetAction": false
                             },
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
                             "responses": [
                                 "pb_com_undress_inner_Begin_1"
                             ]
@@ -284,6 +586,22 @@
                                 "requireSelfAction": false
                             },
                             "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_inner_Begin_R_1",
+                                        "pb_com_undress_inner_Begin_R_2"
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requirePermission": true
@@ -322,6 +640,9 @@
                         },
                         {
                             "requireSelfOnly": true,
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_undress_inner_Begin_2"
                             ]
@@ -333,7 +654,8 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "ID": "com_undress_inner",
+                    "ID": "com_undress_inner_After",
+                    "templateNote": "accepted result kojo (COM.afterKojo): fetched after the clothes changed, printed after the stat lines - portrait shows the post-change outfit, so write the finished state. Refusals: _Refuse; no plain <COM> key.",
                     "tags": [
                         "nsfw"
                     ],
@@ -346,7 +668,8 @@
                                 ]
                             },
                             "extraSelfPortraitTags": [
-                                "sleeping"
+                                "sleeping",
+                                "relaxed"
                             ],
                             "responses": [
                                 "pb_com_undress_inner_D_1"
@@ -370,12 +693,60 @@
                             ]
                         },
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_inner_U_1",
+                                        "pb_com_undress_inner_U_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfDoer": true,
                             "requirement": {
                                 "requireTargetAction": false
                             },
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
                             "responses": [
                                 "pb_com_undress_inner_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_inner_P_1",
+                                        "pb_com_undress_inner_P_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -387,11 +758,44 @@
                             "variants": [
                                 {
                                     "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_inner_R_1",
+                                        "pb_com_undress_inner_R_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（刚被弄醒） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "shy",
+                                        "surprised"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_inner_W_1",
+                                        "pb_com_undress_inner_W_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requirePermission": true
                                     },
                                     "extraSelfPortraitTags": [
                                         "confident",
-                                        "aroused"
+                                        "aroused",
+                                        "happy"
                                     ],
                                     "responses": [
                                         "pb_com_undress_inner_I_1",
@@ -414,7 +818,9 @@
                             ],
                             "extraSelfPortraitTags": [
                                 "blush",
-                                "troubled"
+                                "troubled",
+                                "shy",
+                                "surprised"
                             ],
                             "responses": [
                                 "pb_com_undress_inner_K_1",
@@ -423,6 +829,9 @@
                         },
                         {
                             "requireSelfOnly": true,
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_undress_inner_2"
                             ]
@@ -463,6 +872,24 @@
                             "useActiveTags": false,
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
                             "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（刚被弄醒） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_undress_inner_Refuse_W_1",
+                                        "pb_com_undress_inner_Refuse_W_2"
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requirePermission": true,
@@ -508,6 +935,10 @@
                                 "requireEPSuccess": false
                             },
                             "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "sad"
+                            ],
                             "responses": [
                                 "personality_base_com_undress_inner_Refuse_2"
                             ]
@@ -519,6 +950,10 @@
                                 "requireEPSuccess": false
                             },
                             "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ],
                             "responses": [
                                 "personality_base_com_undress_inner_Refuse_3"
                             ]
@@ -531,15 +966,100 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_undress_skin_Begin",
+                    "templateNote": "also serves com_undress_all (com_undress_all_* redirect here): keep the text true for stripping everything too. Printed before the clothes change - portrait still shows the old outfit, so write the start of the action only.",
                     "tags": [
                         "nsfw"
                     ],
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_skin_Begin_E_1",
+                                        "pb_com_undress_skin_Begin_E_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_skin_Begin_D_1",
+                                        "pb_com_undress_skin_Begin_D_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_skin_Begin_U_1",
+                                        "pb_com_undress_skin_Begin_U_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfDoer": true,
                             "requirement": {
                                 "requireTargetAction": false
                             },
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "serious"
+                            ],
                             "responses": [
                                 "pb_com_undress_skin_Begin_1"
                             ]
@@ -550,6 +1070,22 @@
                                 "requireSelfAction": false
                             },
                             "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_skin_Begin_R_1",
+                                        "pb_com_undress_skin_Begin_R_2"
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requirePermission": true
@@ -589,6 +1125,10 @@
                         },
                         {
                             "requireSelfOnly": true,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_undress_skin_Begin_2"
                             ]
@@ -600,7 +1140,8 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "ID": "com_undress_skin",
+                    "ID": "com_undress_skin_After",
+                    "templateNote": "accepted result kojo (COM.afterKojo): fetched after the clothes changed, printed after the stat lines - portrait shows the post-change outfit, so write the finished state. Also serves com_undress_all (com_undress_all_* redirect here): keep the text true for stripping everything too. Refusals: _Refuse; no plain <COM> key.",
                     "tags": [
                         "nsfw"
                     ],
@@ -613,7 +1154,8 @@
                                 ]
                             },
                             "extraSelfPortraitTags": [
-                                "sleeping"
+                                "sleeping",
+                                "relaxed"
                             ],
                             "responses": [
                                 "pb_com_undress_skin_D_1"
@@ -637,12 +1179,60 @@
                             ]
                         },
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_skin_U_1",
+                                        "pb_com_undress_skin_U_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfDoer": true,
                             "requirement": {
                                 "requireTargetAction": false
                             },
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
                             "responses": [
                                 "pb_com_undress_skin_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "shy",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_skin_P_1",
+                                        "pb_com_undress_skin_P_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -654,11 +1244,44 @@
                             "variants": [
                                 {
                                     "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_skin_R_1",
+                                        "pb_com_undress_skin_R_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（刚被弄醒） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "shy",
+                                        "surprised"
+                                    ],
+                                    "responses": [
+                                        "pb_com_undress_skin_W_1",
+                                        "pb_com_undress_skin_W_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requirePermission": true
                                     },
                                     "extraSelfPortraitTags": [
                                         "aroused",
-                                        "confident"
+                                        "confident",
+                                        "happy"
                                     ],
                                     "responses": [
                                         "pb_com_undress_skin_I_1",
@@ -671,7 +1294,8 @@
                                     },
                                     "extraSelfPortraitTags": [
                                         "fear",
-                                        "tearful"
+                                        "tearful",
+                                        "sad"
                                     ],
                                     "responses": [
                                         "pb_com_undress_skin_J_1",
@@ -682,7 +1306,9 @@
                             "extraSelfPortraitTags": [
                                 "blush",
                                 "troubled",
-                                "silence"
+                                "silence",
+                                "shy",
+                                "surprised"
                             ],
                             "responses": [
                                 "pb_com_undress_skin_K_1",
@@ -691,6 +1317,9 @@
                         },
                         {
                             "requireSelfOnly": true,
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_undress_skin_2"
                             ]
@@ -703,6 +1332,7 @@
                 "ID": "personality_base",
                 "Entry": {
                     "ID": "com_undress_skin_Refuse",
+                    "templateNote": "also serves com_undress_all (com_undress_all_* redirect here): keep the text true for refusing to strip everything too.",
                     "tags": [
                         "nsfw"
                     ],
@@ -731,6 +1361,24 @@
                             "useActiveTags": false,
                             "_comment": "受方 → 对方（玩家或 NPC） ｜ 拒绝",
                             "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（刚被弄醒） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "fear",
+                                        "angry"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_undress_skin_Refuse_W_1",
+                                        "pb_com_undress_skin_Refuse_W_2"
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requirePermission": true,
@@ -776,6 +1424,10 @@
                                 "requireEPSuccess": false
                             },
                             "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "surprised"
+                            ],
                             "responses": [
                                 "personality_base_com_undress_skin_Refuse_2"
                             ]
@@ -787,6 +1439,10 @@
                                 "requireEPSuccess": false
                             },
                             "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ],
                             "responses": [
                                 "personality_base_com_undress_skin_Refuse_3"
                             ]
@@ -808,11 +1464,11 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "ID": "com_undress_all",
+                    "ID": "com_undress_all_After",
                     "tags": [
                         "nsfw"
                     ],
-                    "RedirectID": "com_undress_skin"
+                    "RedirectID": "com_undress_skin_After"
                 }
             },
             {
@@ -830,14 +1486,98 @@
                 "Entry": {
                     "ID": "com_redress_Begin",
                     "template": "commandAct",
-                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key",
+                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key. Layer-neutral text only (any of the four layers).",
                     "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_redress_Begin_E_1",
+                                        "pb_com_redress_Begin_E_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_redress_Begin_D_1",
+                                        "pb_com_redress_Begin_D_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_redress_Begin_U_1",
+                                        "pb_com_redress_Begin_U_2"
+                                    ]
+                                }
+                            ]
+                        },
                         {
                             "requireSelfDoer": true,
                             "requirement": {
                                 "requireTargetAction": false
                             },
                             "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_redress_Begin_doer_1"
                             ]
@@ -845,6 +1585,9 @@
                         {
                             "requireSelfOnly": true,
                             "_comment": "独自（对象是自己）",
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_redress_Begin_self_1"
                             ]
@@ -856,6 +1599,22 @@
                             },
                             "_comment": "受方 / 兜底（接受，任何状态）",
                             "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "disappointed",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_redress_Begin_R_1",
+                                        "pb_com_redress_Begin_R_2"
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requirePermission": true
@@ -885,9 +1644,9 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "ID": "com_redress",
+                    "ID": "com_redress_After",
                     "template": "commandResult",
-                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key",
+                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key. Accepted result kojo (COM.afterKojo): fetched after the clothes changed, printed after the stat lines - portrait shows the post-change outfit. Layer-neutral text only (any of the four layers).",
                     "variants": [
                         {
                             "requirement": {
@@ -914,10 +1673,39 @@
                                 ]
                             },
                             "extraSelfPortraitTags": [
-                                "sleeping"
+                                "sleeping",
+                                "relaxed"
                             ],
                             "responses": [
                                 "pb_com_redress_D_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_redress_U_1",
+                                        "pb_com_redress_U_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -926,6 +1714,10 @@
                                 "requireTargetAction": false
                             },
                             "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_redress_doer_1"
                             ]
@@ -933,6 +1725,9 @@
                         {
                             "requireSelfOnly": true,
                             "_comment": "独自（对象是自己）",
+                            "extraSelfPortraitTags": [
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_redress_self_1"
                             ]
@@ -947,11 +1742,44 @@
                             "variants": [
                                 {
                                     "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "disappointed",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_redress_R_1",
+                                        "pb_com_redress_R_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（刚被弄醒） → 对方（玩家或 NPC） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "thinking",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_redress_W_1",
+                                        "pb_com_redress_W_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requirePermission": true
                                     },
                                     "extraSelfPortraitTags": [
                                         "smile",
-                                        "relaxed"
+                                        "relaxed",
+                                        "confident"
                                     ],
                                     "responses": [
                                         "pb_com_redress_I_1",
@@ -961,7 +1789,9 @@
                             ],
                             "extraSelfPortraitTags": [
                                 "neutral",
-                                "sigh"
+                                "sigh",
+                                "awkward",
+                                "relaxed"
                             ],
                             "responses": [
                                 "pb_com_redress_K_1",
@@ -976,7 +1806,7 @@
                 "Entry": {
                     "ID": "com_redress_Refuse",
                     "template": "commandRefuse",
-                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key",
+                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key. Layer-neutral text only (any of the four layers).",
                     "variants": [
                         {
                             "requireRefusalContext": "DeclinedOrder",
@@ -997,6 +1827,10 @@
                             },
                             "useActiveTags": false,
                             "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_redress_Refuse_3"
                             ]
@@ -1009,6 +1843,10 @@
                             },
                             "useActiveTags": false,
                             "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
                             "responses": [
                                 "pb_com_redress_Refuse_4"
                             ]
@@ -1019,6 +1857,26 @@
                                 "requireEPSuccess": false,
                                 "allowRecording": true
                             },
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（刚被弄醒） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "disappointed",
+                                        "angry"
+                                    ],
+                                    "useActiveTags": false,
+                                    "responses": [
+                                        "pb_com_redress_Refuse_W_1",
+                                        "pb_com_redress_Refuse_W_2"
+                                    ]
+                                }
+                            ],
                             "extraSelfPortraitTags": [
                                 "troubled",
                                 "angry"
@@ -1042,8 +1900,8 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "ID": "com_redress_outer",
-                    "RedirectID": "com_redress"
+                    "ID": "com_redress_outer_After",
+                    "RedirectID": "com_redress_After"
                 }
             },
             {
@@ -1063,8 +1921,8 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "ID": "com_redress_inner",
-                    "RedirectID": "com_redress"
+                    "ID": "com_redress_inner_After",
+                    "RedirectID": "com_redress_After"
                 }
             },
             {
@@ -1084,8 +1942,8 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "ID": "com_redress_skin",
-                    "RedirectID": "com_redress"
+                    "ID": "com_redress_skin_After",
+                    "RedirectID": "com_redress_After"
                 }
             },
             {
@@ -1105,8 +1963,8 @@
             {
                 "ID": "personality_base",
                 "Entry": {
-                    "ID": "com_redress_all",
-                    "RedirectID": "com_redress"
+                    "ID": "com_redress_all_After",
+                    "RedirectID": "com_redress_After"
                 }
             },
             {
@@ -1115,7 +1973,889 @@
                     "ID": "com_redress_all_Refuse",
                     "RedirectID": "com_redress_Refuse"
                 }
-            }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_outer_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_outer_Tryjoin_1",
+                                "pb_com_undress_outer_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_outer_Tryjoin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_outer_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_undress_outer_Joined_1",
+                                "pb_com_undress_outer_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_outer_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_outer_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_outer_Join_Refused_1",
+                                "pb_com_undress_outer_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_outer_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_outer_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 → 加入者 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_outer_Join_1",
+                                "pb_com_undress_outer_Join_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_undress_outer_Join_3",
+                                "pb_com_undress_outer_Join_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_outer_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 → 未能加入的人 ｜ 未能加入",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_undress_outer_JoinFailed_1",
+                                "pb_com_undress_outer_JoinFailed_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_undress_outer_JoinFailed_3",
+                                "pb_com_undress_outer_JoinFailed_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_inner_Tryjoin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_inner_Tryjoin_1",
+                                "pb_com_undress_inner_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_inner_Tryjoin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_inner_Joined",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_undress_inner_Joined_1",
+                                "pb_com_undress_inner_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_inner_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_inner_Join_Refused",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_inner_Join_Refused_1",
+                                "pb_com_undress_inner_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_inner_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_inner_Join",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 → 加入者 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_inner_Join_1",
+                                "pb_com_undress_inner_Join_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_undress_inner_Join_3",
+                                "pb_com_undress_inner_Join_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_inner_JoinFailed",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 → 未能加入的人 ｜ 未能加入",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_undress_inner_JoinFailed_1",
+                                "pb_com_undress_inner_JoinFailed_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_undress_inner_JoinFailed_3",
+                                "pb_com_undress_inner_JoinFailed_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_skin_Tryjoin",
+                    "templateNote": "also serves com_undress_all (com_undress_all_* redirect here): keep the text true for stripping everything too.",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_skin_Tryjoin_1",
+                                "pb_com_undress_skin_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_skin_Tryjoin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_skin_Joined",
+                    "templateNote": "also serves com_undress_all (com_undress_all_* redirect here): keep the text true for stripping everything too.",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_skin_Joined_1",
+                                "pb_com_undress_skin_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_skin_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_skin_Join_Refused",
+                    "templateNote": "also serves com_undress_all (com_undress_all_* redirect here): keep the text true for stripping everything too.",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_skin_Join_Refused_1",
+                                "pb_com_undress_skin_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_undress_skin_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_skin_Join",
+                    "templateNote": "also serves com_undress_all (com_undress_all_* redirect here): keep the text true for stripping everything too.",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 → 加入者 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_undress_skin_Join_1",
+                                "pb_com_undress_skin_Join_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_undress_skin_Join_3",
+                                "pb_com_undress_skin_Join_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_skin_JoinFailed",
+                    "templateNote": "also serves com_undress_all (com_undress_all_* redirect here): keep the text true for stripping everything too.",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 → 未能加入的人 ｜ 未能加入",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pb_com_undress_skin_JoinFailed_1",
+                                "pb_com_undress_skin_JoinFailed_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_undress_skin_JoinFailed_3",
+                                "pb_com_undress_skin_JoinFailed_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_all_Tryjoin",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "RedirectID": "com_undress_skin_Tryjoin"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_all_Joined",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "RedirectID": "com_undress_skin_Joined"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_all_Join_Refused",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "RedirectID": "com_undress_skin_Join_Refused"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_all_Join",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "RedirectID": "com_undress_skin_Join"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_undress_all_JoinFailed",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "RedirectID": "com_undress_skin_JoinFailed"
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_redress_Tryjoin",
+                    "template": "interaction",
+                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key. Layer-neutral text only (any of the four layers).",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_redress_Tryjoin_1",
+                                "pb_com_redress_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_redress_Tryjoin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_redress_Joined",
+                    "template": "interaction",
+                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key. Layer-neutral text only (any of the four layers).",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_redress_Joined_1",
+                                "pb_com_redress_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_redress_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_redress_Join_Refused",
+                    "template": "interaction",
+                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key. Layer-neutral text only (any of the four layers).",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_redress_Join_Refused_1",
+                                "pb_com_redress_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "_comment": "兜底分支",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_redress_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_redress_Join",
+                    "template": "commandJoin",
+                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key. Layer-neutral text only (any of the four layers).",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 → 加入者 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_redress_Join_1",
+                                "pb_com_redress_Join_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_redress_Join_3",
+                                "pb_com_redress_Join_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_redress_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "templateNote": "shared by com_redress_outer / inner / skin / all (RedirectID); set by hand - not a command key. Layer-neutral text only (any of the four layers).",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 → 未能加入的人 ｜ 未能加入",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_redress_JoinFailed_1",
+                                "pb_com_redress_JoinFailed_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_redress_JoinFailed_3",
+                                "pb_com_redress_JoinFailed_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_outer_Tryjoin", "RedirectID": "com_redress_Tryjoin" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_outer_Joined", "RedirectID": "com_redress_Joined" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_outer_Join_Refused", "RedirectID": "com_redress_Join_Refused" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_outer_Join", "RedirectID": "com_redress_Join" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_outer_JoinFailed", "RedirectID": "com_redress_JoinFailed" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_inner_Tryjoin", "RedirectID": "com_redress_Tryjoin" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_inner_Joined", "RedirectID": "com_redress_Joined" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_inner_Join_Refused", "RedirectID": "com_redress_Join_Refused" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_inner_Join", "RedirectID": "com_redress_Join" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_inner_JoinFailed", "RedirectID": "com_redress_JoinFailed" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_skin_Tryjoin", "RedirectID": "com_redress_Tryjoin" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_skin_Joined", "RedirectID": "com_redress_Joined" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_skin_Join_Refused", "RedirectID": "com_redress_Join_Refused" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_skin_Join", "RedirectID": "com_redress_Join" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_skin_JoinFailed", "RedirectID": "com_redress_JoinFailed" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_all_Tryjoin", "RedirectID": "com_redress_Tryjoin" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_all_Joined", "RedirectID": "com_redress_Joined" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_all_Join_Refused", "RedirectID": "com_redress_Join_Refused" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_all_Join", "RedirectID": "com_redress_Join" } },
+            { "ID": "personality_base", "Entry": { "ID": "com_redress_all_JoinFailed", "RedirectID": "com_redress_JoinFailed" } }
         ]
     },
     "Dictionary": {
@@ -1197,35 +2937,173 @@
                 "pb_com_undress_outer_Refuse_rec_2": "$self$拍开$target$伸向衣领的手。\n\"我自己穿着就行，不用你脱。\"",
                 "pb_com_undress_skin_Refuse_rec_1": "$self$紧紧护住贴身遮蔽，眼神带着戒备。\n\"到这里为止吧，别再脱了。\"",
                 "pb_com_undress_skin_Refuse_rec_2": "$self$用力挣开$target$的手，往后缩去。\n\"不行，绝对不行！\"",
-                "pb_com_undress_outer_Begin_1": "(unimplemented)",
-                "pb_com_undress_outer_Begin_2": "(unimplemented)",
-                "pb_com_undress_outer_1": "(unimplemented)",
-                "pb_com_undress_outer_2": "(unimplemented)",
-                "pb_com_undress_inner_Begin_1": "(unimplemented)",
-                "pb_com_undress_inner_Begin_2": "(unimplemented)",
-                "pb_com_undress_inner_1": "(unimplemented)",
-                "pb_com_undress_inner_2": "(unimplemented)",
-                "pb_com_undress_skin_Begin_1": "(unimplemented)",
-                "pb_com_undress_skin_Begin_2": "(unimplemented)",
-                "pb_com_undress_skin_1": "(unimplemented)",
-                "pb_com_undress_skin_2": "(unimplemented)",
-                "personality_base_com_undress_inner_Refuse_1": "(unimplemented)",
-                "personality_base_com_undress_outer_Refuse_1": "(unimplemented)",
-                "personality_base_com_undress_skin_Refuse_1": "(unimplemented)",
-                "personality_base_com_undress_inner_Refuse_2": "(unimplemented)",
-                "personality_base_com_undress_inner_Refuse_3": "(unimplemented)",
-                "personality_base_com_undress_skin_Refuse_2": "(unimplemented)",
-                "personality_base_com_undress_skin_Refuse_3": "(unimplemented)",
-                "personality_base_com_undress_outer_Refuse_2": "(unimplemented)",
-                "personality_base_com_undress_outer_Refuse_3": "(unimplemented)",
-                "pb_com_redress_Begin_doer_1": "(unimplemented)",
-                "pb_com_redress_Begin_self_1": "(unimplemented)",
-                "pb_com_redress_doer_1": "(unimplemented)",
-                "pb_com_redress_self_1": "(unimplemented)",
-                "pb_com_redress_Refuse_1": "(unimplemented)",
-                "pb_com_redress_Refuse_2": "(unimplemented)",
-                "pb_com_redress_Refuse_3": "(unimplemented)",
-                "pb_com_redress_Refuse_4": "(unimplemented)"
+                "pb_com_undress_outer_Begin_1": "$self$伸手解开$target$外套的扣子：“我帮你脱。”",
+                "pb_com_undress_outer_Begin_2": "$self$扯开外套的扣子：“热死了，脱了。”",
+                "pb_com_undress_outer_1": "$self$把外套搭在臂弯：“好了，我帮你拿着。”",
+                "pb_com_undress_outer_2": "$self$把外套随手一搭，舒展了一下肩膀。",
+                "pb_com_undress_inner_Begin_1": "$self$伸手去解$target$的衣扣：“别动，我来。”",
+                "pb_com_undress_inner_Begin_2": "$self$一把扯起上衣，准备脱下来。",
+                "pb_com_undress_inner_1": "$self$把脱下的衣服丢到一边：“行了。”",
+                "pb_com_undress_inner_2": "$self$把衣服叠好放到一旁，只穿着贴身衣物松了口气。",
+                "pb_com_undress_skin_Begin_1": "$self$有些不自在地伸手，去拉$target$最后的贴身衣物。",
+                "pb_com_undress_skin_Begin_2": "$self$深吸一口气，把手伸向最后的贴身衣物。",
+                "pb_com_undress_skin_1": "$self$把褪下的贴身衣物放到一边，别开了视线。",
+                "pb_com_undress_skin_2": "$self$脱下最后的贴身衣物，舒展了一下身体。",
+                "personality_base_com_undress_inner_Refuse_1": "“衣服就不脱了吧。”$self$把衣襟拉紧了些，拒绝了$target$。",
+                "personality_base_com_undress_outer_Refuse_1": "“外套就不脱了，这样挺好。”$self$摆了摆手，没有照做。",
+                "personality_base_com_undress_skin_Refuse_1": "“这个可不行，我不脱。”$self$干脆地拒绝了$target$。",
+                "personality_base_com_undress_inner_Refuse_2": "$self$尴尬地挠了挠头：“抱歉，是我急了。”",
+                "personality_base_com_undress_inner_Refuse_3": "$self$犹豫了一下，还是没有脱衣服。",
+                "personality_base_com_undress_skin_Refuse_2": "$self$立刻松手退开：“好好好，我不动了。”",
+                "personality_base_com_undress_skin_Refuse_3": "$self$想了想，还是没有脱下贴身衣物。",
+                "personality_base_com_undress_outer_Refuse_2": "$self$收回手，耸了耸肩：“行，不脱就不脱。”",
+                "personality_base_com_undress_outer_Refuse_3": "$self$摸了摸外套，还是决定穿着。",
+                "pb_com_redress_Begin_doer_1": "$self$拿起衣服递到$target$面前：“来，抬手。”",
+                "pb_com_redress_Begin_self_1": "$self$拿起衣服，开始往身上套。",
+                "pb_com_redress_doer_1": "$self$拍了拍$target$的肩：“好了，穿整齐了。”",
+                "pb_com_redress_self_1": "$self$把衣服穿好，理了理衣领。",
+                "pb_com_redress_Refuse_1": "“现在还不想穿，等会儿再说。”$self$摆了摆手。",
+                "pb_com_redress_Refuse_2": "“不用你帮我穿，我自己来。”$self$推开了$target$的手。",
+                "pb_com_redress_Refuse_3": "$self$把衣服放下：“行，那你自己来吧。”",
+                "pb_com_redress_Refuse_4": "$self$看了看衣服，还是没穿：“等会儿再说。”",
+                "pb_com_undress_outer_Begin_E_1": "$self$定在原地一动不动，外套被解开也毫无反应。",
+                "pb_com_undress_outer_Begin_E_2": "$self$维持着静止的姿势，任由$target$拉开了外套。",
+                "pb_com_undress_outer_Begin_D_1": "$self$睡得正沉，外套被解开时只是含糊地哼了一声。",
+                "pb_com_undress_outer_Begin_D_2": "$self$翻了个身，对正被脱下的外套毫无察觉。",
+                "pb_com_undress_outer_Begin_U_1": "$self$昏迷不醒，外套被解开时身体软软地任人摆布。",
+                "pb_com_undress_outer_Begin_U_2": "$self$毫无意识，头歪向一边，任由$target$拉下外套。",
+                "pb_com_undress_outer_Begin_R_1": "“喂，你想干什么？”$self$挣了挣被绑住的手，瞪着$target$。",
+                "pb_com_undress_outer_Begin_R_2": "$self$被绑着动弹不得，只能咬牙看着外套被解开。",
+                "pb_com_undress_outer_U_1": "外套被脱下后，$self$依旧昏迷不醒地靠在原处。",
+                "pb_com_undress_outer_U_2": "$self$毫无知觉，只剩里面的衣服贴在身上。",
+                "pb_com_undress_outer_R_1": "外套被扔到一旁，$self$被绑着，只能冷冷地盯着$target$。",
+                "pb_com_undress_outer_R_2": "“满意了？”$self$扯了扯绑住的手腕，语气冰冷。",
+                "pb_com_undress_outer_W_1": "$self$迷迷糊糊地醒过来，发现外套没了：“……你脱我外套干嘛？”",
+                "pb_com_undress_outer_W_2": "$self$被凉意弄醒，揉着眼睛看向$target$：“下次先叫醒我。”",
+                "pb_com_undress_outer_P_1": "$self$把脱下的外套搭在一边，看向$target$：“你也脱了？那正好。”",
+                "pb_com_undress_outer_P_2": "“确实轻快多了。”$self$活动着肩膀朝$target$笑了笑。",
+                "pb_com_undress_outer_Refuse_W_1": "$self$猛地惊醒，一把按住外套：“你干什么？趁我睡着动手？”",
+                "pb_com_undress_outer_Refuse_W_2": "“别碰！”$self$刚醒就拍开了$target$的手。",
+                "pb_com_undress_outer_Tryjoin_1": "$self$走过来看了看$target$：“脱外套？我也一起吧。”",
+                "pb_com_undress_outer_Tryjoin_2": "“屋里挺热的，我也脱了外套吧？”$self$朝$target$问道。",
+                "pb_com_undress_outer_Tryjoin_3": "$self$走近几步：“需要帮忙吗？”",
+                "pb_com_undress_outer_Joined_1": "“行，那我也脱了。”$self$利落地脱下外套。",
+                "pb_com_undress_outer_Joined_2": "$self$把外套往旁边一搭：“轻快多了。”",
+                "pb_com_undress_outer_Joined_3": "$self$走过来搭了把手。",
+                "pb_com_undress_outer_Join_Refused_1": "“行吧，那我就不凑热闹了。”$self$耸了耸肩。",
+                "pb_com_undress_outer_Join_Refused_2": "$self$点点头退开：“那你先忙。”",
+                "pb_com_undress_outer_Join_Refused_3": "“那我先走了。”$self$转身离开。",
+                "pb_com_undress_outer_Join_1": "$self$朝$target$点点头：“你也脱外套？一起吧。”",
+                "pb_com_undress_outer_Join_2": "“人多也好，省得就我一个。”$self$笑了笑。",
+                "pb_com_undress_outer_Join_3": "$self$朝$target$扬了扬下巴：“来得正好，你也脱了吧。”",
+                "pb_com_undress_outer_Join_4": "“行啊，一起。”$self$让开了点位置。",
+                "pb_com_undress_outer_JoinFailed_1": "$self$摆了摆手：“这边不方便，你先等等。”",
+                "pb_com_undress_outer_JoinFailed_2": "“现在不太合适，下次吧。”$self$对$target$说。",
+                "pb_com_undress_outer_JoinFailed_3": "“人够了，你不用过来。”$self$朝$target$摆摆手。",
+                "pb_com_undress_outer_JoinFailed_4": "$self$回头看了$target$一眼：“先去忙别的吧。”",
+                "pb_com_undress_inner_Begin_E_1": "$self$凝固在原地，衣扣被一颗颗解开也毫无知觉。",
+                "pb_com_undress_inner_Begin_E_2": "静止的$self$任由$target$掀起了衣服。",
+                "pb_com_undress_inner_Begin_D_1": "$self$睡得很沉，衣服被掀起时只是皱了皱眉。",
+                "pb_com_undress_inner_Begin_D_2": "$self$在睡梦中嘟囔了一句，对正被脱下的衣服毫无察觉。",
+                "pb_com_undress_inner_Begin_U_1": "$self$昏迷着，衣服被解开时手臂无力地垂落。",
+                "pb_com_undress_inner_Begin_U_2": "$self$毫无意识，任由$target$把衣服从身上褪下。",
+                "pb_com_undress_inner_Begin_R_1": "“住手！”$self$拼命扭动被绑住的身体，却躲不开$target$的手。",
+                "pb_com_undress_inner_Begin_R_2": "$self$被绑得死死的，只能涨红着脸看着衣扣被解开。",
+                "pb_com_undress_inner_U_1": "衣服被脱下后，$self$依旧昏迷不醒，赤裸的上身随呼吸微微起伏。",
+                "pb_com_undress_inner_U_2": "$self$毫无意识，对自己只剩贴身衣物全然不知。",
+                "pb_com_undress_inner_R_1": "$self$被绑着光着上身，咬牙别过脸去。",
+                "pb_com_undress_inner_R_2": "“……你给我记着。”$self$挣了挣绳子，脸涨得通红。",
+                "pb_com_undress_inner_W_1": "$self$被冷醒，低头一看只剩贴身衣物：“喂，你趁我睡着干什么了？”",
+                "pb_com_undress_inner_W_2": "$self$猛地坐起来，抓过衣服挡在身前：“至少先叫醒我啊！”",
+                "pb_com_undress_inner_P_1": "$self$把衣服丢到一边，瞥了$target$一眼：“都脱了，然后呢？”",
+                "pb_com_undress_inner_P_2": "“热死了，早该脱了。”$self$光着上身朝$target$咧嘴一笑。",
+                "pb_com_undress_inner_Refuse_W_1": "$self$惊醒过来，慌忙拉住衣服：“喂！你想干嘛！”",
+                "pb_com_undress_inner_Refuse_W_2": "$self$瞬间清醒，推开$target$的手：“谁让你乱脱的？”",
+                "pb_com_undress_inner_Tryjoin_1": "$self$看了看$target$：“要脱衣服？我也一起吧。”",
+                "pb_com_undress_inner_Tryjoin_2": "“挺热的，我也脱了上衣吧？”$self$问道。",
+                "pb_com_undress_inner_Tryjoin_3": "$self$走近几步：“要帮忙吗？”",
+                "pb_com_undress_inner_Joined_1": "“行，我也脱了。”$self$一把扯下了上衣。",
+                "pb_com_undress_inner_Joined_2": "$self$光着膀子活动了一下：“凉快。”",
+                "pb_com_undress_inner_Joined_3": "$self$走过来帮忙收拾衣服。",
+                "pb_com_undress_inner_Join_Refused_1": "“好吧，那我还是穿着。”$self$放下了手。",
+                "pb_com_undress_inner_Join_Refused_2": "$self$耸耸肩：“随你。”",
+                "pb_com_undress_inner_Join_Refused_3": "“那我先去别处了。”$self$转身离开。",
+                "pb_com_undress_inner_Join_1": "$self$有点不自在地看向$target$：“你也一起脱？……那行吧。”",
+                "pb_com_undress_inner_Join_2": "“大家都脱倒也没那么别扭了。”$self$挠了挠头。",
+                "pb_com_undress_inner_Join_3": "$self$朝$target$招招手：“正好，一起脱了吧。”",
+                "pb_com_undress_inner_Join_4": "“来吧，别光看着。”$self$笑着说。",
+                "pb_com_undress_inner_JoinFailed_1": "$self$拉了拉衣服：“这会儿不方便，你先别过来。”",
+                "pb_com_undress_inner_JoinFailed_2": "“现在不行。”$self$别开了视线。",
+                "pb_com_undress_inner_JoinFailed_3": "“不用你也跟着脱。”$self$对$target$摆了摆手。",
+                "pb_com_undress_inner_JoinFailed_4": "$self$回头说道：“这边很快就好，你等会儿。”",
+                "pb_com_undress_skin_Begin_E_1": "$self$一动不动地凝固着，连最后的贴身衣物被拉下也毫无反应。",
+                "pb_com_undress_skin_Begin_E_2": "静止的$self$对$target$伸向贴身衣物的手全无察觉。",
+                "pb_com_undress_skin_Begin_D_1": "$self$仍在熟睡，对贴身衣物被拉下毫无察觉。",
+                "pb_com_undress_skin_Begin_D_2": "$self$在睡梦中翻了个身，正好方便了$target$动手。",
+                "pb_com_undress_skin_Begin_U_1": "$self$昏迷不醒，最后的遮挡被褪下时也毫无反应。",
+                "pb_com_undress_skin_Begin_U_2": "$self$软绵绵地躺着，任由$target$拉下贴身衣物。",
+                "pb_com_undress_skin_Begin_R_1": "“你敢！”$self$拼命挣扎，绳子却勒得更紧了。",
+                "pb_com_undress_skin_Begin_R_2": "$self$被绑着无处可躲，屈辱地别过脸去。",
+                "pb_com_undress_skin_U_1": "$self$一丝不挂地昏迷着，对自己被剥光毫无知觉。",
+                "pb_com_undress_skin_U_2": "$self$赤裸着躺在原处，依旧没有醒来的迹象。",
+                "pb_com_undress_skin_R_1": "$self$被绑着一丝不挂，羞愤得浑身发抖：“混蛋……”",
+                "pb_com_undress_skin_R_2": "$self$死死咬着牙，别过脸不去看$target$。",
+                "pb_com_undress_skin_W_1": "$self$被冷醒，发现自己全身赤裸，脸一下子红了：“你、你干了什么！？”",
+                "pb_com_undress_skin_W_2": "$self$慌忙抓过东西遮住下身，瞪着$target$：“下次先叫醒我！”",
+                "pb_com_undress_skin_P_1": "$self$脱得一丝不挂，有些不自在地瞥了眼$target$：“……你也脱光了啊。”",
+                "pb_com_undress_skin_P_2": "“都这样了，也没什么好遮的。”$self$挠了挠头，耳根有点红。",
+                "pb_com_undress_skin_Refuse_W_1": "$self$一下子惊醒，死死护住身体：“你疯了吗！”",
+                "pb_com_undress_skin_Refuse_W_2": "“住手！”$self$猛地坐起来，把$target$推开。",
+                "pb_com_undress_skin_Tryjoin_1": "$self$看了看$target$，犹豫了一下：“要全脱？……那我也一起吧。”",
+                "pb_com_undress_skin_Tryjoin_2": "“都到这一步了，我也脱光算了？”$self$问道。",
+                "pb_com_undress_skin_Tryjoin_3": "$self$走近几步：“还需要人吗？”",
+                "pb_com_undress_skin_Joined_1": "“行，那我也全脱了。”$self$红着耳根脱下了最后的衣物。",
+                "pb_com_undress_skin_Joined_2": "$self$一丝不挂地站着，干咳了一声：“……这下扯平了。”",
+                "pb_com_undress_skin_Joined_3": "$self$走过来，帮忙把衣服收到一边。",
+                "pb_com_undress_skin_Join_Refused_1": "“行吧，那我就不脱了。”$self$像是松了口气。",
+                "pb_com_undress_skin_Join_Refused_2": "$self$点点头：“明白，我不打扰了。”",
+                "pb_com_undress_skin_Join_Refused_3": "“那我先走了。”$self$转身离开。",
+                "pb_com_undress_skin_Join_1": "$self$红着脸别过头：“你也要脱光？……随你吧。”",
+                "pb_com_undress_skin_Join_2": "“既然大家都一样，也就没什么好害臊的了。”$self$嘟囔道。",
+                "pb_com_undress_skin_Join_3": "$self$朝$target$挑了挑眉：“来了？一起脱了吧。”",
+                "pb_com_undress_skin_Join_4": "“行，一块儿脱光省事。”$self$说着让开位置。",
+                "pb_com_undress_skin_JoinFailed_1": "$self$赶紧遮住身体：“别过来！现在不行！”",
+                "pb_com_undress_skin_JoinFailed_2": "“这种时候就别凑过来了。”$self$红着脸说。",
+                "pb_com_undress_skin_JoinFailed_3": "“不用你跟着脱，你先出去。”$self$对$target$说。",
+                "pb_com_undress_skin_JoinFailed_4": "$self$摆了摆手：“人够了。”",
+                "pb_com_redress_Begin_E_1": "$self$凝固在原地，被$target$套上衣服也毫无反应。",
+                "pb_com_redress_Begin_E_2": "静止的$self$任由$target$替他穿上衣服。",
+                "pb_com_redress_Begin_D_1": "$self$睡得正香，衣服被套上时只是动了动肩膀。",
+                "pb_com_redress_Begin_D_2": "$self$在睡梦中哼了一声，对正被穿上的衣服毫无察觉。",
+                "pb_com_redress_Begin_U_1": "$self$昏迷不醒，任由$target$抬起手臂套进袖子。",
+                "pb_com_redress_Begin_U_2": "$self$毫无意识，身体软软地靠着，让$target$替他穿衣。",
+                "pb_com_redress_Begin_R_1": "“穿衣服就穿衣服，先把我松开。”$self$不耐烦地扭了扭被绑的手。",
+                "pb_com_redress_Begin_R_2": "$self$被绑着动不了，只能冷着脸任由$target$摆弄。",
+                "pb_com_redress_U_1": "衣服已经替他穿好，$self$依旧昏迷不醒。",
+                "pb_com_redress_U_2": "$self$毫无知觉，被穿戴整齐后仍软软地靠着。",
+                "pb_com_redress_R_1": "衣服穿好了，$self$冷着脸扯了扯绳子：“现在能松开了吧？”",
+                "pb_com_redress_R_2": "$self$身上暖和了些，眼神却依旧警惕。",
+                "pb_com_redress_W_1": "$self$醒过来，发现衣服已经穿好了：“……你帮我穿的？”",
+                "pb_com_redress_W_2": "$self$揉了揉眼睛坐起来：“我睡得这么死吗……谢了。”",
+                "pb_com_redress_Refuse_W_1": "$self$迷迷糊糊醒来，推开$target$：“别折腾了，让我再睡会儿。”",
+                "pb_com_redress_Refuse_W_2": "“……干嘛？”$self$皱着眉躲开了伸来的衣服。",
+                "pb_com_redress_Tryjoin_1": "$self$看了看$target$：“穿衣服？我也一起穿上吧。”",
+                "pb_com_redress_Tryjoin_2": "“是有点冷，我也把衣服穿上？”$self$问道。",
+                "pb_com_redress_Tryjoin_3": "$self$走过来：“要帮忙吗？”",
+                "pb_com_redress_Joined_1": "“行，那我也穿上。”$self$利落地套上了衣服。",
+                "pb_com_redress_Joined_2": "$self$扣好扣子：“这下暖和了。”",
+                "pb_com_redress_Joined_3": "$self$走过来帮忙递衣服。",
+                "pb_com_redress_Join_Refused_1": "“好吧，那我等会儿再穿。”$self$耸了耸肩。",
+                "pb_com_redress_Join_Refused_2": "$self$点点头：“那你先。”",
+                "pb_com_redress_Join_Refused_3": "“那我先去别处了。”$self$转身走开。",
+                "pb_com_redress_Join_1": "$self$朝$target$点点头：“你也穿？一起吧。”",
+                "pb_com_redress_Join_2": "“正好，一起穿好别着凉。”$self$说。",
+                "pb_com_redress_Join_3": "$self$朝$target$抬了抬下巴：“你也把衣服穿上吧。”",
+                "pb_com_redress_Join_4": "“来，一起穿好。”$self$让开了点位置。",
+                "pb_com_redress_JoinFailed_1": "$self$摆摆手：“这边挤，你等会儿。”",
+                "pb_com_redress_JoinFailed_2": "“先别过来，马上就好。”$self$说。",
+                "pb_com_redress_JoinFailed_3": "“不用了，这边人手够。”$self$对$target$说。",
+                "pb_com_redress_JoinFailed_4": "$self$回头看了一眼：“你先忙你的吧。”"
             },
             "en-us": {
                 "pb_com_undress_outer_Begin_A_1": "$self$ spreads his arms easily. \"Sure, it's a bit warm anyway.\"",
@@ -1297,7 +3175,180 @@
                 "pb_com_redress_I_1": "$self$ straightens his collar and nods, satisfied.",
                 "pb_com_redress_I_2": "\"Thanks.\" $self$ says casually.",
                 "pb_com_redress_K_1": "$self$ lets out a breath and straightens his clothes.",
-                "pb_com_redress_K_2": "\"...Thanks.\" $self$ mumbles awkwardly."
+                "pb_com_redress_K_2": "\"...Thanks.\" $self$ mumbles awkwardly.",
+                "pb_com_undress_outer_2": "$self$ tosses his jacket aside and stretches his shoulders.",
+                "pb_com_undress_outer_Begin_1": "$self$ reaches over and unbuttons $target$'s jacket. \"I'll get it for you.\"",
+                "pb_com_undress_outer_Begin_2": "$self$ yanks his jacket open. \"Way too hot. It's coming off.\"",
+                "pb_com_undress_outer_1": "$self$ drapes the jacket over his arm. \"There. I'll hold it for you.\"",
+                "pb_com_undress_inner_Begin_1": "$self$ reaches for $target$'s buttons. \"Hold still, I've got it.\"",
+                "pb_com_undress_inner_Begin_2": "$self$ grabs the hem of his shirt, ready to pull it off.",
+                "pb_com_undress_inner_1": "$self$ tosses the clothes aside. \"Done.\"",
+                "pb_com_undress_skin_Begin_1": "A little awkwardly, $self$ reaches for $target$'s last layer.",
+                "pb_com_undress_skin_Begin_2": "$self$ takes a deep breath and reaches for his last layer.",
+                "pb_com_undress_skin_1": "$self$ sets the underwear aside and looks away.",
+                "personality_base_com_undress_outer_Refuse_2": "$self$ pulls his hand back and shrugs. \"Fine, keep it on.\"",
+                "personality_base_com_undress_outer_Refuse_3": "$self$ touches his jacket, then decides to keep it on.",
+                "personality_base_com_undress_inner_Refuse_2": "$self$ scratches his head awkwardly. \"Sorry, got ahead of myself.\"",
+                "personality_base_com_undress_inner_Refuse_3": "$self$ hesitates, then decides to keep his shirt on.",
+                "personality_base_com_undress_skin_Refuse_2": "$self$ lets go at once and backs off. \"Okay, okay, hands off.\"",
+                "personality_base_com_undress_skin_Refuse_3": "$self$ thinks better of it and keeps his underwear on.",
+                "pb_com_redress_Begin_doer_1": "$self$ holds the clothes out to $target$. \"Here, arms up.\"",
+                "pb_com_redress_Begin_self_1": "$self$ picks up his clothes and starts pulling them on.",
+                "pb_com_redress_doer_1": "$self$ pats $target$ on the shoulder. \"There, all dressed.\"",
+                "pb_com_redress_Refuse_3": "$self$ puts the clothes down. \"Fine, do it yourself then.\"",
+                "pb_com_redress_Refuse_4": "$self$ looks at his clothes but doesn't put them on. \"Later.\"",
+                "pb_com_undress_inner_Refuse_rec_1": "$self$ holds his underclothes in place and warily steps back.\n\"Not those. Hands off!\"",
+                "pb_com_undress_inner_Refuse_rec_2": "$self$ crosses his arms over his chest and shakes his head.\n\"That stays on. No way.\"",
+                "pb_com_undress_outer_Refuse_rec_1": "$self$ pulls his jacket closed and backs away.\n\"Leave my jacket alone. It's cold.\"",
+                "pb_com_undress_outer_Refuse_rec_2": "$self$ swats $target$'s hand away from his collar.\n\"I'm fine wearing it. You don't need to take it off.\"",
+                "pb_com_undress_skin_Refuse_rec_1": "$self$ guards his last layer tightly, eyes wary.\n\"That's far enough. No more.\"",
+                "pb_com_undress_skin_Refuse_rec_2": "$self$ wrenches free of $target$'s hands and shrinks back.\n\"No. Absolutely not!\"",
+                "pb_com_undress_inner_2": "$self$ folds his shirt and sets it aside, relaxing in just his underwear.",
+                "pb_com_undress_skin_2": "$self$ slips off his last layer and stretches.",
+                "personality_base_com_undress_outer_Refuse_1": "\"I'll keep the jacket on, thanks.\" $self$ waves it off and doesn't move.",
+                "personality_base_com_undress_inner_Refuse_1": "\"I'd rather keep my shirt on.\" $self$ pulls his shirt closer and turns $target$ down.",
+                "personality_base_com_undress_skin_Refuse_1": "\"No way, I'm not taking that off.\" $self$ flatly turns $target$ down.",
+                "pb_com_redress_self_1": "$self$ gets dressed and straightens his collar.",
+                "pb_com_redress_Refuse_1": "\"I don't feel like getting dressed yet. Later.\" $self$ waves it off.",
+                "pb_com_redress_Refuse_2": "\"I don't need you to dress me. I'll do it myself.\" $self$ pushes $target$'s hand away.",
+                "pb_com_undress_outer_Begin_E_1": "$self$ stands frozen in place, not reacting as his jacket is unbuttoned.",
+                "pb_com_undress_outer_Begin_E_2": "$self$ holds his frozen pose as $target$ pulls his jacket open.",
+                "pb_com_undress_outer_Begin_D_1": "$self$ is sound asleep, only grunting vaguely as his jacket is unbuttoned.",
+                "pb_com_undress_outer_Begin_D_2": "$self$ rolls over, oblivious to his jacket being taken off.",
+                "pb_com_undress_outer_Begin_U_1": "$self$ is out cold, his body limp as his jacket is unbuttoned.",
+                "pb_com_undress_outer_Begin_U_2": "$self$ is unconscious, head lolling to one side as $target$ pulls his jacket off.",
+                "pb_com_undress_outer_Begin_R_1": "\"Hey, what are you doing?\" $self$ strains against his bonds, glaring at $target$.",
+                "pb_com_undress_outer_Begin_R_2": "Tied up and unable to move, $self$ can only grit his teeth as his jacket comes undone.",
+                "pb_com_undress_outer_U_1": "With his jacket off, $self$ remains unconscious, slumped where he was.",
+                "pb_com_undress_outer_U_2": "$self$ is completely out, left in just his inner clothes.",
+                "pb_com_undress_outer_R_1": "His jacket tossed aside, the bound $self$ can only glare coldly at $target$.",
+                "pb_com_undress_outer_R_2": "\"Happy now?\" $self$ tugs at his bound wrists, voice icy.",
+                "pb_com_undress_outer_W_1": "$self$ wakes groggily to find his jacket gone. \"...Why'd you take my jacket off?\"",
+                "pb_com_undress_outer_W_2": "The chill wakes $self$, who rubs his eyes and looks at $target$. \"Wake me up first next time.\"",
+                "pb_com_undress_outer_P_1": "$self$ drapes his jacket aside and looks at $target$. \"You took yours off too? Good.\"",
+                "pb_com_undress_outer_P_2": "\"That's a lot lighter.\" $self$ rolls his shoulders and grins at $target$.",
+                "pb_com_undress_outer_Refuse_W_1": "$self$ jolts awake and clamps his jacket shut. \"What are you doing? While I'm asleep?\"",
+                "pb_com_undress_outer_Refuse_W_2": "\"Hands off!\" $self$ slaps $target$'s hand away the moment he wakes.",
+                "pb_com_undress_outer_Tryjoin_1": "$self$ walks over and looks at $target$. \"Taking your jacket off? I'll join you.\"",
+                "pb_com_undress_outer_Tryjoin_2": "\"It's pretty warm in here. Mind if I take mine off too?\" $self$ asks $target$.",
+                "pb_com_undress_outer_Tryjoin_3": "$self$ steps closer. \"Need a hand?\"",
+                "pb_com_undress_outer_Joined_1": "\"Alright, I'll take mine off too.\" $self$ shrugs off his jacket.",
+                "pb_com_undress_outer_Joined_2": "$self$ drapes his jacket aside. \"Much lighter.\"",
+                "pb_com_undress_outer_Joined_3": "$self$ comes over to lend a hand.",
+                "pb_com_undress_outer_Join_Refused_1": "\"Fine, I'll stay out of it.\" $self$ shrugs.",
+                "pb_com_undress_outer_Join_Refused_2": "$self$ nods and steps back. \"Go ahead, then.\"",
+                "pb_com_undress_outer_Join_Refused_3": "\"I'll head off, then.\" $self$ turns to leave.",
+                "pb_com_undress_outer_Join_1": "$self$ nods at $target$. \"Taking your jacket off too? Go ahead.\"",
+                "pb_com_undress_outer_Join_2": "\"The more the merrier, I guess.\" $self$ grins.",
+                "pb_com_undress_outer_Join_3": "$self$ jerks his chin at $target$. \"Good timing. Take yours off too.\"",
+                "pb_com_undress_outer_Join_4": "\"Sure, join in.\" $self$ makes some room.",
+                "pb_com_undress_outer_JoinFailed_1": "$self$ waves a hand. \"Not a good time here. Hang on.\"",
+                "pb_com_undress_outer_JoinFailed_2": "\"Now's not the time. Maybe later.\" $self$ tells $target$.",
+                "pb_com_undress_outer_JoinFailed_3": "\"We've got enough hands. You don't need to come over.\" $self$ waves at $target$.",
+                "pb_com_undress_outer_JoinFailed_4": "$self$ glances back at $target$. \"Go do something else for now.\"",
+                "pb_com_undress_inner_Begin_E_1": "$self$ stays frozen, unaware as his buttons come undone one by one.",
+                "pb_com_undress_inner_Begin_E_2": "Frozen in time, $self$ doesn't react as $target$ lifts his shirt.",
+                "pb_com_undress_inner_Begin_D_1": "$self$ is deeply asleep, only frowning slightly as his shirt is lifted.",
+                "pb_com_undress_inner_Begin_D_2": "$self$ mumbles in his sleep, unaware of his clothes coming off.",
+                "pb_com_undress_inner_Begin_U_1": "$self$ is unconscious, his arms hanging limp as his shirt is undone.",
+                "pb_com_undress_inner_Begin_U_2": "$self$ is out cold as $target$ peels the clothes off him.",
+                "pb_com_undress_inner_Begin_R_1": "\"Stop it!\" $self$ twists against his bonds but can't escape $target$'s hands.",
+                "pb_com_undress_inner_Begin_R_2": "Bound tight, $self$ can only watch, red-faced, as his buttons are undone.",
+                "pb_com_undress_inner_U_1": "With his shirt off, $self$ remains unconscious, his bare chest rising and falling faintly.",
+                "pb_com_undress_inner_U_2": "$self$ is completely out, unaware he's down to his underwear.",
+                "pb_com_undress_inner_R_1": "Bound and bare-chested, $self$ grits his teeth and turns his face away.",
+                "pb_com_undress_inner_R_2": "\"...You'll pay for this.\" $self$ strains at the ropes, face flushed.",
+                "pb_com_undress_inner_W_1": "$self$ wakes up cold and finds himself in his underwear. \"Hey, what did you do while I was asleep?\"",
+                "pb_com_undress_inner_W_2": "$self$ jolts upright and grabs his shirt to cover himself. \"At least wake me up first!\"",
+                "pb_com_undress_inner_P_1": "$self$ tosses his shirt aside and glances at $target$. \"Both stripped. Now what?\"",
+                "pb_com_undress_inner_P_2": "\"It's way too hot anyway.\" Bare-chested, $self$ grins at $target$.",
+                "pb_com_undress_inner_Refuse_W_1": "$self$ wakes with a start and grabs his shirt. \"Hey! What are you doing!\"",
+                "pb_com_undress_inner_Refuse_W_2": "$self$ is instantly awake, pushing $target$'s hand away. \"Who said you could strip me?\"",
+                "pb_com_undress_inner_Tryjoin_1": "$self$ looks at $target$. \"Stripping off? I'll join you.\"",
+                "pb_com_undress_inner_Tryjoin_2": "\"It's hot. Mind if I take my shirt off too?\" $self$ asks.",
+                "pb_com_undress_inner_Tryjoin_3": "$self$ steps closer. \"Want a hand?\"",
+                "pb_com_undress_inner_Joined_1": "\"Alright, me too.\" $self$ yanks his shirt off.",
+                "pb_com_undress_inner_Joined_2": "Bare-chested, $self$ stretches. \"Nice and cool.\"",
+                "pb_com_undress_inner_Joined_3": "$self$ comes over to help gather the clothes.",
+                "pb_com_undress_inner_Join_Refused_1": "\"Fine, I'll keep mine on.\" $self$ drops his hands.",
+                "pb_com_undress_inner_Join_Refused_2": "$self$ shrugs. \"Suit yourself.\"",
+                "pb_com_undress_inner_Join_Refused_3": "\"I'll go somewhere else, then.\" $self$ turns away.",
+                "pb_com_undress_inner_Join_1": "$self$ glances at $target$ a little awkwardly. \"You're stripping too? ...Alright.\"",
+                "pb_com_undress_inner_Join_2": "\"It's less weird if everyone's doing it.\" $self$ scratches his head.",
+                "pb_com_undress_inner_Join_3": "$self$ waves $target$ over. \"Perfect timing. Strip off with us.\"",
+                "pb_com_undress_inner_Join_4": "\"Come on, don't just stand there.\" $self$ says with a grin.",
+                "pb_com_undress_inner_JoinFailed_1": "$self$ tugs at his clothes. \"Not now, don't come over yet.\"",
+                "pb_com_undress_inner_JoinFailed_2": "\"Not right now.\" $self$ looks away.",
+                "pb_com_undress_inner_JoinFailed_3": "\"You don't need to strip too.\" $self$ waves $target$ off.",
+                "pb_com_undress_inner_JoinFailed_4": "$self$ calls back, \"Almost done here, just wait.\"",
+                "pb_com_undress_skin_Begin_E_1": "$self$ stays frozen, not reacting even as his last layer is pulled down.",
+                "pb_com_undress_skin_Begin_E_2": "Frozen in place, $self$ is unaware of $target$'s hand reaching for his underwear.",
+                "pb_com_undress_skin_Begin_D_1": "$self$ sleeps on, unaware of his underwear being pulled down.",
+                "pb_com_undress_skin_Begin_D_2": "$self$ rolls over in his sleep, making it easier for $target$.",
+                "pb_com_undress_skin_Begin_U_1": "$self$ is out cold, not reacting as his last layer comes off.",
+                "pb_com_undress_skin_Begin_U_2": "$self$ lies limp as $target$ pulls his underwear down.",
+                "pb_com_undress_skin_Begin_R_1": "\"Don't you dare!\" $self$ thrashes, but the ropes only dig in tighter.",
+                "pb_com_undress_skin_Begin_R_2": "Tied up with nowhere to hide, $self$ turns his face away in humiliation.",
+                "pb_com_undress_skin_U_1": "$self$ lies naked and unconscious, unaware he's been stripped.",
+                "pb_com_undress_skin_U_2": "$self$ lies bare where he is, showing no sign of waking.",
+                "pb_com_undress_skin_R_1": "Bound and completely naked, $self$ trembles with shame and rage. \"Bastard...\"",
+                "pb_com_undress_skin_R_2": "$self$ clenches his teeth and turns away from $target$.",
+                "pb_com_undress_skin_W_1": "$self$ wakes up cold to find himself stark naked and turns red. \"Wh-what did you do!?\"",
+                "pb_com_undress_skin_W_2": "$self$ scrambles to cover himself and glares at $target$. \"Wake me up first next time!\"",
+                "pb_com_undress_skin_P_1": "Stripped bare, $self$ glances at $target$ a little awkwardly. \"...You're naked too, huh.\"",
+                "pb_com_undress_skin_P_2": "\"No point covering up now.\" $self$ scratches his head, ears a little red.",
+                "pb_com_undress_skin_Refuse_W_1": "$self$ wakes with a jolt and covers himself. \"Are you crazy!\"",
+                "pb_com_undress_skin_Refuse_W_2": "\"Stop!\" $self$ sits bolt upright and shoves $target$ away.",
+                "pb_com_undress_skin_Tryjoin_1": "$self$ looks at $target$ and hesitates. \"All the way? ...Then I'll join you.\"",
+                "pb_com_undress_skin_Tryjoin_2": "\"We've come this far. Should I strip all the way too?\" $self$ asks.",
+                "pb_com_undress_skin_Tryjoin_3": "$self$ steps closer. \"Need anyone else?\"",
+                "pb_com_undress_skin_Joined_1": "\"Alright, I'll strip too.\" Ears red, $self$ takes off his last layer.",
+                "pb_com_undress_skin_Joined_2": "Standing stark naked, $self$ clears his throat. \"...Now we're even.\"",
+                "pb_com_undress_skin_Joined_3": "$self$ comes over and helps move the clothes aside.",
+                "pb_com_undress_skin_Join_Refused_1": "\"Alright, I won't strip, then.\" $self$ seems almost relieved.",
+                "pb_com_undress_skin_Join_Refused_2": "$self$ nods. \"Got it, I won't bother you.\"",
+                "pb_com_undress_skin_Join_Refused_3": "\"I'll be going, then.\" $self$ leaves.",
+                "pb_com_undress_skin_Join_1": "$self$ turns away, face red. \"You're stripping all the way too? ...Whatever.\"",
+                "pb_com_undress_skin_Join_2": "\"If we're all the same, there's nothing to be embarrassed about.\" $self$ mutters.",
+                "pb_com_undress_skin_Join_3": "$self$ raises an eyebrow at $target$. \"Here? Strip off with us.\"",
+                "pb_com_undress_skin_Join_4": "\"Sure, let's all get it over with.\" $self$ makes room.",
+                "pb_com_undress_skin_JoinFailed_1": "$self$ hurriedly covers himself. \"Don't come over! Not now!\"",
+                "pb_com_undress_skin_JoinFailed_2": "\"Don't crowd in at a time like this.\" $self$ says, red-faced.",
+                "pb_com_undress_skin_JoinFailed_3": "\"You don't have to strip. Step out for now.\" $self$ tells $target$.",
+                "pb_com_undress_skin_JoinFailed_4": "$self$ waves a hand. \"We've got enough people.\"",
+                "pb_com_redress_Begin_E_1": "$self$ stays frozen as $target$ pulls clothes onto him.",
+                "pb_com_redress_Begin_E_2": "Frozen in time, $self$ lets $target$ dress him without reacting.",
+                "pb_com_redress_Begin_D_1": "$self$ sleeps soundly, only shifting his shoulders as the clothes go on.",
+                "pb_com_redress_Begin_D_2": "$self$ grunts in his sleep, unaware he's being dressed.",
+                "pb_com_redress_Begin_U_1": "$self$ is unconscious as $target$ lifts his arms into the sleeves.",
+                "pb_com_redress_Begin_U_2": "$self$ is out cold, slumped limply while $target$ dresses him.",
+                "pb_com_redress_Begin_R_1": "\"If you're dressing me, untie me first.\" $self$ twists his bound wrists impatiently.",
+                "pb_com_redress_Begin_R_2": "Tied up and unable to move, $self$ stays stone-faced as $target$ handles him.",
+                "pb_com_redress_U_1": "He's been dressed, but $self$ remains unconscious.",
+                "pb_com_redress_U_2": "$self$ is out cold, slumped limply even after being dressed.",
+                "pb_com_redress_R_1": "Dressed now, $self$ tugs at the ropes, stone-faced. \"Can you untie me now?\"",
+                "pb_com_redress_R_2": "$self$ is a bit warmer, but his eyes stay wary.",
+                "pb_com_redress_W_1": "$self$ wakes to find himself dressed. \"...You dressed me?\"",
+                "pb_com_redress_W_2": "$self$ rubs his eyes and sits up. \"Was I that out of it...? Thanks.\"",
+                "pb_com_redress_Refuse_W_1": "$self$ wakes groggily and pushes $target$ away. \"Quit it, let me sleep a bit more.\"",
+                "pb_com_redress_Refuse_W_2": "\"...What?\" $self$ frowns and pulls away from the clothes.",
+                "pb_com_redress_Tryjoin_1": "$self$ looks at $target$. \"Getting dressed? I'll get dressed too.\"",
+                "pb_com_redress_Tryjoin_2": "\"It is a bit cold. Should I put my clothes on too?\" $self$ asks.",
+                "pb_com_redress_Tryjoin_3": "$self$ comes over. \"Need help?\"",
+                "pb_com_redress_Joined_1": "\"Alright, I'll get dressed too.\" $self$ pulls his clothes on quickly.",
+                "pb_com_redress_Joined_2": "$self$ buttons up. \"That's warmer.\"",
+                "pb_com_redress_Joined_3": "$self$ comes over and hands over the clothes.",
+                "pb_com_redress_Join_Refused_1": "\"Fine, I'll get dressed later.\" $self$ shrugs.",
+                "pb_com_redress_Join_Refused_2": "$self$ nods. \"You go first.\"",
+                "pb_com_redress_Join_Refused_3": "\"I'll go elsewhere, then.\" $self$ walks away.",
+                "pb_com_redress_Join_1": "$self$ nods at $target$. \"Getting dressed too? Go ahead.\"",
+                "pb_com_redress_Join_2": "\"Good, let's all get dressed before we catch cold.\" $self$ says.",
+                "pb_com_redress_Join_3": "$self$ nods at $target$. \"Put your clothes on too.\"",
+                "pb_com_redress_Join_4": "\"Come on, let's all get dressed.\" $self$ makes some room.",
+                "pb_com_redress_JoinFailed_1": "$self$ waves a hand. \"It's crowded here. Wait a bit.\"",
+                "pb_com_redress_JoinFailed_2": "\"Don't come over yet, almost done.\" $self$ says.",
+                "pb_com_redress_JoinFailed_3": "\"No need, we've got enough hands.\" $self$ tells $target$.",
+                "pb_com_redress_JoinFailed_4": "$self$ glances back. \"Go do your own thing.\""
             }
         }
     }

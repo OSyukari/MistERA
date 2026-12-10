@@ -17,7 +17,8 @@
                         "overwritesNeedsIDs": []
                     }
                 ],
-                "RaceType":["animal", "pig"]
+                "RaceType":["animal", "pig"],
+                "defaultTraits":["trait_Morality_instinct"]
             }
         ]
     },

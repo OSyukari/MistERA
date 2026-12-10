@@ -1,0 +1,30 @@
+{
+  "_comment": "Kojo portrait emotion vocabulary (TA_Emotions, lint rule emotionTags). A kojo branch that prints lines picks its portrait emotion from its OWN extraSelfPortraitTags (children don't inherit): one fitting `extended` key + one `base` key as fallback. Without any emotion key the portrait draws the neutral default face. Keys must exist in portrait_global.emotions of Mods/Assetpacks/Image_Generation_Config.json (checked on load; that config doesn't say which keys are base or extended, so the split lives here). A branch may use base only when no extended key fits.",
+  "base": ["happy", "sad", "angry", "serious", "surprised", "relaxed"],
+  "extended": ["confident", "thinking", "shy", "awkward", "sorry", "disappointed", "fear", "pain", "resting", "sleeping"],
+  "_comment_frozenTags": "Time-stop branches: the face is frozen, so a branch carrying any of these markers is exempt (user, 2026-12-09).",
+  "frozenTags": ["doll", "empty"],
+  "_comment_legacyHints": "Older non-emotion tags (kept for ImageSprite expression axes) and the emotion key they usually mean - a hint for the coder, not an automatic mapping. Keep the legacy tag, add the emotion key.",
+  "legacyHints": {
+    "smile": "happy",
+    "love": "happy",
+    "affectionate": "happy",
+    "smug": "confident",
+    "blush": "shy",
+    "submissive": "shy",
+    "troubled": "awkward",
+    "doubt": "thinking",
+    "apology": "sorry",
+    "scared": "fear",
+    "trembling": "fear",
+    "tearful": "sad",
+    "cry": "sad",
+    "disgust": "angry",
+    "sigh": "relaxed",
+    "lazy": "resting",
+    "tired": "resting",
+    "closed_eyes": "resting",
+    "sleep": "sleeping",
+    "unconscious": "sleeping"
+  }
+}

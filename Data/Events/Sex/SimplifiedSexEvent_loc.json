@@ -2,6 +2,7 @@
   "Dictionary": {
     "Entries": {
       "zh-cn": {
+        "sleep_required_continue": "继续",
         "simplified_sex_foreplay_question": "炽热的体温与呼吸近在咫尺，要抚摸$partner.firstname$哪里？",
         "simplified_sex_fp_limit_question": "空气愈发滚烫，彼此间的距离几乎消失。接下来要怎么做？",
         "simplified_sex_fp_opt_head": "抚摸头发",
@@ -99,6 +100,7 @@
         "simplified_sex_no_enjoy_opt_stop": "算了，到此为止"
       },
       "en-us": {
+        "sleep_required_continue": "Continue",
         "simplified_sex_foreplay_question": "Warmth and quickened breaths mingle between you. Where do you touch $partner.firstname$?",
         "simplified_sex_fp_limit_question": "The air feels thicker now, the distance between you nearly gone. What next?",
         "simplified_sex_fp_opt_head": "Stroke hair",

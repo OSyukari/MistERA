@@ -141,16 +141,19 @@ public class Requirement_Inventory
         return false;
     }
 
-    public void ExecuteTransfer(Job job, List<Character_Trainable> doers, List<Character_Trainable> receivers, Character_Trainable master)
+    /// <param name="purpose"> the command's name, for the source faction's item-use note (ItemUseNoteUtility) </param>
+    public void ExecuteTransfer(Job job, List<Character_Trainable> doers, List<Character_Trainable> receivers, Character_Trainable master, string purpose = "")
     {
         if (!isValid || transferItemTo == InventoryTransferMode.None) return;
         int count = Math.Max(1, requiredCount);
         var sourceFaction = ResolveFaction(job, doers, receivers, master);
         if (sourceFaction == null || sourceFaction.Inventory == null) return;
+        var user = doers != null && doers.Count > 0 ? doers[0] : master;
 
         if (transferItemTo == InventoryTransferMode.Consume)
         {
-            sourceFaction.Inventory.RemoveOwnStock(inventoryItemBaseID, count);
+            int taken = sourceFaction.Inventory.RemoveOwnStock(inventoryItemBaseID, count);
+            ItemUseNoteUtility.Note(sourceFaction, user, inventoryItemBaseID, taken, purpose);
         }
         else if (transferItemTo == InventoryTransferMode.TransferToJobOwner)
         {
@@ -159,6 +162,7 @@ public class Requirement_Inventory
             int taken = sourceFaction.Inventory.RemoveOwnStock(inventoryItemBaseID, count);
             if (taken > 0 && dest != null && dest.Inventory != null)
                 dest.Inventory.AddItem(WorldManager.Instantiate(inventoryItemBaseID, "", taken));
+            ItemUseNoteUtility.Note(sourceFaction, user, inventoryItemBaseID, taken, purpose);
         }
     }
 }

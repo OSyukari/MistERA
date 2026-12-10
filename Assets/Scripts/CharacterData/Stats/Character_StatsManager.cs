@@ -191,8 +191,17 @@ public class StatsManager : I_StatsManager
                 if (tr.isBodyTrait) continue; // Character_Body fills its own defaults
                 if (tr.tags.Contains("do_not_use")) continue;
                 if (!tr.allowPopulate) continue;
-                // invalid group -> null, invalid neutral -> first valid entry
-                var neutral = Owner == null ? tr.getNeutralinGroup() : tr.GetNeutralValid(raceKeywords, Owner.Appearance);
+                // race default -> invalid group -> null, invalid neutral -> first valid entry
+                Traits neutral = null;
+                var raceDefaults = Owner?.Race?.defaultTraits;
+                if (raceDefaults != null)
+                {
+                    foreach (var entry in tr.entries)
+                    {
+                        if (raceDefaults.Contains(entry.ID)) { neutral = entry; break; }
+                    }
+                }
+                if (neutral == null) neutral = Owner == null ? tr.getNeutralinGroup() : tr.GetNeutralValid(raceKeywords, Owner.Appearance);
                 if (neutral == null) continue;
                 foreach(var trr in tr.entries)
                 {
@@ -1348,6 +1357,13 @@ public class StatsManager : I_StatsManager
                 else if (!sexPaused && curr.duration >= 0)
                 {   // status tick
                     curr.duration = Math.Max(0, curr.duration - time);
+                    // restless wake-up point reached mid-sleep (SleepSexUtility.QueueRestlessWake): once
+                    if (curr.duration > 0 && Owner.RestlessWakeAt >= 0 && curr.duration <= Owner.RestlessWakeAt
+                        && curr.BaseRef.statusID == StatsUtility.Status_Sleeping)
+                    {
+                        Owner.RestlessWakeAt = -1;
+                        SleepSexUtility.OnRestless(Owner);
+                    }
                     if (curr.duration == 0)
                     {   // on status expire
 

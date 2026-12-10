@@ -17,7 +17,8 @@
                         "overwritesNeedsIDs": []
                     }
                 ],
-                "RaceType":["animal", "large_animal", "horse"]
+                "RaceType":["animal", "large_animal", "horse"],
+                "defaultTraits":["trait_Morality_instinct"]
             }
         ]
     },

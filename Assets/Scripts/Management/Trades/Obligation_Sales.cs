@@ -147,16 +147,7 @@ public class Obligation_Sales : RecurringObligation
     /// <summary>Same reasoning as PrintDue - a just-resolved sale is always "收入" for owner, never "支付".</summary>
     public override string PrintOutcome(Manageable owner, bool success, ItemEntry attempt, string warning)
     {
-        if (!success)
-        {
-            string line = $"{GetDisplayName(owner)}: failed";
-            if (!string.IsNullOrEmpty(warning)) line += "\n" + Utility.WrapTextColor(warning, scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color);
-            return line;
-        }
-
-        if (attempt == null || attempt.itemCount <= 0) return "";
-        return LocalizeDictionary.QueryThenParse("obligation_report_incoming")
-            .Replace("$name$", GetDisplayName(owner)).Replace("$item$", attempt.Print);
+        return success ? PrintIncome(owner, attempt) : base.PrintOutcome(owner, success, attempt, warning);
     }
 
     /// <summary>Clears today's activity tracking - called once at the start of each day's

@@ -91,6 +91,39 @@ public class Job_CharaCOM : Job
                 return true;
             }
         }
+        else if (c.ScopeRef != Owner.ScopeRef)
+        {   // an interaction never crosses a divider: step out of c's own divider, then into Owner's
+            if (c.ScopeRef != -1)
+            {
+                if (FurnitureOccupancyUtility.TryLeaveDividerForJob(c))
+                {
+                    ss += "actor leaving divider ||";
+                    return true;
+                }
+                ss += "actor cannot leave divider, releasing ||";
+                return false;
+            }
+            var divider = Owner.FurnitureLocation;
+            if (divider == null || !divider.IsDivider)
+            {
+                ss += "target scope unresolved, releasing ||";
+                return false;
+            }
+            if (divider.hasActivePackge(c.RefID, FurnitureOccupancyUtility.COM_DividerEnter))
+            {
+                ss += "actor entering divider ||";
+                return true;
+            }
+            var enter = FurnitureOccupancyUtility.MakeDividerPackage(divider, c, true);
+            if (enter == null)
+            {
+                ss += "actor divider enter package creation failed ||";
+                return false;
+            }
+            divider.AddPackage(new List<ActionPackage>(1) { enter });
+            ss += "actor divider enter created ||";
+            return true;
+        }
         else
         {
             COM desiredCOM = getActorPriorityCOM(c.RefID);
@@ -101,6 +134,13 @@ public class Job_CharaCOM : Job
             }else if (allusableCOMs.Find(x=>x.ID == desiredCOM.ID) == null)
             {
                 ss += "|job does not offer in allusableCOM "+desiredCOM.ID+"|";
+                return false;
+            }
+            else if (desiredCOM.comTags.Contains("initSex") && Owner == scr_System_CampaignManager.current.Player
+                && SleepSexUtility.TryHandOffToPlayer(c, Owner))
+            {   // an NPC's sex initiation on the player: the player's own event decides (Docs/SleepSex plan §5.6)
+                ss += "|initiating sex with the player - handed to the player's event, releasing|";
+                actorJobComplete.Add(c.RefID);
                 return false;
             }
             else
@@ -148,6 +188,9 @@ public class Job_CharaCOM : Job
     public override void AddActor(int charaRef, string priorityCOMID = "", string priorityCOMTag = "")
     {
         if (charaRef == this.charaRefID) return;
+        // Job.AddPackage re-registers a package's actors with no command (its pathing package too): an actor already here
+        // keeps the command it came for - else the trip ends in a random interaction instead of the requested one
+        if (string.IsNullOrEmpty(priorityCOMID) && string.IsNullOrEmpty(priorityCOMTag) && actorRefID.Contains(charaRef)) return;
         base.AddActor(charaRef, priorityCOMID, priorityCOMTag);
 
 

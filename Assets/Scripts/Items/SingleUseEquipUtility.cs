@@ -14,8 +14,10 @@ public static class SingleUseEquipUtility
     /// keeps it in wearer's own inventory (CharacterInventory keeps a worn item unmerged). False and nothing moved when
     /// none is available or it cannot be worn (e.g. no penis). A worn one of the same baseID (a filled condom) comes
     /// off first, so it is used up and discarded instead of displaced; takenOffBySelf: the wearer is the one doing it.
+    /// takenBy / purpose: noted in source's daily report (ItemUseNoteUtility; takenBy defaults to the wearer).
     /// </summary>
-    public static bool TryEquipFrom(I_IsJobGiver source, string baseID, Character_Trainable wearer, bool takenOffBySelf = true)
+    public static bool TryEquipFrom(I_IsJobGiver source, string baseID, Character_Trainable wearer, bool takenOffBySelf = true,
+        Character_Trainable takenBy = null, string purpose = "")
     {
         if (source?.Inventory == null || wearer == null || string.IsNullOrEmpty(baseID)) return false;
         var item = source.Inventory.RemoveItem(baseID, wearer);
@@ -29,6 +31,7 @@ public static class SingleUseEquipUtility
             return false;
         }
         wearer.Inventory.AddItem(item);
+        ItemUseNoteUtility.Note(source, takenBy ?? wearer, baseID, 1, purpose);
         return true;
     }
 

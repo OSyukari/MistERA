@@ -118,7 +118,8 @@ public class COM_Requirements
             actorCount.RemoveAll(x=>x < 0);
             */
             hardlock = false;
-            bool logging = _tooltip != null && ( !scr_UpdateHandler.current.Updating || scr_System_CentralControl.current.LogPrefs.DLog_JoinAP);
+            bool logging = _tooltip != null && ( !scr_UpdateHandler.current.Updating || scr_System_CentralControl.current.LogPrefs.DLog_JoinAP
+                || scr_System_CentralControl.current.LogPrefs.DLog_Update);
             var actorCount = 1;
 
             if (doerCount == -1) { }
@@ -171,7 +172,7 @@ public class COM_Requirements
             //int receivercount = (extraCondition == null ? receiverCount : (receiverCount != -1 ? receiverCount : extraCondition.receiverCount));
             hardlock = false;
             var actorSet = new HashSet<int>();
-            bool logging = !scr_UpdateHandler.current.Updating;
+            bool logging = _tooltip != null && (!scr_UpdateHandler.current.Updating || scr_System_CentralControl.current.LogPrefs.DLog_Update);
             foreach (var id in doerRefIDs) { actorSet.Add(id.RefID); }
             if (TreatReceiverAsDoer) foreach (var id in receiverRefIDs) { actorSet.Add(id.RefID); }
             
@@ -379,7 +380,7 @@ public class COM_Requirements
 
         bool ValidatePrerequisiteAct(List<string> tooltip, List<Character_Trainable> doerRefIDs, List<Character_Trainable> receiverRefIDs, COM com, COM.COM_Variant variant = null)
         {
-            bool logging = tooltip != null && !scr_UpdateHandler.current.Updating;
+            bool logging = tooltip != null && (!scr_UpdateHandler.current.Updating || scr_System_CentralControl.current.LogPrefs.DLog_Update);
             int actorRef = doerRefIDs.Count > 0 ? doerRefIDs[0].RefID : (receiverRefIDs.Count > 0 ? receiverRefIDs[0].RefID : -1);
 
             List<string> comtgs = (variant != null && variant.requirements.requireExisting.isValid && variant.requirements.requireExisting.comTags.Count > 0 ?
@@ -500,7 +501,7 @@ public class COM_Requirements
 
         bool ValidatePrerequisiteAct(List<string> tooltip, Character_Trainable doerRefIDs, COM com, COM.COM_Variant variant = null)
         {
-            bool logging = tooltip != null && !scr_UpdateHandler.current.Updating;
+            bool logging = tooltip != null && (!scr_UpdateHandler.current.Updating || scr_System_CentralControl.current.LogPrefs.DLog_Update);
 
             int actorRef = doerRefIDs.RefID;
 

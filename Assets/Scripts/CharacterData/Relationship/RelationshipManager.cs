@@ -139,6 +139,9 @@ public class RelationshipManager
                 behaviorCooldown[key] = Math.Max(0, value - minutes);
                 //Debug.Log($"{Owner.FirstName} tick behaviorCooldown {key} {value} -> {behaviorCooldown[key]}");
             }
+            // an expired cooldown reads as none (BehaviorInCooldown) - dropped, so per-instance keys (avoided spots,
+            // Job_Furniture.AvoidSpotKey) don't pile up
+            if (behaviorCooldown.TryGetValue(key, out value) && value <= 0) behaviorCooldown.Remove(key);
         }
     }
 
@@ -167,13 +170,18 @@ public class RelationshipManager
             var value = CheckPrideChange(new List<string>() { "imprisoned" }, new List<string>(), 10, null, true);
             if (value != 0)
             {
-                tooltips.Add($"{value.ToString("+0.#;-0.#")} due to imprisonment");
+                tooltips.Add(LocalizeDictionary.QueryThenParse("faction_report_selfEsteem_imprisonment")
+                    .Replace("$change$", value.ToString("+0.#;-0.#")));
                 total += value;
             }
         }
         if (tooltips.Count > 0)
         {
-            messages.Add(new Manageable.DailyReportHandler.MiscMessageEntry($"{Owner.CallName}'s Pride {total.ToString("+0.#;-0.#")}", tooltips));
+            string title = LocalizeDictionary.QueryThenParse("faction_report_selfEsteem")
+                .Replace("$name$", Owner.CallName)
+                .Replace("$stat$", LocalizeDictionary.QueryThenParse("personality_selfesteem"))
+                .Replace("$change$", total.ToString("+0.#;-0.#"));
+            messages.Add(new Manageable.DailyReportHandler.MiscMessageEntry(title, tooltips));
         }
     }
 

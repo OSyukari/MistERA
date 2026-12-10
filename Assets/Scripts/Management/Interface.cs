@@ -11,7 +11,7 @@ public interface I_IsJobGiver
     public List<Job_Furniture> GetValidJobs_Jobs(Character_Trainable chara, int currentHour, ref string s);
     [JsonIgnore]
     public string FactionDisplayName { get; }
-    public List<Job_CharaCOM> GetValidCharaCOMByTag(Character_Trainable chara, string tag, ref string ss, bool restrainedOnly = true);
+    public List<Job_CharaCOM> GetValidCharaCOMByTag(Character_Trainable chara, string tag, ref string ss, bool restrainedOnly = true, bool allDistances = false);
     public List<Job_Furniture> GetValidJobs_Heuristics(
         Func<Job_Furniture, Character_Trainable, Dictionary<int, float>, float> heuristic,
         int maxCount,

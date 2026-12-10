@@ -664,33 +664,21 @@ public class Character_Relationship
     /// live trait, gender and CentralControl preference changes take effect immediately.
     /// </summary>
     [JsonIgnore]
-    public bool CanBeAttractedTo
+    public bool CanBeAttractedTo => IsSexuallyAttractedTo(Owner, Target);
+
+    internal static bool IsSexuallyAttractedTo(Character_Trainable owner, Character_Trainable target)
     {
-        get
-        {
-            bool result = false;
-            if (!scr_System_CentralControl.current.isSafeMode && Owner != null && Target != null)
-            {
-                if (Owner.Stats.HasTrait("trait_GenderPreference_none"))
-                {
-                    result = false;
-                }
-                else if (Owner.Stats.HasTrait("trait_GenderPreference_hetero") || Owner.Stats.HasTrait("trait_GenderPreference_homo"))
-                {
-                    var ownerGender = scr_System_CentralControl.current.GetGenderSimple(Owner);
-                    var targetGender = scr_System_CentralControl.current.GetGenderSimple(Target);
-                    bool sameGender = ownerGender != InteractionGenderType.ambi && ownerGender != InteractionGenderType.none && ownerGender == targetGender;
-                    bool diffGender = ownerGender != InteractionGenderType.ambi && ownerGender != InteractionGenderType.none && targetGender != InteractionGenderType.ambi && targetGender != InteractionGenderType.none && ownerGender != targetGender;
-                    result = Owner.Stats.HasTrait("trait_GenderPreference_hetero") ? diffGender : sameGender;
-                }
-                else
-                {
-                    // trait_GenderPreference_dontcare (bisexual) or no trait assigned yet - no gender restriction
-                    result = true;
-                }
-            }
-            return result;
-        }
+        var control = scr_System_CentralControl.current;
+        if (control == null || control.isSafeMode || owner?.Stats == null || target == null
+            || owner.Stats.HasTrait("trait_GenderPreference_none")) return false;
+        bool heterosexual = owner.Stats.HasTrait("trait_GenderPreference_hetero");
+        if (!heterosexual && !owner.Stats.HasTrait("trait_GenderPreference_homo")) return true;
+
+        var ownerGender = control.GetGenderSimple(owner);
+        var targetGender = control.GetGenderSimple(target);
+        if (ownerGender == InteractionGenderType.ambi || ownerGender == InteractionGenderType.none
+            || targetGender == InteractionGenderType.ambi || targetGender == InteractionGenderType.none) return false;
+        return heterosexual ? ownerGender != targetGender : ownerGender == targetGender;
     }
 
     public void SetPersonalRelationship(RelationshipType a, bool isA, bool sendKojo, bool propagate = true)

@@ -213,6 +213,13 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
     /// unit exports only these entries; its children never implement the six keys. Not read by the game.
     /// </summary>
     public bool categoryKojo = false;
+    /// <summary>
+    /// Authoring only (2026-12-09): the accepted result kojo is authored as `&lt;COM&gt;_After` instead of `&lt;COM&gt;` - fetched
+    /// once execution is done, subclass work included (ActionPackage.LogMessage_AfterKojo; eg. wardrobe clothes changed), so
+    /// its portrait shows the post-execution state. Refusals stay `&lt;COM&gt;_Refuse`. The game fetches `_After` wherever a
+    /// personality has it; this only tells the case list and command docs where the result lines live.
+    /// </summary>
+    public bool afterKojo = false;
     /// <summary>Whether other actors may join an already-running package of this command.</summary>
     public bool allowJoining = true;
     /// <summary>
@@ -559,6 +566,19 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
     /// (Job_Furniture.UpdateAllUsableCOMs), "$furniture$" in its text and name is that furniture's name. "" = any.
     /// </summary>
     public string targetFurnitureID = "";
+
+    /// <summary>
+    /// Never offered by furniture (Job_Furniture.UpdateAllUsableCOMs drops it, so no menu or search sees it): an actor gets
+    /// it only by requesting it on joining a furniture job (ChangeCurrentJob(job, ID)), and only where that furniture
+    /// accepts it (Job.AcceptsInjected - the accept* fields below). Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.7
+    /// </summary>
+    public bool injectOnly = false;
+    /// <summary> injectOnly: accepted by furniture whose FurnitureBase.Tags hold any of these </summary>
+    public List<string> acceptFurnitureTags = new List<string>();
+    /// <summary> injectOnly: accepted by furniture offering any of these commands (com_furniture_sleep = every bed) </summary>
+    public List<string> acceptFurnitureCOMs = new List<string>();
+    /// <summary> injectOnly: accepted by every room divider that blocks visibility </summary>
+    public bool acceptBlockingDividers = false;
 
     /// <summary> "$furniture$" → the name of targetFurnitureID. </summary>
     protected string ReplaceFurniture(string s)
@@ -1282,7 +1302,7 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
     public int GetValidVariant(ref List<string> tooltip, Job sourceJob, List<Character_Trainable> doerRefIDs, List<Character_Trainable> receiverRefIDs, bool excludeRequireExisting = false, int actorCountMult = 1, Character_Trainable master = null, ActionPackage p = null)
     {
         int index = -1;
-        bool logging = tooltip != null && !scr_UpdateHandler.current.Updating;
+        bool logging = tooltip != null && (!scr_UpdateHandler.current.Updating || scr_System_CentralControl.current.LogPrefs.DLog_Update);
         //if (receiverRefIDs == null || receiverRefIDs.Count < 1) receiverRefIDs = doerRefIDs;
         if (this.requirements.requireFaction != null && !requirements.requireFaction.Validate(sourceJob?.FactionOwner, out var tooltips, p != null && p.ignoreMealHour, sourceJob?.ParentRoom))
         {
@@ -1855,8 +1875,11 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
             UtilityEX.GetActorNames(doers, out List<string> names_doers, out List<string> names_doers_other, charaRef);
             UtilityEX.GetActorNames(receivers, out List<string> names_receiver, out List<string> names_receiver_other, charaRef);
 
+            // the command's own Replace hook ($name$ = its item, $furniture$) - else "使用$name$" reaches logs / memories raw
+            string comDesc = LocalizeDictionary.QueryThenParse(ownerCOM != null ? ownerCOM.DisplayNameKey(ownerCOM.variants.IndexOf(this)) : this.displayName);
+            if (ownerCOM != null) comDesc = ownerCOM.Replace(comDesc);
             baseDesc = LocalizeDictionary.QueryThenParse(baseDesc)
-                .Replace("$comdesc$", LocalizeDictionary.QueryThenParse(ownerCOM != null ? ownerCOM.DisplayNameKey(ownerCOM.variants.IndexOf(this)) : this.displayName))
+                .Replace("$comdesc$", comDesc)
                 //.Replace("$room$",roomName)
                 .Replace("$other_doers$", String.Join(",", names_doers_other))
                 .Replace("$doers$", String.Join(",", names_doers))
@@ -1975,6 +1998,9 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
             case "ActionPackage_DividerMove":
                 returnValue = new ActionPackage_DividerMove(job, this, doers, receivers, masterRef);
                 break;
+            case "ActionPackage_SleepSexSpot":
+                returnValue = new ActionPackage_SleepSexSpot(job, this, doers, receivers, masterRef);
+                break;
             case "ActionPackage_ActivityWait":
                 returnValue = new ActionPackage_ActivityWait(job, this, doers, receivers, masterRef);
                 break;
@@ -2058,6 +2084,10 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
                     break;
                 case "ActionPackage_DividerMove":
                     returnValue = new ActionPackage_DividerMove(job, this, doers, receivers, masterRef);
+                    if (returnValue != null) returnValues.Add(returnValue);
+                    break;
+                case "ActionPackage_SleepSexSpot":
+                    returnValue = new ActionPackage_SleepSexSpot(job, this, doers, receivers, masterRef);
                     if (returnValue != null) returnValues.Add(returnValue);
                     break;
                 case "ActionPackage_ActivityWait":

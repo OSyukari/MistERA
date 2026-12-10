@@ -1,0 +1,58 @@
+{
+    "_doc": "Injected furniture command (COM.injectOnly - Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.7): never offered by furniture, so no menu or furniture search sees it. A horny NPC at sleep time (TryFindSleepSexNode -> SleepSexUtility.TryGoMasturbateForSleepSex) requests it on a spot that accepts it: any bed (offers com_furniture_sleep), allowPrivacy furniture (shower, bathtub, bathroom set) or any visibility-blocking room divider. Job_Furniture walks it there (into the divider), then ActionPackage_SleepSexSpot starts the solo scene (SleepSexUtility.StartSpotScene).",
+    "COMs":
+    {
+        "list":
+        [
+            {
+                "ID": "com_furniture_masturbate",
+                "ActionPackageClass": "ActionPackage_SleepSexSpot",
+                "displayName": "com_furniture_masturbate_displayName",
+                "timeScale": 1,
+                "comTags": [
+                    "furniture",
+                    "masturbateSpot"
+                ],
+                "injectOnly": true,
+                "acceptFurnitureTags": [ "allowPrivacy" ],
+                "acceptFurnitureCOMs": [ "com_furniture_sleep" ],
+                "acceptBlockingDividers": true,
+                "requirements": {
+                    "requirement": {
+                        "treatReceiverAsDoer": true,
+                        "req_Doers": {
+                            "requireConscious": true,
+                            "requireAction": false
+                        },
+                        "req_Receivers": {
+                            "requireConscious": false,
+                            "requireAction": false
+                        }
+                    }
+                },
+                "variants": [
+                    {
+                        "requirements": { "requirement": { } },
+                        "displayName": "com_furniture_masturbate_displayName"
+                    }
+                ],
+                "AcceptanceCheck": { "baseAcceptanceValue": 0 },
+                "DifficultyCheck": { "baseD20Check": 0 },
+                "description_begin":{ "Entries":[{"texts":["com_furniture_masturbate_begin_1"]}], "keepLooking":false },
+                "description_ongoing":{ "Entries":[{"texts":["com_furniture_masturbate_ongoing_1"]}], "keepLooking":false }
+            }
+        ]
+    },
+    "Dictionary":
+    {
+        "Entries":
+        {
+            "zh-cn":
+            {
+                "com_furniture_masturbate_displayName": "找地方自慰",
+                "com_furniture_masturbate_begin_1": "$doer.firstname$确认四下无人，悄悄安顿下来",
+                "com_furniture_masturbate_ongoing_1": "$doer.firstname$确认四下无人，悄悄安顿下来"
+            }
+        }
+    }
+}

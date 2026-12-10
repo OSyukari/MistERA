@@ -139,7 +139,9 @@ public abstract partial class TA_DocBuilderBase
     /// 55: eventAPNoFallback lint on events (unguarded EventEntry_Branch APs without fallback option or apFailureLabel,
     ///     and Question options with missing apFailureLabel or raw ExecuteAPOnSingleChara/TillClimax in Results).
     /// 56: command snapshots include expEventConfig (attached ExpEvents for command/variants/item members).
-    public const int ExtractorVersion = 56;
+    /// 57: lint L7 emotionTags (Templates/emotions.json): printing kojo branches without a portrait emotion key / base
+    ///     fallback, one finding per entry with each branch's lines and JSON path (viewer emotion-tag coder task).
+    public const int ExtractorVersion = 57;
 
     /// <summary>Personalities whose kojo layers are extracted (any order; [0] first in docs).</summary>
     public List<string> personalities = new List<string>();
@@ -717,6 +719,15 @@ public abstract partial class TA_DocBuilderBase
     }
 
     /// <summary>zh-cn texts of keys, as shown in the writer doc (generation-time snapshot for Re-validate).</summary>
+    /// <summary>Every line of the branch is a placeholder ("(unimplemented…)"): not written yet, so not linted for emotion tags.</summary>
+    static bool IsPlaceholder(List<string> keys)
+    {
+        if (keys == null || keys.Count == 0) return false;
+        for (int i = 0; i < keys.Count; i++)
+            if (!ZH(keys[i]).TrimStart().StartsWith("(unimplemented", StringComparison.Ordinal)) return false;
+        return true;
+    }
+
     protected static JArray Texts(List<string> keys)
     {
         var a = new JArray();
@@ -837,6 +848,7 @@ public abstract partial class TA_DocBuilderBase
         {
             TA_Lint.Tree(e, found);
             if (this is TA_CommandDocBuilder) TA_Lint.ActiveTags(e, entryID, found);
+            TA_Lint.Emotion(e, IsPlaceholder, found);
         }
         int treeCount = found.Count;
         if (noEPKey != null) TA_Lint.NoEPLookup(e, found);
@@ -851,6 +863,28 @@ public abstract partial class TA_DocBuilderBase
         {
             var f = found[i];
             var path = (string)f["path"];
+            // L7 emotionTags: one finding per entry - each listed node gets its lines, comment and exact location for the coder task
+            if ((string)f["rule"] == "emotionTags")
+            {
+                var eo = new JObject { ["type"] = "lint", ["rule"] = "emotionTags", ["pid"] = pid, ["provider"] = provider, ["entry"] = entryID,
+                    ["missing"] = f["missing"], ["noBase"] = f["noBase"], ["file"] = def?.file, ["jsonPath"] = def?.jsonPath };
+                if (def == null) eo["patchOnly"] = true;
+                var nodes = (JArray)f["nodes"];
+                for (int k = 0; k < nodes.Count; k++)
+                {
+                    var n = (JObject)nodes[k];
+                    var np = (string)n["path"];
+                    var keys = new List<string>();
+                    foreach (var key in (JArray)n["keys"]) keys.Add((string)key);
+                    n["texts"] = Texts(keys);
+                    n["comment"] = TA_SourceIndex.Comments(RawVariant(provider, entryID, np));
+                    if (def != null) n["jsonPath"] = def.jsonPath + "." + np;
+                }
+                eo["nodes"] = nodes;
+                SetTarget(eo, $"entry|{provider}|{entryID}");
+                AddFinding(eo);
+                continue;
+            }
             var o = new JObject { ["type"] = "lint", ["rule"] = f["rule"], ["pid"] = pid, ["provider"] = provider, ["entry"] = entryID };
             foreach (var p in f.Properties()) if (p.Name != "rule") o[p.Name] = p.Value;
             if (i >= treeCount) { o["key"] = noEPKey; o["consumer"] = consumer; }

@@ -98,11 +98,7 @@ public static class FactionUtility
         }
         if (resolvedLines.Count > 0) obligationReportBlocks.Add(LocalizeDictionary.QueryThenParse("obligation_report_header_resolved") + "\n" + String.Join("\n", resolvedLines));
 
-        // PrintOutcome always marks a failed resolution with a bare "$name$: failed" line (see its doc
-        // comment) - checking for that directly reuses what RecordObligationOutcome already collected,
-        // rather than inferring failure from owed/IsSuspended (wrong for Debt, whose owed is the loan
-        // principal and stays positive for a loan's entire normal life, not just after a missed payment).
-        obligationsError = resolvedLines.Any(l => l.Contains(": failed"));
+        obligationsError = m.TradeManager.HasFailedResolvedObligations;
 
         foreach (PaymentCadence cadence in Enum.GetValues(typeof(PaymentCadence)))
         {
@@ -334,7 +330,6 @@ public static class FactionUtility
     public static bool TryFindValidNonJobInstances(Dictionary<COM, List<Job_Furniture>> jobs, Dictionary<int, List<int>> managedRoomRefs, out List<Job_Furniture> list, Character_Trainable c, string comID = "", string comTag = "", bool checkBlacklist = true)
     {
         list = new List<Job_Furniture>();
-        var charaRoom = scr_System_CampaignManager.current.Map.FindRoomByChara(c.RefID);
 
         foreach (var key in jobs.Keys)
         {
@@ -373,13 +368,7 @@ public static class FactionUtility
                    // if (post.ParentRoom.RefID == prisonRefID) Debug.LogError($"Error {c.CallName} jail job ValidateActor Fail on {post.DisplayName} {String.Join("|", post.allusableCOMStrings)}");
                     continue;
                 }
-                // someone else's private room - unless c is a guest of the room visit held there right now (RecreationUtility.IsActivityGuestIn - user-approved exception)
-                else if (post.ParentRoom.isRoomPrivate && managedRoomRefs.TryGetValue(post.ParentRoom.RefID, out var owners) && owners.Count > 0 && !owners.Contains(c.RefID) && charaRoom != post.ParentRoom
-                    && !RecreationUtility.IsActivityGuestIn(c, post.ParentRoom))
-                {
-                    //if (post.ParentRoom.RefID == prisonRefID) Debug.LogError("Error jail job isRoomPrivate Fail");
-                    continue;
-                }
+                else if (!AllowsPrivateRoom(post.ParentRoom, c)) continue;
                 else if (c.isRestrained && c.Jail.ownerJob != post)
                 {
                     //if (post.ParentRoom.RefID == prisonRefID) Debug.LogError("Error jail job prisonRefID != post.ParentRoom.RefID Fail");
@@ -396,6 +385,21 @@ public static class FactionUtility
         return list.Count > 0;
     }
 
+
+    /// <summary>
+    /// The private-room rule of the autonomous furniture searches: someone else's private room (owned, c not among
+    /// the owners) is no place for c to use furniture in - unless c is in that room right now, or is a guest of the
+    /// room visit held there (RecreationUtility.IsActivityGuestIn - user-approved exception). Unowned rooms,
+    /// c's own rooms and non-private rooms always pass.
+    /// </summary>
+    public static bool AllowsPrivateRoom(Room_Instance room, Character_Trainable c)
+    {
+        if (room == null || c == null) return false;
+        if (!room.isRoomPrivate) return true;
+        var owners = room.FactionOwner?.RoomOwners(room.RefID);
+        if (owners == null || owners.Count == 0 || owners.Contains(c.RefID)) return true;
+        return scr_System_CampaignManager.current.Map.FindRoomByChara(c.RefID) == room || RecreationUtility.IsActivityGuestIn(c, room);
+    }
 
     /// <summary>
     /// Room ActivityState check for a furniture post (DayOnly rooms only during their faction's active hours,

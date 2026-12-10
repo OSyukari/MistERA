@@ -89,6 +89,8 @@ public class ItemComponentTemplate_Ingestible
 [System.Serializable]
 public class ItemComponent_Ingestible : ItemComponent_Base
 {
+    internal const string SalivaItemID = "consumable_saliva";
+
     [JsonIgnore] public override string CompType { get { return "ItemComponent_Ingestible"; } }
     string _tooltip = null;
     [JsonIgnore] public override string Tooltip
@@ -122,7 +124,8 @@ public class ItemComponent_Ingestible : ItemComponent_Base
     {
         if (!(other is ItemComponent_Ingestible)) return false;
         var other2 = other as ItemComponent_Ingestible;
-        return base.canMergeWith(other) && (this.amount == other2.amount) && this.ingestMethod_addons.Count < 1 && other2.ingestMethod_addons.Count < 1;
+        return base.canMergeWith(other) && this.SalivaSourceRefID == other2.SalivaSourceRefID
+            && this.amount == other2.amount && this.ingestMethod_addons.Count < 1 && other2.ingestMethod_addons.Count < 1;
     }
 
     /// <summary>
@@ -135,7 +138,7 @@ public class ItemComponent_Ingestible : ItemComponent_Base
     {
         if (!(other is ItemComponent_Ingestible)) return false;
         var other2 = other as ItemComponent_Ingestible;
-        return this.isLiquid && other2.isLiquid;
+        return this.isLiquid && other2.isLiquid && this.SalivaSourceRefID == other2.SalivaSourceRefID;
     }
 
     /// <summary>
@@ -181,6 +184,7 @@ public class ItemComponent_Ingestible : ItemComponent_Base
     }
 
     [JsonProperty] public float amount = 0;
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] internal int? SalivaSourceRefID { get; set; }
     [JsonIgnore] public bool isLiquid { get { return CompTemplate.comp_Ingestible.isLiquid; } }
     [JsonIgnore] public string LeakTraceID { get { return CompTemplate.comp_Ingestible.leakTraceID ?? ""; } }
     List<ItemComponentTemplate_Ingestible.Ingestible_IngestMethod> _ingestMethod = null;

@@ -284,6 +284,8 @@ public class Humanoid_Race
     public List<string> removeStatsKeyword = new List<string>();
     public List<Needs> needs = new List<Needs>();
     public List<string> RaceType = new List<string>();
+    /// <summary> trait IDs that replace their group's neutral when populating defaults; a template trait in the same group still wins </summary>
+    public List<string> defaultTraits = new List<string>();
     /// <summary> optional image prompt layer between the global default and the race template (ActorPromptProfileUtility) </summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public ActorPromptProfile promptProfile = null;

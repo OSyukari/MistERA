@@ -31,12 +31,10 @@ public class COM_UseEnema : COM_UseItemCOM
         if (doers != null) for (int i = 0; i < doers.Count; i++) Add(doers[i]?.Inventory);
         if (receivers != null) for (int i = 0; i < receivers.Count; i++) Add(receivers[i]?.Inventory);
         if (master != null) Add(master.Inventory);
-        var probe = (doers != null && doers.Count > 0 ? doers[0] : null) ?? master ?? scr_System_CampaignManager.current?.Player;
-        if (job != null && probe != null)
+        if (job != null)
         {
-            var factions = job.GetValidInventoryFactions(probe);
-            if (factions != null)
-                for (int i = 0; i < factions.Count; i++) Add(factions[i]?.Inventory);
+            var factions = job.GetValidInventoryFactionsOf(doers, receivers, master);
+            for (int i = 0; i < factions.Count; i++) Add(factions[i]?.Inventory);
         }
         Add((job?.ParentRoom?.FactionOwner ?? job?.FactionOwner ?? jobFaction)?.Inventory);
         return list;
@@ -215,6 +213,7 @@ public class COM_UseEnema : COM_UseItemCOM
                 injected = true;
                 var takenList = liquidSource.RemoveItem(liquidBaseID, 1);
                 if (takenList == null || takenList.Count == 0 || takenList[0] == null) return;
+                ItemUseNoteUtility.Note(liquidSource, actor, liquidBaseID, 1, DisplayName());
                 organ.Ingest(takenList[0]);
             }
         };

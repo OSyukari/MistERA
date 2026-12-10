@@ -59,6 +59,8 @@ public class MasterList
                 list.Add(ReputationClasses);
                 list.Add(PermissionDefinitions);
                 list.Add(TalkTopics);
+                // NPC sex act sequences (Docs/Sex/Plan_SexActSelection.md) - appended: merge pairs lists by position
+                list.Add(SexBehaviors);
             }
             return list;
         }
@@ -126,6 +128,7 @@ public class MasterList
     public Index_ReputationClasses ReputationClasses = new Index_ReputationClasses();
     public Index_PermissionDefinitions PermissionDefinitions = new Index_PermissionDefinitions();
     public Index_TalkTopics TalkTopics = new Index_TalkTopics();
+    public Index_SexBehaviors SexBehaviors = new Index_SexBehaviors();
     public void MergeWith(MasterList list)
     {
         for (int i = 0; i < this.List.Count; i++)

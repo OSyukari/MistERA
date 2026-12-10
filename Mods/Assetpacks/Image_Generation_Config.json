@@ -583,6 +583,15 @@
             "relaxed": ["relaxed", "satisfaction", "cozy", "relieved", "indifferent", "bored", "shy"],
             "neutral": ["neutral"]
         },
+        "_keepSelectionOverFallback_doc": "Per handler group (roleBlocks role, or standalone / activities / emotions): true = in the CurrentTarget activity portrait, a fallback pick of that handler (a variant without tagsMatch, eg. emotions neutral) does not replace an image of the same handler picked through a tagsMatch variant; the old image keeps its tags, so a portrait click picks again from them. A pick from a different handler always replaces. Missing = false.",
+        "keepSelectionOverFallback": {
+            "emotions": true,
+            "activities": false,
+            "standalone": false,
+            "doer": false,
+            "receiver": false,
+            "none": false
+        },
         "roleBlocks": [
             { "role": "doer",     "selfKeys": ["sex", "doer"] },
             { "role": "receiver", "selfKeys": ["sex", "receiver"] },

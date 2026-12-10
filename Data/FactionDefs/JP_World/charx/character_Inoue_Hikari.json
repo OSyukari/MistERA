@@ -27,14 +27,14 @@
         ]
       },
       { "path": "inoue_hikari/inoue_hikari_nude", "selfKeys": ["naked_torso", "naked_lower"] },
-      { "path": "inoue_hikari/inoue_hikari_dailywear" }
+      { "path": "inoue_hikari/inoue_hikari_dailywear", "fallback":"inoue_hikari/inoue_hikari_nude" }
     ],
     "portraitPriorityList": [
       {
         "$type": "PortraitManager+CharaPortrait_Image, Assembly-CSharp",
-        "icon_offset_x": 0,
-        "icon_offset_y": -144.8,
-        "icon_offset_size": 0.6,
+        "icon_offset_x": -7,
+        "icon_offset_y": -69,
+        "icon_offset_size": 0.35,
         "portrait_path": "charx/xlsksh3_inoue_hikari.webp",
         "icon_path": "charx/xlsksh3_inoue_hikari.webp"
       }

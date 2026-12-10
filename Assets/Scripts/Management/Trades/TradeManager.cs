@@ -123,6 +123,24 @@ public class TradeManager
     /// never by anything else's cadence-wide clear.
     /// </summary>
     [JsonProperty] protected Dictionary<PaymentCadence, Dictionary<string, string>> resolvedOutcomes = new Dictionary<PaymentCadence, Dictionary<string, string>>();
+    [JsonProperty] HashSet<string> failedResolvedObligations;
+
+    [JsonIgnore]
+    HashSet<string> FailedResolvedObligations
+    {
+        get
+        {
+            // Older saves only stored formatted report lines. Recover their status once from the old English marker.
+            if (failedResolvedObligations == null)
+            {
+                failedResolvedObligations = new HashSet<string>(resolvedOutcomes.Values.SelectMany(outcomes => outcomes)
+                    .Where(entry => entry.Value?.Contains(": failed") == true).Select(entry => entry.Key));
+            }
+            return failedResolvedObligations;
+        }
+    }
+
+    [JsonIgnore] public bool HasFailedResolvedObligations => FailedResolvedObligations.Count > 0;
 
     Dictionary<string, string> GetResolvedOutcomes(PaymentCadence cadence)
     {
@@ -222,7 +240,9 @@ public class TradeManager
         }
         else
         {
-            warning = $"obligation payment Source[{owner.FactionDisplayName}] Target[{(target != null ? target.FactionDisplayName : "(expenditure)")}] Failed - insufficient funds";
+            warning = LocalizeDictionary.QueryThenParse("obligation_report_insufficientFunds")
+                .Replace("$source$", owner.FactionDisplayName)
+                .Replace("$target$", target?.FactionDisplayName ?? LocalizeDictionary.QueryThenParse("obligation_report_expenditure"));
             return false;
         }
     }
@@ -237,10 +257,12 @@ public class TradeManager
     /// </summary>
     public void RecordObligationOutcome(RecurringObligation obligation, bool success, ItemEntry attempt, string warning)
     {
+        if (success) FailedResolvedObligations.Remove(obligation.obligationID);
+        else FailedResolvedObligations.Add(obligation.obligationID);
         GetResolvedOutcomes(obligation.cadence)[obligation.obligationID] = obligation.PrintOutcome(owner, success, attempt, warning);
 
         var target = obligation.TargetFaction;
-        if (target == null || target.TradeManager == null) return;
+        if (target?.TradeManager == null || target.TradeManager == this) return;
 
         var targetOutcomes = target.TradeManager.GetResolvedOutcomes(obligation.cadence);
         var incomingLine = success ? obligation.PrintIncome(owner, attempt) : "";

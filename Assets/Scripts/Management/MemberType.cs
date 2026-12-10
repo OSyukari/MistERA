@@ -498,6 +498,26 @@ public class MemberType
     public MemberTypeAssignRequirements assignRequirements = null;
 
     /// <summary>
+    /// Soft holder target per faction (0 = none): never refuses anyone, only steers which post is picked when joining
+    /// through a parent - Manageable.PickSpreadPost prefers the sibling post furthest below its target, so generated
+    /// NPCs spread over the shifts instead of piling onto the first one. Inherited (set it on the parent).
+    /// </summary>
+    [JsonProperty("targetHolders")] int? _targetHolders = null;
+    [JsonIgnore] public int targetHolders => _targetHolders ?? 0;
+
+    /// <summary>A parent with a post under it that has a targetHolders - joining it spreads over its posts (Manageable.PickSpreadPost).</summary>
+    [JsonIgnore] public bool SpreadsHolders
+    {
+        get
+        {
+            if (Children.Count == 0) return false;
+            var leaves = GetLeafDescendants();
+            for (int i = 0; i < leaves.Count; i++) if (leaves[i].targetHolders > 0) return true;
+            return false;
+        }
+    }
+
+    /// <summary>
     /// "" when a member holding `held` may be moved to `target` in the management job-post tab (user rule 2026-10-30):
     /// both must be the same kind of status - equal in isMember, isManager, isPrisoner, isHidden, skipsJobDispatch,
     /// isPurgedOnPartyCleanup. Else the localized reason naming the flags that differ.

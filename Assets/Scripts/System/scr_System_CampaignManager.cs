@@ -660,6 +660,11 @@ public class scr_System_CampaignManager : MonoBehaviour
     public void AddLog(I_Records record, Character_Trainable visible,  bool animate = false, Dictionary<string, string> replaceStrings = null, UISpec displaySnapshot = null)
     {
         if (record == null) return;
+        if (HiddenFromUnconsciousPlayer(record))
+        {
+            if (scr_System_CentralControl.current.LogPrefs.DLog_Visibility) Debug.LogWarning($"[Visibility] hidden from unconscious player (not directly related): {record.Dump}");
+            return;
+        }
 
         if (record is DescriptionCollector)
         {
@@ -715,6 +720,22 @@ public class scr_System_CampaignManager : MonoBehaviour
             Debug.LogError("unknown record type");
         }
 
+    }
+
+    /// <summary>
+    /// The player is unconscious (asleep, fainted): only records directly related to them reach the log - others in the
+    /// room acting around them aren't seen. Judged against the player, not AddLog's visible (event lines pass their owner).
+    /// Room recordings / memories are fed before this, so they're unaffected. Lines without actors (elapsed time) are
+    /// directly related and still shown.
+    /// </summary>
+    bool HiddenFromUnconsciousPlayer(I_Records record)
+    {
+        var player = Player;
+        if (player == null || !player.Stats.isConsciousnessUnconscious) return false;
+        if (record is DescriptionCollector desc) return !desc.DirectlyRelated(player);
+        if (record is KojoCollector kojo) return !kojo.DirectlyRelated(player);
+        if (record is QuestionBoxCollector question) return !question.DirectlyRelated(player);
+        return false;
     }
 
     public canvas_videoEdit Canvas_VideoEditor;
@@ -2965,12 +2986,19 @@ public class scr_System_CampaignManager : MonoBehaviour
         // no faction (e.g. a couple living apart) start the campaign already knowing each other
         WorldManager.MeetPresetRelationships(Index_referenceID);
 
-        // Apply selected companion relationships (biological / personal) and family-name inheritance
+        // Apply selected household relationships and family-name inheritance before assigning rooms.
         foreach (var ini in postRelInitializers)
         {
             if (ini.initArguments == null || ini.initArguments.Count < 1) continue;
             string slotKey = ini.initArguments[0];
             if (!instantiatedSlotChars.TryGetValue(slotKey, out var comp) || comp == null) continue;
+
+            // The optional seventh argument names the other slot. Existing definitions target the player.
+            string targetSlotKey = ini.initArguments.Count > 6 ? ini.initArguments[6] : "";
+            var target = Player;
+            if (!string.IsNullOrEmpty(targetSlotKey) && targetSlotKey != "player"
+                && !instantiatedSlotChars.TryGetValue(targetSlotKey, out target)) continue;
+            if (target == null || target == comp) continue;
 
             string bioRelID = ini.initArguments.Count > 1 ? ini.initArguments[1] : "";
             bool bioIsA = ini.initArguments.Count > 2 && ini.initArguments[2] == "true";
@@ -2978,22 +3006,22 @@ public class scr_System_CampaignManager : MonoBehaviour
             bool personalIsA = ini.initArguments.Count > 4 && ini.initArguments[4] == "true";
             bool inheritLastName = ini.initArguments.Count > 5 && ini.initArguments[5] == "true";
 
-            if (inheritLastName && string.IsNullOrWhiteSpace(comp.LastName) && !string.IsNullOrWhiteSpace(Player.LastName))
+            if (inheritLastName && string.IsNullOrWhiteSpace(comp.LastName) && !string.IsNullOrWhiteSpace(target.LastName))
             {
-                comp.SetName("", "", Player.LastName, "");
+                comp.SetName("", "", target.LastName, "");
             }
 
-            var compToPlayer = comp.Relationships.FindRelationshipWith(Player);
-            var playerToComp = Player.Relationships.FindRelationshipWith(comp);
+            var compToTarget = comp.Relationships.FindRelationshipWith(target);
+            var targetToComp = target.Relationships.FindRelationshipWith(comp);
             if (!string.IsNullOrEmpty(bioRelID))
             {
-                compToPlayer.ChangeBiologicalRelationship(bioRelID, bioIsA);
-                playerToComp.ChangeBiologicalRelationship(bioRelID, !bioIsA);
+                compToTarget.ChangeBiologicalRelationship(bioRelID, bioIsA);
+                targetToComp.ChangeBiologicalRelationship(bioRelID, !bioIsA);
             }
             if (!string.IsNullOrEmpty(personalRelID))
             {
-                compToPlayer.ChangePersonalRelationship(personalRelID, personalIsA);
-                playerToComp.ChangePersonalRelationship(personalRelID, !personalIsA);
+                compToTarget.ChangePersonalRelationship(personalRelID, personalIsA);
+                targetToComp.ChangePersonalRelationship(personalRelID, !personalIsA);
             }
         }
 
@@ -3118,6 +3146,20 @@ public class scr_System_CampaignManager : MonoBehaviour
                 return false;
             }
 
+            bool IsCandidatePost(Manageable faction, MemberType type)
+            {
+                if (!scope.MatchesPost(faction, type, PostKind.Work)) return false;
+                if (!HasTagInHierarchy(type, requiredTag)) return false;
+                if (!string.IsNullOrEmpty(memberTypeFilter))
+                {
+                    bool matchFilter = type.IsOrDescendsFrom(memberTypeFilter)
+                        || HasTagInHierarchy(type, memberTypeFilter);
+                    if (!matchFilter) return false;
+                }
+                if (type.assignRequirements != null && !type.assignRequirements.Check(target, faction, type, out _)) return false;
+                return true;
+            }
+
             var candidates = new List<(Manageable faction, MemberType type)>();
             foreach (var faction in ActivityFactions)
             {
@@ -3128,15 +3170,7 @@ public class scr_System_CampaignManager : MonoBehaviour
                 for (int i = 0; i < posts.Count; i++)
                 {
                     var type = posts[i];
-                    if (!scope.MatchesPost(faction, type, PostKind.Work)) continue;
-                    if (!HasTagInHierarchy(type, requiredTag)) continue;
-                    if (!string.IsNullOrEmpty(memberTypeFilter))
-                    {
-                        bool matchFilter = type.IsOrDescendsFrom(memberTypeFilter)
-                            || HasTagInHierarchy(type, memberTypeFilter);
-                        if (!matchFilter) continue;
-                    }
-                    if (type.assignRequirements != null && !type.assignRequirements.Check(target, faction, type, out _)) continue;
+                    if (!IsCandidatePost(faction, type)) continue;
                     candidates.Add((faction, type));
                 }
             }
@@ -3144,7 +3178,9 @@ public class scr_System_CampaignManager : MonoBehaviour
             if (candidates.Count > 0)
             {
                 var picked = candidates[UnityEngine.Random.Range(0, candidates.Count)];
-                validForExpInit = FactionScope.JoinPost(picked.faction, picked.type, PostKind.Work, target, false, null);
+                // spread over the shifts of the picked post's parent (MemberType.targetHolders)
+                var pickedType = FactionScope.SpreadAmongSiblings(picked.faction, picked.type, PostKind.Work, target, t => IsCandidatePost(picked.faction, t));
+                validForExpInit = FactionScope.JoinPost(picked.faction, pickedType, PostKind.Work, target, false, null);
             }
             else
             {
@@ -3218,7 +3254,7 @@ public class scr_System_CampaignManager : MonoBehaviour
     public void StartNewGame(
         CampaignStartSelection selection,
         Character_Trainable main,
-        Character_Trainable sub)
+        Character_Trainable sub = null)
     {
         scr_System_SceneManager.current.LoadScene(GlobalValues.GameScene);
         StartCoroutine(InitializeNewGame(selection, main, sub));

@@ -1332,7 +1332,11 @@ public partial class Character_Wardrobe
             owner.Inventory.AddItem(item);
         }
         // the equip event needs it in the owner's inventory; ReturnBorrowedToys gives it back once it is off and unwanted
-        if (borrowed) borrowedToys.Add(new BorrowedToy { itemRef = item.RefID, factionID = ToySourceFaction?.FactionID ?? "" });
+        if (borrowed)
+        {
+            borrowedToys.Add(new BorrowedToy { itemRef = item.RefID, factionID = ToySourceFaction?.FactionID ?? "" });
+            ItemUseNoteUtility.Note(source, owner, item.BaseID, 1, LocalizeDictionary.QueryThenParse("faction_report_itemUse_outfit"));
+        }
         if (setSlot) item.SetBoundEquipSlot(state.piece.slot);
 
         int refID = item.RefID;

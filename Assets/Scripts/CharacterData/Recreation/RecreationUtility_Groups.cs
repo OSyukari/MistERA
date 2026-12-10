@@ -721,6 +721,28 @@ public static partial class RecreationUtility
         return ahead >= role.keepAccepted;
     }
 
+    /// <summary>
+    /// The accepted members of m's keepAccepted role ranked after m who would be released (TrimKeptRoles) if m accepted:
+    /// m takes one of the role's keepAccepted slots ahead of them. Empty when m's role isn't keepAccepted or nobody is displaced.
+    /// </summary>
+    static List<RecreationGroupMember> KeptRoleReplaced(RecreationGroup g, RecreationGroupMember m)
+    {
+        var result = new List<RecreationGroupMember>();
+        var role = ResolveSpec(g.specRef)?.GetRole(m.roleID);
+        if (role == null || role.keepAccepted <= 0) return result;
+        int slots = role.keepAccepted - 1;   // m's own slot
+        bool afterM = false;
+        for (int i = 0; i < g.members.Count; i++)
+        {
+            var x = g.members[i];
+            if (x == m) { afterM = true; continue; }
+            if (x.roleID != m.roleID || x.charaRef == g.hostRef || !x.IsAttending) continue;
+            if (slots > 0) { slots--; continue; }   // ranked ahead, or still kept beside m
+            if (afterM) result.Add(x);
+        }
+        return result;
+    }
+
     /// <summary>Reused inbox snapshot of PublishPlayerInvitations (never re-entered).</summary>
     static readonly List<RecreationGroup> playerInviteBuffer = new List<RecreationGroup>();
 
@@ -2390,6 +2412,8 @@ public static partial class RecreationUtility
     /// <summary>
     /// The invitation as the invitee sees it: the activity line, who is coming - confirmed, then those waiting for a
     /// payment in this box (pending - PendingParticipantsText) - who else is invited, and the role (when it has a name) / required.
+    /// A keepAccepted role already covered by lower-ranked members (KeptRoleReplaced): they're named in the replace line
+    /// (accept = m does it instead, refuse = they do) in place of the coming list and the required line.
     /// </summary>
     static string DescribeInvite(RecreationGroup g, RecreationGroupMember m, List<Character_Trainable> pending = null)
     {
@@ -2397,9 +2421,18 @@ public static partial class RecreationUtility
         var booking = MakeMemberBooking(g, m) ?? PreviewBooking(g);
         lines.Add(DescribeBooking(booking));
         string sep = LocalizeDictionary.QueryThenParse("event_heldMembership_separator");
+        // keepAccepted role: those m would take the place of if they accept - not listed as coming, named in the replace line
+        var replaced = KeptRoleReplaced(g, m);
+        var replacedNames = new List<string>();
         var coming = g.AttendingCharas(m.charaRef);
         var names = new List<string>();
-        foreach (var c in coming) names.Add(c.FullName);
+        foreach (var c in coming)
+        {
+            bool isReplaced = false;
+            foreach (var r in replaced) if (r.charaRef == c.RefID) { isReplaced = true; break; }
+            if (isReplaced) replacedNames.Add(c.FullName);
+            else names.Add(c.FullName);
+        }
         string pendingText = PendingParticipantsText(pending);
         if (names.Count > 0 || pendingText != "")
             lines.Add(LocalizeDictionary.QueryThenParse("ui_recreation_invite_coming").Replace("$names$", string.Join(sep, names)).Replace("$pending$", pendingText));
@@ -2414,7 +2447,10 @@ public static partial class RecreationUtility
         if (names.Count > 0) lines.Add(LocalizeDictionary.QueryThenParse("ui_recreation_invite_alsoInvited").Replace("$names$", string.Join(sep, names)));
         string roleName = LocalizeDictionary.QueryThenParse("recreation_role_" + m.roleID, "");
         if (!string.IsNullOrEmpty(roleName)) lines.Add(LocalizeDictionary.QueryThenParse("ui_recreation_invite_role").Replace("$role$", roleName));
-        if (ResolveSpec(g.specRef).GetRole(m.roleID)?.required == true) lines.Add(LocalizeDictionary.QueryThenParse("ui_recreation_invite_required"));
+        // someone already covers the role: accepting takes it over from them, refusing leaves it to them - nothing is called off
+        if (replacedNames.Count > 0)
+            lines.Add(LocalizeDictionary.QueryThenParse("ui_recreation_invite_replaces").Replace("$names$", string.Join(sep, replacedNames)));
+        else if (ResolveSpec(g.specRef).GetRole(m.roleID)?.required == true) lines.Add(LocalizeDictionary.QueryThenParse("ui_recreation_invite_required"));
         return string.Join("\n", lines);
     }
 

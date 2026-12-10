@@ -396,6 +396,12 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
             && ((moveInnerItem && !ownedByWearer && job is Job_Sex_Group sg2 && sg2.FindActiveInHandToy(InnerItem.ID) != null) || source?.GetItem(InnerItem.ID) != null)
             && (target != null || wearer.Body.CanEquipWithoutReplacing(probe));
         int committedItemRef = int.MinValue;
+        void NoteItemUse()
+        {
+            string purpose = DisplayName().Replace("$target$", wearer.FirstName).Replace("$targetname$", wearer.FirstName);
+            ItemUseNoteUtility.Note(source, actor, InnerItem.ID, 1, purpose);
+        }
+
         bool Commit()
         {
             if (moveInnerItem)
@@ -458,11 +464,13 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
                     if (isTempSexLoan)
                     {
                         committedItemRef = device.RefID;
+                        NoteItemUse();
                         return true;
                     }
                     if (wearer.Inventory.AddItem(device))
                     {
                         committedItemRef = device.RefID;
+                        NoteItemUse();
                         return true;
                     }
                     wearer.Body.UnequipItem(device.RefID);
@@ -489,7 +497,11 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
                 if (wearer.Inventory.AddItem(fitted))
                 {
                     committedItemRef = fitted.RefID;
-                    if (consumed != null) scr_System_CampaignManager.current.Unregister(consumed);
+                    if (consumed != null)
+                    {
+                        scr_System_CampaignManager.current.Unregister(consumed);
+                        NoteItemUse();
+                    }
                     return true;
                 }
                 wearer.Body.UnequipItem(fitted.RefID);

@@ -4,7 +4,21 @@
     },
     "Dictionary": {
         "Entries": {
+            "zh-cn": {
+                "trait_Morality": "道德观",
+                "trait_Morality_tooltip": "决定角色在就寝时如何接近伴侣。",
+                "trait_Morality_instinct": "遵循本能",
+                "trait_Morality_low": "低",
+                "trait_Morality_medium": "中",
+                "trait_Morality_high": "高"
+            },
             "en-us": {
+                "trait_Morality": "Morality",
+                "trait_Morality_tooltip": "Determines how this character approaches partners at bedtime.",
+                "trait_Morality_instinct": "Follows instinct",
+                "trait_Morality_low": "Low",
+                "trait_Morality_medium": "Medium",
+                "trait_Morality_high": "High",
                 "trait_SexualInterest": "Sexual Interest",
                 "trait_SexualInterest_tooltip": "Positive meaningful interactions with a compatible partner add a little Desire. These gains are not amplified by Lust or attitude and do not determine permission or acceptance.",
                 "trait_SexualInterest_curious": "Curious",

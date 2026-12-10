@@ -27,7 +27,7 @@
                 "extraOptions": [
                     {
                         "ID": "campaign_jp_sandbox_free",
-                        "_doc_option": "Free JP Sandbox: choose starting home and optional companion (male or female). Family relationships require a player family name.",
+                        "_doc_option": "Free JP Sandbox: the starting home determines available social choices and household slots.",
                         "initializers": [
                             {
                                 "initClass": "campaign_init_playerNameIDs",
@@ -49,6 +49,11 @@
                                 "choices": [
                                     {
                                         "ID": "jp_home_apt_1ldk",
+                                        "startingHomeBedrooms": 1,
+                                        "includedOptionIDs": ["jp_companion_with", "jp_companion_pet"],
+                                        "allowedChoiceTagsByGroup": {
+                                            "jp_opt_companion_rel": ["family", "partner"]
+                                        },
                                         "initializers": [
                                             { "initClass": "campaign_init_playerHome", "initArguments": ["jp_district_budget_apartment", "jp_home_tpl_apt_1ldk"] },
                                             { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "80000"] },
@@ -57,6 +62,8 @@
                                     },
                                     {
                                         "ID": "jp_home_apt_2ldk",
+                                        "startingHomeBedrooms": 2,
+                                        "includedOptionIDs": ["jp_companion_with", "jp_companion_pet"],
                                         "initializers": [
                                             { "initClass": "campaign_init_playerHome", "initArguments": ["jp_district_apartment", "jp_home_tpl_apt_2ldk"] },
                                             { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "150000"] },
@@ -65,6 +72,8 @@
                                     },
                                     {
                                         "ID": "jp_home_apt_4ldk",
+                                        "startingHomeBedrooms": 4,
+                                        "includedOptionIDs": ["jp_companion_with", "jp_companion_pet"],
                                         "initializers": [
                                             { "initClass": "campaign_init_playerHome", "initArguments": ["jp_district_luxury_apartment", "jp_home_tpl_apt_4ldk"] },
                                             { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "350000"] },
@@ -73,6 +82,8 @@
                                     },
                                     {
                                         "ID": "jp_home_house_4ldk",
+                                        "startingHomeBedrooms": 4,
+                                        "includedOptionIDs": ["jp_companion_with", "jp_companion_pet"],
                                         "initializers": [
                                             { "initClass": "campaign_init_playerHome", "initArguments": ["jp_district_houses", "jp_home_tpl_house_4ldk"] },
                                             { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "500000"] },
@@ -81,6 +92,12 @@
                                     },
                                     {
                                         "ID": "jp_home_camp_tent",
+                                        "includedOptionIDs": ["jp_household_camping"],
+                                        "allowedChoiceTagsByGroup": {
+                                            "jp_opt_player_social": ["jobless", "parttime"],
+                                            "jp_opt_companion_social": ["jobless", "parttime"],
+                                            "jp_opt_companion_rel": ["family"]
+                                        },
                                         "initializers": [
                                             { "initClass": "campaign_init_playerHome", "initArguments": ["jp_campsite", "jp_home_tpl_camp_tent"] },
                                             { "initClass": "campaign_init_factionInventory", "initArguments": ["player_home", "currency_JPY", "", "10000"] },
@@ -92,9 +109,11 @@
                             {
                                 "ID": "jp_opt_player_social",
                                 "type": "choice",
+                                "choiceFilterSource": "jp_opt_home",
                                 "choices": [
                                     {
                                         "ID": "jp_social_none",
+                                        "tags": ["jobless"],
                                         "initializers": []
                                     },
                                     {
@@ -135,6 +154,7 @@
                                     },
                                     {
                                         "ID": "jp_social_work_parttime",
+                                        "tags": ["parttime"],
                                         "initializers": [],
                                         "subOptions": [
                                             {
@@ -210,7 +230,21 @@
                             {
                                 "ID": "jp_opt_companion_mode",
                                 "type": "choice",
+                                "slotSettingTemplate": true,
                                 "choices": [
+                                    {
+                                        "ID": "jp_household_camping",
+                                        "subOptions": [
+                                            {
+                                                "ID": "jp_opt_camp_companion",
+                                                "type": "choice",
+                                                "choices": [
+                                                    { "ID": "jp_camp_family", "preferredWhenSlotOccupied": "companion", "includedOptionIDs": ["jp_companion_with"] },
+                                                    { "ID": "jp_camp_pet", "preferredWhenSlotOccupied": "companion_pet", "includedOptionIDs": ["jp_companion_pet"] }
+                                                ]
+                                            }
+                                        ]
+                                    },
                                     {
                                         "ID": "jp_companion_none",
                                         "initializers": []
@@ -229,10 +263,18 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "companion",
-                                                    "required": true,
                                                     "requireAppearance": "",
                                                     "allowCustom": true,
                                                     "allowNPC": false,
+                                                    "extraBaseIDs": [
+                                                        "Campaign1_Char_Ako", "Campaign1_Char_Ayane", "Campaign1_Char_Ayumu",
+                                                        "Campaign1_Char_Hanako", "Campaign1_Char_Himari", "Campaign1_Char_Kayoko",
+                                                        "Campaign1_Char_Momoka", "Campaign1_Char_Rin", "Campaign1_Char_Yuuka"
+                                                    ],
+                                                    "settings": [
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_rel" }
+                                                    ],
                                                     "presets": [
                                                         {
                                                             "baseID": "ErAV_Kanade",
@@ -262,10 +304,13 @@
                                             {
                                                 "ID": "jp_opt_companion_social",
                                                 "type": "choice",
+                                                "slotSettingTemplate": true,
                                                 "lockedByCharacterSlotKey": "companion",
+                                                "choiceFilterSource": "jp_opt_home",
                                                 "choices": [
                                                     {
                                                         "ID": "jp_comp_social_none",
+                                                        "tags": ["jobless"],
                                                         "initializers": []
                                                     },
                                                     {
@@ -307,6 +352,7 @@
                                                     },
                                                     {
                                                         "ID": "jp_comp_social_work_parttime",
+                                                        "tags": ["parttime"],
                                                         "initializers": [],
                                                         "subOptions": [
                                                             {
@@ -382,10 +428,13 @@
                                             {
                                                 "ID": "jp_opt_companion_rel",
                                                 "type": "choice",
+                                                "slotSettingTemplate": true,
                                                 "lockedByCharacterSlotKey": "companion",
+                                                "choiceFilterSource": "jp_opt_home",
                                                 "choices": [
                                                     {
                                                         "ID": "jp_rel_younger_sibling",
+                                                        "tags": ["family"],
                                                         "requirePlayerFamilyName": true,
                                                         "initializers": [
                                                             { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "relationship_sibling", "false", "relationship_housemate", "false", "true"] }
@@ -393,6 +442,7 @@
                                                     },
                                                     {
                                                         "ID": "jp_rel_elder_sibling",
+                                                        "tags": ["family"],
                                                         "requirePlayerFamilyName": true,
                                                         "initializers": [
                                                             { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "relationship_sibling", "true", "relationship_housemate", "false", "true"] }
@@ -400,6 +450,7 @@
                                                     },
                                                     {
                                                         "ID": "jp_rel_parent",
+                                                        "tags": ["family"],
                                                         "requirePlayerFamilyName": true,
                                                         "initializers": [
                                                             { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "relationship_parent", "true", "relationship_housemate", "false", "true"] }
@@ -407,6 +458,7 @@
                                                     },
                                                     {
                                                         "ID": "jp_rel_lover",
+                                                        "tags": ["partner"],
                                                         "requirePlayerFamilyName": false,
                                                         "initializers": [
                                                             { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "", "false", "relationship_couple", "false", "false"] }
@@ -414,9 +466,30 @@
                                                     },
                                                     {
                                                         "ID": "jp_rel_spouse",
+                                                        "tags": ["family", "partner"],
                                                         "requirePlayerFamilyName": true,
                                                         "initializers": [
                                                             { "initClass": "campaign_init_companionRelationship", "initArguments": ["companion", "", "false", "relationship_marriage", "false", "true"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_rel_fwb",
+                                                        "tags": ["partner"],
+                                                        "requiredRelationshipID": "relationship_fwb",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["$slot", "", "false", "relationship_fwb", "false"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_rel_housemate",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["$slot", "", "false", "relationship_housemate", "false"] }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "ID": "jp_rel_friend",
+                                                        "initializers": [
+                                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["$slot", "", "false", "relationship_friend", "false"] }
                                                         ]
                                                     }
                                                 ]
@@ -429,10 +502,6 @@
                                             {
                                                 "initClass": "campaign_init_companion",
                                                 "initArguments": ["companion_ba", "", "membertype_family_member", ""]
-                                            },
-                                            {
-                                                "initClass": "campaign_init_companionRelationship",
-                                                "initArguments": ["companion_ba", "", "false", "relationship_friend", "false", "false"]
                                             }
                                         ],
                                         "subOptions": [
@@ -442,6 +511,10 @@
                                                 "characterSlot": {
                                                     "slotKey": "companion_ba",
                                                     "required": true,
+                                                    "settings": [
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_rel", "choiceIDs": ["jp_rel_friend"] }
+                                                    ],
                                                     "requireAppearance": "",
                                                     "allowCustom": false,
                                                     "allowNPC": false,
@@ -475,7 +548,10 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "companion_pet",
-                                                    "required": true,
+                                                    "inheritCampaignRaceRestrictions": false,
+                                                    "settings": [
+                                                        { "sourceOptionID": "jp_companion_pet", "groupID": "jp_opt_pet_rel" }
+                                                    ],
                                                     "requireAppearance": "",
                                                     "allowCustom": false,
                                                     "allowNPC": false,
@@ -489,6 +565,116 @@
                                                         "creature_animal_dog_large_template_3"
                                                     ],
                                                     "presets": []
+                                                }
+                                            },
+                                            {
+                                                "ID": "jp_opt_pet_rel",
+                                                "type": "choice",
+                                                "slotSettingTemplate": true,
+                                                "choices": [{ "ID": "membertype_house_pet" }]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_companion_roommates",
+                                        "minimumStartingBedrooms": 3,
+                                        "initializers": [
+                                            { "initClass": "campaign_init_companion", "initArguments": ["roommate_1", "", "membertype_member"] },
+                                            { "initClass": "campaign_init_companion", "initArguments": ["roommate_2", "", "membertype_member"] },
+                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["roommate_1", "", "false", "relationship_housemate", "false", "false", "roommate_2"] }
+                                        ],
+                                        "subOptions": [
+                                            {
+                                                "ID": "jp_slot_roommate_1",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "roommate_1",
+                                                    "required": true,
+                                                    "settings": [
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_rel", "defaultChoiceID": "jp_rel_housemate" }
+                                                    ],
+                                                    "extraBaseIDs": ["risu_xlsksh3_Inoue_Hikari", "risu_xlsksh3_Suzuki_Misako"]
+                                                }
+                                            },
+                                            {
+                                                "ID": "jp_slot_roommate_2",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "roommate_2",
+                                                    "required": true,
+                                                    "settings": [
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_rel", "defaultChoiceID": "jp_rel_housemate" }
+                                                    ],
+                                                    "extraBaseIDs": ["risu_xlsksh3_Inoue_Hikari", "risu_xlsksh3_Suzuki_Misako"]
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": "jp_companion_family",
+                                        "requirePlayerFamilyName": true,
+                                        "minimumStartingBedrooms": 4,
+                                        "initializers": [
+                                            { "initClass": "campaign_init_companion", "initArguments": ["father", "", "membertype_family_member"] },
+                                            { "initClass": "campaign_init_companion", "initArguments": ["mother", "", "membertype_family_member"] },
+                                            { "initClass": "campaign_init_companion", "initArguments": ["younger_sibling", "", "membertype_family_member"] },
+                                            { "initClass": "campaign_init_companion", "initArguments": ["pet", "", "membertype_house_pet"] },
+                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["father", "", "false", "relationship_marriage", "true", "false", "mother"] },
+                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["father", "relationship_parent", "true", "relationship_housemate", "false", "false", "younger_sibling"] },
+                                            { "initClass": "campaign_init_companionRelationship", "initArguments": ["mother", "relationship_parent", "true", "relationship_housemate", "false", "false", "younger_sibling"] }
+                                        ],
+                                        "subOptions": [
+                                            {
+                                                "ID": "jp_slot_father",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "father", "required": true, "requireAppearance": "Male",
+                                                    "settings": [
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_rel", "choiceIDs": ["jp_rel_parent"] }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "ID": "jp_slot_mother",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "mother", "required": true, "requireAppearance": "Female",
+                                                    "settings": [
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_rel", "choiceIDs": ["jp_rel_parent"] }
+                                                    ],
+                                                    "extraBaseIDs": ["risu_xlsksh3_Suzuki_Misako"]
+                                                }
+                                            },
+                                            {
+                                                "ID": "jp_slot_younger_sibling",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "younger_sibling",
+                                                    "settings": [
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
+                                                        { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_rel", "choiceIDs": ["jp_rel_younger_sibling"] }
+                                                    ],
+                                                    "extraBaseIDs": ["risu_xlsksh3_Inoue_Hikari", "ErAV_Kanade"]
+                                                }
+                                            },
+                                            {
+                                                "ID": "jp_slot_companion_pet",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "pet", "allowCustom": false, "inheritCampaignRaceRestrictions": false,
+                                                    "settings": [
+                                                        { "sourceOptionID": "jp_companion_pet", "groupID": "jp_opt_pet_rel" }
+                                                    ],
+                                                    "extraBaseIDs": [
+                                                        "creature_animal_dog_template_1", "creature_animal_dog_template_2",
+                                                        "creature_animal_dog_template_3", "creature_animal_dog_template_4",
+                                                        "creature_animal_dog_large_template_1", "creature_animal_dog_large_template_2",
+                                                        "creature_animal_dog_large_template_3"
+                                                    ]
                                                 }
                                             }
                                         ]
@@ -653,11 +839,26 @@
                                         "initializers": [
                                             {
                                                 "initClass": "campaign_init_companion",
-                                                "initArguments": ["preset:ErAV_Kanade", "ErAV_Companion", "membertype_family_member", "4ldk_floor_2L_roomsingle1", "ErAV_Kanade", "jp_high_school", "membertype_jp_high_school_student"]
+                                                "initArguments": ["companion", "ErAV_Companion", "membertype_family_member", "4ldk_floor_2L_roomsingle1", "", "jp_high_school", "membertype_jp_high_school_student"]
+                                            }
+                                        ],
+                                        "subOptions": [
+                                            {
+                                                "ID": "erav_slot_companion",
+                                                "type": "character",
+                                                "characterSlot": {
+                                                    "slotKey": "companion", "fixedBaseID": "ErAV_Kanade",
+                                                    "settings": [
+                                                        { "sourceOptionID": "erav_companion_kanade", "groupID": "erav_opt_preset_companion_social" },
+                                                        { "sourceOptionID": "erav_companion_custom", "groupID": "erav_opt_companion_rel", "choiceIDs": ["erav_rel_younger_sister"] }
+                                                    ]
+                                                }
                                             },
                                             {
-                                                "initClass": "campaign_init_companionRelationship",
-                                                "initArguments": ["companion", "relationship_sibling", "false", "relationship_housemate", "false", "true"]
+                                                "ID": "erav_opt_preset_companion_social",
+                                                "type": "choice",
+                                                "slotSettingTemplate": true,
+                                                "choices": [{ "ID": "jp_comp_social_highschool" }]
                                             }
                                         ]
                                     },
@@ -679,6 +880,10 @@
                                                     "requireAppearance": "Female",
                                                     "allowCustom": true,
                                                     "allowNPC": false,
+                                                    "settings": [
+                                                        { "sourceOptionID": "erav_companion_custom", "groupID": "jp_opt_companion_social" },
+                                                        { "sourceOptionID": "erav_companion_custom", "groupID": "erav_opt_companion_rel" }
+                                                    ],
                                                     "presets": [
                                                         {
                                                             "baseID": "risu_xlsksh3_Inoue_Hikari",
@@ -701,6 +906,7 @@
                                             {
                                                 "ID": "jp_opt_companion_social",
                                                 "type": "choice",
+                                                "slotSettingTemplate": true,
                                                 "lockedByCharacterSlotKey": "companion",
                                                 "choices": [
                                                     {
@@ -821,6 +1027,7 @@
                                             {
                                                 "ID": "erav_opt_companion_rel",
                                                 "type": "choice",
+                                                "slotSettingTemplate": true,
                                                 "lockedByCharacterSlotKey": "companion",
                                                 "choices": [
                                                     {
@@ -1046,27 +1253,27 @@
                 "campaign_jp_sandbox_erav_tooltip": "双亲因事故离世，留下巨额连带保证债务。与一位女性家人/伴侣共同背负债务，在黑道千金桐生歌音的最后通牒下接手AV事务所，或另寻出路（未填姓氏时默认「宫间」）。",
                 "ui_newgame_starting_option": "起始选项",
                 "ui_newgame_companion": "同行角色",
-                "jp_slot_companion": "同居家人/伴侣",
+                "jp_slot_companion": "同居角色（可选）",
                 "jp_slot_companion_ba": "同居同伴（BA）",
-                "jp_slot_companion_pet": "家庭宠物",
+                "jp_slot_companion_pet": "家庭宠物（可选）",
                 "erav_slot_companion": "同居家人/伴侣（女）",
                 "jp_opt_home": "起始住所",
                 "jp_home_apt_1ldk": "经济公寓（1LDK）",
-                "jp_home_apt_1ldk_tooltip": "初始资金 ¥80,000，应急口粮 x3，住户各配发手机 x1。",
+                "jp_home_apt_1ldk_tooltip": "可携带一名家人或伴侣及一只宠物。初始资金 ¥80,000，应急口粮 x3，住户各配发手机 x1。",
                 "jp_home_apt_2ldk": "普通公寓（2LDK）",
-                "jp_home_apt_2ldk_tooltip": "初始资金 ¥150,000，应急口粮 x5，住户各配发手机 x1。",
+                "jp_home_apt_2ldk_tooltip": "可携带一名同居角色及一只宠物。初始资金 ¥150,000，应急口粮 x5，住户各配发手机 x1。",
                 "jp_home_apt_4ldk": "高级公寓（4LDK）",
-                "jp_home_apt_4ldk_tooltip": "初始资金 ¥350,000，应急口粮 x8，住户各配发手机 x1。",
+                "jp_home_apt_4ldk_tooltip": "可携带一名同居角色及一只宠物。初始资金 ¥350,000，应急口粮 x8，住户各配发手机 x1。",
                 "jp_home_house_4ldk": "独栋住宅（4LDK）",
                 "jp_home_house_4ldk_tooltip": "独栋四室住宅，住户各配发手机 x1（自由沙盒初始资金 ¥500,000，应急口粮 x10）。",
                 "jp_home_camp_tent": "露宿",
-                "jp_home_camp_tent_tooltip": "在河畔露营地搭起帐篷露宿。免租金，不配发手机；初始资金 ¥10,000，应急口粮 x2。",
+                "jp_home_camp_tent_tooltip": "在河畔露营地搭起帐篷。可携带一名家人或一只宠物。你与同伴的社会身份仅可选择无业或兼职。免租金，不配发手机；初始资金 ¥10,000，应急口粮 x2。",
                 "jp_opt_player_social": "主角社会身份",
                 "jp_opt_starting_gift": "开局特质",
                 "jp_gift_none": "普通人（无）",
                 "jp_gift_none_tooltip": "默认仅限无种族模板的普通人类作为主角。",
                 "jp_gift_outsider": "外界来客",
-                "jp_gift_outsider_tooltip": "解除所有角色选择器的种族与种族模板限制。",
+                "jp_gift_outsider_tooltip": "解除玩家与可选同伴的剧本默认种族与种族模板限制。角色槽位自身的限制仍然适用。",
                 "jp_opt_companion_social": "同行角色社会身份",
                 "jp_social_none": "无业",
                 "jp_social_none_tooltip": "开局不安排全职工作或学业。",
@@ -1105,6 +1312,9 @@
                 "jp_comp_social_highschool": "高中生",
                 "jp_comp_social_highschool_tooltip": "若满足入学条件，开局为同行角色安排全日制高中并初始化对应经历。",
                 "jp_opt_companion_mode": "同居角色",
+                "jp_opt_camp_companion": "露宿同伴类型",
+                "jp_camp_family": "家人（可选）",
+                "jp_camp_pet": "宠物（可选）",
                 "jp_companion_none": "独自开始",
                 "jp_companion_with": "携带家人/伴侣（预设）",
                 "jp_companion_with_tooltip": "从预设角色中选择一位同居家人或伴侣。",
@@ -1112,18 +1322,34 @@
                 "jp_companion_ba_tooltip": "从蔚蓝档案角色中选择一位同居同伴，初始关系设为好友。",
                 "jp_companion_pet": "携带宠物",
                 "jp_companion_pet_tooltip": "选择一只狗或大型犬作为家庭宠物共同开始生活。",
+                "jp_companion_roommates": "合租开局",
+                "jp_companion_roommates_tooltip": "选择两名室友共同生活。请选择至少有三间卧室的住所。",
+                "jp_companion_family": "自订家庭开局",
+                "jp_companion_family_tooltip": "选择父母，并可添加一位弟妹和一只宠物。请选择四间卧室的住所。",
+                "jp_slot_roommate_1": "室友一",
+                "jp_slot_roommate_2": "室友二",
+                "jp_slot_father": "父亲",
+                "jp_slot_mother": "母亲",
+                "jp_slot_younger_sibling": "弟弟/妹妹（可选）",
+                "jp_start_minimum_bedrooms": "此开局需要至少有 $count$ 间卧室的住所。",
                 "jp_opt_companion_rel": "关系",
+                "jp_opt_pet_rel": "关系",
+                "jp_slot_setting_fixed": "由开局设定固定。",
                 "jp_rel_younger_sibling": "弟弟/妹妹",
                 "jp_rel_elder_sibling": "哥哥/姐姐",
                 "jp_rel_parent": "父亲/母亲",
                 "jp_rel_lover": "恋人",
+                "jp_rel_fwb": "炮友",
                 "jp_rel_spouse": "配偶",
+                "jp_rel_housemate": "室友",
+                "jp_rel_friend": "好友",
                 "erav_opt_companion_mode": "同伴角色",
                 "erav_companion_kanade": "宫间奏（预设·妹妹）",
                 "erav_companion_kanade_tooltip": "以预设角色宫间奏（主角的亲妹妹）共同开始还债生活。",
                 "erav_companion_custom": "自订同伴（女）",
                 "erav_companion_custom_tooltip": "自行选择一位女性角色并设定她与主角的关系。",
                 "erav_opt_companion_rel": "同伴关系",
+                "erav_opt_preset_companion_social": "同行角色社会身份",
                 "erav_rel_younger_sister": "妹妹",
                 "erav_rel_elder_sister": "姐姐",
                 "erav_rel_mother": "母亲",

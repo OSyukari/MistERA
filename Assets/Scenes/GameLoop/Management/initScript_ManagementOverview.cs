@@ -145,7 +145,7 @@ public class initScript_ManagementOverview : MonoBehaviour
         if (m.CommercialPactFactions.Count < 1)
         {
             var c_name = Instantiate(prefab_factionEntry);
-            c_name.SetText("none");//
+            c_name.SetText(LocalizeDictionary.QueryThenParse("none"));
             c_name.SelfRect.SetParent(this.linkedFactionGrid, false);
         }
         else
@@ -166,9 +166,10 @@ public class initScript_ManagementOverview : MonoBehaviour
             var room = scr_System_CampaignManager.current.Map.FindRoomByChara(c.RefID);
             if (room != null && !m.ManagedRooms.ContainsKey(room.RefID))
             {
+                string ownerName = room.FactionOwner?.FactionDisplayName ?? LocalizeDictionary.QueryThenParse("ui_management_overview_noOwner");
                 popCountTooltip.Add(LocalizeDictionary.QueryThenParse("ui_management_overview_external")
                     .Replace("$name$",c.FirstName)
-                    .Replace("$location$", $"{room.DisplayName}({(room.FactionOwner == null? "no owner": room.FactionOwner.FactionDisplayName)})" ));
+                    .Replace("$location$", $"{room.DisplayName} ({ownerName})"));
                 popCount += 1;
             }
         }

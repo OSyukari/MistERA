@@ -136,7 +136,7 @@ public abstract class RecurringObligation
     /// <summary>
     /// Localized, colored one-line summary of this obligation's own (paying) side of a just-resolved
     /// cycle - same due-format as the live GetDueSummary preview (obligation_report_due) on a real
-    /// success, or a bare "name: failed" marker plus the warning text on failure. Empty on a trivial
+    /// success, or a failure label plus the warning text on failure. Empty on a trivial
     /// success (nothing actually owed this cycle, e.g. a job post that accrued no hours), so it doesn't
     /// clutter the report. Deliberately stateless - takes the outcome as plain parameters rather than
     /// reading it off stored fields, since TradeManager.RecordObligationOutcome is what keeps the actual
@@ -148,7 +148,8 @@ public abstract class RecurringObligation
     {
         if (!success)
         {
-            string line = $"{GetDisplayName(owner)}: failed";
+            string line = LocalizeDictionary.QueryThenParse("obligation_report_failed")
+                .Replace("$name$", GetDisplayName(owner));
             if (!string.IsNullOrEmpty(warning)) line += "\n" + Utility.WrapTextColor(warning, scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color);
             return line;
         }

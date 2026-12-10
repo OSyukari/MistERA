@@ -1521,6 +1521,7 @@ public class BodyInternal_Instance : I_TraceHolder
         var ing = instance?.Comp_Ingestible;
         if (ing == null) return null;
         instance.extraTooltip = source.extraTooltip;
+        ing.SalivaSourceRefID = source.Comp_Ingestible.SalivaSourceRefID;
         ing.amount = amount;
         return instance;
     }
@@ -1846,6 +1847,13 @@ public class BodyInternal_Instance : I_TraceHolder
         if (!this.canContain) return false;
         if (!internalProduction && IsLiquidSealed && IsLiquidItem(item)) return false;
         var comp = item.Comp_Ingestible;
+
+        if (item.BaseID == ItemComponent_Ingestible.SalivaItemID && hasTag("stomach")
+            && comp?.SalivaSourceRefID is int sourceRefID && sourceRefID >= 0 && Owner?.RefID == sourceRefID)
+        {
+            scr_System_CampaignManager.current.Unregister(item);
+            return true;
+        }
 
         bool isCum = item is Item_Instance_Cum;
         if (isCum)

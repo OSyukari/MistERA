@@ -502,6 +502,7 @@ public static class GlobalPortraitTemplate
                     RequireSelfContextKeys = new List<string>(block.selfKeys),
                     RequireTargetContextKeys = new List<string>(cat.targetKeys),
                     Variants = variants,
+                    keepSelectionOverFallback = KeepSelectionOverFallback(pg, block.role),
                 });
             }
         }
@@ -509,6 +510,15 @@ public static class GlobalPortraitTemplate
         AppendMappedPortraits(config, pg, ext, result, "activity", "portrait_activities", "activities", false);
         AppendMappedPortraits(config, pg, ext, result, "portrait", "portrait_emotions", "emotions", true);
         return result;
+    }
+
+    /// <summary>
+    /// portrait_global.keepSelectionOverFallback: { &lt;role or mapping key&gt;: bool } (roles: roleBlocks role, mapping keys: standalone /
+    /// activities / emotions). Missing = false. See CharaPortrait_Image.keepSelectionOverFallback.
+    /// </summary>
+    static bool KeepSelectionOverFallback(JObject pg, string key)
+    {
+        return pg["keepSelectionOverFallback"] is JObject keep && keep[key]?.Type == JTokenType.Boolean && (bool)keep[key];
     }
 
     static void AppendMappedPortraits(JObject config, JObject pg, string ext, List<PortraitManager.CharaPortrait> result,
@@ -597,6 +607,7 @@ public static class GlobalPortraitTemplate
             icon_offset_x = 0, icon_offset_y = 0, icon_offset_size = 1,
             image_orientation = PortraitManager.ImageOrientation.auto,
             Variants = variants,
+            keepSelectionOverFallback = KeepSelectionOverFallback(pg, mappingKey),
         });
     }
 

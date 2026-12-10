@@ -42,14 +42,14 @@
                 "_comment":"here is faction initializer. Calling mapPlan init create a new instance of the faction following this same template.",
                 "_comment2":"called by MapPlan.Instantiate(args)",
                 "managerBaseIDs":[""],
-                "_comment_assignableMemberTypes":"The full-time and part-time posts (parents stand for their posts).",
-                "assignableMemberTypes":[ "membertype_jp_convenience_store_parttime" ],
-                "_comment_joinableMemberTypes":"MemberTypes this faction can be joined as through the reachable-faction searches (FactionJoinUtility: Opt_ArrangeJoin_WorkFullTime / _WorkPartTime). Each parent joins as its first post.",
-                "joinableMemberTypes":[ "membertype_jp_convenience_store_parttime" ],
-                "_comment_fallbackWorkers": "Only the two NPC-only 12h posts (day 08-20, night 20-08, every day) get a fallback worker, so one clerk is always on duty with just 2 fallback workers. The full-time and part-time posts are left open for other NPCs or the player to fill, with no fallback worker behind them. templateID = CharaTemplateGenerator from JP_World/Characters/templates.json.",
+                "_comment_assignableMemberTypes":"The real-worker posts: full-time and part-time (parents stand for their posts). Management and the worker pool are never assignable.",
+                "assignableMemberTypes":[ "membertype_jp_convenience_store_fulltime", "membertype_jp_convenience_store_parttime" ],
+                "_comment_joinableMemberTypes":"MemberTypes this faction can be joined as through the reachable-faction searches (FactionJoinUtility: Opt_ArrangeJoin_WorkFullTime / _WorkPartTime). A parent joins as the post PickSpreadPost picks (targetHolders).",
+                "joinableMemberTypes":[ "membertype_jp_convenience_store_fulltime", "membertype_jp_convenience_store_parttime" ],
+                "_comment_fallbackWorkers": "Only the worker pool's two 12h posts (day 08-20, night 20-08, every day) get a fallback worker: 2 fallback workers keep one clerk on duty around the clock. coversMemberTypes: in any hour a real full-time or part-time worker is on shift, the fallback worker stays home (managers don't count). templateID = CharaTemplateGenerator from JP_World/Characters/templates.json.",
                 "fallbackWorkers": [
-                    { "memberTypeID": "membertype_jp_convenience_store_npc_day", "headcount": 1, "maxFallback": 1, "templateID": "jp_store_clerk" },
-                    { "memberTypeID": "membertype_jp_convenience_store_npc_night", "headcount": 1, "maxFallback": 1, "templateID": "jp_store_clerk" }
+                    { "memberTypeID": "membertype_jp_convenience_store_npc_day", "coversMemberTypes": ["membertype_jp_convenience_store_fulltime", "membertype_jp_convenience_store_parttime"], "headcount": 1, "maxFallback": 1, "templateID": "jp_store_clerk" },
+                    { "memberTypeID": "membertype_jp_convenience_store_npc_night", "coversMemberTypes": ["membertype_jp_convenience_store_fulltime", "membertype_jp_convenience_store_parttime"], "headcount": 1, "maxFallback": 1, "templateID": "jp_store_clerk" }
                 ],
                 "workHours":[],
                 "workAssignment":[]
@@ -60,7 +60,7 @@
         [
             {
                 "ID":"membertype_jp_convenience_store_clerk",
-                "_comment":"Root of every SunMart post (MemberType hierarchy, never held): full-time (manager, assistant manager), part-time (one A/B pair per time block, splitting the week Mon-Thu / Fri-Sun) - all open for other NPCs or the player, no fallback worker; plus two NPC-only 12h posts (npc_day 08-20, npc_night 20-08) each backed by a fallback worker. Children inherit every field they leave out (flags, handlers); each post states its own workModule. Night posts run 22-06 and count for the day they start (WorkModuleInit.IsActiveAt). Pay: part-time 1200/h, night 1500/h (25% late-night premium), daily; full-time 1500/h manager, 1350/h assistant, monthly.",
+                "_comment":"Root of every SunMart post (MemberType hierarchy, never held). Four groups: management (manager, assistant manager - not joinable/assignable, no fallback, only for dedicated NPCs), full-time (8h rota, early/late/night x A Mon-Fri / B Wed-Sun) and part-time (A/B pair per time block, Mon-Thu / Fri-Sun) - the real workers, joinable and assignable, no fallback; and the worker pool (npc_day 08-20, npc_night 20-08, every day) - fallback workers only, covering the hours no real worker is on shift. Children inherit every field they leave out (flags, handlers, Tags); each post states its own workModule. Night posts count for the day they start (WorkModuleInit.IsActiveAt). Pay: part-time 1200/h, night 1500/h (25% late-night premium), daily; full-time 1250/h, night 1560/h, monthly; manager 1500/h, assistant 1350/h, monthly.",
                 "socialStandingKey":"membertype_jp_convenience_store_clerk",
                 "isMember": true,
                 "isPrisoner": false,
@@ -97,17 +97,16 @@
                 "childMemberTypes":
                 [
                     {
-                        "ID":"membertype_jp_convenience_store_fulltime",
-                        "_comment":"Full-time posts (arrange-a-job: Opt_ArrangeJoin_WorkFullTime). Joining joins the store manager.",
-                        "socialStandingKey":"membertype_jp_convenience_store_fulltime",
-                        "Tags":["memberType_work_fullTime"],
+                        "ID":"membertype_jp_convenience_store_management",
+                        "_comment":"Store management - only for dedicated NPCs set up directly (e.g. memberTypeOverrideBaseIDs). No work-search tag and in neither assignableMemberTypes nor joinableMemberTypes, so no generator, new-game choice or arrange-a-job search reaches it; no fallback worker.",
+                        "socialStandingKey":"membertype_jp_convenience_store_management",
+                        "_comment_Tags": "jp_convenience_store_hiring: actor tag while on shift - the player can apply for / quit a store job by talking to them (Events/sunmart_dialogue_options.json). Every non-part-time group carries it.",
+                        "Tags":["jp_convenience_store_hiring"],
                         "childMemberTypes":
                         [
                             {
                                 "ID":"membertype_jp_convenience_store_manager",
                                 "socialStandingKey":"membertype_jp_convenience_store_manager",
-                                "_comment_Tags": "jp_convenience_store_hiring: actor tag while on shift - the player can apply for / quit a store job by talking to them (Events/sunmart_dialogue_options.json). An own Tags list replaces the inherited one, so the parent's memberType_work_fullTime is repeated here.",
-                                "Tags":["memberType_work_fullTime", "jp_convenience_store_hiring"],
                                 "workModule": {
                                     "jobPostID":"jp_convenience_store_manager",
                                     "workCommands":["jp_convenience_store_frontDesk"],
@@ -123,7 +122,6 @@
                                 "ID":"membertype_jp_convenience_store_assistant_manager",
                                 "_comment":"14-22: overlaps the manager Wed-Fri for the handover, covers the evening rush and closing.",
                                 "socialStandingKey":"membertype_jp_convenience_store_assistant_manager",
-                                "Tags":["memberType_work_fullTime", "jp_convenience_store_hiring"],
                                 "workModule": {
                                     "jobPostID":"jp_convenience_store_assistant_manager",
                                     "workCommands":["jp_convenience_store_frontDesk"],
@@ -134,36 +132,98 @@
                                     "_comment_holiday": "Open 365 days - holiday shifts pay a 20% allowance.",
                                     "holidayPayoutMultiplier": 1.2
                                 }
-                            },
+                            }
+                        ]
+                    },
+                    {
+                        "ID":"membertype_jp_convenience_store_fulltime",
+                        "_comment":"Full-time real workers (arrange-a-job: Opt_ArrangeJoin_WorkFullTime; new-game full-time choice; household generator). 8h shifts, 5 days: early 06-14, late 14-22, night 22-06; A = Mon-Fri, B = Wed-Sun (2 days off in a row, every day covered). No fallback worker of their own - the worker pool covers the hours none is on shift.",
+                        "socialStandingKey":"membertype_jp_convenience_store_fulltime",
+                        "Tags":["memberType_work_fullTime", "jp_convenience_store_hiring"],
+                        "_comment_targetHolders": "Soft target per post (not a cap): joining the parent picks the post furthest below its target (Manageable.PickSpreadPost), spreading NPCs over the shifts.",
+                        "targetHolders": 1,
+                        "childMemberTypes":
+                        [
                             {
-                                "ID":"membertype_jp_convenience_store_npc_day",
-                                "_comment":"NPC-only 12h day post, every day, always covered by a fallback worker. Directly under the root (no part-time/full-time tag) and in neither assignableMemberTypes nor joinableMemberTypes, so it can't be joined or assigned.",
-                                "socialStandingKey":"membertype_jp_convenience_store_npc_day",
-                                "_comment_Tags": "The always-staffed fallback posts also take applications, so someone on duty can always hire.",
-                                "Tags":["memberType_work_fullTime", "jp_convenience_store_hiring"],
+                                "ID":"membertype_jp_convenience_store_ft_early_a",
+                                "socialStandingKey":"membertype_jp_convenience_store_ft_early_a",
                                 "workModule": {
-                                    "jobPostID":"jp_convenience_store_npc_day",
+                                    "jobPostID":"jp_convenience_store_ft_early_a",
                                     "workCommands":["jp_convenience_store_frontDesk"],
-                                    "activeHours":[ 8, 9,10,11,12,13,14,15,16,17,18,19],
-                                    "activeDays":[],
-                                    "hourlyPayout": [ { "itemID":"currency_JPY", "itemCount":"1200" } ],
-                                    "paymentCadence":"Daily",
+                                    "activeHours":[ 6, 7, 8, 9,10,11,12,13],
+                                    "activeDays":[1,1,1,1,1,0,0],
+                                    "hourlyPayout": [ { "itemID":"currency_JPY", "itemCount":"1250" } ],
+                                    "paymentCadence":"Monthly",
                                     "_comment_holiday": "Open 365 days - holiday shifts pay a 20% allowance.",
                                     "holidayPayoutMultiplier": 1.2
                                 }
                             },
                             {
-                                "ID":"membertype_jp_convenience_store_npc_night",
-                                "_comment":"NPC-only 12h night post (20-08, counts for the day it starts), every day, always covered by a fallback worker. Not joinable or assignable, like the day post. Night pay 1500/h.",
-                                "socialStandingKey":"membertype_jp_convenience_store_npc_night",
-                                "Tags":["memberType_work_fullTime", "jp_convenience_store_hiring"],
+                                "ID":"membertype_jp_convenience_store_ft_early_b",
+                                "socialStandingKey":"membertype_jp_convenience_store_ft_early_b",
                                 "workModule": {
-                                    "jobPostID":"jp_convenience_store_npc_night",
+                                    "jobPostID":"jp_convenience_store_ft_early_b",
                                     "workCommands":["jp_convenience_store_frontDesk"],
-                                    "activeHours":[20,21,22,23, 0, 1, 2, 3, 4, 5, 6, 7],
-                                    "activeDays":[],
-                                    "hourlyPayout": [ { "itemID":"currency_JPY", "itemCount":"1500" } ],
-                                    "paymentCadence":"Daily",
+                                    "activeHours":[ 6, 7, 8, 9,10,11,12,13],
+                                    "activeDays":[0,0,1,1,1,1,1],
+                                    "hourlyPayout": [ { "itemID":"currency_JPY", "itemCount":"1250" } ],
+                                    "paymentCadence":"Monthly",
+                                    "_comment_holiday": "Open 365 days - holiday shifts pay a 20% allowance.",
+                                    "holidayPayoutMultiplier": 1.2
+                                }
+                            },
+                            {
+                                "ID":"membertype_jp_convenience_store_ft_late_a",
+                                "socialStandingKey":"membertype_jp_convenience_store_ft_late_a",
+                                "workModule": {
+                                    "jobPostID":"jp_convenience_store_ft_late_a",
+                                    "workCommands":["jp_convenience_store_frontDesk"],
+                                    "activeHours":[14,15,16,17,18,19,20,21],
+                                    "activeDays":[1,1,1,1,1,0,0],
+                                    "hourlyPayout": [ { "itemID":"currency_JPY", "itemCount":"1250" } ],
+                                    "paymentCadence":"Monthly",
+                                    "_comment_holiday": "Open 365 days - holiday shifts pay a 20% allowance.",
+                                    "holidayPayoutMultiplier": 1.2
+                                }
+                            },
+                            {
+                                "ID":"membertype_jp_convenience_store_ft_late_b",
+                                "socialStandingKey":"membertype_jp_convenience_store_ft_late_b",
+                                "workModule": {
+                                    "jobPostID":"jp_convenience_store_ft_late_b",
+                                    "workCommands":["jp_convenience_store_frontDesk"],
+                                    "activeHours":[14,15,16,17,18,19,20,21],
+                                    "activeDays":[0,0,1,1,1,1,1],
+                                    "hourlyPayout": [ { "itemID":"currency_JPY", "itemCount":"1250" } ],
+                                    "paymentCadence":"Monthly",
+                                    "_comment_holiday": "Open 365 days - holiday shifts pay a 20% allowance.",
+                                    "holidayPayoutMultiplier": 1.2
+                                }
+                            },
+                            {
+                                "ID":"membertype_jp_convenience_store_ft_night_a",
+                                "socialStandingKey":"membertype_jp_convenience_store_ft_night_a",
+                                "workModule": {
+                                    "jobPostID":"jp_convenience_store_ft_night_a",
+                                    "workCommands":["jp_convenience_store_frontDesk"],
+                                    "activeHours":[22,23, 0, 1, 2, 3, 4, 5],
+                                    "activeDays":[1,1,1,1,1,0,0],
+                                    "hourlyPayout": [ { "itemID":"currency_JPY", "itemCount":"1560" } ],
+                                    "paymentCadence":"Monthly",
+                                    "_comment_holiday": "Open 365 days - holiday shifts pay a 20% allowance.",
+                                    "holidayPayoutMultiplier": 1.2
+                                }
+                            },
+                            {
+                                "ID":"membertype_jp_convenience_store_ft_night_b",
+                                "socialStandingKey":"membertype_jp_convenience_store_ft_night_b",
+                                "workModule": {
+                                    "jobPostID":"jp_convenience_store_ft_night_b",
+                                    "workCommands":["jp_convenience_store_frontDesk"],
+                                    "activeHours":[22,23, 0, 1, 2, 3, 4, 5],
+                                    "activeDays":[0,0,1,1,1,1,1],
+                                    "hourlyPayout": [ { "itemID":"currency_JPY", "itemCount":"1560" } ],
+                                    "paymentCadence":"Monthly",
                                     "_comment_holiday": "Open 365 days - holiday shifts pay a 20% allowance.",
                                     "holidayPayoutMultiplier": 1.2
                                 }
@@ -172,9 +232,11 @@
                     },
                     {
                         "ID":"membertype_jp_convenience_store_parttime",
-                        "_comment":"Part-time posts (arrange-a-job: Opt_ArrangeJoin_WorkPartTime): A = Mon-Thu, B = Fri-Sun of each time block. Joining joins Morning Staff A.",
+                        "_comment":"Part-time real workers (arrange-a-job: Opt_ArrangeJoin_WorkPartTime): A = Mon-Thu, B = Fri-Sun of each time block. No fallback worker of their own - the worker pool covers the hours none is on shift.",
                         "socialStandingKey":"membertype_jp_convenience_store_parttime",
                         "Tags":["memberType_work_partTime"],
+                        "_comment_targetHolders": "Soft target per post, as on the full-time parent.",
+                        "targetHolders": 1,
                         "childMemberTypes":
                         [
                             {
@@ -292,8 +354,47 @@
                                 }
                             }
                         ]
+                    },
+                    {
+                        "ID":"membertype_jp_convenience_store_workpool",
+                        "_comment":"Worker pool: the fallback workers' posts only (fallbackWorkers). Generated, never hired - no work-search tag and in neither assignableMemberTypes nor joinableMemberTypes. Two 12h posts every day (as few posts / workers as possible for round-the-clock cover); a worker is only woken for hours no real full-time / part-time worker is on shift (coversMemberTypes).",
+                        "socialStandingKey":"membertype_jp_convenience_store_workpool",
+                        "_comment_Tags": "Takes applications, so someone on duty can always hire.",
+                        "Tags":["jp_convenience_store_hiring"],
+                        "childMemberTypes":
+                        [
+                            {
+                                "ID":"membertype_jp_convenience_store_npc_day",
+                                "_comment":"12h day post (08-20), every day.",
+                                "socialStandingKey":"membertype_jp_convenience_store_npc_day",
+                                "workModule": {
+                                    "jobPostID":"jp_convenience_store_npc_day",
+                                    "workCommands":["jp_convenience_store_frontDesk"],
+                                    "activeHours":[ 8, 9,10,11,12,13,14,15,16,17,18,19],
+                                    "activeDays":[],
+                                    "hourlyPayout": [ { "itemID":"currency_JPY", "itemCount":"1200" } ],
+                                    "paymentCadence":"Daily",
+                                    "_comment_holiday": "Open 365 days - holiday shifts pay a 20% allowance.",
+                                    "holidayPayoutMultiplier": 1.2
+                                }
+                            },
+                            {
+                                "ID":"membertype_jp_convenience_store_npc_night",
+                                "_comment":"12h night post (20-08, counts for the day it starts), every day. Night pay 1500/h.",
+                                "socialStandingKey":"membertype_jp_convenience_store_npc_night",
+                                "workModule": {
+                                    "jobPostID":"jp_convenience_store_npc_night",
+                                    "workCommands":["jp_convenience_store_frontDesk"],
+                                    "activeHours":[20,21,22,23, 0, 1, 2, 3, 4, 5, 6, 7],
+                                    "activeDays":[],
+                                    "hourlyPayout": [ { "itemID":"currency_JPY", "itemCount":"1500" } ],
+                                    "paymentCadence":"Daily",
+                                    "_comment_holiday": "Open 365 days - holiday shifts pay a 20% allowance.",
+                                    "holidayPayoutMultiplier": 1.2
+                                }
+                            }
+                        ]
                     }
-                    
                 ]
             }
         ]
@@ -750,7 +851,15 @@
             "zh-cn": {
                 "jp_convenience_store_joinOption":"让$name$担任$memberType$",
                 "membertype_jp_convenience_store_clerk":"店员",
+                "membertype_jp_convenience_store_management":"店铺管理",
                 "membertype_jp_convenience_store_fulltime":"全职店员",
+                "membertype_jp_convenience_store_ft_early_a":"全职早番A",
+                "membertype_jp_convenience_store_ft_early_b":"全职早番B",
+                "membertype_jp_convenience_store_ft_late_a":"全职晚番A",
+                "membertype_jp_convenience_store_ft_late_b":"全职晚番B",
+                "membertype_jp_convenience_store_ft_night_a":"全职夜勤A",
+                "membertype_jp_convenience_store_ft_night_b":"全职夜勤B",
+                "membertype_jp_convenience_store_workpool":"支援店员",
                 "membertype_jp_convenience_store_manager":"店长",
                 "membertype_jp_convenience_store_assistant_manager":"副店长",
                 "membertype_jp_convenience_store_parttime":"兼职店员",
@@ -769,6 +878,12 @@
 
                 "jp_convenience_store_manager":"店长 日班",
                 "jp_convenience_store_assistant_manager":"副店长 午后至打烊",
+                "jp_convenience_store_ft_early_a":"全职 早番（周一至周五）",
+                "jp_convenience_store_ft_early_b":"全职 早番（周三至周日）",
+                "jp_convenience_store_ft_late_a":"全职 晚番（周一至周五）",
+                "jp_convenience_store_ft_late_b":"全职 晚番（周三至周日）",
+                "jp_convenience_store_ft_night_a":"全职 夜勤（周一至周五）",
+                "jp_convenience_store_ft_night_b":"全职 夜勤（周三至周日）",
                 "jp_convenience_store_morning_a":"兼职 早班（周一至周四）",
                 "jp_convenience_store_morning_b":"兼职 早班（周五至周日）",
                 "jp_convenience_store_daytime_a":"兼职 日班（周一至周四）",
