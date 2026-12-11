@@ -288,6 +288,8 @@ namespace MistEra.Updates
                             string target = Path.Combine(trash, id);
                             // a folder of the same name still being deleted from an earlier boot: retry next boot
                             if (Directory.Exists(target)) continue;
+                            // package folders a mod install swapped out live in .updates/f, not in the transaction folder
+                            if (!FileTransaction.RetireFolderBackups(root, directory, trash)) continue;
                             Directory.Move(directory, target);
                         }
                         // a file still open (a running helper) or an unreadable record: keep the folder
@@ -1098,10 +1100,11 @@ namespace MistEra.Updates
                     // extracting. The record tracks path + size; shared About files carry the catalog's hash.
                     var receipt = new PackageReceipt { package = package };
                     SetStage(BuildStep.Checking, "status_checking_mod", "Checking extracted files for " + package.id + "...", true, package.id);
+                    var verified = UpdateValidation.LinkCache();
                     foreach (var file in files)
                     {
                         token.ThrowIfCancellationRequested();
-                        string path = UpdateValidation.Resolve(mods, file.path);
+                        string path = UpdateValidation.Resolve(mods, file.path, verified);
                         Require(File.Exists(path) && new FileInfo(path).Length == file.size, "Package file was not extracted: " + file.path);
                         var shared = package.sharedFiles.FirstOrDefault(f => Paths.Equals(f.path, file.path));
                         if (shared != null) Require(shared.size == file.size, "Shared file differs from catalog: " + file.path);
@@ -1209,12 +1212,9 @@ namespace MistEra.Updates
             foreach (var receipt in record.packages)
             {
                 ValidateReceipt(receipt);
-                foreach (var file in receipt.files)
-                {
-                    token.ThrowIfCancellationRequested();
-                    Require(UpdateFiles.SameSize(UpdateValidation.Resolve(payload, file.path), file), "Staged mod file is missing or incomplete: " + file.path);
-                    AddConsistent(next, file);
-                }
+                // each staged file is checked (path, links, size) by FileTransaction before anything changes
+                foreach (var file in receipt.files) AddConsistent(next, file);
+                token.ThrowIfCancellationRequested();
                 string path = ReceiptPath(receipt.package.id);
                 string stagedReceipt = UpdateValidation.Resolve(payload, path);
                 UpdateJson.Write(stagedReceipt, receipt);
@@ -1240,14 +1240,43 @@ namespace MistEra.Updates
             UpdateJson.Write(completedSource, new UpdateAcknowledgement { nonce = record.transaction });
             AddConsistent(next, new UpdateFile { path = completedPath, size = new FileInfo(completedSource).Length, sha256 = UpdateFiles.Hash(completedSource) });
             UpdateValidation.ValidateFiles(next.Values.ToList(), true); UpdateValidation.ValidateFiles(old.Values.ToList(), true);
-            // installed straight from the staged batch: new files once, plus backups of the replaced ones
-            DiskSpace(checked(next.Values.Sum(f => f.size) + old.Values.Sum(f => f.size)));
+            // files are moved from the staged batch and into backup slots, never copied: only the journal needs room
+            DiskSpace(0);
             token.ThrowIfCancellationRequested();
             ValidateRootOwnership(record.packages.Select(r => r.package).ToList(), installed);
             Require(RestartRequired || !BatchRequiresTitle(record.packages.Select(r => r.package)), "Cannot commit boot-active content without blocking gameplay.");
+            var folders = SwapFolders(record, installed, sharedTargets);
             // FileTransaction owns its own lock. Cancellation after this point must wait for durable commit/rollback.
             SetStage(BuildStep.Installing, "status_installing_mods", "Installing staged mod batch...");
-            FileTransaction.Install(root, payload, new FileInventory { files = next.Values.ToList() }, new FileInventory { files = old.Values.ToList() }, progress: p => Progress = p);
+            FileTransaction.Install(root, payload, new FileInventory { files = next.Values.ToList() }, new FileInventory { files = old.Values.ToList() }, progress: p => Progress = p, folders: folders);
+        }
+
+        /// <summary>Package roots (old and new, "Mods/..." paths, outermost only) the transaction replaces as whole folders:
+        /// the old folder with everything in it (player edits, generated caches) moves to the backup, the staged one moves
+        /// in. A root holding a shared file another package keeps owning is left to per-file moves.</summary>
+        private static List<string> SwapFolders(StagedModRecord record, List<PackageReceipt> installed, HashSet<string> sharedTargets)
+        {
+            var roots = new List<string>();
+            for (int p = 0; p < record.packages.Count; p++)
+            {
+                var incoming = record.packages[p].package;
+                for (int r = 0; r < incoming.roots.Count; r++) roots.Add("Mods/" + incoming.roots[r]);
+                for (int i = 0; i < installed.Count; i++)
+                    if (Paths.Equals(installed[i].package.id, incoming.id))
+                        for (int r = 0; r < installed[i].package.roots.Count; r++) roots.Add("Mods/" + installed[i].package.roots[r]);
+            }
+            var folders = new List<string>(roots.Count);
+            for (int i = 0; i < roots.Count; i++)
+            {
+                string folder = roots[i];
+                bool skip = false;
+                for (int j = 0; j < roots.Count && !skip; j++)
+                    if (j != i && (folder.StartsWith(roots[j] + "/", StringComparison.OrdinalIgnoreCase) || (j < i && Paths.Equals(roots[j], folder)))) skip = true;
+                foreach (string shared in sharedTargets)
+                    if (shared.StartsWith(folder + "/", StringComparison.OrdinalIgnoreCase)) { skip = true; break; }
+                if (!skip) folders.Add(folder);
+            }
+            return folders;
         }
 
         /// <summary>
@@ -1341,9 +1370,8 @@ namespace MistEra.Updates
                 AddConsistent(old, new UpdateFile { path = receiptPath, size = new FileInfo(receiptSource).Length, sha256 = UpdateFiles.Hash(receiptSource) });
             var files = new List<UpdateFile>(old.Values);
             UpdateValidation.ValidateFiles(files, true);
-            long backup = 0;
-            for (int i = 0; i < files.Count; i++) backup = checked(backup + files[i].size);
-            DiskSpace(backup);
+            // deleted files are moved into backup slots: only the journal needs room
+            DiskSpace(0);
             token.ThrowIfCancellationRequested();
             // nothing incoming: the staged root is never read, so the install root stands in for it
             FileTransaction.Install(root, root, new FileInventory(), new FileInventory { files = files });
@@ -1423,9 +1451,8 @@ namespace MistEra.Updates
             foreach (var receipt in previous) ValidateReceipt(receipt);
             UpdateValidation.ValidateCatalog(new ModCatalog { packages = installed.Where(r => !affected.Contains(r.package.id)).Select(r => r.package).Concat(incoming).ToList() });
             var managedRoots = previous.SelectMany(r => r.package.roots).Distinct(Paths).ToList();
-            var managedFiles = new HashSet<string>(previous.SelectMany(r => r.files).Select(f => f.path), Paths);
-            // Inspect whole exclusive roots, not only incoming filenames. A non-colliding
-            // manual file would otherwise survive installation and silently become managed.
+            // Managed roots are swapped as whole folders (CommitBatch): whatever else is inside (player edits, generated
+            // caches) goes to the backup with the old version, so nothing can survive and silently become managed.
             foreach (string relative in incoming.SelectMany(p => p.roots).Concat(managedRoots).Distinct(Paths))
             {
                 string path = Local("Mods/" + relative);
@@ -1435,30 +1462,8 @@ namespace MistEra.Updates
                 for (int m = 0; m < managedRoots.Count; m++)
                     if (Paths.Equals(managedRoots[m], relative) || relative.StartsWith(managedRoots[m] + "/", StringComparison.OrdinalIgnoreCase)) { managed = true; break; }
                 // an unmanaged folder holding only generated files (or nothing), e.g. left by a deleted package, never blocks
-                // a (re)download: package files cannot collide with generated ones, which stay in place unmanaged
-                if (!managed)
-                {
-                    Require(!HasRealFiles(relative), "Exclusive package root is unmanaged; existing folders will not be adopted: " + relative);
-                    continue;
-                }
-                var directories = new Stack<string>();
-                directories.Push(path);
-                while (directories.Count > 0)
-                    foreach (string entry in Directory.EnumerateFileSystemEntries(directories.Pop()))
-                    {
-                        Require(entry.Length < MaxPath, "Path too long for Windows (" + entry.Length + " characters): " +
-                            entry.Substring(root.Length + 1).Replace(Path.DirectorySeparatorChar, '/') + ". Remove it, or move the game to a shorter folder.");
-                        UpdateValidation.NoLinks(entry);
-                        if (Directory.Exists(entry)) directories.Push(entry);
-                        else
-                        {
-                            string file = entry.Substring(root.Length + 1).Replace(Path.DirectorySeparatorChar, '/');
-                            // runtime caches/tool output (e.g. spine .texcache sidecars) live beside package files;
-                            // packages can never contain them, so they are left in place and never become managed
-                            if (GeneratedFile(file)) continue;
-                            Require(managedFiles.Contains(file), "Unmanaged file in exclusive package root: " + file);
-                        }
-                    }
+                // a (re)download: it is swapped out like a managed root and its caches are rebuilt
+                if (!managed) Require(!HasRealFiles(relative), "Exclusive package root is unmanaged; existing folders will not be adopted: " + relative);
             }
             // A local mod folder with the same ModID elsewhere is allowed: the player picks which copy loads (ModLoader.Scan).
         }

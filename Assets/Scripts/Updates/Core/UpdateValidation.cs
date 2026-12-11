@@ -42,20 +42,31 @@ namespace MistEra.Updates
         }
 
         // Check every existing ancestor, including ancestors above the supplied root.
-        internal static void NoLinks(string path)
+        internal static void NoLinks(string path) => NoLinks(path, null);
+
+        /// <param name="verified">Optional per-operation cache of directories already checked (with all their ancestors):
+        /// the walk stops at the first one, so a batch of files in the same folders costs one attribute read per file.</param>
+        internal static void NoLinks(string path, HashSet<string> verified)
         {
             string current = Path.GetFullPath(path);
-            while (!string.IsNullOrEmpty(current))
+            List<string> checkedDirectories = null;
+            while (!string.IsNullOrEmpty(current) && (verified == null || !verified.Contains(current)))
             {
                 try
                 {
-                    Require((File.GetAttributes(current) & FileAttributes.ReparsePoint) == 0, "Links/reparse points are forbidden: " + current);
+                    FileAttributes attributes = File.GetAttributes(current);
+                    Require((attributes & FileAttributes.ReparsePoint) == 0, "Links/reparse points are forbidden: " + current);
+                    if (verified != null && (attributes & FileAttributes.Directory) != 0) (checkedDirectories ??= new List<string>()).Add(current);
                 }
                 catch (FileNotFoundException) { }
                 catch (DirectoryNotFoundException) { }
                 current = Path.GetDirectoryName(current);
             }
+            // cached only once the whole chain passed
+            if (checkedDirectories != null) for (int i = 0; i < checkedDirectories.Count; i++) verified.Add(checkedDirectories[i]);
         }
+
+        public static HashSet<string> LinkCache() => new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>Folder name under .updates/transactions: a GUID ("N"/"D" form), or the 12-hex-digit id of a mod batch
         /// (short to keep staged mod paths under Windows' 260-character limit).</summary>
@@ -64,13 +75,16 @@ namespace MistEra.Updates
             return id != null && (Guid.TryParseExact(id, "N", out _) || Guid.TryParseExact(id, "D", out _) || Regex.IsMatch(id, "\\A[0-9a-f]{12}\\z"));
         }
 
-        public static string Resolve(string root, string relative)
+        public static string Resolve(string root, string relative) => Resolve(root, relative, null);
+
+        /// <param name="verified">Optional link-check cache (LinkCache) shared by one operation's many resolves.</param>
+        public static string Resolve(string root, string relative, HashSet<string> verified)
         {
             RelativePath(relative);
             string canonical = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
             string result = Path.GetFullPath(Path.Combine(canonical, relative.Replace('/', Path.DirectorySeparatorChar)));
             Require(result.StartsWith(canonical, StringComparison.OrdinalIgnoreCase), "Path escapes root");
-            NoLinks(result);
+            NoLinks(result, verified);
             return result;
         }
 

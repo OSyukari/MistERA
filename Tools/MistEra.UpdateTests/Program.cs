@@ -41,7 +41,7 @@ internal static class Program
             FileTransaction.Install(install, stage, UpdateFiles.Inventory(stage), previous, phase =>
             {
                 if (phase == args[3]) Environment.Exit(73);
-            });
+            }, folders: args.Length > 4 ? new[] { args[4] } : null);
             return 2;
         }
         string temp = Path.Combine(Path.GetTempPath(), "MistEra.UpdateTests-" + Guid.NewGuid().ToString("N"));
@@ -153,13 +153,112 @@ internal static class Program
                 FileTransaction.Rollback(root, id); FileTransaction.Recover(root);
                 Assert(File.ReadAllText(Path.Combine(root, "replace")) == "before" && File.Exists(Path.Combine(root, "old")) && !File.Exists(Path.Combine(root, "new")), "rollback");
             });
-            Test("edited owned and unmanaged conflict preserve files", () =>
+            Test("edited owned file replaced and restored by rollback; unmanaged conflict preserves files", () =>
             {
                 string root = Temp(temp, "conflict"), stage = Temp(temp, "conflict-stage");
-                Put(root, "a", "before"); var previous = UpdateFiles.Inventory(root); Put(root, "a", "edited"); Put(stage, "a", "after");
-                Reject(() => FileTransaction.Install(root, stage, UpdateFiles.Inventory(stage), previous));
-                Assert(File.ReadAllText(Path.Combine(root, "a")) == "edited", "edit overwritten");
-                Reject(() => FileTransaction.Install(root, stage, UpdateFiles.Inventory(stage), new FileInventory()));
+                Put(root, "a", "before"); var previous = UpdateFiles.Inventory(root); Put(root, "a", "player edit"); Put(stage, "a", "after");
+                var incoming = UpdateFiles.Inventory(stage);
+                string id = FileTransaction.Install(root, stage, incoming, previous);
+                Assert(File.ReadAllText(Path.Combine(root, "a")) == "after", "owned edit not replaced");
+                FileTransaction.Rollback(root, id);
+                Assert(File.ReadAllText(Path.Combine(root, "a")) == "player edit", "rollback lost edit");
+                string unmanaged = Temp(temp, "unmanaged"), unmanagedStage = Temp(temp, "unmanaged-stage");
+                Put(unmanaged, "a", "mine"); Put(unmanagedStage, "a", "after");
+                Reject(() => FileTransaction.Install(unmanaged, unmanagedStage, UpdateFiles.Inventory(unmanagedStage), new FileInventory()));
+                Assert(File.ReadAllText(Path.Combine(unmanaged, "a")) == "mine" && File.ReadAllText(Path.Combine(unmanagedStage, "a")) == "after", "conflict changed files");
+            });
+            Test("move install leaves staged batch reinstallable after failure", () =>
+            {
+                string root = Temp(temp, "move-retry"); string stage = Temp(root, ".updates/transactions/0123456789ab");
+                Put(root, "Mods/m/a", "before"); var previous = UpdateFiles.Inventory(Path.Combine(root, "Mods"));
+                foreach (var f in previous.files) f.path = "Mods/" + f.path;
+                Put(stage, "Mods/m/a", "after"); Put(stage, "Mods/m/deep/b", "new");
+                var incoming = UpdateFiles.Inventory(Path.Combine(stage, "Mods"));
+                foreach (var f in incoming.files) f.path = "Mods/" + f.path;
+                try { FileTransaction.Install(root, stage, incoming, previous, p => { if (p == "applied:1") throw new InvalidOperationException("injected"); }); throw new Exception("Injection missed"); } catch (InvalidOperationException) { }
+                Assert(File.ReadAllText(Path.Combine(root, "Mods/m/a")) == "before" && !File.Exists(Path.Combine(root, "Mods/m/deep/b")), "rollback content");
+                Assert(File.ReadAllText(Path.Combine(stage, "Mods/m/a")) == "after" && File.ReadAllText(Path.Combine(stage, "Mods/m/deep/b")) == "new", "staged batch not restored");
+                FileTransaction.Install(root, stage, incoming, previous);
+                Assert(File.ReadAllText(Path.Combine(root, "Mods/m/a")) == "after" && File.ReadAllText(Path.Combine(root, "Mods/m/deep/b")) == "new", "retry install");
+            });
+            Test("5000-file update timing", () =>
+            {
+                string root = Temp(temp, "bulk"); string stage = Temp(root, ".updates/transactions/ba7c0ba7c0ba");
+                var bytes = new byte[20000];
+                for (int i = 0; i < 5000; i++)
+                {
+                    string path = "Mods/pack/Images/Chara" + (i % 50) + "/Pose" + (i % 7) + "/img" + i + ".png";
+                    Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(root, path))); File.WriteAllBytes(Path.Combine(root, path), bytes);
+                    Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(stage, path))); File.WriteAllBytes(Path.Combine(stage, path), bytes);
+                }
+                var previous = UpdateFiles.Inventory(Path.Combine(root, "Mods")); foreach (var f in previous.files) { f.path = "Mods/" + f.path; f.sha256 = null; }
+                var incoming = UpdateFiles.Inventory(Path.Combine(stage, "Mods")); foreach (var f in incoming.files) { f.path = "Mods/" + f.path; f.sha256 = null; }
+                Put(root, "Mods/pack/Images/x.texcache", "generated");
+                var watch = Stopwatch.StartNew(); long inspected = 0;
+                string id = FileTransaction.Install(root, stage, incoming, previous, progress: p => { if (inspected == 0 && p >= 0.1f) inspected = watch.ElapsedMilliseconds; }, folders: new[] { "Mods/pack" });
+                Console.WriteLine("  folder-swap install of 5000 replaced files: " + watch.ElapsedMilliseconds + " ms (inspection " + inspected + " ms)");
+                Assert(!File.Exists(Path.Combine(root, "Mods/pack/Images/x.texcache")) && File.Exists(Path.Combine(root, "Mods/pack/Images/Chara0/Pose0/img0.png")), "folder not swapped");
+                // the swapped-out folder sits at a path no longer than Mods/pack, and is retired into trash with its transaction
+                string slot = FileTransaction.FolderSlot(root, id, 0);
+                Assert(File.Exists(Path.Combine(slot, "Images/x.texcache")) && slot.Length - root.Length <= "/.updates/f/12345678-0".Length, "folder backup slot");
+                string trash = Temp(root, ".updates/trash");
+                Assert(FileTransaction.RetireFolderBackups(root, Path.Combine(root, ".updates", "transactions", id), trash) && !Directory.Exists(slot) &&
+                    File.Exists(Path.Combine(trash, Path.GetFileName(slot), "Images/x.texcache")), "folder backup retirement");
+                // the manual route on the same disk: delete the old folder, write the files fresh
+                watch.Restart();
+                Directory.Delete(Path.Combine(root, "Mods"), true);
+                for (int i = 0; i < 5000; i++)
+                {
+                    string path = Path.Combine(root, "Mods/pack/Images/Chara" + (i % 50) + "/Pose" + (i % 7) + "/img" + i + ".png");
+                    Directory.CreateDirectory(Path.GetDirectoryName(path)); File.WriteAllBytes(path, bytes);
+                }
+                Console.WriteLine("  manual delete + write of the same files: " + watch.ElapsedMilliseconds + " ms");
+                Assert(!File.Exists(Path.Combine(stage, "Mods/pack/Images/Chara0/Pose0/img0.png")), "staged file not moved");
+            });
+            Test("folder swap: install, failure rollback restores old folder and staged batch, strict staged contents", () =>
+            {
+                string root = Temp(temp, "swap"); string stage = Temp(root, ".updates/transactions/5a5a5a5a5a5a");
+                Put(root, "Mods/m/a", "before"); Put(root, "Mods/m/old", "dropped"); Put(root, "Mods/m/player.txt", "unowned");
+                Put(root, ".updates/packages/r.json", "old receipt");
+                var previous = new FileInventory { files = { new UpdateFile { path = "Mods/m/a", size = 6 }, new UpdateFile { path = "Mods/m/old", size = 7 }, new UpdateFile { path = ".updates/packages/r.json", size = 11 } } };
+                Put(stage, "Mods/m/a", "after"); Put(stage, "Mods/m/deep/b", "new"); Put(stage, ".updates/packages/r.json", "new receipt");
+                var incoming = new FileInventory { files = { new UpdateFile { path = "Mods/m/a", size = 5 }, new UpdateFile { path = "Mods/m/deep/b", size = 3 }, new UpdateFile { path = ".updates/packages/r.json", size = 11 } } };
+                var folders = new[] { "Mods/m" };
+                foreach (string phase in new[] { "swapped:0", "applied:0" })
+                {
+                    try { FileTransaction.Install(root, stage, incoming, previous, p => { if (p == phase) throw new InvalidOperationException("injected"); }, folders: folders); throw new Exception("Injection missed"); } catch (InvalidOperationException) { }
+                    Assert(File.ReadAllText(Path.Combine(root, "Mods/m/a")) == "before" && File.ReadAllText(Path.Combine(root, "Mods/m/player.txt")) == "unowned" && !Directory.Exists(Path.Combine(root, "Mods/m/deep")), "old folder not restored at " + phase);
+                    Assert(File.ReadAllText(Path.Combine(root, ".updates/packages/r.json")) == "old receipt", "receipt not restored at " + phase);
+                    Assert(File.ReadAllText(Path.Combine(stage, "Mods/m/deep/b")) == "new" && File.ReadAllText(Path.Combine(stage, ".updates/packages/r.json")) == "new receipt", "staged batch not restored at " + phase);
+                }
+                Put(stage, "Mods/m/extra", "x");
+                Reject(() => FileTransaction.Install(root, stage, incoming, previous, folders: folders));
+                File.Delete(Path.Combine(stage, "Mods/m/extra"));
+                string id = FileTransaction.Install(root, stage, incoming, previous, folders: folders);
+                Assert(File.ReadAllText(Path.Combine(root, "Mods/m/a")) == "after" && File.ReadAllText(Path.Combine(root, "Mods/m/deep/b")) == "new" &&
+                    !File.Exists(Path.Combine(root, "Mods/m/old")) && !File.Exists(Path.Combine(root, "Mods/m/player.txt")) && !Directory.Exists(Path.Combine(stage, "Mods/m")), "swap install");
+                FileTransaction.Rollback(root, id);
+                Assert(File.ReadAllText(Path.Combine(root, "Mods/m/a")) == "before" && File.ReadAllText(Path.Combine(root, "Mods/m/player.txt")) == "unowned" && File.ReadAllText(Path.Combine(stage, "Mods/m/a")) == "after", "explicit rollback");
+                // new install: no live folder
+                string fresh = Temp(temp, "swap-new"); string freshStage = Temp(fresh, ".updates/transactions/6b6b6b6b6b6b");
+                Put(freshStage, "Mods/n/a", "new");
+                FileTransaction.Install(fresh, freshStage, new FileInventory { files = { new UpdateFile { path = "Mods/n/a", size = 3 } } }, new FileInventory(), folders: new[] { "Mods/n" });
+                Assert(File.ReadAllText(Path.Combine(fresh, "Mods/n/a")) == "new", "new folder install");
+            });
+            Test("folder swap process interruption recovery", () =>
+            {
+                foreach (string phase in new[] { "prepared", "swapped:0", "committed" })
+                {
+                    string suffix = phase.Replace(':', '-'); string root = Temp(temp, "swapcrash-" + suffix), stage = Temp(temp, "swapcrash-stage-" + suffix);
+                    Put(root, "m/a", "before"); Put(root, "m/gen.texcache", "cache"); Put(stage, "m/a", "after"); Put(stage, "m/b", "new");
+                    var info = new ProcessStartInfo(Environment.ProcessPath) { UseShellExecute = false };
+                    foreach (string arg in new[] { "crash", root, stage, phase, "m" }) info.ArgumentList.Add(arg);
+                    using var child = Process.Start(info); Assert(child.WaitForExit(30000) && child.ExitCode == 73, "child did not interrupt");
+                    FileTransaction.Recover(root); FileTransaction.Recover(root);
+                    bool committed = phase == "committed";
+                    Assert(File.ReadAllText(Path.Combine(root, "m/a")) == (committed ? "after" : "before") && File.Exists(Path.Combine(root, "m/b")) == committed &&
+                        File.Exists(Path.Combine(root, "m/gen.texcache")) == !committed, "swap recovery at " + phase);
+                }
             });
             Test("cancelled D-format build does not block recovery or mod install", () =>
             {
