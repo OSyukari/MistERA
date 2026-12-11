@@ -40,6 +40,43 @@
             "requireRaceType":["android"]
         },
         {
+            "ID": "humanRaceAddon_Android_Nikke_massProduced",
+            "displayName": "Mass-Produced Nikke",
+            "tooltip": "Mass-produced Nikke. Android body housing a human consciousness. Made to resemble humanoid physiology as close as possible.\nIn spite of their superhuman capabilities, Nikkes still need an environment close to human experience to maintain their mental stability.\nSTR+10 CON+10",
+            "addStatsKeyword":["hunger","sleep","stress","lust","mood"],
+            "actorKeyword":["NIKKE", "humanrace", "NIKKE_massproduced"],
+            "stat_modifiers": [
+                {
+                    "statID":"Strength",
+                    "modKey":"raceTemplateMod", "type":"addBase", "valueType":"number", "valueString":"10"
+                },
+                {
+                    "statID":"Constitution",
+                    "modKey":"raceTemplateMod", "type":"addBase", "valueType":"number", "valueString":"10"
+                },
+                {
+                    "statID":"stats_derived_baselineObedience",
+                    "modKey":"raceTemplateMod", "type":"addBase", "valueType":"number", "valueString":"1"
+                },
+                {
+                    "statID":"stats_derived_alcoholSensitivity",
+                    "modKey":"raceTemplateMod", "type":"addBase", "valueType":"number", "valueString":"-0.5"
+                }
+            ],
+            "needs":[
+                {
+                    "ID":"food",
+                    "displayName":"food need",
+                    "tooltip":"tooltip",
+                    "statusDebuffID": "chara_status_malnourished",
+                    "consumeItemByTag": "food_meal",
+                    "requiresStatKeyword": "hunger",
+                    "overwritesNeedsIDs": []
+                }
+            ],
+            "requireRaceType":["android"]
+        },
+        {
             "ID": "humanRaceAddon_Android_Nikke_corrupted",
             "displayName": "Corrupted Nikke",
             "addStatsKeyword":["hunger","sleep","stress","lust","mood"],
@@ -94,6 +131,8 @@
         "charaComment_source_nikke_characard":"角色卡条目出自酒馆卡：胜利女神：妮姬（未获得授权",
         "Campaign1_Nikke_Cinderella_firstname":"灰姑娘",
         "Campaign1_Nikke_Dorothy_firstname":"桃乐丝",
+        "Campaign1_Nikke_Cinderella_corrupted_preview":"被侵蚀的%%Campaign1_Nikke_Cinderella_firstname%%",
+        "Campaign1_Nikke_Dorothy_corrupted_preview":"被侵蚀的%%Campaign1_Nikke_Dorothy_firstname%%",
         
         "Campaign1_Nikke_Little_Mermaid_firstname":"小美人鱼",
         "Campaign1_Nikke_Rapunzel_firstname":"长发公主",
@@ -106,7 +145,10 @@
         "humanRaceAddon_Android_Nikke_corrupted":"被侵蚀的妮姬",
         
         "humanRaceAddon_Android_Nikke":"妮姬",
-        "humanRaceAddon_Android_Nikke_tooltip":"为了容纳人类思维，在制作上更贴近人类外观的仿生人。\n尽管战力远超常人，%%humanRaceAddon_Android_Nikke%%仍需要与正常人类相似的生活环境，以此维持自身的精神安定。\nSTR+10 CON+10 基础服从度+1"
+        "humanRaceAddon_Android_Nikke_tooltip":"为了容纳人类思维，在制作上更贴近人类外观的仿生人。\n尽管战力远超常人，%%humanRaceAddon_Android_Nikke%%仍需要与正常人类相似的生活环境，以此维持自身的精神安定。\nSTR+10 CON+10 基础服从度+1",
+
+        "humanRaceAddon_Android_Nikke_massProduced":"量产型妮姬",
+        "humanRaceAddon_Android_Nikke_massProduced_tooltip":"批量生产的%%humanRaceAddon_Android_Nikke%%。\n为了容纳人类思维，在制作上更贴近人类外观的仿生人。\n尽管战力远超常人，%%humanRaceAddon_Android_Nikke%%仍需要与正常人类相似的生活环境，以此维持自身的精神安定。\nSTR+10 CON+10 基础服从度+1"
             },
             
             "en-us":
@@ -122,6 +164,8 @@
 
 "Campaign1_Nikke_Cinderella_firstname":"Cinderella",
 "Campaign1_Nikke_Dorothy_firstname":"Dorothy",
+"Campaign1_Nikke_Cinderella_corrupted_preview":"Corrupted %%Campaign1_Nikke_Cinderella_firstname%%",
+"Campaign1_Nikke_Dorothy_corrupted_preview":"Corrupted %%Campaign1_Nikke_Dorothy_firstname%%",
 
 "Campaign1_Nikke_Little_Mermaid_firstname":"Little Mermaid",
 "Campaign1_Nikke_Rapunzel_firstname":"Rapunzel",
@@ -133,6 +177,9 @@
 
   "humanRaceAddon_Android_Nikke": "Nikke",
   "humanRaceAddon_Android_Nikke_tooltip": "An android created to be closer to the human appearance in order to accommodate human thought.\nAlthough their combat power far exceeds that of ordinary people, %%humanRaceAddon_Android_Nikke%% still require a living environment similar to that of normal humans in order to maintain their mental stability.\nSTR+10, CON+10, Base Obedience +1",
+
+  "humanRaceAddon_Android_Nikke_massProduced": "Mass-Produced Nikke",
+  "humanRaceAddon_Android_Nikke_massProduced_tooltip": "A mass-produced %%humanRaceAddon_Android_Nikke%%.\nAn android created to be closer to the human appearance in order to accommodate human thought.\nAlthough their combat power far exceeds that of ordinary people, %%humanRaceAddon_Android_Nikke%% still require a living environment similar to that of normal humans in order to maintain their mental stability.\nSTR+10, CON+10, Base Obedience +1",
 
   "charaComment_source_nikke_characard": "Character card entry from tavern card: Goddess of Victory: NIKKE (permission not obtained)"
 

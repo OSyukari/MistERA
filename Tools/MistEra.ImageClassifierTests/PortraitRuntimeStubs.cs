@@ -84,6 +84,7 @@ public class PortraitManager
         public float portrait_offset_x, portrait_offset_y, portrait_offset_size;
         public float icon_offset_x, icon_offset_y, icon_offset_size;
         public ImageOrientation image_orientation;
+        public bool keepSelectionOverFallback;
     }
 }
 

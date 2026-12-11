@@ -76,7 +76,8 @@ public static class ImageAnalysis
         if (result.reconcile.Changed) store.Compact(rules.excludedTags, out _);
 
         var engine = new ImageClassifierEngine(rules);
-        var finalName = ImageClassifyMover.FinalNamePattern(folder);
+        var finalName = ImageClassifyMover.FinalNamePattern(rules);
+        var legacyName = ImageClassifyMover.LegacyNamePattern(folder);
         foreach (var record in store.Records.Values.OrderBy(r => r.path, StringComparer.OrdinalIgnoreCase))
         {
             if (ImageTagTask.IsUnsorted(record.path)) continue;    // ignored folder
@@ -85,7 +86,7 @@ public static class ImageAnalysis
             if (result.reconcile.stale.Contains(record.path)) { result.staleFiles++; continue; }  // tags describe the old picture
             var c = engine.Classify(record, useFilenameHints: true);
             var top = CategoryFolder(record.path);
-            bool settledName = finalName.IsMatch(Path.GetFileName(record.path));
+            bool settledName = finalName.IsMatch(Path.GetFileName(record.path)) || legacyName.IsMatch(Path.GetFileName(record.path));
             var folderRule = top == null ? null : rules.categories.FirstOrDefault(x => !x.hold
                 && (string.Equals(x.id, top, StringComparison.OrdinalIgnoreCase) || IsPerformerFolder(top, x)));
             bool performerFolder = IsPerformerFolder(top, folderRule);

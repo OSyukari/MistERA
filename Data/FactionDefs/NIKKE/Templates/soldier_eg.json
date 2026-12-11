@@ -68,6 +68,6 @@
     "title":"Soldier EG",
     "nameDisplayFormat": "chara_fullname_firstToLast",
     "race": "humanRace_android_complex",
-    "raceTemplate": "humanRaceAddon_Android_Nikke"
+    "raceTemplate": "humanRaceAddon_Android_Nikke_massProduced"
 }
     

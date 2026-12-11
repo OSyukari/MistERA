@@ -195,7 +195,7 @@ static class UnifiedReportTests
         Row("loose/a.png", ClassificationStatus.Confident);
         Row("human/b.png", ClassificationStatus.Confident, true);
         Row("loose/c.png", ClassificationStatus.LowConfidence);
-        Row("human/" + knownName.name + "_pack_chara_7.png", ClassificationStatus.Confident, true);
+        Row("human/" + knownName.name + "_7.png", ClassificationStatus.Confident, true);
 
         checks.Test("classify step Move keeps file names and skips images already in their folder", () =>
         {
@@ -212,16 +212,27 @@ static class UnifiedReportTests
         {
             var plan = ImageClassifyMover.BuildPlan(analysis, true, ImageClassifyStep.Rename);
             // numbering continues after the files on disk; the synthetic folder is empty
-            checks.Equal("human/b.png -> human/" + knownName.name + "_pack_chara_1.png",
+            checks.Equal("human/b.png -> human/" + knownName.name + "_1.png",
                 string.Join(" | ", plan.moves.Select(m => m.from + " -> " + m.to)), "Renamed in place");
             checks.Equal(2, plan.notInCategoryFolder, "Images outside category folders left alone");
             checks.Equal(1, plan.alreadyInPlace, "Final name kept");
         });
 
+        checks.Test("classify step Rename shortens an old <name>_<parent>_<folder>_<N> name, keeping its name", () =>
+        {
+            var legacy = new ImageAnalysisResult { folder = folder, rules = new ImageRules(), folderDecides = true };
+            legacy.results.Add(new ImageClassification { record = new ImageTagRecord { path = "human/hand_named_pack_chara_7.png" },
+                status = ClassificationStatus.Confident, category = category, name = knownName.name, nameRule = knownName, byFolder = true });
+            var plan = ImageClassifyMover.BuildPlan(legacy, true, ImageClassifyStep.Rename);
+            checks.Equal("human/hand_named_pack_chara_7.png -> human/hand_named_1.png",
+                string.Join(" | ", plan.moves.Select(m => m.from + " -> " + m.to)), "Shortened");
+            checks.Equal("hand_named", plan.moves.Single().name, "Logged name is the kept one");
+        });
+
         checks.Test("classify step Both still moves and renames in one plan", () =>
         {
             var plan = ImageClassifyMover.BuildPlan(analysis, false);
-            checks.Check(plan.moves.Any(m => m.from == "loose/a.png" && m.to.StartsWith("human/" + knownName.name + "_pack_chara_")), "Moved and renamed");
+            checks.Check(plan.moves.Any(m => m.from == "loose/a.png" && m.to.StartsWith("human/" + knownName.name + "_")), "Moved and renamed");
         });
     }
 
@@ -238,7 +249,9 @@ static class UnifiedReportTests
                 var currentDir = "human_perform" + nested;
                 var name = new NameRule { name = "handjob" };
                 var analysis = new ImageAnalysisResult { folder = folder, rules = new ImageRules(), folderDecides = false };
-                foreach (var path in new[] { currentDir + "/source.webp", currentDir + "/different_action_pack_chara_sleeping_7.webp" })
+                // a settled name is any rules name + _N, not only the name the rules pick for this image
+                analysis.rules.nameSets[ImageRules.DefaultNameSet] = new List<NameRule> { name, new NameRule { name = "different_action" } };
+                foreach (var path in new[] { currentDir + "/source.webp", currentDir + "/different_action_7.webp" })
                     analysis.results.Add(new ImageClassification {
                         record = new ImageTagRecord { path = path, originalName = "first.webp" },
                         category = category, nameRule = name, name = name.name, byFolder = true,
@@ -255,7 +268,7 @@ static class UnifiedReportTests
                 {
                     var move = plan.moves.Single();
                     checks.Equal(currentDir + "/source.webp", move.from, "Original relative source");
-                    checks.Equal(currentDir + "/handjob_pack_chara_sleeping_1.webp", move.to, "No flattening, role removal or detected-state relocation");
+                    checks.Equal(currentDir + "/handjob_1.webp", move.to, "No flattening, role removal or detected-state relocation");
                     checks.Equal("human", move.category, "Plan metadata retains base category");
                 }
                 checks.Equal(before, Newtonsoft.Json.JsonConvert.SerializeObject(analysis), "Planning leaves source analysis unchanged");

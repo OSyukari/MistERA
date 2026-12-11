@@ -20,6 +20,8 @@ namespace MistEra.Updates
 
     public static class FileTransaction
     {
+        private const string TemporaryFolder = ".updates/tmp";
+
         // All public operations own the installation lock. Callers must not hold it recursively.
         // checkpoint runs after durable preparation, each live change, and durable commit.
         public static string Install(string installRoot, string stagedRoot, FileInventory incoming, FileInventory previous, Action<string> checkpoint = null, Action<float> progress = null)
@@ -94,7 +96,7 @@ namespace MistEra.Updates
                     if (entry.before == null) UpdateValidation.Require(!File.Exists(target) && !Directory.Exists(target), "New file conflict: " + target);
                     else UpdateValidation.Require(UpdateFiles.SameSize(target, entry.before), "Installed file changed during installation: " + entry.path);
                     if (entry.after == null) File.Delete(target);
-                    else Replace(UpdateValidation.Resolve(stagedRoot, entry.after.path), target, entry.after, false);
+                    else Replace(installRoot, UpdateValidation.Resolve(stagedRoot, entry.after.path), target, entry.after, false);
                     checkpoint?.Invoke("applied:" + i);
                     progress?.Invoke(0.5f + 0.45f * ((i + 1) / (float)journal.entries.Count));
                 }
@@ -128,6 +130,13 @@ namespace MistEra.Updates
 
         private static void RecoverLocked(string root)
         {
+            // replacement copies left by an interrupted Replace (the lock is held: no Replace is running)
+            string temporary = UpdateValidation.Resolve(root, TemporaryFolder);
+            if (Directory.Exists(temporary))
+            {
+                UpdateValidation.NoLinks(temporary);
+                foreach (string file in Directory.GetFiles(temporary)) File.Delete(file);
+            }
             string directory = UpdateValidation.Resolve(root, ".updates/transactions");
             if (!Directory.Exists(directory)) return;
             foreach (string transaction in Directory.EnumerateDirectories(directory).OrderBy(p => p, StringComparer.Ordinal))
@@ -184,16 +193,18 @@ namespace MistEra.Updates
                 // a backup equal to the live file is already restored (sizes differ or hashes are compared when known)
                 if (entry.before != null && UpdateFiles.Fits(target, entry.before) && (entry.before.sha256 != null || entry.after == null || !UpdateFiles.Fits(target, entry.after))) continue;
                 if (entry.before == null) { if (File.Exists(target)) { UpdateValidation.Require(UpdateFiles.Fits(target, entry.after), "Rollback blocked by local edit: " + entry.path); File.Delete(target); } }
-                else Replace(Slot(transaction, "backup", i), target, entry.before, true);
+                else Replace(root, Slot(transaction, "backup", i), target, entry.before, true);
             }
             journal.state = "rolledBack"; Save(transaction, journal);
         }
 
-        private static void Replace(string source, string target, UpdateFile expected, bool durable)
+        private static void Replace(string root, string source, string target, UpdateFile expected, bool durable)
         {
             UpdateValidation.NoLinks(target);
             Directory.CreateDirectory(Path.GetDirectoryName(target));
-            string temporary = target + "." + Guid.NewGuid().ToString("N") + ".update-tmp";
+            // in a short folder on the same volume, not beside the target: a suffix there pushes long mod paths over the
+            // 260-character limit of the game's runtime
+            string temporary = UpdateValidation.Resolve(root, TemporaryFolder + "/" + Guid.NewGuid().ToString("N"));
             try
             {
                 UpdateFiles.CopyDurable(source, temporary, durable);

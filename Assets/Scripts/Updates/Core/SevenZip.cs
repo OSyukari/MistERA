@@ -33,6 +33,21 @@ namespace MistEra.Updates
             return Validate(List(toolsFolder, archive, PasswordArgument(toolsFolder), cancellation), payloadRoot, maximumExpandedSize, maximumFiles, maximumFileSize);
         }
 
+        /// <summary>Lists and validates the build archive (as Inspect) and returns its entries, paths with '/' separators.</summary>
+        public static List<Entry> InspectEntries(string toolsFolder, string archive, string payloadRoot, CancellationToken cancellation = default,
+            long maximumExpandedSize = UpdateValidation.MaximumExpandedSize)
+        {
+            var entries = List(toolsFolder, archive, PasswordArgument(toolsFolder), cancellation);
+            Validate(entries, payloadRoot, maximumExpandedSize);
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var entry = entries[i];
+                entry.path = entry.path.Replace('\\', '/');
+                entries[i] = entry;
+            }
+            return entries;
+        }
+
         /// <param name="progress">Optional: called with 7z's extraction percent (0-100), from a background thread.</param>
         public static void Extract(string toolsFolder, string archive, string destination, string payloadRoot, CancellationToken cancellation = default,
             long maximumExpandedSize = UpdateValidation.MaximumExpandedSize, Action<int> progress = null)

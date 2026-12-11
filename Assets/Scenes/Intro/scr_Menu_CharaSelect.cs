@@ -41,6 +41,7 @@ public class scr_Menu_CharaSelect : scr_Menu
         public List<string> includeTags_any = null;
         public List<string> includeTags_all = null;
         public List<string> excludeTags = null;
+        public List<CampaignCharacterMatcher> extraCharacters = null;
     }
 
     public static bool MatchesRaceTemplateRequirement(Character_Trainable c, string requireRaceTemplate)
@@ -119,6 +120,19 @@ public class scr_Menu_CharaSelect : scr_Menu
         if (!string.IsNullOrEmpty(preset.raceTemplate)) tags.Add(preset.raceTemplate);
         if (preset.raceTemplates != null) foreach (var rt in preset.raceTemplates) if (!string.IsNullOrEmpty(rt)) tags.Add(rt);
 
+        // actor keywords from race / race templates (mirrors Character_Trainable.ActorKeywords; an explicit raceTemplates list takes precedence over raceTemplate)
+        var master = scr_System_Serializer.current.MasterList;
+        if (!string.IsNullOrEmpty(preset.race))
+        {
+            var race = master.humanoid_Races.GetByID(preset.race);
+            if (race?.RaceType != null) foreach (var k in race.RaceType) if (!string.IsNullOrEmpty(k)) tags.Add(k);
+        }
+        if (preset.raceTemplates != null)
+        {
+            foreach (var rt in preset.raceTemplates) AddRaceTemplateKeywords(tags, rt);
+        }
+        else AddRaceTemplateKeywords(tags, preset.raceTemplate);
+
         CharaTemplate tpl = null;
         if (preset is Character_SerializableTrainable tr) tpl = tr.Template;
         else if (preset is Character_SerializableSafe sf) tpl = sf.Template;
@@ -131,6 +145,54 @@ public class scr_Menu_CharaSelect : scr_Menu
         return tags;
     }
 
+    private static void AddRaceTemplateKeywords(HashSet<string> tags, string raceTemplateID)
+    {
+        if (string.IsNullOrEmpty(raceTemplateID)) return;
+        var rt = scr_System_Serializer.current.MasterList.humanoid_RaceTemplates.GetByID(raceTemplateID);
+        if (rt?.actorKeyword == null) return;
+        foreach (var k in rt.actorKeyword) if (!string.IsNullOrEmpty(k)) tags.Add(k);
+    }
+
+    /// <summary> any matcher passes: none of matchbytag_exclude, all of matchbytag_all present and (if set) one of matchbytag_any; a matcher with no all/any tags matches nothing </summary>
+    private static bool MatchesExtraCharacters(List<CampaignCharacterMatcher> matchers, HashSet<string> presetTags)
+    {
+        if (matchers == null || presetTags == null) return false;
+        foreach (var m in matchers)
+        {
+            if (m == null) continue;
+            bool hasAll = m.matchbytag_all != null && m.matchbytag_all.Count > 0;
+            bool hasAny = m.matchbytag_any != null && m.matchbytag_any.Count > 0;
+            if (!hasAll && !hasAny) continue;
+
+            bool ok = true;
+            if (m.matchbytag_exclude != null)
+            {
+                foreach (var ex in m.matchbytag_exclude)
+                {
+                    if (!string.IsNullOrEmpty(ex) && presetTags.Contains(ex)) { ok = false; break; }
+                }
+            }
+            if (ok && hasAll)
+            {
+                foreach (var req in m.matchbytag_all)
+                {
+                    if (!string.IsNullOrEmpty(req) && !presetTags.Contains(req)) { ok = false; break; }
+                }
+            }
+            if (ok && hasAny)
+            {
+                bool matchedAny = false;
+                foreach (var any in m.matchbytag_any)
+                {
+                    if (!string.IsNullOrEmpty(any) && presetTags.Contains(any)) { matchedAny = true; break; }
+                }
+                ok = matchedAny;
+            }
+            if (ok) return true;
+        }
+        return false;
+    }
+
     private bool ShouldIncludePreset(Character_SerializableBase preset)
     {
         if (preset == null) return false;
@@ -140,8 +202,10 @@ public class scr_Menu_CharaSelect : scr_Menu
         bool hasTagFilters = (activeFilter.includeTags_any != null && activeFilter.includeTags_any.Count > 0)
             || (activeFilter.includeTags_all != null && activeFilter.includeTags_all.Count > 0);
         bool hasExcludeTags = activeFilter.excludeTags != null && activeFilter.excludeTags.Count > 0;
+        bool hasExtraCharacters = activeFilter.extraCharacters != null && activeFilter.extraCharacters.Count > 0;
 
-        HashSet<string> presetTags = (hasTagFilters || hasExcludeTags) ? CollectPresetTags(preset) : null;
+        HashSet<string> presetTags = (hasTagFilters || hasExcludeTags || hasExtraCharacters) ? CollectPresetTags(preset) : null;
+        if (!isExtraPreset && hasExtraCharacters) isExtraPreset = MatchesExtraCharacters(activeFilter.extraCharacters, presetTags);
         if (hasExcludeTags && presetTags != null)
         {
             foreach (var ex in activeFilter.excludeTags)
@@ -256,7 +320,10 @@ public class scr_Menu_CharaSelect : scr_Menu
 
         fab.name.optionID = AssertUniqueHash(fab.name.GetHashCode());
         fab.name.Initialize(this, new ButtonValidator_selectPreset(this, file));
-        fab.name.SetText(file.baseID);
+        // baseID dictionary entry when defined (e.g. corrupted variants), else the actor's full name; nameless presets keep the baseID
+        string label = file.baseID;
+        if (!LocalizeDictionary.HasKey(file.baseID) && (!string.IsNullOrEmpty(file.firstName) || !string.IsNullOrEmpty(file.title))) label = file.FullName;
+        fab.name.SetText(label);
         buttonsByID.Add(fab.name.optionID, fab.name);
         validatorsByID.Add(fab.name.optionID, fab.name.Validator);
 

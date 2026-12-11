@@ -1384,6 +1384,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                 includeTags_any = slotConfig.includeTags_any,
                 includeTags_all = slotConfig.includeTags_all,
                 excludeTags = slotConfig.excludeTags,
+                extraCharacters = slotConfig.extraCharacters,
                 excludedBaseIDs = parent.BuildExcludedBaseIDs(excludeSlotKey: slotConfig.slotKey, excludePlayer: true)
             };
             Action<Character_Trainable> act = delegate (Character_Trainable s)

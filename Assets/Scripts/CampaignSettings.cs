@@ -249,6 +249,8 @@ public class CampaignCharacterSlotConfig
     public bool allowNPC = false;
     /// <summary>Additional NPC baseIDs allowed in this slot (without requiring fixedSubOptions preset entries).</summary>
     public List<string> extraBaseIDs = new List<string>();
+    /// <summary>Additional characters allowed in this slot by tag match (any entry matching includes the character).</summary>
+    public List<CampaignCharacterMatcher> extraCharacters = new List<CampaignCharacterMatcher>();
     /// <summary>Include non-playable NPC characters carrying at least one of these tags (checked against Character_SerializableBase.tags, actorKeyword, traits, race).</summary>
     public List<string> includeTags_any = new List<string>();
     /// <summary>Require non-playable NPC characters to carry all of these tags.</summary>
@@ -259,6 +261,17 @@ public class CampaignCharacterSlotConfig
     public List<CampaignCharacterPreset> presets = new List<CampaignCharacterPreset>();
     /// <summary>Reusable options displayed under the selected character.</summary>
     public List<CampaignCharacterSlotSetting> settings = new List<CampaignCharacterSlotSetting>();
+}
+
+[System.Serializable]
+public class CampaignCharacterMatcher
+{
+    /// <summary>Match when the character carries at least one of these tags (CharaSelect preset tags: tags, race, race templates, actor keywords, traits).</summary>
+    public List<string> matchbytag_any = new List<string>();
+    /// <summary>Match only when the character carries all of these tags.</summary>
+    public List<string> matchbytag_all = new List<string>();
+    /// <summary>Never match a character carrying any of these tags.</summary>
+    public List<string> matchbytag_exclude = new List<string>();
 }
 
 [System.Serializable]

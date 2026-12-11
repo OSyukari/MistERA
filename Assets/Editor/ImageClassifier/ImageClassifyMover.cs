@@ -72,7 +72,8 @@ public class ImageNameRestoreResult
 /// Task 3 (Plan_ImageClassifier.md): builds the move plan from an Analyze result, executes it, logs every pass to
 /// &lt;folder&gt;/_image_moves.jsonl and restores original basenames without moving folders. The file move itself is injected (the window uses AssetDatabase.MoveAsset
 /// inside Assets/ so .meta files follow), so this class has no UnityEditor dependency.
-/// Target: &lt;folder&gt;/&lt;category&gt;/&lt;name&gt;_&lt;parent&gt;_&lt;folder&gt;_&lt;N&gt;.&lt;ext&gt;; rename: false categories keep the file name.
+/// Target: &lt;folder&gt;/&lt;category&gt;/&lt;name&gt;_&lt;N&gt;.&lt;ext&gt;; rename: false categories keep the file name. Names from before 2026-12-11
+/// (&lt;name&gt;_&lt;parent&gt;_&lt;folder&gt;_&lt;N&gt;) are shortened by Rename, keeping their name.
 /// Done in two steps (ImageClassifyStep): Move (folder only, file name kept), then Rename (in the category folder).
 /// </summary>
 public static class ImageClassifyMover
@@ -176,13 +177,30 @@ public static class ImageClassifyMover
             : Sanitize(result.CategoryId + (!result.byFolder && result.category?.nameSet == ImageRules.DefaultNameSet
                 && result.nameRule?.isperform == true ? "_perform" : ""));
 
-    /// <summary>The final naming convention for this folder: &lt;name&gt;_&lt;parent&gt;_&lt;folder&gt;_&lt;N&gt;.&lt;ext&gt;. A file named like this is settled:
-    /// the tool never moves or renames it. Renaming it by hand to anything else asks the tool to classify it again.</summary>
-    public static Regex FinalNamePattern(string folder)
+    /// <summary>The final naming convention: &lt;name&gt;_&lt;N&gt;.&lt;ext&gt;, name = a rules entry name or entry_variant. A file named like this is
+    /// settled: the tool never moves or renames it. Renaming it by hand to anything else asks the tool to classify it again.
+    /// Short on purpose: long asset pack paths break the game and the mod updater (Windows' 260-character path limit).</summary>
+    public static Regex FinalNamePattern(ImageRules rules)
+    {
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var set in rules.nameSets.Values)
+            foreach (var n in set)
+            {
+                names.Add(Sanitize(n.name));
+                foreach (var v in n.hasVariants) names.Add(Sanitize($"{n.name}_{v}"));
+                if (n.defaultVariant != null) names.Add(Sanitize($"{n.name}_{n.defaultVariant}"));
+            }
+        var alternatives = names.Where(n => n.Length > 0).OrderByDescending(n => n.Length).Select(Regex.Escape);
+        return new Regex("^(?:" + string.Join("|", alternatives) + @")_\d+\.[^.]+$", RegexOptions.IgnoreCase);
+    }
+
+    /// <summary>The naming convention before 2026-12-11 for this folder: &lt;name&gt;_&lt;parent&gt;_&lt;folder&gt;_&lt;N&gt;.&lt;ext&gt;, group "name".
+    /// Still settled for Analyze; Rename shortens it to &lt;name&gt;_&lt;N&gt; keeping the name.</summary>
+    public static Regex LegacyNamePattern(string folder)
     {
         folder = Path.GetFullPath(folder).TrimEnd('\\', '/');
         string parent = Sanitize(Path.GetFileName(Path.GetDirectoryName(folder)) ?? ""), self = Sanitize(Path.GetFileName(folder));
-        return new Regex("^.+_" + Regex.Escape(parent) + "_" + Regex.Escape(self) + @"_\d+\.[^.]+$", RegexOptions.IgnoreCase);
+        return new Regex("^(?<name>.+)_" + Regex.Escape(parent) + "_" + Regex.Escape(self) + @"_\d+\.[^.]+$", RegexOptions.IgnoreCase);
     }
 
     public static ImageMovePlan BuildPlan(ImageAnalysisResult analysis, bool includeLowConfidence) =>
@@ -192,13 +210,12 @@ public static class ImageClassifyMover
     {
         var folder = analysis.folder;
         var plan = new ImageMovePlan { folder = folder, step = step, includeLowConfidence = includeLowConfidence, passNumber = NextPassNumber(folder) };
-        string parent = Sanitize(Path.GetFileName(Path.GetDirectoryName(folder)) ?? "");
-        string self = Sanitize(Path.GetFileName(folder));
         var nextNumber = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);       // "<category>/<name>" -> next N
         var reserved = new HashSet<string>(StringComparer.OrdinalIgnoreCase);                  // targets taken by this plan
 
-        // any final-convention name (<name>_<parent>_<folder>_<N>): settled, never renamed again (renaming it by hand re-triggers)
-        var toolName = FinalNamePattern(folder);
+        // any final-convention name (<name>_<N>): settled, never renamed again (renaming it by hand re-triggers)
+        var toolName = FinalNamePattern(analysis.rules);
+        var legacyName = LegacyNamePattern(folder);
         var movedKeepingName = MovedKeepingNamePaths(folder);
 
         foreach (var r in analysis.results.OrderBy(r => r.record.path, StringComparer.OrdinalIgnoreCase))
@@ -222,7 +239,7 @@ public static class ImageClassifyMover
             string currentDir = Path.GetDirectoryName(from)?.Replace('\\', '/') ?? "";
             bool inCategoryFolder = string.Equals(currentDir, category, StringComparison.OrdinalIgnoreCase);
             if (step == ImageClassifyStep.Rename && !inCategoryFolder) { plan.notInCategoryFolder++; continue; }
-            string to;
+            string to, name = r.name;
             if (!r.category.rename || step == ImageClassifyStep.Move)
             {
                 // Move keeps the file name (only the folder changes); rename: false categories never get a new name
@@ -231,13 +248,16 @@ public static class ImageClassifyMover
             }
             else
             {
-                string stem = $"{Sanitize(r.name)}_{parent}_{self}";
+                string stem = Sanitize(r.name);
                 bool inItsFolder = string.Equals(currentDir, category, StringComparison.OrdinalIgnoreCase);
                 // already classified under this name: do not renumber on every pass. In a folder that decided the category
                 // (manual sort / kept pass), any tool-format name stays: the user may have moved a named image there on purpose -
                 // unless the tool's Move put it there (reclassified from the work folder), then the old name is renamed too.
                 if (inItsFolder && (Regex.IsMatch(fileName, "^" + Regex.Escape(stem) + @"_\d+\.[^.]+$", RegexOptions.IgnoreCase)
                                     || (r.byFolder && toolName.IsMatch(fileName) && !movedKeepingName.Contains(from)))) { plan.alreadyInPlace++; continue; }
+                // an old long name that was settled the same way keeps its name and only loses the _<parent>_<folder> part
+                var legacy = legacyName.Match(fileName);
+                if (inItsFolder && legacy.Success && r.byFolder && !movedKeepingName.Contains(from)) name = stem = legacy.Groups["name"].Value;
                 string key = category + "/" + stem;
                 if (!nextNumber.TryGetValue(key, out long n)) n = HighestNumber(Path.Combine(folder, category), stem) + 1;
                 while (reserved.Contains($"{category}/{stem}_{n}{ext}") || File.Exists(Path.Combine(folder, category, $"{stem}_{n}{ext}"))) n++;
@@ -245,7 +265,7 @@ public static class ImageClassifyMover
                 nextNumber[key] = n + 1;
             }
             reserved.Add(to);
-            plan.moves.Add(new ImageMove { from = from, to = to, category = r.CategoryId, name = r.name, status = r.status.ToString() });
+            plan.moves.Add(new ImageMove { from = from, to = to, category = r.CategoryId, name = name, status = r.status.ToString() });
         }
         return plan;
     }

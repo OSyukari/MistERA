@@ -301,7 +301,7 @@ namespace MistEra.Updates
             {
                 foreach (string directory in Directory.GetDirectories(trash))
                 {
-                    try { DeleteTree(directory); }
+                    try { DeleteTrashTree(directory, trash); }
                     catch (Exception ex) { Debug.LogWarning("UpdateService: could not delete " + directory + ": " + ex.Message); }
                 }
             });
@@ -468,7 +468,11 @@ namespace MistEra.Updates
                 for (int i = 0; i < package.roots.Count; i++)
                     if (HasRealFiles(package.roots[i])) return "Mods/" + package.roots[i];
             }
-            catch (Exception) { return "Mods/" + (package.roots.Count > 0 ? package.roots[0] : package.id); }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("UpdateService: could not inspect the local copy of " + package.id + ": " + ex.Message);
+                return "Mods/" + (package.roots.Count > 0 ? package.roots[0] : package.id);
+            }
             return null;
         }
 
@@ -483,6 +487,8 @@ namespace MistEra.Updates
             while (directories.Count > 0)
                 foreach (string entry in Directory.EnumerateFileSystemEntries(directories.Pop()))
                 {
+                    // over the path limit (written by another tool): the game cannot inspect it, but nothing it generates is that long
+                    if (entry.Length >= MaxPath) return true;
                     UpdateValidation.NoLinks(entry);
                     if (Directory.Exists(entry)) { directories.Push(entry); continue; }
                     if (!GeneratedFile(entry.Substring(root.Length + 1).Replace(Path.DirectorySeparatorChar, '/'))) return true;
@@ -943,12 +949,26 @@ namespace MistEra.Updates
             yield return Worker(token =>
             {
                 string tools = Local("UpdateTools");
-                DiskSpace(checked(SevenZip.Inspect(tools, archive, manifest.payloadRoot, token, ExpandedLimit(manifest.size)) * 3));
-                string extraction = UpdateValidation.Resolve(transaction, "extracted");
+                var entries = SevenZip.InspectEntries(tools, archive, manifest.payloadRoot, token, ExpandedLimit(manifest.size));
+                // 7z writes long paths fine, the game cannot: the build is extracted into x/<payloadRoot> and that folder is moved
+                // (one short-path operation) to <transaction>/b, the tree the game checks and the helper installs from
+                string extraction = UpdateValidation.Resolve(transaction, "x");
+                string staged = UpdateValidation.Resolve(transaction, "b");
+                long expanded = 0;
+                foreach (var entry in entries)
+                {
+                    expanded = checked(expanded + entry.size);
+                    if (entry.directory || !entry.path.StartsWith(manifest.payloadRoot + "/", StringComparison.Ordinal)) continue;
+                    string relative = entry.path.Substring(manifest.payloadRoot.Length + 1).Replace('/', Path.DirectorySeparatorChar);
+                    RequirePathFits(Path.Combine(staged, relative), Path.Combine(root, relative), entry.path.Substring(manifest.payloadRoot.Length + 1));
+                }
+                DiskSpace(checked(expanded * 3));
                 SetStage(BuildStep.Extracting, "status_extracting_build", "Extracting game build...");
                 SevenZip.Extract(tools, archive, extraction, manifest.payloadRoot, token, ExpandedLimit(manifest.size), percent => Progress = percent / 100f);
+                Directory.Move(UpdateValidation.Resolve(extraction, manifest.payloadRoot), staged);
+                Directory.Delete(extraction, false);
                 SetStage(BuildStep.Checking, "status_checking_build", "Checking extracted game files...");
-                ValidateBuildTree(UpdateValidation.Resolve(extraction, manifest.payloadRoot), manifest, token, p => Progress = p);
+                ValidateBuildTree(staged, manifest, token, p => Progress = p);
                 token.ThrowIfCancellationRequested();
                 UpdateJson.Write(UpdateValidation.Resolve(transaction, "staged-build.json"), new StagedBuildRecord { approved = 1, transaction = id, manifest = manifest });
             });
@@ -1028,14 +1048,14 @@ namespace MistEra.Updates
             // drop its approval (files and receipts untouched) instead of blocking the update.
             if (stagedMods.Count > 0) yield return DiscardStagedRoutine();
             var plan = PlanBatch(ids).Select(p => UpdateJson.Parse<ModPackage>(JsonConvert.SerializeObject(p, ApiSettings))).ToList();
-            // Short names throughout (12-digit batch id, numbered downloads): staged paths are this prefix + Mods/<package path>,
-            // and the game's runtime cannot open paths over Windows' 260-character limit.
+            // Short names throughout (12-digit batch id, numbered downloads, payload at the transaction root): staged paths are
+            // this prefix + Mods/<package path>, and the game's runtime cannot open paths over Windows' 260-character limit.
             string batchId;
             do batchId = Guid.NewGuid().ToString("N").Substring(0, 12);
             while (Directory.Exists(Local(".updates/transactions/" + batchId)) || File.Exists(Local(".updates/completed-batches/" + batchId + ".json")));
             var record = new StagedModRecord { approved = 1, transaction = batchId };
             string transaction = Local(".updates/transactions/" + record.transaction);
-            string payload = UpdateValidation.Resolve(transaction, "batch");
+            string payload = transaction;
             for (int index = 0; index < plan.Count; index++)
             {
                 var package = plan[index];
@@ -1065,17 +1085,10 @@ namespace MistEra.Updates
                         expanded = checked(expanded + entry.size);
                     }
                     Require(files.Count > 0, "Package is empty.");
-                    // the game's runtime cannot open paths over Windows' 260-character limit: fail with the file named
-                    // instead of "could not find a part of the path" halfway through
                     string mods = UpdateValidation.Resolve(payload, "Mods");
                     foreach (var file in files)
-                    {
-                        string staged = Path.Combine(mods, file.path.Replace('/', Path.DirectorySeparatorChar));
-                        string installed = Path.Combine(root, "Mods", file.path.Replace('/', Path.DirectorySeparatorChar));
-                        Require(Math.Max(staged.Length, installed.Length) < MaxPath,
-                            "Path too long for Windows (" + Math.Max(staged.Length, installed.Length) + " characters): Mods/" + file.path +
-                            ". Move the game to a shorter folder, e.g. C:\\Games\\MistEra.");
-                    }
+                        RequirePathFits(Path.Combine(mods, file.path.Replace('/', Path.DirectorySeparatorChar)),
+                            Path.Combine(root, "Mods", file.path.Replace('/', Path.DirectorySeparatorChar)), "Mods/" + file.path);
                     DiskSpace(checked(expanded * 2));
                     // extracted straight into the batch (no separate unpack + copy); checked file by file before the batch is approved
                     Directory.CreateDirectory(mods);
@@ -1176,7 +1189,9 @@ namespace MistEra.Updates
         private void CommitBatch(StagedModRecord record, List<PackageReceipt> installed, CancellationToken token)
         {
             string transaction = Local(".updates/transactions/" + record.transaction);
-            string payload = UpdateValidation.Resolve(transaction, "batch");
+            // batches staged before the payload moved to the transaction root keep theirs in batch/
+            string legacyPayload = UpdateValidation.Resolve(transaction, "batch");
+            string payload = Directory.Exists(legacyPayload) ? legacyPayload : transaction;
             var affected = new HashSet<string>(record.packages.Select(p => p.package.id), Paths);
             Require(affected.Count == record.packages.Count, "Duplicate package in staged batch.");
             ValidateRootOwnership(record.packages.Select(r => r.package).ToList(), installed);
@@ -1375,6 +1390,32 @@ namespace MistEra.Updates
             Directory.Delete(directory, false);
         }
 
+        /// <summary>DeleteTree for retired transactions: a subfolder whose path gets long is first moved up to the trash root under a
+        /// short name (one short-path move), so deep payloads written by 7z never reach the path limit of the game's runtime.</summary>
+        private static void DeleteTrashTree(string directory, string trash)
+        {
+            foreach (string entry in Directory.GetFileSystemEntries(directory))
+            {
+                UpdateValidation.NoLinks(entry);
+                if (Directory.Exists(entry))
+                {
+                    string folder = entry;
+                    if (folder.Length > trash.Length + 120)
+                    {
+                        folder = Path.Combine(trash, Guid.NewGuid().ToString("N").Substring(0, 8));
+                        Directory.Move(entry, folder);
+                    }
+                    DeleteTrashTree(folder, trash);
+                }
+                else
+                {
+                    File.SetAttributes(entry, FileAttributes.Normal);
+                    File.Delete(entry);
+                }
+            }
+            Directory.Delete(directory, false);
+        }
+
         private void ValidateRootOwnership(List<ModPackage> incoming, List<PackageReceipt> installed)
         {
             var affected = new HashSet<string>(incoming.Select(p => p.id), Paths);
@@ -1405,6 +1446,8 @@ namespace MistEra.Updates
                 while (directories.Count > 0)
                     foreach (string entry in Directory.EnumerateFileSystemEntries(directories.Pop()))
                     {
+                        Require(entry.Length < MaxPath, "Path too long for Windows (" + entry.Length + " characters): " +
+                            entry.Substring(root.Length + 1).Replace(Path.DirectorySeparatorChar, '/') + ". Remove it, or move the game to a shorter folder.");
                         UpdateValidation.NoLinks(entry);
                         if (Directory.Exists(entry)) directories.Push(entry);
                         else
@@ -1525,7 +1568,7 @@ namespace MistEra.Updates
                 }
                 // verified and extracted right after the download: only check the staged tree is still complete
                 SetStage(BuildStep.Checking, "status_checking_staged_build", "Checking staged game files...");
-                ValidateBuildTree(UpdateValidation.Resolve(transaction, "extracted/" + pendingBuild.manifest.payloadRoot), pendingBuild.manifest, token, p => Progress = p);
+                ValidateBuildTree(UpdateValidation.Resolve(transaction, StagedBuildTree(transaction, pendingBuild.manifest)), pendingBuild.manifest, token, p => Progress = p);
             });
             cancellation.Token.ThrowIfCancellationRequested();
             using var parent = Process.GetCurrentProcess();
@@ -1537,7 +1580,7 @@ namespace MistEra.Updates
                 executable = InstalledBuild.executable, createdUtc = DateTime.UtcNow.ToString("O"), parentStartedTicks = started,
                 manifest = pendingBuild.manifest,
                 archive = relative + "/archive.7z",
-                stagedRoot = relative + "/extracted/" + pendingBuild.manifest.payloadRoot
+                stagedRoot = relative + "/" + StagedBuildTree(transaction, pendingBuild.manifest)
             };
             string readyPath = UpdateValidation.Resolve(transaction, "ready.json");
             if (File.Exists(readyPath)) File.Delete(readyPath);
@@ -1796,6 +1839,25 @@ namespace MistEra.Updates
 
         /// <summary>Completeness check of an extracted build (no hashing: the archive hash and 7z's per-file CRCs already
         /// cover content): every listed file exists with its listed size, nothing unlisted, identity matches the manifest.</summary>
+        /// <summary>
+        /// The game's runtime cannot open paths over Windows' 260-character limit: checked from the archive listing, before anything
+        /// is extracted, so the update fails with the file named instead of "could not find a part of the path" halfway through.
+        /// staged: where the game checks the extracted file; installed: its final path, plus the ".texcache" sidecar AssetsLoader
+        /// writes beside PNG / JPG images at runtime.
+        /// </summary>
+        private static void RequirePathFits(string staged, string installed, string shown)
+        {
+            string extension = Path.GetExtension(installed);
+            bool sidecar = extension.Equals(".png", StringComparison.OrdinalIgnoreCase) || extension.Equals(".jpg", StringComparison.OrdinalIgnoreCase) ||
+                extension.Equals(".jpeg", StringComparison.OrdinalIgnoreCase);
+            int length = Math.Max(staged.Length, installed.Length + (sidecar ? ".texcache".Length : 0));
+            Require(length < MaxPath, "Path too long for Windows (" + length + " characters): " + shown + ". Move the game to a shorter folder, e.g. C:\\Games\\MistEra.");
+        }
+
+        /// <summary>Transaction-relative tree of a staged build: b, or extracted/&lt;payloadRoot&gt; for builds staged before that move.</summary>
+        private static string StagedBuildTree(string transaction, GameRelease manifest) =>
+            Directory.Exists(UpdateValidation.Resolve(transaction, "b")) ? "b" : "extracted/" + manifest.payloadRoot;
+
         private static void ValidateBuildTree(string tree, GameRelease manifest, CancellationToken token, Action<float> progress = null)
         {
             UpdateValidation.ValidateBuild(manifest);

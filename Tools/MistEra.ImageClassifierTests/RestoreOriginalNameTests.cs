@@ -168,7 +168,7 @@ static class RestoreOriginalNameTests
                 {
                     pass = 1, moves = new List<ImageMove> { new ImageMove { from = "first.png", to = name } }
                 }) + "\n");
-                checks.Check(ImageClassifyMover.FinalNamePattern(folder).IsMatch(Path.GetFileName(name)), "Fixture has settled filename");
+                checks.Check(ImageClassifyMover.LegacyNamePattern(folder).IsMatch(Path.GetFileName(name)), "Fixture has settled filename");
                 checks.Check(ImageClassifyMover.ToolPlacedPaths(folder).Contains(name), "Fixture has historical placement");
                 var result = ImageClassifyMover.RestoreOriginalNames(folder, rules, ImageClassifyMover.FileSystemMove);
                 checks.Equal(1, result.restored, "Settled image restored");

@@ -623,9 +623,10 @@ public static class GlobalPortraitTemplate
     }
 
     /// <summary>
-    /// Regex for an asset prefix: $foldername$/folder/prefix_*_N.ext, a literal prefix that catches every longer file name
+    /// Regex for an asset prefix: $foldername$/folder/prefix[_*]_N.ext, a literal prefix that catches every longer file name
     /// (missionary -> missionary_anal_*, standing -> standing_missionary_*). Explicit exclusions follow the prefix, separated by '!',
     /// each relative to it: "standing!missionary" skips standing_missionary_*, "anal!kiss!masturbation" skips anal_kiss_* and anal_masturbation_*.
+    /// The middle part is optional: classifier names are prefix_N (older ones prefix_pack_chara_N).
     /// </summary>
     static string PrefixPattern(string folder, string prefix, string ext)
     {
@@ -635,11 +636,11 @@ public static class GlobalPortraitTemplate
         for (int i = 1; i < parts.Length; i++)
             if (parts[i].Length > 0) AddDistinct(excluded, Regex.Escape(parts[i]));
         if (excluded.Count > 0) s += $"(?!(?:{string.Join("|", excluded)})_)";
-        return s + $"[^/]+_[0-9]+\\.(?:{ext})";
+        return s + $"(?:[^/]+_)?[0-9]+\\.(?:{ext})";
     }
 
     /// <summary>
-    /// Regex for the mapped portraits (standalone / activities / emotions) $foldername$/folder/name[_suffix]_pack_chara_N.ext. suffix "" = the unspecified files: excludes every file suffix;
+    /// Regex for the mapped portraits (standalone / activities / emotions) $foldername$/folder/name[_suffix][_pack_chara]_N.ext. suffix "" = the unspecified files: excludes every file suffix;
     /// a suffix excludes the longer suffixes sharing its prefix (anal -> anal_rape); every pattern excludes longer names sharing the prefix (anal -> anal_masturbation)
     /// </summary>
     static string Pattern(string folder, string name, string suffix, List<NameInfo> names, List<string> suffixIds, string ext)
@@ -663,7 +664,7 @@ public static class GlobalPortraitTemplate
         var s = $"{Placeholder}/{Regex.Escape(folder)}/{Regex.Escape(name)}_";
         if (suffix != "") s += Regex.Escape(suffix) + "_";
         if (excluded.Count > 0) s += $"(?!(?:{string.Join("|", excluded.Distinct())})_)";
-        return s + $"[^/]+_[0-9]+\\.(?:{ext})";
+        return s + $"(?:[^/]+_)?[0-9]+\\.(?:{ext})";
     }
 
     /// <summary>

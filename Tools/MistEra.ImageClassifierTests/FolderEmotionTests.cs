@@ -421,7 +421,7 @@ static class FolderEmotionTests
                 if (plan.moves.Count > 0)
                 {
                     var move = plan.moves.Single();
-                    checks.Equal(destination + "/" + (step == ImageClassifyStep.Move ? "source.webp" : "action_rape_pack_chara_" + state + "_1.webp"),
+                    checks.Equal(destination + "/" + (step == ImageClassifyStep.Move ? "source.webp" : "action_rape_1.webp"),
                         move.to, "Only variant enters stem; work-root naming remains unchanged");
                     checks.Equal(fixture.path, move.from, "Source unchanged");
                     checks.Equal(fixture.category, move.category, "Base category has no perform suffix");

@@ -266,10 +266,10 @@
                                                     "requireAppearance": "",
                                                     "allowCustom": true,
                                                     "allowNPC": false,
-                                                    "extraBaseIDs": [
-                                                        "Campaign1_Char_Ako", "Campaign1_Char_Ayane", "Campaign1_Char_Ayumu",
-                                                        "Campaign1_Char_Hanako", "Campaign1_Char_Himari", "Campaign1_Char_Kayoko",
-                                                        "Campaign1_Char_Momoka", "Campaign1_Char_Rin", "Campaign1_Char_Yuuka"
+                                                    "extraCharacters": [
+                                                        { "matchbytag_any": ["BlueArchive"] },
+                                                        { "matchbytag_any": ["NIKKE"], "matchbytag_exclude": ["NIKKE_massproduced"] },
+                                                        { "matchbytag_any": ["AVANTGARDE"] }
                                                     ],
                                                     "settings": [
                                                         { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
@@ -518,16 +518,9 @@
                                                     "requireAppearance": "",
                                                     "allowCustom": false,
                                                     "allowNPC": false,
-                                                    "extraBaseIDs": [
-                                                        "Campaign1_Char_Ako",
-                                                        "Campaign1_Char_Ayane",
-                                                        "Campaign1_Char_Ayumu",
-                                                        "Campaign1_Char_Hanako",
-                                                        "Campaign1_Char_Himari",
-                                                        "Campaign1_Char_Kayoko",
-                                                        "Campaign1_Char_Momoka",
-                                                        "Campaign1_Char_Rin",
-                                                        "Campaign1_Char_Yuuka"
+                                                    "extraCharacters": [
+                                                        { "matchbytag_any": ["BlueArchive"] },
+                                                        { "matchbytag_any": ["NIKKE"], "matchbytag_exclude": ["NIKKE_massproduced"] }
                                                     ],
                                                     "presets": []
                                                 }
