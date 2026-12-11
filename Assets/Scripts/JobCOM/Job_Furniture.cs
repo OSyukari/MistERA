@@ -523,7 +523,6 @@ public class Job_Furniture : Job
         if (com.isSleepCOM && HoldsUnconscious)
         {
             if (occupantRefs.Contains(c.RefID)) return true;
-            if (SleepSexUtility.HasNightAssaultBypass(c.RefID, RefID)) return true;
             if (CountSeekers(c.RefID, IsDivider ? null : com) >= Capacity) return false;
             if (HasPermittedSleepPartner(c)) return true;
             if (AssignsOwnership && HasOwners) return IsOwner(c.RefID);

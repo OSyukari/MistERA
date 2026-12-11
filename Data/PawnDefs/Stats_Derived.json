@@ -273,6 +273,18 @@
                 "valueBase":{ "baseValue_value":1.0, "baseValue_mult":1.0, "finalMod_value":0.0, "finalMod_mult":1.0, "valueFloor":0.0, "valueCeiling":9999 }
             },
             {
+                "id": "stats_derived_lustBaseline",
+                "statKeyword":"",
+                "displayName":"stats_derived_lustBaseline",
+                "valueBase":{ "baseValue_value":60.0, "baseValue_mult":1.0, "finalMod_value":0.0, "finalMod_mult":1.0, "valueFloor":0.0, "valueCeiling":9999 }
+            },
+            {
+                "id": "stats_derived_lustGrowthRate",
+                "statKeyword":"",
+                "displayName":"stats_derived_lustGrowthRate",
+                "valueBase":{ "baseValue_value":1.0, "baseValue_mult":1.0, "finalMod_value":0.0, "finalMod_mult":1.0, "valueFloor":0.0, "valueCeiling":9999 }
+            },
+            {
                 "id": "stats_derived_carryCapacity",
                 "displayName":"Carry Capacity",
                 "statKeyword":"physical",
@@ -396,7 +408,11 @@
                 "stats_derived_cleanlinessSensitivity":"脏污耐性",
                 "stats_derived_cleanlinessSensitivity_tooltip": "该数值（倍率）决定角色有多能容忍房间脏乱与身上的痕迹，越高越无法容忍\n默认1.0",
                 "stats_derived_cleaningThreshold":"打扫阈值",
-                "stats_derived_cleaningThreshold_tooltip": "该数值决定角色在房间脏乱（或身上的痕迹）到达何程度后会决定打扫（或在空闲时淋浴），越低越勤奋\n默认3，最低2"
+                "stats_derived_cleaningThreshold_tooltip": "该数值决定角色在房间脏乱（或身上的痕迹）到达何程度后会决定打扫（或在空闲时淋浴），越低越勤奋\n默认3，最低2",
+                "stats_derived_lustBaseline":"欲望基准",
+                "stats_derived_lustBaseline_tooltip": "角色的潜在欲望会随时间趋近该数值\n默认60，潜在欲望高于25为低度欲望，高于50为高度欲望（发情）",
+                "stats_derived_lustGrowthRate":"欲望积累速度",
+                "stats_derived_lustGrowthRate_tooltip": "该数值（倍率）决定角色的潜在欲望趋近欲望基准的速度，越高越快\n默认1.0，该数值为0时潜在欲望不会自然变化"
             },
             "en-us": {
 
@@ -452,7 +468,11 @@
                 "stats_derived_memoryLength": "Memory Duration",
                 "stats_derived_alcoholSensitivity":"Alcohol Tolerance",
                 "stats_derived_alcoholSensitivity_tooltip": "This value (multiplier) determines how easily the character gets drunk; lower means easier to get drunk\nDefault 1.0",
-                "stats_derived_painSensitivity":"Pain Tolerance"
+                "stats_derived_painSensitivity":"Pain Tolerance",
+                "stats_derived_lustBaseline":"Lust Baseline",
+                "stats_derived_lustBaseline_tooltip": "The character's hidden lust drifts toward this value over time\nDefault 60; hidden lust above 25 is low lust, above 50 is high lust (in heat)",
+                "stats_derived_lustGrowthRate":"Lust Build-up Rate",
+                "stats_derived_lustGrowthRate_tooltip": "This value (multiplier) determines how fast hidden lust drifts toward the Lust Baseline; higher is faster\nDefault 1.0; at 0 hidden lust does not change naturally"
 
             }
         }

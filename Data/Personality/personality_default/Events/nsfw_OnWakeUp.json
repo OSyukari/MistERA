@@ -264,6 +264,25 @@
             {
                 "ID": "personality_default",
                 "Entry": {
+                    "ID": "OnNightAssaultReversed", "template": "none", "templateNote": "code-fetched kojo; dedicated template later",
+                    "tags": [
+                        "nsfw"
+                    ],
+                    "_comment": "Woken in a night assault, wanting it, and its morality lets it take over (SleepSexUtility.DecideOnWake): woken becomes the rapist, the assailant its victim. Placeholder narration.",
+                    "debugLogging": true,
+                    "variants": [
+                        {
+                            "responses": [
+                                "OnNightAssaultReversed_1"
+                            ],
+                            "keepLooking": true
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
                     "ID": "DisruptSleep",
                     "template": "none",
                     "templateNote": "event trigger (disrupted sleep); dedicated template later",
@@ -504,6 +523,7 @@
                 "OnNightAssaultForced_2": "<color=#373737>身体深处的快感让$self$猛然惊醒，意识到$target$正在侵犯自己，挣扎却被强行按住，只能任其继续</color>",
                 "OnNightAssaultForced_3": "<color=#373737>$self$慌乱地想抓起床单遮住身体，却被$target$一把扯开</color>",
                 "OnNightAssaultForced_4": "<color=#373737>注意到沾满全身的精液，$self$脸色惨白地想要逃开，却被$target$拖了回去</color>",
+                "OnNightAssaultReversed_1": "($self$) 被惊醒的$self$看清了身上的$target$，反手将其压在身下，夺过了主导权",
                 "DisruptSleep_1": "<color=#373737>($self$) 处于时间停止状态中的$self$对$epDescription$完全没有反应</color>",
                 "DisruptSleep_2": "<color=#373737>($self$) 熟睡中的$self$因$epDescription$带来的痛楚而皱起了眉头</color>",
                 "DisruptSleep_4": "<color=#373737>($self$) $epDescription$造成的痛楚干扰了$self$的梦境</color>",
@@ -529,6 +549,7 @@
                 "OnNightAssaultForced_2": "<color=#373737>The pleasure from deep within jolted $self$ awake - $target$ was violating her, and her struggling only got her held down while it went on</color>",
                 "OnNightAssaultForced_3": "<color=#373737>$self$ fumbled for the bedsheet to cover herself, but $target$ yanked it away</color>",
                 "OnNightAssaultForced_4": "<color=#373737>Noticing the semen covering her body, $self$ went pale and tried to get away, but $target$ dragged her back</color>",
+                "OnNightAssaultReversed_1": "($self$) Startled awake, $self$ saw who was on top of them, flipped $target$ underneath and took over",
                 "DisruptSleep_1": "<color=#373737>($self$) Frozen in time, $self$ showed absolutely no reaction to $epDescription$</color>",
                 "DisruptSleep_2": "<color=#373737>($self$) Fast asleep, $self$ frowned due to the pain caused by $epDescription$</color>",
                 "DisruptSleep_4": "<color=#373737>($self$) The pain caused by $epDescription$ disturbed $self$'s dream</color>",

@@ -8,7 +8,7 @@ using UnityEngine;
 /// - Starting solo masturbation / bedtime sex / sleep sex jobs with end-event hooks
 /// - Handling ongoing-sex join choices ([Join], [Join and skip], [Cancel]) & NPC ST/EN threshold
 /// - Post-sex no-show Desire penalty, sleep-need reduction buff, and returning to sleep
-/// - Night assault (3.1.1, with private-room & 1-person bed bypass) and privacy-seeking masturbation (3.2)
+/// - NPC sleep sex behavior nodes (Docs/SleepSex/Plan_SleepSexBehaviorNodes.md): engage / night assault, masturbation spots
 /// </summary>
 public static class SleepSexUtility
 {
@@ -23,6 +23,10 @@ public static class SleepSexUtility
     public const int MasturbationMaxMinutes = 60;
     public const int FallbackCooldownHours = 8;
     public const int MasturbateCooldownHours = 20;
+    /// <summary> once a night (Docs/SleepSex/Plan_NightAssaultEvent.md D5): set when a night assault starts, whatever its
+    /// outcome; blocks partner-seeking (TryEngageForSleepSex) even on the restless retry - masturbation stays open </summary>
+    public const string Cooldown_NightAssault = "night_assault_cd";
+    public const int NightAssaultCooldownHours = 12;
     public const int SleepSatisfiedDurationMinutes = 14 * 60;
     public const float NoShowDesirePenalty = -15f;
     public const float JoinMinStaminaPercent = 0.5f;
@@ -30,19 +34,6 @@ public static class SleepSexUtility
 
     enum Morality { Instinct, Low, Medium, High }
     const string RequiredPlayerChoices = "sleep_required_player_choices";
-    const string AttemptedBedtimeSleeper = "sleep_npc_sleeper_attempted";
-    static readonly Dictionary<int, (int Bed, int Target)> nightAssaultBypass =
-        new Dictionary<int, (int Bed, int Target)>();
-
-    public static bool HasNightAssaultBypass(int charaRef, int bedJobRef)
-    {
-        return nightAssaultBypass.TryGetValue(charaRef, out var pending) && pending.Bed == bedJobRef;
-    }
-
-    public static void ClearNightAssaultBypass(int charaRef)
-    {
-        nightAssaultBypass.Remove(charaRef);
-    }
 
     /// <summary>
     /// Dispatches SleepSexAction event executions. Returns true on success so EventEntry_Branch can branch on it.
@@ -58,21 +49,6 @@ public static class SleepSexUtility
                 return CheckSoloPrivate(ev, self);
             case "check_shared_partner_away":
                 return CheckSharedPartnerAway(ev, self);
-            case "route_npc_bedtime":
-                return RouteNPCBedtime(ev, self);
-            case "route_npc_sleeper":
-                return RouteNPCSleeper(ev, self);
-            case "route_npc_direct":
-                return RouteNPCDirect(ev, self);
-            case "route_npc_fallback":
-                return RouteNPCFallback(ev, self);
-            case "validate_npc_awake_request":
-            {
-                var target = ResolveSingleTarget(ev, "picked");
-                return target?.Stats != null && !target.IsDormant && !target.Stats.isConsciousnessUnconscious
-                    && self != null && self.CurrentRoom != null && self.CurrentRoom == target.CurrentRoom
-                    && ScopeOf(self) == ScopeOf(target) && self.WantSexWith(target);
-            }
             case "npc_witness_leave":
                 return BindNPCWitnessLeave(ev, self);
             case "start_masturbate":
@@ -98,16 +74,40 @@ public static class SleepSexUtility
                 string partnerKey = args.Count > 1 ? args[1] : "";
                 return ApplySkipSexAftermath(ev, partnerKey);
             }
-            case "try_night_assault":
-                return TryNightAssault(ev, self);
-            case "try_private_masturbate":
-                return TryPrivateMasturbate(ev, self);
             case "start_player_request_sex":
                 return StartPlayerRequestSex(ev);
             case "try_force_player":
                 return TryForcePlayerAfterRefusal(ev);
+            case "disturb_queue_wake":
+                return SleepDisturbanceUtility.PlayerQueueWake(ev);
+            case "disturb_wake":
+                return SleepDisturbanceUtility.PlayerWake(ev);
+            case "heat_allow_player":
+                return HeatApproachUtility.AllowPlayer(ev);
+            case "heat_push_away_player":
+                return HeatApproachUtility.PushAwayPlayer(ev);
             case "restless_wake":
                 return RestlessWake(ev);
+            case "proposal_fetch_kojo":
+                return ResolveProposalScene(ev)?.FetchProposalKojo(ev, args.Count > 1 ? args[1] : "proposalKojo") ?? false;
+            case "proposal_accept":
+            {
+                var scene = ResolveProposalScene(ev);
+                if (scene == null) return false;
+                scene.AcceptProposal();
+                return true;
+            }
+            case "proposal_has_demand":
+                return ResolveProposalScene(ev)?.PendingHasDemand ?? false;
+            case "proposal_force":
+                return ResolveProposalScene(ev)?.TryForceProposal() ?? false;
+            case "proposal_refuse":
+            {
+                var scene = ResolveProposalScene(ev);
+                if (scene == null) return false;
+                scene.RefuseProposal();
+                return true;
+            }
             case "bind_enter_invited_sex":
                 return BindEnterInvitedSex(ev, self);
             case "bind_enter_uninvited_sex":
@@ -119,12 +119,11 @@ public static class SleepSexUtility
                 string outKey = args.Count > 3 ? args[3] : "joinSexKojo";
                 return FetchInitSexKojo(ev, speaker, target, outKey);
             }
-            case "clear_night_assault_bypass":
-                if (self != null) ClearNightAssaultBypass(self.RefID);
-                return true;
             case "set_fallback_cooldown":
                 if (self?.Relationships != null) self.Relationships.BehaviorCooldown(Cooldown_SleepFallback, FallbackCooldownHours, 0);
                 return true;
+            case "needs_lube_for_act":
+                return NeedsLubeForAct(ev);
             case "needs_lube":
             {
                 var target = args.Count > 1 ? ResolveSingleTarget(ev, args[1]) : null;
@@ -175,6 +174,14 @@ public static class SleepSexUtility
         }
     }
 
+    /// <summary> the scene an NPC proposal question (OnNPCSexProposal) is about: appendStrings proposal_scene (Job_Sex_Group.StartProposalQuestion) </summary>
+    static Job_Sex_Group ResolveProposalScene(EventInstance ev)
+    {
+        if (ev == null || !ev.AppendStrings.TryGetValue("proposal_scene", out var vals) || vals == null || vals.Count == 0) return null;
+        if (!int.TryParse(vals[0], out int refID)) return null;
+        return scr_System_CampaignManager.current?.FindJobInstanceByID(refID, false) as Job_Sex_Group;
+    }
+
     static int ScopeOf(Character_Trainable c)
     {
         if (c == null) return -1;
@@ -197,21 +204,6 @@ public static class SleepSexUtility
         return false;
     }
 
-    static bool HasAnyOtherOccupantInScope(Room_Instance room, int scopeRef, Character_Trainable exclude)
-    {
-        if (room == null) return false;
-        var campaign = scr_System_CampaignManager.current;
-        if (campaign == null) return false;
-        var refs = room.RoomCharaRefs;
-        for (int i = 0; i < refs.Count; i++)
-        {
-            var other = campaign.FindInstanceByID(refs[i]);
-            if (other == null || other == exclude) continue;
-            if (ScopeOf(other) == scopeRef) return true;
-        }
-        return false;
-    }
-
     public static bool RoomHasPrivacyFurniture(Room_Instance room)
     {
         if (room == null) return false;
@@ -220,21 +212,6 @@ public static class SleepSexUtility
         {
             var fb = room.GetFurniture(k)?.FurnitureBase;
             if (fb?.Tags != null && fb.Tags.Contains(RequestLeaveUtility.AllowPrivacyFurnitureTag)) return true;
-        }
-        return false;
-    }
-
-    static bool BedroomHasNonSexOwner(Room_Instance room, Character_Trainable self)
-    {
-        if (room == null || self == null) return false;
-        var owners = room.FactionOwner?.RoomOwners(room.RefID);
-        if (owners == null || owners.Count == 0) return false;
-        var campaign = scr_System_CampaignManager.current;
-        for (int i = 0; i < owners.Count; i++)
-        {
-            if (owners[i] == self.RefID) continue;
-            var owner = campaign?.FindInstanceByID(owners[i]);
-            if (owner == null || !self.WantSexWith(owner)) return true;
         }
         return false;
     }
@@ -276,23 +253,33 @@ public static class SleepSexUtility
     static bool CanTargetSleeper(Character_Trainable actor, Character_Trainable target, Morality morality)
     {
         return morality != Morality.High && target != null && target != actor && !target.IsDormant
-            && target.Stats?.isSleeping == true && Character_Relationship.IsSexuallyAttractedTo(actor, target);
-    }
-
-    static bool CanDirectlyInitiate(Character_Trainable actor, Character_Trainable target, Morality morality)
-    {
-        if (target?.Stats == null || target == actor || target.IsDormant || target.Stats.isConsciousnessUnconscious
-            || actor.CurrentRoom == null || actor.CurrentRoom != target.CurrentRoom || ScopeOf(actor) != ScopeOf(target)
-            || !Character_Relationship.IsSexuallyAttractedTo(actor, target)) return false;
-        if (morality == Morality.Instinct) return true;
-        if (morality != Morality.Low || !target.HasActorTag("sex_vulnerable")) return false;
-        var room = actor.CurrentRoom;
-        var owners = room.FactionOwner?.RoomOwners(room.RefID);
-        return owners != null && owners.Contains(actor.RefID) && owners.Contains(target.RefID);
+            && target.Stats?.isSleeping == true && Character_Relationship.IsSexuallyAttractedTo(actor, target)
+            && HasAssaultDesire(actor, target, morality);
     }
 
     static float GetDesire(Character_Trainable actor, Character_Trainable target) =>
         actor.Relationships?.PeekRelationshipWith(target)?.Desire ?? 0f;
+
+    /// <summary>
+    /// a human assaults (a sleeper, or by force) only someone it desires enough for its morality (user 2026-12-10): Desire
+    /// above 200 High, 100 Medium, 30 Low; Instinct - and any animal - by attraction alone
+    /// </summary>
+    static bool HasAssaultDesire(Character_Trainable actor, Character_Trainable target, Morality morality)
+    {
+        if (actor.Race != null && actor.Race.RaceType.Contains("animal")) return true;
+        float min;
+        switch (morality)
+        {
+            case Morality.High: min = AssaultMinDesire_High; break;
+            case Morality.Medium: min = AssaultMinDesire_Medium; break;
+            case Morality.Low: min = AssaultMinDesire_Low; break;
+            default: return true;
+        }
+        return GetDesire(actor, target) > min;
+    }
+    const float AssaultMinDesire_High = 200f;
+    const float AssaultMinDesire_Medium = 100f;
+    const float AssaultMinDesire_Low = 30f;
 
     // ---------------- behavior-node sleep sex (Docs/SleepSex/Plan_SleepSexBehaviorNodes.md) ---------------- //
 
@@ -306,8 +293,8 @@ public static class SleepSexUtility
 
     /// <summary>
     /// Body condition for starting any sleep sex (engage, invite, masturbate - user 2026-12-09): ST and EN at least half.
-    /// Keeps a character just worn out by a scene from heading straight for another (e.g. a forced victim who didn't climax
-    /// going off to masturbate). The place to add further conditions.
+    /// Keeps a character just worn out by a scene from heading straight for another. The place to add further conditions.
+    /// Seeking a partner also needs IsHighRestingLust (TryEngageForSleepSex, the spot invitation); masturbating doesn't.
     /// </summary>
     public static bool MeetsSleepSexCondition(Character_Trainable c)
     {
@@ -324,9 +311,17 @@ public static class SleepSexUtility
         if (!c.shouldSleep || !c.IsHighLust || c.Stats.isConsciousnessUnconscious) return false;
         if (!MeetsSleepSexCondition(c)) return false;
         var rel = c.Relationships;
-        if (rel == null || !rel.BehaviorInCooldown(Cooldown_SleepFallback)) return true;
+        if (rel == null) return true;
+        bool retry = rel.BehaviorInCooldown(Cooldown_RestlessRetry);
+        if (!rel.BehaviorInCooldown(Cooldown_SleepFallback))
+        {
+            // no bedtime cooldown held it back (e.g. ST/EN too low at bedtime): this pass is the restless wake's one try -
+            // used up too, or the cooldown its engagement sets lets the retry below run it a second time
+            if (retry) rel.BehaviorCooldown(Cooldown_RestlessUsed, RestlessCooldownHours, 0);
+            return true;
+        }
         // D3: woken restless (QueueRestlessWake), one retry past the bedtime fallback cooldown - used up here
-        if (!rel.BehaviorInCooldown(Cooldown_RestlessRetry) || rel.BehaviorInCooldown(Cooldown_RestlessUsed)) return false;
+        if (!retry || rel.BehaviorInCooldown(Cooldown_RestlessUsed)) return false;
         rel.BehaviorCooldown(Cooldown_RestlessUsed, RestlessCooldownHours, 0);
         return true;
     }
@@ -354,6 +349,8 @@ public static class SleepSexUtility
     {
         var rel = c?.Relationships;
         if (c?.Stats == null || rel == null || scr_System_CentralControl.current.isSafeMode) return;
+        // animals: their sleep-sex node is off (Docs/Heat/Plan_HeatApproach.md §10) - a sex scene's signal wakes them instead
+        if (c.Race != null && c.Race.RaceType.Contains("animal")) return;
         if (!c.IsHighLust || c.SleepUntilRested || rel.BehaviorInCooldown(Cooldown_Restless)) return;
         var sleeping = c.Stats.GetStatusByStringMatch(StatsUtility.Status_Sleeping);
         if (sleeping == null || sleeping.duration < 0) return;
@@ -418,17 +415,24 @@ public static class SleepSexUtility
 
     /// <summary>
     /// Whether actor's morality lets it take target by force once refused (user 2026-12-09): Instinct anyone it is attracted
-    /// to, Low a sex_vulnerable target it is attracted to, Medium / High never.
+    /// to, Low a sex_vulnerable target it is attracted to, Medium / High never. A sex_vulnerable actor can't overpower a target
+    /// who isn't, unless that target can't move (user 2026-12-10). A human also needs Desire toward them (HasAssaultDesire).
     /// </summary>
     static bool CanForceSex(Character_Trainable actor, Character_Trainable target, Morality morality)
     {
         if (actor == null || target == null || !Character_Relationship.IsSexuallyAttractedTo(actor, target)) return false;
-        return morality == Morality.Instinct || (morality == Morality.Low && target.HasActorTag("sex_vulnerable"));
+        if (!HasAssaultDesire(actor, target, morality)) return false;
+        if (actor.HasActorTag(Tag_SexVulnerable) && !target.HasActorTag(Tag_SexVulnerable) && target.canMove) return false;
+        return morality == Morality.Instinct || (morality == Morality.Low && target.HasActorTag(Tag_SexVulnerable));
     }
+    const string Tag_SexVulnerable = "sex_vulnerable";
+
+    /// <summary> CanForceSex with actor's own morality - a refused NPC proposal in the player's scene (Job_Sex_Group.TryForceProposal) </summary>
+    public static bool CanForce(Character_Trainable actor, Character_Trainable target) =>
+        actor != null && CanForceSex(actor, target, GetMorality(actor));
 
     /// <summary>
-    /// <summary>
-    /// Plan §5.3 steps 1-2 / §5.4: the highest-Desire target c can reach (pathable, into stalls - GetValidCharaCOMByTag,
+    /// Plan §5.3 steps 1-2 / §5.4: c horny without counting stimulation (Character_Trainable.IsHighRestingLust); the highest-Desire target c can reach (pathable, into stalls - GetValidCharaCOMByTag,
     /// which also refuses a target room c may not enter; confinedRooms - a prisoner's prison area, see TryFindSleepSexNode):
     /// asleep anywhere (CanTargetSleeper, nobody awake beside them - night
     /// assault), or awake in c's own room (either may be inside a divider) and either one its morality could force (CanForceSex) or -
@@ -441,6 +445,18 @@ public static class SleepSexUtility
     {
         var campaign = scr_System_CampaignManager.current;
         if (c == null || locale == null || campaign == null) return false;
+        // one night assault a night, whatever came of it (Plan_NightAssaultEvent D5) - masturbation still may
+        if (c.Relationships != null && c.Relationships.BehaviorInCooldown(Cooldown_NightAssault))
+        {
+            if (s != null) s.Add("|sleep sex: night assault cooldown, not seeking a partner|");
+            return false;
+        }
+        // seeking a partner takes real drive, not a scene's leftover arousal (user 2026-12-10) - masturbation still may
+        if (!c.IsHighRestingLust)
+        {
+            if (s != null) s.Add("|sleep sex: only aroused by stimulation, not seeking a partner|");
+            return false;
+        }
         var morality = GetMorality(c);
         if (morality == Morality.High && !allowRequest) return false;
         confinedRooms ??= PrisonerJobRestriction.GetArea(c)?.Rooms;
@@ -477,6 +493,7 @@ public static class SleepSexUtility
         c.ChangeCurrentJob(best, COM_InitiateSex);
         if (c.CurrentJob != best) return false;
         c.Relationships?.BehaviorCooldown(Cooldown_SleepFallback, FallbackCooldownHours, 0);
+        if (best.Owner.Stats.isSleeping) c.Relationships?.BehaviorCooldown(Cooldown_NightAssault, NightAssaultCooldownHours, 0);
         if (s != null) s.Add($"|sleep sex: going to {best.Owner.CallName} in [{best.ParentRoom?.DisplayName}]|");
         return true;
     }
@@ -500,6 +517,7 @@ public static class SleepSexUtility
         if (ongoing != null && !ongoing.IsEnded) return false;
 
         bool sleeping = player.Stats.isSleeping;
+        if (sleeping) npc.Relationships?.BehaviorCooldown(Cooldown_NightAssault, NightAssaultCooldownHours, 0);
         var ev = new EventInstance(npc, EventID_ApproachPlayer, "", immediateInit: false);
         ev.displayOverride = true;
         ev.Targets["doer"] = new List<Character_Trainable> { npc };
@@ -515,17 +533,19 @@ public static class SleepSexUtility
         return true;
     }
 
-    /// <summary> simplified_sex with the player choosing every act (RequiredPlayerChoices: no cancel, no NPC decisions) </summary>
+    public const string EventID_NightAssaultSex = "night_assault_sex";
+
+    /// <summary>
+    /// night_assault_sex (Docs/SleepSex/Plan_NightAssaultEvent.md) with the player choosing every act (RequiredPlayerChoices:
+    /// no cancel, no NPC decisions); asleep or forced awake - the line style follows sex_loc_prefix
+    /// </summary>
     static void PrepareForcedPlayerSex(EventInstance ev, bool sleeping)
     {
         ev.AppendStrings[RequiredPlayerChoices] = new List<string> { "true" };
         ev.AppendStrings["sex_return_event"] = new List<string> { "SleepSexEvents" };
         ev.AppendStrings["sex_return_label"] = new List<string> { "skip_sex_after" };
-        ev.AppendStrings["sex_loc_prefix"] = new List<string> { sleeping ? "sleep_passive_sex" : "npc_approach" };
-        ev.AppendStrings["sex_foreplay_mode"] = new List<string> { "sleep" };
-        if (!sleeping) return;
-        ev.AppendStrings["sex_allow_bed_positions"] = new List<string> { "true" };
-        ev.AppendStrings["sex_passive"] = new List<string> { "true" };
+        ev.AppendStrings["sex_loc_prefix"] = new List<string> { sleeping ? "night_assault_sleep" : "night_assault_awake" };
+        if (sleeping) ev.AppendStrings["sex_passive"] = new List<string> { "true" };
     }
 
     /// <summary> the player refused the NPC's request (OnNPCSexApproachPlayer): forced simplified_sex when its morality allows </summary>
@@ -533,9 +553,13 @@ public static class SleepSexUtility
     {
         var npc = ResolveSingleTarget(ev, "doer");
         var player = ResolveSingleTarget(ev, "picked");
+        // refusing a pursuer while in heat: never forced, he retries later (Docs/Heat/Plan_HeatApproach.md Q2)
+        if (HeatApproachUtility.ResolvePlayerSexRefusal(npc, player)) return false;
         if (npc == null || player == null || !CanForceSex(npc, player, GetMorality(npc))) return false;
         if (npc.CurrentRoom != player.CurrentRoom || ScopeOf(npc) != ScopeOf(player)) return false;
         PrepareForcedPlayerSex(ev, false);
+        // forcing at its bedtime is a night assault too (a daytime force isn't)
+        if (npc.shouldSleep) npc.Relationships?.BehaviorCooldown(Cooldown_NightAssault, NightAssaultCooldownHours, 0);
         return true;
     }
 
@@ -583,52 +607,78 @@ public static class SleepSexUtility
         return false;
     }
 
-    public enum WakeAnswer { None, Accepted, Refused, Forced }
+    public enum WakeAnswer { None, Accepted, Refused, Forced, Reversed }
 
     /// <summary>
-    /// Waking up in a scene with nothing being done to woken right then (no live act to re-ask - e.g. the scene was just
-    /// started on the sleeper; user 2026-12-09, option 1): woken answers the scene's opening request now - the initiator's
-    /// com_interaction_initiateSex on woken, validated as an authored entry into the scene both are already in
-    /// (AuthoredSexSceneEntry: no "already in a scene" refusal) and requested once for its real acceptance roll; never
-    /// executed or added to a job. Refused -> TryForceOnWake. asker: the initiator (scene.initiatorRef, else the first other
-    /// conscious NPC member). None = no one to answer / the request isn't valid: woken leaves quietly as before.
+    /// An NPC waking up in a sex scene decides by its own morality and lust instead of re-rolling the acts done to it (user
+    /// 2026-12-10). other: the initiator (scene.initiatorRef, else the first other conscious member - the player included).
+    /// - Does woken want other? High: only with a sexual relationship (SexualRelationshipTypeIDs). Otherwise attracted
+    ///   and lust >= 2 (full Lust: what was done to it while asleep counts).
+    /// - Wants: Accepted (a willing member, acts on its own), or Reversed when its morality would force other (CanForceSex:
+    ///   Low on a sex_vulnerable other, Instinct on anyone) - woken becomes the rapist and other its victim. Never on the
+    ///   player: an awake player's agency is never taken, so with the player it is Accepted.
+    /// - Doesn't want: other's morality decides (TryForceOnWake) - Forced, else Refused (woken leaves).
+    /// Already other's victim (forced earlier): Forced, waking changes nothing. None = no one to answer: leaves quietly.
     /// </summary>
-    public static WakeAnswer AskOnWakeInScene(Job_Sex_Group scene, Character_Trainable woken, out Character_Trainable asker)
+    public static WakeAnswer DecideOnWake(Job_Sex_Group scene, Character_Trainable woken, out Character_Trainable other)
     {
-        asker = null;
+        other = null;
         var campaign = scr_System_CampaignManager.current;
-        if (campaign == null || scene == null || scene.IsEnded || woken?.InteractionJob == null || woken == campaign.Player
+        if (campaign == null || scene == null || scene.IsEnded || woken?.Stats == null || woken == campaign.Player
             || !scene.actorRefID.Contains(woken.RefID)) return WakeAnswer.None;
 
         var refs = scene.actorRefID;
         var initiator = scene.initiatorRef >= 0 && refs.Contains(scene.initiatorRef) ? campaign.FindInstanceByID(scene.initiatorRef) : null;
-        if (IsWakeAsker(initiator, woken, campaign)) asker = initiator;
-        for (int i = 0; asker == null && i < refs.Count; i++)
+        if (IsWakeOther(initiator, woken)) other = initiator;
+        for (int i = 0; other == null && i < refs.Count; i++)
         {
             var c = campaign.FindInstanceByID(refs[i]);
-            if (IsWakeAsker(c, woken, campaign)) asker = c;
+            if (IsWakeOther(c, woken)) other = c;
         }
-        if (asker == null) return WakeAnswer.None;
-        // already this one's victim (forced earlier): waking changes nothing
-        if (scene.isRapist(asker) && scene.isActorGettingRaped(woken.RefID)) return WakeAnswer.Forced;
+        if (other == null) return WakeAnswer.None;
+        if (scene.isRapist(other) && scene.isActorGettingRaped(woken.RefID)) return WakeAnswer.Forced;
 
-        var com = scr_System_Serializer.current?.MasterList?.COMs?.GetByID(COM_InitiateSex);
-        if (com == null) return WakeAnswer.None;
-        var ap = new ActionPackage_Interaction(woken.InteractionJob, com, new List<int> { asker.RefID }, new List<int> { woken.RefID }, -1);
-        ap.AuthoredSexSceneEntry = true;
-        if (!ap.Validate()) return WakeAnswer.None;
-        if (ap.RequestOutsideUpdate()) return WakeAnswer.Accepted;
-        if (TryForceOnWake(scene, woken, new List<Character_Trainable> { asker }, out var forcer))
+        var morality = GetMorality(woken);
+        if (WantsOnWake(woken, other, morality))
         {
-            asker = forcer;
+            if (other != campaign.Player && CanForceSex(woken, other, morality) && TryReverseOnWake(scene, woken, other))
+                return WakeAnswer.Reversed;
+            return WakeAnswer.Accepted;
+        }
+        if (TryForceOnWake(scene, woken, new List<Character_Trainable> { other }, out var forcer))
+        {
+            other = forcer;
             return WakeAnswer.Forced;
         }
         return WakeAnswer.Refused;
     }
 
-    static bool IsWakeAsker(Character_Trainable c, Character_Trainable woken, scr_System_CampaignManager campaign)
+    static bool IsWakeOther(Character_Trainable c, Character_Trainable woken)
     {
-        return c?.Stats != null && c != woken && c != campaign.Player && !c.Stats.isConsciousnessUnconscious;
+        return c?.Stats != null && c != woken && !c.Stats.isConsciousnessUnconscious;
+    }
+
+    static bool WantsOnWake(Character_Trainable woken, Character_Trainable other, Morality morality)
+    {
+        if (morality == Morality.High)
+            return woken.Relationships?.PeekRelationshipWith(other)?.HasRelationshipType(Character_Trainable.SexualRelationshipTypeIDs) == true;
+        return woken.IsHighLust && Character_Relationship.IsSexuallyAttractedTo(woken, other);
+    }
+
+    /// <summary> woken takes over: its rapist, other its victim (Job_Sex_Group.AddAuthoredParticipants - both are members, the
+    /// rest keep their roles). False when other stays a rapist (a rapist is never demoted): woken simply takes part. </summary>
+    static bool TryReverseOnWake(Job_Sex_Group scene, Character_Trainable woken, Character_Trainable other)
+    {
+        try
+        {
+            scene.AddAuthoredParticipants(new List<int> { woken.RefID }, new List<int> { other.RefID });
+        }
+        catch (InvalidOperationException e)
+        {
+            Debug.LogWarning($"SleepSexUtility.TryReverseOnWake: {woken.FirstName} could not take over from {other.FirstName}: {e.Message}");
+            return false;
+        }
+        return scene.isActorGettingRaped(other.RefID);
     }
 
     public static bool TryResolveRefusedSexEntry(ActionPackage ap)
@@ -640,6 +690,8 @@ public static class SleepSexUtility
         var target = ap.receiver[0];
         if (npc == null || target == null || npc == campaign.Player || target == campaign.Player || npc == target) return false;
         if (!CanForceSex(npc, target, GetMorality(npc))) return true;
+        // forcing at its bedtime is a night assault (Plan_NightAssaultEvent D5), a daytime force isn't
+        if (npc.shouldSleep) npc.Relationships?.BehaviorCooldown(Cooldown_NightAssault, NightAssaultCooldownHours, 0);
 
         scr_UpdateHandler.current?.AddEventCallback(() =>
         {
@@ -794,7 +846,8 @@ public static class SleepSexUtility
 
         Character_Trainable partner = null;
         float bestDesire = float.MinValue;
-        if (c.FactionManager?.CurrentLocaleFaction is Manageable m && m.ManagedFloors != null)
+        // inviting is seeking a partner: not on a scene's leftover arousal alone (IsHighRestingLust, as engaging)
+        if (c.IsHighRestingLust && c.FactionManager?.CurrentLocaleFaction is Manageable m && m.ManagedFloors != null)
         {
             var floors = m.ManagedFloors;
             for (int fi = 0; fi < floors.Count; fi++)
@@ -844,6 +897,8 @@ public static class SleepSexUtility
     static bool TryJoinOnEncounter(Character_Trainable witness, Job_Sex_Group scene)
     {
         var campaign = scr_System_CampaignManager.current;
+        // an animal walking in on someone masturbating alone takes her by force - before its own walk there counts
+        if (TryForceJoinMasturbation(witness, scene)) return true;
         // already on its way into a scene (an earlier encounter, an invitation): no event over it
         if (ContinuesSleepSex(witness)) return true;
         AvoidSeekerSpot(witness, scene.ParentRoom);
@@ -879,6 +934,39 @@ public static class SleepSexUtility
     }
 
     /// <summary>
+    /// An animal witnessing someone masturbating alone (user 2026-12-10, Docs/Heat/Plan_HeatApproach.md §9): no request -
+    /// by instinct it joins by force (CanForceSex: attracted; rapist with her as its victim, AddAuthoredParticipants), as
+    /// a refused initiation would end. Whether it walked over for her (TryFindHeatTargetNode_Animal) or just came in. Only
+    /// in her scope (a stall's scene once it has entered the stall - the divider entry re-runs the interrupt pass), never
+    /// with the player, and only if it could stop what it is doing and has the ST/EN to join.
+    /// </summary>
+    static bool TryForceJoinMasturbation(Character_Trainable witness, Job_Sex_Group scene)
+    {
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign == null || witness?.Race == null || !witness.Race.RaceType.Contains("animal")) return false;
+        if (scene.actorRefID.Count != 1 || scene.actorRefID.Contains(0) || scene.Rapist.Count > 0) return false;
+        if (witness.IsDormant || !witness.canAct || !witness.canMove) return false;
+        // its walk to her (the heat node's interaction job) may be cut short; anything else uninterruptible may not
+        var target = campaign.FindInstanceByID(scene.actorRefID[0]);
+        if (target?.Stats == null || target == witness) return false;
+        if (witness.CurrentJob != null && !witness.CurrentJob.CanBeInterrupted && witness.CurrentJob != target.InteractionJob) return false;
+        if (!NPCMeetsJoinThreshold(witness) || !CanForceSex(witness, target, GetMorality(witness))) return false;
+        var room = witness.CurrentRoom;
+        if (room == null || scene.ParentRoom != room || scene.ScopeRef != ScopeOf(witness)) return false;
+
+        // re-jobbing a witness waits until the room's interrupt pass has finished
+        scr_UpdateHandler.current?.AddEventCallback(() =>
+        {
+            if (scene.IsEnded || witness.CurrentRoom != room || scene.ScopeRef != ScopeOf(witness)) return;
+            if (scene.actorRefID.Count != 1 || !scene.actorRefID.Contains(target.RefID)) return;
+            if (campaign.FindSexJobForActor(witness.RefID) != null) return;
+            try { scene.AddAuthoredParticipants(new List<int> { witness.RefID }, new List<int> { target.RefID }); }
+            catch (InvalidOperationException e) { Debug.LogWarning($"SleepSexUtility: forced masturbation join failed - {e.Message}"); }
+        });
+        return true;
+    }
+
+    /// <summary>
     /// a seeker of an injected spot in this room walked in on someone: that spot is avoided (Job_Furniture.AvoidSpot) and the
     /// seeker released (after the interrupt pass), so it doesn't walk back to it - the node picks the next spot
     /// </summary>
@@ -899,144 +987,10 @@ public static class SleepSexUtility
         return cand == scr_System_CampaignManager.current.Player || CanWalkTo(cand, room);
     }
 
-    static void BindBedtimeTarget(EventInstance ev, Character_Trainable actor, Character_Trainable target)
-    {
-        ev.Targets["doer"] = new List<Character_Trainable> { actor };
-        ev.Targets["picked"] = new List<Character_Trainable> { target };
-    }
-
-    static bool RouteNPCBedtime(EventInstance ev, Character_Trainable self)
-    {
-        var campaign = scr_System_CampaignManager.current;
-        if (self == null || campaign == null || self == campaign.Player) return false;
-        bool arriving = nightAssaultBypass.TryGetValue(self.RefID, out var pending);
-        ClearNightAssaultBypass(self.RefID);
-        if (!self.IsHighLust || self.Stats.isConsciousnessUnconscious
-            || scr_System_CentralControl.current.isSafeMode) return false;
-
-        var morality = GetMorality(self);
-        ev.Targets.TryGetValue("sleeping_companions", out var sleepers);
-        if (arriving)
-        {
-            var target = campaign.FindInstanceByID(pending.Target);
-            if (pending.Bed == ParseBedJobRef(ev) && sleepers?.Contains(target) == true
-                && CanTargetSleeper(self, target, morality))
-            {
-                BindBedtimeTarget(ev, self, target);
-                ev.AppendStrings[AttemptedBedtimeSleeper] = new List<string> { "true" };
-                ev.LoadNext("SleepSexEvents", "sleep_sex_join_sleeper");
-            }
-            else ev.LoadNext("OnSleepComplete", "sleep_complete");
-            return true;
-        }
-
-        Character_Trainable awakeTarget = null;
-        bool direct = false;
-        ev.Targets.TryGetValue("awake_companions", out var companions);
-        if (self.CurrentRoom != null)
-        {
-            foreach (int reference in self.CurrentRoom.RoomCharaRefs)
-            {
-                var candidate = campaign.FindInstanceByID(reference);
-                if (candidate?.Stats == null || candidate == self || candidate.IsDormant
-                    || candidate.Stats.isConsciousnessUnconscious) continue;
-                bool canInitiate = CanDirectlyInitiate(self, candidate, morality);
-                if (!canInitiate && (self.isAnimal || companions?.Contains(candidate) != true || ScopeOf(self) != ScopeOf(candidate)
-                    || !self.WantSexWith(candidate))) continue;
-                if (awakeTarget != null && GetDesire(self, awakeTarget) >= GetDesire(self, candidate)) continue;
-                awakeTarget = candidate;
-                direct = canInitiate;
-            }
-        }
-        if (awakeTarget != null)
-        {
-            BindBedtimeTarget(ev, self, awakeTarget);
-            ev.LoadNext("SleepSexEvents", direct ? "npc_direct_bedtime" : "npc_bedtime_request");
-            return true;
-        }
-
-        ev.LoadNext("OnSleepComplete", "npc_bedtime_fallback");
-        return true;
-    }
-
-    static bool RouteNPCSleeper(EventInstance ev, Character_Trainable self)
-    {
-        var target = ResolveSingleTarget(ev, "picked");
-        if (self == null || !CanTargetSleeper(self, target, GetMorality(self)) || self.CurrentRoom != target.CurrentRoom) return false;
-        if (target == scr_System_CampaignManager.current.Player) return RouteRequiredPlayerSkip(ev, passive: true);
-        if (!StartBedtimeSex(ev, self, "picked", true)) return false;
-        ev.LoadNext("SleepSexEvents", "sleep_sex_stealth_started");
-        return true;
-    }
-
-    static bool RouteNPCDirect(EventInstance ev, Character_Trainable self)
-    {
-        var target = ResolveSingleTarget(ev, "picked");
-        if (self == null || !CanDirectlyInitiate(self, target, GetMorality(self))) return false;
-        if (target == scr_System_CampaignManager.current.Player) return RouteRequiredPlayerSkip(ev, passive: false);
-        if (!StartBedtimeSex(ev, self, "picked", false, direct: true)) return false;
-        ev.LoadNext("SleepSexEvents", "bedtime_sex_started");
-        return true;
-    }
-
-    static bool RouteRequiredPlayerSkip(EventInstance ev, bool passive)
-    {
-        ev.displayOverride = true;
-        ev.AppendStrings[RequiredPlayerChoices] = new List<string> { "true" };
-        ev.AppendStrings["skip_return_mode"] = new List<string> { "sleep_end" };
-        if (passive) ev.LoadNext("SleepSexEvents", "skip_sex_prepare_passive");
-        else
-        {
-            ev.Targets["partner"] = ev.Targets["picked"];
-            ev.AppendStrings["sex_return_event"] = new List<string> { "SleepSexEvents" };
-            ev.AppendStrings["sex_return_label"] = new List<string> { "skip_sex_after" };
-            ev.AppendStrings["sex_loc_prefix"] = new List<string> { "sleep_skip" };
-            ev.AppendStrings["sex_allow_bed_positions"] = new List<string> { "true" };
-            ev.AppendStrings["sex_foreplay_mode"] = new List<string> { "sleep" };
-            ev.LoadNext("simplified_sex", "start");
-        }
-        return true;
-    }
-
     internal static bool IsRequiredPlayerSkip(EventInstance ev) => ev.AppendStrings.ContainsKey(RequiredPlayerChoices);
 
-    internal static bool RequiresPlayerChoice(EventInstance ev) => ev.CurrentEventID == "simplified_sex"
-        && IsRequiredPlayerSkip(ev);
-
-    static bool RouteNPCFallback(EventInstance ev, Character_Trainable self)
-    {
-        if (self?.Stats == null || self == scr_System_CampaignManager.current?.Player
-            || !self.IsHighLust || self.Stats.isConsciousnessUnconscious
-            || scr_System_CentralControl.current.isSafeMode) return false;
-        var morality = GetMorality(self);
-        // Instinct actors never masturbate; gated here (not in the solo-scene helpers) so other solo relief stays open.
-        bool canMasturbate = morality != Morality.Instinct;
-        if (canMasturbate && CheckSharedPartnerAway(ev, self))
-        {
-            ev.LoadNext("SleepSexEvents", "solo_masturbate_invite");
-            return true;
-        }
-        if (canMasturbate && CheckSoloPrivate(ev, self))
-        {
-            ev.LoadNext("SleepSexEvents", "solo_masturbate");
-            return true;
-        }
-        Character_Trainable sleeper = null;
-        if (!ev.AppendStrings.ContainsKey(AttemptedBedtimeSleeper) && ev.Targets.TryGetValue("sleeping_companions", out var sleepers))
-            foreach (var candidate in sleepers)
-                if (CanTargetSleeper(self, candidate, morality)
-                    && (sleeper == null || GetDesire(self, candidate) > GetDesire(self, sleeper))) sleeper = candidate;
-        if (sleeper != null)
-        {
-            BindBedtimeTarget(ev, self, sleeper);
-            ev.AppendStrings[AttemptedBedtimeSleeper] = new List<string> { "true" };
-            ev.LoadNext("SleepSexEvents", "sleep_sex_join_sleeper");
-            return true;
-        }
-        if (!TryNightAssault(ev, self) && canMasturbate) TryPrivateMasturbate(ev, self);
-        ev.LoadNext("OnSleepComplete", "sleep_complete");
-        return true;
-    }
+    internal static bool RequiresPlayerChoice(EventInstance ev) => (ev.CurrentEventID == "simplified_sex"
+        || ev.CurrentEventID == EventID_NightAssaultSex) && IsRequiredPlayerSkip(ev);
 
     /// <summary>2.1: Alone in bed, private room owned only by self, no awake third party in scope.</summary>
     static bool CheckSoloPrivate(EventInstance ev, Character_Trainable self)
@@ -1310,25 +1264,20 @@ public static class SleepSexUtility
         return true;
     }
 
-    static bool StartBedtimeSex(EventInstance ev, Character_Trainable self, string partnerKey, bool isSleepSex, bool direct = false)
+    static bool StartBedtimeSex(EventInstance ev, Character_Trainable self, string partnerKey, bool isSleepSex)
     {
         var campaign = scr_System_CampaignManager.current;
         if (self == null || self.CurrentRoom == null || campaign == null || IsRequiredPlayerSkip(ev)) return false;
 
         var partner = ResolveSingleTarget(ev, partnerKey);
         if (partner?.Stats == null || self == partner) return false;
-        if (self != campaign.Player && partner == campaign.Player && (isSleepSex || direct)) return false;
+        if (self != campaign.Player && partner == campaign.Player && isSleepSex) return false;
 
         int scope = ScopeOf(self);
         var existing = campaign.FindSexJobInScope(self.CurrentRoom, scope);
         bool create = existing == null || existing.IsEnded;
-        if (create)
-        {
-            existing = direct
-                ? new Job_Sex_Group(new List<Character_Trainable> { self }, new List<Character_Trainable> { partner }, self.CurrentRoom)
-                : new Job_Sex_Group(new List<int> { self.RefID, partner.RefID }, self.CurrentRoom, !isSleepSex);
-        }
-        else if (direct || !existing.actorRefID.Contains(self.RefID) || !existing.actorRefID.Contains(partner.RefID)) return false;
+        if (create) existing = new Job_Sex_Group(new List<int> { self.RefID, partner.RefID }, self.CurrentRoom, !isSleepSex);
+        else if (!existing.actorRefID.Contains(self.RefID) || !existing.actorRefID.Contains(partner.RefID)) return false;
 
         existing.initiatorRef = self.RefID;
         existing.returnToSleepOnEnd = true;
@@ -1338,7 +1287,6 @@ public static class SleepSexUtility
         self.Relationships?.BehaviorCooldown(Cooldown_SleepFallback, FallbackCooldownHours, 0);
         if (!partner.Stats.isConsciousnessUnconscious)
             partner.Relationships?.BehaviorCooldown(Cooldown_SleepFallback, FallbackCooldownHours, 0);
-        ClearNightAssaultBypass(self.RefID);
         InvokeCallback(ev, isSleepSex ? "divertSleepSelf" : self == campaign.Player ? "divertSleep" : "divertSleepPair");
         return true;
     }
@@ -1453,191 +1401,6 @@ public static class SleepSexUtility
         return true;
     }
 
-    /// <summary>Find an eligible sleeper in the locale and join their bed, retaining the selected target.</summary>
-    static bool TryNightAssault(EventInstance ev, Character_Trainable self)
-    {
-        var campaign = scr_System_CampaignManager.current;
-        if (campaign == null || self == null || self == campaign.Player) return false;
-        if (!self.IsHighLust || self.Stats.isConsciousnessUnconscious) return false;
-        if (self.Relationships != null && self.Relationships.BehaviorInCooldown(Cooldown_SleepFallback)) return false;
-        var morality = GetMorality(self);
-        if (morality == Morality.High) return false;
-
-        var locale = self.FactionManager?.CurrentLocaleFaction;
-        if (locale == null || locale.ManagedFloors == null) return false;
-
-        Character_Trainable bestTarget = null;
-        Job_Furniture bestBed = null;
-        float bestDesire = float.MinValue;
-        var previousTarget = ev.AppendStrings.ContainsKey(AttemptedBedtimeSleeper) ? ResolveSingleTarget(ev, "picked") : null;
-
-        var floors = locale.ManagedFloors;
-        for (int fi = 0; fi < floors.Count; fi++)
-        {
-            var rooms = floors[fi]?.rooms;
-            if (rooms == null) continue;
-            for (int ri = 0; ri < rooms.Count; ri++)
-            {
-                var room = rooms[ri];
-                if (room == null) continue;
-                var refs = room.RoomCharaRefs;
-                for (int ci = 0; ci < refs.Count; ci++)
-                {
-                    var cand = campaign.FindInstanceByID(refs[ci]);
-                    if (cand == previousTarget || !CanTargetSleeper(self, cand, morality)) continue;
-                    if (!(cand.FurnitureLocation is Job_Furniture bed) || !bed.HoldsUnconscious || bed.ParentRoom == null) continue;
-                    if (HasAwakeThirdPartyInScope(room, ScopeOf(cand), self, cand)) continue;
-
-                    float desire = GetDesire(self, cand);
-                    if (bestTarget == null || desire > bestDesire)
-                    {
-                        bestTarget = cand;
-                        bestBed = bed;
-                        bestDesire = desire;
-                    }
-                }
-            }
-        }
-
-        if (bestTarget == null || bestBed == null) return false;
-
-        self.Relationships?.BehaviorCooldown(Cooldown_SleepFallback, FallbackCooldownHours, 0);
-        InvokeCallback(ev, "divertSleepSelf");
-        nightAssaultBypass[self.RefID] = (bestBed.RefID, bestTarget.RefID);
-        self.ChangeCurrentJob(bestBed, "com_furniture_sleep");
-        return true;
-    }
-
-    /// <summary>3.2: Find an unoccupied private room or privacy-offering divider in same locale faction, masturbate there, and invite an awake partner if available.</summary>
-    static bool TryPrivateMasturbate(EventInstance ev, Character_Trainable self)
-    {
-        var campaign = scr_System_CampaignManager.current;
-        if (campaign == null || self == null || self == campaign.Player) return false;
-        if (!self.IsHighLust || self.Stats.isConsciousnessUnconscious) return false;
-        if (self.Relationships != null && (self.Relationships.BehaviorInCooldown(Cooldown_SleepFallback) || self.Relationships.BehaviorInCooldown(Cooldown_SleepMasturbate))) return false;
-
-        var locale = self.FactionManager?.CurrentLocaleFaction;
-        if (locale == null || locale.ManagedFloors == null)
-        {
-            self.Relationships?.BehaviorCooldown(Cooldown_SleepFallback, FallbackCooldownHours, 0);
-            return false;
-        }
-
-        Room_Instance privateRoom = null;
-        Room_Instance privacyFacilityRoom = null;
-        Job_Furniture privateDivider = null;
-        Room_Instance dividerRoom = null;
-        Room_Instance sneakyRoom = null;
-        Character_Trainable awakePartner = null;
-        float bestPartnerDesire = float.MinValue;
-        var previousTarget = ResolveSingleTarget(ev, "picked");
-
-        var floors = locale.ManagedFloors;
-        for (int fi = 0; fi < floors.Count; fi++)
-        {
-            var rooms = floors[fi]?.rooms;
-            if (rooms == null) continue;
-            for (int ri = 0; ri < rooms.Count; ri++)
-            {
-                var room = rooms[ri];
-                if (room == null || room.isRoomPrison) continue;
-
-                // Also scan for an awake WantSexWith partner in the same locale faction to invite.
-                var refs = room.RoomCharaRefs;
-                for (int ci = 0; ci < refs.Count; ci++)
-                {
-                    var cand = campaign.FindInstanceByID(refs[ci]);
-                    if (cand == null || cand == self || cand == previousTarget || cand.IsDormant
-                        || cand.Stats == null || cand.Stats.isConsciousnessUnconscious) continue;
-                    if (!self.WantSexWith(cand)) continue;
-                    float desire = GetDesire(self, cand);
-                    if (awakePartner == null || desire > bestPartnerDesire)
-                    {
-                        awakePartner = cand;
-                        bestPartnerDesire = desire;
-                    }
-                }
-
-                bool noOpenSex = campaign.FindSexJobInScope(room, -1) == null;
-                bool emptyOpen = !HasAnyOtherOccupantInScope(room, -1, self);
-
-                // Priority 1: unoccupied private bedroom not shared with a non-sex third party
-                if (privateRoom == null && room.isRoomPrivate && emptyOpen
-                    && !BedroomHasNonSexOwner(room, self) && noOpenSex)
-                {
-                    privateRoom = room;
-                }
-
-                // Priority 2: unoccupied standalone privacy room (e.g. shower/bathroom with allowPrivacy furniture)
-                if (privacyFacilityRoom == null && !room.isRoomPrivate && emptyOpen
-                    && RoomHasPrivacyFurniture(room)
-                    && (room.GenderPreference == RoomGenderPreference.DontCare || !room.IsOppositeSex(self))
-                    && noOpenSex)
-                {
-                    privacyFacilityRoom = room;
-                }
-
-                // Priority 3: unoccupied room divider allowing sex and blocking visibility
-                if (privateDivider == null)
-                {
-                    int fCount = room.FurnitureCount;
-                    for (int k = 0; k < fCount; k++)
-                    {
-                        var fiInst = room.GetFurniture(k);
-                        if (!(fiInst?.JobGiver is Job_Furniture jf)) continue;
-                        if (!jf.IsDivider || !jf.BlocksVisibility || !jf.AllowsSexJob) continue;
-                        FurnitureOccupancyUtility.PruneStale(jf);
-                        if (jf.OccupantRefs.Count > 0) continue;
-                        if (campaign.FindSexJobInScope(room, jf.RefID) != null) continue;
-                        privateDivider = jf;
-                        dividerRoom = room;
-                        break;
-                    }
-                }
-
-                // Priority 4 (last resort): sneaky masturbation in a private room with only sleeping occupants
-                if (room.isRoomPrivate && !HasAwakeThirdPartyInScope(room, -1, self) && noOpenSex)
-                {
-                    if (sneakyRoom == null || room == self.CurrentRoom)
-                        sneakyRoom = room;
-                }
-            }
-        }
-
-        bool useDivider = privateRoom == null && privacyFacilityRoom == null && privateDivider != null;
-        Room_Instance destRoom = privateRoom ?? privacyFacilityRoom ?? (useDivider ? dividerRoom : sneakyRoom);
-        if (destRoom == null)
-        {
-            // Decision #2: no spot found -> cooldown and fall asleep normally.
-            self.Relationships?.BehaviorCooldown(Cooldown_SleepFallback, FallbackCooldownHours, 0);
-            return false;
-        }
-
-        if (self.CurrentRoom != destRoom) campaign.MoveCharacterTo(self, destRoom);
-        if (useDivider)
-            FurnitureOccupancyUtility.Enter(self, privateDivider, OccupancyReason.Enter);
-
-        var job = new Job_Sex_Group(new List<int> { self.RefID }, destRoom, true);
-        job.restrictDuration = MasturbationMaxMinutes;
-        job.initiatorRef = self.RefID;
-        job.returnToSleepOnEnd = true;
-        job.returnBedJobRef = ParseBedJobRef(ev);
-        job.onJobEndEventID = EventID_SleepSexEnd;
-        if (campaign.Register(job) < 0) return false;
-        self.Relationships?.BehaviorCooldown(Cooldown_SleepFallback, FallbackCooldownHours, 0);
-        self.Relationships?.BehaviorCooldown(Cooldown_SleepMasturbate, MasturbateCooldownHours, 0);
-        InvokeCallback(ev, "divertSleepSelf");
-        job.UpdateActorPackage(self, out _);
-
-        if (awakePartner != null)
-        {
-            bool canRemote = RemoteCommunicationUtility.CanRemoteCommunicate(self)
-                && RemoteCommunicationUtility.CanRemoteCommunicate(awakePartner)
-                && RemoteCommunicationUtility.HasRemoteContact(self, awakePartner);
-            DispatchInvitation(self, awakePartner, job, canRemote);
-        }
-        return true;
-    }
 
     /// <summary>
     /// Unified interrupt-pass hook (Map.UpdateRoom): when a conscious character witnesses an ongoing Job_Sex_Group
@@ -1925,6 +1688,37 @@ public static class SleepSexUtility
         var organs = target.Body.GetInternalsWithTags(new List<string> { orificeTag });
         if (organs == null || organs.Count < 1) return false;
         return !organs.TrueForAll(x => x.IsSufficientlyLubricated || x.IsLiquidSealed);
+    }
+
+    /// <summary>
+    /// The night-assault lube gate (Docs/SleepSex/Plan_NightAssaultEvent.md §5.4): the act the player picked - AppendStrings
+    /// assault_act_com (command), assault_act_doer / assault_act_receiver (target keys) - would penetrate an orifice not
+    /// lubricated enough (ActionPackage.CollectLubricationPreview: DC modifier below 0, the penetrator's surface liquid
+    /// counted, as the pair DC roll counts it). False when it penetrates nothing or can't be built.
+    /// </summary>
+    static bool NeedsLubeForAct(EventInstance ev)
+    {
+        if (ev?.AppendStrings == null) return false;
+        string comID = FirstAppend(ev, "assault_act_com");
+        var doer = ResolveSingleTarget(ev, FirstAppend(ev, "assault_act_doer"));
+        var receiver = ResolveSingleTarget(ev, FirstAppend(ev, "assault_act_receiver"));
+        var com = string.IsNullOrEmpty(comID) ? null : scr_System_Serializer.current?.MasterList?.COMs?.GetByID(comID);
+        var job = receiver?.InteractionJob;
+        if (com == null || doer == null || receiver == null || doer == receiver || job == null || job.ParentRoom == null) return false;
+        var ap = com.MakePackage(job, new List<int> { doer.RefID }, new List<int> { receiver.RefID }, -1);
+        if (ap == null) return false;
+        ap.IgnoreStatCost = true;
+        ap.AllowAutoUndress = true;
+        var found = new List<(BodyInternal_Instance organ, int dc)>();
+        ap.CollectLubricationPreview(found);
+        for (int i = 0; i < found.Count; i++)
+            if (found[i].dc < 0) return true;
+        return false;
+    }
+
+    static string FirstAppend(EventInstance ev, string key)
+    {
+        return ev.AppendStrings.TryGetValue(key, out var vals) && vals != null && vals.Count > 0 ? vals[0] : "";
     }
 
     static ActionPackage FindValidLubePackage(Character_Trainable doer, Character_Trainable receiver, string orificeTag)

@@ -263,6 +263,8 @@
 "memory_onNightAssaultFailed": "熟睡时被$target$侵犯了",
 "memory_onNightAssaultForced": "熟睡时被$target$侵犯，醒来反抗却被强行继续",
 "memory_onNightAssaultForcedOn": "眠奸$target$时被发现，仍强行继续了",
+"memory_onNightAssaultReversed": "熟睡时被$target$侵犯，醒来后反客为主",
+"memory_onNightAssaultReversedBy": "眠奸$target$时被发现，反被对方压在身下",
 "memory_onNightAssaultDiscover": "醒来后发现在熟睡时有被人动手动脚的痕迹",
 
 "messagelog_lose_first_experience": "$color_error_begin$$firstname$失去了$bodypart$初体验$color_error_end$",
@@ -293,7 +295,11 @@
 "bodyPart_internal_anus": "肛门",
 
 "personality_corruption": "堕落",
-"personality_corruption_tooltip": "角色对性相关指令的接受程度，数值越高越容易接受相关指令\n高堕落也会增加角色的服从度"
+"personality_corruption_tooltip": "角色对性相关指令的接受程度，数值越高越容易接受相关指令\n高堕落也会增加角色的服从度",
+
+"ui_sex_autoAcceptProposals": "自动接受",
+"ui_sex_autoAcceptProposals_tooltip": "开启后，NPC对你提出的指令会直接接受，不再询问\n（每回合依然最多一次；接受的指令仍可随时取消）",
+"sex_proposal_upgrade_line": "$doer$向你索求【$com$】。"
 
 
             },
@@ -493,6 +499,8 @@
     "memory_onNightAssaultFailed": "Was assaulted by $target$ while sleeping",
     "memory_onNightAssaultForced": "Was assaulted by $target$ while sleeping, and forced to go on after waking up and resisting",
     "memory_onNightAssaultForcedOn": "Was caught while sleep-raping $target$, and forced it anyway",
+    "memory_onNightAssaultReversed": "Was assaulted by $target$ while sleeping, and took over after waking up",
+    "memory_onNightAssaultReversedBy": "Was caught while sleep-raping $target$, and got pinned down in turn",
     "memory_onNightAssaultDiscover": "Woke up to find signs of being molested while sleeping",
 
     "messagelog_lose_first_experience": "$color_error_begin$$firstname$ lost $bodypart$ virginity$color_error_end$",

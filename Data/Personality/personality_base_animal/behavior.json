@@ -17,7 +17,12 @@
                     },
                     {
                         "$type": "TryFindSleepSexNode_Animal, Assembly-CSharp",
-                        "_comment":"horny at sleep time: engage the best reachable target, awake or asleep (Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.4). behaviorOverrideID behavior_sleep_sex_animal / nsfw tag hardcoded in the C# ctor"
+                        "randomChance": 0,
+                        "_comment":"DISABLED (randomChance 0, user 2026-12-10): obsolete next to the heat node and the sex-scene wake-up (Docs/Heat/Plan_HeatApproach.md §10); kept in case it is needed again - remove randomChance to re-enable. Was: horny at sleep time, engage the best reachable target, awake or asleep (Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.4). behaviorOverrideID behavior_sleep_sex_animal / nsfw tag hardcoded in the C# ctor"
+                    },
+                    {
+                        "$type": "TryFindHeatTargetNode_Animal, Assembly-CSharp",
+                        "_comment":"a reachable female in heat (approach / crotch / initiateSex by her Lust, refusals blacklisted until the next completed action) or masturbating alone (walk there; witnessing her forces the join) - Docs/Heat/Plan_HeatApproach.md §4.2. Before the sleep node (user 2026-12-10) so an animal woken by a sex scene (SleepDisturbanceUtility) goes to her instead of back to bed; it also comes before meal. behaviorOverrideID behavior_heat_animal / nsfw tag hardcoded in the C# ctor"
                     },
                     {
                         "$type": "TryFindSleepNode, Assembly-CSharp",
@@ -85,7 +90,8 @@
                         }
                     },
                     {
-                        "$type": "TryFindSexNode_Animal, Assembly-CSharp",
+                        "$type": "TryFindCagedBreederNode, Assembly-CSharp",
+                        "_comment":"caged breeder: restrained animals only, below rest on purpose (rest until full, breed, sleep, eat) - Docs/Heat/Plan_HeatApproach.md §4.1",
                         "Tags": [ "nsfw" ]
                     },
                     {

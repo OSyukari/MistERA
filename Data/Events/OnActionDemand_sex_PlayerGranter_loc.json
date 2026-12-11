@@ -1,0 +1,22 @@
+{
+    "Dictionary": {
+        "Entries": {
+            "en-us": {
+                "event_OnAPDemand_PlayerGranter_q": "$self.name$ wants to go on with [$com_variant_name$] without protection.\nWhat do you do?",
+                "event_OnAPDemand_PlayerGranter_op_wearSelf": "Have $self.name$ put on a condom",
+                "event_OnAPDemand_PlayerGranter_op_targetHand": "Put a condom on $self.name$ by hand",
+                "event_OnAPDemand_PlayerGranter_op_targetMouth": "Put a condom on $self.name$ with your mouth",
+                "event_OnAPDemand_PlayerGranter_op_wearTarget": "Have $self.name$ put a condom on you",
+                "event_OnAPDemand_PlayerGranter_op_targetSelf": "Put on a condom yourself",
+                "event_OnAPDemand_PlayerGranter_op_allow": "Skip it this time",
+                "event_OnAPDemand_PlayerGranter_op_stop": "Stop",
+                "event_OnAPDemand_PlayerGranter_condom_self": "$self.name$ puts on a condom.",
+                "event_OnAPDemand_PlayerGranter_condom_partner": "You take out a condom to put it on $self.name$.",
+                "event_OnAPDemand_PlayerGranter_condom_target": "$self.name$ puts a condom on you.",
+                "event_OnAPDemand_PlayerGranter_condom_granter_self": "You put on a condom yourself.",
+                "event_OnAPDemand_PlayerGranter_allowed": "You let it go, and $self.name$ doesn't hesitate any longer.",
+                "event_OnAPDemand_PlayerGranter_end": "You make $self.name$ stop."
+            }
+        }
+    }
+}

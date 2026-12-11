@@ -35,7 +35,7 @@ public class Index_COM : I_IndexHasID, I_SerializationCallbackReceiver, I_NeedLa
                 continue;
             }
 
-            else if (list[i].comTags.Contains("sex") && !(list[i] is COM_Sex) && !(list[i] is COM_ItemFolder))
+            else if (list[i].comTags.Contains("sex") && !(list[i] is COM_Sex) && !(list[i] is COM_Folder))
             {
                 var serializedParent = JsonConvert.SerializeObject(list[i], UtilityEX.SerializerSettings);
                 list[i] = JsonConvert.DeserializeObject<COM_Sex>(serializedParent, UtilityEX.SerializerSettings);
@@ -70,6 +70,24 @@ public class Index_COM : I_IndexHasID, I_SerializationCallbackReceiver, I_NeedLa
             if (!ID_Dictionary.TryAdd(s.ID, s)) Debug.Log($"failed to add Index_COM id [{s.ID}] due to duplicate");
         }
 
+    }
+
+    /// <summary>
+    /// COM.comFolder: lists com under its authored COM_Folder (FolderCOM, the folder's childCOMs) and hides it from the top
+    /// level. ParentCOM is left alone - it is the inheritance / acceptance / kojo relation. A folder missing from the index
+    /// (e.g. removed by a content filter) leaves the command at the top level.
+    /// </summary>
+    void LinkAuthoredFolder(COM com)
+    {
+        var folder = GetByID(com.comFolder) as COM_Folder;
+        if (folder == null)
+        {
+            Debug.Log($"Index_COM: {com.ID} comFolder [{com.comFolder}] is not a folder command, keeping it at the top level");
+            return;
+        }
+        com.FolderCOM = folder;
+        com.isHiddenChild = true;
+        folder.NotifyChild(com);
     }
 
     /// <summary>Authored template every "use [item]" folder is copied from (COM_ItemFolder).</summary>
@@ -417,6 +435,7 @@ public class Index_COM : I_IndexHasID, I_SerializationCallbackReceiver, I_NeedLa
         foreach (var com in ID_Dictionary.Values)
         {
             if (com.ParentCOM != null) com.ParentCOM.NotifyChild(com);
+            if (!string.IsNullOrEmpty(com.comFolder)) LinkAuthoredFolder(com);
             if (com.IsUpgrade)
             {
                 var upgradeParent = com.UpgradeParent;

@@ -1,0 +1,51 @@
+{
+  "_comment": "Heat approach on the player (Docs/Heat/Plan_HeatApproach.md §7): an NPC's heat step (heatApproach command, e.g. an animal licking or sniffing a female in heat) reaching the awake player hands off here (HeatApproachUtility.TryHandOffToPlayer). Self = the NPC, doer = NPC, picked = player; appendStrings heat_com_id / heat_com (the command's name). Allow = the NPC comes back for the step, accepted without a roll; push away = an NPC target's refusal (hidden lust still rises while in heat, the NPC backs off for a while).",
+  "Events": {
+    "list": [
+      {
+        "ID": "OnNPCHeatApproachPlayer",
+        "allowDuplicate": true,
+        "cooldownRestrictSelf": false,
+        "cooldownRestrictTarget": false,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "heat_q",
+            "question": "heat_approach_question",
+            "npcDecides": false,
+            "UISpec": { "portraitRefKey": "doer" },
+            "options": [
+              { "option": "heat_approach_opt_allow", "Results": [{ "Type": "SleepSexAction", "arguments": ["heat_allow_player"] }, { "Type": "JumpToLabel", "arguments": ["", "allowed"] }] },
+              { "option": "heat_approach_opt_push", "isDefaultCancel": true, "Results": [{ "Type": "SleepSexAction", "arguments": ["heat_push_away_player"] }, { "Type": "JumpToLabel", "arguments": ["", "pushed"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "allowed",
+            "UISpec": { "portraitRefKey": "doer" },
+            "line": "heat_approach_allowed_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "pushed",
+            "UISpec": { "portraitRefKey": "doer" },
+            "line": "heat_approach_pushed_line",
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  },
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "heat_approach_question": "$doer.name$凑到你身边，鼻息一阵阵喷在你身上，看样子想要【$heat_com$】。\n要由着$doer.name$吗？",
+        "heat_approach_opt_allow": "由着$doer.name$",
+        "heat_approach_opt_push": "推开$doer.name$",
+        "heat_approach_allowed_line": "你没有躲开，任由$doer.name$贴了上来。",
+        "heat_approach_pushed_line": "你把$doer.name$推开了，$doer.name$却仍在不远处徘徊，没有离开的意思。"
+      }
+    }
+  }
+}

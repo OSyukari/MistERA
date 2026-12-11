@@ -13,6 +13,7 @@
                 "_comment": "every entry in list should have unique ID. entry order should not matter.",
                 "maxPrideValue":100,
                 "behaviorID":"behavior_default",
+                "sexBehaviorID":"sex_behavior_default",
                 "pride_increase":{
                     "High": { 
                         "mods":

@@ -1,5 +1,5 @@
 {
-    "_doc": "NPC act sequences in sex scenes (Docs/Sex/Plan_SexActSelection.md). A personality picks one with sexBehaviorID (inherited from its parent personality). Stages run in order; each picks its acts by command tags (comTagsAny / comTagsAll / comTagsNot) and act organs (doerBodyTagsAny, receiverBodyTagsAny / receiverBodyTagsNot) for minRounds-maxRounds rounds, one round per act. sustain: its act keeps running and the sequence stays there. alongside: a parallel act while the named stage's act runs (chance per round). lubeFirst: lube the penetrated orifice first (actors using items). rapist: true / false limits the stage to rapists / non-rapists of the scene. A stage with nothing valid 3 times in a row is skipped.",
+    "_doc": "NPC act sequences in sex scenes (Docs/Sex/Plan_SexActSelection.md). A personality picks one with sexBehaviorID (inherited from its parent personality). Stages run in order; each picks its acts by command tags (comTagsAny / comTagsAll / comTagsNot) and act organs (doerBodyTagsAny, receiverBodyTagsAny / receiverBodyTagsNot) for minRounds-maxRounds rounds, one round per act. sustain: its act keeps running and the sequence stays there. alongside: a parallel act while the named stage's act runs (chance per round). lubeFirst: lube the penetrated orifice first (actors using items). self: the act is on the actor itself (no receiver; receiverBodyTagsAny names its own stimulated organ, e.g. finger caress = doer arm, receiver clit) - never a proposal to the player. sensitiveFirst: try the pool by the stimulated organ's sensitivity, highest first (a self stage: the actor's own). rapist: true / false limits the stage to rapists / non-rapists of the scene. solo: true / false limits it to an actor alone (masturbation) / with a partner - alone, only self stages run; a profile with none falls back to the random solo pick. items (self stages): the actor's sex toys join the pool (fit one, work a worn one, a handheld one), ranked with the hand acts by the stimulated organ (sensitiveFirst), a toy first on the same organ; never switches vibration on. A stage with nothing valid 3 times in a row is skipped.",
     "SexBehaviors": {
         "list": [
             {
@@ -69,6 +69,37 @@
                         "chance": 0.4,
                         "receiverBodyTagsAny": ["mouth", "breast"],
                         "comTagsNot": ["penetration"]
+                    },
+                    {
+                        "ID": "self_alongside",
+                        "_comment": "caresses itself while penetrating / being penetrated - its own most sensitive free spot first",
+                        "alongside": "penetration",
+                        "chance": 0.4,
+                        "self": true,
+                        "sensitiveFirst": true,
+                        "receiverBodyTagsAny": ["clit", "breast", "nipple"],
+                        "comTagsNot": ["penetration"]
+                    },
+                    {
+                        "ID": "masturbate",
+                        "_comment": "alone: its own most sensitive free spot, a toy it can reach before its hand there (fitting a dildo / egg, working a worn one, an onahole), and keeps at it",
+                        "solo": true,
+                        "self": true,
+                        "items": true,
+                        "sensitiveFirst": true,
+                        "receiverBodyTagsAny": ["clit", "vagina", "penis", "nipple", "breast", "anus"],
+                        "sustain": true
+                    },
+                    {
+                        "ID": "masturbate_alongside",
+                        "_comment": "alone: a second spot at the same time, the next most sensitive free one",
+                        "alongside": "masturbate",
+                        "chance": 0.4,
+                        "solo": true,
+                        "self": true,
+                        "items": true,
+                        "sensitiveFirst": true,
+                        "receiverBodyTagsAny": ["clit", "vagina", "penis", "nipple", "breast", "anus"]
                     }
                 ]
             }

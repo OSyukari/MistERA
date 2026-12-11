@@ -93,6 +93,7 @@
         {
             "parentCOMID":"com_touch_safe_base",
             "ID":"com_touch_cheek",
+            "comFolder":"com_folder_head",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_touch_cheek_displayName",
             "timeScale":2,
@@ -159,6 +160,7 @@
         {
             "parentCOMID":"com_touch_safe_base",
             "ID":"com_touch_hair",
+            "comFolder":"com_folder_head",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_touch_hair_displayName",
             "timeScale":2,

@@ -48,21 +48,62 @@ public class SexBehaviorStage
     public double chance = 1;
     /// <summary> lubricate the penetrated orifice first (actors who use items only - Job_Sex_Group.TryNPCLube) </summary>
     public bool lubeFirst = false;
+    /// <summary>
+    /// the act is on the actor itself (no receiver, e.g. caressing its own clit): receiverBodyTagsAny then names its own
+    /// stimulated organ (a caress lists it on the receiver side). Never on the partner, so never a proposal to the player.
+    /// </summary>
+    public bool self = false;
+    /// <summary> try the pool by the sensitivity of the organ each act stimulates, highest first (self acts: the actor's own) </summary>
+    public bool sensitiveFirst = false;
     /// <summary> null = anyone; true = only a rapist of the scene; false = only a non-rapist </summary>
     public bool? rapist = null;
+    /// <summary>
+    /// null = any scene; true = only alone (masturbation - a solo scene runs self stages only); false = only with a partner.
+    /// </summary>
+    public bool? solo = null;
+    /// <summary>
+    /// a self stage may use the actor's sex toys too (user 2026-12-10, solo only): fitting one (Use [toy] - dildo, egg...),
+    /// working a worn one (com_equipped_vibrator) or a handheld one (onahole). Sorted with the hand acts by the stimulated
+    /// organ's sensitivity, a toy first on the same organ (Job_Sex_Group.TryAddStageAct).
+    /// </summary>
+    public bool items = false;
 
     [JsonIgnore] public bool IsAlongside { get { return !string.IsNullOrEmpty(alongside); } }
 
     public bool Matches(COM com)
+    {
+        if (!MatchesCOMTags(com)) return false;
+        if (doerBodyTagsAny.Count > 0 && !AnyOf(com.GetDoerActTags(), com.requirements.requirement.req_Doers.BodyTags, doerBodyTagsAny)) return false;
+        var receiverActTags = com.GetReceiverActTags(false);
+        var receiverTags = com.requirements.requirement.req_Receivers.BodyTags;
+        // a self stage's stimulated organ is the receiver side; an act naming no receiver organ stimulates the doer's own
+        // (an onahole on its own penis) - the same rule as Job_Sex_Group.SelfSensitivity
+        if (self && (receiverActTags == null || receiverActTags.Count == 0) && (receiverTags == null || receiverTags.Count == 0))
+        {
+            receiverActTags = com.GetDoerActTags();
+            receiverTags = com.requirements.requirement.req_Doers.BodyTags;
+        }
+        if (receiverBodyTagsAny.Count > 0 && !AnyOf(receiverActTags, receiverTags, receiverBodyTagsAny)) return false;
+        if (receiverBodyTagsNot.Count > 0 && AnyOf(receiverActTags, receiverTags, receiverBodyTagsNot)) return false;
+        return true;
+    }
+
+    /// <summary> a self stage's act on a known organ of the actor (a worn toy's - ActionPackage_ItemSex.itemSexTargetOrgan) </summary>
+    public bool MatchesOrgan(COM com, BodyInternal_Instance organ)
+    {
+        if (organ == null || !MatchesCOMTags(com)) return false;
+        if (receiverBodyTagsAny.Count > 0 && !organ.hasAnyTag(receiverBodyTagsAny)) return false;
+        if (receiverBodyTagsNot.Count > 0 && organ.hasAnyTag(receiverBodyTagsNot)) return false;
+        return true;
+    }
+
+    bool MatchesCOMTags(COM com)
     {
         if (com == null) return false;
         var tags = com.comTags;
         if (comTagsAny.Count > 0 && !Utility.ListContainsLoose(tags, comTagsAny)) return false;
         for (int i = 0; i < comTagsAll.Count; i++) if (!tags.Contains(comTagsAll[i])) return false;
         for (int i = 0; i < comTagsNot.Count; i++) if (tags.Contains(comTagsNot[i])) return false;
-        if (doerBodyTagsAny.Count > 0 && !AnyOf(com.GetDoerActTags(), com.requirements.requirement.req_Doers.BodyTags, doerBodyTagsAny)) return false;
-        if (receiverBodyTagsAny.Count > 0 && !AnyOf(com.GetReceiverActTags(false), com.requirements.requirement.req_Receivers.BodyTags, receiverBodyTagsAny)) return false;
-        if (receiverBodyTagsNot.Count > 0 && AnyOf(com.GetReceiverActTags(false), com.requirements.requirement.req_Receivers.BodyTags, receiverBodyTagsNot)) return false;
         return true;
     }
 

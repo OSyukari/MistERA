@@ -324,8 +324,7 @@ public class Job_Sex_Group : Job
     }
 
     public List<int> rapistActorList = new List<int>();
-    List<int> _rapistActorList = new List<int>();
-    // Missing entry: legacy inference. Explicit false preserves neutral authored participants.
+    // Missing entry: a victim when the scene has rapists. Explicit false preserves neutral authored participants.
     [JsonProperty] Dictionary<int, bool> victimRoleOverrides = new Dictionary<int, bool>();
 
     [JsonObject(MemberSerialization.OptIn)]
@@ -557,45 +556,13 @@ public class Job_Sex_Group : Job
         return this.Rapist.Contains(c.RefID);
     }
 
+    /// <summary>
+    /// the authored rapists only (constructor / AddAuthoredParticipants). No inference from the actors (user 2026-12-10): a
+    /// male animal with a female used to be made the rapist, which turned an accepted scene - or her own initiation - into
+    /// her rape; forcing now always authors its roles.
+    /// </summary>
     [JsonIgnore]
-    public List<int> Rapist
-    {
-        get
-        {
-            if (rapistActorList.Count > 0) return rapistActorList;
-            else
-            {
-                if (!_cachedActorList)
-                {
-                    _rapistActorList.Clear();
-                    // player-involved scenes never auto-assign a male-animal rapist; the player decides the roles
-                    if (this.actorRefID.Contains(0)) return _rapistActorList;
-                    bool hasReceiver = false;
-                    foreach (var i in this.actorRefID)
-                    {
-                        var c = scr_System_CampaignManager.current.FindInstanceByID(i);
-                        if (c == null) continue;
-                        if (c.isFemale) hasReceiver = true;
-                        else if (c.isMale && c.isAnimal
-                            && (!victimRoleOverrides.TryGetValue(c.RefID, out var victim) || victim))
-                        {
-                            _rapistActorList.Add(i);
-                        }
-                    }
-                    if (!hasReceiver) _rapistActorList.Clear();
-
-                }
-                return _rapistActorList;
-            }
-        }
-    }
-
-    bool _cachedActorList = false;
-    protected void UpdateActors()
-    {
-        if (rapistActorList.Count > 0) return;
-        _cachedActorList = false;
-    }
+    public List<int> Rapist => rapistActorList;
 
     public override void RemovePackage(ActionPackage ap, bool logRemove = false)
     {
@@ -673,7 +640,6 @@ public class Job_Sex_Group : Job
         var existingVictims = actorRefID.ToDictionary(actor => actor, actor => isActorGettingRaped(actor));
         if (rapistRefs.Count > 0 || existingRapists.Count > 0)
         {
-            // Freeze inferred roles before any neutral override can affect the inference.
             foreach (var actor in existingRapists.Concat(rapistRefs))
                 if (!rapistActorList.Contains(actor)) rapistActorList.Add(actor);
         }
@@ -1079,8 +1045,6 @@ public class Job_Sex_Group : Job
         }
 
         endjob = false;
-
-        UpdateActors();
     }
 
     bool endjob = false;
@@ -1112,8 +1076,6 @@ public class Job_Sex_Group : Job
                 endjob = true;
             //this.EndJob("", null, Utility.WrapTextColor("job ended due to actor count < 2 and no player involved", scr_System_CentralControl.current.DisplaySetting.TextColor_disabled.Color));
             }
-
-            UpdateActors();
         }
         finally
         {
@@ -1158,9 +1120,30 @@ public class Job_Sex_Group : Job
             s += (p.DisplayName + ", " + String.Join(" ", p.DoerRefs) + ", " + String.Join(" ", p.ReceiverRefs)) + "\n";
         }
         //Debug.LogError(s);
+        // the player's command starts a turn: one NPC proposal is due after it (Plan_NPCProposals.md D1)
+        if (isPlayerCOM && actorRefID.Contains(0))
+        {
+            proposalDue = true;
+            turnStartTime = scr_System_Time.current.getCurrentTime();
+            proposalPassed.Clear();
+            proposalTurnProposer = DrawProposer();
+        }
         bool replaced = false;
         for (int i = packages.Count - 1; i >= 0; i--)
         {
+            // an NPC's act on the player waits for their answer instead (TryHoldProposal); an answered or auto-accepted one is marked (MarkProposal)
+            var proposalMark = proposalAddMark;
+            if (npcProposingInPlayerScene)
+            {
+                if (TryHoldProposal(packages[i], out bool autoAccepted)) continue;
+                if (autoAccepted) proposalMark = ProposalMark.Accepted;
+            }
+            // the first round joins the one running (measured before the conflict loops below disable what it replaces):
+            // proposals, and every act an NPC adds in the player's scene - it chooses in the turn's first minute, after the
+            // turn's round began (self acts, NPC-to-NPC acts), so every act of the scene ends its round together
+            int proposalRoundMinutes = proposalMark != ProposalMark.None || npcProposingInPlayerScene ? RunningRoundMinutes(packages[i]) : 0;
+            // an upgrade below its proposer is willing to do (ProposerWilling) - narrated as its request
+            bool proposerDecided = false;
             //foreach(var ii in packages[i].actorRefs) this.allowActorExit.Remove(ii);
             if (packages[i] is ActionPackage_LLM)
             {
@@ -1235,7 +1218,19 @@ public class Job_Sex_Group : Job
                             Debug.Log($"Job_Sex AddPackage: upgrade {p.targetCOM.ID} without its ongoing {p.targetCOM.upgradeFrom}, skipped");
                             continue;
                         }
+                        // an NPC's upgrade of an act with the player: auto-accepted, narrated as its request (Plan_NPCProposals.md
+                        // D4) - only one it is willing to do itself (ProposerWilling), then not rolled again on its side
+                        if (npcProposingInPlayerScene && p.actorRefs.Contains(0))
+                        {
+                            if (!ProposerWilling(p, selectingRef >= 0 ? selectingRef : p.DoerRefs.Count > 0 ? p.DoerRefs[0] : -1))
+                            {
+                                proposalTrace = $"{p.DisplayName} (upgrade) skipped: unwilling";
+                                continue;
+                            }
+                            proposerDecided = true;
+                        }
                         SuspendForUpgrade(upgradeParentAct);
+                        if (proposerDecided) NarrateUpgradeRequest(p);
                     }
                     for (int ii = packages_current.Count - 1; ii >= 0; ii--)
                     {
@@ -1293,6 +1288,7 @@ public class Job_Sex_Group : Job
                         ActionPackage ap = p.Copy();
                         ap.LoggedBegin = continuation;
                         if (upgradeParentAct != null) ap.upgradeResumeAct = upgradeParentAct;
+                        MarkProposal(ap, proposalMark, proposalRoundMinutes);
                         AddPackage_Current(ap);
                         if (isPlayerCOM) scr_System_CampaignManager.current.SetDisplayCOM(ap, scr_System_CampaignManager.displayAP_Reason.isPlayerCOM);
                     }
@@ -1334,6 +1330,7 @@ public class Job_Sex_Group : Job
                 }
 
                 ActionPackage ap = pInteract.Copy();
+                MarkProposal(ap, proposalMark, proposalRoundMinutes);
                 AddPackage_Current(ap);
             }
             else
@@ -1467,6 +1464,25 @@ public class Job_Sex_Group : Job
     /// round already running: its first round ends with the scene's running acts. Otherwise the player's repeating acts
     /// drift apart, one is always mid-round when the update loop ends, and the update keeps continuing by itself.
     /// </summary>
+    /// <summary>
+    /// ap (an unlinked upgrade being injected) takes the parent link of a stopped round of the same upgrade by the same
+    /// actors that still waits to revive it (packages_completed, PostUpdateTime / ResumeUpgradeParent): that revival is
+    /// cancelled (its link cleared - a queued ResumeUpgradeParent then finds none) and ap gives the parent back instead.
+    /// </summary>
+    bool TakeOverStoppedUpgradeLink(ActionPackage ap)
+    {
+        for (int i = packages_completed.Count - 1; i >= 0; i--)
+        {
+            var done = packages_completed[i];
+            if (done == null || done == ap || done.upgradeResumeAct == null || done.targetCOM != ap.targetCOM) continue;
+            if (!Utility.ListContainsStrict(done.DoerRefs, ap.DoerRefs) || !Utility.ListContainsStrict(done.ReceiverRefs, ap.ReceiverRefs)) continue;
+            ap.upgradeResumeAct = done.upgradeResumeAct;
+            done.upgradeResumeAct = null;
+            return true;
+        }
+        return false;
+    }
+
     public override void InjectPackage(ActionPackage ap, bool skipExistingActors = false)
     {
         // an injected upgrade (the forced retry after its refusal) takes its parent's round like a clicked one
@@ -1481,6 +1497,11 @@ public class Job_Sex_Group : Job
                 // with its parent set aside, drop it for a missing prerequisite and still register it below
                 skipExistingActors = true;
             }
+            // its parent still set aside, about to be revived by this upgrade's stopped round (a demand's resumed act -
+            // SendDemandEvent's Copy() drops the link - injected before PostUpdateTime's revival callback ran): take that
+            // link over, so the parent stays aside for this round instead of coming back next to it (user 2026-12-10)
+            else if (TakeOverStoppedUpgradeLink(ap))
+                skipExistingActors = true;
         }
         if (ap is ActionPackage_Sex)
         {
@@ -1651,6 +1672,9 @@ public class Job_Sex_Group : Job
         occupiedBodyTags = new List<string>();
         actionCount = 0;
         bool waitForSync = false;
+        // the player's running acts are on the player's turn clock: an NPC doesn't wait for them, so it can propose in the
+        // turn's first minute, right after the player's act begins (Docs/Sex/Plan_NPCProposals.md D1)
+        bool playerScene = actorRefID.Contains(0);
         foreach (var package in this.packages_current)
         {
             if (!(package is ActionPackage_Sex)) continue;
@@ -1661,7 +1685,7 @@ public class Job_Sex_Group : Job
         {
             if (!(package is ActionPackage_Sex)) continue;
             if ((package as ActionPackage_Sex).CollectValidActorAndBodytag(c, validTargets, occupiedBodyTags)) actionCount++;
-            if (package.Duration > 0) waitForSync = true;
+            if (package.Duration > 0 && !(playerScene && package.actorRefs.Contains(0))) waitForSync = true;
         }
 
         if (validTargets.Count < 1)
@@ -1757,12 +1781,10 @@ public class Job_Sex_Group : Job
         if (target == null || target == c || HasPenetrationBetween(c.RefID, targetRef)) return false;
 
         // upgrades (French kiss...) are player-only for now: NPC strong rounds stay SetForced / isStrongPenetration
-        bool usesItems = NPCUsesItems(c);
         var candidates = this.allusableCOMs.FindAll(x => !x.IsUpgrade
             // same picker rule as UpdateActorPackage: built as plain ActionPackage_Sex - no event-run (hidden) device
-            // inserts, no item-sex commands; animals no toys
+            // inserts, no item-sex commands
             && !x.hidden && (string.IsNullOrEmpty(x.ActionPackageClass) || x.ActionPackageClass == "ActionPackage_Sex")
-            && (usesItems || !(x is COM_SexToy || x.comTags.Contains("toy")))
             && (restrictTags.Count < 1 || Utility.ListContainsStrict(x.comTags, restrictTags))
             && (occupiedBodyTags.Count < 1 || !Utility.ListContainsLoose(x.requirements.requirement.doerBodyTags, occupiedBodyTags))
             && (conflictTags.Count < 1 || !Utility.ListContainsLoose(x.comTags, conflictTags)));
@@ -1775,7 +1797,7 @@ public class Job_Sex_Group : Job
         {
             var com = penetrations[i];
             var penetration = new ActionPackage_Sex(this, com, new List<int>() { c.RefID }, new List<int>() { targetRef }, c.RefID, rapist);
-            if (!penetration.Validate()) continue;
+            if (!penetration.Validate() || ConflictsWithPlayerAct(penetration)) continue;
             TryGetPenetratedSide(com, out bool doerPenetrated, out string orificeTag);
             var penetrated = doerPenetrated ? c : target;
 
@@ -1845,6 +1867,45 @@ public class Job_Sex_Group : Job
         return true;
     }
 
+    /// <summary>
+    /// the player's scene: p would replace an ongoing act the player is in (FindReplacedActs) - every NPC picker skips such a
+    /// candidate and tries its next one (user 2026-12-10), TryHoldProposal catches the rest
+    /// </summary>
+    bool ConflictsWithPlayerAct(ActionPackage p) => actorRefID.Contains(0) && FindReplacedActs(p, true, null);
+
+    /// <summary> acts c itself does in this scene (doer) - its count toward the act cap in the player's scene </summary>
+    int OwnActCount(int c)
+    {
+        int count = 0;
+        foreach (var p in packages_current) if (p is ActionPackage_Sex && p.DoerRefs.Contains(c)) count++;
+        foreach (var p in packages_previous) if (p is ActionPackage_Sex && p.DoerRefs.Contains(c) && p.Duration > 0) count++;
+        return count;
+    }
+
+    /// <summary>
+    /// a self stage's sort key (SexBehaviorStage.sensitiveFirst): the highest sensitivity among c's own organs com would
+    /// stimulate on c - its receiver side (finger caress: doer arm, receiver clit; with no receiver, the doer's own), or its
+    /// doer side when it names no receiver organ. 0 when none.
+    /// </summary>
+    static int SelfSensitivity(Character_Trainable c, COM com)
+    {
+        if (c?.Body == null) return 0;
+        var stimulated = SelfStimulatedTags(com);
+        if (stimulated == null || stimulated.Count == 0) return 0;
+        int best = 0;
+        foreach (var part in c.Body.Internals)
+            if (part.MaxSensitivity > best && Utility.ListContainsLoose(part.Base.tags, stimulated)) best = part.MaxSensitivity;
+        return best;
+    }
+
+    /// <summary> the organ tags com stimulates on its doer acting on itself: its receiver side, else its doer side </summary>
+    static List<string> SelfStimulatedTags(COM com)
+    {
+        var req = com?.requirements?.requirement;
+        if (req == null) return null;
+        return req.receiverBodyTags != null && req.receiverBodyTags.Count > 0 ? req.receiverBodyTags : req.doerBodyTags;
+    }
+
     /// <summary> A non-penetrative act raising the penetrated side's stimulation: on the partner, or alone on oneself. </summary>
     bool TryNPCStimulate(Character_Trainable c, Character_Trainable penetrated, int targetRef, List<COM> candidates, int actionCount, bool rapist)
     {
@@ -1854,7 +1915,7 @@ public class Job_Sex_Group : Job
         for (int i = 0; i < 5 && i < stimulations.Count; i++)
         {
             var ap = new ActionPackage_Sex(this, stimulations[i], new List<int>() { c.RefID }, receivers, c.RefID, rapist);
-            if (!ap.Validate()) continue;
+            if (!ap.Validate() || ConflictsWithPlayerAct(ap)) continue;
             if (actionCount >= 1) ap.LowPriority = true;
             AddPackage(new List<ActionPackage>() { ap });
             SetForced(new List<int>() { c.RefID });
@@ -1876,15 +1937,20 @@ public class Job_Sex_Group : Job
 
     /// <summary>
     /// The NPC's act from its personality's sex behavior (SexBehaviorRoot), in place of the random pick and
-    /// TryNPCPreparedPenetration. Null = no profile (the old path runs). A one-round stage waits while its act runs, then
-    /// picks again until its rolled rounds are done; a sustain stage keeps its act running and adds alongside acts.
-    /// A stage that finds nothing valid a few times in a row is skipped; refused acts count as rounds (D3).
+    /// TryNPCPreparedPenetration. Null = no profile (the old path runs). A stage's act repeats until its rolled rounds are
+    /// done, then the next stage's act is added, replacing c's own acts it conflicts with; a sustain stage keeps its act
+    /// running and adds alongside acts. A stage that finds nothing valid a few times in a row is skipped; refused acts
+    /// count as rounds (D3). The NPC act cap doesn't apply to profile actors (SelectActorPackage).
     /// </summary>
     bool? TryProfileAct(Character_Trainable c, List<int> validTarget, List<string> occupiedBodyTags, int actionCount, ref string ss)
     {
         var profile = c.Relationships?.Personality?.SexBehavior;
-        if (profile == null || profile.stages.Count < 1 || validTarget == null || validTarget.Count < 1) return null;
+        // alone (masturbation, §3.5): only its solo-capable (self) stages, c itself as the sequence's partner; none - the
+        // random solo pick (SelectActorPackage)
+        bool alone = actorRefID.Count == 1;
+        if (profile == null || profile.stages.Count < 1 || (!alone && (validTarget == null || validTarget.Count < 1))) return null;
         bool rapist = Rapist.Contains(c.RefID);
+        if (alone && NextStage(profile, -1, rapist, true) < 0) return null;
         if (sexBehaviorProgress == null) sexBehaviorProgress = new Dictionary<int, SexBehaviorProgress>();
         if (!sexBehaviorProgress.TryGetValue(c.RefID, out var prog))
         {
@@ -1892,12 +1958,13 @@ public class Job_Sex_Group : Job
             sexBehaviorProgress[c.RefID] = prog;
         }
 
-        // the same partner while still valid; a new partner starts the sequence over (D2)
-        int target = prog.target >= 0 && validTarget.Contains(prog.target) ? prog.target : Utility.GetRandomElement(validTarget);
+        // the same partner while still valid; a new partner starts the sequence over (D2) - so does being left alone
+        int target = alone ? c.RefID
+            : prog.target >= 0 && validTarget.Contains(prog.target) ? prog.target : Utility.GetRandomElement(validTarget);
         if (target != prog.target)
         {
             prog.target = target;
-            prog.stage = NextStage(profile, -1, rapist);
+            prog.stage = NextStage(profile, -1, rapist, alone);
             StartStage(profile, prog);
         }
         if (prog.stage < 0 || prog.stage >= profile.stages.Count)
@@ -1909,32 +1976,54 @@ public class Job_Sex_Group : Job
         var current = profile.stages[prog.stage];
         var conflictTags = new List<string>();
         if (!c.Climaxing) CollectConflictTags(c.RefID, target, out conflictTags);
-        var candidates = NPCPickerPool(c, occupiedBodyTags, conflictTags);
-        if (actionCount > 0)
+        // the player as target: c may also request acts on itself (TryAddStageAct)
+        bool requests = target == 0 && actorRefID.Contains(0);
+        var candidates = NPCPickerPool(c, occupiedBodyTags, conflictTags, requests);
+        // its sustained act runs: maybe an act alongside it, else keep going. Checked before actionCount - a request (the
+        // player doing it to c) isn't one of c's own acts in the player's scene (OwnActCount)
+        if (current.sustain && HasOngoingStageAct(c, current))
         {
-            // its sustained act runs: maybe an act alongside it, else keep going
-            if (current.sustain && HasOngoingStageAct(c, current))
+            for (int i = 0; i < profile.stages.Count; i++)
             {
-                for (int i = 0; i < profile.stages.Count; i++)
-                {
-                    var side = profile.stages[i];
-                    if (side.alongside != current.ID || !StageApplies(side, rapist)) continue;
-                    if (Utility.Random.NextDouble() >= side.chance) continue;
-                    if (TryAddStageAct(c, target, side, candidates, rapist, true, ref ss, out _)) return true;
-                }
-                return true;
+                var side = profile.stages[i];
+                if (side.alongside != current.ID || !StageApplies(side, rapist, alone)) continue;
+                if (Utility.Random.NextDouble() >= side.chance) continue;
+                if (TryAddStageAct(c, target, side, candidates, rapist, ref ss, out _, occupiedBodyTags, requests)) return true;
             }
-            // a one-round act still runs (or something else does): wait for it
-            ss += $"|sex behavior [{current.ID}]: act running|";
             return true;
         }
+        // its stage act repeats like any act (user 2026-12-10): each selection while it runs is one more round (selection
+        // runs once per round - once per turn in the player's scene); done - the next stage's act below
+        if (!current.sustain && HasOngoingStageAct(c, current))
+        {
+            if (++prog.rounds < prog.goal)
+            {
+                ss += $"|sex behavior [{current.ID}]: round {prog.rounds}/{prog.goal}|";
+                return true;
+            }
+            int next = NextStage(profile, prog.stage, rapist, alone);
+            if (next < 0) return true;
+            prog.stage = next;
+            StartStage(profile, prog);
+            current = profile.stages[prog.stage];
+        }
 
-        if (TryAddStageAct(c, target, current, candidates, rapist, !current.sustain, ref ss, out bool lubing))
+        // the sequence has priority over c's own running acts (user 2026-12-10): parts only they occupy count as free, and
+        // AddPackage replaces those the new act conflicts with - in the player's scene too (ConflictsWithPlayerAct). Not
+        // for alongside acts above, which never replace the sustained act.
+        var ownFree = OccupiedBodyTagsByOthers(c.RefID);
+        var stageCandidates = NPCPickerPool(c, ownFree, conflictTags, requests);
+        bool added;
+        bool lubing;
+        replaceableActsOf = c.RefID;
+        try { added = TryAddStageAct(c, target, current, stageCandidates, rapist, ref ss, out lubing, ownFree, requests); }
+        finally { replaceableActsOf = -1; }
+        if (added)
         {
             prog.stalls = 0;
             if (!lubing && !current.sustain && ++prog.rounds >= prog.goal)
             {
-                prog.stage = NextStage(profile, prog.stage, rapist, prog.stage);
+                prog.stage = NextStage(profile, prog.stage, rapist, alone, prog.stage);
                 StartStage(profile, prog);
             }
             return true;
@@ -1942,22 +2031,24 @@ public class Job_Sex_Group : Job
         if (++prog.stalls >= SexStageMaxStalls)
         {
             ss += $"|sex behavior [{current.ID}]: nothing valid, skipping|";
-            prog.stage = NextStage(profile, prog.stage, rapist, prog.stage);
+            prog.stage = NextStage(profile, prog.stage, rapist, alone, prog.stage);
             StartStage(profile, prog);
         }
         else ss += $"|sex behavior [{current.ID}]: nothing valid ({prog.stalls})|";
         return actionCount > 0;
     }
 
-    static bool StageApplies(SexBehaviorStage stage, bool rapist) => !stage.rapist.HasValue || stage.rapist.Value == rapist;
+    /// <summary> alone: only a self stage (no one else to act on), and SexBehaviorStage.solo decides </summary>
+    static bool StageApplies(SexBehaviorStage stage, bool rapist, bool alone) => (!stage.rapist.HasValue || stage.rapist.Value == rapist)
+        && (!stage.solo.HasValue || stage.solo.Value == alone) && (!alone || stage.self);
 
     /// <summary> the next own (not alongside) stage after index that applies; none = stay at fallback </summary>
-    static int NextStage(SexBehaviorRoot profile, int index, bool rapist, int fallback = -1)
+    static int NextStage(SexBehaviorRoot profile, int index, bool rapist, bool alone, int fallback = -1)
     {
         for (int i = index + 1; i < profile.stages.Count; i++)
         {
             var s = profile.stages[i];
-            if (!s.IsAlongside && StageApplies(s, rapist)) return i;
+            if (!s.IsAlongside && StageApplies(s, rapist, alone)) return i;
         }
         return fallback;
     }
@@ -1969,47 +2060,160 @@ public class Job_Sex_Group : Job
         prog.goal = prog.stage >= 0 && prog.stage < profile.stages.Count ? profile.stages[prog.stage].RollRounds() : 1;
     }
 
+    /// <summary>
+    /// c's occupied body tags as CollectValidActorAndBodytag gathers them, leaving out c's own acts (c a doer): the parts
+    /// the next stage's act may take over - AddPackage replaces the own act it conflicts with (TryProfileAct)
+    /// </summary>
+    List<string> OccupiedBodyTagsByOthers(int c)
+    {
+        var tags = new List<string>();
+        foreach (var package in packages_current)
+            if (package is ActionPackage_Sex sex && !package.DoerRefs.Contains(c)) sex.CollectValidActorAndBodytag(c, null, tags);
+        foreach (var package in packages_previous)
+            if (package is ActionPackage_Sex sex && !package.DoerRefs.Contains(c)) sex.CollectValidActorAndBodytag(c, null, tags);
+        return tags;
+    }
+
+    /// <summary>
+    /// set while TryProfileAct adds a stage act: that NPC's own acts aren't protected as acts the player is in
+    /// (FindReplacedActs playerOnly) - the sequence replaces them where they conflict (user 2026-12-10)
+    /// </summary>
+    [JsonIgnore] int replaceableActsOf = -1;
+
     bool HasOngoingStageAct(Character_Trainable c, SexBehaviorStage stage)
     {
         var active = ActivePackages;
         for (int i = 0; i < active.Count; i++)
         {
             var p = active[i];
-            if (p != null && p.DoerRefs.Contains(c.RefID) && stage.Matches(p.targetCOM)) return true;
+            if (p == null || !StageMatches(stage, p)) continue;
+            if (p.DoerRefs.Contains(c.RefID)) return true;
+            // its request on the player's side (TryAddStageAct): the player doing it to c
+            if (p.ReceiverRefs.Contains(c.RefID) && p.DoerRefs.Contains(0) && actorRefID.Contains(0)) return true;
         }
         return false;
     }
 
-    /// <summary> the commands an NPC may pick from in this scene - plain ActionPackage_Sex ones (see UpdateActorPackage) </summary>
-    List<COM> NPCPickerPool(Character_Trainable c, List<string> occupiedBodyTags, List<string> conflictTags)
+    /// <summary> a self stage's act on a worn toy (com_equipped_vibrator) counts by the toy's organ - its command names none </summary>
+    static bool StageMatches(SexBehaviorStage stage, ActionPackage p)
     {
-        bool usesItems = NPCUsesItems(c);
+        if (stage.self && p is ActionPackage_ItemSex itemSex && itemSex.itemSexTargetOrgan != null)
+            return stage.MatchesOrgan(p.targetCOM, itemSex.itemSexTargetOrgan);
+        return stage.Matches(p.targetCOM);
+    }
+
+    /// <summary>
+    /// the commands an NPC may pick from in this scene - plain ActionPackage_Sex ones (see UpdateActorPackage). requests: it
+    /// may also ask its target to do one to it (TryAddStageAct), so a command whose receiver side is free stays in too
+    /// </summary>
+    List<COM> NPCPickerPool(Character_Trainable c, List<string> occupiedBodyTags, List<string> conflictTags, bool requests = false)
+    {
         return this.allusableCOMs.FindAll(x => !x.IsUpgrade
             && !x.hidden && (string.IsNullOrEmpty(x.ActionPackageClass) || x.ActionPackageClass == "ActionPackage_Sex")
-            && (usesItems || !(x is COM_SexToy || x.comTags.Contains("toy")))
             && (restrictTags.Count < 1 || Utility.ListContainsStrict(x.comTags, restrictTags))
-            && (occupiedBodyTags.Count < 1 || !Utility.ListContainsLoose(x.requirements.requirement.doerBodyTags, occupiedBodyTags))
+            && (occupiedBodyTags.Count < 1 || !Utility.ListContainsLoose(x.requirements.requirement.doerBodyTags, occupiedBodyTags)
+                || (requests && !Utility.ListContainsLoose(x.requirements.requirement.receiverBodyTags, occupiedBodyTags)))
             && (conflictTags.Count < 1 || !Utility.ListContainsLoose(x.comTags, conflictTags)));
     }
 
     /// <summary>
-    /// A valid act from the stage's pool on target (up to 5 tries). lubeFirst: the penetrated orifice is lubed first
-    /// (lubing = that was this round). oneRound: the act runs one round only (the stored copy - AddPackage copies it).
+    /// a cheap pre-check (cached Character_Body.HasBodyTag, artificial organs included) that com's base body tags could fit
+    /// doer -> receiver: each side has one of its tags, or needs none. Validate still decides; this only skips the impossible.
     /// </summary>
-    bool TryAddStageAct(Character_Trainable c, int target, SexBehaviorStage stage, List<COM> candidates, bool rapist, bool oneRound, ref string ss, out bool lubing)
+    static bool OrganFits(COM com, Character_Trainable doer, Character_Trainable receiver)
+    {
+        var req = com?.requirements?.requirement;
+        if (req == null) return true;
+        return HasAnyBodyTag(doer, req.doerBodyTags) && HasAnyBodyTag(receiver, req.receiverBodyTags);
+    }
+
+    static bool HasAnyBodyTag(Character_Trainable c, List<string> tags)
+    {
+        if (tags == null || tags.Count == 0) return true;
+        if (c?.Body == null) return false;
+        for (int i = 0; i < tags.Count; i++)
+            if (c.Body.HasBodyTag(tags[i], true)) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// A valid act from the stage's pool on target (up to 5 tries). lubeFirst: the penetrated orifice is lubed first
+    /// (lubing = that was this round). The act repeats like any act (user 2026-12-10); TryProfileAct counts its rounds.
+    /// </summary>
+    bool TryAddStageAct(Character_Trainable c, int target, SexBehaviorStage stage, List<COM> candidates, bool rapist, ref string ss, out bool lubing,
+        List<string> occupiedBodyTags = null, bool requests = false)
     {
         lubing = false;
         var pool = candidates.FindAll(stage.Matches);
-        if (pool.Count < 1) return false;
-        Utility.ShuffleList(pool);
-        for (int i = 0; i < 5 && i < pool.Count; i++)
+        // a self stage's toys (SexBehaviorStage.items), tried among the pool's acts
+        var toys = stage.items && stage.self ? SelfToyTries(c, stage, occupiedBodyTags) : null;
+        if (pool.Count < 1 && (toys == null || toys.Count < 1)) return false;
+        var tries = new List<StageTry>(pool.Count + (toys != null ? toys.Count : 0));
+        for (int k = 0; k < pool.Count; k++) tries.Add(new StageTry { com = pool[k] });
+        if (toys != null) tries.AddRange(toys);
+        Utility.ShuffleList(tries);
+        var targetChara = scr_System_CampaignManager.current.FindInstanceByID(target);
+        // sensitiveFirst: by the stimulated organ's sensitivity - c's own on a self stage, else the target's (ties stay
+        // shuffled); a toy before a hand act on the same organ (user 2026-12-10)
+        if (stage.sensitiveFirst)
         {
-            var com = pool[i];
-            var p = new ActionPackage_Sex(this, com, new List<int>() { c.RefID }, new List<int>() { target }, c.RefID, rapist);
+            var stimulatedChara = stage.self ? c : targetChara;
+            for (int k = 0; k < tries.Count; k++)
+            {
+                var t = tries[k];
+                var organ = (t.package as ActionPackage_ItemSex)?.itemSexTargetOrgan;
+                int sens = organ != null ? organ.MaxSensitivity : SelfSensitivity(stimulatedChara, t.com);
+                t.key = sens * 2 + (t.isToy ? 1 : 0);
+                tries[k] = t;
+            }
+            tries.Sort((a, b) => b.key.CompareTo(a.key));
+        }
+        // a self stage (SexBehaviorStage.self): the act on c itself - never a request; its stimulated organ (the receiver
+        // side) must be free
+        if (stage.self) requests = false;
+        for (int i = 0; i < 5 && i < tries.Count; i++)
+        {
+            var com = tries[i].com;
+            if (tries[i].isToy)
+            {
+                var toy = tries[i].package ?? com.MakePackage(this, new List<int>() { c.RefID }, new List<int>(), c.RefID);
+                if (toy == null || !toy.Validate()) continue;
+                AddPackage(new List<ActionPackage>() { toy });
+                SetForced(new List<int>() { c.RefID });
+                ss += $"|sex behavior [{stage.ID}]: {com.ID} (toy)|";
+                return true;
+            }
+            if (stage.self && occupiedBodyTags != null && occupiedBodyTags.Count > 0
+                && Utility.ListContainsLoose(com.requirements.requirement.receiverBodyTags, occupiedBodyTags)) continue;
+            // a toy it put in leaves that organ to the toy: a hand act there would auto-undress it, then it fits it again
+            if (toys != null && WearsToyOn(c, SelfStimulatedTags(com))) continue;
+            // requests (the player's scene, the player as target - user 2026-12-10): c may instead ask the target to do it to
+            // c (e.g. missionary on c). The direction its organs and free body parts fit, either at random when both do -
+            // still one Validate per try; a command neither fits is skipped without one.
+            bool reverse = false;
+            if (requests)
+            {
+                var req = com.requirements.requirement;
+                bool occupied = occupiedBodyTags != null && occupiedBodyTags.Count > 0;
+                bool forward = (!occupied || !Utility.ListContainsLoose(req.doerBodyTags, occupiedBodyTags)) && OrganFits(com, c, targetChara);
+                bool backward = (!occupied || !Utility.ListContainsLoose(req.receiverBodyTags, occupiedBodyTags)) && OrganFits(com, targetChara, c);
+                if (!forward && !backward) continue;
+                reverse = backward && (!forward || Utility.Random.NextDouble() < 0.5);
+            }
+            // a request: the target acts on its own will (its own master), c receives
+            var p = stage.self
+                ? new ActionPackage_Sex(this, com, new List<int>() { c.RefID }, new List<int>(), c.RefID, rapist)
+                : reverse
+                ? new ActionPackage_Sex(this, com, new List<int>() { target }, new List<int>() { c.RefID }, target, Rapist.Contains(target))
+                : new ActionPackage_Sex(this, com, new List<int>() { c.RefID }, new List<int>() { target }, c.RefID, rapist);
             if (!p.Validate()) continue;
+            // the player's scene: nothing that would replace an act the player is in (user 2026-12-10) - try the next one
+            if (ConflictsWithPlayerAct(p)) continue;
             if (stage.lubeFirst && TryGetPenetratedSide(com, out bool doerPenetrated, out string orificeTag))
             {
-                var penetrated = doerPenetrated ? c : scr_System_CampaignManager.current.FindInstanceByID(target);
+                var doerChara = reverse ? targetChara : c;
+                var receiverChara = reverse ? c : targetChara;
+                var penetrated = doerPenetrated ? doerChara : receiverChara;
                 if (penetrated != null && TryNPCLube(c, penetrated, orificeTag))
                 {
                     lubing = true;
@@ -2019,26 +2223,131 @@ public class Job_Sex_Group : Job
             }
             AddPackage(new List<ActionPackage>() { p });
             SetForced(new List<int>() { c.RefID });
-            if (oneRound)
-            {
-                for (int k = packages_current.Count - 1; k >= 0; k--)
-                {
-                    var added = packages_current[k];
-                    if (added.targetCOM == com && added.DoerRefs.Contains(c.RefID)) { added.PackageRepeat = false; break; }
-                }
-            }
-            ss += $"|sex behavior [{stage.ID}]: {com.ID}|";
+            ss +=$"|sex behavior [{stage.ID}]: {com.ID}{(stage.self ? " (self)" : reverse ? " (request)" : "")}|";
             return true;
         }
         return false;
     }
 
-    /// <summary> whether an NPC acting in a scene uses items (lube, toys, devices): never an animal (user 2026-12-09) </summary>
-    static bool NPCUsesItems(Character_Trainable c) => c != null && !c.isAnimal;
+    /// <summary>
+    /// one try of TryAddStageAct: a pool command (built there as a plain sex act), or a toy command (SelfToyTries) - a worn
+    /// toy's package ready-bound to its organ, else built when tried
+    /// </summary>
+    struct StageTry
+    {
+        public COM com;
+        public bool isToy;
+        public ActionPackage package;
+        public int key;
+    }
+
+    /// <summary>
+    /// c's sex toy acts for a self stage (SexBehaviorStage.items, solo scenes - user 2026-12-10): working a toy it wears
+    /// (com_equipped_vibrator, one per worn toy, bound to its organ), fitting one (Use [toy]: dildo, egg...) into an organ
+    /// it wears no toy in yet, or a handheld one (onahole). Only toys it can reach (ReachableToyIDs - unreachable ones
+    /// would use up the tries before any hand act), its stimulated organ free and fitting the stage. Never switches a
+    /// vibrating toy on (user 2026-12-10).
+    /// </summary>
+    List<StageTry> SelfToyTries(Character_Trainable c, SexBehaviorStage stage, List<string> occupiedBodyTags)
+    {
+        var list = new List<StageTry>();
+        bool occupied = occupiedBodyTags != null && occupiedBodyTags.Count > 0;
+        HashSet<string> reachable = null;
+        var coms = SoloToyCOMs;
+        for (int i = 0; i < coms.Count; i++)
+        {
+            var com = coms[i];
+            if (com is COM_EquippedToy worn)
+            {
+                var packages = worn.MakeEquippedPackages(this, new List<int>() { c.RefID }, new List<int>(), c.RefID);
+                for (int k = 0; k < packages.Count; k++)
+                {
+                    var organ = (packages[k] as ActionPackage_ItemSex)?.itemSexTargetOrgan;
+                    if (!stage.MatchesOrgan(com, organ) || (occupied && organ.hasAnyTag(occupiedBodyTags))) continue;
+                    list.Add(new StageTry { com = com, isToy = true, package = packages[k] });
+                }
+                continue;
+            }
+            if (!stage.Matches(com)) continue;
+            var item = com is COM_UseItemCOM use ? use.InnerItem : (com as COM_SexToy)?.InnerItem;
+            if (item == null) continue;
+            if (reachable == null) reachable = ReachableToyIDs(c);
+            if (!reachable.Contains(item.ID)) continue;
+            var stimulated = SelfStimulatedTags(com);
+            if (occupied && Utility.ListContainsLoose(stimulated, occupiedBodyTags)) continue;
+            if (com is COM_UseBodyEquipment && WearsToyOn(c, stimulated)) continue;
+            list.Add(new StageTry { com = com, isToy = true });
+        }
+        return list;
+    }
+
+    /// <summary>
+    /// the base IDs of the sex toys c could take: its own inventory and the scene's item inventories
+    /// (GetValidInventoryFactions - the room owner's, then its factions'), none it already wears. Validate still decides.
+    /// </summary>
+    HashSet<string> ReachableToyIDs(Character_Trainable c)
+    {
+        var ids = new HashSet<string>();
+        void Collect(Inventory inv)
+        {
+            var contents = inv?.Contents;
+            if (contents == null) return;
+            for (int i = 0; i < contents.Count; i++)
+            {
+                var item = contents[i];
+                if (item == null || ids.Contains(item.BaseID) || !IsTrackableSexToy(item)) continue;
+                if (c.Body != null && c.Body.IsEquipped(item.RefID)) continue;
+                ids.Add(item.BaseID);
+            }
+        }
+        Collect(c.Inventory);
+        var factions = GetValidInventoryFactions(c);
+        for (int i = 0; i < factions.Count; i++) Collect(factions[i]?.Inventory);
+        return ids;
+    }
+
+    /// <summary> c already wears a sex toy in an organ with one of these tags </summary>
+    static bool WearsToyOn(Character_Trainable c, List<string> organTags)
+    {
+        var refs = c?.Body?.EquippedItemRefs;
+        if (refs == null || organTags == null || organTags.Count == 0) return false;
+        for (int i = 0; i < refs.Count; i++)
+        {
+            if (!IsTrackableSexToy(c.Body.ResolveEquip(refs[i]))) continue;
+            var organ = c.Body.GetInternalByEquipRef(refs[i]);
+            if (organ != null && organ.hasAnyTag(organTags)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// the toy commands a self stage may use (SelfToyTries), gathered once per scene: per-toy fits that move the toy onto the
+    /// wearer (COM_UseBodyEquipment.moveInnerItem), in-place commands for a worn toy (COM_EquippedToy - not a folder or an
+    /// event-run one, like the picker's no-hidden rule) and handheld toys (COM_SexToy). Never a hidden template or generator.
+    /// </summary>
+    [JsonIgnore] List<COM> soloToyCOMs;
+    List<COM> SoloToyCOMs
+    {
+        get
+        {
+            if (soloToyCOMs != null) return soloToyCOMs;
+            soloToyCOMs = new List<COM>();
+            var all = scr_System_Serializer.current.index_COM.LIST;
+            for (int i = 0; i < all.Count; i++)
+            {
+                var com = all[i];
+                if (com == null || com.hidden || com.IsUpgrade || com.comTags.Contains("no_masturbation")) continue;
+                bool toy = com is COM_UseBodyEquipment fit ? fit.moveInnerItem && OutfitUtility.IsSexToy(fit.InnerItem)
+                    : com is COM_EquippedToy worn ? !worn.isEquippedFolder && string.IsNullOrEmpty(worn.useEventID)
+                    : com is COM_SexToy;
+                if (toy) soloToyCOMs.Add(com);
+            }
+            return soloToyCOMs;
+        }
+    }
 
     bool TryNPCLube(Character_Trainable c, Character_Trainable penetrated, string orificeTag)
     {
-        if (!NPCUsesItems(c)) return false;
         var organs = penetrated.Body.GetInternalsWithTags(new List<string>() { orificeTag });
         if (organs == null || organs.Count < 1 || organs.TrueForAll(x => x.IsSufficientlyLubricated || x.IsLiquidSealed)) return false;
         // one attempt per penetrated character per scene: a refused application keeps the item, so retrying every turn
@@ -2388,16 +2697,467 @@ public class Job_Sex_Group : Job
         }
     }
 
+    /// <summary>
+    /// NPCs pick their own acts, in the player's scene too (user 2026-12-10). There an act involving the player - or replacing
+    /// one the player is in - is a proposal (Docs/Sex/Plan_NPCProposals.md): one per player turn for the whole scene, held
+    /// for the player's answer (AddPackage, TryHoldProposal) unless the panel's auto-accept toggle is on; the player can still
+    /// cancel any act with the sex panel's remove button. NPC-to-NPC acts are free. An NPC with nothing to do waits instead
+    /// of leaving - the player ends the scene.
+    /// </summary>
     public override bool UpdateActorPackage(Character_Trainable c, out string ss)
+    {
+        if (!actorRefID.Contains(0)) return SelectActorPackage(c, out ss);
+        // NPCs choose only at the start of the player's turn (user 2026-12-10): within NPCChooseMinutes of the player's
+        // command - later in the turn, an act picked would only be asked after the player's act resolved and run into the
+        // next turn. Waiting here is no pass (its proposal turn stays).
+        if ((scr_System_Time.current.getCurrentTime() - turnStartTime).TotalMinutes > NPCChooseMinutes)
+        {
+            ss = "|JobSex internal update||waits for the player's next turn|";
+            return true;
+        }
+        npcProposingInPlayerScene = true;
+        selectingRef = c.RefID;
+        proposalTrace = null;
+        selectionWaited = false;
+        try { SelectActorPackage(c, out ss); }
+        finally { npcProposingInPlayerScene = false; selectingRef = -1; }
+        ss += $"|proposal: due {proposalDue}, proposer {proposalTurnProposer}, pending {(pendingProposal != null)}{(proposalTrace != null ? ", " + proposalTrace : "")}|";
+        // waiting (sync / undressing) is no chance to choose: it keeps its turn for a later minute
+        if (!selectionWaited) PassProposer(c);
+        return true;
+    }
+
+    /// <summary> set while an NPC picks its act in a scene with the player (UpdateActorPackage) </summary>
+    bool npcProposingInPlayerScene = false;
+
+    /// <summary> the time of the player's last command in this scene: its turn's start (AddPackage, isPlayerCOM) </summary>
+    [JsonIgnore] DateTime turnStartTime = DateTime.MinValue;
+    /// <summary> NPCs in the player's scene choose within this many minutes of the player's command: its first update </summary>
+    const int NPCChooseMinutes = 1;
+
+    // ---------------- NPC proposals to the player (Docs/Sex/Plan_NPCProposals.md) ---------------- //
+
+    /// <summary> the player's turn has its proposal left: set when the player's own command is added, used by the first proposal </summary>
+    [JsonProperty] bool proposalDue = false;
+    /// <summary> the sex panel's toggle (D8): proposals are added without asking - still one per turn </summary>
+    [JsonProperty] public bool autoAcceptProposals = false;
+    /// <summary> the proposal waiting for the player's answer - the validated package, not added; not saved (its question isn't) </summary>
+    [JsonIgnore] ActionPackage pendingProposal;
+    [JsonIgnore] int pendingProposerRef = -1;
+    /// <summary>
+    /// the turn's proposer, drawn at random among the scene's NPCs (user 2026-12-10: group scenes in random order, not update
+    /// order); one that updates without proposing passes and another is drawn (proposalPassed). -1 = anyone (after a load).
+    /// </summary>
+    [JsonIgnore] int proposalTurnProposer = -1;
+    /// <summary> the NPC picking its act (UpdateActorPackage): the proposer - also of a request, where the player is the doer </summary>
+    [JsonIgnore] int selectingRef = -1;
+    /// <summary> this NPC's update only waited (sync with an ongoing act, undressing) - it doesn't pass its proposal turn </summary>
+    [JsonIgnore] bool selectionWaited = false;
+    /// <summary> what TryHoldProposal did during this NPC's update - for its update trace (UpdateActorPackage) </summary>
+    [JsonIgnore] string proposalTrace = null;
+    [JsonIgnore] readonly List<int> proposalPassed = new List<int>();
+
+    /// <summary> a random NPC of the scene that hasn't passed this turn, or -1 when none is left </summary>
+    int DrawProposer()
+    {
+        var candidates = new List<int>();
+        for (int i = 0; i < actorRefID.Count; i++)
+            if (actorRefID[i] != 0 && !proposalPassed.Contains(actorRefID[i])) candidates.Add(actorRefID[i]);
+        return candidates.Count == 0 ? -1 : candidates[UnityEngine.Random.Range(0, candidates.Count)];
+    }
+
+    /// <summary> the turn's proposer c updated without proposing: it passes, the next one is drawn - none left ends the turn's proposal </summary>
+    void PassProposer(Character_Trainable c)
+    {
+        if (!proposalDue || c == null || c.RefID != proposalTurnProposer) return;
+        proposalPassed.Add(c.RefID);
+        proposalTurnProposer = DrawProposer();
+        if (proposalTurnProposer < 0) proposalDue = false;
+    }
+
+    /// <summary> the pending proposal would stop for a protection demand the player grants: its question carries the answers (proposal_q_protect) </summary>
+    [JsonIgnore] bool pendingHasDemand = false;
+    [JsonIgnore] public bool PendingHasDemand => pendingHasDemand;
+    public const string ProposalProtectOptionsKey = "proposalProtectOptions";
+
+    /// <summary> decided when the question is built (its refuse option says so): a refusal is forced through (TryForceProposal) </summary>
+    [JsonIgnore] bool pendingForceOnRefuse = false;
+    /// <summary> what pendingProposal would replace when it was made (the question's "will replace" list) </summary>
+    [JsonIgnore] readonly List<ActionPackage> pendingReplaces = new List<ActionPackage>();
+
+    [JsonIgnore] public ActionPackage PendingProposal => pendingProposal;
+    [JsonIgnore] public IReadOnlyList<ActionPackage> PendingReplaces => pendingReplaces;
+
+    /// <summary>
+    /// the ongoing acts p would replace when added (AddPackage's conflict loops, UtilityEX.DetectConflict; a repeat of the same
+    /// act doesn't count) - playerOnly: those the player is in, except the acts of an NPC whose stage act may replace them
+    /// (replaceableActsOf). into null: stops at the first. True = any.
+    /// </summary>
+    bool FindReplacedActs(ActionPackage p, bool playerOnly, List<ActionPackage> into)
+    {
+        bool any = false;
+        for (int i = 0; i < packages_current.Count; i++)
+        {
+            var other = packages_current[i];
+            if ((playerOnly && (!other.actorRefs.Contains(0) || IsReplaceableOwnAct(other))) || UtilityEX.ArePackagesEqual(p, other)) continue;
+            if (!UtilityEX.DetectConflict(p, other)) continue;
+            any = true;
+            if (into == null) return true;
+            into.Add(other);
+        }
+        for (int i = 0; i < packages_previous.Count; i++)
+        {
+            var other = packages_previous[i];
+            if (other.Duration <= 0 || (playerOnly && (!other.actorRefs.Contains(0) || IsReplaceableOwnAct(other))) || UtilityEX.ArePackagesEqual(p, other)) continue;
+            if (!UtilityEX.DetectConflict(p, other)) continue;
+            any = true;
+            if (into == null) return true;
+            into.Add(other);
+        }
+        return any;
+    }
+
+    bool IsReplaceableOwnAct(ActionPackage other) => replaceableActsOf >= 0 && other.DoerRefs.Contains(replaceableActsOf);
+
+    /// <summary>
+    /// an NPC's act that needs the player's answer (Plan_NPCProposals.md §3): a sex act or a during-sex command (the lube of a
+    /// penetration's preparation) the player is in, or one that would replace an act the player is in. Upgrades are
+    /// auto-accepted (D4); a noAction command adds nothing.
+    /// </summary>
+    bool IsProposal(ActionPackage p)
+    {
+        if (p?.targetCOM == null || p.targetCOM.IsUpgrade || p.targetCOM.comTags.Contains("noAction")) return false;
+        if (!(p is ActionPackage_Sex) && !(p is ActionPackage_Interaction && p.targetCOM.comTags.Contains("allowedDuringSex"))) return false;
+        return p.actorRefs.Contains(0) || FindReplacedActs(p, true, null);
+    }
+
+    /// <summary>
+    /// AddPackage, while an NPC picks in the player's scene: true = p is a proposal and handled here (held for the player's
+    /// answer, or skipped - the turn's proposal is used / one is pending); false = add p normally (not a proposal, or the
+    /// auto-accept toggle used the turn's proposal on it).
+    /// </summary>
+    bool TryHoldProposal(ActionPackage p, out bool autoAccepted)
+    {
+        autoAccepted = false;
+        if (!IsProposal(p)) return false;
+        // the drawn proposer left the scene: draw again
+        if (proposalDue && proposalTurnProposer >= 0 && !actorRefID.Contains(proposalTurnProposer)) proposalTurnProposer = DrawProposer();
+        // the selecting NPC, also when it requests the act on itself (the player as doer - TryAddStageAct)
+        int doer = selectingRef >= 0 ? selectingRef : p.DoerRefs.Count > 0 ? p.DoerRefs[0] : -1;
+        if (proposalDue && proposalTurnProposer >= 0 && doer != proposalTurnProposer)
+        {
+            proposalTrace = $"{p.DisplayName} skipped: not this turn's proposer";
+            return true;
+        }
+        if (!proposalDue || pendingProposal != null)
+        {
+            proposalTrace = $"{p.DisplayName} skipped: {(pendingProposal != null ? "one is pending" : "this turn's proposal is used")}";
+            return true;
+        }
+        // never one that would replace an act the player is in (user 2026-12-10: missionary running -> no cowgirl); it keeps
+        // its turn and may pick another act next minute
+        if (FindReplacedActs(p, true, null))
+        {
+            proposalTrace = $"{p.DisplayName} skipped: conflicts with an act the player is in";
+            selectionWaited = true;
+            return true;
+        }
+        // a penetration on a part not lubricated enough (user 2026-12-10): lubed first - the proposer's own lube (TryNPCLube;
+        // on the player that lube is the proposal), the act waits; no lube possible = not proposed. Either way it keeps its turn.
+        if (TryGetPenetratedSide(p.targetCOM, out bool doerPenetrated, out string orificeTag))
+        {
+            var sideRefs = doerPenetrated ? p.DoerRefs : p.ReceiverRefs;
+            var penetrated = sideRefs.Count > 0 ? scr_System_CampaignManager.current.FindInstanceByID(sideRefs[0]) : null;
+            if (penetrated != null && SleepSexUtility.NeedsLubrication(penetrated, orificeTag))
+            {
+                var proposer = scr_System_CampaignManager.current.FindInstanceByID(doer);
+                bool lubing = proposer != null && TryNPCLube(proposer, penetrated, orificeTag);
+                proposalTrace = lubing ? $"{p.DisplayName}: lubricating {orificeTag} first" : $"{p.DisplayName} skipped: {orificeTag} not lubricated, no lube";
+                selectionWaited = true;
+                return true;
+            }
+        }
+        // it doesn't ask for what it wouldn't do itself - and that isn't its pass: it may pick another act next minute
+        if (!ProposerWilling(p, doer))
+        {
+            proposalTrace = $"{p.DisplayName} skipped: unwilling";
+            selectionWaited = true;
+            return true;
+        }
+        proposalDue = false;
+        if (autoAcceptProposals)
+        {
+            proposalTrace = $"{p.DisplayName} auto-accepted";
+            autoAccepted = true;
+            return false;
+        }
+        proposalTrace = $"{p.DisplayName} held";
+
+        // the validated package itself (its EPs feed the request kojo); AddPackage copies it when it is accepted
+        pendingProposal = p;
+        pendingProposerRef = doer;
+        pendingReplaces.Clear();
+        FindReplacedActs(p, false, pendingReplaces);
+        Debug.Log($"Job_Sex proposal held: {p.DisplayName} by {pendingProposerRef}, replaces {pendingReplaces.Count}");
+        // the question waits for the update pass (the handler pauses at the end of this minute's event step)
+        scr_UpdateHandler.current?.AddEventCallback(StartProposalQuestion);
+        return true;
+    }
+
+    public const string EventID_Proposal = "OnNPCSexProposal";
+    /// <summary> kojo of a proposal: "{command ID}_Request", the proposer's line asking for it (as permissions' "{ID}_Request") </summary>
+    public const string ProposalKojoSuffix = "_Request";
+
+    /// <summary>
+    /// asks the player about pendingProposal (OnNPCSexProposal, Data/Events/Sex/SexProposalEvents.json): self / doer = the
+    /// proposer, picked = the player; appendStrings proposal_scene (this RefID), proposal_com (the act), proposal_replace_line
+    /// (what it would replace, or empty). Accept -> AcceptProposal, refuse -> RefuseProposal (SleepSexUtility ops).
+    /// </summary>
+    void StartProposalQuestion()
+    {
+        if (pendingProposal == null) return;
+        var campaign = scr_System_CampaignManager.current;
+        var update = scr_UpdateHandler.current;
+        var npc = campaign?.FindInstanceByID(pendingProposerRef);
+        var player = campaign?.Player;
+        if (npc == null || player == null || IsEnded || !actorRefID.Contains(0) || !actorRefID.Contains(npc.RefID))
+        {
+            ClearProposal();
+            return;
+        }
+        if (update?.EventHandler == null) { AcceptProposal(); return; }
+
+        var ev = new EventInstance(npc, EventID_Proposal, "", immediateInit: false);
+        ev.displayOverride = true;
+        ev.Targets["doer"] = new List<Character_Trainable> { npc };
+        ev.Targets["picked"] = new List<Character_Trainable> { player };
+        ev.AppendStrings["proposal_scene"] = new List<string> { RefID.ToString() };
+        ev.AppendStrings["proposal_com"] = new List<string> { pendingProposal.DisplayName };
+        string replaceLine = "";
+        if (pendingReplaces.Count > 0)
+        {
+            var names = new List<string>();
+            for (int i = 0; i < pendingReplaces.Count; i++) names.Add(pendingReplaces[i].DisplayName);
+            replaceLine = LocalizeDictionary.QueryThenParse("sex_proposal_replace_line").Replace("$acts$", string.Join(" / ", names));
+        }
+        ev.AppendStrings["proposal_replace_line"] = new List<string> { replaceLine };
+        // would stop for a protection demand the player grants (a condom): its answers in this same question (user 2026-12-10)
+        // - put it on now / skip it this time, each accepting - instead of the proposal and then OnAPDemand_PlayerGranter
+        pendingHasDemand = pendingProposal.FindPlayerGranterDemand(out var pushedIDs, out var condomChoices);
+        ev.AppendStrings["proposal_protect_line"] = new List<string> { pendingHasDemand ? LocalizeDictionary.QueryThenParse("sex_proposal_protect_line") : "" };
+        if (pendingHasDemand)
+        {
+            var options = new List<Event.EventEntry.Options>();
+            foreach (var choice in condomChoices)
+            {
+                var c = choice;
+                var option = new Event.EventEntry.Options()
+                {
+                    option = c.textKey,
+                    Results = new List<Event.EventEntry.Executor>()
+                    {
+                        new Event.EventEntry.Executor() { Type = Event.EventEntry.ExecutionType.JumpToLabel, arguments = new List<string>() { "", "accepted" } }
+                    }
+                };
+                if (!c.available)
+                {
+                    option.disabledReasonKey = "event_OnAPRefuse_Unprotected_op_unavailable";
+                    option.tooltip = c.reason;
+                }
+                // put on now, then accepted (a condom that failed to go on: its demand still asks when the act begins)
+                else option.onSelect = _ => { c.apply(); AcceptProposal(); };
+                options.Add(option);
+            }
+            var skip = new Event.EventEntry.Options()
+            {
+                option = "event_OnAPDemand_PlayerGranter_op_allow",
+                Results = new List<Event.EventEntry.Executor>()
+                {
+                    new Event.EventEntry.Executor() { Type = Event.EventEntry.ExecutionType.JumpToLabel, arguments = new List<string>() { "", "accepted" } }
+                }
+            };
+            // skip it this time: what the demand covers granted for now (as OnAPDemand_PlayerGranter's), then accepted
+            skip.onSelect = selected =>
+            {
+                for (int i = 0; i < pushedIDs.Count; i++)
+                    PermissionService.TryGrant(player, npc, pushedIDs[i], PermissionGrantSource.Event, out _, PermissionGrantType.Temporary);
+                AcceptProposal();
+            };
+            options.Add(skip);
+            ev.StoredOptions[ProposalProtectOptionsKey] = options;
+        }
+        // a request (the player as doer - TryAddStageAct) is asked as such, and is never forced: the player can't be made to act
+        bool request = !pendingProposal.DoerRefs.Contains(npc.RefID);
+        ev.AppendStrings["proposal_question_key"] = new List<string> { request ? "sex_proposal_question_request" : "sex_proposal_question" };
+        // a refusal the proposer would force through shows as such on the option itself (the option's key is this appendString)
+        pendingForceOnRefuse = !request && SleepSexUtility.CanForce(npc, player);
+        ev.AppendStrings["proposal_refuse_key"] = new List<string> { pendingForceOnRefuse ? "sex_proposal_opt_refuse_forced" : "sex_proposal_opt_refuse" };
+        ev.LoadNext(EventID_Proposal, "start");
+        if (ev.isValid) update.EventHandler.StartEvent(ev, false);
+        else { Debug.LogWarning("Job_Sex proposal: OnNPCSexProposal invalid, accepted without asking"); AcceptProposal(); }
+    }
+
+    /// <summary>
+    /// the proposer's request kojo for pendingProposal ("{command ID}_Request", ProposalKojoSuffix) into ev's appendStrings
+    /// outKey; false = none (the question's own line asks instead)
+    /// </summary>
+    public bool FetchProposalKojo(EventInstance ev, string outKey)
+    {
+        var ap = pendingProposal;
+        var campaign = scr_System_CampaignManager.current;
+        var npc = campaign?.FindInstanceByID(pendingProposerRef);
+        var player = campaign?.Player;
+        if (ev == null || ap == null || npc?.Stats == null || player == null || npc.Stats.isConsciousnessUnconscious) return false;
+        EvaluationPackage ep = null;
+        IReadOnlyList<EvaluationPackage> eps = ap.ListEP;
+        // Validate() keeps no EPs (TryHoldProposal's ProposerWilling normally built them)
+        if (eps == null || eps.Count == 0) eps = ap.EvaluatePackagesWithoutRoll();
+        if (eps != null)
+            for (int i = 0; i < eps.Count; i++)
+                if (eps[i]?.Doer == npc || eps[i]?.Receiver == npc) { ep = eps[i]; break; }
+        if (ep == null) return false;
+        var kol = npc.Relationships?.GetKOJOMessage_Suffix(ProposalKojoSuffix, ep, player);
+        if (kol == null) return false;
+        kol.ReplaceString("$self$", npc.FirstName);
+        kol.ReplaceString("$target$", player.FirstName);
+        var texts = new List<string>();
+        kol.DumpMessage(texts);
+        if (texts.Count == 0) return false;
+        ev.AppendStrings[outKey] = new List<string> { string.Join("\n", texts) };
+        return true;
+    }
+
+    /// <summary> "{NPC} asks you for [upgrade]" before an NPC's auto-accepted upgrade of an act with the player (D4) </summary>
+    void NarrateUpgradeRequest(ActionPackage p)
+    {
+        // the NPC picking it (also an upgrade of its request, where the player is the doer)
+        int npcRef = selectingRef >= 0 ? selectingRef : p.DoerRefs.Count > 0 ? p.DoerRefs[0] : -1;
+        var npc = scr_System_CampaignManager.current.FindInstanceByID(npcRef);
+        if (npc == null || npc.RefID == 0) return;
+        var text = LocalizeDictionary.QueryThenParse("sex_proposal_upgrade_line")
+            .Replace("$doer$", npc.CallName).Replace("$com$", p.DisplayName);
+        var desc = new DescriptionCollector(text);
+        desc.LoadActors(this.actorRefID);
+        this.m.AddMessage_Before(desc, this.ParentRoom);
+    }
+
+    /// <summary> how AddPackage marks the copy it adds of an answered proposal (MarkProposal) </summary>
+    enum ProposalMark { None, Accepted, Forced }
+    /// <summary> set by AcceptProposal around its AddPackage call </summary>
+    [JsonIgnore] ProposalMark proposalAddMark = ProposalMark.None;
+
+    /// <summary>
+    /// the act AddPackage registers for an answered proposal: forced through a refusal (D6) it carries the "forced" tag, as a
+    /// forced retry does (the receiver's Fear on success, no demand). An accepted one still goes through its condom demand
+    /// (ActionPackage.FindPermissionDemand - user 2026-12-10). Its first round joins the running one (roundMinutes) - so does
+    /// any act an NPC adds in the player's scene (mark None, AddPackage). Copy() keeps none of this, so it is set here.
+    /// </summary>
+    static void MarkProposal(ActionPackage ap, ProposalMark mark, int roundMinutes)
+    {
+        if (ap == null) return;
+        // no demandAnswered (user 2026-12-10, reversing D7 for demands): an act needing a condom still asks for it explicitly
+        if (mark == ProposalMark.Forced && !ap.isForced) ap.AddExtraCOMTag("forced");
+        // its first round ends with the turn's running acts, so both DC rolls land in the turn's last minute (as InjectPackage)
+        if (roundMinutes > 0) ap.AlignDuration(roundMinutes);
+    }
+
+    /// <summary>
+    /// the proposer is willing to do p itself (user 2026-12-10, from a test: a proposal its own roll then refused): its side's
+    /// acceptance (EvaluationPackage.EffectiveRequestRate as doer, EffectiveResponseRate as the receiver of a request, lowest
+    /// of its EPs) - with deterministic rolls at least the threshold (as the condom answer's option), so its roll will pass;
+    /// with random rolls only a 0% is out - the act's own roll decides when it runs (no second roll here).
+    /// </summary>
+    static bool ProposerWilling(ActionPackage p, int proposer)
+    {
+        int rate = 100;
+        // Validate() keeps no EPs: evaluated here as its Request will, without rolls or permission requests
+        var eps = p?.EvaluatePackagesWithoutRoll();
+        if (eps != null)
+            for (int i = 0; i < eps.Count; i++)
+            {
+                if (eps[i]?.Doer != null && eps[i].Doer.RefID == proposer) rate = Math.Min(rate, eps[i].EffectiveRequestRate);
+                // a request: the proposer receives it - its side as receiver
+                else if (eps[i]?.Receiver != null && eps[i].Receiver.RefID == proposer) rate = Math.Min(rate, eps[i].EffectiveResponseRate);
+            }
+        if (rate >= 100) return true;
+        if (rate <= 0) return false;
+        var campaign = scr_System_CampaignManager.current;
+        if (campaign != null && campaign.DeterministicRolls) return rate >= campaign.DeterministicThreshold;
+        return true;
+    }
+
+    /// <summary> the minutes left in the round already running (a ticked sex act's Duration, as InjectPackage), or 0 </summary>
+    int RunningRoundMinutes(ActionPackage exclude)
+    {
+        for (int i = 0; i < packages_previous.Count; i++)
+        {
+            var running = packages_previous[i];
+            if (running == exclude || !(running is ActionPackage_Sex) || !running.Ticked || running.Duration <= 0) continue;
+            return running.Duration;
+        }
+        return 0;
+    }
+
+    /// <summary> the player accepted pendingProposal: validated again (the scene may have changed in that minute) and added - replacing what it conflicts with now </summary>
+    public bool AcceptProposal() => AddProposal(ProposalMark.Accepted);
+
+    /// <summary>
+    /// the player refused pendingProposal, and the proposer's morality lets it force the act on them (pendingForceOnRefuse:
+    /// SleepSexUtility.CanForce - attraction, morality, Desire - decided with the question, whose refuse option said so): it
+    /// goes through anyway, marked forced (D6). The scene stays a sandbox scene - the player can cancel it on their turn like
+    /// any act. False = it can't (pendingProposal kept for RefuseProposal).
+    /// </summary>
+    public bool TryForceProposal()
+    {
+        if (pendingProposal == null || !pendingForceOnRefuse) return false;
+        return AddProposal(ProposalMark.Forced);
+    }
+
+    /// <summary> the player refused pendingProposal: dropped, no cost </summary>
+    public void RefuseProposal()
+    {
+        ClearProposal();
+    }
+
+    bool AddProposal(ProposalMark mark)
+    {
+        var ap = pendingProposal;
+        int proposer = pendingProposerRef;
+        ClearProposal();
+        if (ap == null || IsEnded || !actorRefID.Contains(0) || !actorRefID.Contains(proposer))
+        {
+            Debug.Log("Job_Sex proposal dropped: the scene ended or the proposer / player left");
+            return false;
+        }
+        ap.Reset();
+        // validated with its tag, as a forced retry is
+        if (mark == ProposalMark.Forced && !ap.isForced) ap.AddExtraCOMTag("forced");
+        if (!ap.Validate())
+        {
+            Debug.Log($"Job_Sex proposal {ap.DisplayName} dropped: no longer valid");
+            return false;
+        }
+        proposalAddMark = mark;
+        try { AddPackage(new List<ActionPackage>() { ap }); }
+        finally { proposalAddMark = ProposalMark.None; }
+        return true;
+    }
+
+    void ClearProposal()
+    {
+        pendingProposal = null;
+        pendingProposerRef = -1;
+        pendingForceOnRefuse = false;
+        pendingHasDemand = false;
+        pendingReplaces.Clear();
+    }
+
+    bool SelectActorPackage(Character_Trainable c, out string ss)
     {
         ss = "|JobSex internal update|";
         //if (c.Climaxing) Debug.Log($"{c.CallName} Climaxing");
 
-        if (actorRefID.Contains(0))
-        {
-            ss += "|letting player decide|";
-        }
-        else if (restrictDuration == 0)
+        if (restrictDuration == 0)
         {
             ss += "|sexjob timer runs out|";
             return false;
@@ -2411,21 +3171,29 @@ public class Job_Sex_Group : Job
         {
             if (!c.canAct) ss += "|cannot act|";
             else if (isActorGettingRaped(c.RefID)) ss += "|being raped|";
-            else if (IsWaitingForAutoUndress(c.RefID)) ss += "|act waits for undressing|";
+            else if (IsWaitingForAutoUndress(c.RefID)) { ss += "|act waits for undressing|"; selectionWaited = true; }
             else if (CollectValidActorAndBodytag(c.RefID, out var validTarget, out var occupiedBodyTags, out var actionCount))
             {
                 // a strong round of one of its ongoing acts (French kiss...), now and then
                 if (!c.Climaxing && TryNPCUpgrade(c, ref ss)) return true;
 
                 List<string> conflictTags = new List<string>();
+                // the player's scene: what the player does to it doesn't fill its own acts (user 2026-12-10) - only its own
+                // acts count (the occupied parts still steer what it picks); the plain part count isn't a cap there
+                bool playerScene = actorRefID.Contains(0);
+                if (playerScene) actionCount = OwnActCount(c.RefID);
+                // a personality act sequence decides on its own (user 2026-12-10): its stage acts replace c's earlier ones
+                // where they conflict, so the act cap below doesn't apply (occupied parts still filter what it picks)
+                bool hasSexBehavior = c.Relationships?.Personality?.SexBehavior != null;
                 if (c.Climaxing)
                 {
                     occupiedBodyTags.Clear();
                     actionCount = 0;
-                } else if (actionCount >= 2 || occupiedBodyTags.Count >= 4 || (actionCount >= 1 && actorRefID.Count > 2))
+                } else if (!hasSexBehavior && (actionCount >= 2 || (!playerScene && occupiedBodyTags.Count >= 4) || (actionCount >= 1 && actorRefID.Count > 2)))
                 {
                     // dont need to perform too much actions. A second, parallel action (eg. touching/kissing while
                     // penetrating) only in scenes of 2 actors or less; larger scenes keep one action per actor
+                    ss += $"|enough acts: {actionCount} acts, occupied [{String.Join(" ", occupiedBodyTags)}]|";
                     return true;
                 }
                 if (validTarget.Count < 1)
@@ -2433,12 +3201,14 @@ public class Job_Sex_Group : Job
                     // Solo masturbation scene: pick a valid solo sex COM instead of aborting.
                     if (actorRefID.Count == 1)
                     {
+                        // the personality's solo stages first (Docs/Sex/Plan_SexActSelection.md §3.5) - its toys too
+                        var soloProfiled = TryProfileAct(c, validTarget, occupiedBodyTags, actionCount, ref ss);
+                        if (soloProfiled.HasValue) return soloProfiled.Value;
                         if (actionCount > 0) return true;
-                        var soloCOMs = this.allusableCOMs.FindAll(x => !x.IsUpgrade
-                            && !x.comTags.Contains("no_masturbation")
-                            && !x.comTags.Contains("noAction")
-                            && (restrictTags.Count < 1 || Utility.ListContainsStrict(x.comTags, restrictTags))
-                            && (occupiedBodyTags.Count < 1 || !Utility.ListContainsLoose(x.requirements.requirement.doerBodyTags, occupiedBodyTags)));
+                        // the NPC picker's pool: never a hidden template (com_sexUseItem ran itemless as "使用$name$") or a
+                        // command needing its own package
+                        var soloCOMs = NPCPickerPool(c, occupiedBodyTags, new List<string>()).FindAll(x => !x.comTags.Contains("no_masturbation")
+                            && !x.comTags.Contains("noAction"));
                         Utility.ShuffleList(soloCOMs);
                         for (int i = 0; i < soloCOMs.Count; i++)
                         {
@@ -2501,13 +3271,11 @@ public class Job_Sex_Group : Job
                 if (TryNPCPreparedPenetration(c, randomTarget, occupiedBodyTags, conflictTags, actionCount, ref ss)) return true;
 
                 //Debug.Log($"actor {c.CallName} looking to add sex, actionCount {actionCount} tags {String.Join("|", occupiedBodyTags)}");
-                bool usesItems = NPCUsesItems(c);
                 var listAll = this.allusableCOMs.FindAll(x => !x.IsUpgrade
                     // built below as a plain ActionPackage_Sex: never an event-run (hidden) command - device inserts /
                     // vibrations - nor one needing its own package (item sex), which would run without its item and
                     // resolve the doer's organ at random (no doer body tags)
                     && !x.hidden && (string.IsNullOrEmpty(x.ActionPackageClass) || x.ActionPackageClass == "ActionPackage_Sex")
-                    && (usesItems || !(x is COM_SexToy || x.comTags.Contains("toy")))
                     && (restrictTags.Count < 1 || Utility.ListContainsStrict(x.comTags, restrictTags))
                     && (selected == null ? true : Utility.ListContainsLoose(selected.Base.tags, x.requirements.requirement.doerBodyTags))
                     && (occupiedBodyTags.Count < 1 || !Utility.ListContainsLoose(x.requirements.requirement.doerBodyTags, occupiedBodyTags))
@@ -2521,13 +3289,13 @@ public class Job_Sex_Group : Job
                     ActionPackage_Sex newP = new ActionPackage_Sex(this, randomCOM, new List<int>() { c.RefID }, new List<int>() { randomTarget }, c.RefID, Rapist.Contains(c.RefID));
                     ActionPackage_Sex newPM = new ActionPackage_Sex(this, randomCOM, new List<int>() { c.RefID }, new List<int>() { }, c.RefID, Rapist.Contains(c.RefID));
 
-                    if (newP.Validate())
+                    if (newP.Validate() && !ConflictsWithPlayerAct(newP))
                     {
                         AddPackage(new List<ActionPackage>() { newP });
                         SetForced(new List<int>() { c.RefID });
                         return true;
                     }
-                    else if (newPM.Validate())
+                    else if (newPM.Validate() && !ConflictsWithPlayerAct(newPM))
                     {
                         if (actionCount >= 1) newPM.LowPriority = true;
                         AddPackage(new List<ActionPackage>() { newPM });
@@ -2542,6 +3310,7 @@ public class Job_Sex_Group : Job
             else
             {
                 ss += $"|wait for Sync|";
+                selectionWaited = true;
                 return true;
             }
         }

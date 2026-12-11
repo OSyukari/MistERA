@@ -532,6 +532,62 @@
                     ]
                 }
             ]
+        },
+        {
+            "statusID":"chara_status_heat_quiet",
+            "_comment":"Estrus cycleStatusIDs: every phase outside proestrus/estrus (None, PrePuberty, Interestrus, Pregnant, PostPregnancy). Lust baseline 60-40 = 20 at 4x speed (1.44/h): an unmated heat's 90 drops under the high-lust line (50) in ~28h, then settles satisfied. Offsets are addBase so a race-level baseline mod still shifts every phase alike. Single variant: the effect doesn't ramp with phase progress.",
+            "variants":[
+                {
+                    "displayable":false,
+                    "threshold":100,
+                    "stat_modifiers":[
+                        { "statID":"stats_derived_lustBaseline", "modKey":"chara_status_heat", "type":"addBase", "valueType":"number", "valueString":"-40" },
+                        { "statID":"stats_derived_lustGrowthRate", "modKey":"chara_status_heat", "type":"addBase", "valueType":"number", "valueString":"3" }
+                    ]
+                }
+            ]
+        },
+        {
+            "statusID":"chara_status_heat_quiet_demon",
+            "_comment":"chara_status_heat_quiet for demons (user 2026-12-10: higher target outside heat). Baseline 60-15 = 45 at 4x speed: low lust between heats, just under the high-lust line (hidden lust > 50).",
+            "variants":[
+                {
+                    "displayable":false,
+                    "threshold":100,
+                    "stat_modifiers":[
+                        { "statID":"stats_derived_lustBaseline", "modKey":"chara_status_heat", "type":"addBase", "valueType":"number", "valueString":"-15" },
+                        { "statID":"stats_derived_lustGrowthRate", "modKey":"chara_status_heat", "type":"addBase", "valueType":"number", "valueString":"3" }
+                    ]
+                }
+            ]
+        },
+        {
+            "statusID":"chara_status_heat_proestrus",
+            "_comment":"Estrus cycleStatusIDs: Proestrus. Baseline 60-20 = 40 at 1.5x speed: building up, still below high lust.",
+            "variants":[
+                {
+                    "displayName":"chara_status_heat_proestrus",
+                    "threshold":100,
+                    "stat_modifiers":[
+                        { "statID":"stats_derived_lustBaseline", "modKey":"chara_status_heat", "type":"addBase", "valueType":"number", "valueString":"-20" },
+                        { "statID":"stats_derived_lustGrowthRate", "modKey":"chara_status_heat", "type":"addBase", "valueType":"number", "valueString":"0.5" }
+                    ]
+                }
+            ]
+        },
+        {
+            "statusID":"chara_status_heat",
+            "_comment":"Estrus cycleStatusIDs: Estrus. Baseline 60+30 = 90 at 10x speed (0.06/min = 3.6/h): from proestrus' 40 reaches high lust (hidden lust > 50) in ~3h, from a drained 20 in ~8h.",
+            "variants":[
+                {
+                    "displayName":"chara_status_heat",
+                    "threshold":100,
+                    "stat_modifiers":[
+                        { "statID":"stats_derived_lustBaseline", "modKey":"chara_status_heat", "type":"addBase", "valueType":"number", "valueString":"30" },
+                        { "statID":"stats_derived_lustGrowthRate", "modKey":"chara_status_heat", "type":"addBase", "valueType":"number", "valueString":"9" }
+                    ]
+                }
+            ]
         }
 
 
@@ -580,7 +636,16 @@
 "chara_status_pregnancy": "孕期不适",
 "chara_status_pregnancy_1": "%%chara_status_pregnancy%%：轻微",
 "chara_status_pregnancy_2": "%%chara_status_pregnancy%%：严重",
-"chara_status_pregnancy_t2_1": "%%chara_status_pregnancy_t2%%：良好"
+"chara_status_pregnancy_t2_1": "%%chara_status_pregnancy_t2%%：良好",
+
+"chara_status_heat_quiet": "非发情期",
+"chara_status_heat_quiet_tooltip": "发情期以外的阶段。潜在欲望会逐渐回落，保持在满足状态。",
+"chara_status_heat_quiet_demon": "非发情期（恶魔）",
+"chara_status_heat_quiet_demon_tooltip": "恶魔在发情期以外的阶段。潜在欲望会回落至低度欲望，但不会完全平息。",
+"chara_status_heat_proestrus": "发情前兆",
+"chara_status_heat_proestrus_tooltip": "发情期即将来临。潜在欲望会较快地上升，但尚未达到发情程度。",
+"chara_status_heat": "发情期",
+"chara_status_heat_tooltip": "处于发情期。潜在欲望会迅速上升，数小时内即会进入发情状态。"
 
             },
             "en-us":
@@ -622,7 +687,16 @@
 "chara_status_pregnancy": "Pregnancy Discomfort",
 "chara_status_pregnancy_1": "%%chara_status_pregnancy%%: Mild",
 "chara_status_pregnancy_2": "%%chara_status_pregnancy%%: Severe",
-"chara_status_pregnancy_t2_1": "%%chara_status_pregnancy_t2%%: Good"
+"chara_status_pregnancy_t2_1": "%%chara_status_pregnancy_t2%%: Good",
+
+"chara_status_heat_quiet": "Out of Heat",
+"chara_status_heat_quiet_tooltip": "Any phase outside heat. Hidden lust gradually falls back and stays satisfied.",
+"chara_status_heat_quiet_demon": "Out of Heat (Demon)",
+"chara_status_heat_quiet_demon_tooltip": "A demon outside heat. Hidden lust falls back to low lust but never fully settles.",
+"chara_status_heat_proestrus": "Approaching Heat",
+"chara_status_heat_proestrus_tooltip": "Heat is coming. Hidden lust rises faster than usual, but not yet to the point of being in heat.",
+"chara_status_heat": "In Heat",
+"chara_status_heat_tooltip": "In heat. Hidden lust rises rapidly, reaching high lust within hours."
 
             }
         }

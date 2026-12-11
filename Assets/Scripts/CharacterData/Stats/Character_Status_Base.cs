@@ -184,7 +184,8 @@ public class Status_Base
     [System.Serializable]
     public class BaselineVariation
     {
-        public virtual float Decay(StatsManager Stats, float value)
+        /// <summary>Total change over <paramref name="minutes"/> (a multi-minute tick must not overshoot the target).</summary>
+        public virtual float Decay(StatsManager Stats, float value, int minutes = 1)
         {
             return 0;
         }
@@ -198,13 +199,28 @@ public class Status_Base
         /// </summary>
         public float baseValue = 0;
         public float decaySpeed = 0;
-        public override float Decay(StatsManager Stats, float value)
+        /// <summary>
+        /// Optional derived stat multiplying decaySpeed (1.0 = unchanged, 0 = frozen), so statuses/traits can speed up or
+        /// slow down the drift toward the target (e.g. heat on chara_status_lust_hidden).
+        /// </summary>
+        public string speedStatID = "";
+        public override float Decay(StatsManager Stats, float value, int minutes = 1)
         {
            // bool logging = this.baseValue == 10;
             if (decaySpeed == 0) return 0;
-            float targetValue = statID == "" ? baseValue : Stats.GetDerivedStat(statID).FinalValue();
+            // a stat missing for this character (statKeyword removed by race) falls back to baseValue / unmodified speed
+            var targetStat = statID == "" ? null : Stats.GetDerivedStat(statID);
+            float targetValue = targetStat == null ? baseValue : targetStat.FinalValue();
             float diff = (targetValue - value);
             float abs = Mathf.Abs(decaySpeed);
+            if (speedStatID != "")
+            {
+                var speedStat = Stats.GetDerivedStat(speedStatID);
+                if (speedStat != null) abs *= Mathf.Max(0f, speedStat.FinalValue());
+                if (abs == 0) return 0;
+            }
+            // clamp the whole span's step, not the per-minute one: per-minute clamp x minutes overshot on catch-up ticks
+            abs *= Mathf.Max(1, minutes);
             //if (logging) Debug.Log($"decay tick {value} {baseValue} {decaySpeed} {diff} {abs}");
             if (diff == 0) return 0;
             else if (diff >= abs) return abs;

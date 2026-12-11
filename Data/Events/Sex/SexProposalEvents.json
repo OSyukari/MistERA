@@ -1,0 +1,108 @@
+{
+  "_comment": "NPC proposal to the player in a sandbox sex scene (Docs/Sex/Plan_NPCProposals.md): an NPC's act involving the player - or replacing one the player is in - held by Job_Sex_Group.TryHoldProposal, asked here once per player turn (Job_Sex_Group.StartProposalQuestion). Self = the proposer, doer = proposer, picked = player; appendStrings proposal_scene (the scene RefID), proposal_com (the act's name), proposal_replace_line (what it would replace, or empty). The proposer's request kojo is '{command ID}_Request' (Job_Sex_Group.FetchProposalKojo); without one the question asks on its own. Accept = the act is validated again and added (replacing what it conflicts with), with no permission demand; refuse = no cost - the proposer forces it through when its morality allows (SleepSexUtility.CanForce; marked forced, the player can still cancel it), else it is dropped.",
+  "Events": {
+    "list": [
+      {
+        "ID": "OnNPCSexProposal",
+        "allowDuplicate": true,
+        "cooldownRestrictSelf": false,
+        "cooldownRestrictTarget": false,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "start",
+            "options": [
+              { "option": "request kojo", "Results": [{ "Type": "SleepSexAction", "arguments": ["proposal_fetch_kojo", "proposalKojo"] }, { "Type": "JumpToLabel", "arguments": ["", "kojo_line"] }] },
+              { "option": "no kojo", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "choose_q"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kojo_line",
+            "UISpec": { "portraitRefKey": "doer", "selfTags": [ "sex", "blush" ] },
+            "line": "$proposalKojo$",
+            "nextEventID": "OnNPCSexProposal",
+            "nextEntryLabel": "choose_q"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "choose_q",
+            "_comment": "the act would stop for a protection demand the player grants: its answers in this question (proposal_q_protect)",
+            "options": [
+              { "option": "needs protection", "Results": [{ "Type": "SleepSexAction", "arguments": ["proposal_has_demand"] }, { "Type": "JumpToLabel", "arguments": ["", "proposal_q_protect"] }] },
+              { "option": "plain", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "proposal_q"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "proposal_q_protect",
+            "_comment": "code-built options (Job_Sex_Group.StartProposalQuestion, StoredOptions[proposalProtectOptions]): each condom answer that puts it on now, and skip it this time - each accepts the proposal",
+            "question": "$proposal_question_key$",
+            "npcDecides": false,
+            "UISpec": { "portraitRefKey": "doer", "selfTags": [ "sex", "blush" ] },
+            "loadOptionsKey": "proposalProtectOptions",
+            "options": [
+              { "option": "$proposal_refuse_key$", "isDefaultCancel": true, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "refuse_branch"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "proposal_q",
+            "question": "$proposal_question_key$",
+            "npcDecides": false,
+            "UISpec": { "portraitRefKey": "doer", "selfTags": [ "sex", "blush" ] },
+            "options": [
+              { "option": "sex_proposal_opt_accept", "Results": [{ "Type": "SleepSexAction", "arguments": ["proposal_accept"] }, { "Type": "JumpToLabel", "arguments": ["", "accepted"] }] },
+              { "option": "$proposal_refuse_key$", "isDefaultCancel": true, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "refuse_branch"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "refuse_branch",
+            "options": [
+              { "option": "morality allows force", "Results": [{ "Type": "SleepSexAction", "arguments": ["proposal_force"] }, { "Type": "JumpToLabel", "arguments": ["", "forced"] }] },
+              { "option": "dropped", "Results": [{ "Type": "SleepSexAction", "arguments": ["proposal_refuse"] }, { "Type": "JumpToLabel", "arguments": ["", "refused"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "forced",
+            "UISpec": { "portraitRefKey": "doer", "selfTags": [ "sex" ] },
+            "line": "sex_proposal_forced_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "accepted",
+            "UISpec": { "portraitRefKey": "doer", "selfTags": [ "sex", "happy" ] },
+            "line": "sex_proposal_accepted_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "refused",
+            "UISpec": { "portraitRefKey": "doer", "selfTags": [ "sex" ] },
+            "line": "sex_proposal_refused_line",
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  },
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "sex_proposal_question": "$doer.name$望着你，想要【$proposal_com$】。$proposal_protect_line$$proposal_replace_line$\n要答应吗？",
+        "sex_proposal_question_request": "$doer.name$望着你，请求你对$doer.name$【$proposal_com$】。$proposal_protect_line$$proposal_replace_line$\n要答应吗？",
+        "sex_proposal_protect_line": "\n（没有做保护措施）",
+        "sex_proposal_replace_line":"\n（这会取代：$acts$）",
+        "sex_proposal_opt_accept": "答应",
+        "sex_proposal_opt_refuse": "拒绝",
+        "sex_proposal_opt_refuse_forced": "拒绝（但无法阻止）",
+        "sex_proposal_accepted_line": "你答应了$doer.name$。",
+        "sex_proposal_refused_line": "你拒绝了$doer.name$。",
+        "sex_proposal_forced_line": "你拒绝了，$doer.name$却不管不顾地继续了下去。"
+      }
+    }
+  }
+}

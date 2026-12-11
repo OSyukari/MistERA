@@ -21,6 +21,7 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
     private const int ID_ToggleSchedule = -10;
     private const int ID_ToggleSpriteStates = -11;     // debug mode only: tree ImageSprite state axes of the target portrait
     private const int ID_TogglePhone = -12;            // shown when player carries an allow_remote_communication item
+    private const int ID_ToggleAutoAccept = -13;       // the scene's auto-accept of NPC proposals (Docs/Sex/Plan_NPCProposals.md D8)
 
     public RectTransform child;     // SexCom content root
     private Image image_bg;
@@ -768,6 +769,10 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
                 case ID_TogglePhone:
                     button.Initialize(this, new ButtonValidator_TogglePanel(this, SubPanel.Phone, button));
                     break;
+                case ID_ToggleAutoAccept:
+                    if (scr_System_CentralControl.current.isSafeMode) button.SelfRect.gameObject.SetActive(false);
+                    else button.Initialize(this, new ButtonValidator_AutoAcceptProposals(this, button));
+                    break;
                 default:
                     button.Initialize(this, button_alwaysValid);
                     break;
@@ -1083,6 +1088,43 @@ public class scr_Panel_SexComTarget : scr_Menu, IPointerEnterHandler, IPointerEx
         public void OnClickButton()
         {
             parent.ToggleHide();
+        }
+    }
+
+    /// <summary>
+    /// the player's scene's auto-accept of NPC proposals (Job_Sex_Group.autoAcceptProposals, Docs/Sex/Plan_NPCProposals.md
+    /// D8): on = proposals are added without the question, still one per turn. Disabled outside a sex scene.
+    /// </summary>
+    public class ButtonValidator_AutoAcceptProposals : ButtonValidator, I_ButtonClickable
+    {
+        scr_SelectableText button;
+        new scr_Panel_SexComTarget parent;
+
+        public ButtonValidator_AutoAcceptProposals(scr_Menu parent, scr_SelectableText button) : base(parent)
+        {
+            this.button = button;
+            this.parent = parent as scr_Panel_SexComTarget;
+            button.isButtonToggle = true;
+        }
+
+        public override bool IsButtonValid()
+        {
+            var job = parent.sexJob;
+            button.Toggle(true, job != null && job.autoAcceptProposals);
+            tooltip = LocalizeDictionary.QueryThenParse("ui_sex_autoAcceptProposals_tooltip");
+            if (job == null)
+            {
+                state = ButtonValidator_States.Invalid;
+                return false;
+            }
+            state = ButtonValidator_States.Valid;
+            return true;
+        }
+
+        public void OnClickButton()
+        {
+            var job = parent.sexJob;
+            if (job != null) job.autoAcceptProposals = !job.autoAcceptProposals;
         }
     }
 

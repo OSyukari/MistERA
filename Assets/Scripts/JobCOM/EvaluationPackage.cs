@@ -1822,6 +1822,15 @@ public partial class EvaluationPackage : I_ResultStorage
                 var message = Doer.Relationships.GetKOJOMessage_Suffix("_Begin", this, injectFallback);
                 if (message != null) results.Add(message);
             }
+            else if (Receiver == null && job is Job_Sex_Group)
+            {
+                // a solo act in a sex scene (masturbation) with no one to speak to: its own begin kojo, the doer as its own
+                // target as LogMessage_Kojo does (GetKOJOMessage) - that is what matches requireSelfOnly; no target would
+                // also match the partner variants ($target$ = null). Sex jobs only - other solo acts (resting, sleeping...)
+                // keep printing no begin kojo
+                var message = Doer.Relationships.GetKOJOMessage_Suffix("_Begin", this, Doer);
+                if (message != null) results.Add(message);
+            }
 
         }
         if (Receiver != null && Receiver.RefID != 0)
@@ -2221,6 +2230,27 @@ public partial class EvaluationPackage : I_ResultStorage
         value = 0;
         if (!TryGetPenetration(out var penetrator, out penetrated)) return false;
         return penetrated.TryGetLubricationDCModifier(out value, penetrator != null ? penetrator.SurfaceLiquidAmount : 0f);
+    }
+
+    /// <summary>
+    /// TryGetLubricationDCMod before the act's organs are picked (they are chosen at acceptance): each side's chosen organ,
+    /// else its first free candidate (ActOrganCandidates, PickActOrgan's free-first rule). Toy and item acts only once
+    /// picked. For previews: the command tooltip and the night-assault lube gate (Docs/SleepSex/Plan_NightAssaultEvent.md).
+    /// </summary>
+    public bool TryPreviewLubricationDCMod(out int value, out BodyInternal_Instance penetrated)
+    {
+        value = 0;
+        penetrated = null;
+        if (doerInternal != null && receiverInternal != null) return TryGetLubricationDCMod(out value, out penetrated);
+        if (targetCOM == null || Doer == null || p is ActionPackage_ItemSex || targetCOM is COM_SexToy) return false;
+        var d = doerInternal ?? FirstFreeActOrgan(true);
+        var r = receiverInternal ?? FirstFreeActOrgan(false);
+        if (d == null || r == null || d == r) return false;
+        BodyInternal_Instance penetrator;
+        if (d.canFuck && r.canBePenetrated) { penetrator = d; penetrated = r; }
+        else if (r.canFuck && d.canBePenetrated) { penetrator = r; penetrated = d; }
+        else return false;
+        return penetrated.TryGetLubricationDCModifier(out value, penetrator.SurfaceLiquidAmount);
     }
 
     /// <summary>

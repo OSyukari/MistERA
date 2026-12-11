@@ -1,0 +1,16 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "en-us": {
+        "sex_disturbance_notice_awake": "You faintly hear something going on nearby...",
+        "sex_disturbance_notice_woke": "As you wake, you can still faintly hear something going on nearby...",
+        "sex_disturbance_light_question": "Half asleep, you faintly hear something going on nearby...\nGet up and take a look?",
+        "sex_disturbance_opt_wake": "Get up and look",
+        "sex_disturbance_opt_sleep": "Keep sleeping",
+        "sex_disturbance_getting_up_line": "You roll over, slowly coming awake...",
+        "sex_disturbance_kept_sleeping_line": "You ignore it and drift back into deep sleep.",
+        "sex_disturbance_woke_line": "You rub your eyes and sit up."
+      }
+    }
+  }
+}

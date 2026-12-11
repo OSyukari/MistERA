@@ -150,7 +150,8 @@
     "fertility": 1.2,
     "fertilizationChance": 0.32,
     "ovumLifespanMinutes": 1440,
-    "_cycleStatusIDs_note": "intentionally left unconfigured (empty = feature off): Estrus is modeled on animal heat cycles, not menstruation - real estrus-cycle animals don't shed a uterine lining or get a hormonal PMS-equivalent, so the human PMS statuses don't have a biological analogue here. Revisit with heat-appropriate content (anticipation/restlessness during Proestrus, possibly frustration if Estrus passes unmated) instead of reusing chara_status_pms_*.",
+    "_cycleStatusIDs_note": "indexed by EstrusStatus: None=0, PrePuberty=1, Proestrus=2, Estrus=3, Interestrus=4, Pregnant=5, PostPregnancy=6. Heat statuses drive hidden lust (stats_derived_lustBaseline/lustGrowthRate); demons use the higher out-of-heat target (chara_status_heat_quiet_demon). No PMS analogue: estrus-cycle animals don't shed a uterine lining.",
+    "cycleStatusIDs": ["chara_status_heat_quiet_demon", "chara_status_heat_quiet_demon", "chara_status_heat_proestrus", "chara_status_heat", "chara_status_heat_quiet_demon", "chara_status_heat_quiet_demon", "chara_status_heat_quiet_demon"],
     "_pregnancyStatusIDs_note": "indexed by OvumState: Default=0, Aborted=1, Fertilized=2, Implanted=3, First_trimester=4, Second_trimester=5, Third_trimester=6, Final=7, Final_RequireHelp=8, IntenseLabor=9. Foetus durations are 0.5x human (ageMultiplier 0.5, ~35d/49d/42d trimesters). Gestation discomfort isn't tied to the menstrual mechanism the way PMS is, so reusing the shared statuses here is fine",
     "pregnancyStatusIDs": ["", "", "", "", "chara_status_pregnancy_t1", "chara_status_pregnancy_t2", "chara_status_pregnancy_t3", "", ""],
     "_postpartumDays_note": "scaled by ageMultiplier (0.5x human) to match demon's faster hormonal pacing",
@@ -206,7 +207,8 @@
     "fertility": 3.5,
     "fertilizationChance": 0.70,
     "ovumLifespanMinutes": 1440,
-    "_cycleStatusIDs_note": "intentionally left unconfigured (empty = feature off): Estrus is modeled on animal heat cycles, not menstruation - real estrus-cycle animals don't shed a uterine lining or get a hormonal PMS-equivalent, so the human PMS statuses don't have a biological analogue here. Revisit with heat-appropriate content (anticipation/restlessness during Proestrus, possibly frustration if Estrus passes unmated) instead of reusing chara_status_pms_*.",
+    "_cycleStatusIDs_note": "indexed by EstrusStatus: None=0, PrePuberty=1, Proestrus=2, Estrus=3, Interestrus=4, Pregnant=5, PostPregnancy=6. Heat statuses drive hidden lust (stats_derived_lustBaseline/lustGrowthRate): drained outside heat, spiking in Estrus. No PMS analogue: estrus-cycle animals don't shed a uterine lining.",
+    "cycleStatusIDs": ["chara_status_heat_quiet", "chara_status_heat_quiet", "chara_status_heat_proestrus", "chara_status_heat", "chara_status_heat_quiet", "chara_status_heat_quiet", "chara_status_heat_quiet"],
     "_pregnancyStatusIDs_note": "indexed by OvumState: Default=0, Aborted=1, Fertilized=2, Implanted=3, First_trimester=4, Second_trimester=5, Third_trimester=6, Final=7, Final_RequireHelp=8, IntenseLabor=9. Foetus trimesters are ~17d/21d/21d (~69d total gestation). Gestation discomfort isn't tied to the menstrual mechanism the way PMS is, so reusing the shared statuses here is fine",
     "pregnancyStatusIDs": ["", "", "", "", "chara_status_pregnancy_t1", "chara_status_pregnancy_t2", "chara_status_pregnancy_t3", "", ""],
     "_postpartumDays_note": "scaled by ageMultiplier (0.9x human)",
@@ -233,7 +235,9 @@
     "ovulationQuantityVariation": 800,
     "fertility": 5.5,
     "fertilizationChance": 0.65,
-    "ovumLifespanMinutes": 4320
+    "ovumLifespanMinutes": 4320,
+    "_cycleStatusIDs_note": "indexed by EstrusStatus: None=0, PrePuberty=1, Proestrus=2, Estrus=3, Interestrus=4, Pregnant=5, PostPregnancy=6",
+    "cycleStatusIDs": ["chara_status_heat_quiet", "chara_status_heat_quiet", "chara_status_heat_proestrus", "chara_status_heat", "chara_status_heat_quiet", "chara_status_heat_quiet", "chara_status_heat_quiet"]
 },
 {
     "baseID": "foxgirl",
@@ -256,7 +260,9 @@
     "ovulationQuantityVariation": 500,
     "fertility": 4.5,
     "fertilizationChance": 0.60,
-    "ovumLifespanMinutes": 2880
+    "ovumLifespanMinutes": 2880,
+    "_cycleStatusIDs_note": "indexed by EstrusStatus: None=0, PrePuberty=1, Proestrus=2, Estrus=3, Interestrus=4, Pregnant=5, PostPregnancy=6",
+    "cycleStatusIDs": ["chara_status_heat_quiet", "chara_status_heat_quiet", "chara_status_heat_proestrus", "chara_status_heat", "chara_status_heat_quiet", "chara_status_heat_quiet", "chara_status_heat_quiet"]
 },
 {
     "baseID": "rabbitgirl",
@@ -280,7 +286,9 @@
     "fertility": 6.0,
     "fertilizationChance": 0.85,
     "ovumLifespanMinutes": 720,
-    "climaxOvulationThreshold": 40
+    "climaxOvulationThreshold": 40,
+    "_cycleStatusIDs_note": "indexed by EstrusStatus: None=0, PrePuberty=1, Proestrus=2, Estrus=3, Interestrus=4, Pregnant=5, PostPregnancy=6",
+    "cycleStatusIDs": ["chara_status_heat_quiet", "chara_status_heat_quiet", "chara_status_heat_proestrus", "chara_status_heat", "chara_status_heat_quiet", "chara_status_heat_quiet", "chara_status_heat_quiet"]
 }
         ]
     },

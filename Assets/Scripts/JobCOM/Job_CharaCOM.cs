@@ -143,9 +143,19 @@ public class Job_CharaCOM : Job
                 actorJobComplete.Add(c.RefID);
                 return false;
             }
+            else if (desiredCOM.comTags.Contains(HeatApproachUtility.Tag_HeatApproach) && Owner == scr_System_CampaignManager.current.Player
+                && HeatApproachUtility.TryHandOffToPlayer(c, Owner, desiredCOM))
+            {   // an NPC's heat step on the awake player: the player decides (Docs/Heat/Plan_HeatApproach.md §7)
+                ss += "|heat step on the player - handed to the player's event, releasing|";
+                actorJobComplete.Add(c.RefID);
+                return false;
+            }
             else
             {
                 ActionPackage newP = new ActionPackage_Interaction(this, desiredCOM, new List<int>() { c.RefID }, new List<int>() { Owner.RefID }, -1);
+                // the player allowed this heat step (OnNPCHeatApproachPlayer): accepted without a roll
+                if (desiredCOM.comTags.Contains(HeatApproachUtility.Tag_HeatApproach) && HeatApproachUtility.ConsumePlayerAllowed(c))
+                    newP.acceptOnNextRequest = true;
                 if (!newP.Validate())
                 {
                     ss += "cannot pass package validation, releasing: " + newP.FailureReason + " " + String.Join("; ", newP.tooltip);

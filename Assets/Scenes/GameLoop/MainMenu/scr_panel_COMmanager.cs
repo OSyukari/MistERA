@@ -1665,7 +1665,7 @@ public class scr_panel_COMmanager : scr_Menu
             index = 10;
             return false;
         }
-        if (com is COM_ItemFolder && com.childCOMs.Count > 0)
+        if (com is COM_Folder && com.childCOMs.Count > 0)
         {
             bool anyChildVisible = false;
             for (int c = 0; c < com.childCOMs.Count; c++)
@@ -2410,14 +2410,14 @@ public class scr_panel_COMmanager : scr_Menu
                 //this.text.gameObject.SetActive(false);
                 display = false;
             }
-            else if ((com.GenerateCOM != null || com is COM_ItemFolder) && !job.AnyComPassesFactionOrInventoryCheck(com.childCOMs, package))
+            else if ((com.GenerateCOM != null || com is COM_Folder) && !job.AnyComPassesFactionOrInventoryCheck(com.childCOMs, package))
             {
                 // Children exist structurally, but none currently pass faction/inventory check (e.g. no
                 // item in a reachable faction right now) - invalid, but respects this COM's own
                 // HideWhenInvalid setting (no hidingOverride) rather than forcing a hide.
                 returnVal = false;
                 tooltip += "command has children but none currently pass faction/inventory check";
-                if (com is COM_ItemFolder && !scr_System_CampaignManager.current.displaySex && com.childCOMs.Count > 0
+                if (com is COM_Folder && !scr_System_CampaignManager.current.displaySex && com.childCOMs.Count > 0
                     && com.childCOMs.TrueForAll(c => c.comTags.Contains("sexOnly") || (c is COM_UseBodyEquipment eq && eq.sexOnlyWhenBorrowed)))
                 {
                     display = false;
@@ -2586,7 +2586,8 @@ public class scr_panel_COMmanager : scr_Menu
 
             bool upgradeMenu = OpensUpgradePanel();
             text.linkText = package is ActionPackage_ItemSex ? package.ButtonDisplayName : ResolvedTooltipLink(package.targetCOM, text.linkText);
-            text.SetText(upgradeMenu ? package.ButtonDisplayName + "+" : package.ButtonDisplayName);
+            // "+" marks every button opening a panel: an ongoing act's upgrades, or a folder (OnClickButton's child panel)
+            text.SetText(upgradeMenu || OpensChildPanel() ? package.ButtonDisplayName + "+" : package.ButtonDisplayName);
 
             if (!COMRepeat)
             {
@@ -2688,11 +2689,17 @@ public class scr_panel_COMmanager : scr_Menu
             this.parent = null;
         }
 
+        /// <summary> Clicking opens the child panel: a folder (children, listed members or generated packages). </summary>
+        bool OpensChildPanel()
+        {
+            return allowChildPanel && package.targetCOM != null && (package.targetCOM.childCOMs.Count > 0 || package.targetCOM.GenerateAP != null);
+        }
+
         public void OnClickButton()
         {
 
             if (package.IsSexSceneEntry && !IsButtonValid()) return;
-            if (allowChildPanel && package.targetCOM != null && (package.targetCOM.childCOMs.Count > 0 || package.targetCOM.GenerateAP != null))
+            if (OpensChildPanel())
             {
                 // create panel
                 parent.LoadChildCOMPanel(job, package);

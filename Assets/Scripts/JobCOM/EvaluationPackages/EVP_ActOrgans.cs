@@ -27,6 +27,20 @@ public partial class EvaluationPackage
     static bool IsOccupiedForAct(BodyInternal_Instance organ, ActionPackage_ItemSex itemSex)
         => AutoUndressUtility.IsSlotOccupied(organ) && (itemSex == null || !itemSex.ExemptsOccupiedOrgan(organ));
 
+    /// <summary> the organ PickActOrgan would prefer on that side (a free candidate first), without picking it; null if none </summary>
+    BodyInternal_Instance FirstFreeActOrgan(bool doerSide)
+    {
+        var candidates = ActOrganCandidates(doerSide);
+        if (candidates.Count < 1) return null;
+        if (AutoUndressUtility.OccupancyApplies(targetCOM, p))
+        {
+            var itemSex = p as ActionPackage_ItemSex;
+            for (int i = 0; i < candidates.Count; i++)
+                if (!IsOccupiedForAct(candidates[i], itemSex)) return candidates[i];
+        }
+        return candidates[0];
+    }
+
     /// <summary>
     /// Sex auto-undress: that side's act organ whose slots hold occupying items the act takes out - the picked organ, or
     /// before the pick the one PickActOrgan would use (unoccupied candidates first). Null when nothing needs taking out.

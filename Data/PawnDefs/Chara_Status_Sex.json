@@ -70,7 +70,9 @@
             "variationMode":{ 
                 "baselineVariation":{
                     "$type":"Status_Base+BaselineVariation_Linear, Assembly-CSharp",
-                    "baseValue":60, "decaySpeed":0.006
+                    "statID":"stats_derived_lustBaseline", "speedStatID":"stats_derived_lustGrowthRate",
+                    "baseValue":60, "decaySpeed":0.006,
+                    "_comment":"drifts toward stats_derived_lustBaseline (default 60) at decaySpeed x stats_derived_lustGrowthRate (default 1.0) per minute; baseValue is the fallback when the target stat is missing"
                 }
             } ,
             "variants":[

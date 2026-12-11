@@ -288,9 +288,14 @@ public class TryChangeLocaleNode : FindJobNode
         return false;
     }
 }
-public class TryFindSexNode_Animal : FindJobNode
+/// <summary>
+/// Caged breeder (Docs/Heat/Plan_HeatApproach.md §4.1): an animal restrained in furniture (a breeding cage) breeds whoever
+/// it can reach once rested. Restrained only and ranked below the rest node on purpose, so its cycle is rest until full,
+/// breed, sleep, eat. Free-roaming animals use TryFindHeatTargetNode_Animal instead.
+/// </summary>
+public class TryFindCagedBreederNode : FindJobNode
 {
-    public TryFindSexNode_Animal()
+    public TryFindCagedBreederNode()
     {
         Tags.Add("nsfw");
     }

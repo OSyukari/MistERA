@@ -1,0 +1,77 @@
+{
+  "_comment": "A sex scene starting in the player's location, out of sight (SleepDisturbanceUtility, Docs/Heat/Plan_HeatApproach.md §10). Self = the player. C# loads the label: notice_awake (awake when it starts), light_q (asleep with it queued, now in light sleep: get up -> disturb_queue_wake, woken a random 10-40 min later via woke_branch), woke_branch (that queued wake-up point: disturb_wake interrupts the sleep), notice_woke (waking up for any reason while a queued scene still goes on).",
+  "Events": {
+    "list": [
+      {
+        "ID": "OnSexDisturbance",
+        "allowDuplicate": true,
+        "cooldownRestrictSelf": false,
+        "cooldownRestrictTarget": false,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "notice_awake",
+            "line": "sex_disturbance_notice_awake",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "notice_woke",
+            "line": "sex_disturbance_notice_woke",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "light_q",
+            "question": "sex_disturbance_light_question",
+            "npcDecides": false,
+            "options": [
+              { "option": "sex_disturbance_opt_wake", "Results": [{ "Type": "SleepSexAction", "arguments": ["disturb_queue_wake"] }, { "Type": "JumpToLabel", "arguments": ["", "getting_up"] }] },
+              { "option": "sex_disturbance_opt_sleep", "isDefaultCancel": true, "Results": [{ "Type": "JumpToLabel", "arguments": ["", "kept_sleeping"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "getting_up",
+            "line": "sex_disturbance_getting_up_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "kept_sleeping",
+            "line": "sex_disturbance_kept_sleeping_line",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "woke_branch",
+            "options": [
+              { "option": "wake up", "Results": [{ "Type": "SleepSexAction", "arguments": ["disturb_wake"] }, { "Type": "JumpToLabel", "arguments": ["", "woke"] }] },
+              { "option": "already awake", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "woke"] }] }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "woke",
+            "line": "sex_disturbance_woke_line",
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  },
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "sex_disturbance_notice_awake": "附近似乎隐约传来了什么动静……",
+        "sex_disturbance_notice_woke": "醒来时，附近似乎还隐约传来什么动静……",
+        "sex_disturbance_light_question": "半睡半醒间，你隐约听到附近传来了什么动静……\n要起来看看吗？",
+        "sex_disturbance_opt_wake": "起来看看",
+        "sex_disturbance_opt_sleep": "继续睡",
+        "sex_disturbance_getting_up_line": "你翻了个身，意识一点点清醒过来……",
+        "sex_disturbance_kept_sleeping_line": "你没有理会，又沉沉睡去。",
+        "sex_disturbance_woke_line": "你揉了揉眼睛，从床上坐了起来。"
+      }
+    }
+  }
+}

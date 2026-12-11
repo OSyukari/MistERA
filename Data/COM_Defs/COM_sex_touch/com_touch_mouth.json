@@ -1,0 +1,320 @@
+{
+    "_doc": "Breast, mouth and crotch touch commands (Docs/Heat/Plan_HeatApproach.md §5.2), listed in the body-part folders (comFolder, COM_touch_folders.json). Mouth / nose commands are open to animals and humans: permissionTagsByDoerRace asks permission_intimacy_high from a non-animal doer, an animal doer stays on the touch tiers (lick face / feet are tagged safe: Intimacy Low; the others get the automatic 'unsafe': Intimacy Medium) - §8b. heatApproach + heat_step_approach / heat_step_crotch: the commands TryFindHeatTargetNode_Animal picks by its target's Lust (§4.2); a refusal while the receiver is in heat follows §6 (refusedLustGain).",
+    "COMs": {
+        "list": [
+            {
+                "parentCOMID": "com_touch_unsafe_base",
+                "ID": "com_touch_breast_caress",
+                "comFolder": "com_folder_breast",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_touch_breast_caress_displayName",
+                "timeScale": 2,
+                "comTags": ["touch", "massage", "intimacy"],
+                "requirements": {
+                    "requirement": {
+                        "doerCount": 1, "receiverCount": 1,
+                        "req_Doers": { "BodyTags": ["arm"] },
+                        "req_Receivers": { "BodyTags": ["breast"], "requireConscious": false, "requireAction": false }
+                    }
+                },
+                "results_EP": { "results_character": [ { "entry_results": { "modifyStatusValue": { "statusID": "chara_status_lust_hidden", "value": 1 } } } ] },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 19,
+                    "actModifiers": {
+                        "enabled": true, "totalMin": 0, "totalMax": 11,
+                        "terms": [
+                            {"source": "PartnerGoodwill", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -2, "min": 0, "max": 2},
+                            {"source": "PartnerTrust", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -1, "min": 0, "max": 3},
+                            {"source": "PartnerDesire", "appliesTo": "BothDeciders", "scale": 0.04, "offset": -2, "min": 0, "max": 8}
+                        ]
+                    }
+                },
+                "DifficultyCheck": { "baseD20Check": 15 },
+                "description_begin": { "Entries": [ { "keepLooking": true, "texts": ["com_touch_breast_caress_begin_1", "com_touch_breast_caress_begin_2", "com_touch_breast_caress_begin_3"] } ] },
+                "description_ongoing": { "Entries": [ { "keepLooking": true, "texts": ["com_touch_breast_caress_ongoing_1", "com_touch_breast_caress_ongoing_2", "com_touch_breast_caress_ongoing_3"] } ] },
+                "description_remove": { "Entries": [ { "keepLooking": true, "texts": ["com_touch_breast_caress_remove_1", "com_touch_breast_caress_remove_2", "com_touch_breast_caress_remove_3"] } ] }
+            },
+            {
+                "parentCOMID": "com_touch_unsafe_base",
+                "ID": "com_touch_nipple_pinch",
+                "comFolder": "com_folder_breast",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_touch_nipple_pinch_displayName",
+                "timeScale": 2,
+                "comTags": ["touch", "massage", "intimacy"],
+                "requirements": {
+                    "requirement": {
+                        "doerCount": 1, "receiverCount": 1,
+                        "req_Doers": { "BodyTags": ["arm"] },
+                        "req_Receivers": { "BodyTags": ["breast"], "requireConscious": false, "requireAction": false }
+                    }
+                },
+                "results_EP": { "results_character": [ { "entry_results": { "modifyStatusValue": { "statusID": "chara_status_lust_hidden", "value": 1.5 } } } ] },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 20,
+                    "actModifiers": {
+                        "enabled": true, "totalMin": 0, "totalMax": 11,
+                        "terms": [
+                            {"source": "PartnerGoodwill", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -2, "min": 0, "max": 2},
+                            {"source": "PartnerTrust", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -1, "min": 0, "max": 3},
+                            {"source": "PartnerDesire", "appliesTo": "BothDeciders", "scale": 0.04, "offset": -2, "min": 0, "max": 8}
+                        ]
+                    }
+                },
+                "DifficultyCheck": { "baseD20Check": 15 },
+                "description_begin": { "Entries": [ { "keepLooking": true, "texts": ["com_touch_nipple_pinch_begin_1", "com_touch_nipple_pinch_begin_2", "com_touch_nipple_pinch_begin_3"] } ] },
+                "description_ongoing": { "Entries": [ { "keepLooking": true, "texts": ["com_touch_nipple_pinch_ongoing_1", "com_touch_nipple_pinch_ongoing_2", "com_touch_nipple_pinch_ongoing_3"] } ] },
+                "description_remove": { "Entries": [ { "keepLooking": true, "texts": ["com_touch_nipple_pinch_remove_1", "com_touch_nipple_pinch_remove_2", "com_touch_nipple_pinch_remove_3"] } ] }
+            },
+            {
+                "parentCOMID": "com_touch_unsafe_base",
+                "ID": "com_lick_breast",
+                "comFolder": "com_folder_breast",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_lick_breast_displayName",
+                "timeScale": 2,
+                "comTags": ["touch", "intimacy", "lick"],
+                "permissionTagsByDoerRace": [ { "forbidRaceKeywords": ["animal"], "comTags": ["permission_intimacy_high"] } ],
+                "requirements": {
+                    "requirement": {
+                        "doerCount": 1, "receiverCount": 1,
+                        "req_Doers": { "BodyTags": ["mouth"] },
+                        "req_Receivers": { "BodyTags": ["breast"], "minRevealingScore": 1, "requireConscious": false, "requireAction": false }
+                    }
+                },
+                "results_EP": { "results_character": [ { "entry_results": { "modifyStatusValue": { "statusID": "chara_status_lust_hidden", "value": 1.5 } } } ] },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 20,
+                    "actModifiers": {
+                        "enabled": true, "totalMin": 0, "totalMax": 11,
+                        "terms": [
+                            {"source": "PartnerGoodwill", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -2, "min": 0, "max": 2},
+                            {"source": "PartnerTrust", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -1, "min": 0, "max": 3},
+                            {"source": "PartnerDesire", "appliesTo": "BothDeciders", "scale": 0.04, "offset": -2, "min": 0, "max": 8}
+                        ]
+                    }
+                },
+                "DifficultyCheck": { "baseD20Check": 15 },
+                "description_begin": { "Entries": [ { "keepLooking": true, "texts": ["com_lick_breast_begin_1", "com_lick_breast_begin_2", "com_lick_breast_begin_3"] } ] },
+                "description_ongoing": { "Entries": [ { "keepLooking": true, "texts": ["com_lick_breast_ongoing_1", "com_lick_breast_ongoing_2", "com_lick_breast_ongoing_3"] } ] },
+                "description_remove": { "Entries": [ { "keepLooking": true, "texts": ["com_lick_breast_remove_1", "com_lick_breast_remove_2", "com_lick_breast_remove_3"] } ] }
+            },
+            {
+                "parentCOMID": "com_touch_unsafe_base",
+                "ID": "com_lick_face",
+                "comFolder": "com_folder_head",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_lick_face_displayName",
+                "timeScale": 2,
+                "comTags": ["touch", "safe", "intimacy", "lick", "heatApproach", "heat_step_approach"],
+                "permissionTagsByDoerRace": [ { "forbidRaceKeywords": ["animal"], "comTags": ["permission_intimacy_high"] } ],
+                "refusedLustGain": 1,
+                "requirements": {
+                    "requirement": {
+                        "doerCount": 1, "receiverCount": 1,
+                        "req_Doers": { "BodyTags": ["mouth"] },
+                        "req_Receivers": { "BodyTags": ["head"], "requireConscious": false, "requireAction": false }
+                    }
+                },
+                "results_EP": { "results_character": [ { "entry_results": { "modifyStatusValue": { "statusID": "chara_status_lust_hidden", "value": 0.5 } } } ] },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 15,
+                    "actModifiers": {
+                        "enabled": true, "totalMin": 0, "totalMax": 6,
+                        "terms": [
+                            {"source": "PartnerGoodwill", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -1, "min": 0, "max": 4},
+                            {"source": "PartnerTrust", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -0.5, "min": 0, "max": 3}
+                        ]
+                    }
+                },
+                "DifficultyCheck": { "baseD20Check": 10 },
+                "description_begin": { "Entries": [ { "keepLooking": true, "texts": ["com_lick_face_begin_1", "com_lick_face_begin_2", "com_lick_face_begin_3"] } ] },
+                "description_ongoing": { "Entries": [ { "keepLooking": true, "texts": ["com_lick_face_ongoing_1", "com_lick_face_ongoing_2", "com_lick_face_ongoing_3"] } ] },
+                "description_remove": { "Entries": [ { "keepLooking": true, "texts": ["com_lick_face_remove_1", "com_lick_face_remove_2", "com_lick_face_remove_3"] } ] }
+            },
+            {
+                "parentCOMID": "com_touch_unsafe_base",
+                "ID": "com_lick_feet",
+                "comFolder": "com_folder_feet",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_lick_feet_displayName",
+                "timeScale": 2,
+                "comTags": ["touch", "safe", "intimacy", "lick", "heatApproach", "heat_step_approach"],
+                "permissionTagsByDoerRace": [ { "forbidRaceKeywords": ["animal"], "comTags": ["permission_intimacy_high"] } ],
+                "refusedLustGain": 1,
+                "requirements": {
+                    "requirement": {
+                        "doerCount": 1, "receiverCount": 1,
+                        "req_Doers": { "BodyTags": ["mouth"] },
+                        "req_Receivers": { "BodyTags": ["feet"], "requireConscious": false, "requireAction": false }
+                    }
+                },
+                "results_EP": { "results_character": [ { "entry_results": { "modifyStatusValue": { "statusID": "chara_status_lust_hidden", "value": 0.7 } } } ] },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 16,
+                    "actModifiers": {
+                        "enabled": true, "totalMin": 0, "totalMax": 6,
+                        "terms": [
+                            {"source": "PartnerGoodwill", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -1.5, "min": 0, "max": 3},
+                            {"source": "PartnerTrust", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -1, "min": 0, "max": 3}
+                        ]
+                    }
+                },
+                "DifficultyCheck": { "baseD20Check": 11 },
+                "description_begin": { "Entries": [ { "keepLooking": true, "texts": ["com_lick_feet_begin_1", "com_lick_feet_begin_2", "com_lick_feet_begin_3"] } ] },
+                "description_ongoing": { "Entries": [ { "keepLooking": true, "texts": ["com_lick_feet_ongoing_1", "com_lick_feet_ongoing_2", "com_lick_feet_ongoing_3"] } ] },
+                "description_remove": { "Entries": [ { "keepLooking": true, "texts": ["com_lick_feet_remove_1", "com_lick_feet_remove_2", "com_lick_feet_remove_3"] } ] }
+            },
+            {
+                "parentCOMID": "com_touch_unsafe_base",
+                "ID": "com_sniff_crotch",
+                "comFolder": "com_folder_crotch",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_sniff_crotch_displayName",
+                "timeScale": 2,
+                "comTags": ["touch", "intimacy", "heatApproach", "heat_step_crotch"],
+                "permissionTagsByDoerRace": [ { "forbidRaceKeywords": ["animal"], "comTags": ["permission_intimacy_high"] } ],
+                "refusedLustGain": 1.5,
+                "requirements": {
+                    "requirement": {
+                        "doerCount": 1, "receiverCount": 1,
+                        "req_Doers": { "BodyTags": ["head"] },
+                        "req_Receivers": { "BodyTags": ["lower"], "requireConscious": false, "requireAction": false }
+                    }
+                },
+                "results_EP": { "results_character": [ { "entry_results": { "modifyStatusValue": { "statusID": "chara_status_lust_hidden", "value": 1 } } } ] },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 18,
+                    "actModifiers": {
+                        "enabled": true, "totalMin": 0, "totalMax": 8,
+                        "terms": [
+                            {"source": "PartnerGoodwill", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -2, "min": 0, "max": 2},
+                            {"source": "PartnerTrust", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -1, "min": 0, "max": 3},
+                            {"source": "PartnerDesire", "appliesTo": "BothDeciders", "scale": 0.04, "offset": -2, "min": 0, "max": 5}
+                        ]
+                    }
+                },
+                "DifficultyCheck": { "baseD20Check": 12 },
+                "description_begin": { "Entries": [ { "keepLooking": true, "texts": ["com_sniff_crotch_begin_1", "com_sniff_crotch_begin_2", "com_sniff_crotch_begin_3"] } ] },
+                "description_ongoing": { "Entries": [ { "keepLooking": true, "texts": ["com_sniff_crotch_ongoing_1", "com_sniff_crotch_ongoing_2", "com_sniff_crotch_ongoing_3"] } ] },
+                "description_remove": { "Entries": [ { "keepLooking": true, "texts": ["com_sniff_crotch_remove_1", "com_sniff_crotch_remove_2", "com_sniff_crotch_remove_3"] } ] }
+            },
+            {
+                "parentCOMID": "com_touch_unsafe_base",
+                "ID": "com_nuzzle_crotch",
+                "comFolder": "com_folder_crotch",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_nuzzle_crotch_displayName",
+                "timeScale": 2,
+                "comTags": ["touch", "intimacy", "heatApproach", "heat_step_crotch"],
+                "permissionTagsByDoerRace": [ { "forbidRaceKeywords": ["animal"], "comTags": ["permission_intimacy_high"] } ],
+                "refusedLustGain": 2,
+                "requirements": {
+                    "requirement": {
+                        "doerCount": 1, "receiverCount": 1,
+                        "req_Doers": { "BodyTags": ["head"] },
+                        "req_Receivers": { "BodyTags": ["lower"], "requireConscious": false, "requireAction": false }
+                    }
+                },
+                "results_EP": { "results_character": [ { "entry_results": { "modifyStatusValue": { "statusID": "chara_status_lust_hidden", "value": 1.5 } } } ] },
+                "AcceptanceCheck": {
+                    "baseAcceptanceValue": 19,
+                    "actModifiers": {
+                        "enabled": true, "totalMin": 0, "totalMax": 8,
+                        "terms": [
+                            {"source": "PartnerGoodwill", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -2, "min": 0, "max": 2},
+                            {"source": "PartnerTrust", "appliesTo": "BothDeciders", "scale": 0.05, "offset": -1, "min": 0, "max": 3},
+                            {"source": "PartnerDesire", "appliesTo": "BothDeciders", "scale": 0.04, "offset": -2, "min": 0, "max": 5}
+                        ]
+                    }
+                },
+                "DifficultyCheck": { "baseD20Check": 13 },
+                "description_begin": { "Entries": [ { "keepLooking": true, "texts": ["com_nuzzle_crotch_begin_1", "com_nuzzle_crotch_begin_2", "com_nuzzle_crotch_begin_3"] } ] },
+                "description_ongoing": { "Entries": [ { "keepLooking": true, "texts": ["com_nuzzle_crotch_ongoing_1", "com_nuzzle_crotch_ongoing_2", "com_nuzzle_crotch_ongoing_3"] } ] },
+                "description_remove": { "Entries": [ { "keepLooking": true, "texts": ["com_nuzzle_crotch_remove_1", "com_nuzzle_crotch_remove_2", "com_nuzzle_crotch_remove_3"] } ] }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_touch_breast_caress_displayName": "抚摸胸部",
+                "com_touch_breast_caress_begin_1": "$doer.firstname$伸手覆上$receiver.firstname$的胸口，轻轻揉了起来。",
+                "com_touch_breast_caress_begin_2": "$doer.firstname$的手掌贴上$receiver.firstname$的胸部，缓缓抚摸。",
+                "com_touch_breast_caress_begin_3": "$doer.firstname$把手放到$receiver.firstname$的胸前，开始慢慢揉动。",
+                "com_touch_breast_caress_ongoing_1": "$doer.firstname$还在揉着$receiver.firstname$的胸部。",
+                "com_touch_breast_caress_ongoing_2": "$doer.firstname$的手仍贴在$receiver.firstname$的胸口打着圈。",
+                "com_touch_breast_caress_ongoing_3": "$doer.firstname$还在一下下抚摸着$receiver.firstname$的胸部。",
+                "com_touch_breast_caress_remove_1": "$doer.firstname$把手从$receiver.firstname$的胸口收了回来。",
+                "com_touch_breast_caress_remove_2": "$doer.firstname$停下了揉着$receiver.firstname$胸部的手。",
+                "com_touch_breast_caress_remove_3": "$doer.firstname$松开了$receiver.firstname$的胸部。",
+
+                "com_touch_nipple_pinch_displayName": "捏乳头",
+                "com_touch_nipple_pinch_begin_1": "$doer.firstname$用指尖捏住了$receiver.firstname$的乳头。",
+                "com_touch_nipple_pinch_begin_2": "$doer.firstname$找准$receiver.firstname$胸前的突起，轻轻一捏。",
+                "com_touch_nipple_pinch_begin_3": "$doer.firstname$用两根手指夹住$receiver.firstname$的乳头揉捏起来。",
+                "com_touch_nipple_pinch_ongoing_1": "$doer.firstname$还在捏弄着$receiver.firstname$的乳头。",
+                "com_touch_nipple_pinch_ongoing_2": "$doer.firstname$的指尖仍夹着$receiver.firstname$的乳头不放。",
+                "com_touch_nipple_pinch_ongoing_3": "$doer.firstname$还在一下下拧着$receiver.firstname$的乳头。",
+                "com_touch_nipple_pinch_remove_1": "$doer.firstname$松开了捏着$receiver.firstname$乳头的手指。",
+                "com_touch_nipple_pinch_remove_2": "$doer.firstname$放开了$receiver.firstname$的乳头。",
+                "com_touch_nipple_pinch_remove_3": "$doer.firstname$把手指从$receiver.firstname$胸前移开了。",
+
+                "com_lick_breast_displayName": "舔胸部",
+                "com_lick_breast_begin_1": "$doer.firstname$凑近$receiver.firstname$的胸口，伸出舌头舔了上去。",
+                "com_lick_breast_begin_2": "$doer.firstname$的舌头沿着$receiver.firstname$的胸部舔过。",
+                "com_lick_breast_begin_3": "$doer.firstname$贴上$receiver.firstname$的胸前，用舌头来回舔弄。",
+                "com_lick_breast_ongoing_1": "$doer.firstname$还在舔着$receiver.firstname$的胸部。",
+                "com_lick_breast_ongoing_2": "$doer.firstname$的舌头仍在$receiver.firstname$的胸口打转。",
+                "com_lick_breast_ongoing_3": "$doer.firstname$还在一下下舔着$receiver.firstname$的胸前。",
+                "com_lick_breast_remove_1": "$doer.firstname$的舌头离开了$receiver.firstname$的胸口。",
+                "com_lick_breast_remove_2": "$doer.firstname$停下了舔弄，从$receiver.firstname$胸前抬起头。",
+                "com_lick_breast_remove_3": "$doer.firstname$不再舔$receiver.firstname$的胸部了。",
+
+                "com_lick_face_displayName": "舔脸",
+                "com_lick_face_begin_1": "$doer.firstname$凑上前，舔了舔$receiver.firstname$的脸。",
+                "com_lick_face_begin_2": "$doer.firstname$伸出舌头在$receiver.firstname$的脸颊上舔了一下。",
+                "com_lick_face_begin_3": "$doer.firstname$贴近$receiver.firstname$，舔起了对方的脸。",
+                "com_lick_face_ongoing_1": "$doer.firstname$还在舔着$receiver.firstname$的脸。",
+                "com_lick_face_ongoing_2": "$doer.firstname$的舌头一下下扫过$receiver.firstname$的脸颊。",
+                "com_lick_face_ongoing_3": "$doer.firstname$还凑在$receiver.firstname$脸边舔个不停。",
+                "com_lick_face_remove_1": "$doer.firstname$停下舔舐，离开了$receiver.firstname$的脸。",
+                "com_lick_face_remove_2": "$doer.firstname$不再舔$receiver.firstname$的脸了。",
+                "com_lick_face_remove_3": "$doer.firstname$从$receiver.firstname$脸边退开了。",
+
+                "com_lick_feet_displayName": "舔脚",
+                "com_lick_feet_begin_1": "$doer.firstname$低下头，舔了舔$receiver.firstname$的脚。",
+                "com_lick_feet_begin_2": "$doer.firstname$凑到$receiver.firstname$脚边，伸出舌头舔了上去。",
+                "com_lick_feet_begin_3": "$doer.firstname$的舌头沿着$receiver.firstname$的脚背舔过。",
+                "com_lick_feet_ongoing_1": "$doer.firstname$还在舔着$receiver.firstname$的脚。",
+                "com_lick_feet_ongoing_2": "$doer.firstname$的舌头仍在$receiver.firstname$的脚趾间来回。",
+                "com_lick_feet_ongoing_3": "$doer.firstname$还伏在$receiver.firstname$脚边舔个不停。",
+                "com_lick_feet_remove_1": "$doer.firstname$停下舔舐，离开了$receiver.firstname$的脚。",
+                "com_lick_feet_remove_2": "$doer.firstname$不再舔$receiver.firstname$的脚了。",
+                "com_lick_feet_remove_3": "$doer.firstname$从$receiver.firstname$脚边抬起了头。",
+
+                "com_sniff_crotch_displayName": "嗅胯下",
+                "com_sniff_crotch_begin_1": "$doer.firstname$把鼻子凑到$receiver.firstname$的胯下嗅了起来。",
+                "com_sniff_crotch_begin_2": "$doer.firstname$凑近$receiver.firstname$的两腿之间，用力闻了闻。",
+                "com_sniff_crotch_begin_3": "$doer.firstname$低下头，在$receiver.firstname$的胯间嗅来嗅去。",
+                "com_sniff_crotch_ongoing_1": "$doer.firstname$还在$receiver.firstname$的胯下嗅个不停。",
+                "com_sniff_crotch_ongoing_2": "$doer.firstname$的鼻子仍贴在$receiver.firstname$两腿之间。",
+                "com_sniff_crotch_ongoing_3": "$doer.firstname$还在闻着$receiver.firstname$胯间的气味。",
+                "com_sniff_crotch_remove_1": "$doer.firstname$把鼻子从$receiver.firstname$的胯下移开了。",
+                "com_sniff_crotch_remove_2": "$doer.firstname$不再嗅$receiver.firstname$的胯下了。",
+                "com_sniff_crotch_remove_3": "$doer.firstname$从$receiver.firstname$两腿之间抬起了头。",
+
+                "com_nuzzle_crotch_displayName": "蹭胯下",
+                "com_nuzzle_crotch_begin_1": "$doer.firstname$把头埋进$receiver.firstname$的胯下蹭了起来。",
+                "com_nuzzle_crotch_begin_2": "$doer.firstname$用鼻尖顶着$receiver.firstname$的两腿之间来回磨蹭。",
+                "com_nuzzle_crotch_begin_3": "$doer.firstname$凑到$receiver.firstname$胯间，一下下拱着蹭。",
+                "com_nuzzle_crotch_ongoing_1": "$doer.firstname$还在$receiver.firstname$的胯下蹭个不停。",
+                "com_nuzzle_crotch_ongoing_2": "$doer.firstname$的脸仍埋在$receiver.firstname$两腿之间磨蹭。",
+                "com_nuzzle_crotch_ongoing_3": "$doer.firstname$还在一下下拱着$receiver.firstname$的胯间。",
+                "com_nuzzle_crotch_remove_1": "$doer.firstname$把头从$receiver.firstname$的胯下抽了出来。",
+                "com_nuzzle_crotch_remove_2": "$doer.firstname$不再蹭$receiver.firstname$的胯下了。",
+                "com_nuzzle_crotch_remove_3": "$doer.firstname$从$receiver.firstname$两腿之间退开了。"
+            }
+        }
+    }
+}

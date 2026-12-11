@@ -5,15 +5,12 @@ using Newtonsoft.Json;
 /// "Use [item]" folder: one per item, built in Index_COM.LateInitialize from the authored template (com_useItem) for
 /// every item some command names in COM.itemFolder. Its children are those commands (ingest routes, condom commands),
 /// so the item is picked first and the way of using it second. Never executable itself - clicking it opens the child
-/// panel. Unlike a generator, it keeps its own button while it has children (isHiddenParent false).
+/// panel. Unlike a generator, it keeps its own button while it has children (isHiddenParent false - COM_Folder).
 /// </summary>
-public class COM_ItemFolder : COM
+public class COM_ItemFolder : COM_Folder
 {
     protected Item_Base baseItem = null;
     [JsonIgnore] public Item_Base InnerItem { get { return baseItem; } }
-
-    [JsonIgnore] public override bool isHiddenParent { get { return false; } }
-    [JsonIgnore] public override bool isValid { get { return childCOMs.Count > 0; } }
 
     /// <summary>Turns a copy of the template into the folder of item: ID template_itemID, shown.</summary>
     public void InitializeFolder(Item_Base item)

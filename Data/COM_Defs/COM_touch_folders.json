@@ -1,0 +1,73 @@
+{
+    "_doc": "Body-part folders of the touch commands (Docs/Heat/Plan_HeatApproach.md §5.1). A command joins one with comFolder; the folder is never executed (COM_Folder), it opens the child panel and shows as \"name+\". Tagged touch + safe: the touch area of the panel, kept in safe mode (an empty folder hides itself), and no automatic 'unsafe' tag. allowedDuringSex lets the folder show during sex when a member may (scr_panel_COMmanager.ValidateCOMByTags checks the members).",
+    "COMs": {
+        "list": [
+            {
+                "$type": "COM_Folder, Assembly-CSharp",
+                "ID": "com_folder_head",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_folder_head_displayName",
+                "comTags": ["touch", "safe", "allowedDuringSex"],
+                "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "req_Receivers": { "requireConscious": false, "requireAction": false } } },
+                "AcceptanceCheck": { "alwaysAccept": true }
+            },
+            {
+                "$type": "COM_Folder, Assembly-CSharp",
+                "ID": "com_folder_breast",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_folder_breast_displayName",
+                "comTags": ["touch", "safe", "allowedDuringSex"],
+                "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "req_Receivers": { "requireConscious": false, "requireAction": false } } },
+                "AcceptanceCheck": { "alwaysAccept": true }
+            },
+            {
+                "$type": "COM_Folder, Assembly-CSharp",
+                "ID": "com_folder_body",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_folder_body_displayName",
+                "comTags": ["touch", "safe", "allowedDuringSex"],
+                "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "req_Receivers": { "requireConscious": false, "requireAction": false } } },
+                "AcceptanceCheck": { "alwaysAccept": true }
+            },
+            {
+                "$type": "COM_Folder, Assembly-CSharp",
+                "ID": "com_folder_lower",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_folder_lower_displayName",
+                "comTags": ["touch", "safe", "allowedDuringSex"],
+                "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "req_Receivers": { "requireConscious": false, "requireAction": false } } },
+                "AcceptanceCheck": { "alwaysAccept": true }
+            },
+            {
+                "$type": "COM_Folder, Assembly-CSharp",
+                "ID": "com_folder_crotch",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_folder_crotch_displayName",
+                "comTags": ["touch", "safe", "allowedDuringSex"],
+                "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "req_Receivers": { "requireConscious": false, "requireAction": false } } },
+                "AcceptanceCheck": { "alwaysAccept": true }
+            },
+            {
+                "$type": "COM_Folder, Assembly-CSharp",
+                "ID": "com_folder_feet",
+                "ActionPackageClass": "ActionPackage_Interaction",
+                "displayName": "com_folder_feet_displayName",
+                "comTags": ["touch", "safe", "allowedDuringSex"],
+                "requirements": { "requirement": { "doerCount": 1, "receiverCount": 1, "req_Receivers": { "requireConscious": false, "requireAction": false } } },
+                "AcceptanceCheck": { "alwaysAccept": true }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_folder_head_displayName": "头部",
+                "com_folder_breast_displayName": "胸部",
+                "com_folder_body_displayName": "身体",
+                "com_folder_lower_displayName": "下身",
+                "com_folder_crotch_displayName": "胯下",
+                "com_folder_feet_displayName": "脚"
+            }
+        }
+    }
+}

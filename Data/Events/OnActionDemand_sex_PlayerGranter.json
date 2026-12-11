@@ -1,0 +1,109 @@
+{
+    "_doc": "The player as GRANTER of a demand (user 2026-12-10; Docs/Sex/Plan_NPCProposals.md): ActionPackage.SendDemandEvent starts this instead of the demand's own event (e.g. OnAPRefuse_Unprotected) when an NPC's act misses a demand-carrying permission the player grants - asked explicitly instead of the NPC requester deciding by itself. self = the requester (NPC), evTarget = the player. Code builds the condom answers into StoredOptions[demandOptions] (BuildCondomAnswers, worded from the granter's side - ActionPackage.PlayerGranterOptionKey): an immediate one puts it on now and the act resumes; the player putting it on them is the condom command (its own acceptance roll; the act does not resume by itself). Unavailable answers stay visible, disabled, with the reason. The event's own options: allow it this time (apCallback: every permission the demand covers granted as Temporary, the act resumes) or stop (the act does not resume). File name contains sex: safe mode skips it.",
+    "Events": {
+        "list": [
+            {
+                "ID": "OnAPDemand_PlayerGranter",
+                "SelfValidator": { "chara_conditions": [ { "parameters": [ "exists" ] } ] },
+                "events": [
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "_comment": "show this round's logs, then the question",
+                        "options": [
+                            {
+                                "option": "start",
+                                "Results": [
+                                    { "Type": "ExecuteCallback", "arguments": [ "eventStart" ] },
+                                    { "Type": "JumpToLabel", "arguments": [ "", "br_choice" ] }
+                                ]
+                            }
+                        ],
+                        "isLast": true
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+                        "label": "br_choice",
+                        "UISpec": { "portraitRefKey": "self", "selfTags": [ "aroused" ] },
+                        "question": "event_OnAPDemand_PlayerGranter_q",
+                        "loadOptionsKey": "demandOptions",
+                        "options": [
+                            {
+                                "option": "event_OnAPDemand_PlayerGranter_op_allow",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "br_allowed" ] } ]
+                            },
+                            {
+                                "option": "event_OnAPDemand_PlayerGranter_op_stop",
+                                "isDefaultCancel": true,
+                                "Results": [ { "Type": "JumpToLabel", "arguments": [ "", "br_end" ] } ]
+                            }
+                        ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "br_condom_self",
+                        "UISpec": { "portraitRefKey": "self", "selfTags": [ "relieved" ] },
+                        "isLast": true,
+                        "line": "event_OnAPDemand_PlayerGranter_condom_self"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "br_condom_partner",
+                        "UISpec": { "portraitRefKey": "self", "selfTags": [ "shy" ] },
+                        "isLast": true,
+                        "line": "event_OnAPDemand_PlayerGranter_condom_partner"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "br_condom_target",
+                        "UISpec": { "portraitRefKey": "self", "selfTags": [ "relieved" ] },
+                        "isLast": true,
+                        "line": "event_OnAPDemand_PlayerGranter_condom_target"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "br_condom_granter_self",
+                        "UISpec": { "portraitRefKey": "self", "selfTags": [ "relieved" ] },
+                        "isLast": true,
+                        "line": "event_OnAPDemand_PlayerGranter_condom_granter_self"
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "br_allowed",
+                        "UISpec": { "portraitRefKey": "self", "selfTags": [ "aroused", "happy" ] },
+                        "isLast": true,
+                        "line": "event_OnAPDemand_PlayerGranter_allowed",
+                        "Results": [ { "Type": "ExecuteCallback", "arguments": [ "apCallback" ] } ]
+                    },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+                        "label": "br_end",
+                        "UISpec": { "portraitRefKey": "self", "selfTags": [ "awkward" ] },
+                        "isLast": true,
+                        "line": "event_OnAPDemand_PlayerGranter_end",
+                        "Results": [ { "Type": "ExecuteCallback", "arguments": [ "failCallback" ] } ]
+                    }
+                ]
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "event_OnAPDemand_PlayerGranter_q": "$self.name$想就这样不做保护措施继续【$com_variant_name$】。\n要怎么办？",
+                "event_OnAPDemand_PlayerGranter_op_wearSelf": "让$self.name$戴上避孕套",
+                "event_OnAPDemand_PlayerGranter_op_targetHand": "用手给$self.name$戴上避孕套",
+                "event_OnAPDemand_PlayerGranter_op_targetMouth": "用嘴给$self.name$戴上避孕套",
+                "event_OnAPDemand_PlayerGranter_op_wearTarget": "让$self.name$给你戴上避孕套",
+                "event_OnAPDemand_PlayerGranter_op_targetSelf": "自己戴上避孕套",
+                "event_OnAPDemand_PlayerGranter_op_allow": "这次就不戴了",
+                "event_OnAPDemand_PlayerGranter_op_stop": "停下",
+                "event_OnAPDemand_PlayerGranter_condom_self": "$self.name$戴上了避孕套。",
+                "event_OnAPDemand_PlayerGranter_condom_partner": "你拿出避孕套，准备给$self.name$戴上。",
+                "event_OnAPDemand_PlayerGranter_condom_target": "$self.name$给你戴上了避孕套。",
+                "event_OnAPDemand_PlayerGranter_condom_granter_self": "你自己戴上了避孕套。",
+                "event_OnAPDemand_PlayerGranter_allowed": "你默许了，$self.name$没有再犹豫。",
+                "event_OnAPDemand_PlayerGranter_end": "你让$self.name$停了下来。"
+            }
+        }
+    }
+}

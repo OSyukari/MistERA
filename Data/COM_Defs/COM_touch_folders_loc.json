@@ -1,0 +1,14 @@
+{
+    "Dictionary": {
+        "Entries": {
+            "en-us": {
+                "com_folder_head_displayName": "Head",
+                "com_folder_breast_displayName": "Chest",
+                "com_folder_body_displayName": "Body",
+                "com_folder_lower_displayName": "Lower body",
+                "com_folder_crotch_displayName": "Crotch",
+                "com_folder_feet_displayName": "Feet"
+            }
+        }
+    }
+}

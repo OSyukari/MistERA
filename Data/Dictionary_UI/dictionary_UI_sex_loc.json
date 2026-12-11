@@ -69,7 +69,11 @@
                 "sidePanel_title_sexcom": "Training",
                 "womb_climax_ovulation": "Climax triggered $name$'s ovulation",
                 "ui_debug_tooltip2": "EX1. Global ejaculation volume x5\nEX2. Pregnancy rate ignores race restrictions\nEX3. Training commands that fail can be forced to succeed",
-                "ui_ap_CharaReqUtility_requireFertileWomb": "Requires $name$ to have a fertile womb"
+                "ui_ap_CharaReqUtility_requireFertileWomb": "Requires $name$ to have a fertile womb",
+
+                "ui_sex_autoAcceptProposals": "Auto-accept",
+                "ui_sex_autoAcceptProposals_tooltip": "When on, acts NPCs propose to you are accepted without asking\n(still at most one per turn; accepted acts can be cancelled at any time)",
+                "sex_proposal_upgrade_line": "$doer$ asks you for [$com$]."
             }
         }
     }

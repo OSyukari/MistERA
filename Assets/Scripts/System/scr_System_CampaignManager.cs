@@ -2190,6 +2190,8 @@ public class scr_System_CampaignManager : MonoBehaviour
 
         if (j is I_RequireSpecialTracker) specialUpdateJobs.Add(j.RefID);
         if (j is I_TemporaryJob) temporaryJobs.Add(j.RefID);
+        // a new sex scene disturbs light sleepers in its location (loading fills the index directly, not through here)
+        if (j is Job_Sex_Group newScene) SleepDisturbanceUtility.Emit(newScene);
         //Debug.Log("Registering job " + j.RefID);
         //index_JobReferenceIDCache = null;
         //Index_JobReferenceID.Add(j.RefID, j);

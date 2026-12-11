@@ -527,43 +527,6 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "npc_bedtime_request",
-            "options": [
-              {
-                "option": "request sex with the selected partner",
-                "Results": [{ "Type": "SleepSexAction", "arguments": ["validate_npc_awake_request"] }],
-                "apPreviews": [{ "doer": "doer", "receiver": "picked", "com": "com_interaction_initiateSex" }],
-                "apSuccessLabel": "npc_bedtime_request_accepted",
-                "apFailureLabel": "npc_bedtime_request_refused"
-              },
-              { "option": "request unavailable", "Results": [{ "Type": "JumpToLabel", "arguments": ["OnSleepComplete", "npc_bedtime_fallback"] }] }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "npc_bedtime_request_accepted",
-            "options": [
-              { "option": "continue accepted request", "Results": [{ "Type": "SleepSexAction", "arguments": ["start_bedtime_sex", "picked", "false"] }, { "Type": "JumpToLabel", "arguments": ["", "bedtime_sex_started"] }] },
-              { "option": "scene unavailable", "Results": [{ "Type": "JumpToLabel", "arguments": ["OnSleepComplete", "npc_bedtime_fallback"] }] }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
-            "label": "npc_bedtime_request_refused",
-            "line": "sleep_sex_refused_line",
-            "nextEventID": "OnSleepComplete",
-            "nextEntryLabel": "npc_bedtime_fallback"
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
-            "label": "npc_direct_bedtime",
-            "options": [
-              { "option": "direct NPC initiation", "Results": [{ "Type": "SleepSexAction", "arguments": ["route_npc_direct"] }] },
-              { "option": "target unavailable", "Results": [{ "Type": "JumpToLabel", "arguments": ["OnSleepComplete", "npc_bedtime_fallback"] }] }
-            ]
-          },
-          {
-            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
             "label": "bedtime_sex_start_sandbox",
             "options": [
               {
@@ -624,13 +587,7 @@
                   }
                 ]
               },
-              {
-                "option": "NPC joining selected sleeper",
-                "self_chara_conditions": [{ "parameters": ["excludePlayer"] }],
-                "target_chara_conditions": { "picked": [{ "parameters": ["exists"] }] },
-                "Results": [{ "Type": "SleepSexAction", "arguments": ["route_npc_sleeper"] }]
-              },
-              { "option": "target unavailable", "Results": [{ "Type": "JumpToLabel", "arguments": ["OnSleepComplete", "npc_bedtime_fallback"] }] }
+              { "option": "not the player", "Results": [{ "Type": "JumpToLabel", "arguments": ["", "jump_to_sleep_end"] }] }
             ]
           },
           {
@@ -1981,7 +1938,7 @@
       },
       {
         "ID": "OnNPCSexApproachPlayer",
-        "_comment": "An NPC's com_interaction_initiateSex reaching the player (SleepSexUtility.TryHandOffToPlayer, Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.6). Self = the NPC, doer = NPC, picked/partner = player. C# loads the entry label: sleeping_intro (appendStrings for passive simplified_sex already set) or request_q. Refusing goes by the NPC's morality (try_force_player -> forced_intro -> simplified_sex), as an NPC target's refusal does (SleepSexUtility.TryResolveRefusedSexEntry).",
+        "_comment": "An NPC's com_interaction_initiateSex reaching the player (SleepSexUtility.TryHandOffToPlayer, Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.6). Self = the NPC, doer = NPC, picked/partner = player. C# loads the entry label: sleeping_intro (appendStrings for night_assault_sex already set) or request_q. Refusing goes by the NPC's morality (try_force_player -> forced_intro -> night_assault_sex, Docs/SleepSex/Plan_NightAssaultEvent.md), as an NPC target's refusal does (SleepSexUtility.TryResolveRefusedSexEntry).",
         "allowDuplicate": true,
         "cooldownRestrictSelf": false,
         "cooldownRestrictTarget": false,
@@ -1991,7 +1948,7 @@
             "label": "sleeping_intro",
             "UISpec": { "portraitRefKey": "doer" },
             "line": "npc_approach_sleeping_line",
-            "nextEventID": "simplified_sex",
+            "nextEventID": "night_assault_sex",
             "nextEntryLabel": "start"
           },
           {
@@ -2018,7 +1975,7 @@
             "label": "forced_intro",
             "UISpec": { "portraitRefKey": "doer" },
             "line": "npc_approach_forced_line",
-            "nextEventID": "simplified_sex",
+            "nextEventID": "night_assault_sex",
             "nextEntryLabel": "start"
           },
           {

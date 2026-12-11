@@ -1,0 +1,18 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "en-us": {
+        "sex_proposal_question": "$doer.name$ looks at you, wanting to [$proposal_com$].$proposal_protect_line$$proposal_replace_line$\nDo you accept?",
+        "sex_proposal_question_request": "$doer.name$ looks at you, asking you to do [$proposal_com$] to $doer.name$.$proposal_protect_line$$proposal_replace_line$\nDo you accept?",
+        "sex_proposal_protect_line": "\n(without protection)",
+        "sex_proposal_replace_line":"\n(This will replace: $acts$)",
+        "sex_proposal_opt_accept": "Accept",
+        "sex_proposal_opt_refuse": "Refuse",
+        "sex_proposal_opt_refuse_forced": "Refuse (but can't stop it)",
+        "sex_proposal_accepted_line": "You go along with $doer.name$.",
+        "sex_proposal_refused_line": "You turn $doer.name$ down.",
+        "sex_proposal_forced_line": "You refuse, but $doer.name$ goes ahead anyway."
+      }
+    }
+  }
+}

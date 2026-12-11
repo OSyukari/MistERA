@@ -232,6 +232,35 @@ public class COM: I_SerializationCallbackReceiver, hasCategory
     /// (equip/fit commands in the top item bar) from "com_sexUseItem" (handheld sex-toy commands in the sex grid).
     /// </summary>
     public string itemFolderTemplate = "";
+    /// <summary>
+    /// ID of the authored COM_Folder this command is listed under in the command panel (e.g. com_folder_breast). Display
+    /// only: it sets FolderCOM and hides the command from the top level (Index_COM.LateInitialize), parentCOMID stays the
+    /// inheritance / acceptance / kojo relation.
+    /// </summary>
+    public string comFolder = "";
+    /// <summary>The folder resolved from comFolder (Index_COM.LateInitialize), null = not in an authored folder.</summary>
+    [JsonIgnore][NonSerialized] public COM FolderCOM = null;
+
+    /// <summary>One permissionTagsByDoerRace entry: the doer's race keywords decide whether comTags join the permission check.</summary>
+    public class DoerRacePermissionTags
+    {
+        /// <summary>The doer has any of these race keywords (Trait_Requirement.GetRaceKeywords). Empty = no check.</summary>
+        public List<string> requireRaceKeywords = new List<string>();
+        /// <summary>The doer has none of these race keywords. Empty = no check.</summary>
+        public List<string> forbidRaceKeywords = new List<string>();
+        public List<string> comTags = new List<string>();
+    }
+    /// <summary>
+    /// Extra comTags seen by the permission rules only (EVP_Permissions.CollectPermissionBaseTags), picked by the doer's
+    /// race: e.g. licking needs only the touch tier from an animal but permission_intimacy_high from anyone else
+    /// (Docs/Heat/Plan_HeatApproach.md §8b). The command's own comTags are unchanged everywhere else.
+    /// </summary>
+    public List<DoerRacePermissionTags> permissionTagsByDoerRace = new List<DoerRacePermissionTags>();
+    /// <summary>
+    /// heatApproach commands: hidden lust the receiver still gains when she refuses while in heat (her body is getting
+    /// ready - HeatApproachUtility.ResolveRefusal, Docs/Heat/Plan_HeatApproach.md §6). 0 = none.
+    /// </summary>
+    public float refusedLustGain = 0f;
     [JsonIgnore] public virtual bool isHiddenParent
     {
         get

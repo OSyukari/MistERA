@@ -25,6 +25,7 @@
         {
             "parentCOMID":"com_touch_unsafe_base",
             "ID":"com_touch_butt",
+            "comFolder":"com_folder_lower",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_touch_butt_displayName_2",
             "timeScale":2,
@@ -140,6 +141,7 @@
         {
             "parentCOMID":"com_touch_unsafe_base",
             "ID":"com_touch_abdomen",
+            "comFolder":"com_folder_body",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_touch_abdomen_displayName_2",
             "timeScale":2,
@@ -257,6 +259,7 @@
         {
             "parentCOMID":"com_touch_unsafe_base",
             "ID":"com_touch_thigh",
+            "comFolder":"com_folder_lower",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_touch_thigh_displayName_2",
             "timeScale":2,
@@ -371,6 +374,7 @@
         {
             "parentCOMID":"com_touch_unsafe_base",
             "ID":"com_touch_back",
+            "comFolder":"com_folder_body",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_touch_back_displayName_2",
             "timeScale":2,
@@ -483,6 +487,7 @@
         {
             "parentCOMID":"com_touch_safe_base",
             "ID":"com_touch_shoulders",
+            "comFolder":"com_folder_body",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_touch_shoulders_displayName_2",
             "timeScale":2,
@@ -594,6 +599,7 @@
         {
             "parentCOMID":"com_touch_unsafe_base",
             "ID":"com_touch_fingers",
+            "comFolder":"com_folder_body",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_touch_fingers_displayName_1",
             "timeScale":2,
@@ -666,6 +672,7 @@
         {
             "parentCOMID":"com_touch_unsafe_base",
             "ID":"com_touch_foot_toes",
+            "comFolder":"com_folder_feet",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_touch_foot_toes_displayName_1",
             "timeScale":2,
@@ -739,6 +746,7 @@
         {
             "parentCOMID":"com_touch_unsafe_base",
             "ID":"com_touch_ears",
+            "comFolder":"com_folder_head",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_touch_ears_displayName_1",
             "timeScale":2,

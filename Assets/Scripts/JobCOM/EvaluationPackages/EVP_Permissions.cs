@@ -401,6 +401,37 @@ public partial class EvaluationPackage
             ownerTags.Add("sleep_together");
         comTags.UnionWith(ep.targetCOM.comTags);
         if (ep.targetCOM.ParentCOM != null) comTags.UnionWith(ep.targetCOM.ParentCOM.comTags);
+        AddDoerRacePermissionTags(ep, comTags);
+    }
+
+    static readonly List<string> doerRaceKeywordsScratch = new List<string>();
+
+    /// <summary>
+    /// COM.permissionTagsByDoerRace: comTags the permission rules see for this doer's race (e.g. licking by a non-animal
+    /// asks for permission_intimacy_high - Docs/Heat/Plan_HeatApproach.md §8b).
+    /// </summary>
+    static void AddDoerRacePermissionTags(EvaluationPackage ep, HashSet<string> comTags)
+    {
+        var entries = ep.targetCOM.permissionTagsByDoerRace;
+        if (entries == null || entries.Count == 0 || ep.Doer == null) return;
+        var keywords = doerRaceKeywordsScratch;
+        keywords.Clear();
+        Trait_Requirement.GetRaceKeywords(ep.Doer, keywords);
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var entry = entries[i];
+            if (entry == null || entry.comTags == null) continue;
+            if (entry.requireRaceKeywords != null && entry.requireRaceKeywords.Count > 0 && !ContainsAny(keywords, entry.requireRaceKeywords)) continue;
+            if (entry.forbidRaceKeywords != null && ContainsAny(keywords, entry.forbidRaceKeywords)) continue;
+            comTags.UnionWith(entry.comTags);
+        }
+    }
+
+    static bool ContainsAny(List<string> keywords, List<string> wanted)
+    {
+        for (int i = 0; i < wanted.Count; i++)
+            if (keywords.Contains(wanted[i])) return true;
+        return false;
     }
 
     /// <summary>body_[tag] for the granter's body parts the command uses, partner_body_[tag] for the partner's: the

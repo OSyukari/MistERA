@@ -1318,12 +1318,8 @@ public class StatsManager : I_StatsManager
 
             if (!sexPaused && time > 0 && curr.Decay != 0)
             {
-                var decay = curr.BaseRef.variationMode.baselineVariation.Decay(this, curr.Severity);
-                if (decay != 0)
-                {
-                    var final = decay * time;
-                    if (curr.SeverityAdd(final)) refresh = true;
-                }
+                var decay = curr.BaseRef.variationMode.baselineVariation.Decay(this, curr.Severity, time);
+                if (decay != 0 && curr.SeverityAdd(decay)) refresh = true;
             }
 
             if (!curr.BaseRef.constant)
@@ -1363,6 +1359,16 @@ public class StatsManager : I_StatsManager
                     {
                         Owner.RestlessWakeAt = -1;
                         SleepSexUtility.OnRestless(Owner);
+                    }
+                    // a sex scene nearby (SleepDisturbanceUtility): the queued wake-up point, else a light sleeper hears it
+                    if (curr.duration > 0 && curr.BaseRef.statusID == StatsUtility.Status_Sleeping)
+                    {
+                        if (Owner.DisturbWakeAt >= 0 && curr.duration <= Owner.DisturbWakeAt)
+                        {
+                            Owner.DisturbWakeAt = -1;
+                            SleepDisturbanceUtility.OnDisturbWake(Owner);
+                        }
+                        else SleepDisturbanceUtility.OnSleepTick(Owner, curr);
                     }
                     if (curr.duration == 0)
                     {   // on status expire

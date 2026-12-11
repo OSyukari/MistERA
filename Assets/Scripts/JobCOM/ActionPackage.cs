@@ -889,6 +889,15 @@ public abstract partial class ActionPackage
         get { return (actorRefs != null && actorRefs.Contains(0)) || (DoerRefs != null && DoerRefs.Contains(0)) || (ReceiverRefs != null && ReceiverRefs.Contains(0)) || this.masterRef == 0; }
     }
 
+    /// <summary>
+    /// The AC / DC check lines are logged: the player's packages, and every act of a sex scene the player is in (an NPC's
+    /// act on itself or on another NPC there - Docs/Sex/Plan_NPCProposals.md)
+    /// </summary>
+    [JsonIgnore] public bool LogsCheckResults
+    {
+        get { return isPlayerRelatedPackage || (this.job is Job_Sex_Group && this.job.actorRefID.Contains(0)); }
+    }
+
     [JsonIgnore] protected bool isSelfTargeting { 
         get { if (receiver.Count < 1 ) return true;
             return false;
@@ -1872,7 +1881,63 @@ public abstract partial class ActionPackage
         if (names_receiver.Count < 1) s = s.Replace("$receiver$", "-").Replace("$acceptance$", "-");
         else s = s.Replace("$receiver$", String.Join(" ", names_receiver)).Replace("$acceptance$", $"{responseRate}%");
 
-        return s;
+        return s + LubricationTooltipLines();
+    }
+
+    /// <summary>
+    /// Each penetration this act would make, with its lubrication DC modifier (EvaluationPackage.TryPreviewLubricationDCMod,
+    /// negative = not enough): this package's EPs once built (requested / executing), else throwaway pairs of its doers and
+    /// receivers, as Validate checks them. For the command tooltip and the night-assault lube gate.
+    /// </summary>
+    public void CollectLubricationPreview(List<(BodyInternal_Instance organ, int dc)> results)
+    {
+        if (results == null || targetCOM == null) return;
+        bool built = false;
+        for (int i = 0; i < packages.Count; i++)
+        {
+            var ep = packages[i];
+            if (ep == null || ep.disabled) continue;
+            built = true;
+            if (ep.TryPreviewLubricationDCMod(out int dc, out var organ) && organ != null) results.Add((organ, dc));
+        }
+        if (built) return;
+        var doers = doer;
+        var receivers = receiver;
+        for (int d = 0; d < doers.Count; d++)
+        {
+            if (doers[d] == null) continue;
+            int count = Math.Max(1, receivers.Count);
+            for (int r = 0; r < count; r++)
+            {
+                var rec = receivers.Count > 0 ? receivers[r] : null;
+                if (rec == doers[d]) continue;
+                var ep = new EvaluationPackage(doers[d], rec, targetCOM, this) { collectModifierLabels = false };
+                if (ep.TryPreviewLubricationDCMod(out int dc, out var organ) && organ != null) results.Add((organ, dc));
+            }
+        }
+    }
+
+    /// <summary>
+    /// One line per penetration in this act (CollectLubricationPreview): the penetrated organ, its lubrication and whether
+    /// it is enough, as the pair DC roll will count it. Empty when the act penetrates nothing.
+    /// </summary>
+    string LubricationTooltipLines()
+    {
+        var found = new List<(BodyInternal_Instance organ, int dc)>();
+        CollectLubricationPreview(found);
+        if (found.Count < 1) return "";
+        string lines = "";
+        for (int i = 0; i < found.Count; i++)
+        {
+            var (organ, dc) = found[i];
+            string state = LocalizeDictionary.QueryThenParse(dc >= 0 ? "ui_tooltip_lubrication_enough" : "ui_tooltip_lubrication_lacking");
+            lines += "\n" + LocalizeDictionary.QueryThenParse("ui_tooltip_lubrication")
+                .Replace("$organ$", $"{organ.Owner?.FirstName} {organ.DisplayName}")
+                .Replace("$value$", organ.EffectiveLubrication.ToString("0.#"))
+                .Replace("$state$", state)
+                .Replace("$dc$", dc.ToString("+0;-#;0"));
+        }
+        return lines;
     }
 
     [JsonProperty] protected Dictionary<string, string> keyReplaceDictionary = new Dictionary<string, string>();
@@ -2429,7 +2494,7 @@ public abstract partial class ActionPackage
 
         bool eventHandledComplete = targetCOM != null && targetCOM.comTags != null && targetCOM.comTags.Contains("eventHandledComplete");
 
-        desc.message = isPlayerRelatedPackage && playerDesc == null ? $"{this.checkResults_result}" : "";
+        desc.message = LogsCheckResults && playerDesc == null ? $"{this.checkResults_result}" : "";
         if (targetCOM != null && COMVariantID >= 0 && !(eventHandledComplete && executeSuccessful))
         {
             //desc.message = targetCOM.variants[COMVariantID].GetDescription_OnComplete(targetCOM, this);
@@ -2553,7 +2618,7 @@ public abstract partial class ActionPackage
 
         List<string> checkResults = new List<string>();
 
-        if (isPlayerRelatedPackage)
+        if (LogsCheckResults)
         {
             foreach (var ep in packages)
             {
@@ -3057,6 +3122,8 @@ public abstract partial class ActionPackage
         if (executeSuccessful)// && targetCOM.requirements.requirement.TreatReceiverAsDoer)         // this behavior does not need to be limited to treatreceiverasdoer, right ?
         {   // if job is recreation and result at least neutral, increase relationship between all participating actors
             TryRescueAttitude();
+            // an animal that completed anything (e.g. its 15-minute break) tries the females who refused it again
+            HeatApproachUtility.NotifyActionSucceeded(actors);
 
             foreach (var ep in packages)
             {
@@ -3092,10 +3159,15 @@ public abstract partial class ActionPackage
         else
         {// refused
 
+            // a female in heat refusing a heat step / the pursuer's initiateSex: no penalty, no refuse event, no forcing -
+            // her lust still rises and he retries later (Docs/Heat/Plan_HeatApproach.md §6)
+            bool heatRefusal = HeatApproachUtility.ResolveRefusal(this);
+
             // first, for each ep, reduce
 
             foreach (var ep in packages)
             {
+                if (heatRefusal) break;
                 if (ep.RecentRefusalPenalty == 0) continue;
                 if (ep.Receiver == null || ep.Receiver == ep.Doer) continue;
 
@@ -3110,7 +3182,7 @@ public abstract partial class ActionPackage
             if (!isForced)
             {
                 // an NPC's refused sex initiation goes by its morality (force or give up), not the generic insist event
-                if (!ResolveInEvent && !SleepSexUtility.TryResolveRefusedSexEntry(this)) SendRefuseEvent(eventCollector);
+                if (!heatRefusal && !ResolveInEvent && !SleepSexUtility.TryResolveRefusedSexEntry(this)) SendRefuseEvent(eventCollector);
             }
             else
             {   // force AP failed
@@ -4490,6 +4562,76 @@ public abstract partial class ActionPackage
         return null;
     }
 
+    /// <summary> one "put it on now" condom answer of a player-granter demand, asked ahead (FindPlayerGranterDemand) </summary>
+    public class PlayerCondomChoice
+    {
+        public string textKey;
+        public bool available;
+        public string reason = "";
+        /// <summary> puts it on now; false = it could not </summary>
+        public Func<bool> apply;
+    }
+
+    /// <summary>
+    /// Asked before this act is even requested (Job_Sex_Group's NPC proposal question, user 2026-12-10 - one question
+    /// instead of the proposal and then OnAPDemand_PlayerGranter): the demand it would stop for with the player as granter -
+    /// FindPermissionDemand's rule on the validated EPs (acceptance not rolled yet) - the permissions it covers (as
+    /// TryStopForDemand) and its immediate condom answers, worded from the granter's side (PlayerGranterOptionKey).
+    /// </summary>
+    public bool FindPlayerGranterDemand(out List<string> pushedIDs, out List<PlayerCondomChoice> choices)
+    {
+        pushedIDs = null;
+        choices = null;
+        var player = scr_System_CampaignManager.current?.Player;
+        if (player == null || demandAnswered || isForced || job == null) return false;
+        // Validate() keeps no EPs: the pairs evaluated as its Request will, without rolls or permission requests
+        var eps = EvaluatePackagesWithoutRoll();
+        MissingPermission demand = null;
+        EvaluationPackage demandEP = null;
+        foreach (var ep in eps)
+        {
+            if (ep == null) continue;
+            foreach (var missing in ep.MissingPermissions)
+            {
+                if (missing.Unaware || missing.Granter != player || missing.Holder == player || missing.Granter.Climaxing) continue;
+                if (missing.Definition.mode != PermissionMode.SoftEvent || string.IsNullOrEmpty(missing.Definition.demandEventID)) continue;
+                if (job is Job_Sex_Group scene && scene.HasPermissionPush(missing.Granter.RefID, missing.Holder.RefID, missing.Definition.ID)) continue;
+                demand = missing;
+                demandEP = ep;
+                break;
+            }
+            if (demand != null) break;
+        }
+        if (demand == null) return false;
+
+        pushedIDs = new List<string>() { demand.Definition.ID };
+        foreach (var ep in eps)
+        {
+            if (ep == null) continue;
+            foreach (var missing in ep.MissingPermissions)
+            {
+                if (missing.Unaware || missing.Granter != demand.Granter || missing.Holder != demand.Holder) continue;
+                if (missing.Definition.mode != PermissionMode.SoftEvent || string.IsNullOrEmpty(missing.Definition.demandEventID)) continue;
+                if (!pushedIDs.Contains(missing.Definition.ID)) pushedIDs.Add(missing.Definition.ID);
+            }
+        }
+
+        choices = new List<PlayerCondomChoice>();
+        foreach (var answer in BuildCondomAnswers(demandEP, demand.Holder, demand.Granter, null))
+        {
+            if (!answer.immediate) continue;
+            var a = answer;
+            choices.Add(new PlayerCondomChoice
+            {
+                textKey = PlayerGranterOptionKey(a.textKey),
+                available = a.command != null,
+                reason = a.reason,
+                apply = () => ApplyCondomNow(a)
+            });
+        }
+        return true;
+    }
+
     bool TryStopForDemand()
     {
         if (SourceEvent != null) return false;
@@ -4549,7 +4691,8 @@ public abstract partial class ActionPackage
         var answers = new List<CondomAnswer>();
         var organ = ep.doerInternal != null && !ep.doerInternal.IsArtificial && ep.doerInternal.hasTag("penis") ? ep.doerInternal
             : ep.receiverInternal != null && !ep.receiverInternal.IsArtificial && ep.receiverInternal.hasTag("penis") ? ep.receiverInternal : null;
-        var wearer = organ?.Owner;
+        // no organ picked yet (asked before the act runs - FindPlayerGranterDemand): the side the command's body tags give a penis
+        var wearer = organ?.Owner ?? PenisSideOwner(ep);
         if (wearer == null) return answers;
         var self = scr_System_Serializer.current.GetByNameOrID_COM("com_condom_self");
         var hand = scr_System_Serializer.current.GetByNameOrID_COM("com_condom_onTarget_hand");
@@ -4567,6 +4710,23 @@ public abstract partial class ActionPackage
             answers.Add(MakeCondomAnswer("event_OnAPRefuse_Unprotected_op_targetSelf", "br_condom_granter_self", self, granter, null, true, wearer, null, provider: requester));
         }
         return answers;
+    }
+
+    /// <summary>
+    /// Before an organ is picked: the actor whose side of ep's command needs a penis (its base or variant doer / receiver body
+    /// tags) and has a biological one - the doer's side first. Null when neither.
+    /// </summary>
+    static Character_Trainable PenisSideOwner(EvaluationPackage ep)
+    {
+        var com = ep?.targetCOM;
+        var req = com?.requirements?.requirement;
+        if (req == null) return null;
+        var variantReq = ep.VariantID >= 0 && ep.VariantID < com.variants.Count ? com.variants[ep.VariantID].requirements?.requirement : null;
+        bool doerSide = (req.doerBodyTags?.Contains("penis") ?? false) || (variantReq?.doerBodyTags?.Contains("penis") ?? false);
+        bool receiverSide = (req.receiverBodyTags?.Contains("penis") ?? false) || (variantReq?.receiverBodyTags?.Contains("penis") ?? false);
+        if (doerSide && ep.Doer?.Body != null && ep.Doer.Body.HasBodyTag("penis")) return ep.Doer;
+        if (receiverSide && ep.Receiver?.Body != null && ep.Receiver.Body.HasBodyTag("penis")) return ep.Receiver;
+        return null;
     }
 
     /// <param name="provider"> the other side of the demand on a put-it-on-yourself answer: may supply the condom too
@@ -4623,11 +4783,28 @@ public abstract partial class ActionPackage
     /// ignore - and the event starts at that answer's line. Both paths stop before begin; an NPC continuation is queued
     /// only when its demand event completes, after its response display callbacks and outside the current tick pass.
     /// </summary>
+    /// <summary> the demand asked of the player as granter (SendDemandEvent, Data/Events/OnActionDemand_sex_PlayerGranter.json) </summary>
+    public const string EventID_PlayerGranterDemand = "OnAPDemand_PlayerGranter";
+
+    /// <summary> a condom answer's option text from the granter's side (the requester's own keys are BuildCondomAnswers') </summary>
+    static string PlayerGranterOptionKey(string requesterKey) => requesterKey switch
+    {
+        "event_OnAPRefuse_Unprotected_op_wearSelf" => "event_OnAPDemand_PlayerGranter_op_wearSelf",
+        "event_OnAPRefuse_Unprotected_op_targetHand" => "event_OnAPDemand_PlayerGranter_op_targetHand",
+        "event_OnAPRefuse_Unprotected_op_targetMouth" => "event_OnAPDemand_PlayerGranter_op_targetMouth",
+        "event_OnAPRefuse_Unprotected_op_wearTarget" => "event_OnAPDemand_PlayerGranter_op_wearTarget",
+        "event_OnAPRefuse_Unprotected_op_targetSelf" => "event_OnAPDemand_PlayerGranter_op_targetSelf",
+        _ => requesterKey
+    };
+
     void SendDemandEvent(MissingPermission demand, EvaluationPackage ep, List<string> pushedIDs)
     {
         var requester = demand.Holder;
         var granter = demand.Granter;
         bool playerChooses = requester == scr_System_CampaignManager.current.Player;
+        // the player is the granter of an NPC's act (user 2026-12-10): asked explicitly (OnAPDemand_PlayerGranter) instead
+        // of the NPC requester deciding by itself - a condom answer, allowing it this time, or stopping
+        bool playerGrants = !playerChooses && granter == scr_System_CampaignManager.current.Player;
 
         MessageCollect mm = new MessageCollect();
         this.job.CollectLogs(this, mm);
@@ -4682,7 +4859,7 @@ public abstract partial class ActionPackage
             if (!(resumeJob is Job_Sex_Group pushScene)) return;
             foreach (var permissionID in pushedIDs) pushScene.RecordPermissionPush(granterRef, holderRef, permissionID);
         };
-        Action continueUpdate = () => { if (playerChooses) scr_UpdateHandler.current.ToggleCallbackUpdate(); };
+        Action continueUpdate = () => { if (playerChooses || playerGrants) scr_UpdateHandler.current.ToggleCallbackUpdate(); };
 
         var answers = BuildCondomAnswers(ep, requester, granter, scr_System_Serializer.current.GetEventByID(demand.Definition.demandEventID));
 
@@ -4719,7 +4896,7 @@ public abstract partial class ActionPackage
         };
 
         string startLabel = "";
-        if (!playerChooses)
+        if (!playerChooses && !playerGrants)
         {
             // NPC requester: put it on now if possible, else claim a safe day if the granter would accept, else ignore the demand
             var wear = answers.Find(x => x.immediate && x.command != null);
@@ -4732,7 +4909,7 @@ public abstract partial class ActionPackage
             }
         }
 
-        var ev = new EventInstance(requester, demand.Definition.demandEventID, startLabel);
+        var ev = new EventInstance(requester, playerGrants ? EventID_PlayerGranterDemand : demand.Definition.demandEventID, startLabel);
         var callbacks = new List<Action>();
         var failCallbacks = new List<Action>();
         var eventStart = new List<Action>();
@@ -4815,10 +4992,61 @@ public abstract partial class ActionPackage
             }
             ev.StoredOptions[DemandOptionsKey] = options;
         }
+        else if (playerGrants)
+        {
+            // the same condom answers, worded from the granter's side (PlayerGranterOptionKey); the event's own options:
+            // allow it this time (every pushed permission granted as Temporary, the act resumes) or stop (no resume)
+            var options = new List<Event.EventEntry.Options>();
+            foreach (var answer in answers)
+            {
+                var a = answer;
+                var option = new Event.EventEntry.Options()
+                {
+                    option = PlayerGranterOptionKey(a.textKey),
+                    boundTarget = null,
+                    Results = new List<Event.EventEntry.Executor>()
+                    {
+                        new Event.EventEntry.Executor() { Type = Event.EventEntry.ExecutionType.JumpToLabel, arguments = new List<string>() { "", a.label } }
+                    }
+                };
+                if (a.command == null || (a.immediate && !canResume))
+                {
+                    option.disabledReasonKey = "event_OnAPRefuse_Unprotected_op_unavailable";
+                    option.tooltip = a.reason;
+                }
+                else if (a.immediate)
+                    option.onSelect = _ => { if (ApplyCondomNow(a)) resumeAct(); continueUpdate(); };
+                else
+                {
+                    // the player puts it on them with the condom command, which rolls its own acceptance (their side)
+                    var lines = new List<string>() { a.command.GetSuccessRateString() };
+                    foreach (var line in a.command.tooltip) if (!string.IsNullOrEmpty(line)) lines.Add(line);
+                    option.tooltip = String.Join("\n", lines);
+                    var campaign = scr_System_CampaignManager.current;
+                    if (campaign.DeterministicRolls && a.command.SuccessRate < campaign.DeterministicThreshold)
+                        option.disabledReasonKey = "event_OnAPRefuse_Unprotected_op_wouldRefuse";
+                    else
+                        option.onSelect = _ => { resumeJob.InjectPackage(a.command, true); continueUpdate(); };
+                }
+                options.Add(option);
+            }
+            ev.StoredOptions[DemandOptionsKey] = options;
+            // "allow it this time" (the event's br_allowed): the player grants what this demand covers
+            if (canResume)
+            {
+                callbacks.Add(() =>
+                {
+                    foreach (var permissionID in pushedIDs)
+                        PermissionService.TryGrant(granter, requester, permissionID, PermissionGrantSource.Event, out _, PermissionGrantType.Temporary);
+                });
+                callbacks.Add(resumeAct);
+                callbacks.Add(continueUpdate);
+            }
+        }
 
         // StartEvent can leave this demand behind another waiting event. Do not resume merely because the minute ends.
         // Completion queues after the demand's lines; the callback drain also makes InjectPackage's round alignment safe.
-        if (!playerChooses && canResume && ev.isValid)
+        if (!playerChooses && !playerGrants && canResume && ev.isValid)
             ev.OnCompleted(() => scr_UpdateHandler.current.AddEventCallback(resumeAct));
 
         if (!scr_UpdateHandler.current.EventHandler.StartEvent(ev, false))

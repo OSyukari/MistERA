@@ -1484,6 +1484,18 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// the OnSleepRestless question (Character_StatsManager's sleep tick). -1 = none; reset by every Sleep.
     /// </summary>
     [JsonProperty] public int RestlessWakeAt = -1;
+    /// <summary>
+    /// Disturbed by a sex scene nearby (SleepDisturbanceUtility): the remaining sleep minutes at which this sleep is
+    /// interrupted (Character_StatsManager's sleep tick). -1 = none; reset by every Sleep.
+    /// </summary>
+    [JsonProperty] public int DisturbWakeAt = -1;
+    /// <summary>
+    /// Sex scenes (job RefIDs) this sleeper heard start and has not reacted to yet (SleepDisturbanceUtility): checked in
+    /// light sleep, emptied on waking up.
+    /// </summary>
+    [JsonProperty] public List<int> PendingDisturbances = new List<int>();
+    /// <summary> a reaction is queued on the main thread, or the player was already asked (SleepDisturbanceUtility.React). Runtime only. </summary>
+    [JsonIgnore] public bool DisturbReactQueued = false;
 
     // ── MIA snapshot ──────────────────────────────────────────────────────
     // A serialized copy of the character taken when first kidnapped onto an expedition with a homecoming
@@ -3731,8 +3743,10 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     void ApplyWakeup(WakeupRequest request)
     {
             //Debug.LogError("Wakeup immediate!");
-            // IF SLEEP DEPRIVED, IT IS ALREADY ADDED PRIOR TO THIS POINT (ON CALLING WakeupPrep)        
+            // IF SLEEP DEPRIVED, IT IS ALREADY ADDED PRIOR TO THIS POINT (ON CALLING WakeupPrep)
             this.Stats.RemoveStatusByStringMatch("chara_status_sleeping");
+            // sex scenes heard while asleep: the queue ends (the player is told if one still goes on)
+            SleepDisturbanceUtility.OnWokeUp(this);
             SleepUntilRested = false;
             // Debug.Log($"Chara wake up at conscious {this.Stats.Consciousness.Severity}");
             List<Character_Relationship> accepted = new List<Character_Relationship>();
@@ -3763,10 +3777,31 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
                 List<Action> apEventCollector = new List<Action>();
 
+                // woken in a scene: decided once, by its own morality and lust (SleepSexUtility.DecideOnWake), instead of
+                // re-rolling each act done to it (user 2026-12-10)
+                var wakeScene = CurrentJob as Job_Sex_Group;
+                Character_Trainable wakeOther = null;
+                var wakeAnswer = wakeScene == null ? SleepSexUtility.WakeAnswer.None
+                    : SleepSexUtility.DecideOnWake(wakeScene, this, out wakeOther);
+                if (wakeAnswer == SleepSexUtility.WakeAnswer.None) wakeScene = null;
+                bool wakeStays = wakeAnswer == SleepSexUtility.WakeAnswer.Accepted || wakeAnswer == SleepSexUtility.WakeAnswer.Reversed;
+
                 foreach (var ap in aps)
                 {
                     // Retained execution history is not a live action to reconsider on waking.
                     if (ap.Duration <= 0) continue;
+                    if (wakeScene != null && ap.job == wakeScene)
+                    {
+                        // decided above: kept as they are when woken stays willingly; otherwise dropped quietly - the
+                        // decision's own reaction (below) carries the consequences, and a forcer re-picks its acts
+                        if (!wakeStays)
+                        {
+                            ap.DisablePackage();
+                            scr_System_CampaignManager.current.Unregister(ap);
+                            ap.job.RemovePackage_Current(ap);
+                        }
+                        continue;
+                    }
                     // A sleep package whose other doers are all unconscious never ticked while this actor slept (Tick needs a
                     // conscious doer) and holds no answers - re-requesting it accepts vacuously and it later resolves as a
                     // refusal. A sleep package this actor is only a receiver of was someone lying down next to them while
@@ -3889,32 +3924,34 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                     }
                 }
 
-                // woke up in a scene with nothing live to re-ask (e.g. started on the sleeper this very minute): answer its
-                // opening request now instead of quietly dropping out of it (SleepSexUtility.AskOnWakeInScene)
-                if (forcedBy.Count == 0 && accepted.Count == 0 && refused.Count == 0 && jobLists_accept.Count == 0
-                    && CurrentJob is Job_Sex_Group wakeScene)
+                // the scene woken up in (SleepSexUtility.DecideOnWake above): its outcome
+                Character_Relationship reversedRel = null;
+                var wakeOtherRel = wakeScene == null || wakeOther == null ? null : this.Relationships.FindRelationshipWith(wakeOther);
+                if (wakeOtherRel != null)
                 {
-                    var answer = SleepSexUtility.AskOnWakeInScene(wakeScene, this, out var asker);
-                    var askerRel = asker == null ? null : this.Relationships.FindRelationshipWith(asker);
-                    if (askerRel != null && answer == SleepSexUtility.WakeAnswer.Forced)
+                    var scene = wakeScene;
+                    switch (wakeAnswer)
                     {
-                        forcedBy.Add(asker);
-                        callbacks.Add(() => CollectWakeupJob(wakeupEV, wakeScene));
+                        case SleepSexUtility.WakeAnswer.Forced:
+                            if (!forcedBy.Contains(wakeOther)) forcedBy.Add(wakeOther);
+                            break;
+                        case SleepSexUtility.WakeAnswer.Accepted:
+                            if (!accepted.Contains(wakeOtherRel)) accepted.Add(wakeOtherRel);
+                            refused.Remove(wakeOtherRel);
+                            if (!jobLists_accept.Contains(scene)) jobLists_accept.Add(scene);
+                            break;
+                        case SleepSexUtility.WakeAnswer.Reversed:
+                            reversedRel = wakeOtherRel;
+                            if (!jobLists_accept.Contains(scene)) jobLists_accept.Add(scene);
+                            break;
+                        case SleepSexUtility.WakeAnswer.Refused:
+                            if (!refused.Contains(wakeOtherRel)) refused.Add(wakeOtherRel);
+                            var leaveMessage = LocalizeDictionary.QueryThenParse("event_onNightAssaultFailed_jobD").Replace("$chara$", this.FirstName);
+                            UtilityEX.StringReplace(ref leaveMessage);
+                            scene.FlagActorLeave(this.RefID, leaveMessage);
+                            break;
                     }
-                    else if (askerRel != null && answer == SleepSexUtility.WakeAnswer.Accepted)
-                    {
-                        accepted.Add(askerRel);
-                        jobLists_accept.Add(wakeScene);
-                        callbacks.Add(() => CollectWakeupJob(wakeupEV, wakeScene));
-                    }
-                    else if (askerRel != null && answer == SleepSexUtility.WakeAnswer.Refused)
-                    {
-                        refused.Add(askerRel);
-                        var leaveMessage = LocalizeDictionary.QueryThenParse("event_onNightAssaultFailed_jobD").Replace("$chara$", this.FirstName);
-                        UtilityEX.StringReplace(ref leaveMessage);
-                        wakeScene.FlagActorLeave(this.RefID, leaveMessage);
-                        callbacks.Add(() => CollectWakeupJob(wakeupEV, wakeScene));
-                    }
+                    callbacks.Add(() => CollectWakeupJob(wakeupEV, scene));
                 }
 
                 Character_Relationship forcedRel = null;
@@ -3923,7 +3960,28 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                     var forcerChara = Utility.GetRandomElement(forcedBy);
                     forcedRel = this.Relationships.FindRelationshipWith(forcerChara);
                 }
-                if (forcedRel != null)
+                if (reversedRel != null)
+                {
+                    // woke up wanting it and took over (SleepSexUtility.DecideOnWake): no penalty for this actor, the one
+                    // caught remembers it. CharaWakeup.json: the reaction is the scene, no everyday waking flavour
+                    wakeupEV.AppendStrings["wake_after_assault"] = new List<string> { "reversed" };
+                    var message = this.Relationships.Personality.GetKOJOMessage("OnNightAssaultReversed", reversedRel, selfTags, new List<string>());
+                    if (message != null && message.message == "") message.message = $"(OnNightAssaultReversed: {FirstName})";
+                    appends.Add(() => EmitWakeupReaction(wakeupEV, message));
+
+                    memInst.targets = new List<int>() { reversedRel.TargetID };
+                    memInst.description = LocalizeDictionary.QueryThenParse("memory_onNightAssaultReversed").Replace("$target$", reversedRel.Target.FirstName);
+                    if (!memEntry.explicitTitleOverride && memEntry.descriptionOverride == null)
+                        memEntry.entryDescription = memInst.description;
+                    memEntry.ReEstablishParent(this);
+
+                    var reversedMem = new MemInstance(new List<int>(), new List<string>(), "", -1, -1, true, Memory_Response.None, Memory_Attitude.None,
+                        LocalizeDictionary.QueryThenParse("memory_onNightAssaultReversedBy").Replace("$target$", this.FirstName));
+                    var reversedEntry = reversedRel.Target.Memory.AddEntry(reversedMem, new List<string>() { "forbidMerge" });
+                    if (!reversedEntry.explicitTitleOverride && reversedEntry.descriptionOverride == null)
+                        reversedEntry.entryDescription = reversedMem.description;
+                }
+                else if (forcedRel != null)
                 {
                     // refused on waking, but forced on (SleepSexUtility.TryForceOnWake): the refusal's consequences, its own text
                     // CharaWakeup.json: no everyday waking flavour after this reaction (only who else is in the room)
@@ -3978,7 +4036,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                     var relationship = randRel.Owner.Relationships;
                     var logger = wakeupEV.silent ? wakeupEV.message.exp
                         : scr_System_CampaignManager.current.isCharaVisibleToPlayer(this.RefID) ? scr_UpdateHandler.current.GetExpLogs() : null;
-                    relationship.IncreaseRelationshipWith(randRel.TargetID, RelationshipScoreType.Trust, -30, logger);
+                    // fended off: wary of them, but no Trust lost (user 2026-12-10)
                     relationship.IncreaseRelationshipWith(randRel.TargetID, RelationshipScoreType.Fear, 30, logger);
 
 
@@ -4131,6 +4189,39 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     }
 
     /// <summary>
+    /// IsHighLust without what ongoing stimulation adds (the chara_status_sex_* body-part statuses, decaying after a scene):
+    /// the drive to go seek sex. A partner left aroused by a scene - e.g. a forced target who didn't climax - doesn't count
+    /// as wanting someone new from that alone (user 2026-12-10). In-scene reads keep IsHighLust.
+    /// </summary>
+    [JsonIgnore]
+    public bool IsHighRestingLust
+    {
+        get
+        {
+            var lust = Stats?.Lust;
+            if (lust == null) return false;
+            float stimulation = 0f;
+            var statuses = Stats.StatusInstances;
+            for (int i = 0; i < statuses.Count; i++)
+            {
+                var status = statuses[i];
+                if (status?.ID == null || !status.ID.StartsWith(StimulationStatusPrefix, StringComparison.Ordinal)) continue;
+                var mods = status.SeverityModifiers;
+                for (int j = 0; j < mods.Count; j++)
+                {
+                    var mod = mods[j];
+                    if (mod.statID == LustStatusID && mod.valueType == Stat_Modifier_Type.number) stimulation += mod.ValueFloat;
+                }
+            }
+            var variants = lust.BaseRef.variants;
+            float resting = Math.Clamp(lust.UnclampedSeverity - stimulation, variants[0].threshold, variants[variants.Count - 1].threshold);
+            return resting >= 2f;
+        }
+    }
+    const string StimulationStatusPrefix = "chara_status_sex_";
+    const string LustStatusID = "chara_status_lust";
+
+    /// <summary>
     /// Whether this character wants sex with target: requires non-null other character, safe mode off,
     /// sexual attraction (CanBeAttractedTo), and an established sexual relationship or high-intimacy permission.
     /// </summary>
@@ -4242,6 +4333,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         SleepUntilRested = length == SleepLength.UntilRested;
         ScheduledSleepMissingMinutes = Math.Max(0, plan.needMinutes - sleepHour);
         RestlessWakeAt = -1;
+        DisturbWakeAt = -1;
 
         Stats.AddOrModStatus("chara_status_sleeping", Stats.SleepDepth, sleepHour);
         Stats.RemoveStatusByStringMatch("chara_status_sleep_deprived");

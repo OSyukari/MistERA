@@ -1,0 +1,13 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "en-us": {
+        "heat_approach_question": "$doer.name$ comes up to you, hot breath puffing against you - $doer.name$ seems to want to [$heat_com$].\nLet $doer.name$ do it?",
+        "heat_approach_opt_allow": "Let $doer.name$",
+        "heat_approach_opt_push": "Push $doer.name$ away",
+        "heat_approach_allowed_line": "You don't move away, and let $doer.name$ press in close.",
+        "heat_approach_pushed_line": "You push $doer.name$ away, but $doer.name$ keeps lingering nearby, showing no sign of leaving."
+      }
+    }
+  }
+}

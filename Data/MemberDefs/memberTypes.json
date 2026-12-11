@@ -244,6 +244,10 @@
                     "behavior_sleep_sex_animal": {
                         "$type": "TryFindSleepSexNode_Animal_Prisoner, Assembly-CSharp",
                         "_comment": "sleep sex of an animal held as a prisoner: engage inside the prison area only, as the base animal node"
+                    },
+                    "behavior_heat_animal": {
+                        "$type": "TryFindHeatTargetNode_Animal_Prisoner, Assembly-CSharp",
+                        "_comment": "an animal held as a prisoner goes after females in heat inside the prison area only (Docs/Heat/Plan_HeatApproach.md §4.2)"
                     }
                 }
             },

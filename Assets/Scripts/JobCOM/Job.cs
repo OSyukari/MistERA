@@ -555,7 +555,9 @@ public class Job : IDisposable, I_Disposable
 
                 if (filter != null)
                 {
-                    if (com.ID != filter.ID && (com.ParentCOM == null || com.ParentCOM.ID != filter.ID))
+                    // a folder's members: its children (ParentCOM) or the commands listed in it (FolderCOM, COM.comFolder)
+                    if (com.ID != filter.ID && (com.ParentCOM == null || com.ParentCOM.ID != filter.ID)
+                        && (com.FolderCOM == null || com.FolderCOM.ID != filter.ID))
                     {
                         if (debug != null) debug.Add($"{com.ID} skipped by filter {com.ID} != {filter.ID}");
                         continue;
