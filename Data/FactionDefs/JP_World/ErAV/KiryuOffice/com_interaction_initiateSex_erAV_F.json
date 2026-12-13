@@ -22,7 +22,8 @@
                             "_comment": "时停中",
                             "responses": [
                                 "com_interaction_initiateSex_erAV_F_timestop_1",
-                                "com_interaction_initiateSex_erAV_F_timestop_2"
+                                "com_interaction_initiateSex_erAV_F_timestop_2",
+                                "com_interaction_initiateSex_erAV_F_timestop_3"
                             ]
                         },
                         {
@@ -39,7 +40,8 @@
                             "_comment": "睡眠中",
                             "responses": [
                                 "com_interaction_initiateSex_erAV_F_sleeping_1",
-                                "com_interaction_initiateSex_erAV_F_sleeping_2"
+                                "com_interaction_initiateSex_erAV_F_sleeping_2",
+                                "com_interaction_initiateSex_erAV_F_sleeping_3"
                             ]
                         },
                         {
@@ -58,7 +60,8 @@
                             "_comment": "昏迷（非睡眠）",
                             "responses": [
                                 "com_interaction_initiateSex_erAV_F_unconscious_1",
-                                "com_interaction_initiateSex_erAV_F_unconscious_2"
+                                "com_interaction_initiateSex_erAV_F_unconscious_2",
+                                "com_interaction_initiateSex_erAV_F_unconscious_3"
                             ]
                         },
                         {
@@ -123,7 +126,10 @@
                 "com_interaction_initiateSex_erAV_F_sleeping_1": "沉睡中的$self$没有醒来，呼吸平稳地躺在原地，对$target$的靠近毫无防备。",
                 "com_interaction_initiateSex_erAV_F_sleeping_2": "$self$在睡梦中轻轻动了动睫毛，并未察觉$target$已经靠近身旁。",
                 "com_interaction_initiateSex_erAV_F_unconscious_1": "失去意识的$self$双目紧闭，对$target$的举动没有任何反应。",
-                "com_interaction_initiateSex_erAV_F_unconscious_2": "昏迷中的$self$毫无动静，完全无法察觉周围正在发生的一切。"
+                "com_interaction_initiateSex_erAV_F_unconscious_2": "昏迷中的$self$毫无动静，完全无法察觉周围正在发生的一切。",
+                "com_interaction_initiateSex_erAV_F_unconscious_3": "$self$浑身瘫软地倒在原地，对即将开始的拍摄毫无知觉。",
+                "com_interaction_initiateSex_erAV_F_timestop_3": "$self$保持着开拍前的站姿僵立不动，连眼皮都没有眨一下。",
+                "com_interaction_initiateSex_erAV_F_sleeping_3": "$self$睡得正香，毫无防备地把身子敞在原地，呼吸绵长均匀。"
             },
             "en-us": {
                 "com_interaction_initiateSex_erAV_F_Warm_1": "$self$'s cheeks flush as she leans in on her own, hooking a fingertip into Director $target$'s collar.\n\n\"Checking things personally again today, Director?\" Her eyes glint with amusement, voice dropping soft and low. \"Then I'd better perform well for you.\"",

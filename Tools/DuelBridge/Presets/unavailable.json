@@ -1,0 +1,13 @@
+{
+  "name": "Unavailable target",
+  "description": "Both copies of Trouble Sunny are banished in this test position.",
+  "deck": "EvilTwin.json",
+  "position": {
+    "cards": [
+      { "id": 36326160, "zone": "Hand" },
+      { "id": 93672138, "zone": "Banished" },
+      { "id": 93672138, "zone": "Banished" }
+    ]
+  },
+  "targets": [{ "label": "Trouble Sunny", "card": 93672138 }]
+}

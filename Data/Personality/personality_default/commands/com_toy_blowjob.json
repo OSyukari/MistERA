@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_blowjob",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_toy_blowjob_self_1",
+                                "pd_com_toy_blowjob_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pd_com_toy_blowjob_doer_1",
+                                "pd_com_toy_blowjob_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_blowjob_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_toy_blowjob_Refuse_self_1",
+                                "pd_com_toy_blowjob_Refuse_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（拒绝下令）",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pd_com_toy_blowjob_Refuse_order_1",
+                                "pd_com_toy_blowjob_Refuse_order_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_toy_blowjob_self_1": "「唔嗯……深含进去的感觉好充实，嘴里满是水声……」",
+                "pd_com_toy_blowjob_self_2": "「呼啊……练得越来越顺手了呢，真让人害羞。」",
+                "pd_com_toy_blowjob_doer_1": "「哈啊……被你盯着看我含着玩具吞吐，脸都烫死了啦……」",
+                "pd_com_toy_blowjob_doer_2": "「唔……怎么样，看起来还算像样吗……？」",
+                "pd_com_toy_blowjob_Refuse_order_1": "「让我把那种玩具含在嘴里给你看？！才不要！」",
+                "pd_com_toy_blowjob_Refuse_order_2": "「太羞人了，我拒绝！」",
+                "pd_com_toy_blowjob_Refuse_self_1": "「现在不想弄这个啦。」",
+                "pd_com_toy_blowjob_Refuse_self_2": "「先算了吧。」"
+            }
+        }
+    }
+}

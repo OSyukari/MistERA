@@ -1,0 +1,347 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_park_slide",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_park_slide_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 接受 ｜ 判定成功",
+                                    "responses": [
+                                        "pb_jp_park_slide_2"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "relaxed"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_park_slide_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
+                                    "responses": [
+                                        "pb_jp_park_slide_4"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "relaxed"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_park_slide_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_park_slide_Begin_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_park_slide_Begin_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_park_slide_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_park_slide_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_park_slide_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_park_slide_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pb_jp_park_slide_Tryjoin_1",
+                                "pb_jp_park_slide_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_jp_park_slide_Tryjoin_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_park_slide_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_jp_park_slide_Joined_1",
+                                "pb_jp_park_slide_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_jp_park_slide_Joined_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_park_slide_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_jp_park_slide_Join_Refused_1",
+                                "pb_jp_park_slide_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_jp_park_slide_Join_Refused_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_park_slide_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_jp_park_slide_Join_doer_1",
+                                "pb_jp_park_slide_Join_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_park_slide_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_jp_park_slide_JoinFailed_doer_1",
+                                "pb_jp_park_slide_JoinFailed_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_park_slide_1": "落地时重心没稳住差点趔趄一下，$self$赶紧站稳，朝$target$尴尬地笑了笑。",
+                "pb_jp_park_slide_2": "“偶尔这样放空一下还真不赖。”$self$拍拍衣服，神清气爽。",
+                "pb_jp_park_slide_3": "滑道有点涩，半路差点卡住，$self$自嘲地摇了摇头。",
+                "pb_jp_park_slide_4": "风吹在脸上挺舒服的，心情跟着轻快起来，$self$笑着走开。",
+                "pb_jp_park_slide_Begin_1": "“走，滑一次试试？”$self$半开玩笑地朝$target$扬了扬下巴，踏上滑梯台阶。",
+                "pb_jp_park_slide_Begin_2": "$self$顺着阶梯爬上滑梯顶端，吹着微风往下滑去。",
+                "pb_jp_park_slide_Ongoing_1": "$self$迎着风顺滑道滑下，回头看着$target$笑出了声。",
+                "pb_jp_park_slide_Ongoing_2": "$self$在空无一人的公园里悄悄重温了把童趣，脚步轻快。",
+                "pb_jp_park_slide_Tryjoin_1": "“$target$，在玩滑梯呢？方便算我一个吗？”$self$走上前随口问道。",
+                "pb_jp_park_slide_Tryjoin_2": "$self$看了一眼，“正好没事干，介不介意一起玩滑梯？”",
+                "pb_jp_park_slide_Joined_1": "“行，那我就不客气了。”$self$顺势凑到$target$旁边一起玩滑梯。",
+                "pb_jp_park_slide_Joined_2": "$self$笑着点点头，自然地加入进玩滑梯里来。",
+                "pb_jp_park_slide_Join_Refused_1": "“行，不方便就算了，不打扰你玩滑梯了。”$self$摆摆手转身离开。",
+                "pb_jp_park_slide_Join_Refused_2": "$self$耸了耸肩，“那我先去转转，你忙你的。”",
+                "pb_jp_park_slide_Join_doer_1": "“来得正好，$target$，一起玩滑梯吧。”$self$往旁边让出块空地。",
+                "pb_jp_park_slide_Join_doer_2": "$self$朝走过来的$target$扬了扬下巴，“正好缺个伴，一块来吧。”",
+                "pb_jp_park_slide_Join_fb_1": "“过来吧，一起玩滑梯正好。”$self$朝$target$招呼道。",
+                "pb_jp_park_slide_JoinFailed_doer_1": "“抱歉啊$target$，这边现在不太方便加人玩滑梯，改天吧。”$self$摇了摇头。",
+                "pb_jp_park_slide_JoinFailed_doer_2": "$self$摊了摊手，“地方不太够用，这回先算了吧。”",
+                "pb_jp_park_slide_JoinFailed_fb_1": "“不好意思，这边这会儿加不进来了，下次再约。”$self$朝$target$说道。"
+            }
+        }
+    }
+}

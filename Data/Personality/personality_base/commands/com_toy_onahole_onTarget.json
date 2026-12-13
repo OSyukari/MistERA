@@ -117,18 +117,6 @@
                                 "pb_com_toy_onahole_onTarget_Begin_doer_2",
                                 "pb_com_toy_onahole_onTarget_Begin_doer_3"
                             ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "pb_com_toy_onahole_onTarget_Begin_fb_1",
-                                "pb_com_toy_onahole_onTarget_Begin_fb_2",
-                                "pb_com_toy_onahole_onTarget_Begin_fb_3"
-                            ]
                         }
                     ]
                 }
@@ -234,18 +222,6 @@
                                 "pb_com_toy_onahole_onTarget_Ongoing_doer_2",
                                 "pb_com_toy_onahole_onTarget_Ongoing_doer_3"
                             ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "pb_com_toy_onahole_onTarget_Ongoing_fb_1",
-                                "pb_com_toy_onahole_onTarget_Ongoing_fb_2",
-                                "pb_com_toy_onahole_onTarget_Ongoing_fb_3"
-                            ]
                         }
                     ]
                 }
@@ -337,6 +313,38 @@
                             "variants": [
                                 {
                                     "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 判定失败",
+                                    "extraSelfPortraitTags": [
+                                        "angry",
+                                        "disappointed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_toy_onahole_onTarget_restrained_fail_1",
+                                        "pb_com_toy_onahole_onTarget_restrained_fail_2"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireEPSuccessGTE": "Success"
+                                            },
+                                            "_comment": "受方（被束缚） ｜ 判定成功",
+                                            "extraSelfPortraitTags": [
+                                                "shy",
+                                                "awkward"
+                                            ],
+                                            "responses": [
+                                                "pb_com_toy_onahole_onTarget_restrained_suc_1",
+                                                "pb_com_toy_onahole_onTarget_restrained_suc_2"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "受方 ｜ 判定成功",
@@ -344,6 +352,22 @@
                                         "pb_com_toy_onahole_onTarget_rec_ok_1",
                                         "pb_com_toy_onahole_onTarget_rec_ok_2",
                                         "pb_com_toy_onahole_onTarget_rec_ok_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pb_com_toy_onahole_onTarget_woken_1",
+                                        "pb_com_toy_onahole_onTarget_woken_2"
                                     ]
                                 }
                             ],
@@ -377,18 +401,6 @@
                                 "pb_com_toy_onahole_onTarget_doer_1",
                                 "pb_com_toy_onahole_onTarget_doer_2",
                                 "pb_com_toy_onahole_onTarget_doer_3"
-                            ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "pb_com_toy_onahole_onTarget_fb_1",
-                                "pb_com_toy_onahole_onTarget_fb_2",
-                                "pb_com_toy_onahole_onTarget_fb_3"
                             ]
                         }
                     ]
@@ -533,18 +545,6 @@
                                 "pb_com_toy_onahole_onTarget_Climax_doer_2",
                                 "pb_com_toy_onahole_onTarget_Climax_doer_3"
                             ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（任何状态）",
-                            "responses": [
-                                "pb_com_toy_onahole_onTarget_Climax_fb_1",
-                                "pb_com_toy_onahole_onTarget_Climax_fb_2",
-                                "pb_com_toy_onahole_onTarget_Climax_fb_3"
-                            ]
                         }
                     ]
                 }
@@ -646,7 +646,13 @@
                 "pb_com_toy_onahole_onTarget_Climax_doer_3": "“哈啊……竟然也跟着去了。”",
                 "pb_com_toy_onahole_onTarget_Climax_fb_1": "“唔……忍不了了……要射了——！”",
                 "pb_com_toy_onahole_onTarget_Climax_fb_2": "$self$浑身紧绷，闷哼着在器具里射了出来。",
-                "pb_com_toy_onahole_onTarget_Climax_fb_3": "“哈啊……全泄在里面了，真够劲……”"
+                "pb_com_toy_onahole_onTarget_Climax_fb_3": "“哈啊……全泄在里面了，真够劲……”",
+                "pb_com_toy_onahole_onTarget_restrained_suc_1": "“哼……手脚被缚还真拿你没办法，不过倒也不算太糟。”$self$偏过头，语气松动了些。",
+                "pb_com_toy_onahole_onTarget_restrained_suc_2": "即便被束缚着，$self$还是在使用飞机杯中渐渐稳住了呼吸，紧绷的身体放松了些许。",
+                "pb_com_toy_onahole_onTarget_restrained_fail_1": "“啧，趁着我被绑着就来这一套吗……”$self$沉下脸，明显对这次使用飞机杯很不满。",
+                "pb_com_toy_onahole_onTarget_restrained_fail_2": "$self$挣了挣束缚，眉宇间压着火气，冷冷地瞪了$target$一眼。",
+                "pb_com_toy_onahole_onTarget_woken_1": "“唔……吵醒我了啊，怎么回事？”$self$半睁开眼清醒了两秒，见是$target$便没再多说什么。",
+                "pb_com_toy_onahole_onTarget_woken_2": "刚从睡梦中惊醒，$self$揉着额角缓了口气，略显无奈地接受了眼前的状况。"
             }
         }
     }

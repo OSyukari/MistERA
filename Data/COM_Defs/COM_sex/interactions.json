@@ -282,6 +282,7 @@
         },
         {
             "ID":"com_interaction_endOngoingSex",
+            "_comment_kojo":"Only _Begin is used; post-sex kojo is queried by the end-of-sex summary, so main and _Refuse entries are not needed.",
             "kojoParticipants":"SoloOrGroupMutual",
             "ActionPackageClass":"ActionPackage_Interaction",
             "displayName":"com_interaction_endOngoingSex",
@@ -304,7 +305,12 @@
                             "req_Receivers":{ "requireMovement":true, "requireUnrestrained":true } 
                         }
                     },
-                    "displayName":"com_interaction_endOngoingSex_displayName_0"
+                    "displayName":"com_interaction_endOngoingSex_displayName_0",
+                    "useBaseDescription":false,
+                    "description_begin":{ "Entries":[
+                        {"conditions":[{"validatePackage":{"existsMaster_NonActor":true}}], "texts":["com_interaction_endOngoingSex_description_begin_3"]},
+                        {"texts":[""]}
+                    ], "keepLooking":false }
                 },
                 {
                     "requirements":{

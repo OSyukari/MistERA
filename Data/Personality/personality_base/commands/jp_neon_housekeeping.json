@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_neon_housekeeping",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_neon_housekeeping_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "sad"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_neon_housekeeping_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "sad"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_neon_housekeeping_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_neon_housekeeping_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_neon_housekeeping_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_neon_housekeeping_1": "这间屋子乱得让人头疼，收拾完累得直喘气，$self$抹了把汗。",
+                "pb_jp_neon_housekeeping_2": "干完这几间腰都直不起来了，$self$扶着墙歇了两秒。",
+                "pb_jp_neon_housekeeping_Ongoing_1": "$self$把凌乱的房间一点点恢复原样，动作干脆熟练。",
+                "pb_jp_neon_housekeeping_Ongoing_2": "$self$喷上除味剂擦净台面，每个细节都没放过。"
+            }
+        }
+    }
+}

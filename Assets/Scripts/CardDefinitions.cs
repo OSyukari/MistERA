@@ -1,0 +1,345 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Serialization;
+using MistEra.Duels;
+
+public partial class CardsDB
+{
+    [NonSerialized] private Dictionary<int, CardInfo> byId;
+
+    // Use a dedicated serializer. Never resolve a CLR name supplied by a card file.
+    private static JsonSerializer Serializer()
+    {
+        var serializer = JsonSerializer.Create(new JsonSerializerSettings
+        {
+            TypeNameHandling = TypeNameHandling.Auto,
+            SerializationBinder = new EffectNames(),
+            MetadataPropertyHandling = MetadataPropertyHandling.ReadAhead,
+            MissingMemberHandling = MissingMemberHandling.Error,
+            DateParseHandling = DateParseHandling.None,
+            MaxDepth = 48
+        });
+        serializer.Converters.Add(new CardEnumNames { AllowIntegerValues = false });
+        serializer.Converters.Add(new CardScalars());
+        return serializer;
+    }
+
+    public static CardsDB LoadJson(string json)
+    {
+        using var input = new StringReader(json);
+        using var reader = new JsonTextReader(input) { DateParseHandling = DateParseHandling.None, MaxDepth = 48 };
+        var root = JObject.Load(reader, new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error });
+        if (reader.Read()) throw new JsonSerializationException("Trailing data after card catalog.");
+        foreach (var token in root.Descendants())
+        {
+            if (token is JProperty property && property.Name.StartsWith("$", StringComparison.Ordinal)
+                && property.Name != "$type")
+                throw new JsonSerializationException("Unsupported metadata at " + property.Path);
+        }
+        var db = root.ToObject<CardsDB>(Serializer());
+        db.OnAfterDeserialize();
+        return db;
+    }
+
+    public string ToJson()
+    {
+        using var output = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+        using var writer = new JsonTextWriter(output) { Formatting = Formatting.Indented };
+        var serializer = Serializer();
+        serializer.NullValueHandling = NullValueHandling.Ignore;
+        serializer.Serialize(writer, this);
+        writer.Flush();
+        return output.ToString();
+    }
+
+    public CardInfo GetDefinition(int id)
+    {
+        if (byId == null) throw new InvalidOperationException("Card catalog is not prepared.");
+        return byId[id];
+    }
+
+    private void PrepareDefinitions()
+    {
+        byId = null;
+        if (data == null) throw new JsonSerializationException("Missing card list 'data'.");
+        var index = new Dictionary<int, CardInfo>(data.Count);
+        foreach (var card in data)
+        {
+            if (card == null || card.id <= 0 || string.IsNullOrWhiteSpace(card.name) || string.IsNullOrWhiteSpace(card.type))
+                throw new JsonSerializationException("Each card requires a positive id, name and type.");
+            if (index.ContainsKey(card.id)) throw new JsonSerializationException("Duplicate card id " + card.id);
+            if (card.copies < 0) throw new JsonSerializationException("Negative deck count.");
+            card.OnAfterDeserialize();
+            index.Add(card.id, card);
+        }
+        foreach (var card in data)
+        {
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            if (card.abilities == null) throw new JsonSerializationException("Missing abilities on " + card.id);
+            card.recipe?.Prepare(card, data);
+            card.passive?.Validate();
+            foreach (var ability in card.abilities)
+            {
+                if (ability == null || string.IsNullOrWhiteSpace(ability.id) || !ids.Add(ability.id))
+                    throw new JsonSerializationException("Missing or duplicate ability id on " + card.id);
+                ability.Prepare(data, index);
+            }
+            if (card.effects == null) throw new JsonSerializationException("Missing effect list on card " + card.id);
+            foreach (var effect in card.effects)
+            {
+                if (effect == null || string.IsNullOrWhiteSpace(effect.id) || !ids.Add(effect.id))
+                    throw new JsonSerializationException("Missing or duplicate effect id on card " + card.id);
+                effect.Prepare(card, data, index);
+            }
+        }
+        byId = index;
+    }
+}
+
+namespace MistEra.Duels
+{
+    // Json.NET otherwise rounds fractional integers and coerces numeric effect IDs to strings.
+    internal sealed class CardScalars : JsonConverter
+    {
+        public override bool CanWrite => false;
+        public override bool CanConvert(Type type) => type == typeof(int) || type == typeof(int?)
+            || type == typeof(bool) || type == typeof(bool?) || type == typeof(string);
+
+        public override object ReadJson(JsonReader reader, Type type, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null && (type == typeof(string) || Nullable.GetUnderlyingType(type) != null)) return null;
+            if (type == typeof(string) && reader.TokenType == JsonToken.String) return reader.Value;
+            if ((type == typeof(bool) || type == typeof(bool?)) && reader.TokenType == JsonToken.Boolean) return reader.Value;
+            if ((type == typeof(int) || type == typeof(int?)) && reader.TokenType == JsonToken.Integer
+                && int.TryParse(Convert.ToString(reader.Value, CultureInfo.InvariantCulture),
+                    NumberStyles.Integer, CultureInfo.InvariantCulture, out int value)) return value;
+            throw new JsonSerializationException("Expected " + type + " at " + reader.Path);
+        }
+
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+            => throw new NotSupportedException();
+    }
+
+    internal sealed class CardEnumNames : StringEnumConverter
+    {
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+        {
+            var type = Nullable.GetUnderlyingType(objectType) ?? objectType;
+            if (reader.TokenType == JsonToken.String && !Enum.IsDefined(type, (string)reader.Value))
+                throw new JsonSerializationException("Expected one " + type.Name + " name at " + reader.Path);
+            return base.ReadJson(reader, objectType, existingValue, serializer);
+        }
+    }
+
+    internal sealed class EffectNames : ISerializationBinder
+    {
+        public Type BindToType(string assemblyName, string typeName)
+        {
+            if (string.IsNullOrEmpty(assemblyName))
+            {
+                if (typeName == "MoveCards") return typeof(MoveCards);
+                if (typeName == "MoveSelf") return typeof(MoveSelf);
+                if (typeName == "Move") return typeof(ZoneAction);
+                if (typeName == "Modify") return typeof(ModifyAction);
+                if (typeName == "Negate") return typeof(NegateAction);
+                if (typeName == "Life") return typeof(LifeAction);
+                if (typeName == "Draw") return typeof(DrawAction);
+                if (typeName == "Reveal") return typeof(RevealAction);
+                if (typeName == "Fusion") return typeof(FusionAction);
+                if (typeName == "Watch") return typeof(WatchAction);
+                if (typeName == "TributeToken") return typeof(TributeTokenAction);
+                if (typeName == "Exchange") return typeof(ExchangeAction);
+                if (typeName == "Equip") return typeof(EquipAction);
+                if (typeName == "Temporary") return typeof(TemporaryAction);
+                if (typeName == "Column") return typeof(ColumnAction);
+                if (typeName == "SilenceGroup") return typeof(SilenceGroupAction);
+                if (typeName == "Rule") return typeof(RuleAction);
+                if (typeName == "LinkWithTarget") return typeof(LinkWithTargetAction);
+            }
+            throw new JsonSerializationException("Unknown card effect: " + typeName);
+        }
+
+        public void BindToName(Type serializedType, out string assemblyName, out string typeName)
+        {
+            assemblyName = null;
+            if (serializedType == typeof(MoveCards)) typeName = "MoveCards";
+            else if (serializedType == typeof(MoveSelf)) typeName = "MoveSelf";
+            else if (serializedType == typeof(ZoneAction)) typeName = "Move";
+            else if (serializedType == typeof(ModifyAction)) typeName = "Modify";
+            else if (serializedType == typeof(NegateAction)) typeName = "Negate";
+            else if (serializedType == typeof(LifeAction)) typeName = "Life";
+            else if (serializedType == typeof(DrawAction)) typeName = "Draw";
+            else if (serializedType == typeof(RevealAction)) typeName = "Reveal";
+            else if (serializedType == typeof(FusionAction)) typeName = "Fusion";
+            else if (serializedType == typeof(WatchAction)) typeName = "Watch";
+            else if (serializedType == typeof(TributeTokenAction)) typeName = "TributeToken";
+            else if (serializedType == typeof(ExchangeAction)) typeName = "Exchange";
+            else if (serializedType == typeof(EquipAction)) typeName = "Equip";
+            else if (serializedType == typeof(TemporaryAction)) typeName = "Temporary";
+            else if (serializedType == typeof(ColumnAction)) typeName = "Column";
+            else if (serializedType == typeof(SilenceGroupAction)) typeName = "SilenceGroup";
+            else if (serializedType == typeof(RuleAction)) typeName = "Rule";
+            else if (serializedType == typeof(LinkWithTargetAction)) typeName = "LinkWithTarget";
+            else throw new JsonSerializationException("Unregistered card effect: " + serializedType);
+        }
+    }
+
+    public enum CardZone { None, Deck, Hand, Monster, BackRow, Graveyard, Banished, ExtraDeck, Attached }
+
+    [Serializable]
+    public sealed class CardFilter
+    {
+        public int? cardId;
+        public string archetype, type, race;
+        public CardAttribute? attribute;
+        public int? minLevel, maxLevel;
+        public string tag, withoutTag;
+        public List<string> anyTag;
+        public int? exceptId;
+        public bool monster, nonLink, effectMonster, spellTrap;
+        public CardAttribute? alternateAttribute;
+
+        internal bool Matches(CardsDB.CardInfo card)
+        {
+            return (!cardId.HasValue || cardId.Value == card.id)
+                && card.id != exceptId
+                && (tag == null || card.tags != null && card.tags.Contains(tag))
+                && (withoutTag == null || card.tags == null || !card.tags.Contains(withoutTag))
+                && (anyTag == null || HasTag(card))
+                && (!monster || card.type.Contains("Monster") || card.type == "Token")
+                && (!nonLink || card.linkRating == 0)
+                && (!effectMonster || card.type.Contains("Monster") && card.type != "Normal Monster")
+                && (!spellTrap || card.type == "Spell Card" || card.type == "Trap Card")
+                && (archetype == null || archetype == card.archetype)
+                && (type == null || type == card.type)
+                && (race == null || race == card.race)
+                && (!attribute.HasValue || attribute.Value == card.attribute || alternateAttribute == card.attribute)
+                && (!minLevel.HasValue || card.level >= minLevel.Value)
+                && (!maxLevel.HasValue || card.level <= maxLevel.Value);
+        }
+
+        private bool HasTag(CardsDB.CardInfo card)
+        {
+            if (card.tags != null)
+                foreach (var name in anyTag) if (card.tags.Contains(name)) return true;
+            return false;
+        }
+    }
+
+    [Serializable]
+    public abstract class CardEffect
+    {
+        public string id;
+        public CardZone from, to;
+        [NonSerialized] private CardsDB.CardInfo source;
+        [NonSerialized] private HashSet<CardsDB.CardInfo> candidates;
+        [NonSerialized] private IReadOnlyList<int> candidateIds;
+
+        // Shared by deck analysis and runtime selection. IDs do not imply a copy is in play.
+        [JsonIgnore] public IReadOnlyList<int> CandidateIds => candidateIds;
+        [JsonIgnore] public virtual int RequiredCount => 1;
+
+        internal void Prepare(CardsDB.CardInfo owner, List<CardsDB.CardInfo> catalog,
+                              Dictionary<int,CardsDB.CardInfo> index)
+        {
+            string context = $"Card {owner.id}, effect '{id}': ";
+            if (from == CardZone.None || to == CardZone.None || from > CardZone.ExtraDeck ||
+                to > CardZone.ExtraDeck || from == to || RequiredCount <= 0)
+                throw new JsonSerializationException(context + "invalid zones or count.");
+            Validate(index, context);
+            source = owner;
+            candidates = new HashSet<CardsDB.CardInfo>();
+            var ids = new List<int>();
+            foreach (var card in catalog)
+                if (MatchesDefinition(owner, card))
+                {
+                    candidates.Add(card);
+                    ids.Add(card.id);
+                }
+            candidateIds = ids.AsReadOnly();
+        }
+
+        internal virtual void Validate(Dictionary<int,CardsDB.CardInfo> index, string context) { }
+        internal abstract bool MatchesDefinition(CardsDB.CardInfo owner, CardsDB.CardInfo card);
+        internal abstract bool MatchesCopy(int sourceSlot, int targetSlot);
+
+        public bool CanSelect(CardPosition position, int sourceSlot, int targetSlot)
+        {
+            return source != null && position.Has(sourceSlot) && position.Has(targetSlot)
+                && position.Definition(sourceSlot) == source && position.Zone(targetSlot) == from
+                && candidates.Contains(position.Definition(targetSlot)) && MatchesCopy(sourceSlot, targetSlot);
+        }
+
+        public void CollectTargets(CardPosition position, int sourceSlot, List<int> slots)
+        {
+            slots.Clear();
+            for (int i = 0; i < position.Count; i++)
+                if (CanSelect(position, sourceSlot, i)) slots.Add(i);
+        }
+
+        public bool TryApply(CardPosition position, int sourceSlot, IReadOnlyList<int> slots)
+        {
+            if (slots == null || slots.Count != RequiredCount) return false;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                if (!CanSelect(position, sourceSlot, slots[i])) return false;
+                for (int j = 0; j < i; j++)
+                    if (slots[j] == slots[i]) return false;
+            }
+            for (int i = 0; i < slots.Count; i++) position.Move(slots[i], to);
+            return true;
+        }
+    }
+
+    [Serializable]
+    public sealed class MoveCards : CardEffect
+    {
+        public CardFilter filter;
+        public int count = 1;
+        public bool excludeSelf;
+        [JsonIgnore] public override int RequiredCount => count;
+
+        internal override void Validate(Dictionary<int,CardsDB.CardInfo> index, string context)
+        {
+            if (filter == null || (filter.cardId.HasValue && !index.ContainsKey(filter.cardId.Value))
+                || filter.minLevel < 0 || filter.maxLevel < 0 || filter.minLevel > filter.maxLevel)
+                throw new JsonSerializationException(context + "invalid filter or unknown card reference.");
+        }
+
+        internal override bool MatchesDefinition(CardsDB.CardInfo owner, CardsDB.CardInfo card) => filter.Matches(card);
+        internal override bool MatchesCopy(int sourceSlot, int targetSlot) => !excludeSelf || sourceSlot != targetSlot;
+    }
+
+    [Serializable]
+    public sealed class MoveSelf : CardEffect
+    {
+        internal override bool MatchesDefinition(CardsDB.CardInfo owner, CardsDB.CardInfo card) => owner == card;
+        internal override bool MatchesCopy(int sourceSlot, int targetSlot) => sourceSlot == targetSlot;
+    }
+
+    // A single player's zone membership. Stable slots distinguish copies of a definition.
+    public sealed class CardPosition
+    {
+        private readonly CardsDB catalog;
+        private readonly List<CardsDB.CardInfo> cards = new List<CardsDB.CardInfo>();
+        private readonly List<CardZone> zones = new List<CardZone>();
+        public CardPosition(CardsDB catalog) { this.catalog = catalog; }
+        public int Count => cards.Count;
+        public bool Has(int slot) => (uint)slot < (uint)Count;
+        public CardsDB.CardInfo Definition(int slot) => cards[slot];
+        public CardZone Zone(int slot) => zones[slot];
+        public int Add(int id, CardZone zone)
+        {
+            if (zone <= CardZone.None || zone > CardZone.ExtraDeck) throw new ArgumentOutOfRangeException(nameof(zone));
+            cards.Add(catalog.GetDefinition(id));
+            zones.Add(zone);
+            return Count - 1;
+        }
+        internal void Move(int slot, CardZone zone) => zones[slot] = zone;
+    }
+}

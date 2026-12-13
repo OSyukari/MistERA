@@ -1,0 +1,67 @@
+{
+  "data": [
+    { "id": 920001, "name": "Spare Seed", "type": "Normal Monster" },
+    { "id": 920002, "name": "Garden Sentinel", "type": "Normal Monster" },
+    {
+      "id": 920003, "name": "Falling Branch", "type": "Trap Card",
+      "abilities": [
+        {
+          "id": "break", "from": "BackRow", "timing": "Fast", "dispose": true,
+          "cost": { "zone": "Hand" }, "payTo": "Graveyard", "payAs": "Discard",
+          "target": { "zone": "Monster", "side": "Opponent" },
+          "steps": [
+            { "$type": "Move", "use": "Target", "to": "Graveyard", "reason": "Destroy" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 920004, "name": "Copper Ward", "type": "Trap Card",
+      "abilities": [
+        {
+          "id": "ward", "from": "BackRow", "timing": "Response", "dispose": true,
+          "counter": true, "respondsToType": "Trap Card", "payLife": 1000,
+          "steps": [
+            { "$type": "Negate", "activation": true, "destroy": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 920005, "name": "Mirror Ward", "type": "Trap Card",
+      "abilities": [
+        {
+          "id": "ward", "from": "BackRow", "timing": "Response", "dispose": true,
+          "counter": true, "respondsToType": "Trap Card", "payHalf": true,
+          "steps": [
+            { "$type": "Negate", "activation": true, "destroy": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 920006, "name": "Garden Retreat", "type": "Trap Card",
+      "abilities": [
+        {
+          "id": "retreat", "from": "BackRow", "timing": "Fast", "dispose": true,
+          "target": { "zone": "Monster", "side": "Mine" },
+          "steps": [
+            { "$type": "Move", "use": "Target", "to": "Hand" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 920007, "name": "Shearing Gust", "type": "Spell Card",
+      "abilities": [
+        {
+          "id": "shear", "from": "BackRow", "timing": "Fast", "dispose": true,
+          "target": { "zone": "BackRow", "side": "Opponent" },
+          "steps": [
+            { "$type": "Move", "use": "Target", "to": "Graveyard", "reason": "Destroy" }
+          ]
+        }
+      ]
+    }
+  ]
+}

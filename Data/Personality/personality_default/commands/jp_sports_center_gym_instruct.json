@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_sports_center_gym_instruct_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_sports_center_gym_instruct_5",
+                                        "jp_sports_center_gym_instruct_6",
+                                        "jp_sports_center_gym_instruct_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_sports_center_gym_instruct_2"
+                                "jp_sports_center_gym_instruct_2",
+                                "jp_sports_center_gym_instruct_3",
+                                "jp_sports_center_gym_instruct_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_sports_center_gym_instruct_Ongoing_1"
+                                "jp_sports_center_gym_instruct_Ongoing_1",
+                                "jp_sports_center_gym_instruct_Ongoing_3",
+                                "jp_sports_center_gym_instruct_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sports_center_gym_instruct_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_sports_center_gym_instruct_Interrupt_1",
+                                "jp_sports_center_gym_instruct_Interrupt_2",
+                                "jp_sports_center_gym_instruct_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_sports_center_gym_instruct_1": "(unimplemented)",
-                "jp_sports_center_gym_instruct_2": "(unimplemented)",
-                "jp_sports_center_gym_instruct_Ongoing_1": "(unimplemented)",
-                "jp_sports_center_gym_instruct_Ongoing_2": "(unimplemented)"
+                "jp_sports_center_gym_instruct_2": "“今天练得都挺稳，发力姿势也没走样。”$self$在记录本上划掉最后一项，轻声自语道。",
+                "jp_sports_center_gym_instruct_Ongoing_1": "“$target$，先别站在器械旁边挡着通道，我这边正在带人做组。”$self$抽空朝一旁示意了一下。",
+                "jp_sports_center_gym_instruct_Ongoing_2": "(unimplemented)",
+                "jp_sports_center_gym_instruct_Ongoing_3": "$self$刚示范完发力角度，转身冲旁观的$target$笑笑：“你要不要也挑个重量热热身？”",
+                "jp_sports_center_gym_instruct_Ongoing_4": "“动作做标准比硬加重量重要多了，得一点点抠。”$self$说着又回头看向面前的器械。",
+                "jp_sports_center_gym_instruct_3": "$self$活动了一下站久了的小腿，长舒一口气：“这一轮巡场总算盯完了。”",
+                "jp_sports_center_gym_instruct_4": "“总有人喜欢一上来就加太重的配重，得盯着才行。”$self$摇摇头，把护腕摘了下来。",
+                "jp_sports_center_gym_instruct_5": "“自由重量区这边都指导得差不多了，$target$，你那边还顺利吗？”$self$擦了擦手问道。",
+                "jp_sports_center_gym_instruct_6": "$self$把训练指导板放回架子上，冲$target$松了口气：“今天人不算多，总算顾得过来。”",
+                "jp_sports_center_gym_instruct_7": "“两个人分头照看确实轻松不少，$target$，先去喝口水歇会儿吧。”$self$说着偏了偏头。",
+                "jp_sports_center_gym_instruct_Interrupt_1": "“哎，$target$，你也来锻炼吗？想练哪块肌肉可以问我。”$self$停下脚步招呼了一声。",
+                "jp_sports_center_gym_instruct_Interrupt_2": "$self$刚指点完一组动作，见$target$走近便冲对方点了点头：“这会儿正好在巡场。”",
+                "jp_sports_center_gym_instruct_Interrupt_3": "“$target$，稍等我两分钟，我看完这组就过去。”$self$朝来人抬了抬手。"
             }
         }
     }

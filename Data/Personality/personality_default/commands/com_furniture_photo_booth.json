@@ -1,0 +1,339 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_photo_booth_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Begin_self_1",
+                                "pd_com_furniture_photo_booth_Begin_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Begin_doer_1",
+                                "pd_com_furniture_photo_booth_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_photo_booth_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Ongoing_self_1",
+                                "pd_com_furniture_photo_booth_Ongoing_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Ongoing_doer_1",
+                                "pd_com_furniture_photo_booth_Ongoing_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_photo_booth",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_photo_booth_self_fail_1",
+                                "pd_com_furniture_photo_booth_self_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_photo_booth_self_ok_1",
+                                        "pd_com_furniture_photo_booth_self_ok_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_photo_booth_doer_fail_1",
+                                "pd_com_furniture_photo_booth_doer_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_photo_booth_doer_ok_1",
+                                        "pd_com_furniture_photo_booth_doer_ok_2"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_photo_booth_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Tryjoin_1",
+                                "pd_com_furniture_photo_booth_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Tryjoin_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_photo_booth_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Joined_1",
+                                "pd_com_furniture_photo_booth_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Joined_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_photo_booth_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Join_Refused_1",
+                                "pd_com_furniture_photo_booth_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Join_Refused_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_photo_booth_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_com_furniture_photo_booth_Join_doer_1",
+                                "pd_com_furniture_photo_booth_Join_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_photo_booth_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_com_furniture_photo_booth_JoinFailed_doer_1",
+                                "pd_com_furniture_photo_booth_JoinFailed_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_furniture_photo_booth_Begin_self_1": "「来拍一套大头贴吧！选个可爱的相框～」",
+                "pd_com_furniture_photo_booth_Begin_self_2": "「进去拍几张照留念，想想摆什么姿势好呢！」",
+                "pd_com_furniture_photo_booth_Begin_doer_1": "「一起拍大头贴呀！快钻进帘子里面来！」",
+                "pd_com_furniture_photo_booth_Begin_doer_2": "「好耶！待会儿还能在照片上涂鸦贴贴纸呢！」",
+                "pd_com_furniture_photo_booth_Ongoing_self_1": "「比个耶！三、二、一，茄子——！」",
+                "pd_com_furniture_photo_booth_Ongoing_self_2": "「下一张换个俏皮点的表情吧！」",
+                "pd_com_furniture_photo_booth_Ongoing_doer_1": "「再凑近一点嘛！来，一起比个心！三、二、一！」",
+                "pd_com_furniture_photo_booth_Ongoing_doer_2": "「快看镜头！哈哈，别偷笑呀！」",
+                "pd_com_furniture_photo_booth_self_ok_1": "「哇，出片效果超好的！每一张都很可爱！」",
+                "pd_com_furniture_photo_booth_self_ok_2": "「大头贴打印出来啦，小心收好！」",
+                "pd_com_furniture_photo_booth_doer_ok_1": "「拍得超级好看！这张分你一半，要好好珍藏哦！」",
+                "pd_com_furniture_photo_booth_doer_ok_2": "「太棒啦，贴纸也装饰得漂漂亮亮的！」",
+                "pd_com_furniture_photo_booth_self_fail_1": "「呀！偏偏在闪光那一刻眨眼了，拍成了怪表情啦！」",
+                "pd_com_furniture_photo_booth_self_fail_2": "「手势还没摆好就拍完了，有点可惜呢……」",
+                "pd_com_furniture_photo_booth_doer_fail_1": "「噗哈哈，咱俩的表情都糊成一团了，不过当搞笑纪念也不错！」",
+                "pd_com_furniture_photo_booth_doer_fail_2": "「镜头太快啦，下次一定要抢在倒计时前摆好！」",
+                "pd_com_furniture_photo_booth_Tryjoin_1": "“$target$，你在拍大头贴吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_com_furniture_photo_booth_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起拍大头贴怎么样？”",
+                "pd_com_furniture_photo_booth_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起拍大头贴。",
+                "pd_com_furniture_photo_booth_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了拍大头贴的节奏。",
+                "pd_com_furniture_photo_booth_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你拍大头贴了。”$self$停下脚步，礼貌地退开。",
+                "pd_com_furniture_photo_booth_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_com_furniture_photo_booth_Join_doer_1": "“来得正好，$target$，一起拍大头贴更有意思。”$self$挪出一点空位招呼道。",
+                "pd_com_furniture_photo_booth_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方加入。",
+                "pd_com_furniture_photo_booth_Join_fb_1": "“来吧，一起拍大头贴正好。”$self$朝$target$笑了笑。",
+                "pd_com_furniture_photo_booth_JoinFailed_doer_1": "“不好意思啊$target$，这边现在不太方便加人拍大头贴，下次吧。”$self$带着歉意摆摆手。",
+                "pd_com_furniture_photo_booth_JoinFailed_doer_2": "$self$停顿了一下，“现在人手或空间不太够，只能先这样了。”",
+                "pd_com_furniture_photo_booth_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。"
+            }
+        }
+    }
+}

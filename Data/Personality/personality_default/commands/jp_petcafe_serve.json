@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_petcafe_serve_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_petcafe_serve_5",
+                                        "jp_petcafe_serve_6",
+                                        "jp_petcafe_serve_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_petcafe_serve_2"
+                                "jp_petcafe_serve_2",
+                                "jp_petcafe_serve_3",
+                                "jp_petcafe_serve_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_petcafe_serve_Ongoing_1"
+                                "jp_petcafe_serve_Ongoing_1",
+                                "jp_petcafe_serve_Ongoing_3",
+                                "jp_petcafe_serve_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_petcafe_serve_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_petcafe_serve_Interrupt_1",
+                                "jp_petcafe_serve_Interrupt_2",
+                                "jp_petcafe_serve_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_petcafe_serve_1": "(unimplemented)",
-                "jp_petcafe_serve_2": "(unimplemented)",
-                "jp_petcafe_serve_Ongoing_1": "(unimplemented)",
-                "jp_petcafe_serve_Ongoing_2": "(unimplemented)"
+                "jp_petcafe_serve_2": "“这一波客人都招待妥当了，总算能喘口气。”$self$把点单簿合上，低声自语了一句。",
+                "jp_petcafe_serve_Ongoing_1": "“$target$，先别站在收银台口，待会儿进店的客人要从这儿过。”$self$抽空朝一旁示意了一下。",
+                "jp_petcafe_serve_Ongoing_2": "(unimplemented)",
+                "jp_petcafe_serve_3": "$self$检查了一遍桌面上的价目牌，确认没漏掉什么：“嗯，剩下的等下一批客人再说。”",
+                "jp_petcafe_serve_4": "把零钱盒轻轻推进抽屉里，$self$活动了下站得有些发酸的肩膀。",
+                "jp_petcafe_serve_Ongoing_3": "$self$刚把客人的点单记好，抬头冲旁观的$target$笑了笑：“今天店里人手不算紧，看着还挺井井有条吧。”",
+                "jp_petcafe_serve_Ongoing_4": "“你要是不赶时间，就在旁边歇会儿，我把这几桌先顾完。”$self$说着又转身去拿菜单。",
+                "jp_petcafe_serve_5": "“刚才那几位客人的单子都结清了，$target$，你那边怎么样？”$self$把抹布叠好放到台下。",
+                "jp_petcafe_serve_6": "$self$核对完最后一张单据，朝$target$扬了扬下巴：“配合得挺顺，总算把高峰期熬过去了。”",
+                "jp_petcafe_serve_7": "“台面和货架都理顺了，$target$，接下来没那么忙了。”$self$舒了口气说道。",
+                "jp_petcafe_serve_Interrupt_1": "“欢迎光临……啊，是$target$啊，我还以为又有新客人进门。”$self$看清来人后笑了一下。",
+                "jp_petcafe_serve_Interrupt_2": "$self$放下手里的登记本，朝柜台前的$target$点了点头：“这会儿正好在看店，找我有事吗？”",
+                "jp_petcafe_serve_Interrupt_3": "“$target$来得正好，稍微等我把这笔单子记完。”$self$说着朝对方抬了抬手。"
             }
         }
     }

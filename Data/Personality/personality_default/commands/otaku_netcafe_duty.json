@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "otaku_netcafe_duty_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "otaku_netcafe_duty_5",
+                                        "otaku_netcafe_duty_6",
+                                        "otaku_netcafe_duty_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "otaku_netcafe_duty_2"
+                                "otaku_netcafe_duty_2",
+                                "otaku_netcafe_duty_3",
+                                "otaku_netcafe_duty_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_netcafe_duty_Ongoing_1"
+                                "otaku_netcafe_duty_Ongoing_1",
+                                "otaku_netcafe_duty_Ongoing_3",
+                                "otaku_netcafe_duty_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_netcafe_duty_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "otaku_netcafe_duty_Interrupt_1",
+                                "otaku_netcafe_duty_Interrupt_2",
+                                "otaku_netcafe_duty_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "otaku_netcafe_duty_1": "(unimplemented)",
-                "otaku_netcafe_duty_2": "(unimplemented)",
-                "otaku_netcafe_duty_Ongoing_1": "(unimplemented)",
-                "otaku_netcafe_duty_Ongoing_2": "(unimplemented)"
+                "otaku_netcafe_duty_2": "“包间记录和还书箱总算全都对上了，这一轮没有漏记的。”$self$合上登记簿，把还书车推回角落。",
+                "otaku_netcafe_duty_Ongoing_1": "$self$手里还抱着几本待归位的漫画，看见$target$站在前台旁便问道：“要开包间吗？还是只是过来看看？”",
+                "otaku_netcafe_duty_Ongoing_2": "(unimplemented)",
+                "otaku_netcafe_duty_Ongoing_3": "“这本的编号怎么磨掉了……”$self$翻着书脊确认了一会儿，朝$target$抬起头，“稍等我把这几本放回去。”",
+                "otaku_netcafe_duty_Ongoing_4": "$self$在登记表上勾掉一个房号，对$target$笑了笑：“站着不累吗，旁边有椅子可以坐。”",
+                "otaku_netcafe_duty_3": "“今天还回来的漫画堆了满满一车，跑了好几趟才全归回架上。”$self$揉了揉有点发酸的小腿，坐回前台。",
+                "otaku_netcafe_duty_4": "“空包间的牌子都翻过来了，接下来的客人来了就能直接登记。”$self$整理好台面上的房卡，长舒一口气。",
+                "otaku_netcafe_duty_5": "“前台和还书这边都清点完了，辛苦啦$target$。”$self$把笔插回笔筒，朝$target$点了点头。",
+                "otaku_netcafe_duty_6": "$self$拍了拍整理好的登记簿：“包间状态都更新好了，你那边也收尾了吧？”",
+                "otaku_netcafe_duty_7": "“总算把积压的还书全归位了，总算能坐下来喘口气。”$self$舒展了一下肩膀，看向$target$。",
+                "otaku_netcafe_duty_Interrupt_1": "“呀，$target$？是要登记开包间，还是单纯过来逛逛？”$self$从还书车旁抬起头，朝来人招呼道。",
+                "otaku_netcafe_duty_Interrupt_2": "$self$把手里的几本漫画先搁在前台上，看向走近的$target$：“怎么了，找我有事吗？”",
+                "otaku_netcafe_duty_Interrupt_3": "“正好我刚把这批书理完，”$self$朝$target$点点头，“有需要帮忙的吗？”"
             }
         }
     }

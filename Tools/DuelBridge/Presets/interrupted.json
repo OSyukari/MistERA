@@ -1,0 +1,15 @@
+{
+  "name": "Lethal attack interrupted",
+  "description": "Nibiru has enough ATK to finish the duel. The opponent's face-up back row has a simulated effect that stops the first attack.",
+  "deck": "EvilTwin.json",
+  "budget": 128,
+  "position": {
+    "turn": 2,
+    "opponentLife": 3000,
+    "cards": [
+      { "id": 27204311, "zone": "Monster", "stance": "Attack" },
+      { "id": 37582948, "zone": "BackRow", "player": 1, "stopAttack": true }
+    ]
+  },
+  "targets": [{ "label": "Keep Nibiru", "card": 27204311 }]
+}

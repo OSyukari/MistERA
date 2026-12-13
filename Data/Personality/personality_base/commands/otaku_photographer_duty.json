@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_photographer_duty",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_otaku_photographer_duty_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_otaku_photographer_duty_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_photographer_duty_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_otaku_photographer_duty_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_otaku_photographer_duty_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_otaku_photographer_duty_1": "有组逆光布景调了好几次才满意，耗了不少功夫，$self$擦了擦汗。",
+                "pb_otaku_photographer_duty_2": "端着沉重的机身拍了一整天，手腕酸得厉害，$self$放下相机活动了下。",
+                "pb_otaku_photographer_duty_Ongoing_1": "$self$一边按动快门，一边清晰地引导着姿势和表情，节奏稳健。",
+                "pb_otaku_photographer_duty_Ongoing_2": "$self$认真回看相机屏幕检查对焦和光影，追求最理想的成片。"
+            }
+        }
+    }
+}

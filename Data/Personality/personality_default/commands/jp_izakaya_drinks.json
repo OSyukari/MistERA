@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_izakaya_drinks_1"
+                                "jp_izakaya_drinks_1",
+                                "jp_izakaya_drinks_11",
+                                "jp_izakaya_drinks_12"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_izakaya_drinks_2"
+                                        "jp_izakaya_drinks_2",
+                                        "jp_izakaya_drinks_7",
+                                        "jp_izakaya_drinks_8"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_izakaya_drinks_3"
+                                "jp_izakaya_drinks_3",
+                                "jp_izakaya_drinks_9",
+                                "jp_izakaya_drinks_10"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_izakaya_drinks_4"
+                                        "jp_izakaya_drinks_4",
+                                        "jp_izakaya_drinks_5",
+                                        "jp_izakaya_drinks_6"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_izakaya_drinks_Begin_1"
+                                "jp_izakaya_drinks_Begin_1",
+                                "jp_izakaya_drinks_Begin_3",
+                                "jp_izakaya_drinks_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_izakaya_drinks_Ongoing_1"
+                                "jp_izakaya_drinks_Ongoing_1",
+                                "jp_izakaya_drinks_Ongoing_3",
+                                "jp_izakaya_drinks_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,263 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_izakaya_drinks_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "jp_izakaya_drinks_Tryjoin_1",
+                                "pd_jp_izakaya_drinks_Tryjoin_2",
+                                "jp_izakaya_drinks_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_izakaya_drinks_Tryjoin_3",
+                                "jp_izakaya_drinks_Tryjoin_4",
+                                "jp_izakaya_drinks_Tryjoin_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_izakaya_drinks_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "jp_izakaya_drinks_Joined_4",
+                                "pd_jp_izakaya_drinks_Joined_2",
+                                "jp_izakaya_drinks_Joined_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_izakaya_drinks_Joined_1",
+                                "jp_izakaya_drinks_Joined_2",
+                                "jp_izakaya_drinks_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_izakaya_drinks_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "jp_izakaya_drinks_Join_Refused_4",
+                                "pd_jp_izakaya_drinks_Join_Refused_2",
+                                "jp_izakaya_drinks_Join_Refused_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_izakaya_drinks_Join_Refused_1",
+                                "jp_izakaya_drinks_Join_Refused_2",
+                                "jp_izakaya_drinks_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_izakaya_drinks_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_izakaya_drinks_Join_doer_1",
+                                "pd_jp_izakaya_drinks_Join_doer_2",
+                                "pd_jp_izakaya_drinks_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_izakaya_drinks_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_izakaya_drinks_JoinFailed_doer_1",
+                                "pd_jp_izakaya_drinks_JoinFailed_doer_2",
+                                "pd_jp_izakaya_drinks_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_izakaya_drinks_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_izakaya_drinks_Interrupt_1",
+                                "jp_izakaya_drinks_Interrupt_2",
+                                "jp_izakaya_drinks_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_izakaya_drinks_1": "(unimplemented)",
-                "jp_izakaya_drinks_2": "(unimplemented)",
-                "jp_izakaya_drinks_3": "(unimplemented)",
-                "jp_izakaya_drinks_4": "(unimplemented)",
-                "jp_izakaya_drinks_Begin_1": "(unimplemented)",
+                "jp_izakaya_drinks_1": "“差不多喝到这儿吧，再喝下去待会儿脑子该发沉了。”$self$晃了晃见底的杯子对$target$说。",
+                "jp_izakaya_drinks_2": "“这家的盐烤鸡皮火候刚好，喝得真痛快。”$self$夹了一筷子菜，朝$target$扬了扬杯子。",
+                "jp_izakaya_drinks_3": "“店里有点吵，不过吃饱了总比饿着强。”$self$用湿巾擦了擦手。",
+                "jp_izakaya_drinks_4": "“这杯酒度数不高，配着小菜喝倒挺顺口。”$self$小声自言自语，夹起最后一块关东煮。",
+                "jp_izakaya_drinks_Begin_1": "“$target$，这儿的烤串和下酒菜不错，你想先点什么？”$self$把菜单往桌子中间推了推。",
                 "jp_izakaya_drinks_Begin_2": "(unimplemented)",
-                "jp_izakaya_drinks_Ongoing_1": "(unimplemented)",
-                "jp_izakaya_drinks_Ongoing_2": "(unimplemented)"
+                "jp_izakaya_drinks_Ongoing_1": "$self$夹了口小菜，瞥见$target$站在旁边，挑眉问：“干站着看我吃啊？要喝点什么自己点。”",
+                "jp_izakaya_drinks_Ongoing_2": "(unimplemented)",
+                "pd_jp_izakaya_drinks_Tryjoin_1": "“$target$，你在在居酒屋小酌吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_izakaya_drinks_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起喝两杯怎么样？”",
+                "pd_jp_izakaya_drinks_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起在居酒屋小酌。",
+                "pd_jp_izakaya_drinks_Joined_2": "$self$轻快地挪到桌旁，拿起菜单看了起来：“我想点几串烤物，你有什么忌口没？”",
+                "pd_jp_izakaya_drinks_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你在居酒屋小酌了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_izakaya_drinks_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢吃。”",
+                "pd_jp_izakaya_drinks_Join_doer_1": "“来得正好，$target$，一起喝两杯更有意思。”$self$挪出一点空位招呼道。",
+                "pd_jp_izakaya_drinks_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方坐下。",
+                "pd_jp_izakaya_drinks_Join_fb_1": "“来吧，一起在居酒屋小酌正好。”$self$朝$target$笑了笑。",
+                "pd_jp_izakaya_drinks_JoinFailed_doer_1": "“不好意思啊$target$，这张桌子实在坐不下了，下次再约吧。”$self$带着歉意摆摆手。",
+                "pd_jp_izakaya_drinks_JoinFailed_doer_2": "$self$停顿了一下，“现在座位不太够，只能先这样了。”",
+                "pd_jp_izakaya_drinks_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_izakaya_drinks_5": "$self$慢悠悠地喝完杯底，觉得胃里暖烘烘的，紧绷的肩膀也松了下来。",
+                "jp_izakaya_drinks_6": "“一个人来居酒屋也不赖，清静又自在。”$self$满意地舒了口气。",
+                "jp_izakaya_drinks_7": "$self$喝完最后一口酒，脸颊微微发暖，笑着对$target$说：“今天挑的这几样都没踩雷。”",
+                "jp_izakaya_drinks_8": "“吃饱喝足了，待会儿要是走不动路可别怪我。”$self$靠向椅背，神情松快。",
+                "jp_izakaya_drinks_9": "$self$看了眼桌上的空碗，小声嘀咕：“早知道刚才少点一碟了，有点撑。”",
+                "jp_izakaya_drinks_10": "“差不多该结账走了，再坐下去酒劲要上来了。”$self$揉了揉眉心。",
+                "jp_izakaya_drinks_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起坐下。",
+                "jp_izakaya_drinks_Joined_2": "$self$拉开椅子坐定，冲$target$点点头：“那我也点几样下酒菜。”",
+                "jp_izakaya_drinks_Joined_3": "“热闹点好，一个人吃饭总觉得少了点意思。”$self$笑着拿起筷子。",
+                "jp_izakaya_drinks_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你喝酒了。”$self$停下脚步，礼貌地退开。",
+                "jp_izakaya_drinks_Join_Refused_2": "“明白，那我不凑热闹了，你继续。”$self$干脆地转过身。",
+                "jp_izakaya_drinks_Join_Refused_3": "$self$收住步子：“没事，那我再去别处看看。”",
+                "jp_izakaya_drinks_11": "$self$擦了擦嘴角，看了眼桌上的空碟：“菜吃得差不多了，这顿还算解乏。”",
+                "jp_izakaya_drinks_12": "“时间过得真快，一聊起来这杯就见底了。”$self$朝$target$抬了抬下巴。",
+                "jp_izakaya_drinks_Tryjoin_1": "“$target$，你在居酒屋小酌吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_izakaya_drinks_Tryjoin_2": "“一个人喝多没意思，方便拼个桌吗？”$self$在矮桌旁停下问道。",
+                "pd_jp_izakaya_drinks_JoinFailed_doer_3": "“真不巧，这儿挤不下了，回头再一起喝。”$self$略带抱歉地看了$target$一眼。",
+                "jp_izakaya_drinks_Join_Refused_4": "“啊，不方便的话没关系，那我就不打扰你喝酒了。”$self$停下脚步，礼貌地退开。",
+                "jp_izakaya_drinks_Join_Refused_5": "“行，那你自己慢用，我换个地方逛逛。”$self$冲$target$摆了摆手。",
+                "jp_izakaya_drinks_Ongoing_3": "“这家的梅子酒还挺甜的，$target$你真不来一杯？”$self$端着杯子冲$target$晃了晃。",
+                "jp_izakaya_drinks_Ongoing_4": "$self$咽下嘴里的食物，语气随口：“我再坐一会儿，你要有事不用等我。”",
+                "jp_izakaya_drinks_Begin_3": "$self$环顾了一圈热闹的店堂，偏头问$target$：“先喝点冰的，还是直接点热菜？”",
+                "jp_izakaya_drinks_Begin_4": "“难得过来一趟，今天别光顾着喝酒，多点几样垫垫肚子。”$self$拿起木牌菜单翻看起来。",
+                "pd_jp_izakaya_drinks_Join_doer_3": "“快坐吧，我刚点完菜，正好再添一副碗筷。”$self$把菜单递过去。",
+                "jp_izakaya_drinks_Tryjoin_3": "“$target$，你在居酒屋小酌吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_izakaya_drinks_Tryjoin_4": "$self$朝桌边看了一眼：“正好饿了，方便一起坐吗？”",
+                "jp_izakaya_drinks_Tryjoin_5": "“这里还有空位吧？介意我搭个伙吗？”$self$走近几步问道。",
+                "jp_izakaya_drinks_Joined_4": "“太好了，那我就不客气啦。”$self$笑着在$target$对面坐下。",
+                "jp_izakaya_drinks_Joined_5": "“谢啦，正好渴着呢。”$self$顺手拿过一只干净杯子。",
+                "jp_izakaya_drinks_Interrupt_1": "“哟，$target$，你也来这家店吃东西啊？”$self$端着杯子朝来人扬了扬手。",
+                "jp_izakaya_drinks_Interrupt_2": "$self$把筷子搁在碟边，看向刚进来的$target$：“刚点好菜，要是不赶时间就过来坐会儿？”",
+                "jp_izakaya_drinks_Interrupt_3": "“这么巧在这儿碰上，$target$，找位子坐吧。”$self$往旁边让了让视线。"
             }
         }
     }

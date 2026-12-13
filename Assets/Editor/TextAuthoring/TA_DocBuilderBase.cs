@@ -440,6 +440,30 @@ public abstract partial class TA_DocBuilderBase
             var chain = new List<ResponseEntry.Variant>();
             var pathParts = new List<string>();
             int shown = KojoSiblings(found.variants, chain, pathParts, provider, entryID, pid, inherited, ctx);
+            // runtime Character_Personality.GetKOJOMessage falls through to the fallback personality when an own override
+            // entry has no matching branch (e.g. a character-specific tag branch on personality_ErAV_Kanade)
+            if (shown == 0 && !inherited)
+            {
+                var fb = Fallback(p);
+                if (fb != null)
+                {
+                    resolvedViaSource = null;
+                    var fbFound = resolve(fb, out var fbProvider, out var fbEntryID);
+                    if (fbFound != null)
+                    {
+                        var fbVia = resolvedViaSource;
+                        var fbShown = KojoSiblings(fbFound.variants, new List<ResponseEntry.Variant>(), new List<string>(), fbProvider, fbEntryID, pid, true, ctx);
+                        if (fbShown > 0)
+                        {
+                            shown = fbShown;
+                            provider = fbProvider;
+                            entryID = fbEntryID;
+                            viaSource = fbVia;
+                            inherited = true;
+                        }
+                    }
+                }
+            }
             if (shown == 0)
             {
                 sb.Text("doc.kojo.noBranch");
@@ -759,11 +783,29 @@ public abstract partial class TA_DocBuilderBase
     /// parent when own kojo is off; not for upgrades), then the fallback personality; an upgrade with no entry anywhere
     /// uses its upgradeFrom command's.
     /// </summary>
-    protected ResponseEntry ResolveCommandEntry(Character_Personality start, COM c, string suffix, out string provider, out string entryID)
+    /// <summary>
+    /// First variant index whose kojoID override matches solo vs pair (used when a command splits solo/pair kojo via
+    /// variant.kojoID, e.g. com_furniture_ingestStomach_self / _onTarget); -1 when no variant overrides kojoID.
+    /// </summary>
+    protected static int VariantForKojo(COM c, bool solo)
+    {
+        if (c?.variants == null) return -1;
+        for (int i = 0; i < c.variants.Count; i++)
+        {
+            var v = c.variants[i];
+            if (v == null || string.IsNullOrEmpty(v.kojoID)) continue;
+            var k = TA_KojoParticipants.ResolveVariant(c, v);
+            if (solo ? TA_KojoParticipants.Solo(k) : (TA_KojoParticipants.Distinct(k) || TA_KojoParticipants.Mutual(k)))
+                return i;
+        }
+        return -1;
+    }
+
+    protected ResponseEntry ResolveCommandEntry(Character_Personality start, COM c, string suffix, out string provider, out string entryID, int variantID = -1)
     {
         resolvedViaSource = null;
         var keys = new List<string>();
-        c.GetKojoKeys(keys);
+        c.GetKojoKeys(keys, variantID);
         var folder = c.KojoFolderParent;
         var visited = new HashSet<string>();
         for (var p = start; p != null && visited.Add(p.ID); p = Fallback(p))
@@ -795,7 +837,7 @@ public abstract partial class TA_DocBuilderBase
         if (c.IsUpgrade)
         {
             var parent = scr_System_Serializer.current.GetByNameOrID_COM(c.upgradeFrom);
-            if (parent != null && parent != c) return ResolveCommandEntry(start, parent, suffix, out provider, out entryID);
+            if (parent != null && parent != c) return ResolveCommandEntry(start, parent, suffix, out provider, out entryID, variantID);
         }
         provider = ""; entryID = "";
         return null;

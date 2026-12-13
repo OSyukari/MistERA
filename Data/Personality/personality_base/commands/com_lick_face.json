@@ -1,0 +1,452 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_lick_face_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_Begin_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_Begin_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_Begin_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_lick_face_Begin_recv_1",
+                                "pb_com_lick_face_Begin_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_Begin_restrained_1",
+                                        "pb_com_lick_face_Begin_restrained_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_lick_face_Begin_doer_1",
+                                "pb_com_lick_face_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_lick_face",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_lick_face_recv_fail_1",
+                                "pb_com_lick_face_recv_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 判定失败",
+                                    "extraSelfPortraitTags": [
+                                        "angry",
+                                        "disappointed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_restrained_fail_1",
+                                        "pb_com_lick_face_restrained_fail_2"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireEPSuccessGTE": "Success"
+                                            },
+                                            "_comment": "受方（被束缚） ｜ 判定成功",
+                                            "extraSelfPortraitTags": [
+                                                "shy",
+                                                "awkward"
+                                            ],
+                                            "responses": [
+                                                "pb_com_lick_face_restrained_suc_1",
+                                                "pb_com_lick_face_restrained_suc_2"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "受方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "shy",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_recv_ok_1",
+                                        "pb_com_lick_face_recv_ok_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_woken_1",
+                                        "pb_com_lick_face_woken_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_lick_face_doer_fail_1",
+                                "pb_com_lick_face_doer_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_doer_ok_1",
+                                        "pb_com_lick_face_doer_ok_2"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_lick_face_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_lick_face_Refuse_order_1",
+                                "pb_com_lick_face_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pb_com_lick_face_Refuse_recv_1",
+                                "pb_com_lick_face_Refuse_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "_comment": "受方（被弄醒后） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_lick_face_Refuse_woken_refuse_1",
+                                        "pb_com_lick_face_Refuse_woken_refuse_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_lick_face_Refuse_doer_1",
+                                "pb_com_lick_face_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_lick_face_Begin_ts_1": "「……」",
+                "pb_com_lick_face_Begin_sleep_1": "「嗯……痒……」",
+                "pb_com_lick_face_Begin_unc_1": "「……唔……」",
+                "pb_com_lick_face_Begin_recv_1": "「喂……怎么突然舔起脸来了？」",
+                "pb_com_lick_face_Begin_recv_2": "「唔，脸颊湿漉漉的……」",
+                "pb_com_lick_face_Begin_doer_1": "「别躲，让我舔一下脸颊。」",
+                "pb_com_lick_face_Begin_doer_2": "「凑近一点，别乱动。」",
+                "pb_com_lick_face_ts_1": "「……」",
+                "pb_com_lick_face_sleep_1": "「呼……嗯……」",
+                "pb_com_lick_face_unc_1": "「……」",
+                "pb_com_lick_face_recv_fail_1": "「黏糊糊的全是口水……快给我纸巾。」",
+                "pb_com_lick_face_recv_fail_2": "「真是的，搞得脸上湿答答的。」",
+                "pb_com_lick_face_recv_ok_1": "「唔……虽然有点像小动物撒娇，但感觉还不赖。」",
+                "pb_com_lick_face_recv_ok_2": "「脸颊热热的，心跳都加快了。」",
+                "pb_com_lick_face_doer_fail_1": "「好像弄得你不太习惯，抱歉。」",
+                "pb_com_lick_face_doer_fail_2": "「哈哈，你皱眉的样子挺有意思的。」",
+                "pb_com_lick_face_doer_ok_1": "「脸红起来了呢，很可爱。」",
+                "pb_com_lick_face_doer_ok_2": "「这样亲昵一下感觉不错吧。」",
+                "pb_com_lick_face_Refuse_order_1": "「我拒绝做这种事。」",
+                "pb_com_lick_face_Refuse_order_2": "「别拿这种命令开玩笑。」",
+                "pb_com_lick_face_Refuse_recv_1": "「别舔我脸！脏死了！」",
+                "pb_com_lick_face_Refuse_recv_2": "「离我远点，别把口水蹭过来！」",
+                "pb_com_lick_face_Refuse_doer_1": "「被躲开了啊，算了。」",
+                "pb_com_lick_face_Refuse_doer_2": "「好吧，不闹你了。」",
+                "pb_com_lick_face_restrained_suc_1": "“哼……手脚被缚还真拿你没办法，不过倒也不算太糟。”$self$偏过头，语气松动了些。",
+                "pb_com_lick_face_restrained_suc_2": "即便被束缚着，$self$还是在舔舐脸颊中渐渐稳住了呼吸，紧绷的身体放松了些许。",
+                "pb_com_lick_face_restrained_fail_1": "“啧，趁着我被绑着就来这一套吗……”$self$沉下脸，明显对这次舔舐脸颊很不满。",
+                "pb_com_lick_face_restrained_fail_2": "$self$挣了挣束缚，眉宇间压着火气，冷冷地瞪了$target$一眼。",
+                "pb_com_lick_face_woken_1": "“唔……吵醒我了啊，怎么回事？”$self$半睁开眼清醒了两秒，见是$target$便没再多说什么。",
+                "pb_com_lick_face_woken_2": "刚从睡梦中惊醒，$self$揉着额角缓了口气，略显无奈地接受了眼前的状况。",
+                "pb_com_lick_face_Begin_restrained_1": "“啧，被绑住没法反抗……$target$，你想干什么？”$self$绷紧肩膀，盯着靠近的对方。",
+                "pb_com_lick_face_Begin_restrained_2": "$self$试着扯了扯束缚却纹丝不动，只能沉着脸迎上$target$的动作。",
+                "pb_com_lick_face_Refuse_woken_refuse_1": "“喂！刚把我弄醒就来这个，先停手！”$self$瞬间清醒，一把挡开了$target$。",
+                "pb_com_lick_face_Refuse_woken_refuse_2": "被人从睡梦中搅醒，$self$皱紧眉头露出不悦的神色，干脆利落地拒绝了。"
+            }
+        }
+    }
+}

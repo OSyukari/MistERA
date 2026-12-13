@@ -189,7 +189,8 @@
                                 }
                             ],
                             "keepLooking": false
-                        }
+                        },
+                        "allowJoining": false
                     },
                     "itemOverrides": {
                         "consumable_lube": {
@@ -257,7 +258,8 @@
                             }
                         }
                     }
-                }
+                },
+                "allowJoining": false
             },
             {
                 "ID": "com_furniture_ingestVagina",
@@ -446,7 +448,8 @@
                                 }
                             ],
                             "keepLooking": false
-                        }
+                        },
+                        "allowJoining": false
                     },
                     "itemOverrides": {
                         "consumable_lube": {
@@ -514,7 +517,8 @@
                             }
                         }
                     }
-                }
+                },
+                "allowJoining": false
             }
         ]
     },

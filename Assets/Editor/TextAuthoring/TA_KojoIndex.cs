@@ -61,7 +61,7 @@ public class TA_KojoIndex : TA_DocBuilderBase
             {
                 var e = entries[keys[k]];
                 if (e == null) continue;
-                var cmd = CommandKeyOf(keys[k], commands);
+                var cmd = CommandKeyOf(keys[k], commands) ?? RedirectCommandKey(keys[k], entries, commands);
                 TA_KojoShadow.Entry(p.ID, keys[k], e, entries, callResolves, cmd != null, findings);
                 var o = new JObject { ["provider"] = p.ID, ["entry"] = keys[k] };
                 // binding (T3): absent = no template yet, "none" = exempt
@@ -72,9 +72,11 @@ public class TA_KojoIndex : TA_DocBuilderBase
                 if (cmd?.overrideOf != null) { o["overrideOf"] = cmd.overrideOf; if (cmd.side != null) o["overrideSide"] = cmd.side; }
                 // who takes part (COM.kojoParticipants or Auto), shown on the entry so a wrong Auto is easy to spot
                 if (cmd?.participants != null) o["participants"] = cmd.participants;
-                // a branch miss on an own entry falls through to the fallback personality (Character_Personality.GetKOJOMessage)
+                // a branch miss on an own entry falls through to the fallback personality (Character_Personality.GetKOJOMessage),
+                // or for ActionPackage_Talk topic overrides (GetKojoFallbackKeys) to the base com_interaction_talk_topic key
                 var fallback = Fallback(p);
-                bool fallbackCovers = fallback != null && Resolves(fallback, keys[k]);
+                bool fallbackCovers = (fallback != null && Resolves(fallback, keys[k]))
+                    || (keys[k].StartsWith("com_interaction_talk_topic_", StringComparison.Ordinal) && Resolves(p, "com_interaction_talk_topic"));
                 TA_KojoTemplate.Entry(p.ID, keys[k], e, defFile, defPath, cmd, callResolves, fallbackCovers, findings, out var tplSummary);
                 if (tplSummary != null) o["tpl"] = tplSummary;
                 var redirect = e.CheckRedirect(keys[k]);
@@ -652,6 +654,46 @@ public class TA_KojoIndex : TA_DocBuilderBase
                 doerUnaware = b.doerUnaware, receiverUnaware = b.receiverUnaware, orderable = b.orderable };
         }
         return null;
+    }
+
+    /// <summary>
+    /// Shared redirect target (e.g. com_redress_Join redirected to by com_redress_outer/inner/skin/all_Join): merge the
+    /// CommandKey facts of every command key in the same personality that redirects here.
+    /// </summary>
+    static TA_KojoTemplate.CommandKey RedirectCommandKey(string targetKey, Dictionary<string, ResponseEntry> own,
+        Dictionary<string, TA_KojoTemplate.CommandKey> bases)
+    {
+        TA_KojoTemplate.CommandKey merged = null;
+        foreach (var kv in own)
+        {
+            var e = kv.Value;
+            if (e == null || kv.Key == targetKey || e.CheckRedirect(kv.Key) != targetKey) continue;
+            var ck = CommandKeyOf(kv.Key, bases);
+            if (ck == null) continue;
+            if (merged == null)
+            {
+                merged = new TA_KojoTemplate.CommandKey
+                {
+                    baseKey = targetKey, suffix = ck.suffix,
+                    pair = ck.pair, solo = ck.solo, d20 = ck.d20,
+                    mutual = ck.mutual, allDoers = ck.allDoers, participants = ck.participants,
+                    doerUnaware = ck.doerUnaware, receiverUnaware = ck.receiverUnaware, orderable = ck.orderable
+                };
+            }
+            else
+            {
+                merged.pair |= ck.pair;
+                merged.solo |= ck.solo;
+                merged.d20 |= ck.d20;
+                merged.mutual |= ck.mutual;
+                merged.allDoers &= ck.allDoers;
+                merged.doerUnaware |= ck.doerUnaware;
+                merged.receiverUnaware |= ck.receiverUnaware;
+                merged.orderable |= ck.orderable;
+                if (ck.suffix != merged.suffix) merged.suffix = "";
+            }
+        }
+        return merged;
     }
 
     /// <summary>The entry's definition (last non-patch source, as TA_DocBuilderBase.Lint); null when only a mod patch has it.</summary>

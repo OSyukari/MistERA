@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "otaku_manga_duty_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "otaku_manga_duty_5",
+                                        "otaku_manga_duty_6",
+                                        "otaku_manga_duty_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "otaku_manga_duty_2"
+                                "otaku_manga_duty_2",
+                                "otaku_manga_duty_3",
+                                "otaku_manga_duty_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_manga_duty_Ongoing_1"
+                                "otaku_manga_duty_Ongoing_1",
+                                "otaku_manga_duty_Ongoing_3",
+                                "otaku_manga_duty_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_manga_duty_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "otaku_manga_duty_Interrupt_1",
+                                "otaku_manga_duty_Interrupt_2",
+                                "otaku_manga_duty_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "otaku_manga_duty_1": "(unimplemented)",
-                "otaku_manga_duty_2": "(unimplemented)",
-                "otaku_manga_duty_Ongoing_1": "(unimplemented)",
-                "otaku_manga_duty_Ongoing_2": "(unimplemented)"
+                "otaku_manga_duty_2": "“新刊和重印本都分门别类上架了，账目也核对无误。”$self$把订货单夹回文件夹，呼出一口气。",
+                "otaku_manga_duty_Ongoing_1": "$self$正低头给新刊贴价格签，余光瞥见$target$站在一旁：“要买书的话先去收银台放着，我贴完这几本就来。”",
+                "otaku_manga_duty_Ongoing_2": "(unimplemented)",
+                "otaku_manga_duty_Ongoing_3": "“这几本分类有点乱，得重新排一下……”$self$一边嘀咕，一边朝$target$偏了偏头，“站这么近干嘛，别被书堆绊着了。”",
+                "otaku_manga_duty_Ongoing_4": "$self$把手里那摞书抱稳，对$target$笑了笑：“等我把这排补满，再陪你说话。”",
+                "otaku_manga_duty_3": "“今天同人区的书卖得真快，好几个架位都空了一半。”$self$把最后几本样书摆正，顺手擦了擦柜台。",
+                "otaku_manga_duty_4": "“总算把这一箱新到货全拆封入库了，手腕都有点酸。”$self$甩了甩手，把空纸箱推到柜台底下。",
+                "otaku_manga_duty_5": "“书架和收银台这边都理顺了，辛苦啦$target$。”$self$合上库存本，朝$target$点点头。",
+                "otaku_manga_duty_6": "$self$把最后几本新刊摆进展示架：“总算全部归位了，你那边忙得怎么样？”",
+                "otaku_manga_duty_7": "“这批新书比预想的还要厚重，搬完可算能歇口气了。”$self$拍拍手上的纸屑，看向$target$。",
+                "otaku_manga_duty_Interrupt_1": "“呀，$target$？正好我在理新刊，要找哪本我帮你看看。”$self$从书架旁转过身招呼道。",
+                "otaku_manga_duty_Interrupt_2": "$self$把手里的书先搁在推车上，看向走近的$target$：“怎么过来了，结账还是找书？”",
+                "otaku_manga_duty_Interrupt_3": "“小心过道上那箱刚拆封的书哦。”$self$朝$target$示意了一下脚边。"
             }
         }
     }

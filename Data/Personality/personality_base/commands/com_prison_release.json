@@ -1,0 +1,523 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_prison_release_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_Begin_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_Begin_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_Begin_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_prison_release_Begin_recv_1",
+                                "pb_com_prison_release_Begin_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "thinking",
+                                        "surprised"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_Begin_recv_rest_1",
+                                        "pb_com_prison_release_Begin_recv_rest_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_prison_release_Begin_doer_1",
+                                "pb_com_prison_release_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_prison_release_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_Ongoing_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_Ongoing_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_Ongoing_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_prison_release_Ongoing_recv_1",
+                                "pb_com_prison_release_Ongoing_recv_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_prison_release_Ongoing_doer_1",
+                                "pb_com_prison_release_Ongoing_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_prison_release",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_prison_release_recv_1",
+                                "pb_com_prison_release_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_restrained_1",
+                                        "pb_com_prison_release_restrained_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_woken_1",
+                                        "pb_com_prison_release_woken_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_prison_release_doer_1",
+                                "pb_com_prison_release_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_prison_release_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_prison_release_Refuse_order_1",
+                                "pb_com_prison_release_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_prison_release_Refuse_recv_1",
+                                "pb_com_prison_release_Refuse_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "_comment": "受方（被弄醒后） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_prison_release_Refuse_woken_refuse_1",
+                                        "pb_com_prison_release_Refuse_woken_refuse_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_prison_release_Refuse_doer_1",
+                                "pb_com_prison_release_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_prison_release_Begin_recv_1": "「……你打算放我出去了吗？」",
+                "pb_com_prison_release_Begin_recv_2": "「这是……要开锁了？」",
+                "pb_com_prison_release_Begin_recv_rest_1": "「终于肯帮我松开、放我出去了吗……」",
+                "pb_com_prison_release_Begin_recv_rest_2": "「……先把绳子解开吧。」",
+                "pb_com_prison_release_Begin_ts_1": "「……」",
+                "pb_com_prison_release_Begin_sleep_1": "「嗯……唔……」",
+                "pb_com_prison_release_Begin_unc_1": "「……唔……」",
+                "pb_com_prison_release_Begin_doer_1": "「行了，出来吧。」",
+                "pb_com_prison_release_Begin_doer_2": "「门开了，你可以走了。」",
+                "pb_com_prison_release_Ongoing_recv_1": "「动作快点吧……」",
+                "pb_com_prison_release_Ongoing_recv_2": "「终于能离开这地方了。」",
+                "pb_com_prison_release_Ongoing_ts_1": "「……」",
+                "pb_com_prison_release_Ongoing_sleep_1": "「呼……嗯……」",
+                "pb_com_prison_release_Ongoing_unc_1": "「……」",
+                "pb_com_prison_release_Ongoing_doer_1": "「别急，马上就弄好了。」",
+                "pb_com_prison_release_Ongoing_doer_2": "「稍微等一下。」",
+                "pb_com_prison_release_recv_1": "「呼……终于自由了。」",
+                "pb_com_prison_release_recv_2": "「……总算出来了。谢谢。」",
+                "pb_com_prison_release_ts_1": "「……」",
+                "pb_com_prison_release_sleep_1": "「唔……嗯……」",
+                "pb_com_prison_release_unc_1": "「……」",
+                "pb_com_prison_release_doer_1": "「好了，你自由了。」",
+                "pb_com_prison_release_doer_2": "「去吧，别再惹事了。」",
+                "pb_com_prison_release_Refuse_order_1": "「现在还不能放人。」",
+                "pb_com_prison_release_Refuse_order_2": "「我拒绝。」",
+                "pb_com_prison_release_Refuse_recv_1": "「……现在我还不打算出去。」",
+                "pb_com_prison_release_Refuse_recv_2": "「先算了吧。」",
+                "pb_com_prison_release_Refuse_doer_1": "「既然你不想出来，那就先这样吧。」",
+                "pb_com_prison_release_Refuse_doer_2": "「随你便。」",
+                "pb_com_prison_release_restrained_1": "“唔……被绑着真是被动……”$self$呼出一口浊气，压下心里的焦躁。",
+                "pb_com_prison_release_restrained_2": "$self$动弹不得地承受完释放，额角渗出一层薄汗，眼神透着无奈。",
+                "pb_com_prison_release_woken_1": "“唔……吵醒我了啊，怎么回事？”$self$半睁开眼清醒了两秒，见是$target$便没再多说什么。",
+                "pb_com_prison_release_woken_2": "刚从睡梦中惊醒，$self$揉着额角缓了口气，略显无奈地接受了眼前的状况。",
+                "pb_com_prison_release_Refuse_woken_refuse_1": "“喂！刚把我弄醒就来这个，先停手！”$self$瞬间清醒，一把挡开了$target$。",
+                "pb_com_prison_release_Refuse_woken_refuse_2": "被人从睡梦中搅醒，$self$皱紧眉头露出不悦的神色，干脆利落地拒绝了。"
+            }
+        }
+    }
+}

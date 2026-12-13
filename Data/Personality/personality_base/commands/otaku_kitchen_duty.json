@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_kitchen_duty",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_otaku_kitchen_duty_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_otaku_kitchen_duty_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_kitchen_duty_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_otaku_kitchen_duty_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_otaku_kitchen_duty_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_otaku_kitchen_duty_1": "有道主题蛋包饭的拉花稍微画歪了点，$self$赶紧补救了一下。",
+                "pb_otaku_kitchen_duty_2": "后厨油烟重又热，忙完饭点$self$擦了把汗喝了大口水。",
+                "pb_otaku_kitchen_duty_Ongoing_1": "$self$仔细摆盘挤好装饰酱，力求每份餐点既好看又好吃。",
+                "pb_otaku_kitchen_duty_Ongoing_2": "$self$在灶台与备餐台间麻利切换，把订单一份份准时送出。"
+            }
+        }
+    }
+}

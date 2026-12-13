@@ -1,0 +1,123 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_crane_play_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_crane_play_Ongoing_self_1",
+                                "pb_com_furniture_crane_play_Ongoing_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_crane_play_Ongoing_doer_1",
+                                "pb_com_furniture_crane_play_Ongoing_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_crane_play",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "sad"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_crane_play_self_fail_1",
+                                "pb_com_furniture_crane_play_self_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_crane_play_self_ok_1",
+                                        "pb_com_furniture_crane_play_self_ok_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "sad"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_crane_play_doer_fail_1",
+                                "pb_com_furniture_crane_play_doer_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_crane_play_doer_ok_1",
+                                        "pb_com_furniture_crane_play_doer_ok_2"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_furniture_crane_play_Ongoing_self_1": "「往右挪一点……差不多就是这个位置。」",
+                "pb_com_furniture_crane_play_Ongoing_self_2": "「瞄准重心，松爪！」",
+                "pb_com_furniture_crane_play_Ongoing_doer_1": "「别说话，我在对准角度呢。」",
+                "pb_com_furniture_crane_play_Ongoing_doer_2": "「看好了，这一下应该能勾住。」",
+                "pb_com_furniture_crane_play_self_ok_1": "「抓到了！手感不错。」",
+                "pb_com_furniture_crane_play_self_ok_2": "「稳稳掉进出口了，运气真好。」",
+                "pb_com_furniture_crane_play_doer_ok_1": "「成了！顺顺利利夹出来了。」",
+                "pb_com_furniture_crane_play_doer_ok_2": "「怎么样，抓得还算准吧？」",
+                "pb_com_furniture_crane_play_self_fail_1": "「爪子太松了，滑掉了……真可惜。」",
+                "pb_com_furniture_crane_play_self_fail_2": "「就差一点点掉进洞口，偏偏卡住了。」",
+                "pb_com_furniture_crane_play_doer_fail_1": "「唉，又在半空中松爪了，这机器真刁钻。」",
+                "pb_com_furniture_crane_play_doer_fail_2": "「差了一点点，没抓上来。」"
+            }
+        }
+    }
+}

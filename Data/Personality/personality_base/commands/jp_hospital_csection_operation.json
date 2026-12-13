@@ -1,0 +1,505 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_hospital_csection_operation",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_fainted_st_1",
+                                "pb_jp_hospital_csection_operation_fainted_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_jp_hospital_csection_operation_fainted_recv_1",
+                                        "pb_jp_hospital_csection_operation_fainted_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_sleeping_st_1",
+                                "pb_jp_hospital_csection_operation_sleeping_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_jp_hospital_csection_operation_sleeping_recv_1",
+                                        "pb_jp_hospital_csection_operation_sleeping_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_timestop_st_1",
+                                "pb_jp_hospital_csection_operation_timestop_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pb_jp_hospital_csection_operation_timestop_recv_1",
+                                        "pb_jp_hospital_csection_operation_timestop_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "relaxed"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_jp_hospital_csection_operation_restrained_1",
+                                        "pb_jp_hospital_csection_operation_restrained_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pb_jp_hospital_csection_operation_woken_1",
+                                        "pb_jp_hospital_csection_operation_woken_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "sad"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_hospital_csection_operation_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_Begin_fainted_st_1",
+                                "pb_jp_hospital_csection_operation_Begin_fainted_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_jp_hospital_csection_operation_Begin_fainted_recv_1",
+                                        "pb_jp_hospital_csection_operation_Begin_fainted_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_Begin_sleeping_st_1",
+                                "pb_jp_hospital_csection_operation_Begin_sleeping_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_jp_hospital_csection_operation_Begin_sleeping_recv_1",
+                                        "pb_jp_hospital_csection_operation_Begin_sleeping_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_Begin_timestop_st_1",
+                                "pb_jp_hospital_csection_operation_Begin_timestop_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pb_jp_hospital_csection_operation_Begin_timestop_recv_1",
+                                        "pb_jp_hospital_csection_operation_Begin_timestop_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_Begin_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "relaxed"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_jp_hospital_csection_operation_Begin_restrained_1",
+                                        "pb_jp_hospital_csection_operation_Begin_restrained_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_Begin_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_hospital_csection_operation_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_hospital_csection_operation_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_Refuse_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "serious"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_Refuse_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "serious"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "_comment": "受方（被弄醒后） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_jp_hospital_csection_operation_Refuse_woken_refuse_1",
+                                        "pb_jp_hospital_csection_operation_Refuse_woken_refuse_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "responses": [
+                                "pb_jp_hospital_csection_operation_Refuse_3"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "serious"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_hospital_csection_operation_1": "剖腹产手术总算告一段落，$self$长长舒了口气，缓缓放松下来。",
+                "pb_jp_hospital_csection_operation_2": "过程比预想的吃力，好在最后稳住了，$self$长舒一口气，额角满是细汗。",
+                "pb_jp_hospital_csection_operation_Begin_1": "“行，那就拜托你了。”$self$深吸一口气，配合着开始剖腹产手术。",
+                "pb_jp_hospital_csection_operation_Begin_2": "“深呼吸，别紧张，我会盯紧各项指标的。”$self$稳住声音，配合准备手术。",
+                "pb_jp_hospital_csection_operation_Ongoing_1": "$self$静静配合着剖腹产手术的进行，神情尽量保持镇定。",
+                "pb_jp_hospital_csection_operation_Ongoing_2": "$self$全神贯注地盯着手术台与监护仪，手下动作稳健。",
+                "pb_jp_hospital_csection_operation_Refuse_1": "“现在不太合适，剖腹产手术还是改天吧。”$self$委婉地推辞了。",
+                "pb_jp_hospital_csection_operation_Refuse_2": "“不好意思，现在不太方便做剖腹产手术，先算了吧。”$self$摇了摇头。",
+                "pb_jp_hospital_csection_operation_Refuse_3": "“现在不太合适，剖腹产手术还是改天吧。”$self$委婉地推辞了。",
+                "pb_jp_hospital_csection_operation_timestop_st_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_jp_hospital_csection_operation_timestop_st_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。",
+                "pb_jp_hospital_csection_operation_timestop_recv_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_jp_hospital_csection_operation_timestop_recv_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。",
+                "pb_jp_hospital_csection_operation_sleeping_st_1": "$self$在沉睡中微微皱了下眉，呼吸很快又恢复平稳，并未醒来。",
+                "pb_jp_hospital_csection_operation_sleeping_st_2": "“唔……”$self$喉间溢出一声模糊的梦呓，依旧陷在深眠之中。",
+                "pb_jp_hospital_csection_operation_sleeping_recv_1": "$self$在沉睡中微微皱了下眉，呼吸很快又恢复平稳，并未醒来。",
+                "pb_jp_hospital_csection_operation_sleeping_recv_2": "“唔……”$self$喉间溢出一声模糊的梦呓，依旧陷在深眠之中。",
+                "pb_jp_hospital_csection_operation_fainted_st_1": "$self$昏迷不醒，眉头紧锁却发不出半点声音，对外界全无反应。",
+                "pb_jp_hospital_csection_operation_fainted_st_2": "$self$依旧没有恢复意识，身体沉沉地松弛着，任由动静发生。",
+                "pb_jp_hospital_csection_operation_fainted_recv_1": "$self$昏迷不醒，眉头紧锁却发不出半点声音，对外界全无反应。",
+                "pb_jp_hospital_csection_operation_fainted_recv_2": "$self$依旧没有恢复意识，身体沉沉地松弛着，任由动静发生。",
+                "pb_jp_hospital_csection_operation_restrained_1": "“唔……被绑着真是被动……”$self$呼出一口浊气，压下心里的焦躁。",
+                "pb_jp_hospital_csection_operation_restrained_2": "$self$动弹不得地承受完剖腹产手术，额角渗出一层薄汗，眼神透着无奈。",
+                "pb_jp_hospital_csection_operation_woken_1": "“唔……吵醒我了啊，怎么回事？”$self$半睁开眼清醒了两秒，见是$target$便没再多说什么。",
+                "pb_jp_hospital_csection_operation_woken_2": "刚从睡梦中惊醒，$self$揉着额角缓了口气，略显无奈地接受了眼前的状况。",
+                "pb_jp_hospital_csection_operation_Begin_timestop_st_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_jp_hospital_csection_operation_Begin_timestop_st_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。",
+                "pb_jp_hospital_csection_operation_Begin_timestop_recv_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_jp_hospital_csection_operation_Begin_timestop_recv_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。",
+                "pb_jp_hospital_csection_operation_Begin_sleeping_st_1": "$self$在沉睡中微微皱了下眉，呼吸很快又恢复平稳，并未醒来。",
+                "pb_jp_hospital_csection_operation_Begin_sleeping_st_2": "“唔……”$self$喉间溢出一声模糊的梦呓，依旧陷在深眠之中。",
+                "pb_jp_hospital_csection_operation_Begin_sleeping_recv_1": "$self$在沉睡中微微皱了下眉，呼吸很快又恢复平稳，并未醒来。",
+                "pb_jp_hospital_csection_operation_Begin_sleeping_recv_2": "“唔……”$self$喉间溢出一声模糊的梦呓，依旧陷在深眠之中。",
+                "pb_jp_hospital_csection_operation_Begin_fainted_st_1": "$self$昏迷不醒，眉头紧锁却发不出半点声音，对外界全无反应。",
+                "pb_jp_hospital_csection_operation_Begin_fainted_st_2": "$self$依旧没有恢复意识，身体沉沉地松弛着，任由动静发生。",
+                "pb_jp_hospital_csection_operation_Begin_fainted_recv_1": "$self$昏迷不醒，眉头紧锁却发不出半点声音，对外界全无反应。",
+                "pb_jp_hospital_csection_operation_Begin_fainted_recv_2": "$self$依旧没有恢复意识，身体沉沉地松弛着，任由动静发生。",
+                "pb_jp_hospital_csection_operation_Begin_restrained_1": "“啧，被绑住没法反抗……$target$，你想干什么？”$self$绷紧肩膀，盯着靠近的对方。",
+                "pb_jp_hospital_csection_operation_Begin_restrained_2": "$self$试着扯了扯束缚却纹丝不动，只能沉着脸迎上$target$的动作。",
+                "pb_jp_hospital_csection_operation_Refuse_woken_refuse_1": "“喂！刚把我弄醒就来这个，先停手！”$self$瞬间清醒，一把挡开了$target$。",
+                "pb_jp_hospital_csection_operation_Refuse_woken_refuse_2": "被人从睡梦中搅醒，$self$皱紧眉头露出不悦的神色，干脆利落地拒绝了。"
+            }
+        }
+    }
+}

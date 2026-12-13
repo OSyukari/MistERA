@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_hospital_patient_care",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_patient_care_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "serious"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_patient_care_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "serious"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_hospital_patient_care_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_patient_care_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_patient_care_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_hospital_patient_care_1": "忙得脚不沾地，还是漏了点小细节，$self$赶紧补记上去。",
+                "pb_jp_hospital_patient_care_2": "奔波了这一轮，腰背都有些发酸，$self$揉了揉后颈。",
+                "pb_jp_hospital_patient_care_Ongoing_1": "$self$细心地调整输液和被褥，动作尽量放轻。",
+                "pb_jp_hospital_patient_care_Ongoing_2": "$self$逐项记录着体温和状况，神情认真。"
+            }
+        }
+    }
+}

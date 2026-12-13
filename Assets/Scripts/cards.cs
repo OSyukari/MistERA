@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using MistEra.Duels;
 public enum CardType
 {
     // Fusion Monster
@@ -10,24 +12,25 @@ public enum CardType
 
 public enum CardAttribute
 {
+    None = -1,
     DARK,
     WATER,
     FIRE,
-    LIGHT
+    LIGHT,
+    EARTH,
+    WIND,
+    DIVINE
 }
 
 [System.Serializable]
-public class CardsDB : I_SerializationCallbackReceiver
+public partial class CardsDB : I_SerializationCallbackReceiver
 {
     public List<CardInfo> data;
 
 
     public void OnAfterDeserialize()
     {
-        foreach(var card in data)
-        {
-            card.OnAfterDeserialize();
-        }
+        PrepareDefinitions();
     }
 
     [System.Serializable]
@@ -58,7 +61,7 @@ public class CardsDB : I_SerializationCallbackReceiver
 
         public bool isCardType(string type)
         {
-            if (type == null || type.Length < 1) return false;
+            if (string.IsNullOrEmpty(type) || humanReadableCardType == null) return false;
             return humanReadableCardType.Contains(type);
         }
 
@@ -90,12 +93,21 @@ public class CardsDB : I_SerializationCallbackReceiver
         public int atk;
         public int def;
         public int level;
-        public CardAttribute attribute;
+        public CardAttribute attribute = CardAttribute.None;
         public string archetype;
         public string ygoprodeck_url;
-        // card_sets
-        // card_images
-        // card_prices
+        public JToken card_sets, card_images, card_prices, banlist_info;
+        public List<CardEffect> effects = new List<CardEffect>();
+        public List<DuelAbility> abilities = new List<DuelAbility>();
+        public MaterialRecipe recipe;
+        public int linkRating;
+        public int linkMarkers;
+        public bool tuner;
+        public int copies, alias;
+        public List<string> tags;
+        public bool onceSpecial, onceProcedure;
+        public WatchSpec passive;
+        public EquipmentSpec equipment;
     }
 }
 

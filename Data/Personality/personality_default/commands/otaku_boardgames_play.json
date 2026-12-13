@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_boardgames_play_1"
+                                "otaku_boardgames_play_1",
+                                "otaku_boardgames_play_7",
+                                "otaku_boardgames_play_8"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "otaku_boardgames_play_2"
+                                        "otaku_boardgames_play_2",
+                                        "otaku_boardgames_play_9",
+                                        "otaku_boardgames_play_10"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "otaku_boardgames_play_3"
+                                "otaku_boardgames_play_3",
+                                "otaku_boardgames_play_5",
+                                "otaku_boardgames_play_6"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "otaku_boardgames_play_4"
+                                        "otaku_boardgames_play_4",
+                                        "otaku_boardgames_play_11",
+                                        "otaku_boardgames_play_12"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_boardgames_play_Begin_1"
+                                "otaku_boardgames_play_Begin_1",
+                                "otaku_boardgames_play_Begin_3",
+                                "otaku_boardgames_play_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_boardgames_play_Ongoing_1"
+                                "otaku_boardgames_play_Ongoing_1",
+                                "otaku_boardgames_play_Ongoing_3",
+                                "otaku_boardgames_play_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,261 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_boardgames_play_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_otaku_boardgames_play_Tryjoin_1",
+                                "pd_otaku_boardgames_play_Tryjoin_2",
+                                "otaku_boardgames_play_Tryjoin_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_otaku_boardgames_play_Tryjoin_1",
+                                "otaku_boardgames_play_Tryjoin_1",
+                                "otaku_boardgames_play_Tryjoin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_boardgames_play_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "otaku_boardgames_play_Joined_4",
+                                "pd_otaku_boardgames_play_Joined_2",
+                                "otaku_boardgames_play_Joined_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "otaku_boardgames_play_Joined_1",
+                                "otaku_boardgames_play_Joined_2",
+                                "otaku_boardgames_play_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_boardgames_play_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "otaku_boardgames_play_Join_Refused_1",
+                                "pd_otaku_boardgames_play_Join_Refused_2",
+                                "otaku_boardgames_play_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "otaku_boardgames_play_Join_Refused_3",
+                                "otaku_boardgames_play_Join_Refused_4",
+                                "otaku_boardgames_play_Join_Refused_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_boardgames_play_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_otaku_boardgames_play_Join_doer_1",
+                                "pd_otaku_boardgames_play_Join_doer_2",
+                                "pd_otaku_boardgames_play_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_boardgames_play_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_otaku_boardgames_play_JoinFailed_doer_1",
+                                "pd_otaku_boardgames_play_JoinFailed_doer_2",
+                                "pd_otaku_boardgames_play_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_boardgames_play_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "otaku_boardgames_play_Interrupt_1",
+                                "otaku_boardgames_play_Interrupt_2",
+                                "otaku_boardgames_play_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "otaku_boardgames_play_1": "(unimplemented)",
-                "otaku_boardgames_play_2": "(unimplemented)",
-                "otaku_boardgames_play_3": "(unimplemented)",
-                "otaku_boardgames_play_4": "(unimplemented)",
-                "otaku_boardgames_play_Begin_1": "(unimplemented)",
+                "otaku_boardgames_play_1": "“哎呀，这一步算漏了……”$self$看着棋盘上的局势无奈地笑笑，“看来今天手气和脑子都不太在线。”",
+                "otaku_boardgames_play_2": "“这局打得真顺，差点以为要翻车了。”$self$松了口气，笑着把棋盘上的筹码拨到一起。",
+                "otaku_boardgames_play_3": "“怎么又卡在这一步了，明明刚才算好了才对……”$self$盯着棋盘看了半天，只好把棋子收起来。",
+                "otaku_boardgames_play_4": "“这一步算得真准，完美收官。”$self$把桌上的牌面归拢好，心里挺痛快。",
+                "otaku_boardgames_play_Begin_1": "“规则我大概记熟了，这次可得认真点。”$self$把手边的指示物推齐，朝$target$抬了抬眼。",
                 "otaku_boardgames_play_Begin_2": "(unimplemented)",
-                "otaku_boardgames_play_Ongoing_1": "(unimplemented)",
-                "otaku_boardgames_play_Ongoing_2": "(unimplemented)"
+                "otaku_boardgames_play_Ongoing_1": "$self$察觉到旁边的视线，手上的动作顿了顿：“怎么了$target$，光看着不手痒吗？”",
+                "otaku_boardgames_play_Ongoing_2": "(unimplemented)",
+                "pd_otaku_boardgames_play_Tryjoin_1": "“$target$，你在玩桌游吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_otaku_boardgames_play_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起玩这局怎么样？”",
+                "pd_otaku_boardgames_play_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起玩桌游。",
+                "pd_otaku_boardgames_play_Joined_2": "$self$轻快地凑到桌边，“谢啦，我先看看现在的局面走到哪一步了。”",
+                "pd_otaku_boardgames_play_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你玩桌游了。”$self$停下脚步，礼貌地退开。",
+                "pd_otaku_boardgames_play_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢玩。”",
+                "pd_otaku_boardgames_play_Join_doer_1": "“来得正好，$target$，多个人玩更有意思。”$self$挪出一点空位招呼道。",
+                "pd_otaku_boardgames_play_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手：“快坐，正好缺人呢。”",
+                "pd_otaku_boardgames_play_Join_fb_1": "“来吧，一起玩桌游正好。”$self$朝$target$笑了笑。",
+                "pd_otaku_boardgames_play_JoinFailed_doer_1": "“不好意思啊$target$，这局人数差不多满了，只能下次再约了。”$self$带着歉意摆摆手。",
+                "pd_otaku_boardgames_play_JoinFailed_doer_2": "$self$停顿了一下，“现在桌边有点挤，这局先这样吧，抱歉。”",
+                "pd_otaku_boardgames_play_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "pd_otaku_boardgames_play_JoinFailed_doer_3": "“真不巧，这局已经开起来了，等下轮吧$target$。”$self$朝对方耸了耸肩。",
+                "otaku_boardgames_play_5": "“算了，今天脑子有点转不过来，改天再重新研究规则吧。”$self$叹了口气，将卡牌一叠叠收好。",
+                "otaku_boardgames_play_6": "“手气实在太背了，抽到的全是用不上的牌。”$self$揉了揉眉心，把散落的配件归位。",
+                "otaku_boardgames_play_Joined_1": "“太好了，那我就不客气了。”$self$笑着在$target$身边坐下，拿起属于自己的那份指示物。",
+                "otaku_boardgames_play_Joined_2": "$self$拉开椅子坐好，“麻烦给我讲下目前的规则和进度吧。”",
+                "otaku_boardgames_play_Joined_3": "“谢啦，正好手痒想玩一局呢。”$self$顺势接过牌组，融入了桌边的气氛。",
+                "pd_otaku_boardgames_play_Join_doer_3": "“你要加入吗？来来，这副牌分你一半。”$self$把多余的配件往$target$那边推了推。",
+                "otaku_boardgames_play_Begin_3": "$self$看了看桌面布局，“$target$，你想先选哪边？我都可以。”",
+                "otaku_boardgames_play_Begin_4": "“终于凑够人开一局了。”$self$坐稳后顺手摸了摸骰子，“别让我等太久哦。”",
+                "otaku_boardgames_play_Tryjoin_1": "$self$往桌面上扫了一眼，“还缺人手吗？我也想加入这局。”",
+                "otaku_boardgames_play_Tryjoin_2": "“正好闲着也是闲着，”$self$停在桌旁，“可以一起玩桌游吗？”",
+                "otaku_boardgames_play_7": "$self$把散落的卡牌收拢起来，“虽然没打赢，不过过程还挺有意思的，你也玩得不错吧？”",
+                "otaku_boardgames_play_8": "“差一点就能翻盘了，真可惜。”$self$伸了个懒腰，看向$target$，“你那边怎么样？”",
+                "otaku_boardgames_play_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你玩了。”$self$停下脚步，礼貌地退开。",
+                "otaku_boardgames_play_Join_Refused_2": "“行，那等这局结束再说吧。”$self$摆摆手，转身让出了空间。",
+                "otaku_boardgames_play_Ongoing_3": "“这一步稍微有点难决定……”$self$一边喃喃自语，一边瞥了眼站在一旁的$target$，“你觉得走哪边比较好？”",
+                "otaku_boardgames_play_Ongoing_4": "$self$专心地盯着棋盘算着步数，没太顾得上搭理$target$，只随口应了一声：“等我把这轮走完。”",
+                "otaku_boardgames_play_9": "$self$满意地看着面前的局势，“总算把这步棋走通了，下回还能再试试别的流派。”",
+                "otaku_boardgames_play_10": "“不错嘛，最后那几手配合得挺好。”$self$托着下巴朝$target$点点头，“下次继续。”",
+                "otaku_boardgames_play_Joined_4": "“太好了，那我就不客气了。”$self$笑着在$target$身边坐下，拿起属于自己的那份指示物。",
+                "otaku_boardgames_play_Joined_5": "“行，那我选这个颜色。”$self$干脆地加入牌局，很快跟上了节奏。",
+                "otaku_boardgames_play_Tryjoin_3": "“看起来挺热闹的，”$self$站在桌边问$target$，“这局还缺人吗？算我一个行不行？”",
+                "otaku_boardgames_play_Join_Refused_3": "“啊，不方便的话没关系，那我就不打扰你了。”$self$停下脚步，礼貌地退开。",
+                "otaku_boardgames_play_Join_Refused_4": "$self$笑了笑，“没事，你们先玩着，我去旁边转转。”",
+                "otaku_boardgames_play_Join_Refused_5": "“了解，那我不打扰了。”$self$顺势收回了目光，往一旁走去。",
+                "otaku_boardgames_play_11": "“原来这条路线真的走得通，比预想的还要顺利。”$self$满意地将棋子收进盒子里。",
+                "otaku_boardgames_play_12": "“今天手感不错，连着几轮都没出岔子。”$self$轻快地拍了拍手，把桌面收拾整齐。",
+                "otaku_boardgames_play_Interrupt_1": "“咦，$target$？正好碰到你，要不要一起坐下来玩两局？”$self$抬头朝来人招呼道。",
+                "otaku_boardgames_play_Interrupt_2": "$self$把刚摸到的牌先扣在桌上，看向走近的$target$：“怎么过来了，有事找我吗？”",
+                "otaku_boardgames_play_Interrupt_3": "“吓我一跳，$target$怎么走路没声的。”$self$顺手扶了扶桌边差点碰倒的棋子，“刚开局没多久呢。”"
             }
         }
     }

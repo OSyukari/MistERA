@@ -1,0 +1,4 @@
+/bin/
+/obj/
+/MatchLogs/
+!DuelBridge.csproj

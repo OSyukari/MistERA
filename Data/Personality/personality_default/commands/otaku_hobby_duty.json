@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "otaku_hobby_duty_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "otaku_hobby_duty_5",
+                                        "otaku_hobby_duty_6",
+                                        "otaku_hobby_duty_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "otaku_hobby_duty_2"
+                                "otaku_hobby_duty_2",
+                                "otaku_hobby_duty_3",
+                                "otaku_hobby_duty_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_hobby_duty_Ongoing_1"
+                                "otaku_hobby_duty_Ongoing_1",
+                                "otaku_hobby_duty_Ongoing_3",
+                                "otaku_hobby_duty_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_hobby_duty_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "otaku_hobby_duty_Interrupt_1",
+                                "otaku_hobby_duty_Interrupt_2",
+                                "otaku_hobby_duty_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "otaku_hobby_duty_1": "(unimplemented)",
-                "otaku_hobby_duty_2": "(unimplemented)",
-                "otaku_hobby_duty_Ongoing_1": "(unimplemented)",
-                "otaku_hobby_duty_Ongoing_2": "(unimplemented)"
+                "otaku_hobby_duty_2": "“账目和货架都对得上，今天没有缺漏。”$self$合上清点表，把笔插回柜台笔筒里。",
+                "otaku_hobby_duty_Ongoing_1": "$self$正对着台账勾画，余光看见$target$站在柜台边：“要结账还是看货架上的新款？稍等我核完这一栏。”",
+                "otaku_hobby_duty_Ongoing_2": "(unimplemented)",
+                "otaku_hobby_duty_Ongoing_3": "“这批卡包数量有点对不上……”$self$小声嘀咕了一句，顺便问旁边的$target$，“你刚才看到另一箱拆封了吗？”",
+                "otaku_hobby_duty_Ongoing_4": "$self$把价签贴正，抬头朝$target$笑笑：“站那儿别挡着过道，我这儿马上就能清点完。”",
+                "otaku_hobby_duty_3": "“新到的模型盒全摆齐了，看着就顺眼。”$self$退后半步端详了一眼货架，满意地点点头。",
+                "otaku_hobby_duty_4": "“站着盘点半天，腰都有点酸了，好在总算理完。”$self$捶了捶后腰，把空纸箱叠好放到一旁。",
+                "otaku_hobby_duty_5": "“柜台和货架这边都清点完了，你那边进展如何，$target$？”$self$收好账本，转头问道。",
+                "otaku_hobby_duty_6": "$self$把最后几盒模型推进展示柜：“总算全理顺了，待会儿要是忙完了咱们一起歇会儿。”",
+                "otaku_hobby_duty_7": "“这批新货还挺多的，好在没出什么差错。”$self$舒了口气，朝$target$示意了一下。",
+                "otaku_hobby_duty_Interrupt_1": "“呀，$target$？正好我刚腾出手，是要买模型还是挑卡牌？”$self$从货架旁转过身招呼道。",
+                "otaku_hobby_duty_Interrupt_2": "$self$把台账夹在臂弯里，看向走近的$target$：“怎么过来了，有事找我吗？”",
+                "otaku_hobby_duty_Interrupt_3": "“小心脚下，地上还有没拆完的快递箱呢。”$self$朝$target$抬了抬下巴提醒道。"
             }
         }
     }

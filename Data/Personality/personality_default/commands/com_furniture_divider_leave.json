@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_divider_leave_1"
+                                "com_furniture_divider_leave_1",
+                                "com_furniture_divider_leave_3",
+                                "com_furniture_divider_leave_4"
                             ]
                         },
                         {
@@ -26,7 +28,60 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "com_furniture_divider_leave_2"
+                                "com_furniture_divider_leave_2",
+                                "com_furniture_divider_leave_5",
+                                "com_furniture_divider_leave_6"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_divider_leave_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "NPC → 玩家",
+                            "responses": [
+                                "com_furniture_divider_leave_Begin_1",
+                                "com_furniture_divider_leave_Begin_2",
+                                "com_furniture_divider_leave_Begin_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "com_furniture_divider_leave_Begin_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_divider_leave_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_furniture_divider_leave_Interrupt_1",
+                                "com_furniture_divider_leave_Interrupt_2",
+                                "com_furniture_divider_leave_Interrupt_3"
                             ]
                         }
                     ]
@@ -37,8 +92,19 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "com_furniture_divider_leave_1": "(unimplemented)",
-                "com_furniture_divider_leave_2": "(unimplemented)"
+                "com_furniture_divider_leave_1": "“总算出来了，里头还是有些闷。”",
+                "com_furniture_divider_leave_2": "“呼……待太久也有点闷，还是出来走动走动。”",
+                "com_furniture_divider_leave_3": "$self$在外面站定，回头等$target$跟上来：“接下来去哪儿？”",
+                "com_furniture_divider_leave_4": "“嗯，外面的空气果然清爽多了。”",
+                "com_furniture_divider_leave_5": "$self$在外面站稳脚跟，舒展了一下肩背。",
+                "com_furniture_divider_leave_6": "“行了，继续去做别的事吧。”",
+                "com_furniture_divider_leave_Begin_1": "“走吧，$target$，外头透透气。”",
+                "com_furniture_divider_leave_Begin_2": "$self$侧身替$target$留出通道，眼神往外头扫了一眼。",
+                "com_furniture_divider_leave_Begin_3": "“待够了就出去吧，别落下东西。”",
+                "com_furniture_divider_leave_Begin_4": "$self$迈步离开隔间，往外头走去。",
+                "com_furniture_divider_leave_Interrupt_1": "“哦，$target$，你正要进去吗？”",
+                "com_furniture_divider_leave_Interrupt_2": "$self$刚巧迎面撞上$target$，顺势停住脚步：“有事找我？”",
+                "com_furniture_divider_leave_Interrupt_3": "“正好碰上了，$target$，我刚打算出来。”"
             }
         }
     }

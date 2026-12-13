@@ -1,0 +1,339 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_weights_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_weights_Begin_self_1",
+                                "pb_com_furniture_weights_Begin_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_weights_Begin_doer_1",
+                                "pb_com_furniture_weights_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_weights_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_weights_Ongoing_self_1",
+                                "pb_com_furniture_weights_Ongoing_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_weights_Ongoing_doer_1",
+                                "pb_com_furniture_weights_Ongoing_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_weights",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "pain",
+                                "sad"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_weights_self_fail_1",
+                                "pb_com_furniture_weights_self_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_weights_self_ok_1",
+                                        "pb_com_furniture_weights_self_ok_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "pain",
+                                "sad"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_weights_doer_fail_1",
+                                "pb_com_furniture_weights_doer_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_weights_doer_ok_1",
+                                        "pb_com_furniture_weights_doer_ok_2"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_weights_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pb_com_furniture_weights_Tryjoin_1",
+                                "pb_com_furniture_weights_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_weights_Tryjoin_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_weights_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_com_furniture_weights_Joined_1",
+                                "pb_com_furniture_weights_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_weights_Joined_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_weights_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_com_furniture_weights_Join_Refused_1",
+                                "pb_com_furniture_weights_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_weights_Join_Refused_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_weights_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_weights_Join_doer_1",
+                                "pb_com_furniture_weights_Join_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_weights_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_furniture_weights_JoinFailed_doer_1",
+                                "pb_com_furniture_weights_JoinFailed_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_furniture_weights_Begin_self_1": "「先挑个合适的重量，练几组吧。」",
+                "pb_com_furniture_weights_Begin_self_2": "「活动一下关节，开始力量训练。」",
+                "pb_com_furniture_weights_Begin_doer_1": "「一起练器械吗？互相照看着点。」",
+                "pb_com_furniture_weights_Begin_doer_2": "「正好，有人搭把手练起来更稳妥。」",
+                "pb_com_furniture_weights_Ongoing_self_1": "「唔……动作要稳，别借力。」",
+                "pb_com_furniture_weights_Ongoing_self_2": "「再来两组，坚持住。」",
+                "pb_com_furniture_weights_Ongoing_doer_1": "「稳住核心，呼吸别憋着。」",
+                "pb_com_furniture_weights_Ongoing_doer_2": "「节奏不错，继续下一组。」",
+                "pb_com_furniture_weights_self_ok_1": "「练得很到位，肌肉充血的感觉不错。」",
+                "pb_com_furniture_weights_self_ok_2": "「这几组完成得很稳，状态很好。」",
+                "pb_com_furniture_weights_doer_ok_1": "「互相辅助练得真顺手，今天量够了。」",
+                "pb_com_furniture_weights_doer_ok_2": "「状态不错，辛苦了。」",
+                "pb_com_furniture_weights_self_fail_1": "「唔……重量挑太高了，胳膊都在发抖。」",
+                "pb_com_furniture_weights_self_fail_2": "「力竭了，先放下歇会儿吧。」",
+                "pb_com_furniture_weights_doer_fail_1": "「呼……最后一组没顶住，幸好你在旁边。」",
+                "pb_com_furniture_weights_doer_fail_2": "「手臂酸得抬不起来了，先休息吧。」",
+                "pb_com_furniture_weights_Tryjoin_1": "“$target$，在举重训练呢？方便算我一个吗？”$self$走上前随口问道。",
+                "pb_com_furniture_weights_Tryjoin_2": "$self$看了一眼，“正好没事干，介不介意一起举重训练？”",
+                "pb_com_furniture_weights_Joined_1": "“行，那我就不客气了。”$self$顺势凑到$target$旁边一起举重训练。",
+                "pb_com_furniture_weights_Joined_2": "$self$笑着点点头，自然地加入进举重训练里来。",
+                "pb_com_furniture_weights_Join_Refused_1": "“行，不方便就算了，不打扰你举重训练了。”$self$摆摆手转身离开。",
+                "pb_com_furniture_weights_Join_Refused_2": "$self$耸了耸肩，“那我先去转转，你忙你的。”",
+                "pb_com_furniture_weights_Join_doer_1": "“来得正好，$target$，一起举重训练吧。”$self$往旁边让出块空地。",
+                "pb_com_furniture_weights_Join_doer_2": "$self$朝走过来的$target$扬了扬下巴，“正好缺个伴，一块来吧。”",
+                "pb_com_furniture_weights_Join_fb_1": "“过来吧，一起举重训练正好。”$self$朝$target$招呼道。",
+                "pb_com_furniture_weights_JoinFailed_doer_1": "“抱歉啊$target$，这边现在不太方便加人举重训练，改天吧。”$self$摇了摇头。",
+                "pb_com_furniture_weights_JoinFailed_doer_2": "$self$摊了摊手，“地方不太够用，这回先算了吧。”",
+                "pb_com_furniture_weights_JoinFailed_fb_1": "“不好意思，这边这会儿加不进来了，下次再约。”$self$朝$target$说道。"
+            }
+        }
+    }
+}

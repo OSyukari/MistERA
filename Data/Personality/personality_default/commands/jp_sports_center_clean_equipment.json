@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_sports_center_clean_equipment_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_sports_center_clean_equipment_5",
+                                        "jp_sports_center_clean_equipment_6",
+                                        "jp_sports_center_clean_equipment_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_sports_center_clean_equipment_2"
+                                "jp_sports_center_clean_equipment_2",
+                                "jp_sports_center_clean_equipment_3",
+                                "jp_sports_center_clean_equipment_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_sports_center_clean_equipment_Ongoing_1"
+                                "jp_sports_center_clean_equipment_Ongoing_1",
+                                "jp_sports_center_clean_equipment_Ongoing_3",
+                                "jp_sports_center_clean_equipment_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sports_center_clean_equipment_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_sports_center_clean_equipment_Interrupt_1",
+                                "jp_sports_center_clean_equipment_Interrupt_2",
+                                "jp_sports_center_clean_equipment_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_sports_center_clean_equipment_1": "(unimplemented)",
-                "jp_sports_center_clean_equipment_2": "(unimplemented)",
-                "jp_sports_center_clean_equipment_Ongoing_1": "(unimplemented)",
-                "jp_sports_center_clean_equipment_Ongoing_2": "(unimplemented)"
+                "jp_sports_center_clean_equipment_2": "“总算把这一排器械都擦过一遍了。”$self$把喷雾瓶放回推车，甩了甩有些发酸的手腕。",
+                "jp_sports_center_clean_equipment_Ongoing_1": "“$target$，这几台刚喷过消毒水，等干透了再用啊。”$self$抽空朝旁边提醒了一句。",
+                "jp_sports_center_clean_equipment_Ongoing_2": "(unimplemented)",
+                "jp_sports_center_clean_equipment_3": "$self$凑近器械把手看了看，确认没有残留的汗渍后满意地点点头：“嗯，干净多了。”",
+                "jp_sports_center_clean_equipment_4": "“擦完这组哑铃架，今天这片区域就齐活了。”$self$低声自语，顺手把抹布叠好。",
+                "jp_sports_center_clean_equipment_Ongoing_3": "$self$擦完器械坐垫，抬头冲站在一旁的$target$笑笑：“这活儿看着简单，一排擦下来还挺费胳膊。”",
+                "jp_sports_center_clean_equipment_Ongoing_4": "“你要是用哪台器械，跟我说一声，我先擦那台。”$self$说着拧开喷雾头又喷了两下。",
+                "jp_sports_center_clean_equipment_5": "“我负责的那半边都擦完了，$target$，你这边还剩几台？”$self$把抹布收好问道。",
+                "jp_sports_center_clean_equipment_6": "$self$扭头看了眼排得整整齐齐的器械，冲$target$松了口气：“一起干确实快多了。”",
+                "jp_sports_center_clean_equipment_7": "“喷雾瓶也该收起来了，$target$，总算能歇口气。”$self$拍拍手上的水汽说道。",
+                "jp_sports_center_clean_equipment_Interrupt_1": "“哎，$target$，来健身吗？这几台我刚擦好，可以直接用。”$self$停下手中的抹布招呼道。",
+                "jp_sports_center_clean_equipment_Interrupt_2": "$self$听到脚步声回头看了一眼，冲$target$点点头：“我这儿在做例行消毒，没挡着你路吧？”",
+                "jp_sports_center_clean_equipment_Interrupt_3": "“$target$，稍等一下，我把这台扶手抹干就行。”$self$说着往旁边让了半步。"
             }
         }
     }

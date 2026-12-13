@@ -1,0 +1,19 @@
+{
+  "name": "Ghost Ogre on Deal",
+  "description": "Lil-la summoned Ki-sikil. Deal sent Sweet as cost, then Ghost Ogre destroyed Deal without negating its effect.",
+  "deck": "EvilTwin.json",
+  "seed": 137,
+  "hand": [37582948, 73810864, 14558128, 37582948, 84192580],
+  "opponentHand": [59438930],
+  "prefix": [
+    { "action": "normal", "card": 73810864 },
+    { "action": "partner", "card": 73810864, "choices": [36326160] },
+    { "action": "summon", "card": 6636319, "materials": [36326160] },
+    { "action": "watch", "card": 6636319, "cost": 82699999, "response": 59438930 }
+  ],
+  "targets": [
+    { "label": "Trouble Sunny", "card": 93672138 },
+    { "label": "Desirae equipped with Sequence", "card": 82135803, "equippedWith": 49867899 },
+    { "label": "A Bao returns at End Phase", "card": 4731783, "returned": true }
+  ]
+}

@@ -31,9 +31,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_TimeStop_Normal_1",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_2",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_3"
+                                "SexScene_EndSummary_Kojo_relieved_1",
+                                "SexScene_EndSummary_Kojo_relieved_2",
+                                "SexScene_EndSummary_Kojo_relieved_3"
                             ]
                         },
                         {
@@ -52,8 +52,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Sleeping_Normal_1",
-                                "com_interaction_endOngoingSex_Sleeping_Normal_2"
+                                "SexScene_EndSummary_Kojo_relieved_4",
+                                "SexScene_EndSummary_Kojo_relieved_5",
+                                "SexScene_EndSummary_Kojo_relieved_6"
                             ]
                         },
                         {
@@ -74,7 +75,9 @@
                                 "unconscious"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_relieved_unconscious_1"
+                                "SexScene_EndSummary_Kojo_relieved_unconscious_1",
+                                "SexScene_EndSummary_Kojo_relieved_unconscious_2",
+                                "SexScene_EndSummary_Kojo_relieved_unconscious_3"
                             ]
                         },
                         {
@@ -91,7 +94,9 @@
                                 "sex"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_relieved_intimate_1"
+                                "SexScene_EndSummary_Kojo_relieved_intimate_1",
+                                "SexScene_EndSummary_Kojo_relieved_intimate_2",
+                                "SexScene_EndSummary_Kojo_relieved_intimate_3"
                             ]
                         },
                         {
@@ -108,7 +113,9 @@
                                 "sex"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_relieved_friendly_1"
+                                "SexScene_EndSummary_Kojo_relieved_friendly_1",
+                                "SexScene_EndSummary_Kojo_relieved_friendly_2",
+                                "SexScene_EndSummary_Kojo_relieved_friendly_3"
                             ]
                         },
                         {
@@ -125,7 +132,9 @@
                                 "sex"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_relieved_hostile_1"
+                                "SexScene_EndSummary_Kojo_relieved_hostile_1",
+                                "SexScene_EndSummary_Kojo_relieved_hostile_2",
+                                "SexScene_EndSummary_Kojo_relieved_hostile_3"
                             ]
                         },
                         {
@@ -142,7 +151,9 @@
                                 "sex"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_relieved_victim_1"
+                                "SexScene_EndSummary_Kojo_relieved_victim_1",
+                                "SexScene_EndSummary_Kojo_relieved_victim_2",
+                                "SexScene_EndSummary_Kojo_relieved_victim_3"
                             ]
                         },
                         {
@@ -166,7 +177,9 @@
                                 "sex"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_relieved_authorityOver_1"
+                                "SexScene_EndSummary_Kojo_relieved_authorityOver_1",
+                                "SexScene_EndSummary_Kojo_relieved_authorityOver_2",
+                                "SexScene_EndSummary_Kojo_relieved_authorityOver_3"
                             ]
                         },
                         {
@@ -188,7 +201,9 @@
                                 "sex"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_relieved_underAuthority_1"
+                                "SexScene_EndSummary_Kojo_relieved_underAuthority_1",
+                                "SexScene_EndSummary_Kojo_relieved_underAuthority_2",
+                                "SexScene_EndSummary_Kojo_relieved_underAuthority_3"
                             ]
                         },
                         {
@@ -207,7 +222,9 @@
                                 "sex"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_relieved_family_1"
+                                "SexScene_EndSummary_Kojo_relieved_family_1",
+                                "SexScene_EndSummary_Kojo_relieved_family_2",
+                                "SexScene_EndSummary_Kojo_relieved_family_3"
                             ]
                         },
                         {
@@ -221,7 +238,9 @@
                                 "sex"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_relieved_fallback_1"
+                                "SexScene_EndSummary_Kojo_relieved_fallback_1",
+                                "SexScene_EndSummary_Kojo_relieved_fallback_2",
+                                "SexScene_EndSummary_Kojo_relieved_fallback_3"
                             ]
                         }
                     ]
@@ -268,8 +287,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_1",
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_2"
+                                        "SexScene_EndSummary_Kojo_forcedAftermath_7",
+                                        "SexScene_EndSummary_Kojo_forcedAftermath_8",
+                                        "SexScene_EndSummary_Kojo_forcedAftermath_9"
                                     ],
                                     "keepLooking": true
                                 }
@@ -279,9 +299,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_TimeStop_Normal_1",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_2",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_3"
+                                "SexScene_EndSummary_Kojo_forcedAftermath_13",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_14",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_15"
                             ]
                         },
                         {
@@ -315,8 +335,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_1",
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_2"
+                                        "SexScene_EndSummary_Kojo_forcedAftermath_1",
+                                        "SexScene_EndSummary_Kojo_forcedAftermath_2",
+                                        "SexScene_EndSummary_Kojo_forcedAftermath_3"
                                     ],
                                     "keepLooking": true
                                 }
@@ -328,8 +349,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Sleeping_Normal_1",
-                                "com_interaction_endOngoingSex_Sleeping_Normal_2"
+                                "SexScene_EndSummary_Kojo_forcedAftermath_4",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_5",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_6"
                             ]
                         },
                         {
@@ -350,7 +372,9 @@
                                 "unconscious"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermath_unconscious_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermath_unconscious_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_unconscious_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_unconscious_3"
                             ]
                         },
                         {
@@ -368,7 +392,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermath_intimate_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermath_intimate_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_intimate_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_intimate_3"
                             ]
                         },
                         {
@@ -386,7 +412,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermath_friendly_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermath_friendly_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_friendly_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_friendly_3"
                             ]
                         },
                         {
@@ -404,7 +432,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermath_hostile_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermath_hostile_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_hostile_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_hostile_3"
                             ]
                         },
                         {
@@ -422,7 +452,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermath_victim_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermath_victim_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_victim_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_victim_3"
                             ]
                         },
                         {
@@ -447,7 +479,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermath_authorityOver_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermath_authorityOver_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_authorityOver_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_authorityOver_3"
                             ]
                         },
                         {
@@ -470,7 +504,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermath_underAuthority_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermath_underAuthority_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_underAuthority_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_underAuthority_3"
                             ]
                         },
                         {
@@ -490,7 +526,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermath_family_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermath_family_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_family_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermath_family_3"
                             ]
                         },
                         {
@@ -521,8 +559,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Forced_Semen_1",
-                                        "com_interaction_endOngoingSex_Forced_Semen_2"
+                                        "SexScene_EndSummary_Kojo_forcedAftermath_10",
+                                        "SexScene_EndSummary_Kojo_forcedAftermath_11",
+                                        "SexScene_EndSummary_Kojo_forcedAftermath_12"
                                     ],
                                     "keepLooking": true
                                 }
@@ -533,7 +572,8 @@
                             ],
                             "responses": [
                                 "com_interaction_endOngoingSex_Forced_Normal_1",
-                                "com_interaction_endOngoingSex_Forced_Normal_2"
+                                "com_interaction_endOngoingSex_Forced_Normal_2",
+                                "com_interaction_endOngoingSex_Forced_Normal_3"
                             ]
                         }
                     ]
@@ -580,8 +620,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_1",
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_2"
+                                        "SexScene_EndSummary_Kojo_forcedAftermathClimax_10",
+                                        "SexScene_EndSummary_Kojo_forcedAftermathClimax_11",
+                                        "SexScene_EndSummary_Kojo_forcedAftermathClimax_12"
                                     ],
                                     "keepLooking": true
                                 }
@@ -591,9 +632,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_TimeStop_Normal_1",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_2",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_3"
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_7",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_8",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_9"
                             ]
                         },
                         {
@@ -627,8 +668,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_1",
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_2"
+                                        "SexScene_EndSummary_Kojo_forcedAftermathClimax_4",
+                                        "SexScene_EndSummary_Kojo_forcedAftermathClimax_5",
+                                        "SexScene_EndSummary_Kojo_forcedAftermathClimax_6"
                                     ],
                                     "keepLooking": true
                                 }
@@ -641,8 +683,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Sleeping_Satisfied_1",
-                                "com_interaction_endOngoingSex_Sleeping_Satisfied_2"
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_13",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_14",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_15"
                             ]
                         },
                         {
@@ -663,7 +706,9 @@
                                 "unconscious"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_unconscious_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_unconscious_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_unconscious_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_unconscious_3"
                             ]
                         },
                         {
@@ -681,7 +726,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_intimate_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_intimate_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_intimate_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_intimate_3"
                             ]
                         },
                         {
@@ -699,7 +746,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_friendly_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_friendly_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_friendly_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_friendly_3"
                             ]
                         },
                         {
@@ -717,7 +766,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_hostile_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_hostile_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_hostile_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_hostile_3"
                             ]
                         },
                         {
@@ -735,7 +786,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_victim_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_victim_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_victim_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_victim_3"
                             ]
                         },
                         {
@@ -760,7 +813,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_authorityOver_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_authorityOver_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_authorityOver_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_authorityOver_3"
                             ]
                         },
                         {
@@ -783,7 +838,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_underAuthority_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_underAuthority_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_underAuthority_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_underAuthority_3"
                             ]
                         },
                         {
@@ -803,7 +860,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_family_1"
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_family_1",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_family_2",
+                                "SexScene_EndSummary_Kojo_forcedAftermathClimax_family_3"
                             ]
                         },
                         {
@@ -834,8 +893,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Forced_Semen_1",
-                                        "com_interaction_endOngoingSex_Forced_Semen_2"
+                                        "SexScene_EndSummary_Kojo_forcedAftermathClimax_1",
+                                        "SexScene_EndSummary_Kojo_forcedAftermathClimax_2",
+                                        "SexScene_EndSummary_Kojo_forcedAftermathClimax_3"
                                     ],
                                     "keepLooking": true
                                 }
@@ -849,7 +909,8 @@
                             ],
                             "responses": [
                                 "com_interaction_endOngoingSex_Forced_Satisfied_1",
-                                "com_interaction_endOngoingSex_Forced_Satisfied_2"
+                                "com_interaction_endOngoingSex_Forced_Satisfied_2",
+                                "com_interaction_endOngoingSex_Forced_Satisfied_3"
                             ]
                         }
                     ]
@@ -896,8 +957,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_1",
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_2"
+                                        "SexScene_EndSummary_Kojo_painful_13",
+                                        "SexScene_EndSummary_Kojo_painful_14",
+                                        "SexScene_EndSummary_Kojo_painful_15"
                                     ],
                                     "keepLooking": true
                                 }
@@ -907,9 +969,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_TimeStop_Normal_1",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_2",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_3"
+                                "SexScene_EndSummary_Kojo_painful_7",
+                                "SexScene_EndSummary_Kojo_painful_8",
+                                "SexScene_EndSummary_Kojo_painful_9"
                             ]
                         },
                         {
@@ -943,8 +1005,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_1",
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_2"
+                                        "SexScene_EndSummary_Kojo_painful_1",
+                                        "SexScene_EndSummary_Kojo_painful_2",
+                                        "SexScene_EndSummary_Kojo_painful_3"
                                     ],
                                     "keepLooking": true
                                 }
@@ -956,8 +1019,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Sleeping_Normal_1",
-                                "com_interaction_endOngoingSex_Sleeping_Normal_2"
+                                "SexScene_EndSummary_Kojo_painful_10",
+                                "SexScene_EndSummary_Kojo_painful_11",
+                                "SexScene_EndSummary_Kojo_painful_12"
                             ]
                         },
                         {
@@ -978,7 +1042,9 @@
                                 "unconscious"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_painful_unconscious_1"
+                                "SexScene_EndSummary_Kojo_painful_unconscious_1",
+                                "SexScene_EndSummary_Kojo_painful_unconscious_2",
+                                "SexScene_EndSummary_Kojo_painful_unconscious_3"
                             ]
                         },
                         {
@@ -996,7 +1062,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_painful_intimate_1"
+                                "SexScene_EndSummary_Kojo_painful_intimate_1",
+                                "SexScene_EndSummary_Kojo_painful_intimate_2",
+                                "SexScene_EndSummary_Kojo_painful_intimate_3"
                             ]
                         },
                         {
@@ -1014,7 +1082,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_painful_friendly_1"
+                                "SexScene_EndSummary_Kojo_painful_friendly_1",
+                                "SexScene_EndSummary_Kojo_painful_friendly_2",
+                                "SexScene_EndSummary_Kojo_painful_friendly_3"
                             ]
                         },
                         {
@@ -1032,7 +1102,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_painful_hostile_1"
+                                "SexScene_EndSummary_Kojo_painful_hostile_1",
+                                "SexScene_EndSummary_Kojo_painful_hostile_2",
+                                "SexScene_EndSummary_Kojo_painful_hostile_3"
                             ]
                         },
                         {
@@ -1050,7 +1122,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_painful_victim_1"
+                                "SexScene_EndSummary_Kojo_painful_victim_1",
+                                "SexScene_EndSummary_Kojo_painful_victim_2",
+                                "SexScene_EndSummary_Kojo_painful_victim_3"
                             ]
                         },
                         {
@@ -1075,7 +1149,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_painful_authorityOver_1"
+                                "SexScene_EndSummary_Kojo_painful_authorityOver_1",
+                                "SexScene_EndSummary_Kojo_painful_authorityOver_2",
+                                "SexScene_EndSummary_Kojo_painful_authorityOver_3"
                             ]
                         },
                         {
@@ -1098,7 +1174,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_painful_underAuthority_1"
+                                "SexScene_EndSummary_Kojo_painful_underAuthority_1",
+                                "SexScene_EndSummary_Kojo_painful_underAuthority_2",
+                                "SexScene_EndSummary_Kojo_painful_underAuthority_3"
                             ]
                         },
                         {
@@ -1118,7 +1196,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_painful_family_1"
+                                "SexScene_EndSummary_Kojo_painful_family_1",
+                                "SexScene_EndSummary_Kojo_painful_family_2",
+                                "SexScene_EndSummary_Kojo_painful_family_3"
                             ]
                         },
                         {
@@ -1149,8 +1229,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Consensual_Semen_1",
-                                        "com_interaction_endOngoingSex_Consensual_Semen_2"
+                                        "SexScene_EndSummary_Kojo_painful_4",
+                                        "SexScene_EndSummary_Kojo_painful_5",
+                                        "SexScene_EndSummary_Kojo_painful_6"
                                     ],
                                     "keepLooking": true
                                 }
@@ -1161,7 +1242,8 @@
                             ],
                             "responses": [
                                 "com_interaction_endOngoingSex_Consensual_Pain_1",
-                                "com_interaction_endOngoingSex_Consensual_Pain_2"
+                                "com_interaction_endOngoingSex_Consensual_Pain_2",
+                                "com_interaction_endOngoingSex_Consensual_Pain_3"
                             ]
                         }
                     ]
@@ -1208,8 +1290,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_1",
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_2"
+                                        "SexScene_EndSummary_Kojo_satisfiedRough_7",
+                                        "SexScene_EndSummary_Kojo_satisfiedRough_8",
+                                        "SexScene_EndSummary_Kojo_satisfiedRough_9"
                                     ],
                                     "keepLooking": true
                                 }
@@ -1219,9 +1302,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_TimeStop_Normal_1",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_2",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_3"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_10",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_11",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_12"
                             ]
                         },
                         {
@@ -1255,8 +1338,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_1",
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_2"
+                                        "SexScene_EndSummary_Kojo_satisfiedRough_16",
+                                        "SexScene_EndSummary_Kojo_satisfiedRough_17",
+                                        "SexScene_EndSummary_Kojo_satisfiedRough_18"
                                     ],
                                     "keepLooking": true
                                 }
@@ -1269,8 +1353,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Sleeping_Satisfied_1",
-                                "com_interaction_endOngoingSex_Sleeping_Satisfied_2"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_1",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_2",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_3"
                             ]
                         },
                         {
@@ -1291,7 +1376,9 @@
                                 "unconscious"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfiedRough_unconscious_1"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_unconscious_1",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_unconscious_2",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_unconscious_3"
                             ]
                         },
                         {
@@ -1312,7 +1399,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfiedRough_intimate_1"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_intimate_1",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_intimate_2",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_intimate_3"
                             ]
                         },
                         {
@@ -1330,7 +1419,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfiedRough_friendly_1"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_friendly_1",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_friendly_2",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_friendly_3"
                             ]
                         },
                         {
@@ -1348,7 +1439,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfiedRough_hostile_1"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_hostile_1",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_hostile_2",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_hostile_3"
                             ]
                         },
                         {
@@ -1366,7 +1459,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfiedRough_victim_1"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_victim_1",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_victim_2",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_victim_3"
                             ]
                         },
                         {
@@ -1391,7 +1486,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfiedRough_authorityOver_1"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_authorityOver_1",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_authorityOver_2",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_authorityOver_3"
                             ]
                         },
                         {
@@ -1414,7 +1511,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfiedRough_underAuthority_1"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_underAuthority_1",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_underAuthority_2",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_underAuthority_3"
                             ]
                         },
                         {
@@ -1434,7 +1533,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfiedRough_family_1"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_family_1",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_family_2",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_family_3"
                             ]
                         },
                         {
@@ -1465,8 +1566,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Consensual_Semen_1",
-                                        "com_interaction_endOngoingSex_Consensual_Semen_2"
+                                        "SexScene_EndSummary_Kojo_satisfiedRough_13",
+                                        "SexScene_EndSummary_Kojo_satisfiedRough_14",
+                                        "SexScene_EndSummary_Kojo_satisfiedRough_15"
                                     ],
                                     "keepLooking": true
                                 }
@@ -1479,8 +1581,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Consensual_Satisfied_1",
-                                "com_interaction_endOngoingSex_Consensual_Satisfied_2"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_4",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_5",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_6"
                             ]
                         }
                     ]
@@ -1527,8 +1630,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_1",
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_2"
+                                        "SexScene_EndSummary_Kojo_satisfied_10",
+                                        "SexScene_EndSummary_Kojo_satisfied_11",
+                                        "SexScene_EndSummary_Kojo_satisfied_12"
                                     ],
                                     "keepLooking": true
                                 }
@@ -1538,9 +1642,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_TimeStop_Normal_1",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_2",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_3"
+                                "SexScene_EndSummary_Kojo_satisfied_4",
+                                "SexScene_EndSummary_Kojo_satisfied_5",
+                                "SexScene_EndSummary_Kojo_satisfied_6"
                             ]
                         },
                         {
@@ -1574,8 +1678,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_1",
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_2"
+                                        "SexScene_EndSummary_Kojo_satisfied_7",
+                                        "SexScene_EndSummary_Kojo_satisfied_8",
+                                        "SexScene_EndSummary_Kojo_satisfied_9"
                                     ],
                                     "keepLooking": true
                                 }
@@ -1588,8 +1693,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Sleeping_Satisfied_1",
-                                "com_interaction_endOngoingSex_Sleeping_Satisfied_2"
+                                "SexScene_EndSummary_Kojo_satisfied_13",
+                                "com_interaction_endOngoingSex_Sleeping_Satisfied_2",
+                                "SexScene_EndSummary_Kojo_satisfied_14"
                             ]
                         },
                         {
@@ -1610,7 +1716,9 @@
                                 "unconscious"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfied_unconscious_1"
+                                "SexScene_EndSummary_Kojo_satisfied_unconscious_1",
+                                "SexScene_EndSummary_Kojo_satisfied_unconscious_2",
+                                "SexScene_EndSummary_Kojo_satisfied_unconscious_3"
                             ]
                         },
                         {
@@ -1631,7 +1739,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfied_intimate_1"
+                                "SexScene_EndSummary_Kojo_satisfied_intimate_1",
+                                "SexScene_EndSummary_Kojo_satisfied_intimate_2",
+                                "SexScene_EndSummary_Kojo_satisfied_intimate_3"
                             ]
                         },
                         {
@@ -1649,7 +1759,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfied_friendly_1"
+                                "SexScene_EndSummary_Kojo_satisfied_friendly_1",
+                                "SexScene_EndSummary_Kojo_satisfied_friendly_2",
+                                "SexScene_EndSummary_Kojo_satisfied_friendly_3"
                             ]
                         },
                         {
@@ -1667,7 +1779,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfied_hostile_1"
+                                "SexScene_EndSummary_Kojo_satisfied_hostile_1",
+                                "SexScene_EndSummary_Kojo_satisfied_hostile_2",
+                                "SexScene_EndSummary_Kojo_satisfied_hostile_3"
                             ]
                         },
                         {
@@ -1685,7 +1799,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfied_victim_1"
+                                "SexScene_EndSummary_Kojo_satisfied_victim_1",
+                                "SexScene_EndSummary_Kojo_satisfied_victim_2",
+                                "SexScene_EndSummary_Kojo_satisfied_victim_3"
                             ]
                         },
                         {
@@ -1710,7 +1826,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfied_authorityOver_1"
+                                "SexScene_EndSummary_Kojo_satisfied_authorityOver_1",
+                                "SexScene_EndSummary_Kojo_satisfied_authorityOver_2",
+                                "SexScene_EndSummary_Kojo_satisfied_authorityOver_3"
                             ]
                         },
                         {
@@ -1733,7 +1851,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfied_underAuthority_1"
+                                "SexScene_EndSummary_Kojo_satisfied_underAuthority_1",
+                                "SexScene_EndSummary_Kojo_satisfied_underAuthority_2",
+                                "SexScene_EndSummary_Kojo_satisfied_underAuthority_3"
                             ]
                         },
                         {
@@ -1753,7 +1873,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_satisfied_family_1"
+                                "SexScene_EndSummary_Kojo_satisfied_family_1",
+                                "SexScene_EndSummary_Kojo_satisfied_family_2",
+                                "SexScene_EndSummary_Kojo_satisfied_family_3"
                             ]
                         },
                         {
@@ -1784,8 +1906,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Consensual_Semen_1",
-                                        "com_interaction_endOngoingSex_Consensual_Semen_2"
+                                        "SexScene_EndSummary_Kojo_satisfied_15",
+                                        "SexScene_EndSummary_Kojo_satisfied_16",
+                                        "SexScene_EndSummary_Kojo_satisfied_17"
                                     ],
                                     "keepLooking": true
                                 }
@@ -1798,8 +1921,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Consensual_Satisfied_1",
-                                "com_interaction_endOngoingSex_Consensual_Satisfied_2"
+                                "SexScene_EndSummary_Kojo_satisfied_1",
+                                "SexScene_EndSummary_Kojo_satisfied_2",
+                                "SexScene_EndSummary_Kojo_satisfied_3"
                             ]
                         }
                     ]
@@ -1846,8 +1970,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_1",
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_2"
+                                        "SexScene_EndSummary_Kojo_sore_1",
+                                        "SexScene_EndSummary_Kojo_sore_2",
+                                        "SexScene_EndSummary_Kojo_sore_3"
                                     ],
                                     "keepLooking": true
                                 }
@@ -1857,9 +1982,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_TimeStop_Normal_1",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_2",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_3"
+                                "SexScene_EndSummary_Kojo_sore_10",
+                                "SexScene_EndSummary_Kojo_sore_11",
+                                "SexScene_EndSummary_Kojo_sore_12"
                             ]
                         },
                         {
@@ -1893,8 +2018,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_1",
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_2"
+                                        "SexScene_EndSummary_Kojo_sore_13",
+                                        "SexScene_EndSummary_Kojo_sore_14",
+                                        "SexScene_EndSummary_Kojo_sore_15"
                                     ],
                                     "keepLooking": true
                                 }
@@ -1906,8 +2032,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Sleeping_Normal_1",
-                                "com_interaction_endOngoingSex_Sleeping_Normal_2"
+                                "SexScene_EndSummary_Kojo_sore_7",
+                                "SexScene_EndSummary_Kojo_sore_8",
+                                "SexScene_EndSummary_Kojo_sore_9"
                             ]
                         },
                         {
@@ -1928,7 +2055,9 @@
                                 "unconscious"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_sore_unconscious_1"
+                                "SexScene_EndSummary_Kojo_sore_unconscious_1",
+                                "SexScene_EndSummary_Kojo_sore_unconscious_2",
+                                "SexScene_EndSummary_Kojo_sore_unconscious_3"
                             ]
                         },
                         {
@@ -1946,7 +2075,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_sore_intimate_1"
+                                "SexScene_EndSummary_Kojo_sore_intimate_1",
+                                "SexScene_EndSummary_Kojo_sore_intimate_2",
+                                "SexScene_EndSummary_Kojo_sore_intimate_3"
                             ]
                         },
                         {
@@ -1964,7 +2095,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_sore_friendly_1"
+                                "SexScene_EndSummary_Kojo_sore_friendly_1",
+                                "SexScene_EndSummary_Kojo_sore_friendly_2",
+                                "SexScene_EndSummary_Kojo_sore_friendly_3"
                             ]
                         },
                         {
@@ -1982,7 +2115,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_sore_hostile_1"
+                                "SexScene_EndSummary_Kojo_sore_hostile_1",
+                                "SexScene_EndSummary_Kojo_sore_hostile_2",
+                                "SexScene_EndSummary_Kojo_sore_hostile_3"
                             ]
                         },
                         {
@@ -2000,7 +2135,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_sore_victim_1"
+                                "SexScene_EndSummary_Kojo_sore_victim_1",
+                                "SexScene_EndSummary_Kojo_sore_victim_2",
+                                "SexScene_EndSummary_Kojo_sore_victim_3"
                             ]
                         },
                         {
@@ -2025,7 +2162,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_sore_authorityOver_1"
+                                "SexScene_EndSummary_Kojo_sore_authorityOver_1",
+                                "SexScene_EndSummary_Kojo_sore_authorityOver_2",
+                                "SexScene_EndSummary_Kojo_sore_authorityOver_3"
                             ]
                         },
                         {
@@ -2048,7 +2187,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_sore_underAuthority_1"
+                                "SexScene_EndSummary_Kojo_sore_underAuthority_1",
+                                "SexScene_EndSummary_Kojo_sore_underAuthority_2",
+                                "SexScene_EndSummary_Kojo_sore_underAuthority_3"
                             ]
                         },
                         {
@@ -2068,7 +2209,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_sore_family_1"
+                                "SexScene_EndSummary_Kojo_sore_family_1",
+                                "SexScene_EndSummary_Kojo_sore_family_2",
+                                "SexScene_EndSummary_Kojo_sore_family_3"
                             ]
                         },
                         {
@@ -2099,8 +2242,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Consensual_Semen_1",
-                                        "com_interaction_endOngoingSex_Consensual_Semen_2"
+                                        "SexScene_EndSummary_Kojo_sore_4",
+                                        "SexScene_EndSummary_Kojo_sore_5",
+                                        "SexScene_EndSummary_Kojo_sore_6"
                                     ],
                                     "keepLooking": true
                                 }
@@ -2110,7 +2254,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_sore_fallback_1"
+                                "SexScene_EndSummary_Kojo_sore_fallback_1",
+                                "SexScene_EndSummary_Kojo_sore_fallback_2",
+                                "SexScene_EndSummary_Kojo_sore_fallback_3"
                             ]
                         }
                     ]
@@ -2157,8 +2303,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_1",
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_2"
+                                        "SexScene_EndSummary_Kojo_contentNonpenetrative_13",
+                                        "SexScene_EndSummary_Kojo_contentNonpenetrative_14",
+                                        "SexScene_EndSummary_Kojo_contentNonpenetrative_15"
                                     ],
                                     "keepLooking": true
                                 }
@@ -2168,9 +2315,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_TimeStop_Normal_1",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_2",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_3"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_3"
                             ]
                         },
                         {
@@ -2204,8 +2351,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_1",
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_2"
+                                        "SexScene_EndSummary_Kojo_contentNonpenetrative_4",
+                                        "SexScene_EndSummary_Kojo_contentNonpenetrative_5",
+                                        "SexScene_EndSummary_Kojo_contentNonpenetrative_6"
                                     ],
                                     "keepLooking": true
                                 }
@@ -2217,8 +2365,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Sleeping_Normal_1",
-                                "com_interaction_endOngoingSex_Sleeping_Normal_2"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_10",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_11",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_12"
                             ]
                         },
                         {
@@ -2239,7 +2388,9 @@
                                 "unconscious"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_contentNonpenetrative_unconscious_1"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_unconscious_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_unconscious_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_unconscious_3"
                             ]
                         },
                         {
@@ -2260,7 +2411,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_contentNonpenetrative_intimate_1"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_intimate_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_intimate_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_intimate_3"
                             ]
                         },
                         {
@@ -2278,7 +2431,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_contentNonpenetrative_friendly_1"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_friendly_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_friendly_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_friendly_3"
                             ]
                         },
                         {
@@ -2296,7 +2451,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_contentNonpenetrative_hostile_1"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_hostile_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_hostile_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_hostile_3"
                             ]
                         },
                         {
@@ -2314,7 +2471,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_contentNonpenetrative_victim_1"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_victim_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_victim_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_victim_3"
                             ]
                         },
                         {
@@ -2339,7 +2498,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_contentNonpenetrative_authorityOver_1"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_authorityOver_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_authorityOver_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_authorityOver_3"
                             ]
                         },
                         {
@@ -2362,7 +2523,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_contentNonpenetrative_underAuthority_1"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_underAuthority_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_underAuthority_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_underAuthority_3"
                             ]
                         },
                         {
@@ -2382,7 +2545,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_contentNonpenetrative_family_1"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_family_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_family_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_family_3"
                             ]
                         },
                         {
@@ -2413,8 +2578,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Consensual_Semen_1",
-                                        "com_interaction_endOngoingSex_Consensual_Semen_2"
+                                        "SexScene_EndSummary_Kojo_contentNonpenetrative_7",
+                                        "SexScene_EndSummary_Kojo_contentNonpenetrative_8",
+                                        "SexScene_EndSummary_Kojo_contentNonpenetrative_9"
                                     ],
                                     "keepLooking": true
                                 }
@@ -2424,7 +2590,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_contentNonpenetrative_fallback_1"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_fallback_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_fallback_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_fallback_3"
                             ]
                         }
                     ]
@@ -2471,8 +2639,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_1",
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_2"
+                                        "SexScene_EndSummary_Kojo_unsatisfied_13",
+                                        "SexScene_EndSummary_Kojo_unsatisfied_14",
+                                        "SexScene_EndSummary_Kojo_unsatisfied_15"
                                     ],
                                     "keepLooking": true
                                 }
@@ -2482,9 +2651,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_TimeStop_Normal_1",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_2",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_3"
+                                "SexScene_EndSummary_Kojo_unsatisfied_7",
+                                "SexScene_EndSummary_Kojo_unsatisfied_8",
+                                "SexScene_EndSummary_Kojo_unsatisfied_9"
                             ]
                         },
                         {
@@ -2518,8 +2687,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_1",
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_2"
+                                        "SexScene_EndSummary_Kojo_unsatisfied_10",
+                                        "SexScene_EndSummary_Kojo_unsatisfied_11",
+                                        "SexScene_EndSummary_Kojo_unsatisfied_12"
                                     ],
                                     "keepLooking": true
                                 }
@@ -2531,8 +2701,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Sleeping_Normal_1",
-                                "com_interaction_endOngoingSex_Sleeping_Normal_2"
+                                "SexScene_EndSummary_Kojo_unsatisfied_4",
+                                "SexScene_EndSummary_Kojo_unsatisfied_5",
+                                "SexScene_EndSummary_Kojo_unsatisfied_6"
                             ]
                         },
                         {
@@ -2553,7 +2724,9 @@
                                 "unconscious"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_unsatisfied_unconscious_1"
+                                "SexScene_EndSummary_Kojo_unsatisfied_unconscious_1",
+                                "SexScene_EndSummary_Kojo_unsatisfied_unconscious_2",
+                                "SexScene_EndSummary_Kojo_unsatisfied_unconscious_3"
                             ]
                         },
                         {
@@ -2571,7 +2744,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_unsatisfied_intimate_1"
+                                "SexScene_EndSummary_Kojo_unsatisfied_intimate_1",
+                                "SexScene_EndSummary_Kojo_unsatisfied_intimate_2",
+                                "SexScene_EndSummary_Kojo_unsatisfied_intimate_3"
                             ]
                         },
                         {
@@ -2589,7 +2764,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_unsatisfied_friendly_1"
+                                "SexScene_EndSummary_Kojo_unsatisfied_friendly_1",
+                                "SexScene_EndSummary_Kojo_unsatisfied_friendly_2",
+                                "SexScene_EndSummary_Kojo_unsatisfied_friendly_3"
                             ]
                         },
                         {
@@ -2607,7 +2784,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_unsatisfied_hostile_1"
+                                "SexScene_EndSummary_Kojo_unsatisfied_hostile_1",
+                                "SexScene_EndSummary_Kojo_unsatisfied_hostile_2",
+                                "SexScene_EndSummary_Kojo_unsatisfied_hostile_3"
                             ]
                         },
                         {
@@ -2625,7 +2804,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_unsatisfied_victim_1"
+                                "SexScene_EndSummary_Kojo_unsatisfied_victim_1",
+                                "SexScene_EndSummary_Kojo_unsatisfied_victim_2",
+                                "SexScene_EndSummary_Kojo_unsatisfied_victim_3"
                             ]
                         },
                         {
@@ -2650,7 +2831,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_unsatisfied_authorityOver_1"
+                                "SexScene_EndSummary_Kojo_unsatisfied_authorityOver_1",
+                                "SexScene_EndSummary_Kojo_unsatisfied_authorityOver_2",
+                                "SexScene_EndSummary_Kojo_unsatisfied_authorityOver_3"
                             ]
                         },
                         {
@@ -2673,7 +2856,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_unsatisfied_underAuthority_1"
+                                "SexScene_EndSummary_Kojo_unsatisfied_underAuthority_1",
+                                "SexScene_EndSummary_Kojo_unsatisfied_underAuthority_2",
+                                "SexScene_EndSummary_Kojo_unsatisfied_underAuthority_3"
                             ]
                         },
                         {
@@ -2693,7 +2878,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_unsatisfied_family_1"
+                                "SexScene_EndSummary_Kojo_unsatisfied_family_1",
+                                "SexScene_EndSummary_Kojo_unsatisfied_family_2",
+                                "SexScene_EndSummary_Kojo_unsatisfied_family_3"
                             ]
                         },
                         {
@@ -2724,8 +2911,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Consensual_Semen_1",
-                                        "com_interaction_endOngoingSex_Consensual_Semen_2"
+                                        "SexScene_EndSummary_Kojo_unsatisfied_1",
+                                        "SexScene_EndSummary_Kojo_unsatisfied_2",
+                                        "SexScene_EndSummary_Kojo_unsatisfied_3"
                                     ],
                                     "keepLooking": true
                                 }
@@ -2736,7 +2924,8 @@
                             ],
                             "responses": [
                                 "com_interaction_endOngoingSex_Consensual_Desire_1",
-                                "com_interaction_endOngoingSex_Consensual_Desire_2"
+                                "com_interaction_endOngoingSex_Consensual_Desire_2",
+                                "com_interaction_endOngoingSex_Consensual_Desire_3"
                             ]
                         }
                     ]
@@ -2783,8 +2972,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_1",
-                                        "com_interaction_endOngoingSex_TimeStop_Semen_2"
+                                        "SexScene_EndSummary_Kojo_neutral_10",
+                                        "SexScene_EndSummary_Kojo_neutral_11",
+                                        "SexScene_EndSummary_Kojo_neutral_12"
                                     ],
                                     "keepLooking": true
                                 }
@@ -2794,9 +2984,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_TimeStop_Normal_1",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_2",
-                                "com_interaction_endOngoingSex_TimeStop_Normal_3"
+                                "SexScene_EndSummary_Kojo_neutral_13",
+                                "SexScene_EndSummary_Kojo_neutral_14",
+                                "SexScene_EndSummary_Kojo_neutral_15"
                             ]
                         },
                         {
@@ -2830,8 +3020,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_1",
-                                        "com_interaction_endOngoingSex_Sleeping_Semen_2"
+                                        "SexScene_EndSummary_Kojo_neutral_1",
+                                        "SexScene_EndSummary_Kojo_neutral_2",
+                                        "SexScene_EndSummary_Kojo_neutral_3"
                                     ],
                                     "keepLooking": true
                                 }
@@ -2843,8 +3034,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Sleeping_Normal_1",
-                                "com_interaction_endOngoingSex_Sleeping_Normal_2"
+                                "SexScene_EndSummary_Kojo_neutral_7",
+                                "SexScene_EndSummary_Kojo_neutral_8",
+                                "SexScene_EndSummary_Kojo_neutral_9"
                             ]
                         },
                         {
@@ -2865,7 +3057,9 @@
                                 "unconscious"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_neutral_unconscious_1"
+                                "SexScene_EndSummary_Kojo_neutral_unconscious_1",
+                                "SexScene_EndSummary_Kojo_neutral_unconscious_2",
+                                "SexScene_EndSummary_Kojo_neutral_unconscious_3"
                             ]
                         },
                         {
@@ -2883,7 +3077,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_neutral_intimate_1"
+                                "SexScene_EndSummary_Kojo_neutral_intimate_1",
+                                "SexScene_EndSummary_Kojo_neutral_intimate_2",
+                                "SexScene_EndSummary_Kojo_neutral_intimate_3"
                             ]
                         },
                         {
@@ -2901,7 +3097,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_neutral_friendly_1"
+                                "SexScene_EndSummary_Kojo_neutral_friendly_1",
+                                "SexScene_EndSummary_Kojo_neutral_friendly_2",
+                                "SexScene_EndSummary_Kojo_neutral_friendly_3"
                             ]
                         },
                         {
@@ -2919,7 +3117,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_neutral_hostile_1"
+                                "SexScene_EndSummary_Kojo_neutral_hostile_1",
+                                "SexScene_EndSummary_Kojo_neutral_hostile_2",
+                                "SexScene_EndSummary_Kojo_neutral_hostile_3"
                             ]
                         },
                         {
@@ -2937,7 +3137,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_neutral_victim_1"
+                                "SexScene_EndSummary_Kojo_neutral_victim_1",
+                                "SexScene_EndSummary_Kojo_neutral_victim_2",
+                                "SexScene_EndSummary_Kojo_neutral_victim_3"
                             ]
                         },
                         {
@@ -2962,7 +3164,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_neutral_authorityOver_1"
+                                "SexScene_EndSummary_Kojo_neutral_authorityOver_1",
+                                "SexScene_EndSummary_Kojo_neutral_authorityOver_2",
+                                "SexScene_EndSummary_Kojo_neutral_authorityOver_3"
                             ]
                         },
                         {
@@ -2985,7 +3189,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_neutral_underAuthority_1"
+                                "SexScene_EndSummary_Kojo_neutral_underAuthority_1",
+                                "SexScene_EndSummary_Kojo_neutral_underAuthority_2",
+                                "SexScene_EndSummary_Kojo_neutral_underAuthority_3"
                             ]
                         },
                         {
@@ -3005,7 +3211,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_neutral_family_1"
+                                "SexScene_EndSummary_Kojo_neutral_family_1",
+                                "SexScene_EndSummary_Kojo_neutral_family_2",
+                                "SexScene_EndSummary_Kojo_neutral_family_3"
                             ]
                         },
                         {
@@ -3036,8 +3244,9 @@
                                         "relaxed"
                                     ],
                                     "responses": [
-                                        "com_interaction_endOngoingSex_Consensual_Semen_1",
-                                        "com_interaction_endOngoingSex_Consensual_Semen_2"
+                                        "SexScene_EndSummary_Kojo_neutral_4",
+                                        "SexScene_EndSummary_Kojo_neutral_5",
+                                        "SexScene_EndSummary_Kojo_neutral_6"
                                     ],
                                     "keepLooking": true
                                 }
@@ -3047,7 +3256,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_neutral_fallback_1"
+                                "SexScene_EndSummary_Kojo_neutral_fallback_1",
+                                "SexScene_EndSummary_Kojo_neutral_fallback_2",
+                                "SexScene_EndSummary_Kojo_neutral_fallback_3"
                             ]
                         }
                     ]
@@ -3076,7 +3287,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_painful_solo_1"
+                                "SexScene_EndSummary_Kojo_painful_solo_1",
+                                "SexScene_EndSummary_Kojo_painful_solo_2",
+                                "SexScene_EndSummary_Kojo_painful_solo_3"
                             ]
                         }
                     ]
@@ -3108,8 +3321,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Masturbation_Satisfied_1",
-                                "com_interaction_endOngoingSex_Masturbation_Satisfied_2"
+                                "SexScene_EndSummary_Kojo_satisfiedRough_Solo_1",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_Solo_2",
+                                "SexScene_EndSummary_Kojo_satisfiedRough_Solo_3"
                             ]
                         }
                     ]
@@ -3141,8 +3355,9 @@
                                 "relaxed"
                             ],
                             "responses": [
-                                "com_interaction_endOngoingSex_Masturbation_Satisfied_1",
-                                "com_interaction_endOngoingSex_Masturbation_Satisfied_2"
+                                "SexScene_EndSummary_Kojo_satisfied_Solo_1",
+                                "SexScene_EndSummary_Kojo_satisfied_Solo_2",
+                                "SexScene_EndSummary_Kojo_satisfied_Solo_3"
                             ]
                         }
                     ]
@@ -3171,7 +3386,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_sore_solo_1"
+                                "SexScene_EndSummary_Kojo_sore_solo_1",
+                                "SexScene_EndSummary_Kojo_sore_solo_2",
+                                "SexScene_EndSummary_Kojo_sore_solo_3"
                             ]
                         }
                     ]
@@ -3200,7 +3417,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_contentNonpenetrative_solo_1"
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_solo_1",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_solo_2",
+                                "SexScene_EndSummary_Kojo_contentNonpenetrative_solo_3"
                             ]
                         }
                     ]
@@ -3230,7 +3449,8 @@
                             ],
                             "responses": [
                                 "com_interaction_endOngoingSex_Masturbation_Unsatisfied_1",
-                                "com_interaction_endOngoingSex_Masturbation_Unsatisfied_2"
+                                "com_interaction_endOngoingSex_Masturbation_Unsatisfied_2",
+                                "com_interaction_endOngoingSex_Masturbation_Unsatisfied_3"
                             ]
                         }
                     ]
@@ -3259,7 +3479,9 @@
                                 "receiver"
                             ],
                             "responses": [
-                                "SexScene_EndSummary_Kojo_neutral_solo_1"
+                                "SexScene_EndSummary_Kojo_neutral_solo_1",
+                                "SexScene_EndSummary_Kojo_neutral_solo_2",
+                                "SexScene_EndSummary_Kojo_neutral_solo_3"
                             ]
                         }
                     ]
@@ -3270,94 +3492,270 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "SexScene_EndSummary_Kojo_relieved_unconscious_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_relieved_intimate_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_relieved_friendly_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_relieved_hostile_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_relieved_victim_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_relieved_authorityOver_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_relieved_underAuthority_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_relieved_family_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_relieved_fallback_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermath_unconscious_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermath_intimate_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermath_friendly_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermath_hostile_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermath_victim_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermath_authorityOver_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermath_underAuthority_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermath_family_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermathClimax_unconscious_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermathClimax_intimate_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermathClimax_friendly_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermathClimax_hostile_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermathClimax_victim_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermathClimax_authorityOver_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermathClimax_underAuthority_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_forcedAftermathClimax_family_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_painful_unconscious_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_painful_intimate_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_painful_friendly_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_painful_hostile_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_painful_victim_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_painful_authorityOver_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_painful_underAuthority_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_painful_family_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_painful_solo_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfiedRough_unconscious_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfiedRough_intimate_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfiedRough_friendly_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfiedRough_hostile_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfiedRough_victim_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfiedRough_authorityOver_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfiedRough_underAuthority_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfiedRough_family_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfied_unconscious_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfied_intimate_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfied_friendly_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfied_hostile_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfied_victim_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfied_authorityOver_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfied_underAuthority_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_satisfied_family_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_sore_unconscious_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_sore_intimate_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_sore_friendly_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_sore_hostile_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_sore_victim_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_sore_authorityOver_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_sore_underAuthority_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_sore_family_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_sore_solo_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_sore_fallback_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_contentNonpenetrative_unconscious_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_contentNonpenetrative_intimate_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_contentNonpenetrative_friendly_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_contentNonpenetrative_hostile_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_contentNonpenetrative_victim_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_contentNonpenetrative_authorityOver_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_contentNonpenetrative_underAuthority_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_contentNonpenetrative_family_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_contentNonpenetrative_solo_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_contentNonpenetrative_fallback_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_unsatisfied_unconscious_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_unsatisfied_intimate_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_unsatisfied_friendly_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_unsatisfied_hostile_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_unsatisfied_victim_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_unsatisfied_authorityOver_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_unsatisfied_underAuthority_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_unsatisfied_family_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_neutral_unconscious_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_neutral_intimate_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_neutral_friendly_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_neutral_hostile_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_neutral_victim_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_neutral_authorityOver_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_neutral_underAuthority_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_neutral_family_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_neutral_solo_1": "(unimplemented)",
-                "SexScene_EndSummary_Kojo_neutral_fallback_1": "(unimplemented)"
+                "SexScene_EndSummary_Kojo_relieved_unconscious_1": "$self$依然昏迷不醒，四肢软绵绵地垂着，对周围的一切毫无反应。\n\n好在针对她的动作终于停了下来，腿间红肿的小穴不再受刺激，只剩微弱的呼吸起伏。",
+                "SexScene_EndSummary_Kojo_relieved_intimate_1": "$self$长长吐出一口气，紧绷的肩膀终于塌了下来：\\\"……总算停了。\\\"\n\n她抬手抹掉额角的汗，声音还有些哑，却没再往后躲。",
+                "SexScene_EndSummary_Kojo_relieved_friendly_1": "$self$往后挪开半步，拉开了和$target$的距离：\\\"行了，既然停了就别再碰我。\\\"\n\n她把乱掉的衣领拢好，呼吸慢慢平复下来。",
+                "SexScene_EndSummary_Kojo_relieved_hostile_1": "$self$冷着脸站起身，顺手理平被扯乱的衣角：\\\"怎么，这就够了？\\\"\n\n她眼底的火气半点没消，只是趁着对方停手的空档先把呼吸稳住。",
+                "SexScene_EndSummary_Kojo_relieved_victim_1": "$self$见$target$终于停了下来，紧绷的后背微微一松，还是下意识抱住膝盖往角落缩了缩。\n\n她小声喘着气，生怕对方下一秒又改变主意。",
+                "SexScene_EndSummary_Kojo_relieved_authorityOver_1": "$self$沉下脸，顺手把滑落的衣领拉正，声音压得很低：\\\"知道停手就好，别再有下次。\\\"\n\n她把发软的双腿并拢站直，尽量不让体态显得狼狈。",
+                "SexScene_EndSummary_Kojo_relieved_underAuthority_1": "$self$小心翼翼地喘了口气，见$target$停下来，才敢动手整理凌乱的衣物。\n\n\\\"您……结束了吗？\\\"她声音放得很轻，生怕惹得对方不快。",
+                "SexScene_EndSummary_Kojo_relieved_family_1": "$self$把脸别向一边，伸手拉紧身上的衣物：\\\"……既然停了，就当刚才什么都没发生。\\\"\n\n话虽这么说，发红的眼眶和发颤的指尖却藏不住刚才的狼狈。",
+                "SexScene_EndSummary_Kojo_relieved_fallback_1": "$self$松了口气，趁着对方停手的空档往后退开些，把身上的衣物拢好。\n\n刚才的紧绷感终于退下去一些，她只希望别再节外生枝。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_unconscious_1": "$self$依然昏迷不醒，脸色苍白，浑身上下散落着粗暴留下的红痕。\n\n她对发生过的一切毫无知觉，只有微微张开的红肿小穴和腿根的湿痕无声暴露了刚才的遭遇。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_intimate_1": "$self$冷着脸把滑落的衣物拉上，背过身去不再看$target$：\\\"……别碰我，我现在不想听你说话。\\\"\n\n下身干涩撕裂的痛楚提醒着她，刚才根本不是亲密，而是单方面的强迫。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_friendly_1": "$self$拉紧衣领往后缩，声音又急又冷：\\\"别过来！我真没想到你是这种人。\\\"\n\n腿间火辣辣的痛感让她直发抖，看向$target$的眼神彻底变了。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_hostile_1": "$self$擦掉嘴角的血丝，冷笑着盯住$target$：\\\"……就这点本事？强迫人算什么东西。\\\"\n\n下身疼得钻心，她却半寸不让，眼神凶狠得像是随时会扑上去。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_victim_1": "$self$蜷缩在角落，双手抱住发抖的膝盖，连喘气都小心翼翼。\n\n体内没有半点快感，只有干涩摩擦带来的火辣辣的痛，她把脸埋进臂弯，不敢看$target$的脸色。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_authorityOver_1": "$self$咬紧牙关忍住下身的剧痛，冷冷盯着$target$：\\\"反了你了……给我滚出去。\\\"\n\n她手忙脚乱地拢好衣服，试图用怒火遮掩身上的青紫和狼藉。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_underAuthority_1": "$self$忍着下身火辣辣的刺痛，低声下气地把衣服拉好：\\\"……对不起，是我不好，让您不痛快了。\\\"\n\n她连揉一下痛处都不敢，只能乖顺地垂着头。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_family_1": "$self$抱住肩膀缩成一团，声音沙哑得不成样子：\\\"……为什么你要对我做这种事？\\\"\n\n她不敢置信地看着$target$，下身的疼痛和背叛感搅在一起，让她几乎喘不过气。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_unconscious_1": "$self$瘫在原地彻底失去了意识，高潮残留的痉挛还在她腿间一下一下地抽动。\n\n红肿的小穴微微张开，透明的淫水顺着腿根往外淌，她却连呼吸都显得虚弱而杂乱。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_intimate_1": "$self$把脸埋进臂弯里，声音又哑又颤：\\\"别看我……我根本不想这样的……\\\"\n\n明明是熟悉的人，被强迫高潮的屈辱却让她眼眶发红，小穴还在不受控制地收缩。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_friendly_1": "$self$捂住泛红的脸，声音里带着哭腔和怒气：\\\"滚开……别碰我！\\\"\n\n被熟人强迫着攀上高潮，羞耻和荒唐堵在胸口，双腿合拢了又忍不住发颤。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_hostile_1": "$self$撑着发软的膝盖勉强坐起来，眼底全是恨意：\\\"……少得意了，$target$。\\\"\n\n身体刚才确实背叛了理智，可她宁愿咬破嘴唇，也不肯在敌人面前露出半点服软。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_victim_1": "$self$蜷缩着身子小声抽泣，腿间还在因为刚才的强迫高潮而阵阵痉挛。\n\n她不敢反抗，只能用力咬住手背，害怕自己余韵未消的喘息又引来下一轮折腾。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_authorityOver_1": "$self$强撑着坐直身子，拿手背抹去眼角的生理泪水，声音哑得厉害：\\\"……够了吗？给我退下去。\\\"\n\n哪怕刚才被下位者强行弄到了顶，她仍竭力维持着最后的体面。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_underAuthority_1": "$self$红着眼眶低着头，连腿间流出的淫水都不敢擦，只敢小声喘息。\n\n被居上位的人强行折腾到高潮，她既羞耻又无力反抗，只能把所有委屈咽进肚子里。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_family_1": "$self$抓紧身旁的衣物挡住下身，眼泪在眼眶里打转：\\\"……你疯了吗？我们怎么能这样……\\\"\n\n身体还在高潮后的余韵里发颤，这份越界的快感压得她几乎喘不过气。",
+                "SexScene_EndSummary_Kojo_painful_unconscious_1": "$self$依然昏迷不醒，脸色苍白得吓人，眉头即使在无意识中也痛苦地拧着。\n\n红肿的小穴还在微微渗出混着血丝的粘液，腿根布满红印。",
+                "SexScene_EndSummary_Kojo_painful_intimate_1": "$self$疼得倒抽了口气，推开$target$凑过来的手臂：\\\"轻点都不行吗……我下面现在疼得要命。\\\"\n\n她皱着眉缩在一边，脸色有些发白。",
+                "SexScene_EndSummary_Kojo_painful_friendly_1": "$self$揉着发酸的腰，没好气地白了$target$一眼：\\\"你下次能不能顾着点我的感受？疼死了。\\\"\n\n她坐起身把衣服拉好，腿间火辣辣地磨痛着，走路都费劲。",
+                "SexScene_EndSummary_Kojo_painful_hostile_1": "$self$疼得脸色发白，却还是硬撑着盯住$target$，从牙缝里挤出话：\\\"……你故意的是吧？\\\"",
+                "SexScene_EndSummary_Kojo_painful_victim_1": "$self$缩在角落里小声抽气，双手小心翼翼地护着发痛的下身，连哭都不敢哭出声，怕又惹来更重的对待。",
+                "SexScene_EndSummary_Kojo_painful_authorityOver_1": "$self$皱紧眉头按住发疼的小腹，冷声斥道：\\\"毛手毛脚的，弄疼我了知不知道！滚远点。\\\"",
+                "SexScene_EndSummary_Kojo_painful_underAuthority_1": "$self$咬着下唇强忍着下身的剧痛，连呻吟都不敢放肆，只小声道：\\\"……有点疼，您慢一点好不好……\\\"",
+                "SexScene_EndSummary_Kojo_painful_family_1": "$self$皱着眉推开$target$：\\\"疼死了……你到底懂不懂得轻重啊？\\\"",
+                "SexScene_EndSummary_Kojo_painful_solo_1": "$self$急忙把手从腿间抽出来，指尖动作重了些，把敏感的阴蒂和穴口磨得生疼。\n\n她倒抽一口气并拢双腿，心里只剩一阵尴尬和扫兴，半点快感都没留下。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_unconscious_1": "$self$瘫在原地彻底昏了过去，红肿的小穴还在微微抽缩，腿根满是高潮后溢出的淫水。\n\n虽然意识已经断线，嘴角却留着点刚泄身后的松弛，浑身上下散着滚烫的热气。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_intimate_1": "$self$懒洋洋地靠在$target$怀里，揉了揉发酸的腰：\\\"……你刚才跟发了疯似的，差点把我撞散架。\\\"\n\n话里带着埋怨，身体却诚实地往对方身上贴得更紧，小穴还在满足地微微缩着。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_friendly_1": "$self$红着脸把乱掉的头发拨到耳后，声音还有些发软：\\\"……你平时也没这么粗鲁啊，刚才吓我一跳。\\\"\n\n虽然腿根又酸又胀，但刚才高潮的余韵让她没法真的生气。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_hostile_1": "$self$大口喘着气，狠狠瞪了$target$一眼，声音还带着高潮后的哑意：\\\"……少得意，别以为这样就算赢了。\\\"\n\n明明腿软得直发颤，身体也被粗暴地干到了顶，她还是死咬着不肯服软。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_victim_1": "$self$瘫在原地小声喘息，浑身酸痛得厉害，腿间却还在高潮后的余波里微微发抖。\n\n她怯生生地看了$target$一眼，不敢说话，生怕刚才那点失控的叫声引来不满。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_authorityOver_1": "$self$喘了半晌才压住声音里的颤音，斜睨着$target$：\\\"……没大没小的，下手这么重。\\\"\n\n虽然嘴上斥责，眼底却还残留着被彻底干爽后的慵懒和潮红。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_underAuthority_1": "$self$红着脸把散乱的衣物拢好，呼吸又乱又急：\\\"……您刚才太用力了，我差点撑不住……\\\"\n\n腿根还湿淋淋地沾着淫水，她却不敢擅自乱动，只乖巧地垂着眼。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_family_1": "$self$拉好衣物挡住身上的红印，别开脸小声埋怨：\\\"……真是的，下手这么不知轻重，弄疼我了知不知道。\\\"\n\n只是话音软绵绵的，半点责怪的力气都没有，显然刚才也被伺候得彻底爽到了。",
+                "SexScene_EndSummary_Kojo_satisfied_unconscious_1": "$self$瘫在原地彻底昏了过去，红肿的小穴还在微微抽缩，腿根满是高潮后溢出的淫水。\n\n虽然意识已经断线，脸上却留着几分刚泄身后的松弛与潮红。",
+                "SexScene_EndSummary_Kojo_satisfied_intimate_1": "$self$靠在$target$怀里，脸颊贴着对方发烫的皮肤轻轻喘气：\\\"……好舒服，刚才差点就融化了。\\\"\n\n她满足地弯起眼睛，小穴还在里面温柔地一缩一缩。",
+                "SexScene_EndSummary_Kojo_satisfied_friendly_1": "$self$红着脸把头埋进臂弯，小声嘟囔：\\\"……真是的，怎么让你弄得这么舒服……\\\"\n\n腿根湿漉漉的触感让她有些不好意思，嘴角却忍不住弯了起来。",
+                "SexScene_EndSummary_Kojo_satisfied_hostile_1": "$self$大口喘着气，狠狠瞪了$target$一眼，声音还带着高潮后的哑意：\\\"……少得意，只是刚好撞上了而已。\\\"\n\n嘴上不肯认输，通红的脸颊和发软的双腿却怎么也掩饰不住。",
+                "SexScene_EndSummary_Kojo_satisfied_victim_1": "$self$缩在一旁小声喘息，腿间还在因为刚才的高潮而阵阵发软。\n\n虽然身体确实被弄得很舒服，她却依然不敢放肆，只是怯生生地看着$target$：\\\"……这样可以了吗？\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_authorityOver_1": "$self$靠在一旁慢慢平复呼吸，满意地看了$target$一眼：\\\"……表现不错，比我想象的还要会伺候人。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_underAuthority_1": "$self$红着脸微微喘息，声音又轻又软：\\\"……谢谢您，刚才……真的很舒服。\\\"\n\n高潮后的余韵还在身体里荡着，让她连眼神都变得水润顺从。",
+                "SexScene_EndSummary_Kojo_satisfied_family_1": "$self$把脸埋在手心里，声音又羞又软：\\\"……真是的，怎么能跟家人做这种事做到这么舒服……\\\"\n\n虽然嘴上这么说，她却没有推开$target$，只是红着脸小声喘气。",
+                "SexScene_EndSummary_Kojo_sore_unconscious_1": "$self$依然昏迷不醒，浑身软绵绵地瘫在原地。\n\n长时间的折腾在她腿根留下不少红印，微肿的小穴还在缓缓渗出混着体液的湿意。",
+                "SexScene_EndSummary_Kojo_sore_intimate_1": "$self$揉着发酸的腰窝，靠在$target$身上小声抱怨：\\\"……累死了，下次不准折腾这么久。\\\"\n\n腿根又酸又软，她现在只想好好躺着休息。",
+                "SexScene_EndSummary_Kojo_sore_friendly_1": "$self$扶着发酸的腰坐起来，没好气地看了$target$一眼：\\\"……你也太能折腾了，我现在腿都迈不开。\\\"",
+                "SexScene_EndSummary_Kojo_sore_hostile_1": "$self$忍着下身的酸痛站起身，冷冷盯着$target$：\\\"……折腾够了没有？滚开。\\\"",
+                "SexScene_EndSummary_Kojo_sore_victim_1": "$self$缩在一旁小声喘气，浑身像散了架一样酸痛，却不敢大声抱怨，只敢偷偷揉一揉发胀的腿根。",
+                "SexScene_EndSummary_Kojo_sore_authorityOver_1": "$self$揉着发酸的腰靠坐着，冷声道：\\\"……行了，今天到此为止，你下去吧。\\\"",
+                "SexScene_EndSummary_Kojo_sore_underAuthority_1": "$self$忍着下身的酸胀，强打起精神把衣服整理好：\\\"……让您费心了，我稍微休息一下就好。\\\"",
+                "SexScene_EndSummary_Kojo_sore_family_1": "$self$捂着发酸的腰叹了口气：\\\"……真是的，哪有你这么能折腾的，我都快散架了。\\\"",
+                "SexScene_EndSummary_Kojo_sore_solo_1": "$self$把手从腿间抽出来，指尖和穴口都被磨得又红又酸。\n\n刚才弄得太久，这会儿反倒只剩下一股乏力感，她索性合拢双腿躺着缓神。",
+                "SexScene_EndSummary_Kojo_sore_fallback_1": "$self$长长吐出一口气，揉着发酸的腰肢往后靠了靠：\\\"……累死了，先让我歇一会儿。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_unconscious_1": "$self$依然昏迷不醒，呼吸平缓，对刚才落在身上的抚弄毫无知觉。\n\n只是敏感的胸口和腿间还留着淡淡的潮红与湿润的水痕。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_intimate_1": "$self$靠在$target$肩上，声音轻快又温柔：\\\"……就算没有做到最后，这样贴着你也挺舒服的。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_friendly_1": "$self$红着脸把衣服拢好，小声笑道：\\\"……真拿你没办法，光是在外面蹭蹭就搞得这么湿。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_hostile_1": "$self$整理好衣服，冷冷瞥了$target$一眼：\\\"……别以为碰了我几下就了不起了，少在那儿得意。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_victim_1": "$self$怯生生地缩在一旁，确认$target$停下动作后才轻轻呼出一口气。\n\n还好只是在外面抚弄，没有再进一步，这已经让她暗自松了口气。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_authorityOver_1": "$self$满意地舒了口气，顺手整平衣角：\\\"……手艺还算凑合，今天就先到这里吧。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_underAuthority_1": "$self$红着脸把衣服穿好，声音细细的：\\\"……您刚才那样摸，我差点就忍不住了……\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_family_1": "$self$红着耳根把$target$的手推开：\\\"……好啦，光在外面这样就已经够越界了，别再乱碰了。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_solo_1": "$self$停下手，把沾着淫水的指尖擦干净。\n\n刚才只是隔着外面轻轻揉弄了一会儿，虽然没有彻底泄身，身体倒也渐渐平静下来，心里还算舒服。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_fallback_1": "$self$慢慢平复了呼吸，把散乱的衣物整理好。\n\n虽然没有真正做到最后，刚才的亲密触碰也让她身体暖洋洋的，心情还算平和。",
+                "SexScene_EndSummary_Kojo_unsatisfied_unconscious_1": "$self$依然昏迷不醒，脸色泛着不自然的潮红，微张的湿润小穴还在无意识地轻轻收缩，像是在渴求更多的触碰。",
+                "SexScene_EndSummary_Kojo_unsatisfied_intimate_1": "$self$拉住正要起身的$target$，声音带着不满和鼻音：\\\"……怎么这就停了？我还没到呢……\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_friendly_1": "$self$并拢发痒的双腿，有点郁闷地看着$target$：\\\"……喂，你就这么结束了？也太敷衍了吧。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_hostile_1": "$self$冷笑一声，抓紧衣领站起来：\\\"……就这点本事？连让人尽兴都做不到，真够丢人的。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_victim_1": "$self$怯生生地缩在一旁，体内的火被挑起来却没处泄，只能咬着唇硬生生忍着，不敢向$target$开口。",
+                "SexScene_EndSummary_Kojo_unsatisfied_authorityOver_1": "$self$皱起眉，十分不满地看着$target$：\\\"……这就完了？我可还没舒服够呢。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_underAuthority_1": "$self$小心地合拢双腿，强忍着体内的空虚和憋闷，低声道：\\\"……只要您满意就好，我没关系的。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_family_1": "$self$红着脸扭过头去，声音又小又怨：\\\"……真是的，把我弄成这样你自己倒先停了，太坏了。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_unconscious_1": "$self$依然昏迷不醒，静静地躺在一旁。\n\n事后的痕迹还留在她身上，腿根微湿，呼吸平缓，对刚才发生的一切毫无知觉。",
+                "SexScene_EndSummary_Kojo_neutral_intimate_1": "$self$靠在$target$身边喘匀了气，顺手把滑落的衣物拉上来：\\\"……差不多该收拾一下了吧。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_friendly_1": "$self$整理好身上的衣物，呼出一口气：\\\"……行了，今天就这样吧，别耽误正事了。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_hostile_1": "$self$冷着脸站起身把衣服穿好，硬邦邦地丢下一句：\\\"……结束了就离我远点，别挡路。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_victim_1": "$self$乖乖低下头整理好衣物，小声问道：\\\"……结束了的话，我可以先离开了吗？\\\"",
+                "SexScene_EndSummary_Kojo_neutral_authorityOver_1": "$self$整平身上的衣角，神色如常地开口：\\\"……行了，今天到此为止，你退下吧。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_underAuthority_1": "$self$迅速把衣服整理妥当，恭敬地垂下眼：\\\"……辛苦您了，如果没别的吩咐，我先收拾一下。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_family_1": "$self$拉好衣服，有些不自在地别开视线：\\\"……好了，快把衣服穿好，别被别人撞见了。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_solo_1": "$self$把手从腿间抽出来，擦净指尖上沾着的透明爱液。\n\n身上的燥热退得差不多了，她整理好衣物，神色平静地长出了一口气。",
+                "SexScene_EndSummary_Kojo_neutral_fallback_1": "$self$慢慢平复了呼吸，把散乱的衣物整理好，神色还算平静。",
+                "SexScene_EndSummary_Kojo_sore_intimate_2": "$self$拉过衣服盖住发凉的膝盖，斜睨了$target$一眼：\\\"……我下面现在肿得厉害，今天可别再碰我了。\\\"",
+                "SexScene_EndSummary_Kojo_sore_intimate_3": "$self$长长吐出一口气，把发软的腿搭在一旁缓劲：\\\"……真是要命，感觉骨头都要散了。\\\"",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_victim_2": "\\\"对不起……我不是故意的……\\\"$self$声音发抖，连自己被弄到高潮都像犯了错一样惶恐。\n\n她把红肿的腿根并拢，怯生生地缩在一旁不敢动弹。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_victim_3": "$self$瘫在原地无力地喘息，浑身上下都是被粗暴对待的痕迹。\n\n明明身体还在发软发烫，心里却只剩麻木和害怕，连视线都不敢往$target$身上落。",
+                "SexScene_EndSummary_Kojo_neutral_intimate_2": "$self$偏头看了$target$一眼，神色平静自然：\\\"感觉还好吗？不继续的话我就先整理衣服了。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_intimate_3": "$self$伸了个懒腰，腿间还留着一点淡淡的湿意，不过心情倒是挺平和的。",
+                "SexScene_EndSummary_Kojo_neutral_hostile_2": "$self$擦净腿上的痕迹，连个正眼都懒得给$target$：\\\"……算扯平了，以后少来烦我。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_hostile_3": "$self$拉紧衣襟，神色漠然地往后退开一步，权当刚才什么都没发生过。",
+                "SexScene_EndSummary_Kojo_sore_fallback_2": "$self$并拢发软的双腿，下身被反复摩擦后的酸胀感一阵阵涌上来，让她半天不想动弹。",
+                "SexScene_EndSummary_Kojo_sore_fallback_3": "$self$拉好衣物遮住疲惫的身子，瞥了$target$一眼：\\\"……今天就到这里吧，实在没力气了。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_solo_2": "$self$并拢双腿坐着缓神，阴蒂还留着一点微热的麻意，不急不躁，正好用来打发刚才那股燥热。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_solo_3": "$self$长出一口气，整理好衣物。\n\n点到为止的抚慰让她紧绷的神经松快了不少，身上只留下点淡淡的余温。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_intimate_2": "$self$喘匀了气，拿手指戳了戳$target$的胸口：\\\"下手这么重，明天肯定要青了……不过刚才确实爽到了。\\\"\n\n她眼角还泛着潮红，脸上满是餍足。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_intimate_3": "$self$抬腿搭在$target$身上，感受着体内的余韵一点点平息：\\\"……再来之前记得先让我缓口气，腿都软了。\\\"",
+                "SexScene_EndSummary_Kojo_satisfiedRough_hostile_2": "$self$抹掉额角的汗，冷哼一声：\\\"也就只有这点蛮力了……\\\"\n\n嘴上骂着，湿透的小穴却还在余韵里一缩一缩，怎么也骗不了人。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_hostile_3": "$self$勉强撑起身子拉好衣服，掩饰住腿间流不完的淫水：\\\"……看什么看，离我远点！\\\"",
+                "SexScene_EndSummary_Kojo_forcedAftermath_unconscious_2": "$self$软绵绵地瘫在原地，呼吸浅而急促，连眉头都没力气皱起。\n\n被强行侵犯过的下身狼藉一片，她却还在昏睡中，连躲避疼痛的本能都失去了。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_unconscious_3": "$self$的意识沉在昏迷里，四肢冰凉，唯有腿间那处被反复撞击过的软肉还在发烫发肿。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_underAuthority_2": "\\\"……我、我知道了。\\\"$self$声音细若蚊呐，身体还沉浸在被迫高潮的余震里发软。\n\n她顺从地拢好衣衫，却始终不敢抬眼看$target$。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_underAuthority_3": "$self$颤巍巍地撑起身子，腿根酸软得几乎坐不住。\n\n虽然刚才爽得脑子发白，可这份违背意愿的欢愉只让她胃里发沉，连手指都在发抖。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_family_2": "$self$颤抖着手把衣服穿好，根本不敢抬头看对方的眼睛：\\\"别碰我……求你别碰我了……\\\"",
+                "SexScene_EndSummary_Kojo_forcedAftermath_family_3": "$self$把脸转到一边，眼泪无声地往下掉。\n\n明明是最亲近的家人，此刻却陌生得可怕，她只想离对方越远越好。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_victim_2": "$self$低着头把衣服拉好，身体还微微发烫，却不敢抬头看$target$，只小声道：\\\"……谢谢您今天手下留情。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_victim_3": "$self$乖乖并拢双腿掩住湿润的阴唇，小心翼翼地留意着$target$的神色。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_friendly_2": "$self$拉过衣物遮住裸露的身体，眼泪顺着脸颊滑下来：\\\"你到底把我当什么了……\\\"\n\n腿间还在往外渗着淫水，可她此刻只想离$target$越远越好。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_friendly_3": "$self$咬紧嘴唇不让自己再发出半点声音，小穴高潮后的抽搐却出卖了她。\n\n\\\"别拿那种眼神看我。\\\"她别过头，声音冷得发颤。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_intimate_2": "$self$眼里满是失望和委屈，声音都在抖：\\\"就算我们是这种关系，你也不能这样对我。\\\"\n\n她捂住发疼的小腹，往旁边挪开了很远。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_intimate_3": "$self$一言不发地整理好衣服，只丢给$target$一个冰冷的眼神。\n\n被信任的人强迫的难受堵在胸口，比下身的疼痛更让人发寒。",
+                "SexScene_EndSummary_Kojo_relieved_fallback_2": "\\\"……停下来就好。\\\"$self$低声说了一句，把发酸的双腿并拢，警惕地留心着$target$的动静。",
+                "SexScene_EndSummary_Kojo_relieved_fallback_3": "$self$慢慢吐出一口气，腿间残留的湿意让她很不舒服，但至少眼前这场强迫终于结束了。",
+                "SexScene_EndSummary_Kojo_painful_family_2": "$self$捂着发疼的小腹转过身去，声音有些闷：\\\"别碰我了，难受得要命……你出去吧。\\\"",
+                "SexScene_EndSummary_Kojo_painful_family_3": "$self$疼得吸了口气，红着眼眶瞪了$target$一眼：\\\"下次再这样弄伤我，绝对不理你了。\\\"",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_unconscious_2": "$self$昏迷着，脸上还留着潮红与未干的泪痕。\n\n尽管意识早已断片，被强行干到高潮的身体却还在诚实地发颤，敏感的阴蒂和穴口仍暴露在空气里。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_unconscious_3": "$self$一动不动地躺着，双腿软软地摊开，腿根满是高潮后溢出的水液。\n\n她根本不知道自己刚才被弄到顶峰，只剩胸口剧烈地起伏着。",
+                "SexScene_EndSummary_Kojo_painful_victim_2": "\\\"……好疼……\\\"$self$眼眶通红，身体因为疼痛而微微打颤，怯生生地望着$target$，祈求对方别再继续。",
+                "SexScene_EndSummary_Kojo_painful_victim_3": "$self$疼得连并拢双腿的力气都没有，只能可怜巴巴地蜷着身子，忍受着腿间火辣辣的折磨。",
+                "SexScene_EndSummary_Kojo_painful_underAuthority_2": "$self$脸色发白地喘着气，腿间火辣辣地疼，却还是勉强陪着笑不敢抱怨：\\\"……没、没事的，我能忍住。\\\"",
+                "SexScene_EndSummary_Kojo_painful_underAuthority_3": "$self$缩了缩身子，疼得眼角泛红，却只敢伸手轻轻扯住衣角，小声祈求对方停下来。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_victim_2": "\\\"……我错了，别再弄了……\\\"$self$小声呜咽着，尽管对方已经停手，她还是怕得直往后缩。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_victim_3": "$self$低着头一言不发，麻木地任由眼泪掉在腿上。\n\n下身撕裂般的疼一阵阵传来，她只盼着$target$赶紧离开。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_underAuthority_2": "$self$小心地抬眼看了看$target$，乖巧地低着头：\\\"……只要您觉得舒服就好，我不累的。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_underAuthority_3": "$self$并拢发软的双腿，腿间的湿意让她有些局促，却还是老老实实地站在原地等对方吩咐。",
+                "SexScene_EndSummary_Kojo_sore_unconscious_2": "$self$的意识还没恢复，呼吸浅而长，只是大腿内侧的肌肉偶尔因为酸乏而轻微抽动一下。",
+                "SexScene_EndSummary_Kojo_sore_unconscious_3": "$self$昏睡着，脸色有些疲倦，被反复磨弄过的下身发红发胀，却只能毫无知觉地摊在原地。",
+                "SexScene_EndSummary_Kojo_relieved_friendly_2": "$self$松了口气，紧攥的手指终于放开，却还是警惕地盯着$target$。\n\n腿间黏腻的触感让她很不自在，只想赶紧收拾妥当。",
+                "SexScene_EndSummary_Kojo_relieved_friendly_3": "$self$低头整理好身上的衣物，声音比刚才稳了些：\\\"算你还有点分寸，知道停下来。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_victim_2": "$self$乖巧地并拢双腿，掩住湿滑的穴口，脸颊还泛着高潮后的潮红，小声道谢般地低了低头。",
+                "SexScene_EndSummary_Kojo_satisfied_victim_3": "$self$瘫在原地缓神，体内的余韵暖洋洋地散开，让她紧绷许久的神经终于难得地放松了一瞬。",
+                "SexScene_EndSummary_Kojo_unsatisfied_unconscious_2": "$self$瘫在原地毫无知觉，腿根满是亮晶晶的淫水，被撩拨起来的身体热度一直没能退下去。",
+                "SexScene_EndSummary_Kojo_unsatisfied_unconscious_3": "$self$昏睡着，呼吸略显急促，湿漉漉的阴唇微微充血挺立着，整个人陷在未散的燥热里。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_fallback_2": "$self$合拢双腿，腿间还残留着一点湿润的触感，她偏过头看了$target$一眼，神色还算平静。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_fallback_3": "\\\"……差不多就这样吧。\\\"$self$轻声说了一句，把被抚弄得发热的皮肤掩进衣服里。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_family_2": "$self$扯过衣物挡住发烫的胸口和腿间，小声埋怨：\\\"……真是的，弄得到处湿漉漉的，等下怎么见人啊。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_family_3": "$self$别开脸平复了一下心跳，虽然没有做到最后，心底却还是留着一点暖烘烘的余韵。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_hostile_2": "\\\"……你给我记住。\\\"$self$喘息未定，声音却冷得像冰。\n\n腿间被强行干出来的淫水顺着大腿流下，每一寸余韵都像在嘲笑她的狼狈，让她恨不得立刻撕了对方。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_hostile_3": "$self$狠狠甩开$target$的手，哪怕小穴还在高潮后的余波里一抽一抽地发麻，眼神却没有半点退让：\\\"下次我不会再让你得逞。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_unconscious_2": "$self$软绵绵地瘫在原地，皮肤表面还带着一点未散的余温，意识却依然没有恢复的迹象。",
+                "SexScene_EndSummary_Kojo_neutral_unconscious_3": "$self$一动不动地躺着，嘴唇微闭，唯有微微张开的腿根露出点事后的湿痕。",
+                "SexScene_EndSummary_Kojo_neutral_family_2": "$self$小声催促了$target$一句，手脚麻利地整理着自己身上的痕迹：\\\"……下次可不能这么随便了。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_family_3": "$self$轻吐了一口气，神色恢复了日常的平静：\\\"行了，各自收拾一下吧。\\\"",
+                "SexScene_EndSummary_Kojo_sore_solo_2": "$self$揉了揉发酸的小腹和手腕，叹了口气：\\\"……折腾半天，反而把自己弄累了。\\\"",
+                "SexScene_EndSummary_Kojo_sore_solo_3": "$self$擦干净手上的淫水，下身还微微发肿发酸，她静静躺了一会儿才慢慢平复下来。",
+                "SexScene_EndSummary_Kojo_relieved_victim_2": "$self$不敢抬头看$target$，只是趁着这难得的空隙把双腿并拢，遮住红肿发湿的下身。\n\n身体还在发抖，心里却悄悄松了半口气。",
+                "SexScene_EndSummary_Kojo_relieved_victim_3": "\\\"……可以了吗？\\\"$self$声音发颤，确认动作真的停下后，才敢把憋着的那口气吐出来。",
+                "SexScene_EndSummary_Kojo_sore_authorityOver_2": "$self$拉正衣领，掩住身上疲惫的痕迹：\\\"闹得太久了，下次自己注意分寸。\\\"",
+                "SexScene_EndSummary_Kojo_sore_authorityOver_3": "$self$微微蹙眉，把发软的双腿交叠起来，不耐烦地挥了挥手让$target$退开。",
+                "SexScene_EndSummary_Kojo_satisfied_intimate_2": "$self$伸手勾住$target$的脖子，声音软绵绵的：\\\"下次还要这样……不要太快结束嘛。\\\"\n\n高潮后的余韵让她整个人都透着依恋和惬意。",
+                "SexScene_EndSummary_Kojo_satisfied_intimate_3": "$self$笑着在$target$唇边啄了一下，腿间虽然湿得厉害，心里却满是被彻底满足后的踏实和欢喜。",
+                "SexScene_EndSummary_Kojo_relieved_family_2": "$self$往后退开，避开$target$的视线：\\\"别再这样了，我们这样算什么啊……\\\"\n\n她长出一口气，心里乱成一团，只庆幸终于没有继续下去。",
+                "SexScene_EndSummary_Kojo_relieved_family_3": "$self$默不作声地整理好衣服，等心跳慢下来才低声开口：\\\"……行了，离我远点。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_friendly_2": "$self$擦掉腿根残余的水渍，看了$target$一眼：\\\"感觉还算凑合，你先去忙你的吧。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_friendly_3": "$self$把乱掉的衣领翻好，点点头道：\\\"……差不多了，我去洗个手。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_unconscious_2": "$self$一动不动地躺着，双腿软软地摊开，刚经历过满足的高潮，身体还散着滚烫的热气，连呼吸都又深又沉。",
+                "SexScene_EndSummary_Kojo_satisfied_unconscious_3": "$self$昏迷着，胸口随着呼吸轻轻起伏，被充分滋润过的小穴合不拢，湿润的穴口正慢慢往外渗着亮晶晶的爱液。",
+                "SexScene_EndSummary_Kojo_painful_solo_2": "\\\"嘶……下手太重了。\\\"$self$皱着眉揉了揉发痛的小腹，刚刚那一下抠弄直接撞在痛处，把所有兴致都浇灭了。",
+                "SexScene_EndSummary_Kojo_painful_solo_3": "$self$脸色微白地停下手，腿间火辣辣地刺痛着，连湿润的淫水都救不了这阵干涩的摩擦痛。\n\n她叹了口气，老老实实坐着缓神。",
+                "SexScene_EndSummary_Kojo_relieved_unconscious_2": "$self$的意识仍沉在黑暗里，连睫毛都没有动一下。\n\n紧绷的肌肉在折腾结束后稍微松弛，湿润的腿根贴在一起，她却连躲避的力气都没有。",
+                "SexScene_EndSummary_Kojo_relieved_unconscious_3": "$self$瘫在原地毫无知觉，脸色苍白，呼吸浅而乱。\n\n强加在她身上的动作总算止住，只留下一身狼藉和微微发颤的腿肉。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_friendly_2": "$self$抹掉脸上的泪，抓起手边的衣物挡在胸前：\\\"滚出去……以后别再让我看见你。\\\"\n\n原本熟悉的朋友做出这种事，让她又惊又怒，浑身发冷。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_friendly_3": "$self$咬着牙撑起身子，哪怕双腿还在发软，也硬是退到了离$target$最远的地方，满脸戒备。",
+                "SexScene_EndSummary_Kojo_painful_authorityOver_2": "$self$拍开$target$伸过来的手，脸色难看极了：\\\"这点分寸都没有，下去反省！\\\"",
+                "SexScene_EndSummary_Kojo_painful_authorityOver_3": "$self$忍着下身的刺痛整理好衣襟，冷冷扫了$target$一眼：\\\"下次再这么粗鲁，你就别想再碰我。\\\"",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_family_2": "$self$把脸埋进掌心，肩膀一抽一抽地抖着：\\\"别看我……求你别看我了。\\\"\n\n在家人面前被迫泄身高潮的羞耻感，比身体的疲惫更让她崩溃。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_family_3": "$self$喘匀了气才敢开口，声音哑得几乎听不清：\\\"……出去吧，让我一个人待会儿。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_friendly_2": "$self$喘匀了气才抬头看$target$，眼底带着水光：\\\"……技术还挺好的嘛，差点没站稳。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_friendly_3": "$self$轻轻推了$target$一下，整理好散乱的衣服：\\\"行啦，别一直盯着我看，怪难为情的。\\\"",
+                "SexScene_EndSummary_Kojo_painful_friendly_2": "$self$皱着眉往后躲开些，护住红肿的下身：\\\"停手吧，真的弄伤了……我现在只想自己待着。\\\"",
+                "SexScene_EndSummary_Kojo_painful_friendly_3": "$self$忍着下身的不适叹了口气：\\\"……算了，你也别碰了，我自己缓一会儿就好。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_intimate_2": "$self$伸手整理好凌乱的衣领，笑着捏了捏$target$的手指：\\\"刚才被你摸得全身发软，现在浑身都是暖洋洋的。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_intimate_3": "$self$把腿往$target$身边收了收，腿间还湿润着，心里却觉得特别踏实安稳。",
+                "SexScene_EndSummary_Kojo_painful_unconscious_2": "$self$瘫在原地毫无知觉，呼吸微弱而急促。\n\n刚才过度粗暴的动作在她身上留下大片淤青，下身撕裂般的红肿正一点点发烫。",
+                "SexScene_EndSummary_Kojo_painful_unconscious_3": "$self$昏睡着，嘴唇干裂，肢体软绵绵地垂在一旁，每喘一口气胸口都跟着发颤，显然身体承受了不小的痛苦。",
+                "SexScene_EndSummary_Kojo_neutral_victim_2": "$self$并拢双腿站在一旁，神色平静得有些麻木，等着$target$接下来的指示。",
+                "SexScene_EndSummary_Kojo_neutral_victim_3": "$self$轻声喘了口气，默默把暴露的皮肤遮好，全程不敢多说半句话。",
+                "SexScene_EndSummary_Kojo_painful_hostile_2": "$self$推开$target$，忍着腿间撕裂般的刺痛站稳，冷笑一声：\\\"除了弄疼人，你也没别的本事了。\\\"",
+                "SexScene_EndSummary_Kojo_painful_hostile_3": "$self$抓紧身旁的衣物挡住身子，下身的剧痛让她额角冒汗，眼神却凶狠得恨不得咬死对方。",
+                "SexScene_EndSummary_Kojo_unsatisfied_friendly_2": "$self$拉好衣服，嘴上说着没事，眼神却憋屈得很：\\\"……算了，看你累成这样，我也懒得计较了。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_friendly_3": "$self$叹了口气，踢了$target$一脚：\\\"下次要是还这么半途而废，我就真不理你了。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_solo_2": "$self$并拢双腿坐着缓了片刻，刚才那阵自慰带来的余温很快散去，她起身把衣服拉好。",
+                "SexScene_EndSummary_Kojo_neutral_solo_3": "$self$擦干手，看了眼恢复平静的自己，刚才那点念头总算打发过去了。",
+                "SexScene_EndSummary_Kojo_sore_victim_2": "$self$乖顺地并拢发酸的双腿，低着头不敢看$target$：\\\"……我有点累了，能先停一会吗？\\\"",
+                "SexScene_EndSummary_Kojo_sore_victim_3": "$self$颤巍巍地撑起身子把衣服拉好，红肿的小穴每动一下都发酸，她只能咬着唇忍住。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_authorityOver_2": "$self$喘息着瞪向$target$，通红的脸颊与微颤的双腿却怎么也遮不住。\n\n\\\"今天的事，你最好给我烂在肚子里。\\\"她抓起衣物遮住小穴，话音冷硬却底气不足。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_authorityOver_3": "$self$咬着牙忍住腿间高潮后的酥麻，冷声道：\\\"别以为这样就能骑到我头上……滚出去。\\\"",
+                "SexScene_EndSummary_Kojo_relieved_authorityOver_2": "$self$甩开$target$的手，冷哼一声：\\\"算你识趣。\\\"\n\n腿间黏腻的不适还在，她却很快重新摆回平时的架子。",
+                "SexScene_EndSummary_Kojo_relieved_authorityOver_3": "$self$呼出一口气，目光冷冷扫过$target$：\\\"闹够了就退开，别在这儿碍眼。\\\"",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_intimate_2": "$self$拍开$target$凑过来的手，往后缩了缩：\\\"你满意了吗？就算我身体有反应，也不代表我愿意。\\\"\n\n腿根湿得一塌糊涂，她又气又羞，连看都不想看对方。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_intimate_3": "$self$大口喘着气，腿软得根本站不起来，只能抓紧身下的布料。\n\n\\\"……明明说了不要，你为什么非要弄到这种地步。\\\"高潮后的余韵越清晰，心里的委屈就越重。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_family_2": "$self$红着耳根喘气，腿软得根本动弹不得：\\\"……别看了，快帮我收拾一下啊。\\\"",
+                "SexScene_EndSummary_Kojo_satisfiedRough_family_3": "$self$轻轻推了$target$一把，嘴里嘟囔着：\\\"……哪有你这样狠命折腾的，真是不害臊。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_underAuthority_2": "$self$并拢双腿站直，掩饰住腿间还残留的一点湿热，态度规矩得挑不出毛病。",
+                "SexScene_EndSummary_Kojo_neutral_underAuthority_3": "$self$轻声应了一句，默默退到一旁，等着$target$下一步的安排。",
+                "SexScene_EndSummary_Kojo_relieved_intimate_2": "$self$合拢双腿，把发酸的下身掩住，抬头看了$target$一眼：\\\"今天就到这里吧，我不想再继续了。\\\"",
+                "SexScene_EndSummary_Kojo_relieved_intimate_3": "$self$靠在一旁缓了半晌，才伸手扯过衣物盖住发凉的皮肤。\n\n虽然刚才被逼得不轻，但既然对方停了手，她也不想再把气氛闹得更僵。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_authorityOver_2": "$self$撑着地面站起来，哪怕腿软得晃了一下，声音依然严厉：\\\"别以为占了这点便宜就能拿捏我，今天的事我记下了。\\\"",
+                "SexScene_EndSummary_Kojo_forcedAftermath_authorityOver_3": "$self$沉下脸抹去眼角的水汽，冷声斥道：\\\"看够了没有？滚！\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_authorityOver_2": "$self$沉下脸拉正衣襟，皱眉斥道：\\\"这点耐力都没有，下次找别人好了。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_authorityOver_3": "$self$踢了$target$一脚，冷哼道：\\\"毛躁得很，滚出去吧，看着心烦。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_underAuthority_2": "$self$整理好衣物，小心地往$target$身边靠了靠：\\\"……如果您还需要的话，我随时都可以。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_underAuthority_3": "$self$低下头掩饰住脸上的潮红，腿根还湿淋淋地沾着淫水，整个人乖顺得像被彻底抚顺了毛。",
+                "SexScene_EndSummary_Kojo_unsatisfied_underAuthority_2": "$self$红着脸把衣服理好，明明小穴还湿得难受，却不敢多说半句抱怨。",
+                "SexScene_EndSummary_Kojo_unsatisfied_underAuthority_3": "$self$看着$target$的动作，眼里闪过点失落，很快又垂下头乖顺地站好。",
+                "SexScene_EndSummary_Kojo_unsatisfied_victim_2": "$self$并拢发湿的双腿，难受地扭了扭腰，却还是乖乖低着头：\\\"……您、您已经结束了吗？\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_victim_3": "$self$小声喘着气，空虚的小穴还在一下一下地缩着，她却只敢把所有不适咽回肚子里。",
+                "SexScene_EndSummary_Kojo_sore_underAuthority_2": "$self$小心翼翼地并拢发软的双腿，声音带着疲惫的沙哑：\\\"……我没事的，只是有点酸，您不用管我。\\\"",
+                "SexScene_EndSummary_Kojo_sore_underAuthority_3": "$self$低着头不敢表现出半点不满，只是轻轻揉了揉发酸的小腹，乖乖站在一旁。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_hostile_2": "$self$压下心里那点莫名其妙的舒服劲，板起脸拉开距离：\\\"行了，手拿开，别再乱摸。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_hostile_3": "$self$咬着唇擦掉腿间的湿意，嘴上冷硬道：\\\"……下次离我远点。\\\"",
+                "SexScene_EndSummary_Kojo_satisfiedRough_underAuthority_2": "$self$揉着发软的膝盖，声音细软中带着沙哑：\\\"……不过，您能满意就好。\\\"\n\n高潮后的余韵还在身体里荡着，让她脸上烧得厉害。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_underAuthority_3": "$self$小心地抬眼看了看$target$，见对方停下才敢长长吐出一口气，腿间却还在微微发颤。",
+                "SexScene_EndSummary_Kojo_sore_family_2": "$self$把衣服拉好，脸颊还有点热，小声埋怨道：\\\"……下次不准这么久了，下面肿得难受。\\\"",
+                "SexScene_EndSummary_Kojo_sore_family_3": "$self$靠在一旁缓了半晌，才红着耳根推开$target$：\\\"……别腻歪了，快收拾收拾。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_hostile_2": "$self$压下体内那股憋闷的燥火，冷冷盯住$target$：\\\"技术这么差，以后少在我面前显摆。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_hostile_3": "$self$烦躁地擦掉腿间白白流出来的淫水，恨不得一脚把$target$踹开。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_hostile_2": "\\\"……你别后悔。\\\"$self$喘着粗气撑起身体，把乱掉的衣衫拢好。\n\n屈辱和疼痛全烧成了火气，她记住了$target$此刻的脸，绝不会就这么算了。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_hostile_3": "$self$狠狠拍开$target$的手，声音从牙缝里挤出来：\\\"滚开，别拿你的脏手碰我。\\\"",
+                "SexScene_EndSummary_Kojo_relieved_hostile_2": "$self$推开$target$还没来得及收回去的手，往后退了一步，下巴抬得很高。\n\n腿根还在发酸，她却半点不肯露怯，只冷冷盯着对方。",
+                "SexScene_EndSummary_Kojo_relieved_hostile_3": "$self$咬着牙把那口恶气咽下去，声音硬邦邦的：\\\"别以为停手就算完了，$target$。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_authorityOver_2": "$self$轻轻吐出一口气，斜睨了$target$一眼：\\\"收拾干净点，别留下什么痕迹。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_authorityOver_3": "$self$把腿间的湿意抹去，很快恢复了平时的架势，仿佛刚才只是一场寻常消遣。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_underAuthority_2": "$self$浑身发抖地跪坐在一旁，眼泪顺着下巴滴落，却不敢发出哭声，生怕再惹恼了$target$。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_underAuthority_3": "\\\"……您要的都做完了吗？\\\"$self$声音哑得厉害，小心地看着$target$的动静，身体僵硬得一动不敢动。",
+                "SexScene_EndSummary_Kojo_unsatisfied_family_2": "$self$咬着唇并拢双腿，小声嘟囔：\\\"……早知道就不让你碰了，不上不下的难受死了。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_family_3": "$self$别扭地推了$target$一把：\\\"……快走啦，我自己待会儿。\\\"",
+                "SexScene_EndSummary_Kojo_relieved_underAuthority_2": "$self$并拢发酸的双腿，低着头不敢直视$target$。\n\n虽然刚才难受得厉害，但既然对方放过了自己，她也只敢暗自庆幸。",
+                "SexScene_EndSummary_Kojo_relieved_underAuthority_3": "$self$抿了抿唇，把委屈咽回肚子里，乖乖往旁边让开半步：\\\"那、那我先收拾一下。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_authorityOver_2": "$self$靠在一旁缓了缓呼吸，斜睨了$target$一眼：\\\"行了，手收回去，别得寸进尺。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_authorityOver_3": "$self$轻哼一声，虽然腿间还留着一点湿热，神态却很快恢复了平时的从容。",
+                "SexScene_EndSummary_Kojo_satisfied_authorityOver_2": "$self$顺手理好衣襟，遮住高潮后微红的胸口，懒洋洋地开口：\\\"今天我很满意，你可以先休息了。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_authorityOver_3": "$self$抬起腿轻踢了$target$一下，嘴角带着笑意：\\\"力气用得正好，下次继续保持。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_hostile_2": "$self$拉过衣物遮住湿透的腿根，冷哼一声：\\\"也就那样吧……别以为这样我就会对你客气。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_hostile_3": "$self$咬着唇把余韵的呻吟咽回去，别开脸不看$target$，耳朵却红得透亮。",
+                "SexScene_EndSummary_Kojo_unsatisfied_intimate_2": "$self$怨念地瞪着$target$，伸脚轻轻勾住对方：\\\"你倒是自己痛快了，我下面还湿着难受呢，回来继续。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_intimate_3": "$self$咬着唇把脸埋进$target$胸口蹭了蹭，呼吸滚烫：\\\"……不行，好难受，你再帮我弄一下嘛。\\\"",
+                "SexScene_EndSummary_Kojo_sore_hostile_2": "$self$把乱掉的衣物拢好，虽然腿根发酸发软，眼神却半点没弱下来：\\\"别指望我会顺着你。\\\"",
+                "SexScene_EndSummary_Kojo_sore_hostile_3": "$self$揉了揉发胀的腰，脸色难看地别过头：\\\"……下次再这么没完没了，别怪我翻脸。\\\"",
+                "SexScene_EndSummary_Kojo_satisfiedRough_unconscious_2": "$self$一动不动地躺着，双腿软软地摊开，大腿内侧还留着粗暴抓握的红印。\n\n刚才的激烈高潮耗干了她的力气，连呼吸都带着浓重的情欲余温。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_unconscious_3": "$self$昏迷着，胸口随着急促的呼吸剧烈起伏，高潮后发软的小穴合不拢，湿淋淋的穴口正慢慢往外渗着粘液。",
+                "SexScene_EndSummary_Kojo_sore_friendly_2": "$self$扯过衣物掩住泛红的皮肤，小声嘀咕：\\\"动作轻点不行吗……里面现在火辣辣地发酸。\\\"",
+                "SexScene_EndSummary_Kojo_sore_friendly_3": "$self$叹了口气，老老实实坐着缓神：\\\"……先让我歇会儿，别过来凑热闹。\\\"",
+                "SexScene_EndSummary_Kojo_satisfiedRough_authorityOver_2": "$self$拉好衣物遮住身上的抓痕，轻哼一声：\\\"……这次表现倒还算卖力，行了，退下吧。\\\"",
+                "SexScene_EndSummary_Kojo_satisfiedRough_authorityOver_3": "$self$靠在一旁缓神，腿间高潮后的余韵还没散净，她清了清嗓子才勉强找回平时的威严。",
+                "SexScene_EndSummary_Kojo_painful_intimate_2": "$self$咬着唇缓了好半天，才敢慢慢把双腿并拢：\\\"你刚才太重了，$target$……我实在受不了。\\\"\n\n她拉过衣服盖住发肿的下身，没好气地瞪了对方一眼。",
+                "SexScene_EndSummary_Kojo_painful_intimate_3": "\\\"别碰那里，还痛着呢。\\\"$self$拍开$target$的手背，小腹和穴口还在阵阵抽痛，让她半点温存的心思都没有。",
+                "SexScene_EndSummary_Kojo_satisfied_family_2": "$self$扯过衣物挡住湿透的下身，斜睨了$target$一眼：\\\"……不许告诉别人，听见没有。\\\"",
+                "SexScene_EndSummary_Kojo_satisfied_family_3": "$self$靠在$target$肩上缓了半晌，才红着耳朵小声嘟囔：\\\"……下次轻点，差点出声了。\\\"",
+                "SexScene_EndSummary_Kojo_satisfiedRough_friendly_2": "$self$扯过衣物遮住满是红印的身体，小声嘀咕：\\\"动作也太猛了……搞得我到现在腿还在抖。\\\"",
+                "SexScene_EndSummary_Kojo_satisfiedRough_friendly_3": "$self$喘着气靠在一旁，瞥了$target$一眼：\\\"……这次就算了，下次不准突然这么狠。\\\"\n\n话虽这么说，她紧绷的身子却早就在高潮后彻底软了下来。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_victim_2": "$self$缩着身子把腿并拢，虽然被粗暴地顶弄到高潮，心里却还是满心忐忑：\\\"……您、您满意了吗？\\\"",
+                "SexScene_EndSummary_Kojo_satisfiedRough_victim_3": "$self$低着头揉了揉发酸的腰肢，身体里残留的快感和隐约的疼意混在一起，让她一时不知道该作何反应。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_friendly_2": "$self$轻轻推了$target$一下，耳根泛红：\\\"好啦，别再摸了，再摸下去真的要收不住了。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_friendly_3": "$self$吐出一口气，靠在一旁缓神，虽然没有真正插入，刚才的抚弄已经足够让她心里满足。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_unconscious_2": "$self$软绵绵地躺着，嘴唇微微张开，被轻柔触碰过的皮肤表面还带着一点未散的温度。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_unconscious_3": "$self$的意识沉在黑暗里，连睫毛都没有动一下，唯有腿间泛着水光的阴唇暴露了刚才的亲密接触。",
+                "SexScene_EndSummary_Kojo_neutral_fallback_2": "\\\"……差不多了。\\\"$self$低声说了一句，把腿间残余的湿意擦净，站起身活动了一下腰腿。",
+                "SexScene_EndSummary_Kojo_neutral_fallback_3": "$self$默不作声地拢好衣襟，等身上的燥热渐渐退下去，才重新抬起头看向$target$。"
             }
         }
     }

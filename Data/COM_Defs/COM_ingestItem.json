@@ -247,9 +247,11 @@
                                 }
                             ],
                             "keepLooking": false
-                        }
+                        },
+                        "allowJoining": false
                     }
-                }
+                },
+                "allowJoining": false
             }
         ]
     },

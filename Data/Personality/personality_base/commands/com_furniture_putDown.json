@@ -129,6 +129,40 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_putDown_Begin_timestop_st_1",
+                                "pb_com_furniture_putDown_Begin_timestop_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_putDown_Begin_timestop_recv_1",
+                                        "pb_com_furniture_putDown_Begin_timestop_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
                                     "sleeping"
                                 ]
                             },
@@ -479,7 +513,11 @@
                 "pb_com_furniture_putDown_Join_1": "(unimplemented)",
                 "pb_com_furniture_putDown_Join_2": "(unimplemented)",
                 "pb_com_furniture_putDown_JoinFailed_1": "(unimplemented)",
-                "pb_com_furniture_putDown_JoinFailed_2": "(unimplemented)"
+                "pb_com_furniture_putDown_JoinFailed_2": "(unimplemented)",
+                "pb_com_furniture_putDown_Begin_timestop_st_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_com_furniture_putDown_Begin_timestop_st_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。",
+                "pb_com_furniture_putDown_Begin_timestop_recv_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_com_furniture_putDown_Begin_timestop_recv_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。"
             },
             "en-us": {}
         }

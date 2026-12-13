@@ -8,6 +8,111 @@
                     "template": "commandResult",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_ingestAnus_onTarget_fainted_st_1",
+                                "pb_com_furniture_ingestAnus_onTarget_fainted_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_ingestAnus_onTarget_fainted_recv_1",
+                                        "pb_com_furniture_ingestAnus_onTarget_fainted_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_ingestAnus_onTarget_sleeping_st_1",
+                                "pb_com_furniture_ingestAnus_onTarget_sleeping_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_ingestAnus_onTarget_sleeping_recv_1",
+                                        "pb_com_furniture_ingestAnus_onTarget_sleeping_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_ingestAnus_onTarget_timestop_st_1",
+                                "pb_com_furniture_ingestAnus_onTarget_timestop_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_ingestAnus_onTarget_timestop_recv_1",
+                                        "pb_com_furniture_ingestAnus_onTarget_timestop_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
@@ -16,6 +121,40 @@
                             "_comment": "受方 ｜ 接受",
                             "responses": [
                                 "pb_com_furniture_ingestAnus_onTarget_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_ingestAnus_onTarget_restrained_1",
+                                        "pb_com_furniture_ingestAnus_onTarget_restrained_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_ingestAnus_onTarget_woken_1",
+                                        "pb_com_furniture_ingestAnus_onTarget_woken_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -39,6 +178,111 @@
                     "template": "commandAct",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_ingestAnus_onTarget_Begin_fainted_st_1",
+                                "pb_com_furniture_ingestAnus_onTarget_Begin_fainted_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_ingestAnus_onTarget_Begin_fainted_recv_1",
+                                        "pb_com_furniture_ingestAnus_onTarget_Begin_fainted_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_ingestAnus_onTarget_Begin_sleeping_st_1",
+                                "pb_com_furniture_ingestAnus_onTarget_Begin_sleeping_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_ingestAnus_onTarget_Begin_sleeping_recv_1",
+                                        "pb_com_furniture_ingestAnus_onTarget_Begin_sleeping_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_ingestAnus_onTarget_Begin_timestop_st_1",
+                                "pb_com_furniture_ingestAnus_onTarget_Begin_timestop_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_ingestAnus_onTarget_Begin_timestop_recv_1",
+                                        "pb_com_furniture_ingestAnus_onTarget_Begin_timestop_recv_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
@@ -47,6 +291,24 @@
                             "_comment": "受方 ｜ 接受",
                             "responses": [
                                 "pb_com_furniture_ingestAnus_onTarget_Begin_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_ingestAnus_onTarget_Begin_restrained_1",
+                                        "pb_com_furniture_ingestAnus_onTarget_Begin_restrained_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -148,7 +410,37 @@
                 "pb_com_furniture_ingestAnus_onTarget_Ongoing_2": "(unimplemented)",
                 "pb_com_furniture_ingestAnus_onTarget_Refuse_1": "(unimplemented)",
                 "pb_com_furniture_ingestAnus_onTarget_Refuse_2": "(unimplemented)",
-                "pb_com_furniture_ingestAnus_onTarget_Refuse_3": "(unimplemented)"
+                "pb_com_furniture_ingestAnus_onTarget_Refuse_3": "(unimplemented)",
+                "pb_com_furniture_ingestAnus_onTarget_timestop_st_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_com_furniture_ingestAnus_onTarget_timestop_st_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。",
+                "pb_com_furniture_ingestAnus_onTarget_timestop_recv_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_com_furniture_ingestAnus_onTarget_timestop_recv_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。",
+                "pb_com_furniture_ingestAnus_onTarget_sleeping_st_1": "$self$在沉睡中微微皱了下眉，呼吸很快又恢复平稳，并未醒来。",
+                "pb_com_furniture_ingestAnus_onTarget_sleeping_st_2": "“唔……”$self$喉间溢出一声模糊的梦呓，依旧陷在深眠之中。",
+                "pb_com_furniture_ingestAnus_onTarget_sleeping_recv_1": "$self$在沉睡中微微皱了下眉，呼吸很快又恢复平稳，并未醒来。",
+                "pb_com_furniture_ingestAnus_onTarget_sleeping_recv_2": "“唔……”$self$喉间溢出一声模糊的梦呓，依旧陷在深眠之中。",
+                "pb_com_furniture_ingestAnus_onTarget_fainted_st_1": "$self$昏迷不醒，眉头紧锁却发不出半点声音，对外界全无反应。",
+                "pb_com_furniture_ingestAnus_onTarget_fainted_st_2": "$self$依旧没有恢复意识，身体沉沉地松弛着，任由动静发生。",
+                "pb_com_furniture_ingestAnus_onTarget_fainted_recv_1": "$self$昏迷不醒，眉头紧锁却发不出半点声音，对外界全无反应。",
+                "pb_com_furniture_ingestAnus_onTarget_fainted_recv_2": "$self$依旧没有恢复意识，身体沉沉地松弛着，任由动静发生。",
+                "pb_com_furniture_ingestAnus_onTarget_restrained_1": "“唔……被绑着真是被动……”$self$呼出一口浊气，压下心里的焦躁。",
+                "pb_com_furniture_ingestAnus_onTarget_restrained_2": "$self$动弹不得地承受完往后穴灌入东西，额角渗出一层薄汗，眼神透着无奈。",
+                "pb_com_furniture_ingestAnus_onTarget_woken_1": "“唔……吵醒我了啊，怎么回事？”$self$半睁开眼清醒了两秒，见是$target$便没再多说什么。",
+                "pb_com_furniture_ingestAnus_onTarget_woken_2": "刚从睡梦中惊醒，$self$揉着额角缓了口气，略显无奈地接受了眼前的状况。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_timestop_st_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_timestop_st_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_timestop_recv_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_timestop_recv_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_sleeping_st_1": "$self$在沉睡中微微皱了下眉，呼吸很快又恢复平稳，并未醒来。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_sleeping_st_2": "“唔……”$self$喉间溢出一声模糊的梦呓，依旧陷在深眠之中。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_sleeping_recv_1": "$self$在沉睡中微微皱了下眉，呼吸很快又恢复平稳，并未醒来。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_sleeping_recv_2": "“唔……”$self$喉间溢出一声模糊的梦呓，依旧陷在深眠之中。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_fainted_st_1": "$self$昏迷不醒，眉头紧锁却发不出半点声音，对外界全无反应。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_fainted_st_2": "$self$依旧没有恢复意识，身体沉沉地松弛着，任由动静发生。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_fainted_recv_1": "$self$昏迷不醒，眉头紧锁却发不出半点声音，对外界全无反应。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_fainted_recv_2": "$self$依旧没有恢复意识，身体沉沉地松弛着，任由动静发生。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_restrained_1": "“啧，被绑住没法反抗……$target$，你想干什么？”$self$绷紧肩膀，盯着靠近的对方。",
+                "pb_com_furniture_ingestAnus_onTarget_Begin_restrained_2": "$self$试着扯了扯束缚却纹丝不动，只能沉着脸迎上$target$的动作。"
             },
             "en-us": {}
         }

@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_recording_replay_1"
+                                "com_recording_replay_1",
+                                "com_recording_replay_3",
+                                "com_recording_replay_4"
                             ]
                         },
                         {
@@ -26,7 +28,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "com_recording_replay_2"
+                                "com_recording_replay_2",
+                                "com_recording_replay_5",
+                                "com_recording_replay_6"
                             ]
                         }
                     ]
@@ -46,7 +50,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_recording_replay_Begin_1"
+                                "com_recording_replay_Begin_1",
+                                "com_recording_replay_Begin_3",
+                                "com_recording_replay_Begin_4"
                             ]
                         },
                         {
@@ -77,7 +83,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_recording_replay_Ongoing_1"
+                                "com_recording_replay_Ongoing_1",
+                                "com_recording_replay_Ongoing_3",
+                                "com_recording_replay_Ongoing_4"
                             ]
                         },
                         {
@@ -93,18 +101,50 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_recording_replay_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_recording_replay_Interrupt_1",
+                                "com_recording_replay_Interrupt_2",
+                                "com_recording_replay_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "com_recording_replay_1": "(unimplemented)",
-                "com_recording_replay_2": "(unimplemented)",
-                "com_recording_replay_Begin_1": "(unimplemented)",
+                "com_recording_replay_1": "“哎，刚才那一幕拍得还挺清楚的，$target$你看。”",
+                "com_recording_replay_2": "“唔……在屏幕上看还真是另一回事。”",
+                "com_recording_replay_Begin_1": "“要一起看这段录像吗，$target$？”",
                 "com_recording_replay_Begin_2": "(unimplemented)",
-                "com_recording_replay_Ongoing_1": "(unimplemented)",
-                "com_recording_replay_Ongoing_2": "(unimplemented)"
+                "com_recording_replay_Ongoing_1": "“$target$，你要是也想看就过来一起看呗，干嘛站着。”",
+                "com_recording_replay_Ongoing_2": "(unimplemented)",
+                "com_recording_replay_Ongoing_3": "$self$眼睛还停在屏幕上，朝旁边的$target$随口问了句：“你也对这段感兴趣？”",
+                "com_recording_replay_Ongoing_4": "“别光站在边上看着呀，$target$。”",
+                "com_recording_replay_Begin_3": "$self$找了个能看清屏幕的位置坐下，朝$target$看了一眼：“那我先点播了。”",
+                "com_recording_replay_Begin_4": "“正好我也想看看拍出来的效果怎么样。”",
+                "com_recording_replay_3": "$self$盯着屏幕看了一阵，偏过头问$target$：“怎么样，跟你想的一样吗？”",
+                "com_recording_replay_4": "“从镜头里看和当时现场感觉还真不太一样。”",
+                "com_recording_replay_5": "$self$托着腮把录像看了一遍，轻轻点了点头。",
+                "com_recording_replay_6": "“嗯，画质倒还算清楚，没白录。”",
+                "com_recording_replay_Interrupt_1": "“啊，$target$？我正看录像呢，你也来看看？”",
+                "com_recording_replay_Interrupt_2": "$self$听到动静抬起头，见是$target$便稍微侧开一点身子：“找我有事？”",
+                "com_recording_replay_Interrupt_3": "“刚巧看一半呢，$target$，有急事的话我先暂停。”"
             }
         }
     }

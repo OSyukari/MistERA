@@ -117,18 +117,6 @@
                                 "com_lube_penis_onTarget_Begin_doer_2",
                                 "com_lube_penis_onTarget_Begin_doer_3"
                             ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "com_lube_penis_onTarget_Begin_fb_1",
-                                "com_lube_penis_onTarget_Begin_fb_2",
-                                "com_lube_penis_onTarget_Begin_fb_3"
-                            ]
                         }
                     ]
                 }
@@ -230,6 +218,22 @@
                                         "com_lube_penis_onTarget_rec_res_2",
                                         "com_lube_penis_onTarget_rec_res_3"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pd_com_lube_penis_onTarget_woken_1",
+                                        "pd_com_lube_penis_onTarget_woken_2"
+                                    ]
                                 }
                             ],
                             "responses": [
@@ -248,18 +252,6 @@
                                 "com_lube_penis_onTarget_doer_1",
                                 "com_lube_penis_onTarget_doer_2",
                                 "com_lube_penis_onTarget_doer_3"
-                            ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "com_lube_penis_onTarget_fb_1",
-                                "com_lube_penis_onTarget_fb_2",
-                                "com_lube_penis_onTarget_fb_3"
                             ]
                         }
                     ]
@@ -385,7 +377,9 @@
                 "com_lube_penis_onTarget_Refuse_doer_3": "“行，听你的。”",
                 "com_lube_penis_onTarget_Refuse_fb_1": "“不要，别往我身上涂那种黏糊糊的东西！”",
                 "com_lube_penis_onTarget_Refuse_fb_2": "$self$连忙退开：“拿开啦！”",
-                "com_lube_penis_onTarget_Refuse_fb_3": "“我拒绝，别碰我！”"
+                "com_lube_penis_onTarget_Refuse_fb_3": "“我拒绝，别碰我！”",
+                "pd_com_lube_penis_onTarget_woken_1": "“唔……刚才睡着了，怎么突然……”$self$迷迷糊糊睁开眼，看清是$target$后才慢慢回过神来。",
+                "pd_com_lube_penis_onTarget_woken_2": "被这阵动静弄醒，$self$揉了揉惺忪的睡眼，虽有些意外，还是默许了$target$继续。"
             }
         }
     }

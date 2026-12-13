@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_sports_center_clean_lockers_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_sports_center_clean_lockers_5",
+                                        "jp_sports_center_clean_lockers_6",
+                                        "jp_sports_center_clean_lockers_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_sports_center_clean_lockers_2"
+                                "jp_sports_center_clean_lockers_2",
+                                "jp_sports_center_clean_lockers_3",
+                                "jp_sports_center_clean_lockers_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_sports_center_clean_lockers_Ongoing_1"
+                                "jp_sports_center_clean_lockers_Ongoing_1",
+                                "jp_sports_center_clean_lockers_Ongoing_3",
+                                "jp_sports_center_clean_lockers_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sports_center_clean_lockers_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_sports_center_clean_lockers_Interrupt_1",
+                                "jp_sports_center_clean_lockers_Interrupt_2",
+                                "jp_sports_center_clean_lockers_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_sports_center_clean_lockers_1": "(unimplemented)",
-                "jp_sports_center_clean_lockers_2": "(unimplemented)",
-                "jp_sports_center_clean_lockers_Ongoing_1": "(unimplemented)",
-                "jp_sports_center_clean_lockers_Ongoing_2": "(unimplemented)"
+                "jp_sports_center_clean_lockers_2": "“地面水迹都擦干了，这下应该不会滑脚。”$self$把拖把靠回墙角，轻声自语道。",
+                "jp_sports_center_clean_lockers_Ongoing_1": "“$target$，地还没干透，进来时小心脚下别打滑。”$self$一边拖地一边抬头提醒道。",
+                "jp_sports_center_clean_lockers_Ongoing_2": "(unimplemented)",
+                "jp_sports_center_clean_lockers_3": "$self$又检查了一遍长椅和储物柜门边，确认没有遗漏：“好，这间总算利索了。”",
+                "jp_sports_center_clean_lockers_4": "呼出一口气，$self$揉了揉弯久了发酸的后腰：“今天更衣室还算好收拾。”",
+                "jp_sports_center_clean_lockers_Ongoing_3": "$self$擦过长椅边沿，冲站在门口附近的$target$笑笑：“稍微等我两分钟，这片马上收尾。”",
+                "jp_sports_center_clean_lockers_Ongoing_4": "“刚换完班人多，地上全是水渍，得趁早擦干净才行。”$self$对旁观的$target$说道。",
+                "jp_sports_center_clean_lockers_5": "“长椅和地面都擦完了，$target$，你那边储物柜抹干净了吗？”$self$把拖把拧干问道。",
+                "jp_sports_center_clean_lockers_6": "$self$环顾了一圈干爽了不少的更衣室，冲$target$点点头：“这下清爽多了，辛苦。”",
+                "jp_sports_center_clean_lockers_7": "“工具先放回杂物间吧，$target$，这一趟清扫总算结束了。”$self$舒了口气说道。",
+                "jp_sports_center_clean_lockers_Interrupt_1": "“哎，$target$，里面刚拖过还有点湿，你先踩着干的地方走。”$self$停下拖把提醒了一句。",
+                "jp_sports_center_clean_lockers_Interrupt_2": "$self$正擦着长椅，见$target$进来便抬起头：“我马上收拾完，你要用柜子的话直接过去就行。”",
+                "jp_sports_center_clean_lockers_Interrupt_3": "“$target$？正好在搞清洁呢，没耽误你换衣服吧？”$self$把水桶往旁边挪了挪。"
             }
         }
     }

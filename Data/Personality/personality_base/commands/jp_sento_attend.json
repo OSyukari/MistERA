@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_sento_attend",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_sento_attend_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_sento_attend_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_sento_attend_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_sento_attend_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "relaxed",
+                                "confident"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_sento_attend_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "relaxed",
+                                "confident"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_sento_attend_1": "高峰期换零钱和找钥匙牌忙成一团，总算没出乱子。",
+                "pb_jp_sento_attend_2": "湿热的空气待久了有点闷，$self$擦了擦额角的汗。",
+                "pb_jp_sento_attend_Ongoing_1": "$self$熟稔地递上毛巾和钥匙牌，和熟客寒暄两句。",
+                "pb_jp_sento_attend_Ongoing_2": "$self$趁着空隙擦拭柜台、补充冰柜里的牛奶，井井有条。"
+            }
+        }
+    }
+}

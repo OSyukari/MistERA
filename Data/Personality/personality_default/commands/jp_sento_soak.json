@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_sento_soak_1"
+                                "jp_sento_soak_1",
+                                "jp_sento_soak_9",
+                                "jp_sento_soak_10"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_sento_soak_2"
+                                        "jp_sento_soak_2",
+                                        "jp_sento_soak_11",
+                                        "jp_sento_soak_12"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_sento_soak_3"
+                                "jp_sento_soak_3",
+                                "jp_sento_soak_7",
+                                "jp_sento_soak_8"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_sento_soak_4"
+                                        "jp_sento_soak_4",
+                                        "jp_sento_soak_5",
+                                        "jp_sento_soak_6"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_sento_soak_Begin_1"
+                                "jp_sento_soak_Begin_1",
+                                "jp_sento_soak_Begin_3",
+                                "jp_sento_soak_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_sento_soak_Ongoing_1"
+                                "jp_sento_soak_Ongoing_1",
+                                "jp_sento_soak_Ongoing_3",
+                                "jp_sento_soak_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,261 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sento_soak_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "jp_sento_soak_Tryjoin_4",
+                                "pd_jp_sento_soak_Tryjoin_2",
+                                "jp_sento_soak_Tryjoin_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_sento_soak_Tryjoin_1",
+                                "jp_sento_soak_Tryjoin_2",
+                                "jp_sento_soak_Tryjoin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sento_soak_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "jp_sento_soak_Joined_4",
+                                "pd_jp_sento_soak_Joined_2",
+                                "jp_sento_soak_Joined_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_sento_soak_Joined_1",
+                                "jp_sento_soak_Joined_2",
+                                "jp_sento_soak_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sento_soak_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_jp_sento_soak_Join_Refused_1",
+                                "pd_jp_sento_soak_Join_Refused_2",
+                                "jp_sento_soak_Join_Refused_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_sento_soak_Join_Refused_1",
+                                "jp_sento_soak_Join_Refused_1",
+                                "jp_sento_soak_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sento_soak_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_sento_soak_Join_doer_1",
+                                "pd_jp_sento_soak_Join_doer_2",
+                                "pd_jp_sento_soak_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sento_soak_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_sento_soak_JoinFailed_doer_1",
+                                "pd_jp_sento_soak_JoinFailed_doer_2",
+                                "pd_jp_sento_soak_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sento_soak_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_sento_soak_Interrupt_1",
+                                "jp_sento_soak_Interrupt_2",
+                                "jp_sento_soak_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_sento_soak_1": "(unimplemented)",
-                "jp_sento_soak_2": "(unimplemented)",
-                "jp_sento_soak_3": "(unimplemented)",
-                "jp_sento_soak_4": "(unimplemented)",
-                "jp_sento_soak_Begin_1": "(unimplemented)",
+                "jp_sento_soak_1": "“唔，水稍微有点烫了，泡久了头有点发沉。”$self$坐直了些，朝$target$摆摆手。",
+                "jp_sento_soak_2": "“泡得浑身暖烘烘的，肩膀也不酸了。”$self$满足地长出一口气，转头看向$target$。",
+                "jp_sento_soak_3": "“嘶……水温是不是比刚才高了点？”$self$稍微往池边挪了挪，让自己露出一半肩膀透气。",
+                "jp_sento_soak_4": "“呼……泡完这一场，整个人都轻松多了。”$self$惬意地闭了闭眼，轻声自语道。",
+                "jp_sento_soak_Begin_1": "“水温刚刚好，$target$，泡进去整个人都松快了。”$self$靠着池沿舒了口气。",
                 "jp_sento_soak_Begin_2": "(unimplemented)",
-                "jp_sento_soak_Ongoing_1": "(unimplemented)",
-                "jp_sento_soak_Ongoing_2": "(unimplemented)"
+                "jp_sento_soak_Ongoing_1": "“$target$？站池边不热吗？要不也下来泡泡？”$self$透过水汽朝旁观的人喊了一声。",
+                "jp_sento_soak_Ongoing_2": "(unimplemented)",
+                "pd_jp_sento_soak_Tryjoin_1": "“$target$，你在在钱汤泡澡吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_sento_soak_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起在钱汤泡澡怎么样？”",
+                "pd_jp_sento_soak_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起在钱汤泡澡。",
+                "pd_jp_sento_soak_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了在钱汤泡澡的节奏。",
+                "pd_jp_sento_soak_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你在钱汤泡澡了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_sento_soak_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢泡。”",
+                "pd_jp_sento_soak_Join_doer_1": "“来得正好，$target$，一起在钱汤泡澡更有意思。”$self$挪出一点空位招呼道。",
+                "pd_jp_sento_soak_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方下水。",
+                "pd_jp_sento_soak_Join_fb_1": "“来吧，一起在钱汤泡澡正好。”$self$朝$target$笑了笑。",
+                "pd_jp_sento_soak_JoinFailed_doer_1": "“不好意思啊$target$，池子这边现在不太方便再加人，下次吧。”$self$带着歉意摆摆手。",
+                "pd_jp_sento_soak_JoinFailed_doer_2": "$self$停顿了一下，“这会儿池里已经挤满了，实在挪不出多余的位置。”",
+                "pd_jp_sento_soak_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_sento_soak_Begin_3": "$self$用手掬起一点热水试了试，偏头看向$target$：“这池子今天烧得还挺暖和。”",
+                "jp_sento_soak_Begin_4": "“可算能好好歇会儿了，你那边水温怎么样？”$self$在热气里冲$target$点点头。",
+                "jp_sento_soak_5": "温热的水汽让人昏昏欲睡，$self$缓缓伸展了一下手臂：“果然还是泡澡最解乏。”",
+                "jp_sento_soak_6": "$self$抹去鼻尖的水珠，神色平静地感叹了一句：“温度正合适。”",
+                "pd_jp_sento_soak_Join_doer_3": "“这边池沿靠着还挺舒服的，$target$，你坐这头吧。”$self$往旁边让了半个身位。",
+                "jp_sento_soak_Join_Refused_1": "$self$略显尴尬地笑了笑：“抱歉打扰了，你继续。”",
+                "jp_sento_soak_Join_Refused_2": "“嗯，那我到旁边的小池子去看看。”$self$没再多留，转身走开了。",
+                "jp_sento_soak_7": "$self$被水汽熏得有点闷，轻轻晃了晃脑袋自语道：“今天好像泡得太久了些，头重脚轻的。”",
+                "jp_sento_soak_8": "“唔，池底有点滑，差点没踩稳……”$self$赶紧扶住池壁稳住身形，小声咕哝了一句。",
+                "jp_sento_soak_Joined_1": "“太好了，那我就不客气啦。”$self$笑着走到$target$身旁的池边。",
+                "jp_sento_soak_Joined_2": "$self$点点头，顺势在$target$旁边的池沿找了个空位。",
+                "jp_sento_soak_Joined_3": "“有个人搭伴泡澡时间过得快些，那我也下来了。”$self$轻松地说完便试探着迈进水里。",
+                "jp_sento_soak_9": "$self$擦了擦额头上的汗珠，对$target$无奈一笑：“今天这池子闷热得有点快，我先缓口气。”",
+                "jp_sento_soak_10": "“刚才靠在池边差点犯困，结果水花溅到脸上清醒了。”$self$自嘲地朝$target$偏了偏头。",
+                "jp_sento_soak_Joined_4": "“太好了，那我就不客气啦。”$self$笑着走到$target$身旁的池边。",
+                "jp_sento_soak_Joined_5": "“谢啦，$target$，那我挑你旁边这处下水了。”$self$心情不错地试了试水温。",
+                "jp_sento_soak_11": "$self$抹去脸上的水珠，神色舒展地对$target$笑道：“这一趟真是来值了。”",
+                "jp_sento_soak_12": "“感觉整个人都轻快了不少，$target$，你泡得还舒服吗？”$self$的声音在蒸汽里听着格外放松。",
+                "jp_sento_soak_Join_Refused_3": "“行，那你自己好好放松吧，我先去冲个淋浴。”$self$朝$target$摆了摆手，转身往旁边走去。",
+                "jp_sento_soak_Tryjoin_1": "“$target$，你在钱汤泡澡吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_sento_soak_Tryjoin_2": "$self$站在浴池边，朝$target$看了一眼：“方便一起泡泡吗？”",
+                "jp_sento_soak_Tryjoin_3": "“难得这会儿池子里人少，$target$，介意多我一个吗？”$self$轻松地开口问了一句。",
+                "jp_sento_soak_Ongoing_3": "$self$在温水里稍微动了动，瞥见$target$还站在外面，便笑了一下：“这会儿人少，池子很宽敞。”",
+                "jp_sento_soak_Ongoing_4": "“别光在外面吹冷风啊，$target$，小心着凉。”$self$随手拨了拨水面。",
+                "jp_sento_soak_Tryjoin_4": "“$target$，你在钱汤泡澡吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_sento_soak_Tryjoin_5": "“这池子水气挺足的，$target$，我能坐你旁边一起泡吗？”$self$在池边停下脚步。",
+                "pd_jp_sento_soak_JoinFailed_doer_3": "“抱歉，$target$，刚才没法多腾出空位来，回头再一起泡。”$self$朝对方点了点头。",
+                "jp_sento_soak_Interrupt_1": "“哎呀，是$target$？吓我一跳，差点以为水蒸气里看花眼了。”$self$往水里沉了沉肩膀，朝来人打了个招呼。",
+                "jp_sento_soak_Interrupt_2": "$self$拨开眼前的热气，冲刚进来的$target$笑了笑：“你也来泡澡？今天水温正合适。”",
+                "jp_sento_soak_Interrupt_3": "“$target$来得正好，外面风凉，快进来暖和暖和。”$self$靠着池边抬了抬手。"
             }
         }
     }

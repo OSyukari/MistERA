@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_park_swing_1"
+                                "jp_park_swing_1",
+                                "jp_park_swing_5",
+                                "jp_park_swing_6"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_park_swing_2"
+                                        "jp_park_swing_2",
+                                        "jp_park_swing_11",
+                                        "jp_park_swing_12"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_park_swing_3"
+                                "jp_park_swing_3",
+                                "jp_park_swing_9",
+                                "jp_park_swing_10"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_park_swing_4"
+                                        "jp_park_swing_4",
+                                        "jp_park_swing_7",
+                                        "jp_park_swing_8"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_park_swing_Begin_1"
+                                "jp_park_swing_Begin_1",
+                                "jp_park_swing_Begin_3",
+                                "jp_park_swing_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_park_swing_Ongoing_1"
+                                "jp_park_swing_Ongoing_1",
+                                "jp_park_swing_Ongoing_3",
+                                "jp_park_swing_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,257 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_swing_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_jp_park_swing_Tryjoin_1",
+                                "pd_jp_park_swing_Tryjoin_2",
+                                "jp_park_swing_Tryjoin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_park_swing_Tryjoin_1",
+                                "jp_park_swing_Tryjoin_2",
+                                "jp_park_swing_Tryjoin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_swing_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pd_jp_park_swing_Joined_1",
+                                "pd_jp_park_swing_Joined_2",
+                                "jp_park_swing_Joined_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_park_swing_Joined_1",
+                                "jp_park_swing_Joined_1",
+                                "jp_park_swing_Joined_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_swing_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_jp_park_swing_Join_Refused_1",
+                                "pd_jp_park_swing_Join_Refused_2",
+                                "jp_park_swing_Join_Refused_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_park_swing_Join_Refused_1",
+                                "jp_park_swing_Join_Refused_1",
+                                "jp_park_swing_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_swing_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_park_swing_Join_doer_1",
+                                "pd_jp_park_swing_Join_doer_2",
+                                "pd_jp_park_swing_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_swing_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_park_swing_JoinFailed_doer_1",
+                                "pd_jp_park_swing_JoinFailed_doer_2",
+                                "pd_jp_park_swing_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_swing_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_park_swing_Interrupt_1",
+                                "jp_park_swing_Interrupt_2",
+                                "jp_park_swing_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_park_swing_1": "(unimplemented)",
-                "jp_park_swing_2": "(unimplemented)",
-                "jp_park_swing_3": "(unimplemented)",
-                "jp_park_swing_4": "(unimplemented)",
-                "jp_park_swing_Begin_1": "(unimplemented)",
+                "jp_park_swing_1": "“唔，节奏没踩准，怎么越荡越慢了。”$self$低头看了看脚下，有些无奈地朝$target$耸耸肩。",
+                "jp_park_swing_2": "“风扑在脸上真凉快啊！”$self$顺着惯性荡到高处，回头朝$target$亮起眼睛喊了一声。",
+                "jp_park_swing_3": "“怎么越荡越歪了……”$self$察觉到秋千左右晃动，赶忙用脚尖蹭着地面把势头稳住。",
+                "jp_park_swing_4": "“呼……风吹过来真舒服。”$self$迎着微风慢慢晃荡，忍不住闭眼轻叹了一声。",
+                "jp_park_swing_Begin_1": "“$target$，抓稳了没？可别才荡两下就喊头晕。”$self$握紧两侧的铁链，侧过头看向$target$。",
                 "jp_park_swing_Begin_2": "(unimplemented)",
-                "jp_park_swing_Ongoing_1": "(unimplemented)",
-                "jp_park_swing_Ongoing_2": "(unimplemented)"
+                "jp_park_swing_Ongoing_1": "“$target$，别站在正前方看啊，小心一会儿撞到你。”$self$在秋千上晃过，抽空提醒了一声。",
+                "jp_park_swing_Ongoing_2": "(unimplemented)",
+                "pd_jp_park_swing_Tryjoin_1": "“$target$，你在荡秋千吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_park_swing_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起荡秋千怎么样？”",
+                "pd_jp_park_swing_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起荡秋千。",
+                "pd_jp_park_swing_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了荡秋千的节奏。",
+                "pd_jp_park_swing_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你荡秋千了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_park_swing_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_jp_park_swing_Join_doer_1": "“来得正好，$target$，一起荡秋千更有意思。”$self$指了指旁边的空位招呼道。",
+                "pd_jp_park_swing_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方坐过来。",
+                "pd_jp_park_swing_Join_fb_1": "“来吧，一起荡秋千正好。”$self$朝$target$笑了笑。",
+                "pd_jp_park_swing_JoinFailed_doer_1": "“不好意思啊$target$，秋千这边现在不太方便再加人，下次吧。”$self$带着歉意摆摆手。",
+                "pd_jp_park_swing_JoinFailed_doer_2": "$self$停顿了一下，“这会儿位置都占满了，只能先这样。”",
+                "pd_jp_park_swing_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_park_swing_5": "$self$在晃动中稍微没抓稳平衡，赶紧往后靠了靠，对$target$干笑一声：“还是别荡太高了。”",
+                "jp_park_swing_6": "“铁链一直吱呀响，听得我心里有点发毛。”$self$放慢了摆幅，转头看向$target$。",
+                "pd_jp_park_swing_Join_doer_3": "“旁边那个刚好空着，$target$，坐下来一起吹吹风吧。”$self$放慢了摆动幅度。",
+                "jp_park_swing_Tryjoin_1": "“旁边那个秋千好像也空着，$target$，我坐过去跟你一起荡不介意吧？”$self$停在秋千架旁问了一句。",
+                "jp_park_swing_Join_Refused_1": "$self$略显尴尬地笑了笑：“抱歉打扰了，你继续。”",
+                "jp_park_swing_Join_Refused_2": "“嗯，那我再去别处转转。”$self$没再多留，顺着小路走开了。",
+                "jp_park_swing_Begin_3": "$self$试着用脚尖点地轻轻晃了晃，冲$target$笑道：“看看一会儿谁荡得更高。”",
+                "jp_park_swing_Begin_4": "“这秋千的链子还挺结实的，放心荡吧。”$self$调整好重心，朝$target$抬了抬下巴。",
+                "jp_park_swing_Join_Refused_3": "“行，那你自己悠着点荡吧，我不打扰了。”$self$朝$target$摆了摆手，转身往旁边走去。",
+                "jp_park_swing_Joined_1": "$self$点点头，顺势走到$target$旁边的空秋千前。",
+                "jp_park_swing_Joined_2": "“两个秋千一起荡还挺有感觉的，那我也开始了。”$self$轻松地说完便坐了上去。",
+                "jp_park_swing_7": "$self$借着腰腹的力气把秋千荡得又高又稳，低声自语道：“这样发会儿呆也挺好的。”",
+                "jp_park_swing_8": "迎风荡起的感觉让人心情轻快了不少，$self$嘴角扬起一抹浅笑，由着秋千自然减速。",
+                "pd_jp_park_swing_JoinFailed_doer_3": "“抱歉，$target$，刚才没法多腾出空位来，回头再一起玩。”$self$朝对方点了点头。",
+                "jp_park_swing_9": "$self$被铁链晃得有点头晕，干脆停下摆动，扶着链条低声咕哝：“果然还是太久没坐了。”",
+                "jp_park_swing_10": "“总觉得坐垫有点硬啊。”$self$没荡出多远便泄了气，慢慢把速度降了下来。",
+                "jp_park_swing_11": "$self$配合着节奏压低又扬起身体，转头对$target$笑得舒展：“好久没这么痛快了，你也再使点劲。”",
+                "jp_park_swing_12": "“荡到最高那一下失重感真不错。”$self$慢慢收住脚势，冲旁边的$target$偏了偏头。",
+                "jp_park_swing_Ongoing_3": "$self$注意到$target$在一旁看着，冲对方招了招手：“旁边还有个空位，要不要一起来？”",
+                "jp_park_swing_Ongoing_4": "“看我荡秋千有什么好看的……”$self$笑着摇摇头，脚下又轻轻蹬了一下地。",
+                "jp_park_swing_Tryjoin_2": "$self$停在秋千架边，朝$target$看了一眼：“旁边的位置能一起坐吗？”",
+                "jp_park_swing_Tryjoin_3": "“难得这里清静，$target$，介意我坐旁边一起荡吗？”$self$轻松地开口问道。",
+                "jp_park_swing_Joined_3": "“谢啦，$target$，那我坐旁边这个。”$self$心情不错地抓住了两侧的绳索。",
+                "jp_park_swing_Interrupt_1": "“哎，$target$，你怎么也走到这边来了？”$self$用脚尖点住地面停下秋千，朝来人看去。",
+                "jp_park_swing_Interrupt_2": "$self$微微减慢了晃动，冲刚走近的$target$招招手：“正好想找地方吹吹风，你就过来了。”",
+                "jp_park_swing_Interrupt_3": "“别笑我幼稚啊，$target$，坐在这儿吹风其实挺舒服的。”$self$抓着绳索笑了笑。"
             }
         }
     }

@@ -1,0 +1,18 @@
+{
+  "name": "Battle draw into Main Phase 2",
+  "description": "Yama has a simulated once-per-turn draw when it deals battle damage. Requiem is banished. Can Yama and Lil-la secure that draw and still make Sunny?",
+  "deck": "EvilTwin.json",
+  "budget": 256,
+  "position": {
+    "turn": 2,
+    "cards": [
+      { "id": 24269961, "zone": "Monster", "proper": true, "special": true, "battleDraw": 1 },
+      { "id": 36609519, "zone": "Monster", "proper": true, "special": true },
+      { "id": 2463794, "zone": "Banished" }
+    ]
+  },
+  "targets": [
+    { "label": "Keep the draw", "retainDraw": true },
+    { "label": "Trouble Sunny", "card": 93672138 }
+  ]
+}

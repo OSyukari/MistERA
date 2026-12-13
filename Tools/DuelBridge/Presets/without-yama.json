@@ -1,0 +1,10 @@
+{
+  "name": "Without Yama",
+  "description": "The Extra Deck lacks Yama. Check whether Sunny is still reachable.",
+  "deck": "WithoutYama.ydk",
+  "hand": [36326160],
+  "targets": [
+    { "label": "Trouble Sunny", "card": 93672138 },
+    { "label": "Yama", "card": 24269961 }
+  ]
+}

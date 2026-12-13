@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_hotel_housekeeping_duty",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hotel_housekeeping_duty_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "sad"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_hotel_housekeeping_duty_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "sad"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_hotel_housekeeping_duty_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hotel_housekeeping_duty_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_hotel_housekeeping_duty_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_hotel_housekeeping_duty_1": "有几间退房乱得超乎想象，收拾完累得够呛，$self$擦了把汗。",
+                "pb_jp_hotel_housekeeping_duty_2": "弯腰铺床弄得后腰发紧，$self$直起腰缓缓吐了口气。",
+                "pb_jp_hotel_housekeeping_duty_Ongoing_1": "$self$利落地换上干净床单，把桌面和备品摆得整整齐齐。",
+                "pb_jp_hotel_housekeeping_duty_Ongoing_2": "$self$仔细擦拭过台面与玻璃，确认没有遗漏角落。"
+            }
+        }
+    }
+}

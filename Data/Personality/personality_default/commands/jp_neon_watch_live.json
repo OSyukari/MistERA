@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_watch_live_1"
+                                "jp_neon_watch_live_1",
+                                "jp_neon_watch_live_9",
+                                "jp_neon_watch_live_10"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_neon_watch_live_2"
+                                        "jp_neon_watch_live_2",
+                                        "jp_neon_watch_live_7",
+                                        "jp_neon_watch_live_8"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_neon_watch_live_3"
+                                "jp_neon_watch_live_3",
+                                "jp_neon_watch_live_11",
+                                "jp_neon_watch_live_12"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_neon_watch_live_4"
+                                        "jp_neon_watch_live_4",
+                                        "jp_neon_watch_live_5",
+                                        "jp_neon_watch_live_6"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_watch_live_Begin_1"
+                                "jp_neon_watch_live_Begin_1",
+                                "jp_neon_watch_live_Begin_3",
+                                "jp_neon_watch_live_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_watch_live_Ongoing_1"
+                                "jp_neon_watch_live_Ongoing_1",
+                                "jp_neon_watch_live_Ongoing_3",
+                                "jp_neon_watch_live_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,260 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_watch_live_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_jp_neon_watch_live_Tryjoin_1",
+                                "pd_jp_neon_watch_live_Tryjoin_2",
+                                "jp_neon_watch_live_Tryjoin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_neon_watch_live_Tryjoin_1",
+                                "jp_neon_watch_live_Tryjoin_2",
+                                "jp_neon_watch_live_Tryjoin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_watch_live_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "jp_neon_watch_live_Joined_1",
+                                "pd_jp_neon_watch_live_Joined_2",
+                                "jp_neon_watch_live_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_neon_watch_live_Joined_3",
+                                "jp_neon_watch_live_Joined_4",
+                                "jp_neon_watch_live_Joined_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_watch_live_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "jp_neon_watch_live_Join_Refused_3",
+                                "pd_jp_neon_watch_live_Join_Refused_2",
+                                "jp_neon_watch_live_Join_Refused_4"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_neon_watch_live_Join_Refused_1",
+                                "jp_neon_watch_live_Join_Refused_1",
+                                "jp_neon_watch_live_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_watch_live_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_neon_watch_live_Join_doer_1",
+                                "pd_jp_neon_watch_live_Join_doer_2",
+                                "pd_jp_neon_watch_live_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_watch_live_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_neon_watch_live_JoinFailed_doer_1",
+                                "pd_jp_neon_watch_live_JoinFailed_doer_2",
+                                "pd_jp_neon_watch_live_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_watch_live_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_neon_watch_live_Interrupt_1",
+                                "jp_neon_watch_live_Interrupt_2",
+                                "jp_neon_watch_live_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_neon_watch_live_1": "(unimplemented)",
-                "jp_neon_watch_live_2": "(unimplemented)",
-                "jp_neon_watch_live_3": "(unimplemented)",
-                "jp_neon_watch_live_4": "(unimplemented)",
-                "jp_neon_watch_live_Begin_1": "(unimplemented)",
+                "jp_neon_watch_live_1": "“演完收场了，人潮散出去估计还得挤一会儿。”$self$看了看四周对$target$说。",
+                "jp_neon_watch_live_2": "“最后那段安可太燃了，耳朵到现在还跟着鼓点响呢！”$self$眼角带着笑意转向$target$。",
+                "jp_neon_watch_live_3": "“音响开得太大了点，站久了震得胸口有点发闷。”$self$轻轻揉了揉耳根。",
+                "jp_neon_watch_live_4": "“刚才那首副歌全场一起合唱的时候，鸡皮疙瘩都起来了。”$self$小声感叹了一句。",
+                "jp_neon_watch_live_Begin_1": "“$target$，这片视野不错，刚好能看清舞台中央。”$self$往旁边让了半步。",
                 "jp_neon_watch_live_Begin_2": "(unimplemented)",
-                "jp_neon_watch_live_Ongoing_1": "(unimplemented)",
-                "jp_neon_watch_live_Ongoing_2": "(unimplemented)"
+                "jp_neon_watch_live_Ongoing_1": "$self$趁着换曲的间隙偏过头，对旁边的$target$提高了些音量：“台上这首节奏挺抓人的，对吧？”",
+                "jp_neon_watch_live_Ongoing_2": "(unimplemented)",
+                "pd_jp_neon_watch_live_Tryjoin_1": "“$target$，你在看Live演出吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_neon_watch_live_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起看这场演出怎么样？”",
+                "pd_jp_neon_watch_live_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起看Live演出。",
+                "pd_jp_neon_watch_live_Joined_2": "$self$轻快地挪过来，仰头望向台上的灯光：“多谢，这儿视角比后面强多了。”",
+                "pd_jp_neon_watch_live_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你看Live演出了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_neon_watch_live_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢看。”",
+                "pd_jp_neon_watch_live_Join_doer_1": "“来得正好，$target$，一起看演出更有意思，快站过来。”$self$挪出一点空位招呼道。",
+                "pd_jp_neon_watch_live_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方站到身侧。",
+                "pd_jp_neon_watch_live_Join_fb_1": "“来吧，一起看Live演出正好。”$self$朝$target$笑了笑。",
+                "pd_jp_neon_watch_live_JoinFailed_doer_1": "“不好意思啊$target$，这边观众区实在挤不下了，下次再一起看吧。”$self$带着歉意摆摆手。",
+                "pd_jp_neon_watch_live_JoinFailed_doer_2": "$self$停顿了一下，“现在前后都站满了人，只能先这样了。”",
+                "pd_jp_neon_watch_live_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "pd_jp_neon_watch_live_Join_doer_3": "“快过来吧，台上正演到高潮呢。”$self$朝前排空隙指了指。",
+                "jp_neon_watch_live_Join_Refused_1": "“行，那你专心看，我去别处转转。”$self$干脆地转过身。",
+                "jp_neon_watch_live_Join_Refused_2": "$self$收住步子：“没事，不添乱了。”",
+                "jp_neon_watch_live_5": "$self$心里还回味着台上的旋律，觉得连日来的闷气都顺着鼓点散出去了。",
+                "jp_neon_watch_live_6": "“今天这支乐队状态真稳，下回有演出还能再来听。”$self$满意地笑了笑。",
+                "jp_neon_watch_live_Joined_1": "“太好了，那我就不客气啦。”$self$笑着站到$target$身边，一起看向舞台。",
+                "jp_neon_watch_live_Joined_2": "“有个人一起跟着拍子晃才有意思嘛。”$self$冲$target$笑了笑。",
+                "jp_neon_watch_live_Ongoing_3": "“现场太吵了说话听不清，$target$你要是也想听，站过来点就行。”$self$抬手指了指舞台。",
+                "jp_neon_watch_live_Ongoing_4": "$self$专注地望着台上的灯光和乐手，只在人群欢呼时冲身旁的$target$笑了笑。",
+                "jp_neon_watch_live_Joined_3": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边，准备一起看演出。",
+                "jp_neon_watch_live_Joined_4": "$self$站到旁边的空位，朝$target$点点头：“多谢，正好赶上精彩的部分。”",
+                "jp_neon_watch_live_Joined_5": "“一个人挤人群总觉得没劲，有人作伴好多了。”$self$笑着说道。",
+                "jp_neon_watch_live_Tryjoin_1": "“听着里头正热闹呢，介意我站旁边一起看吗？”$self$走近台前问道。",
+                "jp_neon_watch_live_Tryjoin_2": "$self$朝舞台看了一眼：“正好有空，方便算我一个吗？”",
+                "jp_neon_watch_live_Tryjoin_3": "“这里视野不错，介意我搭个伴一起看吗？”$self$走近了些问道。",
+                "jp_neon_watch_live_Begin_3": "$self$听着台上试音的鼓点，偏头对$target$说：“马上要开场了吧？人还挺多的。”",
+                "jp_neon_watch_live_Begin_4": "“站这儿吧，待会儿挤起来也能互相照应一下。”$self$调整好站姿，朝舞台方向看去。",
+                "pd_jp_neon_watch_live_JoinFailed_doer_3": "“真不巧，这儿挤不进来了，回头散场了再聊。”$self$略带抱歉地看了$target$一眼。",
+                "jp_neon_watch_live_7": "$self$呼出一口气，冲$target$点点头：“今天这场的音响和氛围都顶得上，没白跑这一趟。”",
+                "jp_neon_watch_live_8": "“手掌都拍麻了，不过现场听果然和放录音完全两码事。”$self$活动了一下手腕。",
+                "jp_neon_watch_live_9": "$self$顺手揉了揉被音响震得发闷的耳朵，朝$target$笑道：“站了这么久，找个地方歇会儿吧。”",
+                "jp_neon_watch_live_10": "“今天这场算中规中矩吧，有两首还挺好听的。”$self$随口评价了一句。",
+                "jp_neon_watch_live_11": "$self$看着散场的人群，自言自语道：“挤了一身汗，先出去透口气吧。”",
+                "jp_neon_watch_live_12": "“虽然站得腿有点酸，不过出来听听现场总比闷着强。”$self$舒了口气。",
+                "jp_neon_watch_live_Join_Refused_3": "“啊，不方便的话没关系，那我就不打扰你看演出了。”$self$停下脚步，礼貌地退开。",
+                "jp_neon_watch_live_Join_Refused_4": "“明白，那我去后面找个位子站着就好，你继续。”$self$冲$target$摆了摆手。",
+                "jp_neon_watch_live_Interrupt_1": "“哟，$target$，你也来看现场啊？台下挺挤的，往这边靠靠。”$self$冲来人招了招手。",
+                "jp_neon_watch_live_Interrupt_2": "$self$在喧闹的音乐声里偏过头看向$target$：“刚开演没多久，要一起听会儿吗？”",
+                "jp_neon_watch_live_Interrupt_3": "“这么巧在这儿碰上，$target$，站稳点别被人潮挤散了。”$self$大声招呼了一句。"
             }
         }
     }

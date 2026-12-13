@@ -1,0 +1,111 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_equipped_beads_self_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_equipped_beads_self_Begin_self_1",
+                                "pb_com_equipped_beads_self_Begin_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_equipped_beads_self_Begin_doer_1",
+                                "pb_com_equipped_beads_self_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_equipped_beads_self_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_equipped_beads_self_Refuse_order_1",
+                                "pb_com_equipped_beads_self_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_equipped_beads_self_Refuse_self_1",
+                                "pb_com_equipped_beads_self_Refuse_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_equipped_beads_self_Refuse_doer_1",
+                                "pb_com_equipped_beads_self_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_equipped_beads_self_Begin_self_1": "「唔啊……抓住拉环慢慢往外拉，一颗一颗滑出来的感觉太刺激了……」",
+                "pb_com_equipped_beads_self_Begin_self_2": "「哈啊……每拉出一颗，腰都在忍不住发颤……」",
+                "pb_com_equipped_beads_self_Begin_doer_1": "「唔……自己拉出后面的拉珠还要给你看……太羞耻了……」",
+                "pb_com_equipped_beads_self_Begin_doer_2": "「啊嗯……滑出来一颗了……」",
+                "pb_com_equipped_beads_self_Refuse_order_1": "「让我自己拉出来？我拒绝。」",
+                "pb_com_equipped_beads_self_Refuse_order_2": "「这种命令我不接受。」",
+                "pb_com_equipped_beads_self_Refuse_self_1": "「现在不想拉它。」",
+                "pb_com_equipped_beads_self_Refuse_self_2": "「先留着吧。」",
+                "pb_com_equipped_beads_self_Refuse_doer_1": "「不要，我拒绝。」",
+                "pb_com_equipped_beads_self_Refuse_doer_2": "「太刺激了，不行。」"
+            }
+        }
+    }
+}

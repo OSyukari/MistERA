@@ -1,0 +1,127 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_university_student_lesson",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_university_student_lesson_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 接受 ｜ 判定成功",
+                                    "responses": [
+                                        "pb_jp_university_student_lesson_2"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "thinking",
+                                        "relaxed"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "sad"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_university_student_lesson_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
+                                    "responses": [
+                                        "pb_jp_university_student_lesson_4"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "thinking",
+                                        "relaxed"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "sad"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_university_student_lesson_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_university_student_lesson_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_university_student_lesson_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_university_student_lesson_1": "教授语速太快，后半段笔记记得乱七八糟，$self$无奈地朝$target$苦笑。",
+                "pb_jp_university_student_lesson_2": "“这节课信息量挺大的，收获不少。”$self$合上电脑，神色颇为满意。",
+                "pb_jp_university_student_lesson_3": "有些概念还是云里雾里的，$self$叹了口气打算下课去翻资料。",
+                "pb_jp_university_student_lesson_4": "整堂大课的脉络都理清了，$self$收起讲义轻松走出教室。",
+                "pb_jp_university_student_lesson_Ongoing_1": "$self$快速记录着教授提到的参考书目，偶尔低声和$target$交流一句看法。",
+                "pb_jp_university_student_lesson_Ongoing_2": "$self$托着下巴思考着课上的论点，在页边记下自己的疑问。"
+            }
+        }
+    }
+}

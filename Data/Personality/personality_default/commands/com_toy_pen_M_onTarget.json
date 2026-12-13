@@ -117,18 +117,6 @@
                                 "com_toy_pen_M_onTarget_Begin_doer_2",
                                 "com_toy_pen_M_onTarget_Begin_doer_3"
                             ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "com_toy_pen_M_onTarget_Begin_fb_1",
-                                "com_toy_pen_M_onTarget_Begin_fb_2",
-                                "com_toy_pen_M_onTarget_Begin_fb_3"
-                            ]
                         }
                     ]
                 }
@@ -234,18 +222,6 @@
                                 "com_toy_pen_M_onTarget_Ongoing_doer_2",
                                 "com_toy_pen_M_onTarget_Ongoing_doer_3"
                             ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "com_toy_pen_M_onTarget_Ongoing_fb_1",
-                                "com_toy_pen_M_onTarget_Ongoing_fb_2",
-                                "com_toy_pen_M_onTarget_Ongoing_fb_3"
-                            ]
                         }
                     ]
                 }
@@ -337,6 +313,38 @@
                             "variants": [
                                 {
                                     "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 判定失败",
+                                    "extraSelfPortraitTags": [
+                                        "angry",
+                                        "disappointed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_toy_pen_M_onTarget_restrained_fail_1",
+                                        "pd_com_toy_pen_M_onTarget_restrained_fail_2"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireEPSuccessGTE": "Success"
+                                            },
+                                            "_comment": "受方（被束缚） ｜ 判定成功",
+                                            "extraSelfPortraitTags": [
+                                                "shy",
+                                                "awkward"
+                                            ],
+                                            "responses": [
+                                                "pd_com_toy_pen_M_onTarget_restrained_suc_1",
+                                                "pd_com_toy_pen_M_onTarget_restrained_suc_2"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "受方 ｜ 判定成功",
@@ -344,6 +352,22 @@
                                         "com_toy_pen_M_onTarget_rec_ok_1",
                                         "com_toy_pen_M_onTarget_rec_ok_2",
                                         "com_toy_pen_M_onTarget_rec_ok_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pd_com_toy_pen_M_onTarget_woken_1",
+                                        "pd_com_toy_pen_M_onTarget_woken_2"
                                     ]
                                 }
                             ],
@@ -377,18 +401,6 @@
                                 "com_toy_pen_M_onTarget_doer_1",
                                 "com_toy_pen_M_onTarget_doer_2",
                                 "com_toy_pen_M_onTarget_doer_3"
-                            ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "com_toy_pen_M_onTarget_fb_1",
-                                "com_toy_pen_M_onTarget_fb_2",
-                                "com_toy_pen_M_onTarget_fb_3"
                             ]
                         }
                     ]
@@ -533,18 +545,6 @@
                                 "com_toy_pen_M_onTarget_Climax_doer_2",
                                 "com_toy_pen_M_onTarget_Climax_doer_3"
                             ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（任何状态）",
-                            "responses": [
-                                "com_toy_pen_M_onTarget_Climax_fb_1",
-                                "com_toy_pen_M_onTarget_Climax_fb_2",
-                                "com_toy_pen_M_onTarget_Climax_fb_3"
-                            ]
                         }
                     ]
                 }
@@ -646,7 +646,13 @@
                 "com_toy_pen_M_onTarget_Climax_doer_3": "“唔……太兴奋了，竟然跟着一起去了……”",
                 "com_toy_pen_M_onTarget_Climax_fb_1": "“啊、啊啊……！被玩具顶到高潮了……不行了，去了——！”",
                 "com_toy_pen_M_onTarget_Climax_fb_2": "$self$浑身剧烈痉挛，紧紧咬着唇泄出高潮：“唔嗯……脑子一片空白……”",
-                "com_toy_pen_M_onTarget_Climax_fb_3": "“哈啊……口中一直在抽搐……饶了我吧……”"
+                "com_toy_pen_M_onTarget_Climax_fb_3": "“哈啊……口中一直在抽搐……饶了我吧……”",
+                "pd_com_toy_pen_M_onTarget_restrained_suc_1": "“唔嗯……明明被绑着，身体却有点放松下来了……”$self$低垂眼帘，声音轻得几乎听不见。",
+                "pd_com_toy_pen_M_onTarget_restrained_suc_2": "虽说手脚受限，但$target$的用器具触碰口腔意外地让$self$缓了口气，脸颊微微泛红。",
+                "pd_com_toy_pen_M_onTarget_restrained_fail_1": "“唔、别这样……绑着本来就难受！”$self$皱起眉头，在束缚里不安地扭了扭身子。",
+                "pd_com_toy_pen_M_onTarget_restrained_fail_2": "手脚被缚让$self$格外抵触这次用器具触碰口腔，眼神里满是委屈与不满。",
+                "pd_com_toy_pen_M_onTarget_woken_1": "“唔……刚才睡着了，怎么突然……”$self$迷迷糊糊睁开眼，看清是$target$后才慢慢回过神来。",
+                "pd_com_toy_pen_M_onTarget_woken_2": "被这阵动静弄醒，$self$揉了揉惺忪的睡眼，虽有些意外，还是默许了$target$继续。"
             }
         }
     }

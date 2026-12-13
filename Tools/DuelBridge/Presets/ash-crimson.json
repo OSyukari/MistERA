@@ -1,0 +1,21 @@
+{
+  "name": "Ash on Lacrima the Crimson Tears",
+  "description": "Ash stopped Lacrima from sending Engraver. Lacrima remains on the field.",
+  "deck": "EvilTwin.json",
+  "hand": [36326160],
+  "opponentHand": [14558128],
+  "prefix": [
+    { "action": "normal", "card": 36326160 },
+    { "action": "partner", "card": 36326160, "choices": [82699999] },
+    { "action": "summon", "card": 6636319, "materials": [36326160] },
+    { "action": "summon", "card": 2463794, "materials": [6636319] },
+    { "action": "summon", "card": 2463794, "cost": 2463794, "choices": [28803166] },
+    { "action": "send", "card": 28803166, "response": 14558128 }
+  ],
+  "targets": [
+    { "label": "Trouble Sunny", "card": 93672138 },
+    { "label": "Fiendsmith's Lacrima", "card": 46640168 },
+    { "label": "A Bao returns at End Phase", "card": 4731783, "returned": true },
+    { "label": "Chamber set", "card": 80801743, "zone": "BackRow", "set": true }
+  ]
+}

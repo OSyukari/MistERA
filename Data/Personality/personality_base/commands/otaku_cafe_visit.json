@@ -1,0 +1,347 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_cafe_visit",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_otaku_cafe_visit_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 接受 ｜ 判定成功",
+                                    "responses": [
+                                        "pb_otaku_cafe_visit_2"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "relaxed"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_otaku_cafe_visit_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
+                                    "responses": [
+                                        "pb_otaku_cafe_visit_4"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "relaxed"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_cafe_visit_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Begin_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Begin_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_cafe_visit_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_cafe_visit_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Tryjoin_1",
+                                "pb_otaku_cafe_visit_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Tryjoin_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_cafe_visit_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Joined_1",
+                                "pb_otaku_cafe_visit_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Joined_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_cafe_visit_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Join_Refused_1",
+                                "pb_otaku_cafe_visit_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Join_Refused_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_cafe_visit_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_otaku_cafe_visit_Join_doer_1",
+                                "pb_otaku_cafe_visit_Join_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "otaku_cafe_visit_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_otaku_cafe_visit_JoinFailed_doer_1",
+                                "pb_otaku_cafe_visit_JoinFailed_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_otaku_cafe_visit_1": "造型是挺好看，就是甜度稍微超标了点，$self$笑着朝$target$示意帮我分担一口。",
+                "pb_otaku_cafe_visit_2": "“气氛轻松，点心也意外地不错。”$self$放下杯子，神色惬意。",
+                "pb_otaku_cafe_visit_3": "店里有点热闹，不过坐着歇会儿倒也挺舒服，$self$结账起身。",
+                "pb_otaku_cafe_visit_4": "悠闲地消磨了一段好时光，整个人都放松下来了，$self$满意地离开。",
+                "pb_otaku_cafe_visit_Begin_1": "“菜单上的招牌看起来挺有意思，一起尝尝？”$self$翻着菜单和$target$笑道。",
+                "pb_otaku_cafe_visit_Begin_2": "$self$找了个靠窗的卡座坐下，点了份主题饮品和甜点。",
+                "pb_otaku_cafe_visit_Ongoing_1": "$self$打量着店里精致的装潢，和$target$聊着感兴趣的作品。",
+                "pb_otaku_cafe_visit_Ongoing_2": "$self$慢悠悠地品着饮品，享受这轻松又带点新鲜感的氛围。",
+                "pb_otaku_cafe_visit_Tryjoin_1": "“$target$，在在主题咖啡厅小坐呢？方便算我一个吗？”$self$走上前随口问道。",
+                "pb_otaku_cafe_visit_Tryjoin_2": "$self$看了一眼，“正好没事干，介不介意一起在主题咖啡厅小坐？”",
+                "pb_otaku_cafe_visit_Joined_1": "“行，那我就不客气了。”$self$顺势凑到$target$旁边一起在主题咖啡厅小坐。",
+                "pb_otaku_cafe_visit_Joined_2": "$self$笑着点点头，自然地加入进在主题咖啡厅小坐里来。",
+                "pb_otaku_cafe_visit_Join_Refused_1": "“行，不方便就算了，不打扰你在主题咖啡厅小坐了。”$self$摆摆手转身离开。",
+                "pb_otaku_cafe_visit_Join_Refused_2": "$self$耸了耸肩，“那我先去转转，你忙你的。”",
+                "pb_otaku_cafe_visit_Join_doer_1": "“来得正好，$target$，一起在主题咖啡厅小坐吧。”$self$往旁边让出块空地。",
+                "pb_otaku_cafe_visit_Join_doer_2": "$self$朝走过来的$target$扬了扬下巴，“正好缺个伴，一块来吧。”",
+                "pb_otaku_cafe_visit_Join_fb_1": "“过来吧，一起在主题咖啡厅小坐正好。”$self$朝$target$招呼道。",
+                "pb_otaku_cafe_visit_JoinFailed_doer_1": "“抱歉啊$target$，这边现在不太方便加人在主题咖啡厅小坐，改天吧。”$self$摇了摇头。",
+                "pb_otaku_cafe_visit_JoinFailed_doer_2": "$self$摊了摊手，“地方不太够用，这回先算了吧。”",
+                "pb_otaku_cafe_visit_JoinFailed_fb_1": "“不好意思，这边这会儿加不进来了，下次再约。”$self$朝$target$说道。"
+            }
+        }
+    }
+}

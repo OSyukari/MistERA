@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "com_furniture_wait_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_wait_5",
+                                        "com_furniture_wait_6",
+                                        "com_furniture_wait_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "com_furniture_wait_2"
+                                "com_furniture_wait_2",
+                                "com_furniture_wait_3",
+                                "com_furniture_wait_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_wait_Ongoing_1"
+                                "com_furniture_wait_Ongoing_1",
+                                "com_furniture_wait_Ongoing_3",
+                                "com_furniture_wait_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_wait_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_furniture_wait_Interrupt_1",
+                                "com_furniture_wait_Interrupt_2",
+                                "com_furniture_wait_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "com_furniture_wait_1": "(unimplemented)",
-                "com_furniture_wait_2": "(unimplemented)",
-                "com_furniture_wait_Ongoing_1": "(unimplemented)",
-                "com_furniture_wait_Ongoing_2": "(unimplemented)"
+                "com_furniture_wait_2": "“等得差不多了，总算能起身了。”",
+                "com_furniture_wait_Ongoing_1": "“$target$，我还在等人呢，你要有事可以先走。”",
+                "com_furniture_wait_Ongoing_2": "(unimplemented)",
+                "com_furniture_wait_3": "$self$活动了一下发酸的手腕，自顾自嘀咕了一句：“真够久的。”",
+                "com_furniture_wait_4": "“行，时间也到了，接着往下走吧。”",
+                "com_furniture_wait_Ongoing_3": "$self$百无聊赖地朝$target$抬了抬下巴，继续在原地候着。",
+                "com_furniture_wait_Ongoing_4": "“别站我旁边干看着呀，$target$。”",
+                "com_furniture_wait_5": "“等了这一阵，你那边也好了吗，$target$？”",
+                "com_furniture_wait_6": "$self$舒了口气，转过头看向身旁的$target$：“时间差不多了。”",
+                "com_furniture_wait_7": "“总算熬过去了，$target$，接下来咱们干什么？”",
+                "com_furniture_wait_Interrupt_1": "“哎，$target$？你刚好过来啦。”",
+                "com_furniture_wait_Interrupt_2": "$self$听见脚步声抬起头，见是$target$便挥了挥手：“我正这儿等着呢。”",
+                "com_furniture_wait_Interrupt_3": "“怎么了$target$，找我有事？”"
             }
         }
     }

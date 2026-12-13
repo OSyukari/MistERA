@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_hotel_rest_1"
+                                "jp_neon_hotel_rest_1",
+                                "jp_neon_hotel_rest_11",
+                                "jp_neon_hotel_rest_12"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_neon_hotel_rest_2"
+                                        "jp_neon_hotel_rest_2",
+                                        "jp_neon_hotel_rest_5",
+                                        "jp_neon_hotel_rest_6"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_neon_hotel_rest_3"
+                                "jp_neon_hotel_rest_3",
+                                "jp_neon_hotel_rest_7",
+                                "jp_neon_hotel_rest_8"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_neon_hotel_rest_4"
+                                        "jp_neon_hotel_rest_4",
+                                        "jp_neon_hotel_rest_9",
+                                        "jp_neon_hotel_rest_10"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_hotel_rest_Begin_1"
+                                "jp_neon_hotel_rest_Begin_1",
+                                "jp_neon_hotel_rest_Begin_3",
+                                "jp_neon_hotel_rest_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_hotel_rest_Ongoing_1"
+                                "jp_neon_hotel_rest_Ongoing_1",
+                                "jp_neon_hotel_rest_Ongoing_3",
+                                "jp_neon_hotel_rest_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,263 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_hotel_rest_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "jp_neon_hotel_rest_Tryjoin_1",
+                                "pd_jp_neon_hotel_rest_Tryjoin_2",
+                                "jp_neon_hotel_rest_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_neon_hotel_rest_Tryjoin_3",
+                                "jp_neon_hotel_rest_Tryjoin_4",
+                                "jp_neon_hotel_rest_Tryjoin_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_hotel_rest_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "jp_neon_hotel_rest_Joined_1",
+                                "pd_jp_neon_hotel_rest_Joined_2",
+                                "jp_neon_hotel_rest_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_neon_hotel_rest_Joined_3",
+                                "jp_neon_hotel_rest_Joined_4",
+                                "jp_neon_hotel_rest_Joined_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_hotel_rest_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "jp_neon_hotel_rest_Join_Refused_4",
+                                "pd_jp_neon_hotel_rest_Join_Refused_2",
+                                "jp_neon_hotel_rest_Join_Refused_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_neon_hotel_rest_Join_Refused_1",
+                                "jp_neon_hotel_rest_Join_Refused_2",
+                                "jp_neon_hotel_rest_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_hotel_rest_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_neon_hotel_rest_Join_doer_1",
+                                "pd_jp_neon_hotel_rest_Join_doer_2",
+                                "pd_jp_neon_hotel_rest_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_hotel_rest_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_neon_hotel_rest_JoinFailed_doer_1",
+                                "pd_jp_neon_hotel_rest_JoinFailed_doer_2",
+                                "pd_jp_neon_hotel_rest_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_hotel_rest_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_neon_hotel_rest_Interrupt_1",
+                                "jp_neon_hotel_rest_Interrupt_2",
+                                "jp_neon_hotel_rest_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_neon_hotel_rest_1": "(unimplemented)",
-                "jp_neon_hotel_rest_2": "(unimplemented)",
-                "jp_neon_hotel_rest_3": "(unimplemented)",
-                "jp_neon_hotel_rest_4": "(unimplemented)",
-                "jp_neon_hotel_rest_Begin_1": "(unimplemented)",
+                "jp_neon_hotel_rest_1": "“差不多到钟点了吧？虽然屋里挺暖和，也不能一直赖着。”$self$看了眼墙上的钟对$target$说。",
+                "jp_neon_hotel_rest_2": "“歇这一阵浑身都松快多了，这床垫还挺软和的。”$self$伸了个懒腰，转头对$target$笑了笑。",
+                "jp_neon_hotel_rest_3": "“钟点房时间快到了吧，虽然没睡沉，总归比一直在外头走强。”$self$低声自言自语。",
+                "jp_neon_hotel_rest_4": "“独自开间情侣房歇脚虽然有点怪，不过这大床躺着是真舒服。”$self$小声嘀咕着舒了口气。",
+                "jp_neon_hotel_rest_Begin_1": "“这屋里的暗红灯光晃得人怪不自在的……算了，先坐下喘口气吧。”$self$打量着四周的镜面墙，对$target$说道。",
                 "jp_neon_hotel_rest_Begin_2": "(unimplemented)",
-                "jp_neon_hotel_rest_Ongoing_1": "(unimplemented)",
-                "jp_neon_hotel_rest_Ongoing_2": "(unimplemented)"
+                "jp_neon_hotel_rest_Ongoing_1": "$self$靠在沙发上歇着，瞥见$target$站在旁边盯着自己，不禁问：“怎么了？你也累了就过来坐呀。”",
+                "jp_neon_hotel_rest_Ongoing_2": "(unimplemented)",
+                "pd_jp_neon_hotel_rest_Tryjoin_1": "“$target$，你在在旅馆休息吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_neon_hotel_rest_Tryjoin_2": "$self$探头看了看，“正好我也有点累，一起进屋歇会儿怎么样？”",
+                "pd_jp_neon_hotel_rest_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起在旅馆休息。",
+                "pd_jp_neon_hotel_rest_Joined_2": "$self$轻快地挪到空位上，松了口气：“终于能坐下来歇歇腿了。”",
+                "pd_jp_neon_hotel_rest_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你在旅馆休息了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_neon_hotel_rest_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢歇着。”",
+                "pd_jp_neon_hotel_rest_Join_doer_1": "“来得正好，$target$，外头走累了吧，进来坐着歇会儿。”$self$往旁边挪出一点空位招呼道。",
+                "pd_jp_neon_hotel_rest_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方进屋。",
+                "pd_jp_neon_hotel_rest_Join_fb_1": "“来吧，一起在旅馆休息正好。”$self$朝$target$笑了笑。",
+                "pd_jp_neon_hotel_rest_JoinFailed_doer_1": "“不好意思啊$target$，这间房现在不太方便再加人进来，下次吧。”$self$带着歉意摆摆手。",
+                "pd_jp_neon_hotel_rest_JoinFailed_doer_2": "$self$停顿了一下，“现在空间不太够，只能先这样了。”",
+                "pd_jp_neon_hotel_rest_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_neon_hotel_rest_5": "$self$靠在柔软的枕头上，神情比刚进来时舒展不少：“总算把乏劲缓过来了，你还想多待会儿吗？”",
+                "jp_neon_hotel_rest_6": "“屋里隔音好又暖和，差点真要睡过去了。”$self$揉了揉眼睛对$target$说。",
+                "jp_neon_hotel_rest_Begin_3": "$self$在床沿试着坐了一下，偏头看向$target$：“外头走得怪累的，先歇会再说。”",
+                "jp_neon_hotel_rest_Begin_4": "“情侣旅馆的房间就是花样多，连床头都摆着情趣用品呢。”$self$随手把背包搁到沙发边。",
+                "jp_neon_hotel_rest_7": "$self$看了眼天花板上的旋转彩灯，觉得晃眼，便移开视线准备收拾东西。",
+                "jp_neon_hotel_rest_8": "“歇是歇过来了，就是一个人待在这种房间里总觉得哪里怪怪的。”$self$叹了口气。",
+                "jp_neon_hotel_rest_Tryjoin_1": "“$target$，你在旅馆房间里歇着吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_neon_hotel_rest_Tryjoin_2": "“外头走累了吧？介意我也进来借个座歇歇脚吗？”$self$在门边停住问道。",
+                "jp_neon_hotel_rest_Ongoing_3": "“我只是借这屋子歇会儿脚，$target$你别用那种眼神看我。”$self$移开视线，语气有些无奈。",
+                "jp_neon_hotel_rest_Ongoing_4": "$self$换了个更舒服的姿势窝进靠垫里，朝$target$随口道：“离退房还有一会儿，你自便。”",
+                "jp_neon_hotel_rest_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你休息了。”$self$停下脚步，礼貌地退开。",
+                "jp_neon_hotel_rest_Join_Refused_2": "“行，那你好好歇着，我去别处转转。”$self$干脆地转过身。",
+                "jp_neon_hotel_rest_Join_Refused_3": "$self$收住步子：“没事，不添乱了。”",
+                "jp_neon_hotel_rest_Joined_1": "“太好了，那我就不客气啦。”$self$笑着走进来，在$target$旁边的沙发坐下。",
+                "jp_neon_hotel_rest_Joined_2": "“谢谢啊，外头走得脚都酸了，有地方靠一会儿真好。”$self$神情放松下来。",
+                "pd_jp_neon_hotel_rest_JoinFailed_doer_3": "“真不巧，今天这边不太方便留人，回头再约吧。”$self$略带抱歉地看了$target$一眼。",
+                "pd_jp_neon_hotel_rest_Join_doer_3": "“快进来吧，房间挺宽敞的，正好一起歇歇脚。”$self$朝沙发那边指了指。",
+                "jp_neon_hotel_rest_Join_Refused_4": "“啊，不方便的话没关系，那我就不打扰你休息了。”$self$停下脚步，礼貌地退开。",
+                "jp_neon_hotel_rest_Join_Refused_5": "“明白，那我不打扰你了，回头再聊。”$self$冲$target$摆了摆手。",
+                "jp_neon_hotel_rest_Tryjoin_3": "“$target$，你在旅馆休息吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_neon_hotel_rest_Tryjoin_4": "$self$往里看了一眼：“正好有空，方便一起歇会儿吗？”",
+                "jp_neon_hotel_rest_Tryjoin_5": "“这里地方挺宽敞，介意算我一个吗？”$self$走近了些问道。",
+                "jp_neon_hotel_rest_Joined_3": "“太好了，那我就不客气啦。”$self$笑着走进房间，在$target$旁边找了个位子歇脚。",
+                "jp_neon_hotel_rest_Joined_4": "$self$顺势坐下，朝$target$点了点头：“多谢，我稍微歇一会儿。”",
+                "jp_neon_hotel_rest_Joined_5": "“这屋里比外头清静多了，总算能喘口气。”$self$笑着说道。",
+                "jp_neon_hotel_rest_9": "$self$闭目养神了一阵，觉得脚底的酸胀散了大半，精神也好了些。",
+                "jp_neon_hotel_rest_10": "“隔音好就是清静，外头一点吵闹声都听不见。”$self$满意地整了整衣领。",
+                "jp_neon_hotel_rest_11": "$self$理了理坐皱的衣角，神情平静：“歇得差不多了，等会儿再决定去哪儿。”",
+                "jp_neon_hotel_rest_12": "“总觉得这种旅馆的气味太香了，待久了有点闷。”$self$推开一点窗缝透透气。",
+                "jp_neon_hotel_rest_Interrupt_1": "“呀，$target$？别误会，我只是进来找个安静地方歇会儿脚。”$self$看见推门进来的人，随口解释了一句。",
+                "jp_neon_hotel_rest_Interrupt_2": "$self$从沙发上抬起头看向$target$：“门没锁吗？有事的话直接说吧。”",
+                "jp_neon_hotel_rest_Interrupt_3": "“哟，$target$，你也是来开钟点房休息的？”$self$打了个招呼，神色自若。"
             }
         }
     }

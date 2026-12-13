@@ -1,0 +1,86 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_exchange_tokens_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_exchange_tokens_Ongoing_self_1",
+                                "pb_com_furniture_exchange_tokens_Ongoing_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_exchange_tokens_Ongoing_doer_1",
+                                "pb_com_furniture_exchange_tokens_Ongoing_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_exchange_tokens",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_exchange_tokens_self_1",
+                                "pb_com_furniture_exchange_tokens_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_exchange_tokens_doer_1",
+                                "pb_com_furniture_exchange_tokens_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_furniture_exchange_tokens_Ongoing_self_1": "「把代币清点好，放进兑换机里……」",
+                "pb_com_furniture_exchange_tokens_Ongoing_self_2": "「哗啦啦的，数量还不少。」",
+                "pb_com_furniture_exchange_tokens_Ongoing_doer_1": "「稍等一下，我在换代币呢。」",
+                "pb_com_furniture_exchange_tokens_Ongoing_doer_2": "「正数着呢，马上就好。」",
+                "pb_com_furniture_exchange_tokens_self_1": "「兑换好了，收起来吧。」",
+                "pb_com_furniture_exchange_tokens_self_2": "「清点无误，搞定了。」",
+                "pb_com_furniture_exchange_tokens_doer_1": "「换完啦，走吧。」",
+                "pb_com_furniture_exchange_tokens_doer_2": "「代币都兑好了，挺顺利的。」"
+            }
+        }
+    }
+}

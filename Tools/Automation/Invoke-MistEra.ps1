@@ -9,7 +9,8 @@ param(
     [switch]$PendingInheritance,
     [switch]$UpgradeReload,
     [switch]$SleepSpot,
-    [switch]$SleepVisitors
+    [switch]$SleepVisitors,
+    [switch]$CardDefinitions
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -23,6 +24,7 @@ if ($PendingInheritance) { $testName = 'CampaignInheritanceTests.PendingInherita
 if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedActBeforeEitherResumePath' }
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
+if ($CardDefinitions) { $testName = 'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
 
 function Assert-PlainPath([string]$Path) {

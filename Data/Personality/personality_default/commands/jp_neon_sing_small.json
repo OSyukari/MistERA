@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_sing_small_1"
+                                "jp_neon_sing_small_1",
+                                "jp_neon_sing_small_7",
+                                "jp_neon_sing_small_8"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_neon_sing_small_2"
+                                        "jp_neon_sing_small_2",
+                                        "jp_neon_sing_small_5",
+                                        "jp_neon_sing_small_6"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_neon_sing_small_3"
+                                "jp_neon_sing_small_3",
+                                "jp_neon_sing_small_11",
+                                "jp_neon_sing_small_12"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_neon_sing_small_4"
+                                        "jp_neon_sing_small_4",
+                                        "jp_neon_sing_small_9",
+                                        "jp_neon_sing_small_10"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_sing_small_Begin_1"
+                                "jp_neon_sing_small_Begin_1",
+                                "jp_neon_sing_small_Begin_3",
+                                "jp_neon_sing_small_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_sing_small_Ongoing_1"
+                                "jp_neon_sing_small_Ongoing_1",
+                                "jp_neon_sing_small_Ongoing_3",
+                                "jp_neon_sing_small_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,262 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_sing_small_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "jp_neon_sing_small_Tryjoin_1",
+                                "pd_jp_neon_sing_small_Tryjoin_2",
+                                "jp_neon_sing_small_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_neon_sing_small_Tryjoin_3",
+                                "jp_neon_sing_small_Tryjoin_4",
+                                "jp_neon_sing_small_Tryjoin_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_sing_small_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "jp_neon_sing_small_Joined_1",
+                                "pd_jp_neon_sing_small_Joined_2",
+                                "jp_neon_sing_small_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_neon_sing_small_Joined_3",
+                                "jp_neon_sing_small_Joined_4",
+                                "jp_neon_sing_small_Joined_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_sing_small_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_jp_neon_sing_small_Join_Refused_1",
+                                "pd_jp_neon_sing_small_Join_Refused_2",
+                                "jp_neon_sing_small_Join_Refused_4"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_neon_sing_small_Join_Refused_1",
+                                "jp_neon_sing_small_Join_Refused_2",
+                                "jp_neon_sing_small_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_sing_small_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_neon_sing_small_Join_doer_1",
+                                "pd_jp_neon_sing_small_Join_doer_2",
+                                "pd_jp_neon_sing_small_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_sing_small_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_neon_sing_small_JoinFailed_doer_1",
+                                "pd_jp_neon_sing_small_JoinFailed_doer_2",
+                                "pd_jp_neon_sing_small_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_sing_small_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_neon_sing_small_Interrupt_1",
+                                "jp_neon_sing_small_Interrupt_2",
+                                "jp_neon_sing_small_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_neon_sing_small_1": "(unimplemented)",
-                "jp_neon_sing_small_2": "(unimplemented)",
-                "jp_neon_sing_small_3": "(unimplemented)",
-                "jp_neon_sing_small_4": "(unimplemented)",
-                "jp_neon_sing_small_Begin_1": "(unimplemented)",
+                "jp_neon_sing_small_1": "“唱了这几首嗓子有点干了，先歇口气吧。”$self$把话筒搁到桌面上对$target$说。",
+                "jp_neon_sing_small_2": "“这小包厢音响效果比想的还好，唱起来一点不费劲。”$self$喝了口水，神情畅快地对$target$说。",
+                "jp_neon_sing_small_3": "“这首歌高音还是有点勉强，下回点低一点的调吧。”$self$轻轻清了清嗓子。",
+                "jp_neon_sing_small_4": "“小包厢一个人待着真自在，跑调了也没人听见。”$self$小声嘀咕着喝了口饮料。",
+                "jp_neon_sing_small_Begin_1": "“$target$，小包厢隔音还不错，咱们就随便点几首喜欢的唱吧。”$self$挪到点歌屏前。",
                 "jp_neon_sing_small_Begin_2": "(unimplemented)",
-                "jp_neon_sing_small_Ongoing_1": "(unimplemented)",
-                "jp_neon_sing_small_Ongoing_2": "(unimplemented)"
+                "jp_neon_sing_small_Ongoing_1": "$self$趁着前奏间隙瞄了$target$一眼：“包厢就这么大，别站门口干看着，进来坐呀。”",
+                "jp_neon_sing_small_Ongoing_2": "(unimplemented)",
+                "pd_jp_neon_sing_small_Tryjoin_1": "“$target$，你在在小包厢唱歌吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_neon_sing_small_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起进来唱几首怎么样？”",
+                "pd_jp_neon_sing_small_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起在小包厢唱歌。",
+                "pd_jp_neon_sing_small_Joined_2": "$self$轻快地挪到点歌屏前：“地方不大倒挺温馨，你想听什么我帮你点。”",
+                "pd_jp_neon_sing_small_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你在小包厢唱歌了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_neon_sing_small_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢唱。”",
+                "pd_jp_neon_sing_small_Join_doer_1": "“来得正好，$target$，小包厢虽然紧凑，坐你一个还是绰绰有余的。”$self$往里挪出一点空位招呼道。",
+                "pd_jp_neon_sing_small_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方进门。",
+                "pd_jp_neon_sing_small_Join_fb_1": "“来吧，一起在小包厢唱歌正好。”$self$朝$target$笑了笑。",
+                "pd_jp_neon_sing_small_JoinFailed_doer_1": "“不好意思啊$target$，小包厢太窄了，实在坐不下更多人，下次吧。”$self$带着歉意摆摆手。",
+                "pd_jp_neon_sing_small_JoinFailed_doer_2": "$self$停顿了一下，“现在座位不太够，只能先这样了。”",
+                "pd_jp_neon_sing_small_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_neon_sing_small_5": "$self$刚收住尾音，笑着转向$target$：“刚才那段合声挺默契的嘛，再来一首？”",
+                "jp_neon_sing_small_6": "“唱完整个人都轻快了不少，果然还是小包厢自在。”$self$靠在沙发垫上说道。",
+                "jp_neon_sing_small_7": "$self$揉了揉喉咙，朝$target$微微一笑：“刚才有几句没跟上拍，你别笑话我。”",
+                "jp_neon_sing_small_8": "“时间过得挺快，点歌单都快翻到底了。”$self$低头看了看屏幕。",
+                "jp_neon_sing_small_Joined_1": "“太好了，那我就不客气啦。”$self$笑着进门，在$target$旁边的沙发坐下。",
+                "jp_neon_sing_small_Joined_2": "“谢啦，正好想找个地方唱两首解解闷。”$self$顺手拿起一只话筒。",
+                "jp_neon_sing_small_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你唱歌了。”$self$停下脚步，礼貌地退开。",
+                "jp_neon_sing_small_Join_Refused_2": "“行，那你慢慢唱，我去别处逛逛。”$self$干脆地转过身。",
+                "jp_neon_sing_small_Join_Refused_3": "$self$收住步子：“没事，不添乱了。”",
+                "pd_jp_neon_sing_small_Join_doer_3": "“快进来吧，桌上有话筒，想唱什么自己点。”$self$朝点歌屏指了指。",
+                "jp_neon_sing_small_9": "$self$看着屏幕上的评分笑了笑：“嗯，这首比上次唱得稳多了。”",
+                "jp_neon_sing_small_10": "“总算唱爽了，积了一天的闷气都散出去不少。”$self$满意地舒了口气。",
+                "jp_neon_sing_small_Tryjoin_1": "“$target$，你在小包厢唱歌吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_neon_sing_small_Tryjoin_2": "“小包厢还挤得下一个人不？我也想过来凑个热闹。”$self$在门边问了一句。",
+                "jp_neon_sing_small_11": "$self$看了眼包厢里小小的茶几，自言自语道：“唱累了，歇会儿就走吧。”",
+                "jp_neon_sing_small_12": "“喉咙稍微有点紧，还是不硬撑着连唱了。”$self$把麦克风放平。",
+                "jp_neon_sing_small_Begin_3": "$self$调了调话筒音量，偏头问$target$：“你先唱还是我先来？”",
+                "jp_neon_sing_small_Begin_4": "“地方虽然小了点，不过两三个人待着正舒服，不用拘束。”$self$冲$target$笑了笑。",
+                "jp_neon_sing_small_Tryjoin_3": "“$target$，你在小包厢唱歌吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_neon_sing_small_Tryjoin_4": "$self$往里看了一眼：“正好有空，方便算我一个吗？”",
+                "jp_neon_sing_small_Tryjoin_5": "“介意小包厢里多加一个人一起唱吗？”$self$走近了些问道。",
+                "pd_jp_neon_sing_small_JoinFailed_doer_3": "“真不巧，这间屋已经满了，回头换个大包厢再约。”$self$略带抱歉地看了$target$一眼。",
+                "jp_neon_sing_small_Join_Refused_4": "“明白，小包厢确实坐不了太多人，那我先走了。”$self$冲$target$摆了摆手。",
+                "jp_neon_sing_small_Ongoing_3": "“我唱这首的时候你别盯着我看，$target$，怪让人分神的。”$self$手握着麦说了一句。",
+                "jp_neon_sing_small_Ongoing_4": "$self$朝旁观的$target$扬了扬下巴，示意桌上的点歌平板随便按，自己又继续唱下去。",
+                "jp_neon_sing_small_Joined_3": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边，一起准备唱歌。",
+                "jp_neon_sing_small_Joined_4": "$self$坐到旁边的空位，朝$target$点点头：“多谢，我这就挑歌。”",
+                "jp_neon_sing_small_Joined_5": "“两三个人挤小包厢反而更有氛围，咱们开始吧。”$self$笑着说道。",
+                "jp_neon_sing_small_Interrupt_1": "“呀，$target$？门没关严让你听见啦，进来坐会儿不？”$self$放下话筒看向门口。",
+                "jp_neon_sing_small_Interrupt_2": "$self$冲$target$点了点头：“我刚在这儿练歌呢，有事直接进来说就行。”",
+                "jp_neon_sing_small_Interrupt_3": "“吓我一跳，$target$，外头走廊声音这么透吗？”$self$顺手按了下暂停键。"
             }
         }
     }

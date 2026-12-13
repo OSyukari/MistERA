@@ -1,0 +1,8 @@
+{
+  "name": "One-branch budget",
+  "description": "The search can explore only one branch. A miss leaves the target unresolved.",
+  "deck": "EvilTwin.json",
+  "hand": [36326160],
+  "budget": 1,
+  "targets": [{ "label": "Trouble Sunny", "card": 93672138 }]
+}

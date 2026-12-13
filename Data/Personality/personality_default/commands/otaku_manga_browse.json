@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_manga_browse_1"
+                                "otaku_manga_browse_1",
+                                "otaku_manga_browse_9",
+                                "otaku_manga_browse_10"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "otaku_manga_browse_2"
+                                        "otaku_manga_browse_2",
+                                        "otaku_manga_browse_5",
+                                        "otaku_manga_browse_6"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "otaku_manga_browse_3"
+                                "otaku_manga_browse_3",
+                                "otaku_manga_browse_11",
+                                "otaku_manga_browse_12"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "otaku_manga_browse_4"
+                                        "otaku_manga_browse_4",
+                                        "otaku_manga_browse_7",
+                                        "otaku_manga_browse_8"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_manga_browse_Begin_1"
+                                "otaku_manga_browse_Begin_1",
+                                "otaku_manga_browse_Begin_3",
+                                "otaku_manga_browse_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_manga_browse_Ongoing_1"
+                                "otaku_manga_browse_Ongoing_1",
+                                "otaku_manga_browse_Ongoing_3",
+                                "otaku_manga_browse_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,261 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_manga_browse_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_otaku_manga_browse_Tryjoin_1",
+                                "pd_otaku_manga_browse_Tryjoin_2",
+                                "otaku_manga_browse_Tryjoin_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_otaku_manga_browse_Tryjoin_1",
+                                "otaku_manga_browse_Tryjoin_1",
+                                "otaku_manga_browse_Tryjoin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_manga_browse_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "otaku_manga_browse_Joined_4",
+                                "pd_otaku_manga_browse_Joined_2",
+                                "otaku_manga_browse_Joined_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "otaku_manga_browse_Joined_1",
+                                "otaku_manga_browse_Joined_2",
+                                "otaku_manga_browse_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_manga_browse_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "otaku_manga_browse_Join_Refused_4",
+                                "pd_otaku_manga_browse_Join_Refused_2",
+                                "otaku_manga_browse_Join_Refused_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "otaku_manga_browse_Join_Refused_1",
+                                "otaku_manga_browse_Join_Refused_2",
+                                "otaku_manga_browse_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_manga_browse_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_otaku_manga_browse_Join_doer_1",
+                                "pd_otaku_manga_browse_Join_doer_2",
+                                "pd_otaku_manga_browse_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_manga_browse_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_otaku_manga_browse_JoinFailed_doer_1",
+                                "pd_otaku_manga_browse_JoinFailed_doer_2",
+                                "pd_otaku_manga_browse_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_manga_browse_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "otaku_manga_browse_Interrupt_1",
+                                "otaku_manga_browse_Interrupt_2",
+                                "otaku_manga_browse_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "otaku_manga_browse_1": "(unimplemented)",
-                "otaku_manga_browse_2": "(unimplemented)",
-                "otaku_manga_browse_3": "(unimplemented)",
-                "otaku_manga_browse_4": "(unimplemented)",
-                "otaku_manga_browse_Begin_1": "(unimplemented)",
+                "otaku_manga_browse_1": "“翻了半天，好多都是我看过的老番外，没找到想追的新本。”$self$把书插回架上，朝$target$摊了摊手。",
+                "otaku_manga_browse_2": "“这本的剧情转折太绝了，差点想当场买两本收藏。”$self$把书捧在手里，兴致勃勃地向$target$推荐。",
+                "otaku_manga_browse_3": "“想找的那几本全都被借走或卖空了，白跑一趟。”$self$把空位旁的书顺手推齐，有些扫兴。",
+                "otaku_manga_browse_4": "“总算找到绝版的那一卷了，今天运气真不赖。”$self$把书小心放回展架上，心里记好了书名。",
+                "otaku_manga_browse_Begin_1": "“这排新刊的封面画得不错，你想看哪一类？”$self$顺手挑了一本，转头问$target$。",
                 "otaku_manga_browse_Begin_2": "(unimplemented)",
-                "otaku_manga_browse_Ongoing_1": "(unimplemented)",
-                "otaku_manga_browse_Ongoing_2": "(unimplemented)"
+                "otaku_manga_browse_Ongoing_1": "$self$察觉到$target$在旁边站着，随手把书脊转过来给对方看了一眼：“这本画风挺有意思的，你要看吗？”",
+                "otaku_manga_browse_Ongoing_2": "(unimplemented)",
+                "pd_otaku_manga_browse_Tryjoin_1": "“$target$，你在逛漫画店吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_otaku_manga_browse_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起逛逛书架怎么样？”",
+                "pd_otaku_manga_browse_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起逛漫画店。",
+                "pd_otaku_manga_browse_Joined_2": "$self$轻快地挪到书架前，“有找到什么值得推荐的吗？”",
+                "pd_otaku_manga_browse_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你逛漫画店了。”$self$停下脚步，礼貌地退开。",
+                "pd_otaku_manga_browse_Join_Refused_2": "$self$点点头，“好吧，那我去别排书架看看，你慢慢逛。”",
+                "pd_otaku_manga_browse_Join_doer_1": "“来得正好，$target$，刚翻到一本挺有意思的，一起看看？”$self$挪出一点空位招呼道。",
+                "pd_otaku_manga_browse_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手：“这边新刊挺多的，过来一起挑。”",
+                "pd_otaku_manga_browse_Join_fb_1": "“来吧，一起逛漫画店正好。”$self$朝$target$笑了笑。",
+                "pd_otaku_manga_browse_JoinFailed_doer_1": "“不好意思啊$target$，这条过道太窄了，不太方便一起挤着看，下次吧。”$self$带着歉意摆摆手。",
+                "pd_otaku_manga_browse_JoinFailed_doer_2": "$self$停顿了一下，“这边现在不太好加人，只能先各自逛各自的了，抱歉。”",
+                "pd_otaku_manga_browse_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "otaku_manga_browse_5": "$self$小心合上书页：“难得淘到这么合口味的连载，你那边找到什么好东西了吗？”",
+                "otaku_manga_browse_6": "“果然还是实体翻页的感觉舒服，画风也稳。”$self$满足地将书放回原位，看向$target$。",
+                "otaku_manga_browse_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你了。”$self$停下脚步，礼貌地退开。",
+                "otaku_manga_browse_Join_Refused_2": "$self$笑了笑，“没事，你先挑着，我去别的区转转。”",
+                "otaku_manga_browse_Join_Refused_3": "“了解，那就不凑一块了。”$self$摆摆手，往另一侧书架走开。",
+                "otaku_manga_browse_Join_Refused_4": "“啊，不方便的话没关系，那我就不打扰你挑书了。”$self$停下脚步，礼貌地退开。",
+                "otaku_manga_browse_Join_Refused_5": "“行，那我不打扰你了。”$self$顺势往旁边的过道走去。",
+                "otaku_manga_browse_7": "“这本分镜画得真流畅，一口气翻完好过瘾。”$self$舒了口气，意犹未尽地合上封面。",
+                "otaku_manga_browse_8": "“没想到同人区里还藏着这种宝藏画集，下次再来补完。”$self$满意地整理好书角。",
+                "otaku_manga_browse_9": "$self$揉了揉眼睛：“字体排得有点密，看久了头晕，你挑到喜欢的了吗？”",
+                "otaku_manga_browse_10": "“封面倒是挺吸引人的，内容稍微平淡了点。”$self$摇摇头，把书放回原处。",
+                "pd_otaku_manga_browse_Join_doer_3": "“一个人逛半天了，有你搭个伴刚好。”$self$往旁边让了半步。",
+                "otaku_manga_browse_Tryjoin_1": "$self$朝书架那边望了一眼，“正好顺路，一起看看漫画怎么样？”",
+                "otaku_manga_browse_Tryjoin_2": "“一个人逛书店怪无聊的，”$self$停下脚步，“方便加我一个吗？”",
+                "otaku_manga_browse_Ongoing_3": "“别光盯着我翻书啊$target$，”$self$头也不抬地笑了笑，“那边刚上了新刊，你自己也挑挑看。”",
+                "otaku_manga_browse_Ongoing_4": "$self$正看到关键页，听见身旁有动静才偏过头：“怎么了？这本我还得再看几页才放回去。”",
+                "pd_otaku_manga_browse_JoinFailed_doer_3": "“真不巧，我手里这几本刚想看完放回去，等会儿再聊吧$target$。”$self$朝对方耸了耸肩。",
+                "otaku_manga_browse_Joined_1": "“太好了，那我就不客气了。”$self$笑着走到$target$身边，一起逛起书架。",
+                "otaku_manga_browse_Joined_2": "$self$点点头，“谢啦，刚好我也想找几本新刊看看。”",
+                "otaku_manga_browse_Joined_3": "“那我就一起逛啦，待会儿交流下各自翻到的好东西。”$self$兴致不错地望向书架。",
+                "otaku_manga_browse_Begin_3": "$self$沿着书脊慢慢扫过去：“每次来都能翻出几本没见过的小册子，你也随便挑。”",
+                "otaku_manga_browse_Begin_4": "“我先去那边同人区逛一圈，有好看的待会儿换着看。”$self$朝$target$偏了偏头。",
+                "otaku_manga_browse_Joined_4": "“太好了，那我就不客气了。”$self$笑着走到$target$身边，顺手看起同一排的书脊。",
+                "otaku_manga_browse_Joined_5": "“行，那我们分头扫一眼，看到好看的互相叫一声。”$self$很快投入了挑书的节奏。",
+                "otaku_manga_browse_11": "“翻了几本试阅都不太对胃口，还是算了吧。”$self$打了个哈欠，将书放回原格。",
+                "otaku_manga_browse_12": "“站着看了半天腿都酸了，结果也没挑出特别想买的。”$self$活动了一下脚踝，转身离开书架。",
+                "otaku_manga_browse_Tryjoin_3": "“听说最近上了不少新刊，”$self$站在过道旁问$target$，“不介意的话，一起翻翻看吧？”",
+                "otaku_manga_browse_Interrupt_1": "“呀，$target$你也来逛书架啊？”$self$把刚翻完的一页合上，朝来人打了声招呼。",
+                "otaku_manga_browse_Interrupt_2": "$self$抬头看见$target$走近，顺手把书往一旁倾斜了些：“怎么了，也在找哪本新刊吗？”",
+                "otaku_manga_browse_Interrupt_3": "“还以为是谁呢，”$self$见到$target$后笑了一下，“刚翻到几本挺有趣的，要不要看看？”"
             }
         }
     }

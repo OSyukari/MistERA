@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_sports_center_clean_equipment",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_clean_equipment_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "sad"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_clean_equipment_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "sad"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_sports_center_clean_equipment_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_clean_equipment_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_clean_equipment_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_sports_center_clean_equipment_1": "杠铃片搬来搬去挺沉的，干完这趟胳膊都酸了，$self$甩了甩手。",
+                "pb_jp_sports_center_clean_equipment_2": "有几处顽固污渍擦了好久，$self$喘了口气直起腰。",
+                "pb_jp_sports_center_clean_equipment_Ongoing_1": "$self$把用完的器械逐一擦净归位，动作利落。",
+                "pb_jp_sports_center_clean_equipment_Ongoing_2": "$self$顺手检查了垫子和把手的磨损情况，擦得锃亮。"
+            }
+        }
+    }
+}

@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "otaku_gamemaster_duty_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "otaku_gamemaster_duty_5",
+                                        "otaku_gamemaster_duty_6",
+                                        "otaku_gamemaster_duty_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "otaku_gamemaster_duty_2"
+                                "otaku_gamemaster_duty_2",
+                                "otaku_gamemaster_duty_3",
+                                "otaku_gamemaster_duty_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_gamemaster_duty_Ongoing_1"
+                                "otaku_gamemaster_duty_Ongoing_1",
+                                "otaku_gamemaster_duty_Ongoing_3",
+                                "otaku_gamemaster_duty_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_gamemaster_duty_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "otaku_gamemaster_duty_Interrupt_1",
+                                "otaku_gamemaster_duty_Interrupt_2",
+                                "otaku_gamemaster_duty_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "otaku_gamemaster_duty_1": "(unimplemented)",
-                "otaku_gamemaster_duty_2": "(unimplemented)",
-                "otaku_gamemaster_duty_Ongoing_1": "(unimplemented)",
-                "otaku_gamemaster_duty_Ongoing_2": "(unimplemented)"
+                "otaku_gamemaster_duty_2": "“配件总算一盒不落都对上数了，接下来可以直接借出。”$self$盖上最后一个收纳盒，长舒一口气。",
+                "otaku_gamemaster_duty_Ongoing_1": "$self$把散落的骰子拨回格子里，瞥了眼站在旁边的$target$：“怎么了，也在找哪款桌游吗？”",
+                "otaku_gamemaster_duty_Ongoing_2": "(unimplemented)",
+                "otaku_gamemaster_duty_3": "“这本旧规则书的边角都起毛了，得记下来提醒店长换一本。”$self$合上册子，顺手擦了擦桌面。",
+                "otaku_gamemaster_duty_4": "“总算把混在一起的牌组全分开了，比想象中还费工夫。”$self$活动了一下手指，把盒盖压紧。",
+                "otaku_gamemaster_duty_Ongoing_3": "“这一盒好像少了一枚标记物……”$self$一边低头在桌角翻找，一边对$target$随口道，“你脚边有没有看到？”",
+                "otaku_gamemaster_duty_Ongoing_4": "$self$手头正忙着核对清单，抽空朝$target$点了点头：“稍微等我一下，这几盒点完就空了。”",
+                "otaku_gamemaster_duty_5": "“这边总算都归置妥当了，辛苦啦$target$。”$self$拍拍手上的灰，把最后一盒推回架上。",
+                "otaku_gamemaster_duty_6": "$self$合上登记本看向$target$：“配件和规则书都检查完了，你那边也忙得差不多了吧？”",
+                "otaku_gamemaster_duty_7": "“终于能喘口气了，”$self$伸了个懒腰，朝$target$笑道，“这批桌游比平时还乱，幸好都理顺了。”",
+                "otaku_gamemaster_duty_Interrupt_1": "“呀，$target$？正好我在理货，先别踩到地上的盒子哦。”$self$抬头朝来人提醒了一句。",
+                "otaku_gamemaster_duty_Interrupt_2": "$self$把手里的规则书先搁在桌上，看向走近的$target$：“怎么过来了？要借哪款桌游吗？”",
+                "otaku_gamemaster_duty_Interrupt_3": "“吓我一跳，”$self$稳住手里差点滑落的棋盘盒，“$target$找我有事，还是随便逛逛？”"
             }
         }
     }

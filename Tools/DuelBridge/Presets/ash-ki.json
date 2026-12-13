@@ -1,0 +1,16 @@
+{
+  "name": "Ash on Ki-sikil",
+  "description": "Ash negated Ki-sikil's partner effect. The Normal Summon and the effect are both spent.",
+  "deck": "EvilTwin.json",
+  "hand": [36326160],
+  "opponentHand": [14558128],
+  "prefix": [
+    { "action": "normal", "card": 36326160 },
+    { "action": "partner", "card": 36326160, "response": 14558128 }
+  ],
+  "targets": [
+    { "label": "Trouble Sunny", "card": 93672138 },
+    { "label": "Desirae equipped with Sequence", "card": 82135803, "equippedWith": 49867899 },
+    { "label": "A Bao returns at End Phase", "card": 4731783, "returned": true }
+  ]
+}

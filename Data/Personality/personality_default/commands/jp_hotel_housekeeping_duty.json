@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_hotel_housekeeping_duty_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_hotel_housekeeping_duty_5",
+                                        "jp_hotel_housekeeping_duty_6",
+                                        "jp_hotel_housekeeping_duty_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_hotel_housekeeping_duty_2"
+                                "jp_hotel_housekeeping_duty_2",
+                                "jp_hotel_housekeeping_duty_3",
+                                "jp_hotel_housekeeping_duty_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_hotel_housekeeping_duty_Ongoing_1"
+                                "jp_hotel_housekeeping_duty_Ongoing_1",
+                                "jp_hotel_housekeeping_duty_Ongoing_3",
+                                "jp_hotel_housekeeping_duty_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_hotel_housekeeping_duty_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_hotel_housekeeping_duty_Interrupt_1",
+                                "jp_hotel_housekeeping_duty_Interrupt_2",
+                                "jp_hotel_housekeeping_duty_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_hotel_housekeeping_duty_1": "(unimplemented)",
-                "jp_hotel_housekeeping_duty_2": "(unimplemented)",
-                "jp_hotel_housekeeping_duty_Ongoing_1": "(unimplemented)",
-                "jp_hotel_housekeeping_duty_Ongoing_2": "(unimplemented)"
+                "jp_hotel_housekeeping_duty_2": "“床单铺平、垃圾清完，这间房总算收拾利索了。”$self$把擦手布折好挂回清洁车边。",
+                "jp_hotel_housekeeping_duty_Ongoing_1": "$self$把脏毛巾扔进收纳袋，瞥见$target$站在门口：“小心脚下有水，先别踩进来。”",
+                "jp_hotel_housekeeping_duty_Ongoing_2": "(unimplemented)",
+                "jp_hotel_housekeeping_duty_Ongoing_3": "“我这儿还在换床单呢，$target$你站在那儿看，是有什么事？”$self$手下利落地抻平被角。",
+                "jp_hotel_housekeeping_duty_Ongoing_4": "$self$擦完桌面，顺口对旁观的$target$道：“等我把这几样备品补齐就好，很快的。”",
+                "jp_hotel_housekeeping_duty_3": "$self$环视了一圈整洁的房间，低声念叨：“还有下一间呢，动作得再快点。”",
+                "jp_hotel_housekeeping_duty_4": "“总算弄完这屋了，比刚才那间省事不少。”$self$扶着清洁车把手，顺了口气。",
+                "jp_hotel_housekeeping_duty_5": "“总算全部收拾完了，手臂都酸了。”$self$靠在清洁车旁，对$target$笑了笑。",
+                "jp_hotel_housekeeping_duty_6": "$self$把用完的喷壶放回篮筐，转向$target$：“这批房间比想象中干净，没太费工夫。”",
+                "jp_hotel_housekeeping_duty_7": "“床品和备品都补齐了，接下来总算能喘口气。”$self$拍了拍手上的灰。",
+                "jp_hotel_housekeeping_duty_Interrupt_1": "“呀，$target$，我刚在打扫这间房，没挡着你路吧？”$self$停下手里的活看向门口。",
+                "jp_hotel_housekeeping_duty_Interrupt_2": "$self$往旁边让了半步，把清洁车拉近自己这边：“有事找我吗？”",
+                "jp_hotel_housekeeping_duty_Interrupt_3": "“地板刚拖过还有点滑，$target$你进来可得留神脚下。”$self$提醒了一句。"
             }
         }
     }

@@ -1,0 +1,488 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_ingestStomach",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestStomach_10",
+                                        "com_furniture_ingestStomach_11",
+                                        "com_furniture_ingestStomach_12"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestStomach_25"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestStomach_13",
+                                        "com_furniture_ingestStomach_14",
+                                        "com_furniture_ingestStomach_15"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestStomach_26"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestStomach_16",
+                                        "com_furniture_ingestStomach_17",
+                                        "com_furniture_ingestStomach_18"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestStomach_27"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestStomach_1",
+                                        "com_furniture_ingestStomach_2",
+                                        "com_furniture_ingestStomach_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestStomach_7",
+                                        "com_furniture_ingestStomach_8",
+                                        "com_furniture_ingestStomach_9"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestStomach_4",
+                                "com_furniture_ingestStomach_5",
+                                "com_furniture_ingestStomach_6"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "自己（单人） → 自己 ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestStomach_22",
+                                "com_furniture_ingestStomach_23",
+                                "com_furniture_ingestStomach_24"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受（受方无法行动时也成立）",
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestStomach_doer_1",
+                                "pd_com_furniture_ingestStomach_doer_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "自己（单人） → 玩家 ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestStomach_19",
+                                "com_furniture_ingestStomach_20",
+                                "com_furniture_ingestStomach_21"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "com_furniture_ingestStomach_28"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_ingestStomach_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestStomach_Begin_4",
+                                        "com_furniture_ingestStomach_Begin_5",
+                                        "com_furniture_ingestStomach_Begin_6"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestStomach_Begin_16"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestStomach_Begin_7",
+                                        "com_furniture_ingestStomach_Begin_8",
+                                        "com_furniture_ingestStomach_Begin_9"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestStomach_Begin_17"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestStomach_Begin_13",
+                                        "com_furniture_ingestStomach_Begin_14",
+                                        "com_furniture_ingestStomach_Begin_15"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestStomach_Begin_18"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestStomach_Begin_1",
+                                "com_furniture_ingestStomach_Begin_2",
+                                "com_furniture_ingestStomach_Begin_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestStomach_Begin_10",
+                                        "com_furniture_ingestStomach_Begin_11",
+                                        "com_furniture_ingestStomach_Begin_12"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受（受方无法行动时也成立）",
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestStomach_Begin_doer_1",
+                                "pd_com_furniture_ingestStomach_Begin_doer_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "com_furniture_ingestStomach_Begin_19"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_ingestStomach_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestStomach_Interrupt_4",
+                                "com_furniture_ingestStomach_Interrupt_5",
+                                "com_furniture_ingestStomach_Interrupt_6"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestStomach_Interrupt_7",
+                                "com_furniture_ingestStomach_Interrupt_8",
+                                "com_furniture_ingestStomach_Interrupt_9"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_ingestStomach_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "受方 → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestStomach_Ongoing_1",
+                                        "com_furniture_ingestStomach_Ongoing_2",
+                                        "com_furniture_ingestStomach_Ongoing_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestStomach_Ongoing_7"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受（受方无法行动时也成立）",
+                            "extraSelfPortraitTags": [
+                                "relaxed",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestStomach_Ongoing_doer_1",
+                                "pd_com_furniture_ingestStomach_Ongoing_doer_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "自己（单人） → 玩家 ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestStomach_Ongoing_4",
+                                "com_furniture_ingestStomach_Ongoing_5",
+                                "com_furniture_ingestStomach_Ongoing_6"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "com_furniture_ingestStomach_Ongoing_8"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_furniture_ingestStomach_1": "“咳咳……被绑着吞东西真难受，慢点行不行？”",
+                "com_furniture_ingestStomach_2": "$self$仰着脖子把东西全咽下去，喘了口气：“行了吧？”",
+                "com_furniture_ingestStomach_3": "“喂完了就帮我擦擦嘴角，手又够不着。”",
+                "com_furniture_ingestStomach_4": "“唔，已经咽下去了，剩下的我自己来就行。”",
+                "com_furniture_ingestStomach_5": "$self$咽下最后一口，抬手擦了擦嘴角：“好了。”",
+                "com_furniture_ingestStomach_6": "“总算吞进去了……差点呛到。”",
+                "com_furniture_ingestStomach_7": "“唔……怎么睡着睡着就被喂了东西……”$self$揉着眼睛清醒过来。",
+                "com_furniture_ingestStomach_8": "刚醒来的$self$还有些迷糊，舔了舔嘴唇才反应过来：“刚才给我吃了什么？”",
+                "com_furniture_ingestStomach_9": "$self$含糊地咳嗽了两声，撑起身子看向$target$：“下次别趁我睡着喂啊。”",
+                "com_furniture_ingestStomach_10": "时停中的$self$神态丝毫未变，仿佛刚才什么都没发生过。",
+                "com_furniture_ingestStomach_11": "$self$依旧维持着定格的姿势，嘴边还留着一点未擦净的痕迹。",
+                "com_furniture_ingestStomach_12": "时间尚未流动，$self$对刚刚吞下肚的东西一无所知。",
+                "com_furniture_ingestStomach_13": "昏迷中的$self$喉间微动，将喂进来的东西被动地咽了下去。",
+                "com_furniture_ingestStomach_14": "$self$依旧闭着眼毫无动静，只是嘴角还残留着一点湿痕。",
+                "com_furniture_ingestStomach_15": "失去意识的$self$没有任何反应，被喂下的东西已经滑进了胃里。",
+                "com_furniture_ingestStomach_16": "睡梦中的$self$本能地咽了口唾沫，随即便把东西吞了下去。",
+                "com_furniture_ingestStomach_17": "$self$在睡梦中轻轻抿了抿嘴，又歪过头继续沉睡。",
+                "com_furniture_ingestStomach_18": "呼吸依旧绵长均匀，$self$似乎并未被这阵喂食惊醒。",
+                "com_furniture_ingestStomach_19": "“我这边已经咽下去了，$target$，你呢？”",
+                "com_furniture_ingestStomach_20": "$self$吞下嘴里的东西，偏头看向一旁的$target$：“感觉怎么样？”",
+                "com_furniture_ingestStomach_21": "“好了，都吃进肚里了。”",
+                "com_furniture_ingestStomach_22": "“嗯……味道怪怪的，好在咽下去了。”",
+                "com_furniture_ingestStomach_23": "$self$把嘴里的东西吞进肚里，顺手擦了擦唇角。",
+                "com_furniture_ingestStomach_24": "“总算吃完了，先歇一会儿看看感觉。”",
+                "com_furniture_ingestStomach_25": "时间静止着，$self$维持着定格的姿态，对刚刚咽下的东西一无所知。",
+                "com_furniture_ingestStomach_26": "昏迷中的$self$毫无反应，只是被动地咽下了送进嘴里的东西。",
+                "com_furniture_ingestStomach_27": "熟睡中的$self$呼吸绵长，似乎并未被喂食的动静惊醒。",
+                "com_furniture_ingestStomach_28": "$self$把嘴里的东西咽了下去，轻出一口气。",
+                "com_furniture_ingestStomach_Begin_1": "“那就给我吧，我张嘴了。”",
+                "com_furniture_ingestStomach_Begin_2": "$self$微仰着脸，等着$target$把东西递到唇边。",
+                "com_furniture_ingestStomach_Begin_3": "“嗯，慢点喂过来就行。”",
+                "com_furniture_ingestStomach_Begin_4": "$self$睡得正沉，被触碰嘴唇时只是含糊地嘟囔了一声。",
+                "com_furniture_ingestStomach_Begin_5": "沉睡中的$self$眉头微动，嘴唇却无意识地顺着碰触张开了些。",
+                "com_furniture_ingestStomach_Begin_6": "$self$呼吸平稳，对嘴边的动作毫无察觉。",
+                "com_furniture_ingestStomach_Begin_7": "$self$的视线直直定在前方，任由$target$将东西抵上唇边。",
+                "com_furniture_ingestStomach_Begin_8": "被静止在时间里的$self$一动不动，连嘴唇都没有自行张合。",
+                "com_furniture_ingestStomach_Begin_9": "$self$像人偶般保持着原本的姿态，对正在发生的事毫无察觉。",
+                "com_furniture_ingestStomach_Begin_10": "“手被绑着我也没法自己拿……你轻点喂。”",
+                "com_furniture_ingestStomach_Begin_11": "$self$扯了扯手腕上的绳索，别开脸又转回来：“快点吧。”",
+                "com_furniture_ingestStomach_Begin_12": "“别趁机戏弄我啊，直接喂进来就行。”",
+                "com_furniture_ingestStomach_Begin_13": "昏迷中的$self$毫无反应，任由$target$掰开嘴唇。",
+                "com_furniture_ingestStomach_Begin_14": "$self$垂着眼皮一动不动，呼吸微弱而滞缓。",
+                "com_furniture_ingestStomach_Begin_15": "失去意识的$self$软绵绵地靠着，对唇边的东西毫无知觉。",
+                "com_furniture_ingestStomach_Begin_16": "熟睡中的$self$呼吸平稳，对唇边凑近的东西毫无察觉。",
+                "com_furniture_ingestStomach_Begin_17": "时间静止着，$self$保持着原本的神态一动不动。",
+                "com_furniture_ingestStomach_Begin_18": "昏迷中的$self$垂着眼皮，对送到嘴边的东西毫无反应。",
+                "com_furniture_ingestStomach_Begin_19": "$self$微张开嘴，准备接过送到唇边的东西。",
+                "com_furniture_ingestStomach_Interrupt_1": "“咦，$target$？我正吃着东西呢，找我有事？”",
+                "com_furniture_ingestStomach_Interrupt_2": "$self$看见$target$进来，赶紧把嘴里的咽下去：“怎么啦？”",
+                "com_furniture_ingestStomach_Interrupt_3": "“稍等我几秒钟，$target$，咽完这口就说话。”",
+                "com_furniture_ingestStomach_Interrupt_4": "“咳……$target$？你进来得也太巧了吧！”",
+                "com_furniture_ingestStomach_Interrupt_5": "$self$刚把嘴里的东西咽下去一点，看见$target$顿时有些窘迫：“有事？”",
+                "com_furniture_ingestStomach_Interrupt_6": "“先等一下，$target$，我嘴里还含着东西呢。”",
+                "com_furniture_ingestStomach_Interrupt_7": "“啊，$target$？我这儿正喂着呢，你稍微等会儿。”",
+                "com_furniture_ingestStomach_Interrupt_8": "$self$停下手里的动作转头看向$target$：“怎么这时候过来了？”",
+                "com_furniture_ingestStomach_Interrupt_9": "“别误会，$target$，就是在喂点东西而已。”",
+                "com_furniture_ingestStomach_Ongoing_1": "“唔……$target$，别在旁边光看着呀。”",
+                "com_furniture_ingestStomach_Ongoing_2": "$self$嘴里正含着东西，只能朝旁观的$target$眨了眨眼。",
+                "com_furniture_ingestStomach_Ongoing_3": "“等我咽下去再跟你说，$target$……”",
+                "com_furniture_ingestStomach_Ongoing_4": "“$target$，我正吃着东西呢，稍等我一下。”",
+                "com_furniture_ingestStomach_Ongoing_5": "$self$朝旁边的$target$抬了抬手，示意等自己咽下去再说话。",
+                "com_furniture_ingestStomach_Ongoing_6": "“别盯着我看呀$target$，马上就咽下去了。”",
+                "com_furniture_ingestStomach_Ongoing_7": "“唔……慢一点，我还没全咽下去呢。”$self$一边吞咽一边含糊地说道。",
+                "com_furniture_ingestStomach_Ongoing_8": "$self$正一点点把嘴里的东西咽进肚里。",
+                "pd_com_furniture_ingestStomach_doer_1": "“嗯，全都咽下去了呢，味道怎么样？”$self$收回手，神色轻松。",
+                "pd_com_furniture_ingestStomach_doer_2": "$self$看着$target$吃完，满意地点点头收拾好手边。",
+                "pd_com_furniture_ingestStomach_Begin_doer_1": "“来，张嘴，慢点吃别呛着。”$self$把东西递到$target$嘴边。",
+                "pd_com_furniture_ingestStomach_Begin_doer_2": "$self$稳稳端着份量，温和地示意$target$一点点咽下去。",
+                "pd_com_furniture_ingestStomach_Ongoing_doer_1": "$self$耐心地一口口喂着$target$，节奏不急不缓。",
+                "pd_com_furniture_ingestStomach_Ongoing_doer_2": "“不着急，咽完了再下一口。”$self$留意着$target$的吞咽节奏。"
+            }
+        }
+    }
+}

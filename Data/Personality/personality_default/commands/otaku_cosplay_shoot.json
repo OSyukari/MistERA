@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_cosplay_shoot_1"
+                                "otaku_cosplay_shoot_1",
+                                "otaku_cosplay_shoot_5",
+                                "otaku_cosplay_shoot_6"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "otaku_cosplay_shoot_2"
+                                        "otaku_cosplay_shoot_2",
+                                        "otaku_cosplay_shoot_9",
+                                        "otaku_cosplay_shoot_10"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "otaku_cosplay_shoot_3"
+                                "otaku_cosplay_shoot_3",
+                                "otaku_cosplay_shoot_11",
+                                "otaku_cosplay_shoot_12"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "otaku_cosplay_shoot_4"
+                                        "otaku_cosplay_shoot_4",
+                                        "otaku_cosplay_shoot_7",
+                                        "otaku_cosplay_shoot_8"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_cosplay_shoot_Begin_1"
+                                "otaku_cosplay_shoot_Begin_1",
+                                "otaku_cosplay_shoot_Begin_3",
+                                "otaku_cosplay_shoot_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_cosplay_shoot_Ongoing_1"
+                                "otaku_cosplay_shoot_Ongoing_1",
+                                "otaku_cosplay_shoot_Ongoing_3",
+                                "otaku_cosplay_shoot_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,261 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_cosplay_shoot_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_otaku_cosplay_shoot_Tryjoin_1",
+                                "pd_otaku_cosplay_shoot_Tryjoin_2",
+                                "otaku_cosplay_shoot_Tryjoin_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_otaku_cosplay_shoot_Tryjoin_1",
+                                "otaku_cosplay_shoot_Tryjoin_1",
+                                "otaku_cosplay_shoot_Tryjoin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_cosplay_shoot_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "otaku_cosplay_shoot_Joined_4",
+                                "pd_otaku_cosplay_shoot_Joined_2",
+                                "otaku_cosplay_shoot_Joined_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "otaku_cosplay_shoot_Joined_1",
+                                "otaku_cosplay_shoot_Joined_2",
+                                "otaku_cosplay_shoot_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_cosplay_shoot_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "otaku_cosplay_shoot_Join_Refused_1",
+                                "pd_otaku_cosplay_shoot_Join_Refused_2",
+                                "otaku_cosplay_shoot_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "otaku_cosplay_shoot_Join_Refused_3",
+                                "otaku_cosplay_shoot_Join_Refused_4",
+                                "otaku_cosplay_shoot_Join_Refused_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_cosplay_shoot_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_otaku_cosplay_shoot_Join_doer_1",
+                                "pd_otaku_cosplay_shoot_Join_doer_2",
+                                "pd_otaku_cosplay_shoot_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_cosplay_shoot_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_otaku_cosplay_shoot_JoinFailed_doer_1",
+                                "pd_otaku_cosplay_shoot_JoinFailed_doer_2",
+                                "pd_otaku_cosplay_shoot_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_cosplay_shoot_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "otaku_cosplay_shoot_Interrupt_1",
+                                "otaku_cosplay_shoot_Interrupt_2",
+                                "otaku_cosplay_shoot_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "otaku_cosplay_shoot_1": "(unimplemented)",
-                "otaku_cosplay_shoot_2": "(unimplemented)",
-                "otaku_cosplay_shoot_3": "(unimplemented)",
-                "otaku_cosplay_shoot_4": "(unimplemented)",
-                "otaku_cosplay_shoot_Begin_1": "(unimplemented)",
+                "otaku_cosplay_shoot_1": "“怎么拍出来脸有点背光啊……重来重来。”$self$看着预览图叹了口气，转向$target$，“你那边拍得怎么样？”",
+                "otaku_cosplay_shoot_2": "“快看这张，光线和动作都刚刚好！”$self$把屏幕凑到$target$面前，语气里透着得意。",
+                "otaku_cosplay_shoot_3": "“哎呀，不是糊了就是表情不对，白摆半天姿势了。”$self$看着相册里一排废片，干脆把它们全删了。",
+                "otaku_cosplay_shoot_4": "“这张构图太棒了，刚好把布景全收进去了。”$self$放大照片确认了一遍细节，心情一下子亮了起来。",
+                "otaku_cosplay_shoot_Begin_1": "“这边的布景灯光还挺出片的，等会儿帮我看看角度？”$self$对着镜子理了理衣领，朝$target$笑道。",
                 "otaku_cosplay_shoot_Begin_2": "(unimplemented)",
-                "otaku_cosplay_shoot_Ongoing_1": "(unimplemented)",
-                "otaku_cosplay_shoot_Ongoing_2": "(unimplemented)"
+                "otaku_cosplay_shoot_Ongoing_1": "$self$听见快门倒计时滴答作响，余光瞥见$target$站在旁边，忍不住笑场：“别这么盯着我看啊，动作都要摆不自然了。”",
+                "otaku_cosplay_shoot_Ongoing_2": "(unimplemented)",
+                "pd_otaku_cosplay_shoot_Tryjoin_1": "“$target$，你在拍Cosplay照吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_otaku_cosplay_shoot_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起拍几张怎么样？”",
+                "pd_otaku_cosplay_shoot_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起拍Cosplay照。",
+                "pd_otaku_cosplay_shoot_Joined_2": "$self$轻快地凑进取景框里，“待会儿倒计时的时候你喊我一声，免得我没准备好。”",
+                "pd_otaku_cosplay_shoot_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你拍Cosplay照了。”$self$停下脚步，礼貌地退开。",
+                "pd_otaku_cosplay_shoot_Join_Refused_2": "$self$点点头，“好吧，那我先去别处转转，你慢慢拍。”",
+                "pd_otaku_cosplay_shoot_Join_doer_1": "“来得正好，$target$，一个人摆姿势怪孤单的，快来凑个双人构图。”$self$挪出半个身位招呼道。",
+                "pd_otaku_cosplay_shoot_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手：“快进来，正好定时器还没按下去。”",
+                "pd_otaku_cosplay_shoot_Join_fb_1": "“来吧，一起拍Cosplay照正好。”$self$朝$target$笑了笑。",
+                "pd_otaku_cosplay_shoot_JoinFailed_doer_1": "“不好意思啊$target$，这组布景位置太窄了，不太好挤两个人，下次吧。”$self$带着歉意摆摆手。",
+                "pd_otaku_cosplay_shoot_JoinFailed_doer_2": "$self$停顿了一下，“现在机位和灯光只够一个人用，只能先这样了，抱歉。”",
+                "pd_otaku_cosplay_shoot_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "otaku_cosplay_shoot_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你拍了。”$self$停下脚步，礼貌地退开。",
+                "otaku_cosplay_shoot_Join_Refused_2": "“行，那不挡你的镜头了，回头再聊。”$self$主动退出了取景范围。",
+                "otaku_cosplay_shoot_Joined_1": "“太好了，那我就不客气了。”$self$笑着站进布景里，顺便看了一眼镜头位置。",
+                "otaku_cosplay_shoot_Joined_2": "$self$凑到$target$旁边找好站位，“来吧，看看怎么拍比较出片。”",
+                "otaku_cosplay_shoot_Joined_3": "“谢啦，一个人拍总觉得构图单调了点。”$self$迅速摆好了准备姿态。",
+                "otaku_cosplay_shoot_Begin_3": "$self$试着举起手机找了个机位：“自拍老是拍不全，要是有哪边穿帮了记得提醒我啊。”",
+                "otaku_cosplay_shoot_Begin_4": "“难得换了这身行头，不多拍几张太亏了。”$self$朝$target$眨了眨眼，调整着站位。",
+                "pd_otaku_cosplay_shoot_JoinFailed_doer_3": "“真不巧，这组我打算先拍完单人的，下回再一起合拍吧$target$。”$self$略带歉意地笑了笑。",
+                "otaku_cosplay_shoot_5": "$self$苦恼地划拉着相册：“刚才眨眼的那瞬间正好被快门抓到了，废片率好高。”",
+                "otaku_cosplay_shoot_6": "“姿势摆久了脖子都有点僵，结果还是没挑出几张满意的。”$self$活动了一下肩膀，无奈地笑笑。",
+                "otaku_cosplay_shoot_Tryjoin_1": "$self$看着布景区，“能一起拍几张吗？我也想试试这个机位。”",
+                "otaku_cosplay_shoot_Tryjoin_2": "“正好有空，”$self$停在旁边，“方便加我一个一起拍吗？”",
+                "otaku_cosplay_shoot_Joined_4": "“太好了，那我就不客气了。”$self$笑着站到$target$身旁，跟着调整好面对镜头的角度。",
+                "otaku_cosplay_shoot_Joined_5": "“行，那我们比个配合点的动作吧。”$self$看了一眼取景画面，很快进入了拍摄状态。",
+                "pd_otaku_cosplay_shoot_Join_doer_3": "“你要一起拍吗？来，站我左边这边光好。”$self$伸手朝$target$比划了一下站位。",
+                "otaku_cosplay_shoot_Tryjoin_3": "“这个布景挺好看的，”$self$站在镜头外问$target$，“不介意的话，能一起合拍吗？”",
+                "otaku_cosplay_shoot_Ongoing_3": "“$target$，帮我看看这个角度有没有挡住背后的灯？”$self$定住姿势，抽空朝旁边的$target$问了一句。",
+                "otaku_cosplay_shoot_Ongoing_4": "$self$趁着快门还没响，朝$target$偏了偏头：“光看有什么意思，要不要也来镜头边蹭一张？”",
+                "otaku_cosplay_shoot_Join_Refused_3": "“啊，不方便的话没关系，那我就不打扰你了。”$self$停下脚步，礼貌地退到镜头范围外。",
+                "otaku_cosplay_shoot_Join_Refused_4": "$self$笑了笑，“没事，你先拍完这组吧，我去旁边等会儿。”",
+                "otaku_cosplay_shoot_Join_Refused_5": "“了解，不打扰你找状态了。”$self$摆摆手，往一旁走开。",
+                "otaku_cosplay_shoot_7": "“一次就拍到想要的感觉，省了好多修图工夫。”$self$把几张成片标上收藏，轻快地收起设备。",
+                "otaku_cosplay_shoot_8": "“角度抓得真稳，光影也顺眼。”$self$满意地关掉屏幕，觉得这趟拍得很值。",
+                "otaku_cosplay_shoot_9": "$self$翻着刚拍完的相册，满意地点头：“这几张几乎不用怎么修就能发了，你的角度也拍得不错吧？”",
+                "otaku_cosplay_shoot_10": "“终于抓到最自然的一瞬了。”$self$收好手机，笑着问$target$，“刚才那个姿势没太僵硬吧？”",
+                "otaku_cosplay_shoot_11": "“定时器总慢半拍，每次笑到一半就咔嚓了。”$self$揉了揉有些发酸的手腕，打算下次再拍。",
+                "otaku_cosplay_shoot_12": "“光线怎么调都有点暗，拍出来灰蒙蒙的。”$self$叹了口气，把支架收了起来。",
+                "otaku_cosplay_shoot_Interrupt_1": "“哇，$target$你突然过来吓我一跳，差点表情都崩了。”$self$赶紧按停了倒计时，笑着转过身。",
+                "otaku_cosplay_shoot_Interrupt_2": "$self$刚摆好的姿势一松，朝走近的$target$问道：“怎么过来了？顺便帮我参谋下这张？”",
+                "otaku_cosplay_shoot_Interrupt_3": "“正好撞见我拍到一半啊……”$self$有些不好意思地收起手机，“站远点看应该没那么奇怪吧？”"
             }
         }
     }

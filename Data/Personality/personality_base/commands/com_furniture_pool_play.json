@@ -1,0 +1,339 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_pool_play_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_pool_play_Begin_self_1",
+                                "pb_com_furniture_pool_play_Begin_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_pool_play_Begin_doer_1",
+                                "pb_com_furniture_pool_play_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_pool_play_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_pool_play_Ongoing_self_1",
+                                "pb_com_furniture_pool_play_Ongoing_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_pool_play_Ongoing_doer_1",
+                                "pb_com_furniture_pool_play_Ongoing_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_pool_play",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "sad"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_pool_play_self_fail_1",
+                                "pb_com_furniture_pool_play_self_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "resting",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_pool_play_self_ok_1",
+                                        "pb_com_furniture_pool_play_self_ok_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_furniture_pool_play_doer_fail_1",
+                                "pb_com_furniture_pool_play_doer_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pb_com_furniture_pool_play_doer_ok_1",
+                                        "pb_com_furniture_pool_play_doer_ok_2"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_pool_play_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pb_com_furniture_pool_play_Tryjoin_1",
+                                "pb_com_furniture_pool_play_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_pool_play_Tryjoin_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_pool_play_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pb_com_furniture_pool_play_Joined_1",
+                                "pb_com_furniture_pool_play_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_pool_play_Joined_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_pool_play_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pb_com_furniture_pool_play_Join_Refused_1",
+                                "pb_com_furniture_pool_play_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pb_com_furniture_pool_play_Join_Refused_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_pool_play_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pb_com_furniture_pool_play_Join_doer_1",
+                                "pb_com_furniture_pool_play_Join_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_furniture_pool_play_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pb_com_furniture_pool_play_JoinFailed_doer_1",
+                                "pb_com_furniture_pool_play_JoinFailed_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_furniture_pool_play_Begin_self_1": "「下水泡泡，凉快一下吧。」",
+                "pb_com_furniture_pool_play_Begin_self_2": "「水温正好，下去玩一会儿。」",
+                "pb_com_furniture_pool_play_Begin_doer_1": "「一起去水里玩吗？走吧。」",
+                "pb_com_furniture_pool_play_Begin_doer_2": "「别光在岸上站着，下水凉快一下。」",
+                "pb_com_furniture_pool_play_Ongoing_self_1": "「浮在水面上真轻松啊。」",
+                "pb_com_furniture_pool_play_Ongoing_self_2": "「冰凉的水泡着挺舒服的。」",
+                "pb_com_furniture_pool_play_Ongoing_doer_1": "「喂，别突然泼水过来啊。」",
+                "pb_com_furniture_pool_play_Ongoing_doer_2": "「在水里打打闹闹的，挺有意思。」",
+                "pb_com_furniture_pool_play_self_ok_1": "「玩水真解暑，心情都亮堂起来了。」",
+                "pb_com_furniture_pool_play_self_ok_2": "「凉快又尽兴，差不多该上岸了。」",
+                "pb_com_furniture_pool_play_doer_ok_1": "「玩得很开心，下次天热再来泡吧。」",
+                "pb_com_furniture_pool_play_doer_ok_2": "「上岸擦干身子，别着凉了。」",
+                "pb_com_furniture_pool_play_self_fail_1": "「咳咳……不小心呛了口水，先上岸歇会儿吧。」",
+                "pb_com_furniture_pool_play_self_fail_2": "「泡太久有点发冷了，上去擦干吧。」",
+                "pb_com_furniture_pool_play_doer_fail_1": "「咳咳……水花溅进眼睛里了，饶了我吧。」",
+                "pb_com_furniture_pool_play_doer_fail_2": "「玩得有点累了，先上池边歇一下。」",
+                "pb_com_furniture_pool_play_Tryjoin_1": "“$target$，在在泳池里玩水呢？方便算我一个吗？”$self$走上前随口问道。",
+                "pb_com_furniture_pool_play_Tryjoin_2": "$self$看了一眼，“正好没事干，介不介意一起在泳池里玩水？”",
+                "pb_com_furniture_pool_play_Joined_1": "“行，那我就不客气了。”$self$顺势凑到$target$旁边一起在泳池里玩水。",
+                "pb_com_furniture_pool_play_Joined_2": "$self$笑着点点头，自然地加入进在泳池里玩水里来。",
+                "pb_com_furniture_pool_play_Join_Refused_1": "“行，不方便就算了，不打扰你在泳池里玩水了。”$self$摆摆手转身离开。",
+                "pb_com_furniture_pool_play_Join_Refused_2": "$self$耸了耸肩，“那我先去转转，你忙你的。”",
+                "pb_com_furniture_pool_play_Join_doer_1": "“来得正好，$target$，一起在泳池里玩水吧。”$self$往旁边让出块空地。",
+                "pb_com_furniture_pool_play_Join_doer_2": "$self$朝走过来的$target$扬了扬下巴，“正好缺个伴，一块来吧。”",
+                "pb_com_furniture_pool_play_Join_fb_1": "“过来吧，一起在泳池里玩水正好。”$self$朝$target$招呼道。",
+                "pb_com_furniture_pool_play_JoinFailed_doer_1": "“抱歉啊$target$，这边现在不太方便加人在泳池里玩水，改天吧。”$self$摇了摇头。",
+                "pb_com_furniture_pool_play_JoinFailed_doer_2": "$self$摊了摊手，“地方不太够用，这回先算了吧。”",
+                "pb_com_furniture_pool_play_JoinFailed_fb_1": "“不好意思，这边这会儿加不进来了，下次再约。”$self$朝$target$说道。"
+            }
+        }
+    }
+}

@@ -613,7 +613,7 @@ public static class TA_KojoTemplate
     /// possible output, E2) are skipped like the engine skips them.
     /// </summary>
     static void Level(Ctx c, List<ResponseEntry.Variant> list, string prefix, int parentAxis, bool ancestorNoSelfAction = false, bool ancestorNoTargetAction = false,
-        double parentPos = -1, string parentLabel = null)
+        double parentPos = -1, string parentLabel = null, bool ancestorSelfOnly = false)
     {
         if (list == null) return;
         var tpl = c.tpl; var provider = c.provider; var entryID = c.entryID; var into = c.into; var map = c.map; var counts = c.counts;
@@ -634,9 +634,9 @@ public static class TA_KojoTemplate
                     "moveTo", target ?? "", "targetExists", target == null ? "" : c.resolves != null && c.resolves(target) ? "yes" : "no"));
                 continue;
             }
-            MissingBranchFields(c, v, path);
+            MissingBranchFields(c, v, path, ancestorSelfOnly);
 
-            var axes = Classify(tpl, v);
+            var axes = Classify(tpl, v, ancestorSelfOnly);
             int axis = axes.Count > 0 ? axes[0] : -1;
             var extra = MatchExtra(tpl, v);
             double childPos = parentPos;
@@ -679,11 +679,15 @@ public static class TA_KojoTemplate
                     if (extra != null) names.Add("扩展分支「" + extra.label + "」");
                     into.Add(Finding("templateMixed", provider, entryID, path, "axes", string.Join("、", names), "template", tpl.id));
                 }
-                // canAct:true speakerStatus (e.g. restrained/carried) may nest inside EP levels; unaware states (timestop/sleeping/unconscious) belong at top level.
-                bool canActSelfStatus = parentAxis >= 0 && tpl.axes[axis].kind == "selfStatus" && tpl.axes[parentAxis].kind == "ep"
-                    && (v.requirement == null || v.requirement.requireSelfAction)
-                    && !Any(v.requirement?.selfTags, UnawareSelfStatusTags);
-                if (parentPos >= 0 && axis <= parentPos && (parentAxis < 0 || !tpl.axes[axis].allowInside.Contains(tpl.axes[parentAxis].id)) && !canActSelfStatus)
+                // canAct:true speakerStatus (e.g. restrained/carried) may nest inside EP levels; unaware states
+                // (timestop/sleeping/unconscious) belong at top level except inside role.self (requireSelfOnly: true),
+                // where ResponseEntryVariant requires requireSelfOnly on the outer node as well.
+                bool allowedNestedSelfStatus = parentAxis >= 0 && tpl.axes[axis].kind == "selfStatus"
+                    && (ancestorSelfOnly
+                        || (tpl.axes[parentAxis].kind == "ep"
+                            && (v.requirement == null || v.requirement.requireSelfAction)
+                            && !Any(v.requirement?.selfTags, UnawareSelfStatusTags)));
+                if (parentPos >= 0 && axis <= parentPos && (parentAxis < 0 || !tpl.axes[axis].allowInside.Contains(tpl.axes[parentAxis].id)) && !allowedNestedSelfStatus)
                     into.Add(Finding("templateDepth", provider, entryID, path, "axis", tpl.axes[axis].label,
                         "parent", prefix, "parentAxis", parentLabel ?? "", "template", tpl.id));
                 if (axis < highest)
@@ -704,12 +708,13 @@ public static class TA_KojoTemplate
             else map[path] = "custom";
             bool nextNoSelf = ancestorNoSelfAction || (v.requirement != null && !v.requirement.requireSelfAction);
             bool nextNoTarget = ancestorNoTargetAction || (v.requirement != null && !v.requirement.requireTargetAction);
-            Level(c, v.variants, path, axis >= 0 ? axis : parentAxis, nextNoSelf, nextNoTarget, childPos, childLabel);
+            bool nextSelfOnly = ancestorSelfOnly || v.requireSelfOnly;
+            Level(c, v.variants, path, axis >= 0 ? axis : parentAxis, nextNoSelf, nextNoTarget, childPos, childLabel, nextSelfOnly);
         }
     }
 
     /// <summary>The template axes a branch's own fields belong to, in template order (empty = custom).</summary>
-    static List<int> Classify(Template tpl, ResponseEntry.Variant v)
+    static List<int> Classify(Template tpl, ResponseEntry.Variant v, bool ancestorSelfOnly = false)
     {
         var found = new List<int>();
         var r = v.requirement;
@@ -719,7 +724,14 @@ public static class TA_KojoTemplate
             bool hit = false;
             if (a.kind == "ep")
             {
-                for (int k = 0; k < a.leaves.Count && !hit; k++) hit = LeafMatches(a.leaves[k], v);
+                for (int k = 0; k < a.leaves.Count && !hit; k++)
+                {
+                    var leaf = a.leaves[k];
+                    // Inside a requireSelfOnly ancestor, descendants must repeat requireSelfOnly: true (ResponseEntryVariant
+                    // validates each node independently), so don't treat that propagated flag as a nested `role.self` axis.
+                    if (ancestorSelfOnly && IsPureSelfOnlyLeaf(leaf)) continue;
+                    hit = LeafMatches(leaf, v);
+                }
                 if (hit) found.Add(i);
                 continue;
             }
@@ -739,6 +751,13 @@ public static class TA_KojoTemplate
             if (hit) found.Add(i);
         }
         return found;
+    }
+
+    static bool IsPureSelfOnlyLeaf(Leaf leaf)
+    {
+        return leaf.variant != null && leaf.variant.Count == 1
+            && leaf.variant["requireSelfOnly"]?.Type == JTokenType.Boolean && (bool)leaf.variant["requireSelfOnly"]
+            && (leaf.requirement == null || leaf.requirement.Count == 0);
     }
 
     static readonly Dictionary<string, FieldInfo> variantFields = new Dictionary<string, FieldInfo>();
@@ -780,11 +799,11 @@ public static class TA_KojoTemplate
     /// a branch keeping the default true never passes on a refused EP; requireEPFailure true counts as well, the engine
     /// ignores requireEPSuccess then).
     /// </summary>
-    static void MissingBranchFields(Ctx c, ResponseEntry.Variant v, string path)
+    static void MissingBranchFields(Ctx c, ResponseEntry.Variant v, string path, bool ancestorSelfOnly = false)
     {
-        if (!c.tpl.selfOnly && c.tpl.everyBranch == null) return;
+        if (!c.tpl.selfOnly && !ancestorSelfOnly && c.tpl.everyBranch == null) return;
         var wrong = new List<string>();
-        if (c.tpl.selfOnly && !v.requireSelfOnly) wrong.Add("requireSelfOnly: true");
+        if ((c.tpl.selfOnly || ancestorSelfOnly) && !v.requireSelfOnly) wrong.Add("requireSelfOnly: true");
         if (c.tpl.everyBranch != null)
         {
             var cur = Req(v);

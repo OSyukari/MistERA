@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_neon_counter_duty_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_neon_counter_duty_5",
+                                        "jp_neon_counter_duty_6",
+                                        "jp_neon_counter_duty_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_neon_counter_duty_2"
+                                "jp_neon_counter_duty_2",
+                                "jp_neon_counter_duty_3",
+                                "jp_neon_counter_duty_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_counter_duty_Ongoing_1"
+                                "jp_neon_counter_duty_Ongoing_1",
+                                "jp_neon_counter_duty_Ongoing_3",
+                                "jp_neon_counter_duty_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_counter_duty_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_neon_counter_duty_Interrupt_1",
+                                "jp_neon_counter_duty_Interrupt_2",
+                                "jp_neon_counter_duty_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_neon_counter_duty_1": "(unimplemented)",
-                "jp_neon_counter_duty_2": "(unimplemented)",
-                "jp_neon_counter_duty_Ongoing_1": "(unimplemented)",
-                "jp_neon_counter_duty_Ongoing_2": "(unimplemented)"
+                "jp_neon_counter_duty_2": "“票据和货架都核对完了，总算没出纰漏。”$self$合上值班簿，轻出一口气。",
+                "jp_neon_counter_duty_Ongoing_1": "$self$核对着手里的单据，瞥见$target$在柜台外站着，便问：“有事找我，还是顺路逛逛？”",
+                "jp_neon_counter_duty_Ongoing_2": "(unimplemented)",
+                "jp_neon_counter_duty_Ongoing_3": "“我现在正忙着点货呢，$target$你站这儿看半天不嫌无聊吗？”$self$手下没停。",
+                "jp_neon_counter_duty_Ongoing_4": "$self$把新补的货品摆进柜台下层，抬头对$target$点了点头：“要买什么自己挑就行。”",
+                "jp_neon_counter_duty_3": "$self$把台面上的零散杂物归置整齐，小声念叨：“这一班倒比想的清闲。”",
+                "jp_neon_counter_duty_4": "“终于到点可以歇会儿了，站久了脚底还有点发酸。”$self$扶着柜台边活动了一下脚踝。",
+                "jp_neon_counter_duty_5": "“这一班总算值完了，你那边应该也差不多了吧？”$self$合上值班簿转向$target$。",
+                "jp_neon_counter_duty_6": "$self$活动了一下肩膀，语气轻松地对$target$说：“今天客流还算平稳，没遇上什么麻烦事。”",
+                "jp_neon_counter_duty_7": "“票据都交接清楚了，终于可以去歇口气。”$self$朝$target$笑了笑。",
+                "jp_neon_counter_duty_Interrupt_1": "“哟，$target$，刚巧我在这儿值班，有什么事吗？”$self$从柜台后抬起头。",
+                "jp_neon_counter_duty_Interrupt_2": "$self$放下手里的笔，看向刚过来的$target$：“要办什么业务直接说就行。”",
+                "jp_neon_counter_duty_Interrupt_3": "“这么巧啊$target$，我刚点完一波货，找我有事？”$self$朝$target$点点头。"
             }
         }
     }

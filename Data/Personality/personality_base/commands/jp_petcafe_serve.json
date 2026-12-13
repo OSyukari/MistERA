@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_petcafe_serve",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_petcafe_serve_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_petcafe_serve_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_petcafe_serve_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_petcafe_serve_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "confident"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_petcafe_serve_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "confident"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_petcafe_serve_1": "差点被脚边窜出来的小家伙绊一跤，还好稳住了托盘，$self$心有余悸地笑了笑。",
+                "pb_jp_petcafe_serve_2": "又得端饮品又得看护动物，忙得有点顾不过来，$self$揉了揉肩膀。",
+                "pb_jp_petcafe_serve_Ongoing_1": "$self$一边上餐一边提醒客人哪些小家伙喜欢被挠下巴，气氛轻松。",
+                "pb_jp_petcafe_serve_Ongoing_2": "$self$熟练地收拾着桌面，顺手把好奇凑过来的小猫轻轻抱回垫子上。"
+            }
+        }
+    }
+}

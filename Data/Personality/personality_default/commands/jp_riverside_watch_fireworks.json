@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_riverside_watch_fireworks_1"
+                                "jp_riverside_watch_fireworks_1",
+                                "jp_riverside_watch_fireworks_9",
+                                "jp_riverside_watch_fireworks_10"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_riverside_watch_fireworks_2"
+                                        "jp_riverside_watch_fireworks_2",
+                                        "jp_riverside_watch_fireworks_11",
+                                        "jp_riverside_watch_fireworks_12"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_riverside_watch_fireworks_3"
+                                "jp_riverside_watch_fireworks_3",
+                                "jp_riverside_watch_fireworks_5",
+                                "jp_riverside_watch_fireworks_6"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_riverside_watch_fireworks_4"
+                                        "jp_riverside_watch_fireworks_4",
+                                        "jp_riverside_watch_fireworks_7",
+                                        "jp_riverside_watch_fireworks_8"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_riverside_watch_fireworks_Begin_1"
+                                "jp_riverside_watch_fireworks_Begin_1",
+                                "jp_riverside_watch_fireworks_Begin_3",
+                                "jp_riverside_watch_fireworks_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_riverside_watch_fireworks_Ongoing_1"
+                                "jp_riverside_watch_fireworks_Ongoing_1",
+                                "jp_riverside_watch_fireworks_Ongoing_3",
+                                "jp_riverside_watch_fireworks_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,263 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_riverside_watch_fireworks_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Tryjoin_1",
+                                "pd_jp_riverside_watch_fireworks_Tryjoin_2",
+                                "jp_riverside_watch_fireworks_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Tryjoin_3",
+                                "jp_riverside_watch_fireworks_Tryjoin_4",
+                                "jp_riverside_watch_fireworks_Tryjoin_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_riverside_watch_fireworks_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Joined_4",
+                                "pd_jp_riverside_watch_fireworks_Joined_2",
+                                "jp_riverside_watch_fireworks_Joined_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Joined_1",
+                                "jp_riverside_watch_fireworks_Joined_2",
+                                "jp_riverside_watch_fireworks_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_riverside_watch_fireworks_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Join_Refused_1",
+                                "pd_jp_riverside_watch_fireworks_Join_Refused_2",
+                                "jp_riverside_watch_fireworks_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Join_Refused_3",
+                                "jp_riverside_watch_fireworks_Join_Refused_4",
+                                "jp_riverside_watch_fireworks_Join_Refused_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_riverside_watch_fireworks_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_riverside_watch_fireworks_Join_doer_1",
+                                "pd_jp_riverside_watch_fireworks_Join_doer_2",
+                                "pd_jp_riverside_watch_fireworks_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_riverside_watch_fireworks_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_riverside_watch_fireworks_JoinFailed_doer_1",
+                                "pd_jp_riverside_watch_fireworks_JoinFailed_doer_2",
+                                "pd_jp_riverside_watch_fireworks_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_riverside_watch_fireworks_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_riverside_watch_fireworks_Interrupt_1",
+                                "jp_riverside_watch_fireworks_Interrupt_2",
+                                "jp_riverside_watch_fireworks_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_riverside_watch_fireworks_1": "(unimplemented)",
-                "jp_riverside_watch_fireworks_2": "(unimplemented)",
-                "jp_riverside_watch_fireworks_3": "(unimplemented)",
-                "jp_riverside_watch_fireworks_4": "(unimplemented)",
-                "jp_riverside_watch_fireworks_Begin_1": "(unimplemented)",
+                "jp_riverside_watch_fireworks_1": "“风向好像变了，烟雾全往这边飘，后面几发看得不太真切。”$self$微皱起眉，朝$target$叹了口气。",
+                "jp_riverside_watch_fireworks_2": "“刚才那朵金色的散得真漂亮，连河面都照亮了。”$self$收回目光，转头对$target$轻声笑道。",
+                "jp_riverside_watch_fireworks_3": "“啧，前头怎么偏偏挡着一棵树……”$self$踮了踮脚，还是被遮住大半视野，只好小声嘀咕了一句。",
+                "jp_riverside_watch_fireworks_4": "“真漂亮啊……”$self$看着夜空里缓缓落下的火星，轻声自语了一句。",
+                "jp_riverside_watch_fireworks_Begin_1": "“$target$，这边视野刚好没被树挡住，就站这儿等吧。”$self$往河岸边让了半步。",
                 "jp_riverside_watch_fireworks_Begin_2": "(unimplemented)",
-                "jp_riverside_watch_fireworks_Ongoing_1": "(unimplemented)",
-                "jp_riverside_watch_fireworks_Ongoing_2": "(unimplemented)"
+                "jp_riverside_watch_fireworks_Ongoing_1": "“$target$，你站这儿看得清吗？前面人不多，往我这边靠一点也行。”$self$抽空偏头说了一句。",
+                "jp_riverside_watch_fireworks_Ongoing_2": "(unimplemented)",
+                "pd_jp_riverside_watch_fireworks_Tryjoin_1": "“$target$，你在在河岸看烟花吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_riverside_watch_fireworks_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起在河岸看烟花怎么样？”",
+                "pd_jp_riverside_watch_fireworks_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起在河岸看烟花。",
+                "pd_jp_riverside_watch_fireworks_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了在河岸看烟花的节奏。",
+                "pd_jp_riverside_watch_fireworks_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你在河岸看烟花了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_riverside_watch_fireworks_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢看。”",
+                "pd_jp_riverside_watch_fireworks_Join_doer_1": "“来得正好，$target$，一起在河岸看烟花更有意思。”$self$挪出一点空位招呼道。",
+                "pd_jp_riverside_watch_fireworks_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方站到身边。",
+                "pd_jp_riverside_watch_fireworks_Join_fb_1": "“来吧，一起在河岸看烟花正好。”$self$朝$target$笑了笑。",
+                "pd_jp_riverside_watch_fireworks_JoinFailed_doer_1": "“不好意思啊$target$，这边现在不太方便再加人，下次再一起看吧。”$self$带着歉意摆摆手。",
+                "pd_jp_riverside_watch_fireworks_JoinFailed_doer_2": "$self$停顿了一下，“这儿挤得满满当当的，实在挪不出多余的空位了。”",
+                "pd_jp_riverside_watch_fireworks_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_riverside_watch_fireworks_5": "烟火炸开后的白烟顺着风飘过来，$self$轻咳两声，微微眯起眼睛：“看不清了，真可惜。”",
+                "jp_riverside_watch_fireworks_6": "$self$揉了揉发酸的脖颈，低声自语：“早知道再早点来占个靠前的位置。”",
+                "pd_jp_riverside_watch_fireworks_Join_doer_3": "“这边视野正好没被挡住，$target$，你站这儿吧。”$self$往旁边让了半步。",
+                "jp_riverside_watch_fireworks_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起看烟花。",
+                "jp_riverside_watch_fireworks_Joined_2": "$self$点点头，顺势站到$target$身旁的空处。",
+                "jp_riverside_watch_fireworks_Joined_3": "“有伴一起看确实热闹些，那我也站这儿了。”$self$笑着望向河面上空。",
+                "jp_riverside_watch_fireworks_Joined_4": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起看烟花。",
+                "jp_riverside_watch_fireworks_Joined_5": "“谢啦，$target$，这位置看过去确实清楚。”$self$满意地仰起头。",
+                "jp_riverside_watch_fireworks_Ongoing_3": "$self$余光瞥见站在旁边的$target$，轻声笑了笑：“听说压轴的还在后头呢。”",
+                "jp_riverside_watch_fireworks_Ongoing_4": "“光顾着看天上，差点没留意你也站在旁边。”$self$朝$target$点了点头，又抬眼望向夜空。",
+                "jp_riverside_watch_fireworks_7": "河面上的倒影随水波晃动，$self$忍不住弯起嘴角：“还好今天没错过这一场。”",
+                "jp_riverside_watch_fireworks_8": "$self$静静站着看完最后几束光影散开，满足地轻吁了一口气。",
+                "jp_riverside_watch_fireworks_Begin_3": "$self$朝远处黑沉沉的河面望了一眼，转头对$target$说道：“听说今晚要放好一阵子，咱们正好赶上了。”",
+                "jp_riverside_watch_fireworks_Begin_4": "“夜风稍微有点凉，不过这儿看过去正对着中央。”$self$拢了拢衣襟，冲$target$点点头。",
+                "jp_riverside_watch_fireworks_Tryjoin_1": "“$target$，你在河岸看烟花吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_riverside_watch_fireworks_Tryjoin_2": "“这边视野挺不错的，$target$，不介意我站你旁边一起看吧？”$self$停在几步外问道。",
+                "jp_riverside_watch_fireworks_9": "$self$揉了揉仰得有些发酸的脖子，对$target$无奈一笑：“刚才人一挤，最好的那几下没怎么看清。”",
+                "jp_riverside_watch_fireworks_10": "“河边风比刚才大了些，吹得眼睛有点干。”$self$收回视线，转头对$target$说道。",
+                "jp_riverside_watch_fireworks_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你看烟花了。”$self$停下脚步，礼貌地退开。",
+                "jp_riverside_watch_fireworks_Join_Refused_2": "“行，那你专心看吧，我去前面另找个地方。”$self$朝$target$摆了摆手，转身走开。",
+                "jp_riverside_watch_fireworks_Tryjoin_3": "“$target$，你在河岸看烟花吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_riverside_watch_fireworks_Tryjoin_4": "$self$停在河岸边，朝$target$看了一眼：“旁边还有空位吗？我也想一起看。”",
+                "jp_riverside_watch_fireworks_Tryjoin_5": "“一个人看烟火怪冷清的，$target$，方便算我一个吗？”$self$轻松地开口问了一句。",
+                "jp_riverside_watch_fireworks_11": "$self$被接连炸响的烟火映得眉眼微亮，偏头看向$target$：“站在这儿看果然没挑错地方。”",
+                "jp_riverside_watch_fireworks_12": "“这一场比我想象的还热闹，$target$，你觉得哪一发最好看？”$self$语气里带着几分满足。",
+                "pd_jp_riverside_watch_fireworks_JoinFailed_doer_3": "“抱歉，$target$，周围站满人了，只能先这样。”$self$朝对方点了点头。",
+                "jp_riverside_watch_fireworks_Join_Refused_3": "“啊，不方便的话没关系，那我就不打扰你看烟花了。”$self$停下脚步，礼貌地退开。",
+                "jp_riverside_watch_fireworks_Join_Refused_4": "$self$略显尴尬地笑了笑：“抱歉打扰了，你继续。”",
+                "jp_riverside_watch_fireworks_Join_Refused_5": "“嗯，那我到别处去看看。”$self$没再多留，顺着河岸走开了。",
+                "jp_riverside_watch_fireworks_Interrupt_1": "“哎，$target$，你也是来看烟花的？”$self$听见脚步声转过头，冲来人笑了笑。",
+                "jp_riverside_watch_fireworks_Interrupt_2": "$self$收回仰望夜空的视线，朝刚走近的$target$抬了抬手：“刚巧赶上这会儿放得正热闹。”",
+                "jp_riverside_watch_fireworks_Interrupt_3": "“$target$，河边风有点大，怎么也到这边来了？”$self$侧身往旁边让了点位置。"
             }
         }
     }

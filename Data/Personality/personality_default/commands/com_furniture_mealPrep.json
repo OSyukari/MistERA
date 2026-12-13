@@ -9,19 +9,6 @@
                     "variants": [
                         {
                             "requireSelfOnly": true,
-                            "variants": [
-                                {
-                                    "requirement": {
-                                        "targetBaseID": "PLAYER"
-                                    },
-                                    "_comment": "独自（对象是玩家）",
-                                    "responses": [
-                                        "com_furniture_mealPrep_Result_Player_1",
-                                        "com_furniture_mealPrep_Result_Player_2",
-                                        "com_furniture_mealPrep_Result_Player_3"
-                                    ]
-                                }
-                            ],
                             "_comment": "独自（对象是自己）",
                             "responses": [
                                 "com_furniture_mealPrep_Result_Self_1",

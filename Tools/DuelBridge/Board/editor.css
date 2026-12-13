@@ -1,0 +1,74 @@
+#mirror-editor {
+  width:min(1230px,96vw); height:min(940px,95dvh); max-width:none; max-height:none;
+  padding:clamp(12px,1.5vw,22px); font-size:14px; overscroll-behavior:contain;
+  background:radial-gradient(ellipse at top left,#193639,transparent 58%),var(--ink);
+}
+#mirror-editor[open] { display:flex; flex-direction:column; gap:12px }
+#mirror-editor::backdrop { background:#020b0de0; backdrop-filter:blur(4px) }
+#mirror-editor h2 { margin:0 auto 0 0 }
+#mirror-editor h3 { margin:4px 0; font:normal 20px/1.25 Georgia,serif }
+#mirror-editor button,#mirror-editor select,#mirror-editor input {
+  float:none; margin:0; padding:7px 10px; width:auto; min-width:0; max-width:100%; height:auto;
+  font:inherit; line-height:1.3;
+}
+#mirror-editor input {
+  border-radius:6px; background:#081819; border:1px solid #436063; color:var(--paper);
+  accent-color:var(--mint);
+}
+#mirror-editor input:invalid { border-color:#ffa691 }
+#mirror-editor input[type=text] { flex:1; min-width:150px }
+#mirror-editor input[type=checkbox] { width:16px; height:16px; flex:none }
+#mirror-editor select { max-width:200px }
+#mirror-editor [aria-pressed=true],#mirror-editor .ed-drop {
+  color:var(--mint); border-color:var(--mint); background:#1a413e;
+}
+#mirror-editor .ed-row,.ed-zones,.ed-toggle { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+#mirror-editor .ed-row { flex-shrink:0 }
+#mirror-editor .ed-field,.ed-toggle { font:inherit; text-transform:none; letter-spacing:normal }
+#mirror-editor .ed-field { display:flex; flex-direction:column; gap:4px; font-size:13px; min-width:0 }
+#mirror-editor .ed-field input,#mirror-editor .ed-field select { color:var(--paper); font-size:14px; max-width:none }
+#mirror-editor .ed-field input { width:100% }
+#mirror-editor .ed-row>.ed-field { flex:1 1 84px; max-width:165px }
+#mirror-editor .ed-settings { background:#07131566; border-radius:9px; padding:8px 14px; justify-content:space-between }
+#mirror-editor .ed-toggle { flex-wrap:nowrap; cursor:pointer; color:var(--paper); overflow-wrap:anywhere }
+#mirror-editor .ed-toggle:has(:checked) { color:var(--mint) }
+.ed-area { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,29%); flex:auto; min-height:325px; gap:14px }
+.ed-shelf,.ed-detail { display:flex; flex-direction:column; min-height:0; gap:10px }
+.ed-zones { gap:6px }
+#mirror-editor .ed-zones button { font-size:13px; padding:6px 9px }
+#mirror-editor .ed-zones button:last-child { color:var(--gold) }
+.ed-grid,.ed-detail {
+  overflow:auto; scrollbar-color:#416362 transparent; background:#09191c; border:1px solid var(--border);
+  border-radius:10px; padding:14px; min-width:0;
+}
+.ed-grid {
+  display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(94px,1fr)); align-content:start;
+  flex:1; background:radial-gradient(ellipse at top,#123b37,#0d2425);
+}
+.ed-grid>.eyebrow,.ed-grid>p { grid-column:1 / -1; margin:8px 0 2px }
+.ed-grid>.eyebrow:first-child { margin-top:0 }
+#mirror-editor .ed-tile {
+  overflow:hidden; display:flex; flex-direction:column; gap:4px; padding:0 0 7px; justify-content:flex-start;
+  background:#102426; font-size:12px; line-height:1.25; box-shadow:0 2px 5px #0002; overflow-wrap:anywhere;
+}
+#mirror-editor .ed-tile[aria-pressed=true] { box-shadow:0 0 0 2px var(--mint); background:#20504b }
+.ed-tile span { margin-inline:4px }
+.ed-tile b { margin-top:auto; font-size:11px; color:var(--gold) }
+.ed-tile img,.ed-detail img { width:100%; aspect-ratio:1; object-fit:cover; pointer-events:none }
+.ed-detail img { width:80px; border-radius:6px }
+.ed-detail .ed-title { flex:1; min-width:120px; overflow-wrap:anywhere }
+.ed-detail span,.ed-detail small,.ed-status { color:var(--muted); font-size:13px }
+.ed-detail .eyebrow { margin-top:6px }
+#mirror-editor .ed-remove { margin-top:auto; color:#efb4a4; background:transparent }
+.ed-status { flex:1; overflow-wrap:anywhere }
+#mirror-editor .ed-go { background:var(--gold); border-color:var(--gold); color:#241607; font-weight:650; padding:10px 20px }
+.ed-footer { position:sticky; bottom:0; background:var(--ink); box-shadow:0 0 0 7px var(--ink) }
+@media(max-width:760px) {
+  #mirror-editor[open] { width:100%; height:100dvh; border-radius:0; gap:10px }
+  #mirror-editor input[type=search] { flex:1; min-width:96px }
+  .ed-area { display:flex; flex-direction:column; flex:none }
+  .ed-grid { flex:none; height:42dvh; grid-template-columns:repeat(auto-fill,minmax(82px,1fr)); padding:10px }
+  .ed-detail { overflow:visible }
+  .ed-status { font-size:12px }
+  #mirror-editor .ed-go { padding:9px }
+}

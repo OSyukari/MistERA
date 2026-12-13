@@ -10,6 +10,45 @@
                             "requirement": {
                                 "requireSelfAction": false,
                                 "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_interaction_initiateSex_fainted_st_1",
+                                "pd_com_interaction_initiateSex_fainted_st_2",
+                                "pd_com_interaction_initiateSex_fainted_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_initiateSex_fainted_recv_1",
+                                        "pd_com_interaction_initiateSex_fainted_recv_2",
+                                        "pd_com_interaction_initiateSex_fainted_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
                                     "sleeping"
                                 ]
                             },
@@ -98,7 +137,8 @@
                             "_comment": "邀请结果 施方 已接受",
                             "responses": [
                                 "com_interaction_initiateSex_Doer_1",
-                                "com_interaction_initiateSex_Doer_2"
+                                "com_interaction_initiateSex_Doer_2",
+                                "com_interaction_initiateSex_Doer_3"
                             ],
                             "requirement": {
                                 "requireTargetAction": false
@@ -115,6 +155,23 @@
                                 "requireCOMStrongVariant": true
                             },
                             "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_initiateSex_restrained_1",
+                                        "pd_com_interaction_initiateSex_restrained_2",
+                                        "pd_com_interaction_initiateSex_restrained_3"
+                                    ]
+                                },
                                 {
                                     "requirement": {
                                         "requirePermission": true
@@ -163,6 +220,23 @@
                                         "com_interaction_initiateSex_Success_Forced_4",
                                         "com_interaction_initiateSex_Success_Forced_5",
                                         "com_interaction_initiateSex_Success_Forced_6"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_initiateSex_woken_1",
+                                        "pd_com_interaction_initiateSex_woken_2",
+                                        "pd_com_interaction_initiateSex_woken_3"
                                     ]
                                 }
                             ],
@@ -277,6 +351,25 @@
                                         "com_interaction_initiateSex_Fail_Disallow_Kind_5",
                                         "com_interaction_initiateSex_Fail_Disallow_Kind_6"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "_comment": "受方（被弄醒后） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_initiateSex_Refuse_woken_refuse_1",
+                                        "pd_com_interaction_initiateSex_Refuse_woken_refuse_2",
+                                        "pd_com_interaction_initiateSex_Refuse_woken_refuse_3"
+                                    ]
                                 }
                             ],
                             "responses": [
@@ -298,7 +391,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_interaction_initiateSex_Refuse_2"
+                                "com_interaction_initiateSex_Refuse_2",
+                                "com_interaction_initiateSex_Refuse_3",
+                                "com_interaction_initiateSex_Refuse_4"
                             ]
                         }
                     ],
@@ -312,6 +407,117 @@
                     "template": "commandAct",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_interaction_initiateSex_Begin_fainted_st_1",
+                                "pd_com_interaction_initiateSex_Begin_fainted_st_2",
+                                "pd_com_interaction_initiateSex_Begin_fainted_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_initiateSex_Begin_fainted_recv_1",
+                                        "pd_com_interaction_initiateSex_Begin_fainted_recv_2",
+                                        "pd_com_interaction_initiateSex_Begin_fainted_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_interaction_initiateSex_Begin_sleeping_st_1",
+                                "pd_com_interaction_initiateSex_Begin_sleeping_st_2",
+                                "pd_com_interaction_initiateSex_Begin_sleeping_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_initiateSex_Begin_sleeping_recv_1",
+                                        "pd_com_interaction_initiateSex_Begin_sleeping_recv_2",
+                                        "pd_com_interaction_initiateSex_Begin_sleeping_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pd_com_interaction_initiateSex_Begin_timestop_st_1",
+                                "pd_com_interaction_initiateSex_Begin_timestop_st_2",
+                                "pd_com_interaction_initiateSex_Begin_timestop_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_initiateSex_Begin_timestop_recv_1",
+                                        "pd_com_interaction_initiateSex_Begin_timestop_recv_2",
+                                        "pd_com_interaction_initiateSex_Begin_timestop_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
@@ -319,7 +525,28 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_interaction_initiateSex_Begin_1"
+                                "com_interaction_initiateSex_Begin_1",
+                                "com_interaction_initiateSex_Begin_6",
+                                "com_interaction_initiateSex_Begin_7"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_initiateSex_Begin_restrained_1",
+                                        "pd_com_interaction_initiateSex_Begin_restrained_2",
+                                        "pd_com_interaction_initiateSex_Begin_restrained_3"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -330,7 +557,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_interaction_initiateSex_Begin_2"
+                                "com_interaction_initiateSex_Begin_2",
+                                "com_interaction_initiateSex_Begin_4",
+                                "com_interaction_initiateSex_Begin_5"
                             ]
                         },
                         {
@@ -361,7 +590,9 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_interaction_initiateSex_Ongoing_1"
+                                "com_interaction_initiateSex_Ongoing_1",
+                                "com_interaction_initiateSex_Ongoing_6",
+                                "com_interaction_initiateSex_Ongoing_7"
                             ]
                         },
                         {
@@ -372,7 +603,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_interaction_initiateSex_Ongoing_2"
+                                "com_interaction_initiateSex_Ongoing_2",
+                                "com_interaction_initiateSex_Ongoing_4",
+                                "com_interaction_initiateSex_Ongoing_5"
                             ]
                         },
                         {
@@ -385,6 +618,36 @@
                             "responses": [
                                 "com_interaction_initiateSex_Ongoing_3"
                             ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_initiateSex_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_interaction_initiateSex_Interrupt_1",
+                                "com_interaction_initiateSex_Interrupt_2",
+                                "com_interaction_initiateSex_Interrupt_3"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_interaction_initiateSex_Interrupt_4",
+                                "com_interaction_initiateSex_Interrupt_5",
+                                "com_interaction_initiateSex_Interrupt_6"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
                         }
                     ]
                 }
@@ -413,7 +676,7 @@
                 "com_interaction_initiateSex_Solo_5": "$self$盯着镜子里脸发红的自己，羞耻地闭上眼。\n\n手却诚实地揉上挺立的乳珠，手指又滑到腿间，沿着湿淋淋的小穴来回蹭。\n\n嘴里忍不住漏出甜腻的哼声，镜子里的她早已没了平日那副正经模样。",
                 "com_interaction_initiateSex_Fail_Allow_1": "$self$按住$target$不规矩的手，歉意地摇摇头。\n\n\"亲爱的，今晚实在太累了，改天好不好？\"她凑过去在对方嘴角亲了亲，却把那只手从自己腿间拿开。",
                 "com_interaction_initiateSex_Fail_Allow_2": "$self$往后缩了缩，扯过被子把自己裹严实。\n\n\"今天身子不太舒服……下次吧，啊？\"语气软软的，拒绝的意思却说得很清楚。",
-                "com_interaction_initiateSex_Fail_Allow_3": "$self$温柔地亲了亲$target$的额头，随即坚决地把他推开。\n\n\"不行哦，明天还得早起呢。\"她笑着把散乱的头发别到耳后，转去做别的事。",
+                "com_interaction_initiateSex_Fail_Allow_3": "$self$温柔地亲了亲$target$的额头，随即坚决地把他推开。\n\n\"不行哦，明天还得早起呢。\"她笑着整理了一下衣领，转去做别的事。",
                 "com_interaction_initiateSex_Fail_Allow_4": "$self$轻推$target$的胸膛，侧头躲开凑上来的吻。\n\n\"不行，亲爱的，今天真的没那个心情。\"说完她打着哈欠钻回了被窝。",
                 "com_interaction_initiateSex_Fail_Allow_5": "$self$抓住那只乱动的手，歉意地笑了笑。\n\n\"改天好吗？我想先好好睡个觉。\"她把对方的手贴到脸颊上蹭了蹭，却没再往下引。",
                 "com_interaction_initiateSex_Fail_Allow_6": "$self$叹了口气，把被子拉到下巴。\n\n\"别闹了……我很困，再逼我可要生气了。\"语气里带着点无可奈何的娇嗔。",
@@ -423,7 +686,7 @@
                 "com_interaction_initiateSex_Fail_Disallow_Kind_4": "$self$尴尬地后退半步，试图用玩笑化解气氛。\n\n\"喂喂，这玩笑可开过头了哦，$target$。\"",
                 "com_interaction_initiateSex_Fail_Disallow_Kind_5": "$self$礼貌地挡开那只手，神情严肃起来。\n\n\"请自重，$target$，我向来拿你当朋友。\"",
                 "com_interaction_initiateSex_Fail_Disallow_Kind_6": "$self$摇头，坚决地拉开距离。\n\n\"不行，咱们不能这样，这对谁都没好处。\"",
-                "com_interaction_initiateSex_Fail_Disallow_Hostile_1": "$self$猛地甩开$target$的手，眼神瞬间冷下来。\n\n\"别碰我！真恶心！\"",
+                "com_interaction_initiateSex_Fail_Disallow_Hostile_1": "$self$拉下脸一把拍开$target$的胳膊，往后退了一大步。\n\n\"收起你那套心思，别靠近我！\"",
                 "com_interaction_initiateSex_Fail_Disallow_Hostile_2": "$self$嫌恶地擦着被碰过的地方，那是擦脏东西的力道。\n\n\"你也太自以为是了，离我远点！\"",
                 "com_interaction_initiateSex_Fail_Disallow_Hostile_3": "$self$毫不客气地抬手扇了过去，怒目圆睁。\n\n\"你把我当成什么人了？！滚开！\"",
                 "com_interaction_initiateSex_Fail_Disallow_Hostile_4": "$self$猛地甩脱$target$的手，眼里满是厌恶。\n\n\"别碰我！真让人作呕！\"",
@@ -435,13 +698,13 @@
                 "com_interaction_initiateSex_Success_Allow_4": "$self$顺从地躺下，双臂自然环住$target$的脖子，眼神迷离。\n\n\"轻些……今天有点累。\"嘴上这么说，腿却主动分开了，湿漉漉的小穴正对着他。",
                 "com_interaction_initiateSex_Success_Allow_5": "$self$主动岔开双腿，用脚背去蹭$target$的小腿，嘴角带起调皮的笑。\n\n\"还愣着干嘛？嗯？\"她拽着对方的领口往自己这边拉，恨不得把他整个人揉进怀里。",
                 "com_interaction_initiateSex_Success_Allow_6": "$self$仰头迎合凑下来的吻，双手急切地去解$target$的扣子，呼吸早乱了套。\n\n\"我想你了……快点给我。\"她挺起胸，把发硬的乳珠送到他嘴边。",
-                "com_interaction_initiateSex_Success_Forced_1": "$self$浑身颤抖着缩成几团，泪水在眼眶里打转却不敢出声。\n\n\"求求你……轻些……\"她死死攥着床单，指节都泛了白，身子却抖得没法合拢腿。",
-                "com_interaction_initiateSex_Success_Forced_2": "$self$死死抓着床单，指节泛白。\n\n面对反抗不了的蛮力，她只能绝望地闭上眼放弃挣扎。\n\n\"只要听话……就会结束的吧……\"",
+                "com_interaction_initiateSex_Success_Forced_1": "$self$浑身颤抖着缩成一团，泪水在眼眶里打转却不敢出声。\n\n\"求求你……轻些……\"她紧紧攥着床单，身子抖得没法合拢腿。",
+                "com_interaction_initiateSex_Success_Forced_2": "$self$用力抓着床单，手臂都在发颤。\n\n面对反抗不了的蛮力，她只能无力地闭上眼放弃挣扎。\n\n\"只要听话……就会结束的吧……\"",
                 "com_interaction_initiateSex_Success_Forced_3": "$self$咬破了嘴唇，强忍着恶心张开双腿。\n\n\"我知道了……我会照做的，求你别伤害我……\"声音抖得几乎听不清，眼泪却已顺着脸颊往下淌。",
-                "com_interaction_initiateSex_Success_Forced_4": "$self$死咬着嘴唇，眼里蓄满泪，颤抖着松开护在胸前的手。\n\n她不敢去看$target$那满是侵略性的眼神，奶子随着松手弹了出来，自己却缩得更紧。",
-                "com_interaction_initiateSex_Success_Forced_5": "$self$绝望地闭上眼，身子止不住地发抖，那是彻底放弃挣扎、任人摆布的姿态。\n\n\"求你……快点结束……\"",
+                "com_interaction_initiateSex_Success_Forced_4": "$self$用力咬着嘴唇，眼里蓄满泪，颤抖着松开护在胸前的手。\n\n她不敢去看$target$那满是侵略性的眼神，奶子随着松手弹了出来，自己却缩得更紧。",
+                "com_interaction_initiateSex_Success_Forced_5": "$self$无力地闭上眼，身子止不住地发抖，彻底放弃了抵抗。\n\n\"求你……快点结束……\"",
                 "com_interaction_initiateSex_Success_Forced_6": "$self$哽咽着点头，僵硬地照命令跪下，指甲深深掐进掌心。\n\n眼泪无声地往下掉，她却不敢再有任何反抗的举动。",
-                "com_interaction_initiateSex_Success_Unexpected_1": "$self$惊讶地睁大眼，身子瞬间僵住，却没有推开。\n\n\"等等……在这儿？可是咱们……\"",
+                "com_interaction_initiateSex_Success_Unexpected_1": "$self$惊讶地睁大眼，整个人愣在原地，却没有推开。\n\n\"等等……在这儿？可是咱们……\"",
                 "com_interaction_initiateSex_Success_Unexpected_2": "$self$手足无措地任由$target$抱住，脸上尽是慌乱的红晕，却没有逃的意思。\n\n\"这太突然了……我不知道该不该……\"",
                 "com_interaction_initiateSex_Success_Unexpected_3": "$self$声音因紧张而发颤，终究还是闭上眼默许了。\n\n\"如果是$target$的话……也许……并不讨厌。\"",
                 "com_interaction_initiateSex_Success_Unexpected_4": "$self$整个人愣住，瞪大了眼睛。\n\n虽因惊讶而僵硬，她却没有推开凑近的$target$，连自己都没察觉腿已经软了。",
@@ -450,13 +713,67 @@
                 "com_interaction_initiateSex_Refuse_fb_1": "$self$冷下脸推开$target$。\n\"抱歉，我现在没这个兴致。\"",
                 "com_interaction_initiateSex_Refuse_fb_2": "$self$退开半步，明确地摇了摇头。\n\"别这样，我不想做这种事。\"",
                 "com_interaction_initiateSex_Refuse_1": "(unimplemented)",
-                "com_interaction_initiateSex_Refuse_2": "(unimplemented)",
-                "com_interaction_initiateSex_Begin_1": "(unimplemented)",
-                "com_interaction_initiateSex_Begin_2": "(unimplemented)",
+                "com_interaction_initiateSex_Refuse_2": "“切，不愿意就算了，我也懒得勉强你。”$self$松开抓着$target$的手，退开一步整了整衣襟。",
+                "com_interaction_initiateSex_Begin_1": "“唔……突然靠这么近，你是想做那种事吗？”$self$轻喘着抬眼看向$target$，耳根微微发红。",
+                "com_interaction_initiateSex_Begin_2": "“别想跑了，$target$……”$self$压低声音凑近，伸手揽住对方的腰。",
                 "com_interaction_initiateSex_Begin_3": "(unimplemented)",
-                "com_interaction_initiateSex_Ongoing_1": "(unimplemented)",
-                "com_interaction_initiateSex_Ongoing_2": "(unimplemented)",
-                "com_interaction_initiateSex_Ongoing_3": "(unimplemented)"
+                "com_interaction_initiateSex_Ongoing_1": "“唔……$target$怎么还在旁边看着……”$self$羞耻地把脸别向一侧，衣衫已被扯得松散。",
+                "com_interaction_initiateSex_Ongoing_2": "$self$一边解着衣扣一边瞥向旁观的$target$，嘴角一勾：“站在那儿看，不如等会儿也来搭把手？”",
+                "com_interaction_initiateSex_Ongoing_3": "(unimplemented)",
+                "pd_com_interaction_initiateSex_fainted_st_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_interaction_initiateSex_fainted_st_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_interaction_initiateSex_fainted_recv_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_interaction_initiateSex_fainted_recv_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_interaction_initiateSex_restrained_1": "“哈啊……被绑着连躲都躲不开，真讨厌……”$self$喘着气，脸色尴尬又恼火。",
+                "pd_com_interaction_initiateSex_restrained_2": "$self$被绳索缚住动弹不得，只能任由$target$把自己按在身下，胸口急促地起伏着。",
+                "pd_com_interaction_initiateSex_woken_1": "“唔……刚才睡着了，怎么突然……”$self$迷迷糊糊睁开眼，看清是$target$后才慢慢回过神来。",
+                "pd_com_interaction_initiateSex_woken_2": "被这阵动静弄醒，$self$揉了揉惺忪的睡眼，虽有些意外，还是默许了$target$继续。",
+                "pd_com_interaction_initiateSex_Begin_timestop_st_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_interaction_initiateSex_Begin_timestop_st_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_interaction_initiateSex_Begin_timestop_recv_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_interaction_initiateSex_Begin_timestop_recv_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_interaction_initiateSex_Begin_sleeping_st_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_interaction_initiateSex_Begin_sleeping_st_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_interaction_initiateSex_Begin_sleeping_recv_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_interaction_initiateSex_Begin_sleeping_recv_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_interaction_initiateSex_Begin_fainted_st_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_interaction_initiateSex_Begin_fainted_st_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_interaction_initiateSex_Begin_fainted_recv_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_interaction_initiateSex_Begin_fainted_recv_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_interaction_initiateSex_Begin_restrained_1": "“唔……手脚被绑着根本动不了……$target$，你想趁现在对我做什么！”$self$挣了挣束缚，语气发紧。",
+                "pd_com_interaction_initiateSex_Begin_restrained_2": "挣不开身上的绳索，$self$咬住下唇瞪着$target$，身子被压住动弹不得。",
+                "pd_com_interaction_initiateSex_Refuse_woken_refuse_1": "“等等！我刚被你弄醒，别趁人睡着就乱来啊！”$self$猛地清醒过来，立刻推开了$target$。",
+                "pd_com_interaction_initiateSex_Refuse_woken_refuse_2": "刚睁开眼就遇上这种事，$self$又惊又气地护住身子，果断拒绝了。",
+                "pd_com_interaction_initiateSex_Begin_restrained_3": "“别碰我……！”$self$扭动着想避开，却因被绑住而躲不开$target$贴上来的身体。",
+                "com_interaction_initiateSex_Refuse_3": "$self$啧了一声，有些扫兴地收回手：“行吧，既然你没这个意思，那今天就算了。”",
+                "com_interaction_initiateSex_Refuse_4": "“拒绝得这么干脆啊……”$self$挑了下眉，转身走开，“行，算我自讨没趣。”",
+                "pd_com_interaction_initiateSex_restrained_3": "“唔……别以为把我绑起来就能为所欲为……”$self$咬着唇瞪向$target$，腿心却已发紧。",
+                "pd_com_interaction_initiateSex_fainted_st_3": "$self$瘫软在原地，对$target$凑近身旁的动作毫无察觉。",
+                "pd_com_interaction_initiateSex_Begin_timestop_st_3": "在静止的时间里，$self$僵立在原地，任由$target$逼近身前。",
+                "pd_com_interaction_initiateSex_Begin_timestop_recv_3": "在静止的时间里，$self$僵立在原地，任由$target$逼近身前。",
+                "com_interaction_initiateSex_Begin_4": "$self$眼神发亮地盯着$target$，指尖顺着对方腰侧滑下去：“差不多该开始了吧？”",
+                "com_interaction_initiateSex_Begin_5": "“现在就我们两个人，”$self$勾住$target$的衣领往自己这边拽，“乖乖别动。”",
+                "pd_com_interaction_initiateSex_fainted_recv_3": "$self$瘫软在原地，对$target$凑近身旁的动作毫无察觉。",
+                "pd_com_interaction_initiateSex_Begin_sleeping_recv_3": "$self$睡得很沉，对$target$掀开衣角、凑近身旁的动静毫无防备。",
+                "pd_com_interaction_initiateSex_Begin_fainted_recv_3": "$self$瘫软在原地，对$target$凑近身旁的动作毫无察觉。",
+                "pd_com_interaction_initiateSex_Begin_sleeping_st_3": "$self$睡得很沉，对$target$掀开衣角、凑近身旁的动静毫无防备。",
+                "com_interaction_initiateSex_Ongoing_4": "“别急，很快就能开始正戏了。”$self$压低声音，余光扫过一旁的$target$，手下动作半点没停。",
+                "com_interaction_initiateSex_Ongoing_5": "注意到$target$在旁边看着，$self$动作反倒放慢了些，故意当着面把人往怀里按。",
+                "pd_com_interaction_initiateSex_woken_3": "“嗯……？这么急着要做吗……”$self$刚醒过来还有些发懵，看着压在身前的$target$轻轻叹了口气。",
+                "com_interaction_initiateSex_Doer_3": "“总算能好好碰你了……”$self$呼出温热的气息，贴着$target$的身子蹭了蹭，“腿张开点。”",
+                "com_interaction_initiateSex_Begin_6": "$self$顺势往后仰了仰身子，手抵在$target$胸口小声道：“先说好，要温柔点。”",
+                "com_interaction_initiateSex_Begin_7": "感受到$target$滚烫的体温压上来，$self$抿住嘴唇，腿心悄悄软了几分。",
+                "pd_com_interaction_initiateSex_Begin_fainted_st_3": "$self$瘫软在原地，对$target$凑近身旁的动作毫无察觉。",
+                "pd_com_interaction_initiateSex_Refuse_woken_refuse_3": "“你想干嘛……睡个觉都不安生！”$self$皱着眉坐起来，一把拍开$target$伸过来的手。",
+                "com_interaction_initiateSex_Ongoing_6": "眼见$target$站在旁边目不转睛，$self$耳根发烫，腿根不自觉地往一起并了并。",
+                "com_interaction_initiateSex_Ongoing_7": "“别、别一直盯着看呀……”$self$小声冲$target$抱怨了一句，眼神却有些躲闪。",
+                "com_interaction_initiateSex_Interrupt_1": "$self$停下凑近的动作，回头冲门口的$target$皱眉：“没看见这边正忙着吗？把门带上。”",
+                "com_interaction_initiateSex_Interrupt_2": "“$target$来得可真巧，刚准备开始呢。”$self$挑了下眉，半点没有避讳的意思，“你要留下来看？”",
+                "com_interaction_initiateSex_Interrupt_3": "$self$随手拉过一旁的遮挡物盖住身下的人，冲$target$挥了挥手：“先出去等会儿。”",
+                "com_interaction_initiateSex_Interrupt_4": "“呀——！$target$你怎么突然进来了！”刚被推倒衣衫还没拢好，$self$慌忙抓起被角往身上拉。",
+                "com_interaction_initiateSex_Interrupt_5": "对上门口$target$的视线，$self$羞耻得整张脸通红，急忙摆手：“出去、快出去！”",
+                "com_interaction_initiateSex_Interrupt_6": "“唔……不是你看到的那样！”$self$并拢双腿把头埋进臂弯，声音又急又乱。",
+                "com_interaction_initiateSex_Interrupt_7": "$self$听见动静动作一顿，有些窘迫地转过头看向门口。"
             },
             "en-us": {
                 "com_interaction_initiateSex_Doer_1": "$self$ sets aside what she was doing and turns toward $target$, lowering her voice.",

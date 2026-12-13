@@ -1,0 +1,452 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_sniff_crotch_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_Begin_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_Begin_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_Begin_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pd_com_sniff_crotch_Begin_recv_1",
+                                "pd_com_sniff_crotch_Begin_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_Begin_restrained_1",
+                                        "pd_com_sniff_crotch_Begin_restrained_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_sniff_crotch_Begin_doer_1",
+                                "pd_com_sniff_crotch_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_sniff_crotch",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "sad"
+                            ],
+                            "responses": [
+                                "pd_com_sniff_crotch_recv_fail_1",
+                                "pd_com_sniff_crotch_recv_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 判定失败",
+                                    "extraSelfPortraitTags": [
+                                        "angry",
+                                        "disappointed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_restrained_fail_1",
+                                        "pd_com_sniff_crotch_restrained_fail_2"
+                                    ],
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireEPSuccessGTE": "Success"
+                                            },
+                                            "_comment": "受方（被束缚） ｜ 判定成功",
+                                            "extraSelfPortraitTags": [
+                                                "shy",
+                                                "awkward"
+                                            ],
+                                            "responses": [
+                                                "pd_com_sniff_crotch_restrained_suc_1",
+                                                "pd_com_sniff_crotch_restrained_suc_2"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "受方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "shy",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_recv_ok_1",
+                                        "pd_com_sniff_crotch_recv_ok_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_woken_1",
+                                        "pd_com_sniff_crotch_woken_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_sniff_crotch_doer_fail_1",
+                                "pd_com_sniff_crotch_doer_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_doer_ok_1",
+                                        "pd_com_sniff_crotch_doer_ok_2"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_sniff_crotch_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pd_com_sniff_crotch_Refuse_order_1",
+                                "pd_com_sniff_crotch_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pd_com_sniff_crotch_Refuse_recv_1",
+                                "pd_com_sniff_crotch_Refuse_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "_comment": "受方（被弄醒后） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_sniff_crotch_Refuse_woken_refuse_1",
+                                        "pd_com_sniff_crotch_Refuse_woken_refuse_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_sniff_crotch_Refuse_doer_1",
+                                "pd_com_sniff_crotch_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_sniff_crotch_Begin_ts_1": "「……」",
+                "pd_com_sniff_crotch_Begin_sleep_1": "「唔嗯……」",
+                "pd_com_sniff_crotch_Begin_unc_1": "「……唔……」",
+                "pd_com_sniff_crotch_Begin_recv_1": "「呀……！你把脸埋在那种地方闻什么呀！太变态了啦！」",
+                "pd_com_sniff_crotch_Begin_recv_2": "「唔……别、别闻得那么用力啊，好害羞……」",
+                "pd_com_sniff_crotch_Begin_doer_1": "「呼……这里藏着你最好闻的气息呢，让我仔细嗅嗅～」",
+                "pd_com_sniff_crotch_Begin_doer_2": "「别害羞嘛，我就闻一闻。」",
+                "pd_com_sniff_crotch_ts_1": "「……」",
+                "pd_com_sniff_crotch_sleep_1": "「嗯……呼……」",
+                "pd_com_sniff_crotch_unc_1": "「……」",
+                "pd_com_sniff_crotch_recv_fail_1": "「呜……被当成猎物一样闻来闻去，心里怪别扭的……」",
+                "pd_com_sniff_crotch_recv_fail_2": "「快停下啦，尴尬得脚趾都要抠地了！」",
+                "pd_com_sniff_crotch_recv_ok_1": "「哈啊……你呼出的热气全吹在那里了……下面都要湿了……」",
+                "pd_com_sniff_crotch_recv_ok_2": "「唔嗯……怎么光是被闻味道，脑子就晕乎乎的了……」",
+                "pd_com_sniff_crotch_doer_fail_1": "「哎呀，吓到你了吗？那我先抬起头来。」",
+                "pd_com_sniff_crotch_doer_fail_2": "「好像太直白了点，真不好意思。」",
+                "pd_com_sniff_crotch_doer_ok_1": "「哈啊……好香好甜的味道，简直让人欲罢不能呢！」",
+                "pd_com_sniff_crotch_doer_ok_2": "「光闻着你的气味，我就已经完全兴奋起来了哦。」",
+                "pd_com_sniff_crotch_Refuse_order_1": "「让我去闻那里？！你是变态吗，我才不干！」",
+                "pd_com_sniff_crotch_Refuse_order_2": "「太羞耻了，绝对拒绝！」",
+                "pd_com_sniff_crotch_Refuse_recv_1": "「大变态！快从我腿间滚出去！」",
+                "pd_com_sniff_crotch_Refuse_recv_2": "「不准闻！再凑过来我就不客气了！」",
+                "pd_com_sniff_crotch_Refuse_doer_1": "「被狠狠推开了呢，果然还是太色了吗～」",
+                "pd_com_sniff_crotch_Refuse_doer_2": "「好吧好吧，我乖乖站起来就是了。」",
+                "pd_com_sniff_crotch_restrained_suc_1": "“唔嗯……明明被绑着，身体却有点放松下来了……”$self$低垂眼帘，声音轻得几乎听不见。",
+                "pd_com_sniff_crotch_restrained_suc_2": "虽说手脚受限，但$target$的凑近嗅闻下身意外地让$self$缓了口气，脸颊微微泛红。",
+                "pd_com_sniff_crotch_restrained_fail_1": "“唔、别这样……绑着本来就难受！”$self$皱起眉头，在束缚里不安地扭了扭身子。",
+                "pd_com_sniff_crotch_restrained_fail_2": "手脚被缚让$self$格外抵触这次凑近嗅闻下身，眼神里满是委屈与不满。",
+                "pd_com_sniff_crotch_woken_1": "“唔……刚才睡着了，怎么突然……”$self$迷迷糊糊睁开眼，看清是$target$后才慢慢回过神来。",
+                "pd_com_sniff_crotch_woken_2": "被这阵动静弄醒，$self$揉了揉惺忪的睡眼，虽有些意外，还是默许了$target$继续。",
+                "pd_com_sniff_crotch_Begin_restrained_1": "“唔……手脚被绑着根本动不了……$target$，你要对我凑近嗅闻下身吗？”$self$挣了挣束缚，语气发紧。",
+                "pd_com_sniff_crotch_Begin_restrained_2": "挣不开身上的束缚，$self$咬住下唇盯着$target$，只能眼睁睁看着对方靠近。",
+                "pd_com_sniff_crotch_Refuse_woken_refuse_1": "“等等！我刚被你弄醒，别趁人睡着就乱来啊！”$self$猛地清醒过来，立刻推开了$target$。",
+                "pd_com_sniff_crotch_Refuse_woken_refuse_2": "刚睁开眼就遇上这种事，$self$又惊又气地护住身子，果断拒绝了。"
+            }
+        }
+    }
+}

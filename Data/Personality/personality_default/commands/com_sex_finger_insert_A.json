@@ -135,6 +135,7 @@
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requirePermission": true
                                     },
@@ -145,6 +146,7 @@
                                     ],
                                     "variants": [
                                         {
+                                            "requireSelfOnly": true,
                                             "_comment": "2.5.1 独自A指入自慰 高潮 有允许 口上文（有主人在场：第三方命令/注视，$target$ 可用）",
                                             "responses": [
                                                 "com_sex_finger_insert_A_Climax_Self_M_1",
@@ -156,6 +158,7 @@
                                     ]
                                 },
                                 {
+                                    "requireSelfOnly": true,
                                     "_comment": "2.5.2 独自A指入自慰 高潮 无允许 口上文（有主人在场：第三方命令/注视，$target$ 可用）",
                                     "responses": [
                                         "com_sex_finger_insert_A_Climax_Self_M_3",
@@ -392,6 +395,7 @@
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requireMaster": true,
                                     "requireSelfNotMaster": true,
                                     "_comment": "2.5.4 开始独自A指入自慰 无允许 口上文（有主人在场：第三方命令/注视，$target$ 可用）",
@@ -401,6 +405,7 @@
                                     ],
                                     "variants": [
                                         {
+                                            "requireSelfOnly": true,
                                             "requirement": {
                                                 "requirePermission": true
                                             },
@@ -413,6 +418,7 @@
                                     ]
                                 },
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requirePermission": true
                                     },
@@ -614,10 +620,12 @@
                             "requireSelfOnly": true,
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requireSelfNotMaster": true,
                                     "requireMaster": true,
                                     "variants": [
                                         {
+                                            "requireSelfOnly": true,
                                             "requirement": {
                                                 "requireEPSuccessGTE": "Success"
                                             },
@@ -628,6 +636,7 @@
                                             ],
                                             "variants": [
                                                 {
+                                                    "requireSelfOnly": true,
                                                     "requirement": {
                                                         "requirePermission": true
                                                     },
@@ -640,6 +649,7 @@
                                             ]
                                         },
                                         {
+                                            "requireSelfOnly": true,
                                             "requirement": {
                                                 "requirePermission": true
                                             },
@@ -657,6 +667,7 @@
                                     "_comment": "2.5.12 独自A指入自慰 尝试但结果负面 无允许 口上文（有主人在场：第三方命令/注视，$target$ 可用）"
                                 },
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
@@ -667,6 +678,7 @@
                                     ],
                                     "variants": [
                                         {
+                                            "requireSelfOnly": true,
                                             "requirement": {
                                                 "requirePermission": true
                                             },
@@ -679,6 +691,7 @@
                                     ]
                                 },
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requirePermission": true
                                     },
@@ -1204,6 +1217,7 @@
                             "useActiveTags": false,
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccess": false,
                                         "requirePermission": true

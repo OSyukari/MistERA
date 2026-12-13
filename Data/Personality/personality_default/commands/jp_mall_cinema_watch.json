@@ -41,6 +41,7 @@
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
@@ -115,6 +116,173 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_mall_cinema_watch_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_jp_mall_cinema_watch_Tryjoin_1",
+                                "pd_jp_mall_cinema_watch_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_mall_cinema_watch_Tryjoin_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_mall_cinema_watch_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pd_jp_mall_cinema_watch_Joined_1",
+                                "pd_jp_mall_cinema_watch_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_mall_cinema_watch_Joined_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_mall_cinema_watch_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_jp_mall_cinema_watch_Join_Refused_1",
+                                "pd_jp_mall_cinema_watch_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_mall_cinema_watch_Join_Refused_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_mall_cinema_watch_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_mall_cinema_watch_Join_doer_1",
+                                "pd_jp_mall_cinema_watch_Join_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_mall_cinema_watch_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_mall_cinema_watch_JoinFailed_doer_1",
+                                "pd_jp_mall_cinema_watch_JoinFailed_doer_2"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -128,7 +296,19 @@
                 "jp_mall_cinema_watch_Begin_1": "(unimplemented)",
                 "jp_mall_cinema_watch_Begin_2": "(unimplemented)",
                 "jp_mall_cinema_watch_Ongoing_1": "(unimplemented)",
-                "jp_mall_cinema_watch_Ongoing_2": "(unimplemented)"
+                "jp_mall_cinema_watch_Ongoing_2": "(unimplemented)",
+                "pd_jp_mall_cinema_watch_Tryjoin_1": "“$target$，你在看电影吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_mall_cinema_watch_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起看电影怎么样？”",
+                "pd_jp_mall_cinema_watch_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起看电影。",
+                "pd_jp_mall_cinema_watch_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了看电影的节奏。",
+                "pd_jp_mall_cinema_watch_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你看电影了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_mall_cinema_watch_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_jp_mall_cinema_watch_Join_doer_1": "“来得正好，$target$，一起看电影更有意思。”$self$挪出一点空位招呼道。",
+                "pd_jp_mall_cinema_watch_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方加入。",
+                "pd_jp_mall_cinema_watch_Join_fb_1": "“来吧，一起看电影正好。”$self$朝$target$笑了笑。",
+                "pd_jp_mall_cinema_watch_JoinFailed_doer_1": "“不好意思啊$target$，这边现在不太方便加人看电影，下次吧。”$self$带着歉意摆摆手。",
+                "pd_jp_mall_cinema_watch_JoinFailed_doer_2": "$self$停顿了一下，“现在人手或空间不太够，只能先这样了。”",
+                "pd_jp_mall_cinema_watch_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。"
             }
         }
     }

@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_convenience_store_frontDesk_1"
+                                "jp_convenience_store_frontDesk_1",
+                                "jp_convenience_store_frontDesk_5",
+                                "jp_convenience_store_frontDesk_6"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_convenience_store_frontDesk_2"
+                                        "jp_convenience_store_frontDesk_2",
+                                        "jp_convenience_store_frontDesk_11",
+                                        "jp_convenience_store_frontDesk_12"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_convenience_store_frontDesk_3"
+                                "jp_convenience_store_frontDesk_3",
+                                "jp_convenience_store_frontDesk_7",
+                                "jp_convenience_store_frontDesk_8"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_convenience_store_frontDesk_4"
+                                        "jp_convenience_store_frontDesk_4",
+                                        "jp_convenience_store_frontDesk_9",
+                                        "jp_convenience_store_frontDesk_10"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_convenience_store_frontDesk_Begin_1"
+                                "jp_convenience_store_frontDesk_Begin_1",
+                                "jp_convenience_store_frontDesk_Begin_3",
+                                "jp_convenience_store_frontDesk_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_convenience_store_frontDesk_Ongoing_1"
+                                "jp_convenience_store_frontDesk_Ongoing_1",
+                                "jp_convenience_store_frontDesk_Ongoing_3",
+                                "jp_convenience_store_frontDesk_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,263 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_convenience_store_frontDesk_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "jp_convenience_store_frontDesk_Tryjoin_1",
+                                "pd_jp_convenience_store_frontDesk_Tryjoin_2",
+                                "jp_convenience_store_frontDesk_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_convenience_store_frontDesk_Tryjoin_3",
+                                "jp_convenience_store_frontDesk_Tryjoin_4",
+                                "jp_convenience_store_frontDesk_Tryjoin_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_convenience_store_frontDesk_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "jp_convenience_store_frontDesk_Joined_4",
+                                "pd_jp_convenience_store_frontDesk_Joined_2",
+                                "jp_convenience_store_frontDesk_Joined_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_convenience_store_frontDesk_Joined_1",
+                                "jp_convenience_store_frontDesk_Joined_2",
+                                "jp_convenience_store_frontDesk_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_convenience_store_frontDesk_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "jp_convenience_store_frontDesk_Join_Refused_4",
+                                "pd_jp_convenience_store_frontDesk_Join_Refused_2",
+                                "jp_convenience_store_frontDesk_Join_Refused_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_convenience_store_frontDesk_Join_Refused_1",
+                                "jp_convenience_store_frontDesk_Join_Refused_2",
+                                "jp_convenience_store_frontDesk_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_convenience_store_frontDesk_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_convenience_store_frontDesk_Join_doer_1",
+                                "pd_jp_convenience_store_frontDesk_Join_doer_2",
+                                "pd_jp_convenience_store_frontDesk_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_convenience_store_frontDesk_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_convenience_store_frontDesk_JoinFailed_doer_1",
+                                "pd_jp_convenience_store_frontDesk_JoinFailed_doer_2",
+                                "pd_jp_convenience_store_frontDesk_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_convenience_store_frontDesk_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_convenience_store_frontDesk_Interrupt_1",
+                                "jp_convenience_store_frontDesk_Interrupt_2",
+                                "jp_convenience_store_frontDesk_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_convenience_store_frontDesk_1": "(unimplemented)",
-                "jp_convenience_store_frontDesk_2": "(unimplemented)",
-                "jp_convenience_store_frontDesk_3": "(unimplemented)",
-                "jp_convenience_store_frontDesk_4": "(unimplemented)",
-                "jp_convenience_store_frontDesk_Begin_1": "(unimplemented)",
+                "jp_convenience_store_frontDesk_1": "“这一阵总算告一段落，刚才差点以为货架那边赶不上补。”$self$靠在柜台边活动了一下肩膀。",
+                "jp_convenience_store_frontDesk_2": "“忙完这一阵刚好顺手多了，刚才那几位客人还挺好说话的。”$self$把用完的笔插回笔筒。",
+                "jp_convenience_store_frontDesk_3": "“站久了腿有点酸，先清点完这一叠宣传单再活动一下。”$self$小声自言自语。",
+                "jp_convenience_store_frontDesk_4": "“行，账目和小票都对上了，这下总算踏实。”$self$低声嘀咕了一句，把单据收进抽屉。",
+                "jp_convenience_store_frontDesk_Begin_1": "“$target$，我刚站过来，把收银台这边理顺就一起开始吧。”$self$顺手理了理台面上的单据。",
                 "jp_convenience_store_frontDesk_Begin_2": "(unimplemented)",
-                "jp_convenience_store_frontDesk_Ongoing_1": "(unimplemented)",
-                "jp_convenience_store_frontDesk_Ongoing_2": "(unimplemented)"
+                "jp_convenience_store_frontDesk_Ongoing_1": "“$target$，我刚站过来，把收银台这边理顺就一起开始吧。”$self$顺手理了理台面上的单据。",
+                "jp_convenience_store_frontDesk_Ongoing_2": "(unimplemented)",
+                "pd_jp_convenience_store_frontDesk_Tryjoin_1": "“$target$，你在在便利店前台值班吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_convenience_store_frontDesk_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起值班怎么样？”",
+                "pd_jp_convenience_store_frontDesk_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起在便利店前台值班。",
+                "pd_jp_convenience_store_frontDesk_Joined_2": "$self$轻快地站到$target$旁边，自然地接手了柜台一侧的活。",
+                "pd_jp_convenience_store_frontDesk_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你在便利店前台值班了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_convenience_store_frontDesk_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_jp_convenience_store_frontDesk_Join_doer_1": "“来得正好，$target$，两个人搭把手刚好能松快些。”$self$挪出一点空位招呼道。",
+                "pd_jp_convenience_store_frontDesk_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方站到内侧。",
+                "pd_jp_convenience_store_frontDesk_Join_fb_1": "“来吧，一起在便利店前台值班正好。”$self$朝$target$笑了笑。",
+                "pd_jp_convenience_store_frontDesk_JoinFailed_doer_1": "“不好意思啊$target$，柜台这边现在不太方便再加人，下次吧。”$self$带着歉意摆摆手。",
+                "pd_jp_convenience_store_frontDesk_JoinFailed_doer_2": "$self$停顿了一下，“现在人手或空间不太够，只能先这样了。”",
+                "pd_jp_convenience_store_frontDesk_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_convenience_store_frontDesk_5": "$self$看了眼刚理完的台面，对$target$说道：“虽然忙了点，不过总算把这一档扛过去了。”",
+                "jp_convenience_store_frontDesk_6": "“先歇口气吧，后面的客人应该没刚才那么集中了。”$self$把手里的记录本合上。",
+                "jp_convenience_store_frontDesk_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你值班了。”$self$停下脚步，礼貌地退开。",
+                "jp_convenience_store_frontDesk_Join_Refused_2": "“行，那你先忙着，我等会儿再来。”$self$干脆地转过身。",
+                "jp_convenience_store_frontDesk_Join_Refused_3": "$self$收住步子：“没事，不添乱了，我先去别处看看。”",
+                "jp_convenience_store_frontDesk_Ongoing_3": "$self$朝$target$点头致意，站到旁边的工位：“有客人过来我帮你分担点。”",
+                "jp_convenience_store_frontDesk_Ongoing_4": "“我这边准备好了，待会儿要是排起队来，你只管喊我。”$self$说着往柜台内侧让了半步。",
+                "pd_jp_convenience_store_frontDesk_JoinFailed_doer_3": "“真不巧，这会儿前台已经挤满了，过会儿再说吧。”$self$略带抱歉地看了$target$一眼。",
+                "jp_convenience_store_frontDesk_Tryjoin_1": "“$target$，你在便利店前台值班吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_convenience_store_frontDesk_Tryjoin_2": "“这边缺人不？我刚好闲着，可以过来搭把手。”$self$站到柜台外侧问了一句。",
+                "jp_convenience_store_frontDesk_Tryjoin_3": "“$target$，你在便利店前台值班吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_convenience_store_frontDesk_Tryjoin_4": "$self$朝柜台里看了一眼：“正巧有空，方便算我一个吗？”",
+                "jp_convenience_store_frontDesk_Tryjoin_5": "“这里要是忙不过来，我也可以一起搭把手。”$self$走近了些问道。",
+                "jp_convenience_store_frontDesk_7": "$self$把台面擦干净，随手把歪掉的价签扶正，总算能喘口气了。",
+                "jp_convenience_store_frontDesk_8": "“这一轮总算撑过去，剩下的事慢慢理就好。”$self$垂眼看着收银台。",
+                "jp_convenience_store_frontDesk_9": "$self$把零钱盒归位，心里盘算着下一批补货大概还得等上一阵。",
+                "jp_convenience_store_frontDesk_10": "“刚才那单差点算岔，还好及时核对了一遍。”$self$轻轻吐出一口气，拍了拍手。",
+                "jp_convenience_store_frontDesk_Join_Refused_4": "“啊，不方便的话没关系，那我就不打扰你值班了。”$self$停下脚步，礼貌地退开。",
+                "jp_convenience_store_frontDesk_Join_Refused_5": "“明白，那我不凑热闹了，忙完再聊。”$self$冲$target$摆摆手，转身往货架那边走去。",
+                "pd_jp_convenience_store_frontDesk_Join_doer_3": "“快进来吧，待会儿要是一下子来好几个客人，一个人还真顾不过来。”$self$把手边的单据往一旁推了推。",
+                "jp_convenience_store_frontDesk_11": "$self$核对完这一轮的收银小票，朝$target$轻声道：“总算没出什么差错，接下来也稳当了。”",
+                "jp_convenience_store_frontDesk_12": "“和你一起盯前台节奏快不少，连补货都顺带弄完了。”$self$舒了口气，顺手整了整台面。",
+                "jp_convenience_store_frontDesk_Begin_3": "$self$朝$target$点头致意，站到旁边的工位：“有客人过来我帮你分担点。”",
+                "jp_convenience_store_frontDesk_Begin_4": "“我这边准备好了，待会儿要是排起队来，你只管喊我。”$self$说着往柜台内侧让了半步。",
+                "jp_convenience_store_frontDesk_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边，一起准备接待客人。",
+                "jp_convenience_store_frontDesk_Joined_2": "$self$站到旁边的空位，顺手把记录本翻开：“多谢关照，我这就上手。”",
+                "jp_convenience_store_frontDesk_Joined_3": "“那咱们分头盯着点，忙起来也省事。”$self$朝$target$点了点头。",
+                "jp_convenience_store_frontDesk_Joined_4": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边，准备一起盯前台。",
+                "jp_convenience_store_frontDesk_Joined_5": "“行，那我顾着这边，有客人你喊一声就行。”$self$说完就顺手把台面理了理。",
+                "jp_convenience_store_frontDesk_Interrupt_1": "“哟，$target$，你是来买东西还是路过？”$self$从收银台后抬起头。",
+                "jp_convenience_store_frontDesk_Interrupt_2": "$self$停下手里的活看了$target$一眼：“刚巧我在这儿值班，有什么事直接说就行。”",
+                "jp_convenience_store_frontDesk_Interrupt_3": "“别站门边吹风了，要买什么自己挑，我这会儿正忙着呢。”$self$随手指向货架。"
             }
         }
     }

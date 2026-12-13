@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_sports_center_gym_instruct",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_gym_instruct_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "serious"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_gym_instruct_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "serious"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_sports_center_gym_instruct_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_gym_instruct_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_gym_instruct_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_sports_center_gym_instruct_1": "同时要盯好几个动作不标准的新手，忙得有点分身乏术。",
+                "pb_jp_sports_center_gym_instruct_2": "示范了好几组标准动作，自己也出了不少汗，$self$喝了口水。",
+                "pb_jp_sports_center_gym_instruct_Ongoing_1": "$self$一边讲解呼吸节奏，一边帮忙护杠保护，语气干脆利落。",
+                "pb_jp_sports_center_gym_instruct_Ongoing_2": "$self$根据每个人的体能调整配重，既专业又有耐心。"
+            }
+        }
+    }
+}

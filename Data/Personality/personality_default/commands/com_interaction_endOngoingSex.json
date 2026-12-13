@@ -9,6 +9,117 @@
                     "template": "commandAct",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_interaction_endOngoingSex_Begin_fainted_st_1",
+                                "pd_com_interaction_endOngoingSex_Begin_fainted_st_2",
+                                "pd_com_interaction_endOngoingSex_Begin_fainted_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_endOngoingSex_Begin_fainted_recv_1",
+                                        "pd_com_interaction_endOngoingSex_Begin_fainted_recv_2",
+                                        "pd_com_interaction_endOngoingSex_Begin_fainted_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_interaction_endOngoingSex_Begin_sleeping_st_1",
+                                "pd_com_interaction_endOngoingSex_Begin_sleeping_st_2",
+                                "pd_com_interaction_endOngoingSex_Begin_sleeping_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_endOngoingSex_Begin_sleeping_recv_1",
+                                        "pd_com_interaction_endOngoingSex_Begin_sleeping_recv_2",
+                                        "pd_com_interaction_endOngoingSex_Begin_sleeping_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pd_com_interaction_endOngoingSex_Begin_timestop_st_1",
+                                "pd_com_interaction_endOngoingSex_Begin_timestop_st_2",
+                                "pd_com_interaction_endOngoingSex_Begin_timestop_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_endOngoingSex_Begin_timestop_recv_1",
+                                        "pd_com_interaction_endOngoingSex_Begin_timestop_recv_2",
+                                        "pd_com_interaction_endOngoingSex_Begin_timestop_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
@@ -16,7 +127,28 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_interaction_endOngoingSex_Begin_1"
+                                "com_interaction_endOngoingSex_Begin_1",
+                                "com_interaction_endOngoingSex_Begin_4",
+                                "com_interaction_endOngoingSex_Begin_5"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_interaction_endOngoingSex_Begin_restrained_1",
+                                        "pd_com_interaction_endOngoingSex_Begin_restrained_2",
+                                        "pd_com_interaction_endOngoingSex_Begin_restrained_3"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -27,7 +159,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_interaction_endOngoingSex_Begin_2"
+                                "com_interaction_endOngoingSex_Begin_2",
+                                "com_interaction_endOngoingSex_Begin_6",
+                                "com_interaction_endOngoingSex_Begin_7"
                             ]
                         },
                         {
@@ -39,6 +173,100 @@
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
                                 "com_interaction_endOngoingSex_Begin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_endOngoingSex_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_interaction_endOngoingSex_Interrupt_4",
+                                "com_interaction_endOngoingSex_Interrupt_5",
+                                "com_interaction_endOngoingSex_Interrupt_6"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_interaction_endOngoingSex_Interrupt_7",
+                                "com_interaction_endOngoingSex_Interrupt_8",
+                                "com_interaction_endOngoingSex_Interrupt_9"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_interaction_endOngoingSex_Interrupt_1",
+                                "com_interaction_endOngoingSex_Interrupt_2",
+                                "com_interaction_endOngoingSex_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_interaction_endOngoingSex_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "responses": [
+                                "com_interaction_endOngoingSex_Refuse_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "受方 NPC → 玩家",
+                                    "responses": [
+                                        "com_interaction_endOngoingSex_Refuse_2",
+                                        "com_interaction_endOngoingSex_Refuse_3",
+                                        "com_interaction_endOngoingSex_Refuse_4"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方 NPC → 受方 NPC",
+                            "responses": [
+                                "com_interaction_endOngoingSex_Refuse_5",
+                                "com_interaction_endOngoingSex_Refuse_6",
+                                "com_interaction_endOngoingSex_Refuse_7"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "com_interaction_endOngoingSex_Refuse_8"
                             ]
                         }
                     ]
@@ -62,22 +290,22 @@
                 "com_interaction_endOngoingSex_TimeStop_Normal_3": "$self$僵在那儿，连发丝飘动的角度都没变。\n\n可在那看似毫无破绽的衣物遮蔽下，小穴的软肉因为被过度磨弄而肿着，那里的温度烫得吓人。\n\n在这凝固的时间里，那股燥热独自滚着，无处发散。",
                 "com_interaction_endOngoingSex_Masturbation_Satisfied_1": "$self$浑身瘫软地躺在床上，手指上还沾着亮晶晶的淫液。\n\n刚才的高潮来得又猛又彻底，把她脑子冲得发白。\n\n房间里只剩她自己，可这种自己给自己的快乐已经够她心满意足地睡个好觉了。",
                 "com_interaction_endOngoingSex_Masturbation_Satisfied_2": "$self$抽出玩具随手丢开，大口大口地喘着气。\n\n汗水把刘海都打湿了，她盯着天花板，嘴角勾起懒洋洋的笑。\n\n小穴还在不自觉地连连缩着，把余韵慢慢磨完。",
-                "com_interaction_endOngoingSex_Masturbation_Unsatisfied_1": "$self$有些烦躁地把手从裙底抽出来，怎么弄都差那么点感觉。\n\n那种空虚填不满，越想填就越觉得寂寞。\n\n她把脸埋进枕头，发出挫败的叹息，腿间还湿着，却怎么也爽不到。",
-                "com_interaction_endOngoingSex_Masturbation_Unsatisfied_2": "$self$看着自己湿淋淋的手指，心里涌起难言的憋闷。\n\n就这点刺激根本压不住体内的燥，反而让那种渴望被填满的欲望烧得更旺。\n\n她烦躁地并拢腿磨了磨，最终还是放弃了。",
+                "com_interaction_endOngoingSex_Masturbation_Unsatisfied_1": "$self$有些烦躁地把手从腿间抽出来，怎么弄都差那么点感觉。\n\n那种空虚填不满，越想填就越觉得憋闷，她挫败地叹了口气，腿间还湿着，却怎么也爽不到。",
+                "com_interaction_endOngoingSex_Masturbation_Unsatisfied_2": "$self$看着自己湿淋淋的手指，心里涌起难言的烦躁。\n\n就这点刺激根本压不住体内的燥，反而让渴望烧得更旺，她并拢腿磨了磨，最终还是放弃了。",
                 "com_interaction_endOngoingSex_Forced_Semen_1": "$self$绝望地看着那个人离开的背影，自己却还得独自收拾这满身的狼藉。\n\n留在她体内的东西太多了，多到她根本合不拢腿，随便动动就有令人作呕的液体涌出来。\n\n浊白顺着大腿往下淌，时刻提醒着她刚才被当成精液容器用了个彻底。",
                 "com_interaction_endOngoingSex_Forced_Semen_2": "$self$机械地用纸巾擦着大腿，可那源源不断的浊白还是从红肿的小穴口溢出来。\n\n她边擦边干呕，那种被填满、被弄脏的感觉让她觉得自己从里到外都散着股洗不掉的腥臭。\n\n纸巾用掉好几张，却怎么也擦不干净。",
-                "com_interaction_endOngoingSex_Forced_Satisfied_1": "$self$瘫在凌乱的床褥间，眼神空洞地盯着天花板，身子却还因为刚才的高潮时不时抽搐几下。\n\n眼泪早干在眼角，她羞耻地发现，比起被侵犯的恐惧，此刻占满脑子的竟是那股说不出口的满足。\n\n小穴还在不自觉地绞着空气，回味着那阵强来的快感。",
-                "com_interaction_endOngoingSex_Forced_Satisfied_2": "$self$咬着嘴唇，想遮住喉咙里那声还没散去的呻吟。\n\n理智在尖叫着拒绝，身体却背叛了意志，在那番粗暴对待下诚实地到了顶。\n\n她无力地垂下手，不想面对这个因为快感而彻底塌陷的自己。",
-                "com_interaction_endOngoingSex_Forced_Normal_1": "$self$被丢到角落里，身上布满青紫的淤痕。\n\n被当成发泄工具用的屈辱让她浑身发抖，下身撕裂的痛楚时刻提醒着她刚才经历了什么。\n\n那个人却早已提上裤子转身走了，连头都没回。",
-                "com_interaction_endOngoingSex_Forced_Normal_2": "$self$蜷缩在角落，双手死死抱住膝盖。\n\n体内没有半点快感，只有干涩摩擦带来的火辣辣的痛。\n\n她把脸埋进膝盖，听着对方整理仪容的动静，恨不得把自己缩进墙里。",
+                "com_interaction_endOngoingSex_Forced_Satisfied_1": "$self$瘫在原地，眼神空洞地盯着上方，身子却还因为刚才的高潮时不时抽搐几下。\n\n眼泪早干在眼角，她羞耻地发现，比起被侵犯的恐惧，此刻占满脑子的竟是那股说不出口的余韵。\n\n小穴还在不自觉地绞着空气，回味着那阵强来的快感。",
+                "com_interaction_endOngoingSex_Forced_Satisfied_2": "$self$咬着嘴唇，想压住喉咙里那声还没散去的呻吟。\n\n理智在尖叫着拒绝，身体却背叛了意志，在那番粗暴对待下诚实地到了顶。\n\n她无力地垂下手，不想面对这个因为快感而软成一滩的自己。",
+                "com_interaction_endOngoingSex_Forced_Normal_1": "$self$被丢在一旁，身上布满青紫的淤痕。\n\n被当成发泄工具用的屈辱让她浑身发抖，下身撕裂的痛楚时刻提醒着她刚才经历了什么，她冷冷盯着$target$，一句话都不想说。",
+                "com_interaction_endOngoingSex_Forced_Normal_2": "$self$蜷缩在一旁，双手紧抱住发颤的膝盖。\n\n体内没有半点快感，只有干涩摩擦带来的火辣辣的痛。\n\n她把脸埋进膝盖，听着$target$那边的动静，恨不得把自己缩进阴影里。",
                 "com_interaction_endOngoingSex_Consensual_Semen_1": "$self$夹着腿别扭地往浴室走，嘴里抱怨着。\n\n\"你怎么弄了这么多在里面啊……\"\n\n可眉眼间却带着羞涩的笑，腿根蜿蜒淌下来的痕迹没让她生气，反倒成了两人亲密的证明。",
                 "com_interaction_endOngoingSex_Consensual_Semen_2": "$self$拿过毛巾想擦，却发现那股热流怎么也止不住。\n\n\"$target$，你这次是不是太夸张了点……\"\n\n她红着脸嗔怪，看着那满溢出来的精液混着自己的爱液，心里反倒泛起奇异的满足。",
-                "com_interaction_endOngoingSex_Consensual_Pain_1": "$self$皱着眉把$target$伸过来的手拍开，翻身背对着他。\n\n\"别碰我，疼死了。\"\n\n下身传来的不适让她此刻心情极差，半点不想理会对方的温存。",
-                "com_interaction_endOngoingSex_Consensual_Pain_2": "$self$边穿衣服边揉着被捏痛的手臂，脸上冷若冰霜。\n\n\"下次要是这种水准，就别来找我了。\"\n\n她冷冷丢下这句话，径直走出房间，连头都没回。",
+                "com_interaction_endOngoingSex_Consensual_Pain_1": "$self$皱着眉把$target$伸过来的手拍开，翻身背对着对方。\n\n\\\"别碰我，疼死了。\\\"\n\n下身传来的不适让她此刻心情极差，半点不想理会对方的温存。",
+                "com_interaction_endOngoingSex_Consensual_Pain_2": "$self$边穿衣服边揉着被捏痛的手臂，脸色冷得吓人。\n\n\\\"下次要是这种水准，就别来找我了。\\\"\n\n她冷冷丢下这句话，径直拉开了距离。",
                 "com_interaction_endOngoingSex_Consensual_Satisfied_1": "$self$懒洋洋地趴在$target$胸口，手指在对方锁骨上画着圈。\n\n刚才那场激烈的欢爱耗尽了她所有力气，现在她只想在这温暖的怀里多赖会儿。\n\n小穴还含着没全退出来的肉棒，时不时满足地缩几下，舍不得这阵交融的余韵。",
                 "com_interaction_endOngoingSex_Consensual_Satisfied_2": "$self$趁$target$穿衣服时从背后抱住他，脸颊贴上那宽阔的背蹭了蹭。\n\n\"下次还要这么用力哦……\"\n\n她小声嘟囔，语气满是撒娇和依恋，显然对刚才的表现食髓知味。",
-                "com_interaction_endOngoingSex_Consensual_Desire_1": "$self$看着已经在提裤子的$target$，有些失落地抿了抿嘴。\n\n身体里的火还没全灭，对方却已经结束了。\n\n她只能默默拉过被子盖住自己，盘算着等会儿是不是该去浴室自己接着弄。",
-                "com_interaction_endOngoingSex_Consensual_Desire_2": "$self$轻轻叹了口气，嘴上说着\"辛苦了\"，眼神却幽幽地飘向$target$的下半身。\n\n那种不上不下的感觉实在太难受，让她这会儿对枕边人生出几分微妙的嫌弃。\n\n腿间还空落落地渴着，怎么也填不满。",
+                "com_interaction_endOngoingSex_Consensual_Desire_1": "$self$看着已经在整理衣物的$target$，有些失落地抿了抿嘴。\n\n身体里的火还没全灭，对方却已经结束了，她只能默默拉过衣服遮住自己，盘算着等会儿自己接着弄。",
+                "com_interaction_endOngoingSex_Consensual_Desire_2": "$self$轻轻叹了口气，嘴上说着\\\"辛苦了\\\"，眼神却幽幽地飘向$target$。\n\n那种不上不下的感觉实在太难受，腿间还空落落地渴着，怎么也填不满。",
                 "com_interaction_endOngoingSex_NoConsent_Semen_1": "$self$惊恐地发现，就算穿好了内裤，那股黏腻的感觉还是止不住。\n\n这下麻烦大了，要是被人发现她带着这东西去上班……\n\n她在洗手间里手忙脚乱地处理着，心里把那个不知节制的家伙骂了无数遍。",
                 "com_interaction_endOngoingSex_NoConsent_Semen_2": "$self$感觉那股热流顺着大腿流下来，差点弄脏了她的职业装。\n\n\"你疯了吗？射在里面让我怎么清理！\"\n\n她压低声音怒吼，对这种可能留下把柄的行为又气又慌。",
                 "com_interaction_endOngoingSex_NoConsent_Pain_1": "$self$狠狠瞪了$target$，用力擦了擦嘴角。\n\n\"简直是灾难。\"\n\n她低声咒骂，对自己竟和这种人做了感到无比恶心后悔，现在只想赶紧回家洗个澡，把这糟糕的记忆冲掉。",
@@ -86,9 +314,208 @@
                 "com_interaction_endOngoingSex_NoConsent_Satisfied_2": "$self$背靠着门板大口喘着，想压下狂跳的心。\n\n这次越界竟然意外地合拍，让她在事后的清醒里既后悔，又隐隐盼着再犯同样的错。\n\n腿根还湿着，提醒她刚才发生的都是真的。",
                 "com_interaction_endOngoingSex_NoConsent_Desire_1": "$self$飞快地扣好扣子，脸上恢复了平日的冷淡。\n\n既然只是次意外的冲动，又没爽到，那就没必要纠缠。\n\n她若无其事地整理好裙摆，全当刚才那个赤身裸体的人不是自己。\"以后别再提这件事了。\"",
                 "com_interaction_endOngoingSex_NoConsent_Desire_2": "$self$有些尴尬地避开$target$的视线，空气里弥漫着说不出的别扭。\n\n既然双方都没得到想要的结果，那这场荒唐的闹剧就到此为止。\n\n她拿起包，头也不回地离开了现场。",
-                "com_interaction_endOngoingSex_Begin_1": "(unimplemented)",
-                "com_interaction_endOngoingSex_Begin_2": "(unimplemented)",
-                "com_interaction_endOngoingSex_Begin_3": "(unimplemented)"
+                "com_interaction_endOngoingSex_Begin_1": "“唔……要结束了吗？”$self$轻喘着抬眼看向$target$，腿心还在微微发颤。",
+                "com_interaction_endOngoingSex_Begin_2": "“呼……差不多先到这里吧，$target$。”$self$放慢了手上的动作，低声说道。",
+                "com_interaction_endOngoingSex_Begin_3": "(unimplemented)",
+                "pd_com_interaction_endOngoingSex_Begin_timestop_st_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_interaction_endOngoingSex_Begin_timestop_st_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_interaction_endOngoingSex_Begin_timestop_recv_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_interaction_endOngoingSex_Begin_timestop_recv_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_interaction_endOngoingSex_Begin_sleeping_st_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_interaction_endOngoingSex_Begin_sleeping_st_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_interaction_endOngoingSex_Begin_sleeping_recv_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_interaction_endOngoingSex_Begin_sleeping_recv_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_interaction_endOngoingSex_Begin_fainted_st_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_interaction_endOngoingSex_Begin_fainted_st_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_interaction_endOngoingSex_Begin_fainted_recv_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_interaction_endOngoingSex_Begin_fainted_recv_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_interaction_endOngoingSex_Begin_restrained_1": "“唔……终于肯停下来了吗……$target$，快把手上的绑带解开！”$self$挣了挣束缚，喘着粗气瞪向对方。",
+                "pd_com_interaction_endOngoingSex_Begin_restrained_2": "挣不开身上的绳索，$self$咬住下唇看着$target$抽身，红着脸别过头去。",
+                "SexScene_EndSummary_Kojo_sore_1": "在静止的时间里，液体本该停止流动，可$self$的小腹却因为被灌了太多而微微隆起。\n\n紧闭的腿根深处，浓稠的精液已经积到极限，无视重力在那酸胀的小穴里挤压。\n\n只等时间重新流动的瞬间，就会顺着腿间哗地涌出来。",
+                "SexScene_EndSummary_Kojo_sore_2": "衣物下的布料贴在腿间，吸饱了溢出来的精液后变得湿透沉重。\n\n那股温热黏稠的东西填满了$self$发酸的体内，沉甸甸地坠在小腹深处。\n\n只要时间一恢复，满腔的浊白就会顺着发肿的穴口淌下来。",
+                "SexScene_EndSummary_Kojo_sore_3": "$self$维持着静止的姿态，大腿内侧却已经挂着两道凝住的白浊。\n\n被反复用过而发肿的小穴微微张着，里面塞满的精液被时间锁在穴口边缘，随时准备倾泻而出。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_1": "$self$依旧保持着原本的姿势僵立在原地，连眼皮都没眨。\n\n可颈侧与胸口透出潮红，皮肤上覆着细密的汗珠，空气里还飘着淡淡的体液气息。\n\n只是这凝固的世界里，谁也察觉不到。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_2": "$self$的神情还停在上一刻的平静。\n\n唯有她的双腿间还留着被抚弄过的湿意，敏感的阴蒂微微充血挺立着，贴在衣物上。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_3": "$self$僵在原地，连指尖的弧度都没变。\n\n衣物遮蔽下的外阴和胸口因为被反复爱抚而发烫发软，湿滑的淫水正沿着阴唇缝隙停在半路。",
+                "pd_com_interaction_endOngoingSex_Begin_fainted_recv_3": "$self$瘫软在原地一动不动，对性交停下来的动静毫无察觉。",
+                "SexScene_EndSummary_Kojo_satisfied_1": "$self$懒洋洋地趴在$target$胸口，手指在对方锁骨上画着圈。\n\n刚才那场欢爱耗尽了她所有力气，现在她只想在这温暖的怀里多赖会儿，小穴还在满足地时不时缩几下。",
+                "SexScene_EndSummary_Kojo_satisfied_2": "$self$凑过去抱住$target$，脸颊贴在对方肩窝蹭了蹭：\\\"下次还要这么舒服哦……\\\"\n\n她小声嘟囔着，黏人地缠着对方，显然对刚才的表现食髓知味。",
+                "SexScene_EndSummary_Kojo_satisfied_3": "$self$满足地叹了口气，腿根还湿滑一片，整个人却彻底放松下来，任由高潮的余韵慢慢消退。",
+                "SexScene_EndSummary_Kojo_relieved_1": "$self$依旧保持着原本的姿势僵立在原地，连眼皮都没眨。\n\n可在那看似平静的呼吸之外，颈侧与胸口透出不自然的潮红，皮肤上覆着一层细汗，空气里还混着事后的腥气。\n\n只是时间凝固着，一切动静都被卡在原地。",
+                "SexScene_EndSummary_Kojo_relieved_2": "$self$的姿态还停在上一秒，神情却没有半点变化。\n\n唯有并拢的双腿间还残留着被分开过的酸胀感，腿根沾着未干的淫水，在静止的空气里发凉。\n\n被用过的红肿小穴还没来得及合拢，仍维持着微微张开的形状。",
+                "SexScene_EndSummary_Kojo_relieved_3": "$self$僵在原地，指尖悬在半空没有落下。\n\n衣物遮掩下的小穴因为刚才的摩擦而发肿发烫，湿滑的爱液顺着腿根停在半路。\n\n在这凝固的瞬间里，那股余热无处消散，只能憋在体内。",
+                "SexScene_EndSummary_Kojo_painful_1": "$self$翻身时，股间滑下几股温热黏稠的液体，顺着大腿内侧淌了下来。\n\n她在睡梦中疼得不安地蹭了蹭腿，嘴里溢出微弱的呻吟，并不知道那是从小穴里溢出来的精液。",
+                "SexScene_EndSummary_Kojo_painful_2": "随着$self$的呼吸，从两腿间溢出的浊白把身下洇湿好几片。\n\n被粗暴灌满的小穴还在隐隐作痛，腿根黏腻得难受，她在梦里紧紧皱着眉，身子不安地蜷缩起来。",
+                "SexScene_EndSummary_Kojo_painful_3": "$self$在睡梦里无意识地夹紧双腿，却碰痛了红肿的穴口，溢出的精液混着湿意沾在腿根，让她难受地闷哼了一声。",
+                "pd_com_interaction_endOngoingSex_Begin_sleeping_recv_3": "$self$睡得很沉，即使身旁的动作正在停下，她也没有睁开眼睛。",
+                "pd_com_interaction_endOngoingSex_Begin_timestop_st_3": "在静止的时间里，$self$维持着原本的姿势僵立不动，完全没意识到动作正在结束。",
+                "SexScene_EndSummary_Kojo_sore_4": "$self$夹着发酸的双腿，看着浓稠的精液慢慢从微肿的穴口滑出来，无奈地叹了口气：\\\"……弄了这么多进去，清理起来多麻烦啊。\\\"",
+                "SexScene_EndSummary_Kojo_sore_5": "温热的浊白混着湿意顺着大腿内侧往下淌，$self$揉着酸胀的小腹皱了皱眉：\\\"……里面又涨又酸，你下次少射点不行吗。\\\"",
+                "SexScene_EndSummary_Kojo_sore_6": "$self$伸手擦掉腿根溢出来的精液，穴口因为用得太久而有些发麻发胀，让她一时懒得动弹。",
+                "SexScene_EndSummary_Kojo_sore_7": "$self$只是皱了皱眉，感觉下半身有些莫名其妙的酸胀和凉意，下意识扯过遮盖物盖住身体。\n\n沉重的睡意很快淹没了这点细微的不适，呼吸重新变得绵长。",
+                "SexScene_EndSummary_Kojo_sore_8": "$self$在睡梦里无意识地并拢双腿，想缓解腿根和腰间传来的酸乏。\n\n沉沉的疲惫让她根本不想睁眼确认，翻了个身又睡了过去。",
+                "SexScene_EndSummary_Kojo_sore_9": "$self$含糊地哼了一声，把发酸的双腿微微蜷起，在睡意里找了个更省力的姿势。",
+                "com_interaction_endOngoingSex_Begin_4": "$self$呼出一口长气，顺着$target$停下来的动作慢慢松开紧绷的腰肢。",
+                "com_interaction_endOngoingSex_Begin_5": "“慢点退出来……里面还胀着呢。”$self$红着脸按住小腹，声音带着刚欢爱完的哑意。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_1": "$self$绝望地看着$target$，自己却还得面对这满身的狼藉。\n\n留在她体内的东西太多了，多到她根本合不拢腿，稍微动动就有温热的精液从红肿的小穴里涌出来。\n\n浊白顺着大腿往下淌，时刻提醒着她刚才被当成泄欲工具用了个彻底。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_2": "$self$伸手想去擦大腿，可那源源不断的浊白还是从高潮后发软的穴口往外溢。\n\n她边擦边反胃，全身上下都散着股洗不掉的腥气，怎么擦也擦不干净。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_3": "$self$无力地合上双腿，可撑开过度的穴口根本关不住里面的精液。\n\n浓稠的白浊混着高潮时的淫水一滴滴落下来，把腿根弄得黏腻不堪，她却连抬手的力气都没剩多少。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_1": "$self$在余韵里翻了个身，嘴角还挂着满足的笑。\n\n刚才被激烈干透的触感太过真实，大腿根部到现在还在微微抽搐，她迷迷糊糊往被里一缩，丝毫没察觉腿间那片濡湿的痕迹。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_2": "$self$发出满足的嘤咛，身子蜷了起来。\n\n意识还在沉睡，身体深处那股被粗暴填满后的充实感却让她睡得格外香甜，小穴时不时抽缩几下，把残留的余韵慢慢消化掉。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_3": "$self$在睡梦中轻轻扭了扭腰，刚才高潮后的酸爽和余热还留在体内，让她呼吸又深又缓，脸上满是餍足。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_1": "$self$翻身时，股间滑下几股温热黏稠的液体，顺着大腿内侧淌了下来。\n\n她在睡梦中不安地蹭了蹭腿，嘴里嘟囔着听不清的梦话，并不知道那是从小穴里溢出来的精液。\n\n被用到发软的小穴合不拢，还有更多浊白正慢慢往外渗。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_2": "随着$self$的呼吸，从两腿间溢出的浊白已经把身下洇湿好几片。\n\n她在沾满腥气的睡意里毫无防备，浑然不知自己体内已经被灌得满满当当。\n\n小腹沉甸甸地坠着，腿根黏腻得难受，却只在梦里皱了皱眉。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_3": "$self$在睡梦里无意识地夹紧腿，反倒把穴口里积着的精液挤出来一大股。\n\n温热的白浊顺着腿根滑落，她难受地扭了扭腰，眉头紧锁却没有醒来。",
+                "SexScene_EndSummary_Kojo_neutral_1": "$self$翻身时，股间滑下几股温热黏稠的液体，顺着大腿内侧淌了下来。\n\n她在睡梦中不安地蹭了蹭腿，嘴里嘟囔着听不清的梦话，并不知道那是从小穴里溢出来的精液。",
+                "SexScene_EndSummary_Kojo_neutral_2": "随着$self$的呼吸，从两腿间溢出的浊白把身下洇湿好几片。\n\n她在这个沾满腥气的睡意里毫无防备，浑然不知自己体内已经被灌得满满当当，只在梦里轻轻皱了皱眉。",
+                "SexScene_EndSummary_Kojo_neutral_3": "$self$在睡梦里无意识地夹紧腿，穴口积着的白浊顺着腿根滑落，她含糊地哼了一声，继续沉睡。",
+                "com_interaction_endOngoingSex_Forced_Normal_3": "$self$忍着下身一阵阵的刺痛，勉强拉起衣物遮住暴露的身体。\n\n她咬紧牙关不让哭声漏出来，只用充满戒备和厌恶的眼神防着$target$再次靠近。",
+                "SexScene_EndSummary_Kojo_neutral_4": "$self$低头看着慢慢从穴口滑出来的精液，随手扯过衣物擦了擦：\\\"……弄在里面这么多，等会儿还得好好洗洗。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_5": "$self$夹紧双腿感受着那股温热的白浊往外渗，平静地看了$target$一眼：\\\"……射了这么多，清理起来怪麻烦的。\\\"",
+                "SexScene_EndSummary_Kojo_neutral_6": "浓稠的浊白混着爱液顺着腿根往下淌，$self$皱了皱眉，拿手背挡住穴口叹了口气。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_4": "$self$翻身时，股间滑下几股温热黏稠的液体，顺着大腿内侧淌了下来。\n\n她在睡梦中不安地蹭了蹭腿，嘴里嘟囔着听不清的梦话，并不知道那是从腿间溢出来的精液。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_5": "随着$self$的呼吸，从两腿间溢出的浊白把身下洇湿好几片。\n\n她在这个沾满腥气的睡意里毫无防备，浑然不知自己腿间已被弄得一团糟，只在梦里轻轻皱了皱眉。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_6": "$self$在睡梦里无意识地并拢双腿，腿根沾着的浓稠白浊被挤得四处蔓延，她含糊地哼了一声却没醒来。",
+                "com_interaction_endOngoingSex_Consensual_Pain_3": "$self$疼得脸色发白，抓紧衣角喘着气：\\\"……算了，今天到此为止，你别再碰我了。\\\"",
+                "com_interaction_endOngoingSex_Masturbation_Unsatisfied_3": "$self$停下手，发麻的阴蒂还在一跳一跳地渴求着刺激，可手腕已经累了，只能带着满身躁意干躺着。",
+                "SexScene_EndSummary_Kojo_unsatisfied_1": "$self$夹着腿坐在原地，看着腿间慢慢滑出的精液，忍不住抱怨：\\\"……你自己倒是射痛快了，我里面还空着难受呢。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_2": "$self$擦掉腿根溢出的浊白，撇了撇嘴看着$target$：\\\"射了这么多就想溜？我可还没够呢。\\\"",
+                "SexScene_EndSummary_Kojo_unsatisfied_3": "$self$摸着微热的小腹，体内的火没灭，精液却已经流得满腿都是，让她心里越发憋闷。",
+                "SexScene_EndSummary_Kojo_unsatisfied_4": "$self$在睡梦中不安地扭了扭腰，腿间湿滑一片，被挑起的欲火没能彻底散去，让她在睡意里有些焦躁。",
+                "SexScene_EndSummary_Kojo_unsatisfied_5": "$self$皱着眉并拢双腿轻轻摩擦，想在梦里找点慰藉，却怎么也够不到那个发痒的顶点，最后只能含糊地叹了口气。",
+                "SexScene_EndSummary_Kojo_unsatisfied_6": "$self$翻了个身，呼吸有些发重，下身空落落的湿意让她睡得并不算安稳。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_4": "$self$懒洋洋地趴在$target$胸口，手指在对方锁骨上画着圈。\n\n刚才那场激烈的欢爱耗尽了她所有力气，现在她只想在这温暖的怀里多赖会儿，小穴还满足地时不时缩几下。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_5": "$self$靠在$target$肩头轻轻蹭了蹭，声音又软又哑：\\\"刚才差点被你弄坏了……下次还要这么用力哦。\\\"\n\n她显然对刚才的激烈程度食髓知味。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_6": "$self$大口喘着气，大腿根部还留着粗暴抓握的红印，身体却无比诚实地软成一滩，任由$target$把自己搂在怀里。",
+                "pd_com_interaction_endOngoingSex_Begin_restrained_3": "“别以为停下来就算了……”$self$浑身发软地靠在束缚里，语气又气又虚。",
+                "SexScene_EndSummary_Kojo_painful_4": "$self$皱紧眉头看着腿根慢慢滑出来的精液，下身一阵阵发疼，原本干涩红肿的小穴被这股湿热蛰得直抽痛。\n\n\\\"……好痛，你怎么弄这么深。\\\"她不满地推开$target$，连清理都觉得费劲。",
+                "SexScene_EndSummary_Kojo_painful_5": "浓稠的浊白混着点血丝从红肿的穴口溢出来，蛰得磨破的地方火辣辣地疼。\n\n$self$倒吸一口气，忍着痛扯过衣物擦拭腿根：\\\"……别再往里顶了，疼死我了。\\\"",
+                "SexScene_EndSummary_Kojo_painful_6": "$self$夹着腿却怎么也挡不住体内往外渗的精液，每动一下，撑肿的穴口就传来尖锐的刺痛。\n\n她脸色发白地盯了$target$一眼，声音满是怨气：\\\"……你真是一点不知道轻重。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_7": "$self$夹着腿坐在原地，看着淌在腿根的精液，脸颊有些发烫：\\\"……明明没进去，怎么还弄得这么多啊。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_8": "$self$拿手擦了擦腿间黏糊糊的白浊，红着脸嗔怪$target$：\\\"……全沾在外面了啦，真是的。\\\"",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_9": "$self$低头看着大腿内侧滑落的精液和自己溢出的爱液混在一起，心里泛起一点微妙的满足和羞涩。",
+                "pd_com_interaction_endOngoingSex_Begin_fainted_st_3": "$self$瘫软在原地一动不动，对性交停下来的动静毫无察觉。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_7": "在静止的时间里，液体本该停止流动，可$self$的小腹却因为被灌了太多而微微隆起。\n\n紧闭的腿根深处，浓稠的精液已经积到极限，无视重力在那紧窄的小穴里挤压。\n\n只等时间重新流动的瞬间，就会顺着腿间哗地涌出来。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_8": "衣物下的布料贴在腿间，吸饱了溢出来的精液后变得湿透沉重。\n\n那股温热黏稠的东西填满了$self$体内每寸空隙，沉甸甸地坠在小腹深处。\n\n只要时间一恢复，满腔的浊白就会顺着红肿的穴口淌下来。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_9": "$self$维持着静止的姿态，大腿内侧却已经挂着两道凝住的白浊。\n\n被激烈顶到高潮的小穴还微微张着，里面塞满的精液被时间锁在穴口边缘，随时准备倾泻而出。",
+                "SexScene_EndSummary_Kojo_painful_7": "$self$依旧保持着原本的姿势僵立在原地，连眼皮都没眨。\n\n可颈侧与胸口透出潮红，皮肤上覆着密密的汗珠，汗味里混着事后的腥气，眉头痛苦地拧在了一起。",
+                "SexScene_EndSummary_Kojo_painful_8": "$self$的表情还停在忍痛的瞬间。\n\n她的双腿因为被强行分开而僵硬，膝盖上留着没消退的指痕，磨红的小穴也没能合拢，红肿的穴肉暴露在空气里。",
+                "SexScene_EndSummary_Kojo_painful_9": "$self$僵在原地，连指尖抓紧的动作都没变。\n\n衣物遮蔽下的小穴因为被过度磨弄而红肿作痛。\n\n在这凝固的时间里，那股火辣辣的痛楚被冻结在原地，无处消退。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_4": "$self$只是皱了皱眉，感觉下半身有些莫名其妙的凉意，下意识扯过手边的东西盖住身体。\n\n沉重的睡意很快淹没了这点细微的不适，她换了个姿势，呼吸重新变得绵长均匀。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_5": "$self$在睡梦里无意识地并拢双腿，眉头微微舒展开。\n\n刚才那种有什么东西强行进来过的奇怪感觉渐渐淡去，取而代之的是沉沉的疲惫，让她根本不想睁眼确认。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_6": "$self$在睡梦中不安地动了动，腿间有些发涩发胀，却还是没能挣脱沉睡，只是含糊地哼了一声。",
+                "SexScene_EndSummary_Kojo_neutral_7": "$self$只是皱了皱眉，感觉下半身有些莫名其妙的凉意，下意识扯过遮盖物盖住身体。\n\n沉重的睡意很快淹没了这点细微的不适，呼吸重新变得绵长均匀。",
+                "SexScene_EndSummary_Kojo_neutral_8": "$self$在睡梦里无意识地并拢双腿，眉头微微舒展开，刚才那种微妙的异样感很快被沉睡带走。",
+                "SexScene_EndSummary_Kojo_neutral_9": "$self$翻了个身，腿间的湿意很快在睡梦里被忽略过去，她的呼吸平稳而安静。",
+                "pd_com_interaction_endOngoingSex_Begin_timestop_recv_3": "在静止的时间里，$self$维持着原本的姿势僵立不动，完全没意识到动作正在结束。",
+                "SexScene_EndSummary_Kojo_unsatisfied_7": "$self$依旧保持着原本的姿势僵立在原地，连眼皮都没眨。\n\n可颈侧与胸口透出潮红，皮肤上覆着细密的汗珠，汗味里混着浓重的情欲气息。\n\n只是这凝固的世界里，谁也察觉不到。",
+                "SexScene_EndSummary_Kojo_unsatisfied_8": "$self$的神情还停在欲求不满的瞬间，双唇微微张开。\n\n衣物下的小穴被撩拨得湿透，却没能得到彻底的释放，只能维持着空虚紧缩的姿态僵在原地。",
+                "SexScene_EndSummary_Kojo_unsatisfied_9": "$self$僵在原地，连指尖抓紧的动作都没变。\n\n小穴因为刚被挑起火却突然停下而阵阵发痒发烫。\n\n在这凝固的时间里，那股没处发的燥热独自滚着，越憋越旺。",
+                "com_interaction_endOngoingSex_Begin_6": "$self$喘了口气，慢慢从$target$身上退开：“先歇会儿，再做下去要吃不消了。”",
+                "com_interaction_endOngoingSex_Begin_7": "“好啦，今天就先结束吧。”$self$停下动作，抬手擦了擦额角的汗。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_10": "$self$只是皱了皱眉，感觉下半身有些莫名其妙的湿意和热意，下意识扯过遮盖物盖住身体。\n\n沉重的睡意很快淹没了这点细微的不适，呼吸重新变得绵长。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_11": "$self$在睡梦里无意识地蹭了蹭腿，被爱抚过的余温还留在皮肤上，让她睡得格外沉稳。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_12": "$self$嘴角微微松开，似乎正做着什么暖洋洋的梦，完全没有察觉自己刚才被轻柔地摆弄过。",
+                "SexScene_EndSummary_Kojo_satisfied_Solo_1": "$self$浑身瘫软地躺着，手指上还沾着亮晶晶的淫液。\n\n刚才的高潮来得又猛又彻底，把她脑子冲得发白，哪怕只有自己一个人，这种快乐也足够她心满意足地休息了。",
+                "SexScene_EndSummary_Kojo_satisfied_Solo_2": "$self$把湿淋淋的手指收回来擦净，大口喘着气。\n\n汗水打湿了鬓角，她盯着上方松松地笑着，小穴还在不自觉地连连缩着，把余韵慢慢磨完。",
+                "SexScene_EndSummary_Kojo_satisfied_Solo_3": "$self$并拢发软的双腿，感受着阴蒂和小穴高潮后阵阵袭来的温热酥麻。\n\n一个人也能爽成这样，她满足地闭上眼，慢慢平复急促的心跳。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_Solo_1": "$self$浑身瘫软地躺在原地，手指上还沾着亮晶晶的淫液。\n\n刚才的高潮来得又猛又彻底，把她脑子冲得发白，哪怕只有自己一个人，这种快乐也足够她心满意足地缓上一阵了。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_Solo_2": "$self$抽出手指随手擦了擦，大口大口地喘着气。\n\n汗水打湿了鬓角，她盯着上方松松地笑着，小穴还在不自觉地连连缩着，把余韵慢慢磨完。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_Solo_3": "$self$把发麻的手指收回来，并拢双腿夹住那阵还没散去的酥麻。\n\n阴蒂因为刚才的狠揉而微微发肿，可那种通透的爽感让她彻底放松下来，长长吐出一口浊气。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_4": "$self$翻身时，股间滑下几股温热黏稠的液体，顺着大腿内侧淌了下来。\n\n她在睡梦中不安地蹭了蹭腿，嘴里嘟囔着听不清的梦话，并不知道那是从小穴里溢出来的精液。\n\n被用到发软的小穴合不拢，还有更多浊白正慢慢往外渗。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_5": "随着$self$的呼吸，从两腿间溢出的浊白已经把身下洇湿好几片。\n\n她在沾满腥气的睡意里毫无防备，浑然不知自己体内已经被灌得满满当当。\n\n小腹沉甸甸地坠着，腿根黏腻得难受，却只在梦里皱了皱眉。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_6": "$self$在睡梦里无意识地夹紧腿，反倒把穴口里积着的精液挤出来一大股。\n\n温热的白浊混着淫水顺着臀缝滑落，她难受地扭了扭腰，却依然没醒过来。",
+                "pd_com_interaction_endOngoingSex_Begin_sleeping_st_3": "$self$睡得很沉，即使身旁的动作正在停下，她也没有睁开眼睛。",
+                "SexScene_EndSummary_Kojo_unsatisfied_10": "$self$翻身时，股间滑下几股温热黏稠的液体，顺着大腿内侧淌了下来。\n\n她在睡梦中不安地蹭了蹭腿，嘴里嘟囔着听不清的梦话，并不知道那是从小穴里溢出来的精液。",
+                "SexScene_EndSummary_Kojo_unsatisfied_11": "随着$self$的呼吸，从两腿间溢出的浊白把身下洇湿好几片。\n\n她在这个沾满腥气的睡意里毫无防备，腿根黏腻得难受，下身还在空虚地微微抽缩，只在梦里烦躁地皱了皱眉。",
+                "SexScene_EndSummary_Kojo_unsatisfied_12": "$self$在睡梦里无意识地夹紧腿蹭了蹭，穴口里溢出的白浊把腿间弄得一团糟，她却像没解渴似的哼了一声。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_7": "在静止的时间里，液体本该停止流动，可$self$的小腹却因为被灌了太多而微微隆起。\n\n紧闭的腿根深处，浓稠的精液已经积到极限，无视重力在那紧窄的小穴里挤压。\n\n只等时间重新流动的瞬间，就会顺着腿间哗地涌出来。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_8": "衣物下的布料贴在腿间，吸饱了溢出来的精液后变得湿透沉重。\n\n那股温热黏稠的东西填满了$self$体内每寸空隙，沉甸甸地坠在小腹深处。\n\n只要时间一恢复，满腔的浊白就会顺着红肿的穴口淌下来。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_9": "$self$维持着静止的姿态，大腿内侧却已经挂着两道凝住的白浊。\n\n被强行插入过的小穴微微肿着，里面塞满的精液被时间锁在穴口边缘，随时准备倾泻而出。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_13": "在静止的时间里，液体本该停止流动，可$self$的小腹却因为被灌了太多而微微隆起。\n\n紧闭的腿根深处，浓稠的精液已经积到极限，无视重力在那紧窄的小穴里挤压。\n\n只等时间重新流动的瞬间，就会顺着腿间哗地涌出来。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_14": "衣物下的布料贴在腿间，吸饱了溢出来的精液后变得湿透沉重。\n\n那股温热黏稠的东西填满了$self$体内每寸空隙，沉甸甸地坠在小腹深处。\n\n只要时间一恢复，满腔的浊白就会顺着穴口淌下来。",
+                "SexScene_EndSummary_Kojo_contentNonpenetrative_15": "$self$维持着静止的姿态，大腿内侧却已经挂着两道凝住的白浊。\n\n湿润的小穴微微张着，里面塞满的精液被时间锁在穴口边缘，随时准备倾泻而出。",
+                "SexScene_EndSummary_Kojo_neutral_10": "在静止的时间里，液体本该停止流动，可$self$的小腹却因为被灌了太多而微微隆起。\n\n紧闭的腿根深处，浓稠的精液已经积到极限，无视重力在那紧窄的小穴里挤压。\n\n只等时间重新流动的瞬间，就会顺着腿间哗地涌出来。",
+                "SexScene_EndSummary_Kojo_neutral_11": "衣物下的布料贴在腿间，吸饱了溢出来的精液后变得湿透沉重。\n\n那股温热黏稠的东西填满了$self$体内每寸空隙，沉甸甸地坠在小腹深处。\n\n只要时间一恢复，满腔的浊白就会顺着穴口淌下来。",
+                "SexScene_EndSummary_Kojo_neutral_12": "$self$维持着静止的姿态，大腿内侧却已经挂着两道凝住的白浊。\n\n被用过的小穴微微张着，里面塞满的精液被时间锁在穴口边缘，随时准备倾泻而出。",
+                "SexScene_EndSummary_Kojo_satisfied_4": "$self$依旧保持着原本的姿势僵立在原地，连眼皮都没眨。\n\n可颈侧与胸口透出潮红，皮肤上覆着密密的汗珠，汗味里混着事后的腥气。\n\n只是这凝固的世界里，谁也察觉不到。",
+                "SexScene_EndSummary_Kojo_satisfied_5": "$self$的表情还停在刚才的瞬间，神情却带着高潮过后的松弛。\n\n她的双腿因为被分开得太久，膝盖上还留着没消退的指痕，衣物下的小穴也没能合拢，被用开的软肉维持着张开的形状。",
+                "SexScene_EndSummary_Kojo_satisfied_6": "$self$僵在原地，连发丝飘动的角度都没变。\n\n衣物遮蔽下的小穴软肉因为被过度磨弄而肿着，那里的温度烫得吓人。\n\n在这凝固的时间里，那股燥热独自滚着，无处发散。",
+                "SexScene_EndSummary_Kojo_painful_10": "$self$在睡梦里紧皱着眉，下身传来的阵阵钝痛让她睡得极不安稳，下意识扯过遮盖物裹紧身体。",
+                "SexScene_EndSummary_Kojo_painful_11": "$self$在睡意中无意识地蜷起双腿，想避开腿根火辣辣的磨痛，嘴里含糊地发出痛苦的鼻音。",
+                "SexScene_EndSummary_Kojo_painful_12": "$self$翻了个身，却因为牵扯到红肿的腰腿和下身而闷哼一声，眉头拧成一团，呼吸沉重。",
+                "SexScene_EndSummary_Kojo_satisfied_7": "$self$翻身时，股间滑下几股温热黏稠的液体，顺着大腿内侧淌了下来。\n\n她在睡梦中不安地蹭了蹭腿，嘴里嘟囔着听不清的梦话，并不知道那是从小穴里溢出来的精液。\n\n被用到发软的小穴合不拢，还有更多浊白正慢慢往外渗。",
+                "SexScene_EndSummary_Kojo_satisfied_8": "随着$self$的呼吸，从两腿间溢出的浊白已经把身下洇湿好几片。\n\n她在这个沾满腥气的睡意里毫无防备，浑然不知自己体内已经被灌得满满当当。\n\n小腹沉甸甸地坠着，腿根黏腻得难受，却只在梦里皱了皱眉。",
+                "SexScene_EndSummary_Kojo_satisfied_9": "$self$在睡梦里无意识地夹紧腿，反倒把穴口里积着的精液挤出来一大股。\n\n温热的白浊混着淫水顺着臀缝滑落，她含糊地哼了一声，睡得又沉又香。",
+                "com_interaction_endOngoingSex_Forced_Satisfied_3": "$self$大口喘着气，腿间湿漉漉一片，阴蒂因为过度刺激还在阵阵发麻。\n\n明明是被迫的，身体却爽得发抖，这种矛盾的羞耻感让她把脸别向一边，不敢看$target$。",
+                "SexScene_EndSummary_Kojo_neutral_13": "$self$依旧保持着原本的姿势僵立在原地，连眼皮都没眨。\n\n可颈侧与胸口透出潮红，皮肤上覆着细密的汗珠，汗味里混着事后的腥气。\n\n只是这凝固的世界里，谁也察觉不到。",
+                "SexScene_EndSummary_Kojo_neutral_14": "$self$的表情还停在上一刻的平静。\n\n唯有她的双腿因为被分开过，膝盖上留着没消退的指痕，衣物下的小穴也还没能完全合拢。",
+                "SexScene_EndSummary_Kojo_neutral_15": "$self$僵在原地，连指尖垂落的角度都没变。\n\n衣物遮蔽下的小穴软肉还带着刚才摩擦后的余热，湿意停在腿根，无声无息。",
+                "SexScene_EndSummary_Kojo_sore_10": "$self$依旧保持着原本的姿势僵立在原地，连眼皮都没眨。\n\n可颈侧与胸口透出潮红，皮肤上覆着密密的汗珠，汗味里混着事后的腥气。\n\n只是这凝固的世界里，谁也察觉不到。",
+                "SexScene_EndSummary_Kojo_sore_11": "$self$的表情还停在刚才的瞬间，眉心却透着几分疲惫。\n\n她的双腿因为被分开得太久，膝盖上留着没消退的指痕，衣物下的小穴也因为被用得发酸而没能合拢。",
+                "SexScene_EndSummary_Kojo_sore_12": "$self$僵在原地，连指尖垂落的角度都没变。\n\n衣物遮蔽下的小穴软肉因为被过度磨弄而肿着，发酸发烫。\n\n在这凝固的时间里，那股酸胀感独自滚着，无处发散。",
+                "SexScene_EndSummary_Kojo_satisfied_10": "在静止的时间里，液体本该停止流动，可$self$的小腹却因为被灌了太多而微微隆起。\n\n紧闭的腿根深处，浓稠的精液已经积到极限，无视重力在那紧窄的小穴里挤压。\n\n只等时间重新流动的瞬间，就会顺着腿间哗地涌出来。",
+                "SexScene_EndSummary_Kojo_satisfied_11": "衣物下的布料贴在腿间，吸饱了溢出来的精液后变得湿透沉重。\n\n那股温热黏稠的东西填满了$self$体内每寸空隙，沉甸甸地坠在小腹深处。\n\n只要时间一恢复，满腔的浊白就会顺着红肿的穴口淌下来。",
+                "SexScene_EndSummary_Kojo_satisfied_12": "$self$维持着静止的姿态，大腿内侧却已经挂着两道凝住的白浊。\n\n被干到高潮的小穴还微微张着，里面塞满的精液被时间锁在穴口边缘，随时准备倾泻而出。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_7": "$self$依旧保持着原本的姿势僵立在原地，连眼皮都没眨。\n\n可颈侧与胸口透出潮红，皮肤上覆着密密的汗珠，汗味里混着事后的腥气。\n\n只是这凝固的世界里，谁也察觉不到。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_8": "$self$的表情还停在上一刻，眼神却失焦得厉害。\n\n她的双腿因为被分开太久而僵硬发颤，膝盖上留着没消退的指痕，被用开的小穴正一缩一缩地回味着高潮，淫水顺着腿根凝住。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_9": "$self$僵在原地，连指尖曲起的角度都没变。\n\n衣物遮蔽下的小穴因为被粗暴磨弄到顶而肿着，穴肉烫得吓人。\n\n在这凝固的时间里，那股高潮后的余热独自滚着，无处发散。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_10": "$self$绝望地看着眼前的$target$，下身狼藉一片，根本无力遮掩。\n\n留在她体内的东西太多了，多到她合不拢腿，随便动动就有温热的精液从红肿的小穴里涌出来。\n\n浊白顺着大腿往下淌，时刻提醒着她刚才被当成发泄工具用了个彻底。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_11": "$self$伸手想去擦拭大腿，可那源源不断的浊白还是从发疼的穴口往外溢。\n\n她边擦边干呕，身上一股浓重的腥臭怎么擦也擦不干净。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_12": "$self$忍着小穴的撕裂感并拢双腿，黏稠的精液却还是顺着腿缝往下滴。\n\n她厌恶地盯着那些流出来的白浊，胃里一阵阵发沉，恨不得立刻洗掉这身屈辱。",
+                "SexScene_EndSummary_Kojo_satisfied_13": "$self$在余韵里翻了个身，嘴角还挂着甜腻的笑。\n\n梦里的触感太过真实，大腿根部到现在还在微微抽搐，她迷迷糊糊往一旁蹭了蹭，丝毫没察觉腿间那片濡湿的痕迹。",
+                "SexScene_EndSummary_Kojo_satisfied_14": "$self$在睡梦中满足地舒展了眉眼，腿间湿润的爱液还在慢慢散着热气，整个人被高潮后的慵懒裹得严严实实。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_10": "$self$依旧保持着原本的姿势僵立在原地，连眼皮都没眨。\n\n可颈侧与胸口透出潮红，皮肤上覆着密密的汗珠，汗味里混着事后的腥气。\n\n只是这凝固的世界里，谁也察觉不到。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_11": "$self$的表情还停在刚才的瞬间，眉眼间却透着被彻底干爽过的余韵。\n\n她的双腿因为被分开得太久，膝盖上留着没消退的指痕，被用开的小穴也没能合拢，红肿的软肉还微微张着。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_12": "$self$僵在原地，连发丝飘动的角度都没变。\n\n衣物遮蔽下的小穴软肉因为被粗暴磨弄到高潮而发肿发烫。\n\n在这凝固的时间里，那股燥热独自滚着，无处发散。",
+                "SexScene_EndSummary_Kojo_relieved_4": "$self$只是皱了皱眉，感觉下身有些莫名其妙的凉意，下意识拉过遮盖物挡住身体。\n\n沉重的睡意很快盖过了这点不适，她的呼吸重新变得绵长均匀。",
+                "SexScene_EndSummary_Kojo_relieved_5": "$self$在睡梦里无意识地并拢双腿，紧绷的肩线松了下来。\n\n那种被触碰的异样感渐渐退去，疲惫让她懒得睁眼确认，翻了个身又睡了过去。",
+                "SexScene_EndSummary_Kojo_relieved_6": "$self$含糊地哼了一声，腿根因为残留的湿意而轻轻蹭了蹭。\n\n她没有醒来，只是在睡意里把身子蜷得更紧些，呼吸很快重新沉稳。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_10": "在静止的时间里，液体本该停止流动，可$self$的小腹却因为被灌了太多而微微隆起。\n\n紧闭的腿根深处，浓稠的精液已经积到极限，无视重力在那紧窄的小穴里挤压。\n\n只等时间重新流动的瞬间，就会顺着腿间哗地涌出来。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_11": "衣物下的布料贴在腿间，吸饱了溢出来的精液后变得湿透沉重。\n\n那股温热黏稠的东西填满了$self$体内每寸空隙，沉甸甸地坠在小腹深处。\n\n只要时间一恢复，满腔的浊白就会顺着红肿的穴口淌下来。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_12": "$self$维持着静止的姿态，大腿内侧却已经挂着两道凝住的白浊。\n\n被强行干到高潮的小穴还微微张着，里面塞满的精液被时间锁在穴口边缘，随时准备倾泻而出。",
+                "com_interaction_endOngoingSex_Consensual_Desire_3": "$self$并拢发湿的双腿磨了磨，不满地撇过头：\\\"……这就结束了？真是扫兴。\\\"",
+                "SexScene_EndSummary_Kojo_forcedAftermath_13": "$self$依旧保持着原本的姿势僵立在原地，连眼皮都没眨。\n\n可颈侧与胸口透出不自然的潮红，皮肤上覆着密密的汗珠，汗味里混着事后的腥气。\n\n只是这凝固的世界里，谁也察觉不到。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_14": "$self$的表情还停在上一刻，眼神却显得空茫。\n\n她的双腿因为被分开得太久，就算被摆回并拢的姿势，肌肉仍绷得生硬，膝盖上留着几道没消退的指痕，被用开的小穴也还没能合拢。",
+                "SexScene_EndSummary_Kojo_forcedAftermath_15": "$self$僵在原地，连指尖曲起的角度都没变。\n\n衣物遮蔽下的小穴软肉因为被粗暴磨弄而发肿发疼。\n\n在这凝固的时间里，那股火辣辣的燥热独自滚着，无处发散。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_13": "$self$夹着腿坐在原地喘气，嘴里小声抱怨着：\\\"你怎么弄了这么多在里面啊……\\\"\n\n可眉眼间却带着羞涩的笑，腿根蜿蜒淌下来的浓稠精液没让她生气，反倒成了刚才激烈欢爱的证明。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_14": "$self$看着不断从红肿穴口溢出来的精液，忍不住红着脸嗔怪：\\\"$target$，你这次是不是太夸张了点……\\\"\n\n满溢出来的浊白混着自己的爱液，让她心里泛起奇异的满足。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_15": "$self$伸手按住微热的小腹，感受着里面满满当当的精液随着呼吸一点点往外渗。\n\n刚才被粗暴顶到深处灌满的爽感还在，她脸颊发烫，一时竟舍不得动弹。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_16": "$self$翻身时，股间滑下几股温热黏稠的液体，顺着大腿内侧淌了下来。\n\n她在睡梦中不安地蹭了蹭腿，嘴里嘟囔着听不清的梦话，并不知道那是从小穴里溢出来的精液。\n\n被用到发软的小穴合不拢，还有更多浊白正慢慢往外渗。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_17": "随着$self$的呼吸，从两腿间溢出的浊白把身下洇湿好几片。\n\n她在这个沾满腥气的睡意里毫无防备，浑然不知自己体内已经被灌得满满当当。\n\n小腹沉甸甸地坠着，腿根黏腻得难受，却只在梦里皱了皱眉。",
+                "SexScene_EndSummary_Kojo_satisfiedRough_18": "$self$在睡梦里无意识地夹紧双腿，反倒把穴口里积着的精液挤出来一大股。\n\n浓稠的白浊混着淫水顺着臀缝滑落，她含糊地哼了一声，呼吸依然滚烫。",
+                "SexScene_EndSummary_Kojo_sore_13": "$self$翻身时，股间滑下几股温热黏稠的液体，顺着大腿内侧淌了下来。\n\n她在睡梦中不安地蹭了蹭腿，嘴里嘟囔着听不清的梦话，并不知道那是从小穴里溢出来的精液。",
+                "SexScene_EndSummary_Kojo_sore_14": "随着$self$的呼吸，从两腿间溢出的浊白把身下洇湿好几片。\n\n她在这个沾满腥气的睡意里毫无防备，浑然不知自己体内已经被灌得满满当当，下身酸胀难受，只在梦里皱了皱眉。",
+                "SexScene_EndSummary_Kojo_sore_15": "$self$在睡梦里无意识地夹紧腿，却碰得发酸的腿根一阵发胀，溢出的白浊把腿间弄得黏糊糊的。",
+                "SexScene_EndSummary_Kojo_unsatisfied_13": "在静止的时间里，液体本该停止流动，可$self$的小腹却因为被灌了太多而微微隆起。\n\n紧闭的腿根深处，浓稠的精液已经积到极限，无视重力在那紧窄的小穴里挤压。\n\n只等时间重新流动的瞬间，就会顺着腿间哗地涌出来。",
+                "SexScene_EndSummary_Kojo_unsatisfied_14": "衣物下的布料贴在腿间，吸饱了溢出来的精液后变得湿透沉重。\n\n那股温热黏稠的东西填满了$self$体内每寸空隙，沉甸甸地坠在小腹深处。\n\n只要时间一恢复，满腔的浊白就会顺着穴口淌下来。",
+                "SexScene_EndSummary_Kojo_unsatisfied_15": "$self$维持着静止的姿态，大腿内侧却已经挂着两道凝住的白浊。\n\n湿热的小穴还渴求着更多摩擦，塞满的精液被时间锁在穴口边缘，随时准备倾泻而出。",
+                "SexScene_EndSummary_Kojo_satisfied_15": "$self$夹着腿坐在原地喘气，嘴里小声抱怨着：\\\"你怎么弄了这么多在里面啊……\\\"\n\n可眉眼间却带着羞涩的笑，腿根蜿蜒淌下来的浓稠精液没让她生气，反倒成了两人亲密的证明。",
+                "SexScene_EndSummary_Kojo_satisfied_16": "$self$看着怎么也止不住往外流的白浊，红着脸嗔怪：\\\"$target$，你这次是不是太夸张了点……\\\"\n\n看着那满溢出来的精液混着自己的爱液，她心里反倒泛起奇异的满足。",
+                "SexScene_EndSummary_Kojo_satisfied_17": "$self$伸手摸了摸微胀的小腹，感受着里面满满的精液顺着呼吸往外渗，忍不住笑了一声：\\\"……全流出来了啦，真是的。\\\"",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_13": "$self$在余韵里翻了个身，眼角还挂着湿意，嘴角却松松地弯着。\n\n高潮的触感太过真实，大腿根部到现在还在微微抽搐，她迷迷糊糊往一旁缩了缩，丝毫没察觉腿间那片濡湿的痕迹。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_14": "$self$发出含糊的嘤咛，身子蜷了起来。\n\n意识还在沉睡，身体深处那股被强行送上顶峰的余韵却让她呼吸又沉又热，小穴时不时抽缩几下，把残留的快感慢慢消化掉。",
+                "SexScene_EndSummary_Kojo_forcedAftermathClimax_15": "$self$睡得不太安稳，双腿间湿滑一片，被反复刺激过的阴蒂还肿着。\n\n可身体记住了高潮的松快，她无意识地蹭了蹭枕边，呼吸渐渐放缓。",
+                "SexScene_EndSummary_Kojo_painful_13": "在静止的时间里，液体本该停止流动，可$self$的小腹却因为被灌了太多而微微隆起。\n\n紧闭的腿根深处，浓稠的精液已经积到极限，无视重力在那红肿发疼的小穴里挤压。\n\n只等时间重新流动的瞬间，就会顺着腿间涌出来。",
+                "SexScene_EndSummary_Kojo_painful_14": "衣物下的布料贴在腿间，吸饱了溢出来的精液后变得湿透沉重。\n\n那股温热黏稠的东西填满了$self$发痛的体内，沉甸甸地坠在小腹深处。\n\n只要时间一恢复，满腔的浊白就会顺着磨伤的穴口淌下来。",
+                "SexScene_EndSummary_Kojo_painful_15": "$self$维持着静止的姿态，大腿内侧却已经挂着两道凝住的白浊。\n\n被粗暴顶弄到发肿的小穴微微张着，里面塞满的精液被时间锁在穴口边缘，随时准备倾泻而出。",
+                "com_interaction_endOngoingSex_Interrupt_1": "“啊……！$target$你怎么突然进来了！”$self$吓了一跳，慌忙合拢双腿拉下衣摆盖住湿润的腿心。",
+                "com_interaction_endOngoingSex_Interrupt_2": "刚停下动作就被$target$撞个正着，$self$耳根红透，结结巴巴地说：“我、我什么都没干，快出去！”",
+                "com_interaction_endOngoingSex_Interrupt_3": "$self$背过身急忙把手擦干净，头也不回地冲$target$喊：“把门关上！不准看！”",
+                "com_interaction_endOngoingSex_Interrupt_4": "“哟，$target$，我们来得正好，刚刚结束。”$self$从容地整理好衣襟，冲门口的人挑了挑眉。",
+                "com_interaction_endOngoingSex_Interrupt_5": "$self$停下收拾的动作，回头看向$target$：“进门前好歹敲一下门吧，差点就撞上不该看的了。”",
+                "com_interaction_endOngoingSex_Interrupt_6": "“没什么好看的，已经停下了。”$self$淡定地挡在身前，示意$target$先到外面等会儿。",
+                "com_interaction_endOngoingSex_Interrupt_7": "“呀——！$target$你别看！”刚准备收拾残局却被撞见，$self$慌忙扯过衣摆遮住湿漉漉的腿间。",
+                "com_interaction_endOngoingSex_Interrupt_8": "被$target$撞见衣衫不整、刚结束欢爱的模样，$self$羞耻得捂住脸：“你、你先出去一下！”",
+                "com_interaction_endOngoingSex_Interrupt_9": "“唔……已经结束了，什么都没在做了！”$self$红着脸并拢双腿，急忙冲$target$摆手。",
+                "com_interaction_endOngoingSex_Refuse_1": "“别这么快就停下来嘛……再陪我一会儿。”$self$红着脸拉住对方不肯放手。",
+                "com_interaction_endOngoingSex_Refuse_2": "“等、等等！怎么现在就停下来了，我还没够呢……”$self$伸手缠住$target$的腰，夹紧腿不肯放人。",
+                "com_interaction_endOngoingSex_Refuse_3": "$self$红着脸咬住唇，把腿缠回$target$身上磨蹭：“下面还湿成这样，别走嘛……再来一次。”",
+                "com_interaction_endOngoingSex_Refuse_4": "“不准结束！”$self$拽住$target$的衣角，呼吸急促地往对方怀里贴，“至少再陪我多做一会儿。”",
+                "com_interaction_endOngoingSex_Refuse_5": "“咦？你还不肯停吗……？”$self$被$target$缠住，有些无奈地笑了笑，“行吧，那就再陪你一会儿。”",
+                "com_interaction_endOngoingSex_Refuse_6": "$self$本来都准备抽身了，见$target$这样舍不得，只好叹了口气重新凑近：“真拿你没办法。”",
+                "com_interaction_endOngoingSex_Refuse_7": "“好啦好啦，知道你还没尽兴。”$self$揉了揉$target$的肩膀，顺从地留了下来。",
+                "com_interaction_endOngoingSex_Refuse_8": "$self$似乎还没打算就此结束，依旧缠着不肯松手。"
             },
             "en-us": {
                 "com_interaction_endOngoingSex_Sleeping_Semen_1": "As $self$ turns over, warm sticky fluid slides from her crotch, trailing down her inner thigh onto the sheet.\n\nShe shifts her legs restlessly in her sleep, mumbling something unintelligible, unaware it's semen leaking from her pussy.\n\nHer used, softened pussy won't close, and more of the cloudy white keeps seeping out.",

@@ -1,0 +1,239 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_equipped_beads_onTarget_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_equipped_beads_onTarget_Begin_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_equipped_beads_onTarget_Begin_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_equipped_beads_onTarget_Begin_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_equipped_beads_onTarget_Begin_recv_1",
+                                "pb_com_equipped_beads_onTarget_Begin_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_equipped_beads_onTarget_Begin_restrained_1",
+                                        "pb_com_equipped_beads_onTarget_Begin_restrained_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_equipped_beads_onTarget_Begin_doer_1",
+                                "pb_com_equipped_beads_onTarget_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_equipped_beads_onTarget_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_equipped_beads_onTarget_Refuse_order_1",
+                                "pb_com_equipped_beads_onTarget_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pb_com_equipped_beads_onTarget_Refuse_recv_1",
+                                "pb_com_equipped_beads_onTarget_Refuse_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "_comment": "受方（被弄醒后） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_equipped_beads_onTarget_Refuse_woken_refuse_1",
+                                        "pb_com_equipped_beads_onTarget_Refuse_woken_refuse_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_equipped_beads_onTarget_Refuse_doer_1",
+                                "pb_com_equipped_beads_onTarget_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_equipped_beads_onTarget_Begin_ts_1": "「……」",
+                "pb_com_equipped_beads_onTarget_Begin_sleep_1": "「嗯……唔……」",
+                "pb_com_equipped_beads_onTarget_Begin_unc_1": "「……唔……」",
+                "pb_com_equipped_beads_onTarget_Begin_recv_1": "「唔啊！别、别一下子全拉出来啊……一颗一颗滑出来太刺激了……」",
+                "pb_com_equipped_beads_onTarget_Begin_recv_2": "「哈啊……腰都软了，慢一点拉……」",
+                "pb_com_equipped_beads_onTarget_Begin_doer_1": "「抓稳拉环咯——一颗接一颗，慢慢帮你拉出来。」",
+                "pb_com_equipped_beads_onTarget_Begin_doer_2": "「别夹这么紧，感受它滑出来的触感吧。」",
+                "pb_com_equipped_beads_onTarget_Refuse_order_1": "「这种命令我拒绝。」",
+                "pb_com_equipped_beads_onTarget_Refuse_order_2": "「我不会去拉的。」",
+                "pb_com_equipped_beads_onTarget_Refuse_recv_1": "「住手！别碰那个拉环！」",
+                "pb_com_equipped_beads_onTarget_Refuse_recv_2": "「绝对不要，快松手！」",
+                "pb_com_equipped_beads_onTarget_Refuse_doer_1": "「被按住了啊，算了。」",
+                "pb_com_equipped_beads_onTarget_Refuse_doer_2": "「好吧，先不拉。」",
+                "pb_com_equipped_beads_onTarget_Begin_restrained_1": "“啧，被绑住没法反抗……$target$，你想干什么？”$self$绷紧肩膀，盯着靠近的对方。",
+                "pb_com_equipped_beads_onTarget_Begin_restrained_2": "$self$试着扯了扯束缚却纹丝不动，只能沉着脸迎上$target$的动作。",
+                "pb_com_equipped_beads_onTarget_Refuse_woken_refuse_1": "“喂！刚把我弄醒就来这个，先停手！”$self$瞬间清醒，一把挡开了$target$。",
+                "pb_com_equipped_beads_onTarget_Refuse_woken_refuse_2": "被人从睡梦中搅醒，$self$皱紧眉头露出不悦的神色，干脆利落地拒绝了。"
+            }
+        }
+    }
+}

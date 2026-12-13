@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_library_desk",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_library_desk_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_library_desk_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_library_desk_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_library_desk_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "relaxed",
+                                "confident"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_library_desk_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "relaxed",
+                                "confident"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_library_desk_1": "有几本旧书编号模糊，查了半天才核对清楚，$self$揉了揉眼睛。",
+                "pb_jp_library_desk_2": "安静待了一整班，脖子都坐僵了，$self$轻轻转了转肩膀。",
+                "pb_jp_library_desk_Ongoing_1": "$self$轻手轻脚地扫码消磁，把归还的书按分类码齐。",
+                "pb_jp_library_desk_Ongoing_2": "$self$在书架间安静巡查，把放错位置的书逐一归位。"
+            }
+        }
+    }
+}

@@ -15,7 +15,9 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_useItem_consumable_alcohol_beer_1"
+                                "com_useItem_consumable_alcohol_beer_1",
+                                "com_useItem_consumable_alcohol_beer_6",
+                                "com_useItem_consumable_alcohol_beer_7"
                             ]
                         },
                         {
@@ -26,7 +28,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_useItem_consumable_alcohol_beer_2"
+                                "com_useItem_consumable_alcohol_beer_2",
+                                "com_useItem_consumable_alcohol_beer_8",
+                                "com_useItem_consumable_alcohol_beer_9"
                             ]
                         },
                         {
@@ -37,7 +41,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "com_useItem_consumable_alcohol_beer_3"
+                                "com_useItem_consumable_alcohol_beer_3",
+                                "com_useItem_consumable_alcohol_beer_4",
+                                "com_useItem_consumable_alcohol_beer_5"
                             ]
                         }
                     ]
@@ -50,6 +56,117 @@
                     "template": "commandAct",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_st_1",
+                                "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_st_2",
+                                "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_recv_1",
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_recv_2",
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_st_1",
+                                "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_st_2",
+                                "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_recv_1",
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_recv_2",
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_st_1",
+                                "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_st_2",
+                                "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_recv_1",
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_recv_2",
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
@@ -57,7 +174,28 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_useItem_consumable_alcohol_beer_Begin_1"
+                                "com_useItem_consumable_alcohol_beer_Begin_1",
+                                "com_useItem_consumable_alcohol_beer_Begin_4",
+                                "com_useItem_consumable_alcohol_beer_Begin_5"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_restrained_1",
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_restrained_2",
+                                        "pd_com_useItem_consumable_alcohol_beer_Begin_restrained_3"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -68,7 +206,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_useItem_consumable_alcohol_beer_Begin_2"
+                                "com_useItem_consumable_alcohol_beer_Begin_2",
+                                "com_useItem_consumable_alcohol_beer_Begin_6",
+                                "com_useItem_consumable_alcohol_beer_Begin_7"
                             ]
                         },
                         {
@@ -90,12 +230,43 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "com_useItem_consumable_alcohol_beer_1": "(unimplemented)",
-                "com_useItem_consumable_alcohol_beer_2": "(unimplemented)",
-                "com_useItem_consumable_alcohol_beer_3": "(unimplemented)",
-                "com_useItem_consumable_alcohol_beer_Begin_1": "(unimplemented)",
-                "com_useItem_consumable_alcohol_beer_Begin_2": "(unimplemented)",
-                "com_useItem_consumable_alcohol_beer_Begin_3": "(unimplemented)"
+                "com_useItem_consumable_alcohol_beer_1": "“哈啊……里面被撑得好满，好凉……”$self$趴在那里喘着粗气，屁眼正一圈圈咬紧塞进去的瓶身。",
+                "com_useItem_consumable_alcohol_beer_2": "“呵，整个瓶口都吞进去了，你的屁眼咬得可真紧。”$self$拍了拍$target$发红的屁股，指腹顺着被撑开的褶皱摸了一圈。",
+                "com_useItem_consumable_alcohol_beer_3": "“唔啊……真、真的全部塞进屁眼里了……”$self$低喘着扶住腰，感受着冰凉光滑的瓶身把后穴撑得满满当当。",
+                "com_useItem_consumable_alcohol_beer_Begin_1": "“等、等一下……这瓶子也太粗了点吧，真的要往屁眼里塞？”$self$回头看了一眼，屁眼不自觉地缩了缩。",
+                "com_useItem_consumable_alcohol_beer_Begin_2": "“别乱动，$target$，我这就把这瓶子塞进你屁眼里。”$self$一手拨开对方的臀肉，把瓶口抵在穴口轻轻打转。",
+                "com_useItem_consumable_alcohol_beer_Begin_3": "(unimplemented)",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_st_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_st_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_recv_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_recv_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_st_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_st_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_recv_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_recv_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_st_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_st_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_recv_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_recv_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_restrained_1": "“唔……手脚被绑着根本动不了……$target$，你要拿这瓶子塞进我屁眼里吗？”$self$挣了挣束缚，语气发紧。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_restrained_2": "挣不开身上的绳索，$self$咬住下唇瞪着$target$，感到冰凉的瓶口正抵上紧缩的穴口。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_st_3": "$self$睡得很沉，双腿微微松散着，对身后的动静毫无防备。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_sleeping_recv_3": "$self$睡得很沉，双腿微微松散着，对身后的动静毫无防备。",
+                "com_useItem_consumable_alcohol_beer_4": "$self$夹紧臀肉，瓶壁随着肠肉的收缩轻轻顶弄着深处，逼得腿间的小穴也跟着湿润起来，“哈……好涨……”",
+                "com_useItem_consumable_alcohol_beer_5": "“居然拿这种东西往自己后穴里塞……”$self$脸颊发烫，指尖却诚实地按住瓶底轻轻转动着。",
+                "com_useItem_consumable_alcohol_beer_6": "硬邦邦的瓶子卡在后穴深处，每次呼吸都磨着肠肉，逼得$self$双腿发软，腿心也跟着渗出淫水。",
+                "com_useItem_consumable_alcohol_beer_7": "“唔……好涨，感觉一动就会顶到里面……”$self$夹紧了臀肉，羞耻地把脸埋进臂弯里。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_restrained_3": "“别乱来啊……！”$self$扭动着想避开，却因被绑住而躲不开那只逼近臀缝的手。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_recv_3": "$self$浑身瘫软地倒在一旁，紧闭着双眼，完全没察觉$target$正在摆弄自己的身体。",
+                "com_useItem_consumable_alcohol_beer_Begin_4": "冰凉的瓶口贴上褶皱时，$self$轻吸了口气，双手扶住自己的屁股瓣：“慢点顶进来……别一下捅太深。”",
+                "com_useItem_consumable_alcohol_beer_Begin_5": "$self$把腰塌下去几分，小声催促$target$：“先用淫水或者口水润一润再塞吧，干磨会疼的。”",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_st_3": "在静止的时间里，$self$维持着原本的姿势僵立不动，任由$target$靠近。",
+                "com_useItem_consumable_alcohol_beer_Begin_6": "$self$掂了掂手里的瓶子，凑近$target$耳边低笑：“放松点，等会儿全塞进去可别夹着不放。”",
+                "com_useItem_consumable_alcohol_beer_Begin_7": "“乖，把屁股翘高些。”$self$用冰凉的瓶身贴着$target$的腿根蹭了蹭，随即对准后穴准备往里顶。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_timestop_recv_3": "在静止的时间里，$self$维持着原本的姿势僵立不动，任由$target$靠近。",
+                "com_useItem_consumable_alcohol_beer_8": "看着瓶底还露在臀缝外头随着呼吸微微晃动，$self$忍不住又往里按了按：“怎么样，里面被撑满的感觉还习惯吗？”",
+                "com_useItem_consumable_alcohol_beer_9": "“别夹那么狠，再缩下去瓶子都要卡在里面了。”$self$看着$target$紧绷的腰线，指尖恶作剧般敲了敲露在外面的瓶底。",
+                "pd_com_useItem_consumable_alcohol_beer_Begin_fainted_st_3": "$self$浑身瘫软地倒在一旁，紧闭着双眼，完全没察觉$target$正在摆弄自己的身体。"
             }
         }
     }

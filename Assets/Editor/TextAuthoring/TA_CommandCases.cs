@@ -60,6 +60,7 @@ public partial class TA_CommandDocBuilder
     CaseFacts Facts()
     {
         TA_KojoParticipants.DocShapes(com, out bool pair, out bool solo);
+        bool tempAP = TemporaryAP(com.ActionPackageClass);
         var f = new CaseFacts
         {
             pair = pair,
@@ -70,10 +71,10 @@ public partial class TA_CommandDocBuilder
             sex = com.comTags.Contains("sex"),
             touch = com.comTags.Contains("touch"),
             d20 = com.HasAutoDC,
-            joinable = com.allowJoining,
+            joinable = Joinable(tempAP, pair, solo),
             itemExec = com is COM_EquipSingleUseItem,
             coDoers = CoDoers(),
-            temporaryAP = TemporaryAP(com.ActionPackageClass),
+            temporaryAP = tempAP,
             orderable = com.comTags.Contains("sex") || com.comTags.Contains("allowedDuringSex"),
             eventHandledComplete = com.comTags.Contains("eventHandledComplete")
         };
@@ -105,11 +106,47 @@ public partial class TA_CommandDocBuilder
     /// <summary>ActionPackage.isTemporaryAP of the command's package class (a constant per class; read off an uninitialized instance).</summary>
     static bool TemporaryAP(string className)
     {
-        if (string.IsNullOrEmpty(className)) return false;
-        var type = typeof(ActionPackage).Assembly.GetType(className);
-        if (type == null || !typeof(ActionPackage).IsAssignableFrom(type) || type.IsAbstract) return false;
+        var type = PackageType(className);
+        if (type == null) return false;
         var ap = (ActionPackage)global::System.Runtime.Serialization.FormatterServices.GetUninitializedObject(type);
         return ap.isTemporaryAP;
+    }
+
+    static Type PackageType(string className)
+    {
+        if (string.IsNullOrEmpty(className)) return null;
+        var type = typeof(ActionPackage).Assembly.GetType(className);
+        return type != null && typeof(ActionPackage).IsAssignableFrom(type) && !type.IsAbstract ? type : null;
+    }
+
+    /// <summary>
+    /// Whether another actor can actually join an already-running package of this command at runtime:
+    /// requires com.allowJoining, Duration >= 2 (TimeScale > 1, Job.JoinablePackages / Job_Activity_Facility /
+    /// Job_MediaSession), not a temporary package, not an ActionPackage class whose AllowJoining is hardcoded false,
+    /// and for ActionPackage_Interaction / ActionPackage_ItemUse a MaxActorCount that can exceed the initial actors
+    /// (or AllowMaxActorMod on furniture).
+    /// </summary>
+    bool Joinable(bool temporaryAP, bool pair, bool solo)
+    {
+        if (!com.allowJoining || com.TimeScale <= 1 || temporaryAP) return false;
+        var type = PackageType(com.ActionPackageClass);
+        if (type != null)
+        {
+            if (typeof(ActionPackage_Sex).IsAssignableFrom(type)
+                || typeof(ActionPackage_Redress).IsAssignableFrom(type)
+                || typeof(ActionPackage_Undress).IsAssignableFrom(type)
+                || typeof(ActionPackage_Talk).IsAssignableFrom(type)
+                || typeof(ActionPackage_ActivityWait).IsAssignableFrom(type)
+                || typeof(ActionPackage_LLM).IsAssignableFrom(type))
+                return false;
+            if (typeof(ActionPackage_Interaction).IsAssignableFrom(type)
+                || typeof(ActionPackage_ItemUse).IsAssignableFrom(type))
+            {
+                int minInitialActors = solo ? 1 : pair ? 2 : 1;
+                if (com.MaxActorCount <= minInitialActors && !com.AllowMaxActorMod) return false;
+            }
+        }
+        return true;
     }
 
     /// <summary>A side's CharaReq ("doer" / "receiver"; solo self = doer).</summary>
@@ -542,7 +579,7 @@ public partial class TA_CommandDocBuilder
                             for (int oi = 0; oi < outcomes.Count; oi++)
                             {
                                 var outcome = (string)outcomes[oi];
-                                if (outcome == "refuse" && !CanRefuse(receiverState, listener, requireState, speaker == "self")) continue;
+                                if (outcome == "refuse" && !CanRefuse(speaker == "self" ? sState : receiverState, listener, requireState, speaker == "self")) continue;
                                 if (!CaseAllowed(t, speaker, listener, outcome, flags)) continue;
                                 // the doer refusing its master's order (EvaluationPackage.LogMessage_Kojo: kojo to the master)
                                 if (outcome == "refuseOrder" && (!ordered || speaker != "doer" || sState != "awake")) continue;
@@ -564,6 +601,8 @@ public partial class TA_CommandDocBuilder
                                         // COM.afterKojo: accepted result lines live at <COM>_After (refusals stay <COM>_Refuse)
                                         var caseSuffix = suffixes[s] == "" && com.afterKojo && !IsRefusal(res) ? "_After" : suffixes[s];
                                         bool baseRequired = assign || required && (lState == "awake" || listener == "self");
+                                        // short acts (3 minutes or less, as cases.json shortAct): onlooker _Ongoing kojo is optional
+                                        if (id == "ongoing" && com.TimeScale <= 3) baseRequired = false;
                                         var spec = new KojoCaseSpec
                                         {
                                             phase = id, label = (string)t["labelsByListener"]?[listener] ?? label, suffix = caseSuffix, fallback = (string)t["fallback"],
@@ -585,9 +624,13 @@ public partial class TA_CommandDocBuilder
                                         }
                                         spec.phaseSelfTags.AddRange(phaseTags);
                                         spec.id = $"kojo.{id}{(suffixes.Count > 1 ? suffixes[s] : "")}.{speaker}.{sState}{(lState != "awake" && listener != "self" ? "." + lState : "")}.{listener}.{res}";
+                                        int variantID = VariantForKojo(com, speaker == "self");
                                         // a refused result speaks from <COM>_Refuse first, then <COM> (RelationshipManager.GetKOJOMessage)
                                         if (spec.suffix == "" && IsRefusal(spec.outcome))
-                                            into.Add(KojoCase(spec, KojoBase() + "_Refuse", ThenResolver("_Refuse", "", spec.fallback)));
+                                        {
+                                            if (com.KojoFolderParent is COM_ItemFolder) spec.required = false;
+                                            into.Add(KojoCase(spec, KojoBase() + "_Refuse", ThenResolver("_Refuse", "", spec.fallback, variantID, skipItemFolderResult: true)));
+                                        }
                                         // a refused join's reaction: _JoinFailed, else _Join (EvaluationPackage.JoinReaction)
                                         else if (spec.suffix == "_JoinFailed")
                                         {
@@ -595,10 +638,10 @@ public partial class TA_CommandDocBuilder
                                             EntryResolver resolve = (Character_Personality p, out string provider, out string entryID) =>
                                             {
                                                 route = "joinFailed";
-                                                var found = ResolveCommandEntry(p, com, "_JoinFailed", out provider, out entryID);
+                                                var found = ResolveCommandEntry(p, com, "_JoinFailed", out provider, out entryID, variantID);
                                                 if (found != null) return found;
                                                 route = "join";
-                                                found = ResolveCommandEntry(p, com, "_Join", out provider, out entryID);
+                                                found = ResolveCommandEntry(p, com, "_Join", out provider, out entryID, variantID);
                                                 if (found != null || spec.fallback == null) return found;
                                                 route = "plainFallback";
                                                 return ResolvePlainEntry(p, spec.fallback, out provider, out entryID);
@@ -614,7 +657,7 @@ public partial class TA_CommandDocBuilder
                                             EntryResolver resolve = (Character_Personality p, out string provider, out string entryID) =>
                                             {
                                                 route = null;
-                                                var found = ResolveCommandEntry(p, com, spec.suffix, out provider, out entryID);
+                                                var found = ResolveCommandEntry(p, com, spec.suffix, out provider, out entryID, variantID);
                                                 if (found != null) return found;
                                                 route = "plainFallback";
                                                 return ResolvePlainEntry(p, spec.fallback, out provider, out entryID);
@@ -622,7 +665,7 @@ public partial class TA_CommandDocBuilder
                                             into.Add(KojoCase(spec, KojoBase() + spec.suffix, resolve, () => route));
                                         }
                                         else
-                                            into.Add(KojoCase(spec, KojoBase() + spec.suffix, CommandResolver(spec.suffix, spec.fallback)));
+                                            into.Add(KojoCase(spec, KojoBase() + spec.suffix, CommandResolver(spec.suffix, spec.fallback, variantID)));
                                     }
                             }
                         }
@@ -633,11 +676,11 @@ public partial class TA_CommandDocBuilder
     }
 
     /// <summary>The command's kojo chain for a suffix (as the game: own key, folder parent, source …), then a plain fallback key.</summary>
-    EntryResolver CommandResolver(string suffix, string fallback)
+    EntryResolver CommandResolver(string suffix, string fallback, int variantID = -1)
     {
         return (Character_Personality p, out string provider, out string entryID) =>
         {
-            var found = ResolveCommandEntry(p, com, suffix, out provider, out entryID);
+            var found = ResolveCommandEntry(p, com, suffix, out provider, out entryID, variantID);
             if (found == null && fallback != null) found = ResolvePlainEntry(p, fallback, out provider, out entryID);
             return found;
         };
@@ -647,13 +690,21 @@ public partial class TA_CommandDocBuilder
     /// The command's chain for suffix first, then for then (a refused result: _Refuse, then the plain key; a refused
     /// join: _JoinFailed, then _Join), then a plain fallback key - as the engine tries them.
     /// </summary>
-    EntryResolver ThenResolver(string suffix, string then, string fallback)
+    EntryResolver ThenResolver(string suffix, string then, string fallback, int variantID = -1, bool skipItemFolderResult = false)
     {
-        var next = CommandResolver(then, fallback);
+        var next = CommandResolver(then, fallback, variantID);
+        bool itemFolderChild = skipItemFolderResult && com.KojoFolderParent is COM_ItemFolder;
         return (Character_Personality p, out string provider, out string entryID) =>
         {
-            var found = ResolveCommandEntry(p, com, suffix, out provider, out entryID);
-            return found ?? next(p, out provider, out entryID);
+            var found = ResolveCommandEntry(p, com, suffix, out provider, out entryID, variantID);
+            if (found != null) return found;
+            found = next(p, out provider, out entryID);
+            if (itemFolderChild && found != null && entryID == com.KojoFolderParent.ID && found.template == "commandResult")
+            {
+                provider = ""; entryID = "";
+                return null;
+            }
+            return found;
         };
     }
 
@@ -661,13 +712,14 @@ public partial class TA_CommandDocBuilder
     /// A refusal exists only where the receiver decides awake and free (EVP_Modifiers: time-stopped, climaxing,
     /// unconscious, restrained always accept); solo: only when the player ordered it (the refusal goes to the orderer).
     /// </summary>
-    static bool CanRefuse(string receiverState, string listener, string requireState, bool selfSpeaker)
+    static bool CanRefuse(string decidingState, string listener, string requireState, bool selfSpeaker)
     {
-        // acting alone: refused only when the player ordered it (the refusal goes to the orderer)
-        if (selfSpeaker) return listener == "player";
+        // acting alone: refused only when the player ordered it (the refusal goes to the orderer),
+        // and only when the speaker's state allows refusing (sleeping / fainted / time-stopped cannot refuse)
+        if (selfSpeaker && listener != "player") return false;
         if (requireState != null) return true;      // woken: re-asked awake
-        if (receiverState == "awake") return true;
-        var s = TA_CaseTemplate.States[receiverState];
+        if (decidingState == "awake") return true;
+        var s = TA_CaseTemplate.States[decidingState];
         return s == null || ((bool?)s["refuses"] ?? true);
     }
 

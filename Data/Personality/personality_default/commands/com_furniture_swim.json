@@ -1,0 +1,339 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_swim_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_swim_Begin_self_1",
+                                "pd_com_furniture_swim_Begin_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_swim_Begin_doer_1",
+                                "pd_com_furniture_swim_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_swim_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_swim_Ongoing_self_1",
+                                "pd_com_furniture_swim_Ongoing_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_swim_Ongoing_doer_1",
+                                "pd_com_furniture_swim_Ongoing_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_swim",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "pain",
+                                "sad"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_swim_self_fail_1",
+                                "pd_com_furniture_swim_self_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_swim_self_ok_1",
+                                        "pd_com_furniture_swim_self_ok_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "sad"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_swim_doer_fail_1",
+                                "pd_com_furniture_swim_doer_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_swim_doer_ok_1",
+                                        "pd_com_furniture_swim_doer_ok_2"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_swim_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_com_furniture_swim_Tryjoin_1",
+                                "pd_com_furniture_swim_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_swim_Tryjoin_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_swim_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pd_com_furniture_swim_Joined_1",
+                                "pd_com_furniture_swim_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_swim_Joined_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_swim_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_com_furniture_swim_Join_Refused_1",
+                                "pd_com_furniture_swim_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_swim_Join_Refused_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_swim_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_com_furniture_swim_Join_doer_1",
+                                "pd_com_furniture_swim_Join_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_swim_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_com_furniture_swim_JoinFailed_doer_1",
+                                "pd_com_furniture_swim_JoinFailed_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_furniture_swim_Begin_self_1": "「伸展一下手脚，准备下水游个痛快！」",
+                "pd_com_furniture_swim_Begin_self_2": "「今天目标是游够好几个来回！」",
+                "pd_com_furniture_swim_Begin_doer_1": "「一起游泳吗？要不要比比谁先游到对岸呀？」",
+                "pd_com_furniture_swim_Begin_doer_2": "「热身做好了吗？那我先下水啦！」",
+                "pd_com_furniture_swim_Ongoing_self_1": "「呼——顺着水流划出去的感觉超棒！」",
+                "pd_com_furniture_swim_Ongoing_self_2": "「一、二、换气……游得好顺畅！」",
+                "pd_com_furniture_swim_Ongoing_doer_1": "「嘿，游得很快嘛！我也不能输！」",
+                "pd_com_furniture_swim_Ongoing_doer_2": "「水里好凉快，游起来一点都不觉得闷！」",
+                "pd_com_furniture_swim_self_ok_1": "「呼——游完全程！全身肌肉都舒展开了，超爽！」",
+                "pd_com_furniture_swim_self_ok_2": "「状态绝佳！感觉自己像条鱼一样自在呢！」",
+                "pd_com_furniture_swim_doer_ok_1": "「游得太畅快啦！有你一起游完全不觉得累呢！」",
+                "pd_com_furniture_swim_doer_ok_2": "「这趟运动量满分！上去擦干喝点东西吧！」",
+                "pd_com_furniture_swim_self_fail_1": "「噗哈……换气没接上呛水了，胳膊也好酸……」",
+                "pd_com_furniture_swim_self_fail_2": "「不行了，游到一半就没力气啦，先趴池边缓一缓。」",
+                "pd_com_furniture_swim_doer_fail_1": "「哈啊……你游得太猛了，我彻底跟不上啦！」",
+                "pd_com_furniture_swim_doer_fail_2": "「腿有点发软，先上岸歇一会儿吧……」",
+                "pd_com_furniture_swim_Tryjoin_1": "“$target$，你在游泳吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_com_furniture_swim_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起游泳怎么样？”",
+                "pd_com_furniture_swim_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起游泳。",
+                "pd_com_furniture_swim_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了游泳的节奏。",
+                "pd_com_furniture_swim_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你游泳了。”$self$停下脚步，礼貌地退开。",
+                "pd_com_furniture_swim_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_com_furniture_swim_Join_doer_1": "“来得正好，$target$，一起游泳更有意思。”$self$挪出一点空位招呼道。",
+                "pd_com_furniture_swim_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方加入。",
+                "pd_com_furniture_swim_Join_fb_1": "“来吧，一起游泳正好。”$self$朝$target$笑了笑。",
+                "pd_com_furniture_swim_JoinFailed_doer_1": "“不好意思啊$target$，这边现在不太方便加人游泳，下次吧。”$self$带着歉意摆摆手。",
+                "pd_com_furniture_swim_JoinFailed_doer_2": "$self$停顿了一下，“现在人手或空间不太够，只能先这样了。”",
+                "pd_com_furniture_swim_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。"
+            }
+        }
+    }
+}

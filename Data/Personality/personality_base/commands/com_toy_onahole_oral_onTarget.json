@@ -1,0 +1,360 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_onahole_oral_onTarget_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_toy_onahole_oral_onTarget_Begin_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_toy_onahole_oral_onTarget_Begin_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_toy_onahole_oral_onTarget_Begin_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_toy_onahole_oral_onTarget_Begin_recv_1",
+                                "pb_com_toy_onahole_oral_onTarget_Begin_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_toy_onahole_oral_onTarget_Begin_restrained_1",
+                                        "pb_com_toy_onahole_oral_onTarget_Begin_restrained_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_toy_onahole_oral_onTarget_Begin_doer_1",
+                                "pb_com_toy_onahole_oral_onTarget_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_onahole_oral_onTarget",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_toy_onahole_oral_onTarget_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_toy_onahole_oral_onTarget_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_toy_onahole_oral_onTarget_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_toy_onahole_oral_onTarget_recv_1",
+                                "pb_com_toy_onahole_oral_onTarget_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_toy_onahole_oral_onTarget_restrained_1",
+                                        "pb_com_toy_onahole_oral_onTarget_restrained_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_toy_onahole_oral_onTarget_doer_1",
+                                "pb_com_toy_onahole_oral_onTarget_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_toy_onahole_oral_onTarget_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_toy_onahole_oral_onTarget_Refuse_order_1",
+                                "pb_com_toy_onahole_oral_onTarget_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pb_com_toy_onahole_oral_onTarget_Refuse_recv_1",
+                                "pb_com_toy_onahole_oral_onTarget_Refuse_recv_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_toy_onahole_oral_onTarget_Refuse_doer_1",
+                                "pb_com_toy_onahole_oral_onTarget_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_toy_onahole_oral_onTarget_Begin_ts_1": "「……」",
+                "pb_com_toy_onahole_oral_onTarget_Begin_sleep_1": "「嗯……唔……」",
+                "pb_com_toy_onahole_oral_onTarget_Begin_unc_1": "「……唔……」",
+                "pb_com_toy_onahole_oral_onTarget_Begin_recv_1": "「唔……要把这个凑到我嘴边舔吗……」",
+                "pb_com_toy_onahole_oral_onTarget_Begin_recv_2": "「等等，别突然塞过来啊……」",
+                "pb_com_toy_onahole_oral_onTarget_Begin_doer_1": "「张开嘴，好好用舌头侍奉它。」",
+                "pb_com_toy_onahole_oral_onTarget_Begin_doer_2": "「来，靠近一点，别躲。」",
+                "pb_com_toy_onahole_oral_onTarget_ts_1": "「……」",
+                "pb_com_toy_onahole_oral_onTarget_sleep_1": "「呼……嗯……」",
+                "pb_com_toy_onahole_oral_onTarget_unc_1": "「……」",
+                "pb_com_toy_onahole_oral_onTarget_recv_1": "「唔嗯……弄得嘴边湿答答的，这样够了吗……」",
+                "pb_com_toy_onahole_oral_onTarget_recv_2": "「呼……真是奇怪的要求……」",
+                "pb_com_toy_onahole_oral_onTarget_doer_1": "「舔得很认真呢，看着真让人兴奋。」",
+                "pb_com_toy_onahole_oral_onTarget_doer_2": "「不错，就这样继续保持。」",
+                "pb_com_toy_onahole_oral_onTarget_Refuse_order_1": "「这种命令我拒绝。」",
+                "pb_com_toy_onahole_oral_onTarget_Refuse_order_2": "「我不会照做的。」",
+                "pb_com_toy_onahole_oral_onTarget_Refuse_recv_1": "「拿开！我才不舔这种东西！」",
+                "pb_com_toy_onahole_oral_onTarget_Refuse_recv_2": "「别往我嘴边凑！」",
+                "pb_com_toy_onahole_oral_onTarget_Refuse_doer_1": "「被推开了啊，算了。」",
+                "pb_com_toy_onahole_oral_onTarget_Refuse_doer_2": "「不愿意就算了。」",
+                "pb_com_toy_onahole_oral_onTarget_restrained_1": "“唔……被绑着真是被动……”$self$呼出一口浊气，压下心里的焦躁。",
+                "pb_com_toy_onahole_oral_onTarget_restrained_2": "$self$动弹不得地承受完使用口交器具，额角渗出一层薄汗，眼神透着无奈。",
+                "pb_com_toy_onahole_oral_onTarget_Begin_restrained_1": "“啧，被绑住没法反抗……$target$，你想干什么？”$self$绷紧肩膀，盯着靠近的对方。",
+                "pb_com_toy_onahole_oral_onTarget_Begin_restrained_2": "$self$试着扯了扯束缚却纹丝不动，只能沉着脸迎上$target$的动作。"
+            }
+        }
+    }
+}

@@ -117,18 +117,6 @@
                                 "pb_com_bodyEquipment_fit_clit_onTarget_Begin_doer_2",
                                 "pb_com_bodyEquipment_fit_clit_onTarget_Begin_doer_3"
                             ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "pb_com_bodyEquipment_fit_clit_onTarget_Begin_fb_1",
-                                "pb_com_bodyEquipment_fit_clit_onTarget_Begin_fb_2",
-                                "pb_com_bodyEquipment_fit_clit_onTarget_Begin_fb_3"
-                            ]
                         }
                     ]
                 }

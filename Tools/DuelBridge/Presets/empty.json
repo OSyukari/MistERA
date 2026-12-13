@@ -1,0 +1,7 @@
+{
+  "name": "Empty hand",
+  "description": "An empty Main Phase with the deck intact and no cards in hand.",
+  "deck": "EvilTwin.json",
+  "position": { "cards": [], "turn": 1, "phase": "Main", "life": 8000, "opponentLife": 8000 },
+  "targets": [{ "label": "Trouble Sunny", "card": 93672138 }]
+}

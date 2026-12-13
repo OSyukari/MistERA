@@ -1593,11 +1593,12 @@
                             ]
                         },
                         {
+                            "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
                                 "requireTargetAction": false
                             },
-                            "_comment": "受方 / 兜底（接受，任何状态）",
+                            "_comment": "受方（接受，任何状态）",
                             "variants": [
                                 {
                                     "requirement": {
@@ -1733,12 +1734,13 @@
                             ]
                         },
                         {
+                            "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
                                 "requireTargetAction": false,
                                 "allowRecording": true
                             },
-                            "_comment": "受方 / 兜底（接受，任何状态）",
+                            "_comment": "受方（接受，任何状态）",
                             "variants": [
                                 {
                                     "requirement": {
@@ -1852,6 +1854,7 @@
                             ]
                         },
                         {
+                            "requireSelfReceiver": true,
                             "requirement": {
                                 "requireTargetAction": false,
                                 "requireEPSuccess": false,
@@ -1882,7 +1885,7 @@
                                 "angry"
                             ],
                             "useActiveTags": false,
-                            "_comment": "受方 / 兜底（拒绝）",
+                            "_comment": "受方（拒绝）",
                             "responses": [
                                 "pb_com_redress_Refuse_2"
                             ]

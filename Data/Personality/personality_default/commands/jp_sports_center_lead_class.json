@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_sports_center_lead_class_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_sports_center_lead_class_5",
+                                        "jp_sports_center_lead_class_6",
+                                        "jp_sports_center_lead_class_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_sports_center_lead_class_2"
+                                "jp_sports_center_lead_class_2",
+                                "jp_sports_center_lead_class_3",
+                                "jp_sports_center_lead_class_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_sports_center_lead_class_Ongoing_1"
+                                "jp_sports_center_lead_class_Ongoing_1",
+                                "jp_sports_center_lead_class_Ongoing_3",
+                                "jp_sports_center_lead_class_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sports_center_lead_class_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_sports_center_lead_class_Interrupt_1",
+                                "jp_sports_center_lead_class_Interrupt_2",
+                                "jp_sports_center_lead_class_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_sports_center_lead_class_1": "(unimplemented)",
-                "jp_sports_center_lead_class_2": "(unimplemented)",
-                "jp_sports_center_lead_class_Ongoing_1": "(unimplemented)",
-                "jp_sports_center_lead_class_Ongoing_2": "(unimplemented)"
+                "jp_sports_center_lead_class_2": "“这一节的节奏大家跟得还挺齐，后面拉伸也能省点心。”$self$擦了擦额角的汗，轻声自语。",
+                "jp_sports_center_lead_class_Ongoing_1": "“$target$，门口风大别站在那儿吹着，要不进来一块儿活动活动？”$self$趁着换节拍的空档喊了一声。",
+                "jp_sports_center_lead_class_Ongoing_2": "(unimplemented)",
+                "jp_sports_center_lead_class_3": "$self$关掉操房里的音响，喝了口水润润嗓子：“连着喊一个小时口令，喉咙都有点干了。”",
+                "jp_sports_center_lead_class_4": "把垫子叠放整齐，$self$舒了口气：“嗯，今天这堂课气氛不错。”",
+                "jp_sports_center_lead_class_Ongoing_3": "$self$顺着镜子瞥见站在门边的$target$，冲对方偏了偏头笑了笑，又继续抬手领做。",
+                "jp_sports_center_lead_class_Ongoing_4": "“等这组动作收尾就休息了，$target$，找我有什么事稍等一下啊。”$self$抽空朝旁边说了一句。",
+                "jp_sports_center_lead_class_5": "“这节课总算带完了，$target$，你那边感觉累不累？”$self$拿起毛巾擦了擦脖子问道。",
+                "jp_sports_center_lead_class_6": "$self$活动了一下肩颈，冲$target$笑笑：“有你在旁边一起跟着带节奏，气氛热闹多了。”",
+                "jp_sports_center_lead_class_7": "“操房地板也该拖一拖了，$target$，咱们先去喝口水吧。”$self$长出一口气说道。",
+                "jp_sports_center_lead_class_Interrupt_1": "“哎，$target$，来找我的吗？课程还剩一点收尾，稍微等我一下。”$self$趁着间歇朝门口招呼道。",
+                "jp_sports_center_lead_class_Interrupt_2": "$self$擦了擦汗，冲刚进操房的$target$点点头：“这会儿正好在上团课，你也一起活动两下？”",
+                "jp_sports_center_lead_class_Interrupt_3": "“$target$，先进来找个边上的位置坐会儿吧，外面站着怪晒的。”$self$朝对方抬了抬手。"
             }
         }
     }

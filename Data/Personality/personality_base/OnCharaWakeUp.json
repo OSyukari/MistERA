@@ -423,6 +423,75 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "OnCharaWakeUp_AfterBedtimeSex",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_marriage",
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "_comment": "亲密关系｜睡前性交后醒来",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_OnCharaWakeUp_AfterBedtimeSex_intimate_1",
+                                "pb_OnCharaWakeUp_AfterBedtimeSex_intimate_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeGTE": "Like"
+                            },
+                            "_comment": "好感以上｜睡前性交后醒来",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_OnCharaWakeUp_AfterBedtimeSex_like_1",
+                                "pb_OnCharaWakeUp_AfterBedtimeSex_like_2"
+                            ]
+                        },
+                        {
+                            "hideWhenNotFocused": false,
+                            "displayType": "AlwaysDisplay",
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底｜睡前性交后醒来",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_OnCharaWakeUp_AfterBedtimeSex_1",
+                                "pb_OnCharaWakeUp_AfterBedtimeSex_2"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -451,7 +520,13 @@
                 "pb_OnCharaWakeUp_RoomReply_2": "(unimplemented)",
                 "pb_OnCharaWakeUp_RoomReply_3": "(unimplemented)",
                 "pb_OnCharaWakeUp_RoomReply_4": "(unimplemented)",
-                "pb_OnCharaWakeUp_SharedRoomGreeting_1": "(unimplemented)"
+                "pb_OnCharaWakeUp_SharedRoomGreeting_1": "(unimplemented)",
+                "pb_OnCharaWakeUp_AfterBedtimeSex_intimate_1": "「早安……昨晚折腾到那么晚，你睡得还好吗？」",
+                "pb_OnCharaWakeUp_AfterBedtimeSex_intimate_2": "「醒了啊……身上还有点酸，再多躺一会儿吧。」",
+                "pb_OnCharaWakeUp_AfterBedtimeSex_like_1": "「早……昨晚的事，真让人有点不好意思呢。」",
+                "pb_OnCharaWakeUp_AfterBedtimeSex_like_2": "「你醒啦？昨晚睡得比平时沉多了。」",
+                "pb_OnCharaWakeUp_AfterBedtimeSex_1": "「……早。昨晚实在太晚了，今天得缓一缓。」",
+                "pb_OnCharaWakeUp_AfterBedtimeSex_2": "「天亮了啊……收拾一下准备起床吧。」"
             },
             "en-us": {}
         }

@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_petcafe_visit_1"
+                                "jp_petcafe_visit_1",
+                                "jp_petcafe_visit_11",
+                                "jp_petcafe_visit_12"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_petcafe_visit_2"
+                                        "jp_petcafe_visit_2",
+                                        "jp_petcafe_visit_7",
+                                        "jp_petcafe_visit_8"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_petcafe_visit_3"
+                                "jp_petcafe_visit_3",
+                                "jp_petcafe_visit_9",
+                                "jp_petcafe_visit_10"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_petcafe_visit_4"
+                                        "jp_petcafe_visit_4",
+                                        "jp_petcafe_visit_5",
+                                        "jp_petcafe_visit_6"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_petcafe_visit_Begin_1"
+                                "jp_petcafe_visit_Begin_1",
+                                "jp_petcafe_visit_Begin_3",
+                                "jp_petcafe_visit_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_petcafe_visit_Ongoing_1"
+                                "jp_petcafe_visit_Ongoing_1",
+                                "jp_petcafe_visit_Ongoing_3",
+                                "jp_petcafe_visit_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,263 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_petcafe_visit_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "jp_petcafe_visit_Tryjoin_1",
+                                "pd_jp_petcafe_visit_Tryjoin_2",
+                                "jp_petcafe_visit_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_petcafe_visit_Tryjoin_3",
+                                "jp_petcafe_visit_Tryjoin_4",
+                                "jp_petcafe_visit_Tryjoin_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_petcafe_visit_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "jp_petcafe_visit_Joined_4",
+                                "pd_jp_petcafe_visit_Joined_2",
+                                "jp_petcafe_visit_Joined_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_petcafe_visit_Joined_1",
+                                "jp_petcafe_visit_Joined_2",
+                                "jp_petcafe_visit_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_petcafe_visit_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "jp_petcafe_visit_Join_Refused_4",
+                                "pd_jp_petcafe_visit_Join_Refused_2",
+                                "jp_petcafe_visit_Join_Refused_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_petcafe_visit_Join_Refused_1",
+                                "jp_petcafe_visit_Join_Refused_2",
+                                "jp_petcafe_visit_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_petcafe_visit_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_petcafe_visit_Join_doer_1",
+                                "pd_jp_petcafe_visit_Join_doer_2",
+                                "pd_jp_petcafe_visit_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_petcafe_visit_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_petcafe_visit_JoinFailed_doer_1",
+                                "pd_jp_petcafe_visit_JoinFailed_doer_2",
+                                "pd_jp_petcafe_visit_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_petcafe_visit_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_petcafe_visit_Interrupt_1",
+                                "jp_petcafe_visit_Interrupt_2",
+                                "jp_petcafe_visit_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_petcafe_visit_1": "(unimplemented)",
-                "jp_petcafe_visit_2": "(unimplemented)",
-                "jp_petcafe_visit_3": "(unimplemented)",
-                "jp_petcafe_visit_4": "(unimplemented)",
-                "jp_petcafe_visit_Begin_1": "(unimplemented)",
+                "jp_petcafe_visit_1": "“唔，这只今天好像不太想理人，一直缩在角落里。”$self$收起玩具，有些无奈地看向$target$。",
+                "jp_petcafe_visit_2": "“你看它居然主动蹭过来了，毛还挺软的。”$self$放轻力道摸了摸面前的小动物，偏头对$target$笑起来。",
+                "jp_petcafe_visit_3": "“怎么刚伸手就躲开了……”$self$看着扭头钻进窝里的小家伙，只好把手指收回来。",
+                "jp_petcafe_visit_4": "“真乖，连爪子都肯让我碰一下。”$self$放轻呼吸，趁着小动物窝在腿边时多顺了两下毛。",
+                "jp_petcafe_visit_Begin_1": "“$target$，动作轻一点，别把那几只胆小的吓跑了。”$self$压低声音，朝旁边的$target$示意了一下。",
                 "jp_petcafe_visit_Begin_2": "(unimplemented)",
-                "jp_petcafe_visit_Ongoing_1": "(unimplemented)",
-                "jp_petcafe_visit_Ongoing_2": "(unimplemented)"
+                "jp_petcafe_visit_Ongoing_1": "“$target$，你要是也想摸摸它们，可以蹲下来试着伸手，站着它们会怕。”$self$小声冲旁边的$target$说道。",
+                "jp_petcafe_visit_Ongoing_2": "(unimplemented)",
+                "pd_jp_petcafe_visit_Tryjoin_1": "“$target$，你在在宠物咖啡馆撸宠吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_petcafe_visit_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起陪小动物玩怎么样？”",
+                "pd_jp_petcafe_visit_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起在宠物咖啡馆撸宠。",
+                "pd_jp_petcafe_visit_Joined_2": "$self$轻快地坐到$target$旁边，自然地融入了陪宠物玩的节奏。",
+                "pd_jp_petcafe_visit_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你在宠物咖啡馆撸宠了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_petcafe_visit_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_jp_petcafe_visit_Join_doer_1": "“来得正好，$target$，一起陪它们玩更有意思。”$self$挪出一点空位招呼道。",
+                "pd_jp_petcafe_visit_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方坐下。",
+                "pd_jp_petcafe_visit_Join_fb_1": "“来吧，一起在宠物咖啡馆撸宠正好。”$self$朝$target$笑了笑。",
+                "pd_jp_petcafe_visit_JoinFailed_doer_1": "“不好意思啊$target$，活动区这边现在不太方便再加人，下次吧。”$self$带着歉意摆摆手。",
+                "pd_jp_petcafe_visit_JoinFailed_doer_2": "$self$停顿了一下，“这会儿里面已经够挤了，人多容易让小动物紧张。”",
+                "pd_jp_petcafe_visit_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_petcafe_visit_Begin_3": "$self$挑了个靠边的位置坐稳，冲$target$小声笑道：“看看今天哪只最先凑过来。”",
+                "jp_petcafe_visit_Begin_4": "“它们好像刚吃过东西，这会儿正懒洋洋的。”$self$说着拿出旁边的逗弄玩具。",
+                "jp_petcafe_visit_Ongoing_3": "$self$注意到$target$在门口看着，微微偏头笑了一下：“这几只刚醒，正是爱闹的时候。”",
+                "jp_petcafe_visit_Ongoing_4": "“别光站在那儿看呀，$target$，过来坐会儿也行。”$self$顺手往旁边让了点空位。",
+                "jp_petcafe_visit_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边蹲下。",
+                "jp_petcafe_visit_Joined_2": "$self$点点头，顺势在$target$身旁的空垫子上坐好。",
+                "jp_petcafe_visit_Joined_3": "“有伴一起逗小动物确实更有意思，那我也开始了。”$self$放轻声音说道。",
+                "pd_jp_petcafe_visit_JoinFailed_doer_3": "“抱歉，$target$，刚才没法多腾出位置来，回头再一起过来吧。”$self$朝对方点了点头。",
+                "jp_petcafe_visit_5": "看着小家伙满足地眯起眼睛，$self$忍不住弯了弯嘴角：“今天脾气真好啊。”",
+                "jp_petcafe_visit_6": "$self$轻轻挠了挠它的下巴，低声嘀咕道：“待在这儿真是来对了。”",
+                "jp_petcafe_visit_Joined_4": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边蹲下。",
+                "jp_petcafe_visit_Joined_5": "“谢啦，$target$，我也来挑个小玩具逗它们玩。”$self$心情不错地放轻了动作。",
+                "pd_jp_petcafe_visit_Join_doer_3": "“这边正好还有几只没人逗呢，$target$，你坐这儿就行。”$self$压低声音指了指旁边的垫子。",
+                "jp_petcafe_visit_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你了。”$self$停下脚步，礼貌地退开。",
+                "jp_petcafe_visit_Join_Refused_2": "$self$略显尴尬地笑了笑：“抱歉打扰了，你继续。”",
+                "jp_petcafe_visit_Join_Refused_3": "“嗯，那我再去别的区域看看。”$self$没再多留，轻步走开了。",
+                "jp_petcafe_visit_Tryjoin_1": "“$target$，你在宠物咖啡馆撸宠吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_petcafe_visit_Tryjoin_2": "“这几只平时可粘人了，$target$，介意我也坐旁边一起逗逗它们吗？”$self$轻手轻脚地走近。",
+                "jp_petcafe_visit_7": "$self$逗着小家伙玩了好一会儿，神色柔和地看向$target$：“待在这儿确实挺让人放松的。”",
+                "jp_petcafe_visit_8": "“刚才它还扒着我袖口不放呢，$target$，你那边怎么样？”$self$轻手轻脚地收回手。",
+                "jp_petcafe_visit_9": "$self$等了半天也没哄出那只躲在垫子后的小动物，小声叹了口气：“看来今天不是亲近的时候。”",
+                "jp_petcafe_visit_10": "“好吧好吧，不打扰你睡觉了。”$self$摇摇头，把玩具轻轻放回一旁。",
+                "jp_petcafe_visit_Join_Refused_4": "“啊，不方便的话没关系，那我就不打扰你和宠物待着了。”$self$停下脚步，礼貌地退开。",
+                "jp_petcafe_visit_Join_Refused_5": "“行，那你自己陪它们玩吧，免得人多把它们吓着。”$self$朝$target$摆了摆手，转身往旁边走去。",
+                "jp_petcafe_visit_Tryjoin_3": "“$target$，你在陪宠物玩吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_petcafe_visit_Tryjoin_4": "$self$停在活动区外沿，朝$target$看了一眼：“我也想过来坐一会儿，可以吗？”",
+                "jp_petcafe_visit_Tryjoin_5": "“看这儿挺热闹的，$target$，介意多我一个吗？”$self$放轻声音问了一句。",
+                "jp_petcafe_visit_11": "$self$晃了晃手里的逗猫棒，小动物却只是懒懒地抬了下眼皮，她冲$target$耸耸肩：“看来今天没讨到它们欢心。”",
+                "jp_petcafe_visit_12": "“算了，它们不想动就不勉强了。”$self$把玩具放回篮子里，转头对$target$说道。",
+                "jp_petcafe_visit_Interrupt_1": "“嘘——$target$，轻点声，这只刚在我腿边趴稳。”$self$抬眼看见来人，连忙压低嗓音示意。",
+                "jp_petcafe_visit_Interrupt_2": "$self$手里正拿着逗弄玩具，见$target$走进来便朝对方点了点头：“你也来看小动物的？”",
+                "jp_petcafe_visit_Interrupt_3": "“刚过来坐一会儿，$target$，要不你也找个空垫子歇歇？”$self$说着往旁边让了点地方。"
             }
         }
     }

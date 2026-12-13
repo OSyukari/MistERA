@@ -117,18 +117,6 @@
                                 "com_tattoo_fit_arm_onTarget_Begin_doer_2",
                                 "com_tattoo_fit_arm_onTarget_Begin_doer_3"
                             ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "com_tattoo_fit_arm_onTarget_Begin_fb_1",
-                                "com_tattoo_fit_arm_onTarget_Begin_fb_2",
-                                "com_tattoo_fit_arm_onTarget_Begin_fb_3"
-                            ]
                         }
                     ]
                 }

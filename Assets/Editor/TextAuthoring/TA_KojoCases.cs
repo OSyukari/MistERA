@@ -431,8 +431,11 @@ public abstract partial class TA_DocBuilderBase
             return r;
         }
 
+        bool selfOnlyPath = c.listener == "self" || tpl.selfOnly;
+
         void AddNode(string axis, JObject variant, JObject req)
         {
+            if (selfOnlyPath) variant["requireSelfOnly"] = true;
             if (req != null && req.Count > 0) variant["requirement"] = req;
             else if (tpl.everyBranch != null && tpl.everyBranch.Count > 0) variant["requirement"] = tpl.everyBranch.DeepClone();
             path.Add(new JObject { ["axis"] = axis, ["variant"] = variant });
@@ -477,7 +480,8 @@ public abstract partial class TA_DocBuilderBase
 
         bool hasResult = c.outcome == "success" || c.outcome == "failure";
         bool hasSpeakerStatus = statusSelf.Count > 0 || selfNoAct;
-        bool speakerStatusFirst = hasSpeakerStatus && selfNoAct && speakerStatusIdx >= 0 && (roleIdx < 0 || speakerStatusIdx < roleIdx);
+        // Solo self -> self paths nest speakerStatus inside role.self (requireSelfOnly: true) so every node stays single-axis.
+        bool speakerStatusFirst = hasSpeakerStatus && selfNoAct && c.listener != "self" && speakerStatusIdx >= 0 && (roleIdx < 0 || speakerStatusIdx < roleIdx);
 
         void AddSpeakerStatusNode()
         {

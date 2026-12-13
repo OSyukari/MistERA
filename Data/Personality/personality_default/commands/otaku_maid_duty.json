@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "otaku_maid_duty_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "otaku_maid_duty_5",
+                                        "otaku_maid_duty_6",
+                                        "otaku_maid_duty_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "otaku_maid_duty_2"
+                                "otaku_maid_duty_2",
+                                "otaku_maid_duty_3",
+                                "otaku_maid_duty_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "otaku_maid_duty_Ongoing_1"
+                                "otaku_maid_duty_Ongoing_1",
+                                "otaku_maid_duty_Ongoing_3",
+                                "otaku_maid_duty_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "otaku_maid_duty_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "otaku_maid_duty_Interrupt_1",
+                                "otaku_maid_duty_Interrupt_2",
+                                "otaku_maid_duty_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "otaku_maid_duty_1": "(unimplemented)",
-                "otaku_maid_duty_2": "(unimplemented)",
-                "otaku_maid_duty_Ongoing_1": "(unimplemented)",
-                "otaku_maid_duty_Ongoing_2": "(unimplemented)"
+                "otaku_maid_duty_2": "“桌面都擦得干干净净，菜单也归位了，可以迎接下一波客人了。”$self$退后两步打量了一圈前厅，心里踏实下来。",
+                "otaku_maid_duty_Ongoing_1": "$self$把擦完的桌角又顺手抹了一遍，朝站在旁边的$target$抬起头：“怎么光看着？有客人要进来吗？”",
+                "otaku_maid_duty_Ongoing_2": "(unimplemented)",
+                "otaku_maid_duty_Ongoing_3": "“这本菜单的封皮有点起翘了……”$self$一边念叨，一边朝$target$偏了偏头，“忙完这几桌我就去歇着。”",
+                "otaku_maid_duty_Ongoing_4": "$self$端着空托盘绕过椅子，对$target$笑了笑：“别挡在过道中间呀，等我先把这些收进吧台。”",
+                "otaku_maid_duty_3": "“忙完这一轮总算能喘口气了，脚底板都有点发酸。”$self$把托盘夹在臂弯里，靠着吧台站了一会儿。",
+                "otaku_maid_duty_4": "“没落下哪张角落的桌子，糖罐和纸巾也全补满了。”$self$满意地收起抹布，往水池边走去。",
+                "otaku_maid_duty_5": "“前厅这边全收拾妥当了，辛苦啦$target$。”$self$把托盘放回吧台，朝$target$笑笑。",
+                "otaku_maid_duty_6": "$self$整了整袖口看向$target$：“客座区都检查过一遍了，你那边也忙得差不多了吧？”",
+                "otaku_maid_duty_7": "“总算把这一轮收拾完啦，总觉得比平时还要忙呢。”$self$呼了口气，在吧台边站定。",
+                "otaku_maid_duty_Interrupt_1": "“呀，$target$？欢迎光临——不对，是你呀，有事找我吗？”$self$刚想开口迎客，认出人后不由笑了起来。",
+                "otaku_maid_duty_Interrupt_2": "$self$把手里的菜单搁在桌面上，朝走近的$target$点点头：“正好刚收完这桌，找我有事吗？”",
+                "otaku_maid_duty_Interrupt_3": "“小心点，刚擦过的桌面还有点潮呢。”$self$收起抹布，转向新来的$target$。"
             }
         }
     }

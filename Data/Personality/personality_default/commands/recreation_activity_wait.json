@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "recreation_activity_wait_1"
+                                "recreation_activity_wait_1",
+                                "recreation_activity_wait_5",
+                                "recreation_activity_wait_6"
                             ]
                         },
                         {
@@ -26,7 +28,60 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "recreation_activity_wait_2"
+                                "recreation_activity_wait_2",
+                                "recreation_activity_wait_3",
+                                "recreation_activity_wait_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "recreation_activity_wait_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "NPC → 玩家",
+                            "responses": [
+                                "recreation_activity_wait_Begin_1",
+                                "recreation_activity_wait_Begin_2",
+                                "recreation_activity_wait_Begin_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "recreation_activity_wait_Begin_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "recreation_activity_wait_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "recreation_activity_wait_Interrupt_1",
+                                "recreation_activity_wait_Interrupt_2",
+                                "recreation_activity_wait_Interrupt_3"
                             ]
                         }
                     ]
@@ -37,8 +92,19 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "recreation_activity_wait_1": "(unimplemented)",
-                "recreation_activity_wait_2": "(unimplemented)"
+                "recreation_activity_wait_1": "“总算等到要开始了，$target$，走吧。”",
+                "recreation_activity_wait_2": "“总算等到开场了，刚才还真有点着急。”",
+                "recreation_activity_wait_3": "$self$舒出一口气，往前头张望了一眼。",
+                "recreation_activity_wait_4": "“时间差不多了，终于要开始了。”",
+                "recreation_activity_wait_5": "$self$朝前方抬了抬下巴，顺手理了理站姿：“可算没白等。”",
+                "recreation_activity_wait_6": "“嗯，差不多到点了，$target$你准备好了吗？”",
+                "recreation_activity_wait_Begin_1": "“看样子还得等一会儿才能开场呢，$target$。”",
+                "recreation_activity_wait_Begin_2": "$self$在附近找了个空位站定，朝$target$偏了偏头：“咱们先一块儿候着吧。”",
+                "recreation_activity_wait_Begin_3": "“离开始还有点时间，正好先歇会儿。”",
+                "recreation_activity_wait_Begin_4": "$self$找了个空位站定，安静地等着活动开场。",
+                "recreation_activity_wait_Interrupt_1": "“哟，$target$，你也过来参加活动啦？”",
+                "recreation_activity_wait_Interrupt_2": "$self$见$target$走近，朝前头指了指：“我正等着开场呢，还早了点。”",
+                "recreation_activity_wait_Interrupt_3": "“正好碰上，$target$，要不一起在这儿等等？”"
             }
         }
     }

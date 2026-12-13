@@ -1,0 +1,488 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_ingestVagina",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestVagina_4",
+                                        "com_furniture_ingestVagina_5",
+                                        "com_furniture_ingestVagina_6"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestVagina_25"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestVagina_10",
+                                        "com_furniture_ingestVagina_11",
+                                        "com_furniture_ingestVagina_12"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestVagina_26"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestVagina_13",
+                                        "com_furniture_ingestVagina_14",
+                                        "com_furniture_ingestVagina_15"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestVagina_27"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestVagina_22",
+                                        "com_furniture_ingestVagina_23",
+                                        "com_furniture_ingestVagina_24"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestVagina_1",
+                                        "com_furniture_ingestVagina_2",
+                                        "com_furniture_ingestVagina_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestVagina_19",
+                                "com_furniture_ingestVagina_20",
+                                "com_furniture_ingestVagina_21"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "自己（单人） → 自己 ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestVagina_7",
+                                "com_furniture_ingestVagina_8",
+                                "com_furniture_ingestVagina_9"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受（受方无法行动时也成立）",
+                            "extraSelfPortraitTags": [
+                                "relaxed",
+                                "shy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestVagina_doer_1",
+                                "pd_com_furniture_ingestVagina_doer_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "自己（单人） → 玩家 ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestVagina_16",
+                                "com_furniture_ingestVagina_17",
+                                "com_furniture_ingestVagina_18"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "com_furniture_ingestVagina_28"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_ingestVagina_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestVagina_Begin_1",
+                                        "com_furniture_ingestVagina_Begin_2",
+                                        "com_furniture_ingestVagina_Begin_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestVagina_Begin_16"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestVagina_Begin_4",
+                                        "com_furniture_ingestVagina_Begin_5",
+                                        "com_furniture_ingestVagina_Begin_6"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestVagina_Begin_17"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestVagina_Begin_10",
+                                        "com_furniture_ingestVagina_Begin_11",
+                                        "com_furniture_ingestVagina_Begin_12"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestVagina_Begin_18"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestVagina_Begin_7",
+                                        "com_furniture_ingestVagina_Begin_8",
+                                        "com_furniture_ingestVagina_Begin_9"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestVagina_Begin_13",
+                                "com_furniture_ingestVagina_Begin_14",
+                                "com_furniture_ingestVagina_Begin_15"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受（受方无法行动时也成立）",
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "shy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestVagina_Begin_doer_1",
+                                "pd_com_furniture_ingestVagina_Begin_doer_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "com_furniture_ingestVagina_Begin_19"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_ingestVagina_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestVagina_Interrupt_1",
+                                "com_furniture_ingestVagina_Interrupt_2",
+                                "com_furniture_ingestVagina_Interrupt_3"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestVagina_Interrupt_7",
+                                "com_furniture_ingestVagina_Interrupt_8",
+                                "com_furniture_ingestVagina_Interrupt_9"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_ingestVagina_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方",
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "受方 → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "com_furniture_ingestVagina_Ongoing_1",
+                                        "com_furniture_ingestVagina_Ongoing_2",
+                                        "com_furniture_ingestVagina_Ongoing_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_furniture_ingestVagina_Ongoing_7"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受（受方无法行动时也成立）",
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "shy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestVagina_Ongoing_doer_1",
+                                "pd_com_furniture_ingestVagina_Ongoing_doer_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "自己（单人） → 玩家 ｜ 接受",
+                            "responses": [
+                                "com_furniture_ingestVagina_Ongoing_4",
+                                "com_furniture_ingestVagina_Ongoing_5",
+                                "com_furniture_ingestVagina_Ongoing_6"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "com_furniture_ingestVagina_Ongoing_8"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_furniture_ingestVagina_1": "“唔……刚才睡着了，怎么腿间湿漉漉的……”$self$迷迷糊糊睁开眼，看清是$target$后才慢慢回过神来。",
+                "com_furniture_ingestVagina_2": "被小穴传来的冰凉滑腻感弄醒，$self$揉了揉惺忪的睡眼，虽有些意外，还是默许了$target$继续。",
+                "com_furniture_ingestVagina_3": "“嗯……？你往我小穴里灌了什么……”$self$刚醒过来还有些发懵，感受到穴道里流动的液体后脸一下子红了。",
+                "com_furniture_ingestVagina_4": "$self$在睡梦中无意识地夹紧了双腿，呼吸微乱，却依旧没有醒来。",
+                "com_furniture_ingestVagina_5": "“唔……”$self$眉头轻蹙，含糊地哼了一声，小穴顺着本能缩了缩。",
+                "com_furniture_ingestVagina_6": "即使被灌进了东西，$self$仍沉沉睡着，腿间却湿滑地泛着水光。",
+                "com_furniture_ingestVagina_7": "“唔嗯……好凉……全流进小穴深处了……”$self$喘着气抽回手，感觉腿间湿滑发胀。",
+                "com_furniture_ingestVagina_8": "自己往小穴里挤了满手液体，稍微收缩媚肉就滑溜得像含不住，“哈……这样子好羞耻……”",
+                "com_furniture_ingestVagina_9": "$self$用指尖把穴口溢出来的液体抹到阴蒂上，腿心顿时一阵发麻。",
+                "com_furniture_ingestVagina_10": "时间依旧静止，$self$维持着原本的神态，对已经注满小穴的液体毫无所知。",
+                "com_furniture_ingestVagina_11": "$self$空洞的视线定格在前方，连阴唇被撑开的触感都无法传进意识。",
+                "com_furniture_ingestVagina_12": "一动不动的$self$毫无防备，像人偶般任由湿滑的液体留在穴道里。",
+                "com_furniture_ingestVagina_13": "$self$仍旧昏迷不醒，被撑开的阴唇缓缓往外渗出少许湿滑的液体。",
+                "com_furniture_ingestVagina_14": "失去意识的$self$毫无反应地躺着，任由小穴里满溢的液体顺着腿根滑落。",
+                "com_furniture_ingestVagina_15": "$self$呼吸微弱而均匀，对下身被灌入异物一事没有任何察觉。",
+                "com_furniture_ingestVagina_16": "“哈啊……我已经把东西注进小穴里了，$target$你那边弄好了吗？”$self$扶着腰，红着脸看向身旁的人。",
+                "com_furniture_ingestVagina_17": "$self$喘了口气，指尖按住湿滑的穴口不让液体漏出来，眼神斜斜瞥向$target$：“好凉……你要不要摸摸看？”",
+                "com_furniture_ingestVagina_18": "“唔……感觉里面好滑……”$self$一边自己揉着阴唇适应，一边小声问$target$。",
+                "com_furniture_ingestVagina_19": "“哈啊……小穴里被灌得好满，好滑……”$self$喘着气夹紧大腿，媚肉一缩一缩地把液体裹住。",
+                "com_furniture_ingestVagina_20": "凉滑的液体顺着穴道流进深处，$self$腿根发软，阴唇间混着淫水湿成一片。",
+                "com_furniture_ingestVagina_21": "“唔……总觉得一松劲就会流出来……”$self$红着脸扶住腰，感受着腿间湿漉漉的胀满感。",
+                "com_furniture_ingestVagina_22": "“哈啊……被绑着根本夹不住……小穴里全湿透了……”$self$喘着气，脸色尴尬又恼火。",
+                "com_furniture_ingestVagina_23": "$self$被绳索缚住动弹不得，只能任由液体顺着泛红的阴唇往外滴，心里又急又羞。",
+                "com_furniture_ingestVagina_24": "“唔……别再往里挤了……已经满了……”$self$挣动了两下束缚，腿间却发出羞人的水声。",
+                "com_furniture_ingestVagina_25": "熟睡中的$self$呼吸平稳，对小穴已被灌入液体一事毫无察觉。",
+                "com_furniture_ingestVagina_26": "时间静止着，$self$维持着定格的姿态，对穴道里的异物一无所知。",
+                "com_furniture_ingestVagina_27": "昏迷中的$self$毫无反应，任由湿滑的液体留在小穴之中。",
+                "com_furniture_ingestVagina_28": "$self$轻喘着气，感受着腿间湿滑发胀的触感。",
+                "com_furniture_ingestVagina_Begin_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "com_furniture_ingestVagina_Begin_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "com_furniture_ingestVagina_Begin_3": "在静止的瞬间里，$self$的身体像木偶般毫无反抗地停在原地。",
+                "com_furniture_ingestVagina_Begin_4": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "com_furniture_ingestVagina_Begin_5": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "com_furniture_ingestVagina_Begin_6": "$self$睡得很沉，双腿毫无防备地敞着，对腿间凑近的冰凉触感毫无察觉。",
+                "com_furniture_ingestVagina_Begin_7": "“唔……手脚被绑着动不了……$target$，你别往我小穴里灌东西！”$self$挣了挣束缚，语气发紧。",
+                "com_furniture_ingestVagina_Begin_8": "挣不开身上的绳索，$self$咬住下唇瞪着$target$，只能眼睁睁看着管口贴上阴唇。",
+                "com_furniture_ingestVagina_Begin_9": "“别碰那里……！”$self$扭动着躲闪，被绑住的双腿却合不拢，逃不开那冰凉的触感。",
+                "com_furniture_ingestVagina_Begin_10": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "com_furniture_ingestVagina_Begin_11": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "com_furniture_ingestVagina_Begin_12": "$self$瘫软在原地，对腿间即将被往小穴里灌入东西的处境浑然不知。",
+                "com_furniture_ingestVagina_Begin_13": "“真要往我小穴里灌这东西吗……？”$self$低头看了一眼，腿心不自觉地绷紧了。",
+                "com_furniture_ingestVagina_Begin_14": "冰凉的管口刚碰到阴唇，$self$就忍不住缩了一下：“$target$，轻点挤……别一下全顶进去。”",
+                "com_furniture_ingestVagina_Begin_15": "$self$咬住下唇把腿分开些，含糊地催促：“要弄就快点吧，干蹭着好痒。”",
+                "com_furniture_ingestVagina_Begin_16": "时间静止着，$self$一动不动地停在原地。",
+                "com_furniture_ingestVagina_Begin_17": "熟睡中的$self$呼吸平稳，对腿间凑近的触碰毫无察觉。",
+                "com_furniture_ingestVagina_Begin_18": "昏迷中的$self$软软地垂着头，对下身的动静毫无反应。",
+                "com_furniture_ingestVagina_Begin_19": "$self$微微绷紧双腿，准备迎接腿间传来的冰凉触感。",
+                "com_furniture_ingestVagina_Interrupt_1": "“呀——！$target$你快出去，别看这边！”$self$慌忙想并拢双腿遮住湿漉漉的小穴，整张脸涨得通红。",
+                "com_furniture_ingestVagina_Interrupt_2": "被当场撞见往小穴里灌东西，$self$羞耻得捂住脸，支支吾吾地说不出完整话：“不是、你什么时候进来的……”",
+                "com_furniture_ingestVagina_Interrupt_3": "$self$下意识夹紧腿心，穴口沾着的液体却顺着大腿滑下来，她红着眼冲$target$低喊：“不准看！”",
+                "com_furniture_ingestVagina_Interrupt_4": "“啊……！$target$你别进来！”$self$手忙脚乱地把东西从腿间收起来，耳根红得发烫。",
+                "com_furniture_ingestVagina_Interrupt_5": "$self$僵在原地，对上$target$的视线后慌忙并拢腿遮住小穴，小声求饶：“那个……能不能当做没看见……”",
+                "com_furniture_ingestVagina_Interrupt_6": "被当场撞见自己往小穴里灌东西，$self$羞耻地把头别开，连连摆手：“出去，快把门关上！”",
+                "com_furniture_ingestVagina_Interrupt_7": "$self$停下往里挤东西的手，回头看向门口的$target$，皱眉道：“进门前不知道敲门吗？先出去。”",
+                "com_furniture_ingestVagina_Interrupt_8": "“$target$来得正好，”$self$干脆松开手，看着湿滑的穴口挑眉一笑，“要不要留下来一起看？”",
+                "com_furniture_ingestVagina_Interrupt_9": "$self$顺手扯过一旁的布料盖住对方敞开的腿心，压低声音冲$target$摆手：“这边正忙着呢，晚点再来。”",
+                "com_furniture_ingestVagina_Ongoing_1": "“唔……别、别看这边啊，$target$……”被旁观者盯着往小穴里灌东西的模样，$self$羞耻得把脸埋进臂弯。",
+                "com_furniture_ingestVagina_Ongoing_2": "湿凉的液体正往穴道深处钻，$self$红着眼尾瞥向旁观的$target$，想合拢双腿却根本合不上。",
+                "com_furniture_ingestVagina_Ongoing_3": "“哈啊……这副样子被$target$全看光了……”$self$喘着粗气，腿根因羞耻和刺激微微发抖。",
+                "com_furniture_ingestVagina_Ongoing_4": "“唔……$target$干嘛一直在旁边看着……”$self$红着脸把东西往自己小穴里挤，手下动作不自觉慢了下来。",
+                "com_furniture_ingestVagina_Ongoing_5": "意识到$target$的视线正落在自己敞开的阴唇上，$self$咬着唇轻哼一声，硬着头皮继续往里推。",
+                "com_furniture_ingestVagina_Ongoing_6": "“看、看够了没有啊……”$self$羞耻地夹紧双腿，穴口还抵着管嘴微微颤抖。",
+                "com_furniture_ingestVagina_Ongoing_7": "“唔……里面好凉，还在往里灌……”$self$红着脸咬紧下唇，努力适应小穴里的胀满感。",
+                "com_furniture_ingestVagina_Ongoing_8": "$self$轻喘着气，感受着冰凉的液体缓缓注进小穴深处。",
+                "pd_com_furniture_ingestVagina_doer_1": "“已经弄好了，没弄疼你吧？”$self$缓缓撤回手，轻声确认着$target$的状况。",
+                "pd_com_furniture_ingestVagina_doer_2": "$self$呼出一口气，确认全部送入后停下了手上的动作。",
+                "pd_com_furniture_ingestVagina_Begin_doer_1": "“我会尽量轻一点的，放轻松。”$self$稳住手，准备往$target$深处送入东西。",
+                "pd_com_furniture_ingestVagina_Begin_doer_2": "$self$放缓呼吸，小心地将东西抵在$target$湿润的入口处。",
+                "pd_com_furniture_ingestVagina_Ongoing_doer_1": "$self$小心掌控着手下的力道与进度，时刻留意着$target$的反应。",
+                "pd_com_furniture_ingestVagina_Ongoing_doer_2": "“再稍等一下，很快就好了。”$self$压低声音安抚着，继续手上的动作。"
+            }
+        }
+    }
+}

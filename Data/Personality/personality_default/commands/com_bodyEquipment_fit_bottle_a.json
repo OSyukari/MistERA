@@ -1,0 +1,211 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_bottle_a_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_bottle_a_Begin_1",
+                                        "com_bodyEquipment_fit_bottle_a_Begin_2",
+                                        "com_bodyEquipment_fit_bottle_a_Begin_3"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_bodyEquipment_fit_bottle_a_Begin_16"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠）） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_bottle_a_Begin_4",
+                                        "com_bodyEquipment_fit_bottle_a_Begin_5",
+                                        "com_bodyEquipment_fit_bottle_a_Begin_6"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_bodyEquipment_fit_bottle_a_Begin_17"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_bottle_a_Begin_13",
+                                        "com_bodyEquipment_fit_bottle_a_Begin_14",
+                                        "com_bodyEquipment_fit_bottle_a_Begin_15"
+                                    ]
+                                }
+                            ],
+                            "responses": [
+                                "com_bodyEquipment_fit_bottle_a_Begin_18"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 对方（玩家或 NPC） ｜ 接受",
+                            "responses": [
+                                "com_bodyEquipment_fit_bottle_a_Begin_7",
+                                "com_bodyEquipment_fit_bottle_a_Begin_8",
+                                "com_bodyEquipment_fit_bottle_a_Begin_9"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） → 对方（玩家或 NPC） ｜ 接受",
+                                    "responses": [
+                                        "com_bodyEquipment_fit_bottle_a_Begin_10",
+                                        "com_bodyEquipment_fit_bottle_a_Begin_11",
+                                        "com_bodyEquipment_fit_bottle_a_Begin_12"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受（受方无法行动时也成立）",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_fit_bottle_a_Begin_doer_1",
+                                "pd_com_bodyEquipment_fit_bottle_a_Begin_doer_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "com_bodyEquipment_fit_bottle_a_Begin_19"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_bottle_a_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "_comment": "受方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_bodyEquipment_fit_bottle_a_Interrupt_1",
+                                "com_bodyEquipment_fit_bottle_a_Interrupt_2",
+                                "com_bodyEquipment_fit_bottle_a_Interrupt_3"
+                            ],
+                            "requirement": {
+                                "requireSelfAction": false
+                            }
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_bodyEquipment_fit_bottle_a_Interrupt_4",
+                                "com_bodyEquipment_fit_bottle_a_Interrupt_5",
+                                "com_bodyEquipment_fit_bottle_a_Interrupt_6"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "com_bodyEquipment_fit_bottle_a_Begin_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "com_bodyEquipment_fit_bottle_a_Begin_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "com_bodyEquipment_fit_bottle_a_Begin_3": "在静止的瞬间里，$self$的身体像木偶般毫无反抗地停在原地。",
+                "com_bodyEquipment_fit_bottle_a_Begin_4": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "com_bodyEquipment_fit_bottle_a_Begin_5": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "com_bodyEquipment_fit_bottle_a_Begin_6": "$self$瘫软在原地，对即将被塞入异物的处境浑然不知。",
+                "com_bodyEquipment_fit_bottle_a_Begin_7": "“真要拿瓶子往我屁眼里塞吗……？”$self$盯着$target$手里的家伙，臀肉下意识地绷紧了。",
+                "com_bodyEquipment_fit_bottle_a_Begin_8": "冰凉的瓶口刚碰到穴口，$self$就忍不住缩了一下：“$target$，轻点塞……别一下捅进去。”",
+                "com_bodyEquipment_fit_bottle_a_Begin_9": "$self$咬住下唇把屁股往后撅了撅，含糊地催促：“要塞就快点吧，干蹭着好难受。”",
+                "com_bodyEquipment_fit_bottle_a_Begin_10": "“唔……手脚被绑着动不了……$target$，你别拿瓶子往我屁眼里塞！”$self$挣了挣束缚，语气发紧。",
+                "com_bodyEquipment_fit_bottle_a_Begin_11": "挣不开身上的绳索，$self$咬住下唇瞪着$target$，只能绷紧屁股防备那冰凉的触感。",
+                "com_bodyEquipment_fit_bottle_a_Begin_12": "“别碰那里……！”$self$扭动着躲闪，被缚的身体却逃不开凑近的瓶口。",
+                "com_bodyEquipment_fit_bottle_a_Begin_13": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "com_bodyEquipment_fit_bottle_a_Begin_14": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "com_bodyEquipment_fit_bottle_a_Begin_15": "$self$睡得很沉，对屁股后方凑近的冰凉触感毫无防备。",
+                "com_bodyEquipment_fit_bottle_a_Begin_16": "时间静止着，$self$毫无反应地停在原地。",
+                "com_bodyEquipment_fit_bottle_a_Begin_17": "昏迷中的$self$毫无知觉地垂着头，任由周围的动静继续。",
+                "com_bodyEquipment_fit_bottle_a_Begin_18": "熟睡中的$self$呼吸平稳，对身后的动静毫无察觉。",
+                "com_bodyEquipment_fit_bottle_a_Begin_19": "$self$绷紧身体，做好承受异物触碰后穴的准备。",
+                "com_bodyEquipment_fit_bottle_a_Interrupt_1": "“呀——别看！$target$，快出去！”$self$慌忙夹紧屁股想挡住露在外面的瓶底，整张脸涨得通红。",
+                "com_bodyEquipment_fit_bottle_a_Interrupt_2": "被撞见后穴里还塞着瓶子的模样，$self$羞耻得捂住脸，支支吾吾地喊：“你、你什么时候进来的……”",
+                "com_bodyEquipment_fit_bottle_a_Interrupt_3": "$self$下意识地夹紧了后穴，反倒让瓶身往里滑了几分，她红着眼眶冲$target$低喊：“不准盯着看！”",
+                "com_bodyEquipment_fit_bottle_a_Interrupt_4": "$self$手上的动作一顿，回头看向门口的$target$，不紧不慢地说：“敲门都不敲一声，看够了没？”",
+                "com_bodyEquipment_fit_bottle_a_Interrupt_5": "“哟，$target$来得正好，”$self$干脆把按着瓶底的手松开，好整以暇地挑眉，“要不要也来看看这副样子？”",
+                "com_bodyEquipment_fit_bottle_a_Interrupt_6": "$self$匆忙拉过一旁的遮挡物挡住对方泛红的屁股，压低声音冲$target$摆手：“先出去等会儿，这边正忙着呢。”",
+                "com_bodyEquipment_fit_bottle_a_Interrupt_7": "“啊……！$target$你别进来！”$self$手忙脚乱地想把塞进屁眼里的瓶子抽出来，耳根红透。",
+                "com_bodyEquipment_fit_bottle_a_Interrupt_8": "$self$愣在原地，对上$target$的视线后慌忙扯下衣摆遮住屁股，小声求饶：“那个……能不能当做没看见……”",
+                "com_bodyEquipment_fit_bottle_a_Interrupt_9": "被当场撞见自己往后穴塞瓶子，$self$咬着唇把头别开，连连摆手：“出去，快把门关上！”",
+                "pd_com_bodyEquipment_fit_bottle_a_Begin_doer_1": "“放松点，别夹得太紧，我慢慢来。”$self$握住瓶身，小心翼翼地抵上$target$的后穴。",
+                "pd_com_bodyEquipment_fit_bottle_a_Begin_doer_2": "$self$调整好角度，低声安抚着$target$，试探着将瓶口往前送去。"
+            }
+        }
+    }
+}

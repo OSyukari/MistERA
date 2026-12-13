@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_shrine_pray_1"
+                                "jp_shrine_pray_1",
+                                "jp_shrine_pray_11",
+                                "jp_shrine_pray_12"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_shrine_pray_2"
+                                        "jp_shrine_pray_2",
+                                        "jp_shrine_pray_5",
+                                        "jp_shrine_pray_6"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_shrine_pray_3"
+                                "jp_shrine_pray_3",
+                                "jp_shrine_pray_7",
+                                "jp_shrine_pray_8"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_shrine_pray_4"
+                                        "jp_shrine_pray_4",
+                                        "jp_shrine_pray_9",
+                                        "jp_shrine_pray_10"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_shrine_pray_Begin_1"
+                                "jp_shrine_pray_Begin_1",
+                                "jp_shrine_pray_Begin_3",
+                                "jp_shrine_pray_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_shrine_pray_Ongoing_1"
+                                "jp_shrine_pray_Ongoing_1",
+                                "jp_shrine_pray_Ongoing_3",
+                                "jp_shrine_pray_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,261 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_pray_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "jp_shrine_pray_Tryjoin_1",
+                                "pd_jp_shrine_pray_Tryjoin_2",
+                                "jp_shrine_pray_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_shrine_pray_Tryjoin_3",
+                                "jp_shrine_pray_Tryjoin_4",
+                                "jp_shrine_pray_Tryjoin_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_pray_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "jp_shrine_pray_Joined_1",
+                                "pd_jp_shrine_pray_Joined_2",
+                                "jp_shrine_pray_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_shrine_pray_Joined_3",
+                                "jp_shrine_pray_Joined_4",
+                                "jp_shrine_pray_Joined_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_pray_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_jp_shrine_pray_Join_Refused_1",
+                                "pd_jp_shrine_pray_Join_Refused_2",
+                                "jp_shrine_pray_Join_Refused_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_shrine_pray_Join_Refused_1",
+                                "jp_shrine_pray_Join_Refused_1",
+                                "jp_shrine_pray_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_pray_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_shrine_pray_Join_doer_1",
+                                "pd_jp_shrine_pray_Join_doer_2",
+                                "pd_jp_shrine_pray_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_pray_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_shrine_pray_JoinFailed_doer_1",
+                                "pd_jp_shrine_pray_JoinFailed_doer_2",
+                                "pd_jp_shrine_pray_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_pray_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_shrine_pray_Interrupt_1",
+                                "jp_shrine_pray_Interrupt_2",
+                                "jp_shrine_pray_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_shrine_pray_1": "(unimplemented)",
-                "jp_shrine_pray_2": "(unimplemented)",
-                "jp_shrine_pray_3": "(unimplemented)",
-                "jp_shrine_pray_4": "(unimplemented)",
-                "jp_shrine_pray_Begin_1": "(unimplemented)",
+                "jp_shrine_pray_1": "“唔，刚才拍手的时候好像漏了一拍，有点走神了。”$self$略显不好意思地挠了挠脸颊，看向$target$。",
+                "jp_shrine_pray_2": "“心愿也默念完了，心里踏实了不少。”$self$直起身，转头对$target$露出一个温和的笑。",
+                "jp_shrine_pray_3": "“哎呀，刚才鞠躬是不是少了一次？”$self$顿了顿，有些懊恼地小声嘀咕了一句。",
+                "jp_shrine_pray_4": "“希望接下来的日子能顺遂一些吧。”$self$缓缓放下双手，心里安稳了许多。",
+                "jp_shrine_pray_Begin_1": "“$target$，这铃铛声还挺清脆的。”$self$松开绳索，侧过头轻声对身旁的$target$说道。",
                 "jp_shrine_pray_Begin_2": "(unimplemented)",
-                "jp_shrine_pray_Ongoing_1": "(unimplemented)",
-                "jp_shrine_pray_Ongoing_2": "(unimplemented)"
+                "jp_shrine_pray_Ongoing_1": "$self$察觉到旁边的动静，在礼毕的间隙轻声对$target$说了一句：“你也来参拜吗？稍等我一下。”",
+                "jp_shrine_pray_Ongoing_2": "(unimplemented)",
+                "pd_jp_shrine_pray_Tryjoin_1": "“$target$，你在在神社参拜吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_shrine_pray_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起在神社参拜怎么样？”",
+                "pd_jp_shrine_pray_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起在神社参拜。",
+                "pd_jp_shrine_pray_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了在神社参拜的节奏。",
+                "pd_jp_shrine_pray_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你在神社参拜了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_shrine_pray_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_jp_shrine_pray_Join_doer_1": "“来得正好，$target$，一起参拜吧。”$self$挪出一点空位轻声招呼道。",
+                "pd_jp_shrine_pray_Join_doer_2": "$self$抬头看见$target$过来，笑着点点头让对方站到身旁。",
+                "pd_jp_shrine_pray_Join_fb_1": "“来吧，一起在神社参拜正好。”$self$朝$target$笑了笑。",
+                "pd_jp_shrine_pray_JoinFailed_doer_1": "“不好意思啊$target$，拜殿这边现在不太方便再加人，下次吧。”$self$带着歉意摆摆手。",
+                "pd_jp_shrine_pray_JoinFailed_doer_2": "$self$停顿了一下，“这会儿前面站得满满的，实在挪不出多余的位置。”",
+                "pd_jp_shrine_pray_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_shrine_pray_Joined_1": "“太好了，那我就不客气啦。”$self$笑着走到$target$身边准备参拜。",
+                "jp_shrine_pray_Joined_2": "“谢啦，$target$，那我站你左边好了。”$self$说着整理了一下衣袖。",
+                "jp_shrine_pray_Join_Refused_1": "$self$略显尴尬地笑了笑：“抱歉打扰了，你继续。”",
+                "jp_shrine_pray_Join_Refused_2": "“嗯，那我到院子里逛逛再来。”$self$没再多留，轻步走开了。",
+                "jp_shrine_pray_Tryjoin_1": "“$target$，你在神社参拜吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_shrine_pray_Tryjoin_2": "“我也正想去拜一拜，$target$，能跟你一块儿吗？”$self$放轻脚步问道。",
+                "pd_jp_shrine_pray_Join_doer_3": "“拜殿前还宽敞着呢，$target$，你站我旁边就行。”$self$往旁边让了半步。",
+                "jp_shrine_pray_Joined_3": "“太好了，那我就不客气啦。”$self$笑着走到$target$身边准备参拜。",
+                "jp_shrine_pray_Joined_4": "$self$点点头，顺势站到$target$身旁的空处。",
+                "jp_shrine_pray_Joined_5": "“两个人一起去拜殿前更有仪式感些，那我也开始了。”$self$轻声说道。",
+                "jp_shrine_pray_5": "$self$拍了拍手心，神色平静地看向$target$：“你那边也拜好了吗？”",
+                "jp_shrine_pray_6": "“难得这么安静地拜一回，感觉整个人都静下来了。”$self$轻声对$target$说道。",
+                "jp_shrine_pray_7": "$self$刚合上掌就被一阵风吹乱了思绪，只好睁开眼叹了口气：“算了，心诚就行吧。”",
+                "jp_shrine_pray_8": "“拍手没拍响啊……大概是我手太凉了。”$self$搓了搓手掌，默默退后一步。",
+                "jp_shrine_pray_9": "礼数周全地拜完这一回，$self$轻轻吁了口气，神色比刚才舒展了不少。",
+                "jp_shrine_pray_10": "$self$抬头望了眼殿檐，低声自语：“心意算是送到啦。”",
+                "jp_shrine_pray_Tryjoin_3": "“$target$，你在神社参拜吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_shrine_pray_Tryjoin_4": "$self$停在拜殿台阶下，朝$target$看了一眼：“方便一起上去参拜吗？”",
+                "jp_shrine_pray_Tryjoin_5": "“我也想借着这趟顺便许个愿，$target$，介意多我一个吗？”$self$轻声开口问了一句。",
+                "jp_shrine_pray_Join_Refused_3": "“行，那你先许愿吧，我等会儿再过来。”$self$朝$target$摆了摆手，转身往旁边走去。",
+                "pd_jp_shrine_pray_JoinFailed_doer_3": "“抱歉，$target$，刚才没法多腾出空位来，等会儿再上来吧。”$self$朝对方点了点头。",
+                "jp_shrine_pray_11": "$self$直起身子，对$target$苦笑了一下：“刚才脑子乱哄哄的，连想许什么愿都没理清。”",
+                "jp_shrine_pray_12": "“旁边香火味有点呛，差点打喷嚏。”$self$揉了揉鼻尖，冲$target$耸耸肩。",
+                "jp_shrine_pray_Begin_3": "$self$站定位置，冲$target$微微颔首：“那我也开始许愿了，一会儿见。”",
+                "jp_shrine_pray_Begin_4": "“今天殿前倒是不算吵，正好能静下心来。”$self$说着敛起神色，看向拜殿正中。",
+                "jp_shrine_pray_Ongoing_3": "$self$完成这一拜后微微偏过头，朝站在一旁的$target$点了点头，示意对方先自便。",
+                "jp_shrine_pray_Ongoing_4": "“别光在旁边看着呀，$target$，拜殿前面地方还宽敞着呢。”$self$压低嗓音说了一句。",
+                "jp_shrine_pray_Interrupt_1": "“哎，是$target$呀，你也来神社走走？”$self$刚行完礼，听见脚步声便转过头招呼了一声。",
+                "jp_shrine_pray_Interrupt_2": "$self$站在拜殿前，冲刚走近的$target$温和地笑了笑：“真巧，我刚好在这儿参拜。”",
+                "jp_shrine_pray_Interrupt_3": "“$target$，要不你也上去投个香油钱？”$self$压低声音朝旁边让了半步。"
             }
         }
     }

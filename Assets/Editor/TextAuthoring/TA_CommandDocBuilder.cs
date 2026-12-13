@@ -680,19 +680,30 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         // COM.afterKojo: the accepted result is <COM>_After (ActionPackage.LogMessage_AfterKojo)
         if (suffix == "" && ctx.accepted && com.afterKojo) suffix = "_After";
         string key = KojoBase() + (refusal ? "_Refuse" : suffix);
+        int variantID = VariantForKojo(com, ctx.listenerIsSelf);
+        bool itemFolderChild = com.KojoFolderParent is COM_ItemFolder;
         KojoBlock(key, (Character_Personality p, out string provider, out string entryID) =>
         {
             ResponseEntry found = null;
             provider = ""; entryID = "";
-            if (refusal) found = ResolveCommandEntry(p, com, "_Refuse", out provider, out entryID);
-            if (found == null) found = ResolveCommandEntry(p, com, suffix, out provider, out entryID);
+            if (refusal) found = ResolveCommandEntry(p, com, "_Refuse", out provider, out entryID, variantID);
+            if (found == null)
+            {
+                found = ResolveCommandEntry(p, com, suffix, out provider, out entryID, variantID);
+                // a COM_ItemFolder entry (com_useItem_*) uses commandResult, which forbids refusal branches;
+                // item-specific refusals are optional and fall back to the parent command's _Refuse
+                if (refusal && itemFolderChild && found != null && entryID == com.KojoFolderParent.ID && found.template == "commandResult")
+                {
+                    found = null; provider = ""; entryID = "";
+                }
+            }
             if (found == null && suffix == "" && !string.IsNullOrEmpty(com.fallbackCOMID))
             {
                 var fb = scr_System_Serializer.current.GetByNameOrID_COM(com.fallbackCOMID);
                 if (fb != null) found = ResolveCommandEntry(p, fb, "", out provider, out entryID);
             }
             return found;
-        }, speaker, listener, ctx, "command", TA_KojoSeverity.NoLine, who);
+        }, speaker, listener, ctx, "command", refusal && itemFolderChild ? TA_KojoSeverity.Optional : TA_KojoSeverity.NoLine, who);
     }
 
     /// <summary>
@@ -940,8 +951,10 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         {
             var desc = GetDesc(com, field);
             var owner = com;
-            // nothing of its own: the text source's command-level text (COM_Variant entry points, Plan_GeneratedCommands.md §4.2)
-            if (!HasEntries(desc) && com.TextSource != null) { owner = com.TextSource; desc = GetDesc(owner, field); }
+            // nothing of its own: the text source's command-level text (COM_Variant entry points, Plan_GeneratedCommands.md §4.2),
+            // or for an upgrade (COM.upgradeFrom) its UpgradeParent's text (COM.UsesUpgradeParentText)
+            var fallbackSrc = com.TextSource ?? (com.IsUpgrade ? com.UpgradeParent : null);
+            if (!HasEntries(desc) && fallbackSrc != null) { owner = fallbackSrc; desc = GetDesc(owner, field); }
             if (HasEntries(desc))
             {
                 sb.TextP(owner == com ? "  · 来源：指令本体" : $"  · 来源：源指令 {owner.ID}（本指令没有自己的）", "doc.narration.orderNote");
@@ -958,10 +971,11 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
             for (int i = 0; i < com.variants.Count; i++)
             {
                 var parts = VariantParts(com, i, field);
-                // nothing of its own: the text source's variant of the same index, else its command-level text
-                if (parts.Count < 1 && com.TextSource != null)
+                // nothing of its own: the text source's (or upgrade parent's) variant of the same index, else its command-level text
+                var fallbackSrc = com.TextSource ?? (com.IsUpgrade ? com.UpgradeParent : null);
+                if (parts.Count < 1 && fallbackSrc != null)
                 {
-                    var src = com.TextSource;
+                    var src = fallbackSrc;
                     if (i < src.variants.Count) parts = VariantParts(src, i, field);
                     else
                     {
@@ -1030,9 +1044,18 @@ public partial class TA_CommandDocBuilder : TA_DocBuilderBase
         if (HasEntries(GetDesc(com, field))) return true;
         for (int i = 0; i < com.variants.Count; i++) if (VariantParts(com, i, field).Count > 0) return true;
         var src = com.TextSource;
-        if (src == null) return false;
-        if (HasEntries(GetDesc(src, field))) return true;
-        for (int i = 0; i < src.variants.Count; i++) if (VariantParts(src, i, field).Count > 0) return true;
+        if (src != null)
+        {
+            if (HasEntries(GetDesc(src, field))) return true;
+            for (int i = 0; i < src.variants.Count; i++) if (VariantParts(src, i, field).Count > 0) return true;
+        }
+        // an upgrade (COM.upgradeFrom) falls back to its UpgradeParent's text (COM.UsesUpgradeParentText)
+        if (com.IsUpgrade && com.UpgradeParent != null)
+        {
+            var up = com.UpgradeParent;
+            if (HasEntries(GetDesc(up, field))) return true;
+            for (int i = 0; i < up.variants.Count; i++) if (VariantParts(up, i, field).Count > 0) return true;
+        }
         return false;
     }
 

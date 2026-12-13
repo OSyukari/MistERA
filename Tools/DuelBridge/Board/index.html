@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Duel Lab · MistEra</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="live.css">
+  <link rel="stylesheet" href="log.css">
+  <script defer src="editor.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="play.js"></script>
+  <script defer src="log.js"></script>
+  <script defer src="live.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="emblem" viewBox="0 0 48 48">
+      <path d="M24 2 42 24 24 46 6 24Z M24 10 36 24 24 38 12 24Z"/>
+      <path fill="currentColor" d="m24 5 3 15 17 4-17 4-3 15-3-15-17-4 17-4Z"/>
+    </symbol>
+    <symbol id="branch" viewBox="0 0 24 24">
+      <path d="M6 7v10m0-3c0-5 12 0 12-7"/><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/>
+    </symbol>
+    <symbol id="monster" viewBox="0 0 24 24">
+      <path d="M3 4 9 9 12 5 15 9 21 4 19 14 12 20 5 14Z M8 12l2 2m6-2-2 2"/>
+    </symbol>
+    <symbol id="spell" viewBox="0 0 24 24">
+      <path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/>
+    </symbol>
+    <symbol id="stack" viewBox="0 0 24 24">
+      <path d="M2 7 12 2 22 7 12 12Z M2 12l10 5 10-5M2 17l10 5 10-5"/>
+    </symbol>
+    <symbol id="grave" viewBox="0 0 24 24">
+      <path d="M5 20V10a7 7 0 0 1 14 0v10M2 20h20 M9 10h6 M12 7v9"/>
+    </symbol>
+    <symbol id="banish" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/>
+    </symbol>
+    <symbol id="reset" viewBox="0 0 24 24">
+      <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <svg class="brand" aria-hidden="true"><use href="#emblem"/></svg>
+      <div class="title"><div class="eyebrow">MistEra</div><h1>Duel Lab</h1></div>
+      <div class="controls">
+        <label for="preset">Preset</label>
+        <select id="preset" disabled aria-label="Position preset"></select>
+        <button id="edit" disabled>Mirror setup</button>
+        <button id="quickDuel" disabled>New duel</button>
+        <button id="search" disabled><svg aria-hidden="true"><use href="#branch"/></svg><span>Show Combo Lines</span></button>
+        <button id="restore" hidden><svg aria-hidden="true"><use href="#reset"/></svg>Reload preset</button>
+      </div>
+    </header>
+    <section id="livebar" hidden aria-label="Duel controls"></section>
+    <section id="sandbox" hidden aria-label="Bot controls">
+      <span id="match" class="eyebrow"></span>
+      <label for="mode">Opponent</label>
+      <select id="mode">
+        <option value="automatic">Automatic</option>
+        <option value="manual">Manual</option>
+        <option value="passive">Passive</option>
+      </select>
+      <button id="play">Play combo</button>
+      <button id="duel">Play this setup</button>
+      <button id="pause" hidden>Pause</button>
+      <button id="stop" hidden>Back to setup</button>
+    </section>
+    <div id="error" role="alert" hidden></div>
+    <div class="layout">
+      <section class="table" aria-label="Duel board">
+        <div class="seat" id="opponent"></div>
+        <div class="mat">
+          <svg class="seal" viewBox="-200 -200 400 400" aria-hidden="true">
+            <circle r="192"/><circle r="183" stroke-dasharray="1 5" stroke-width="7"/>
+            <circle r="164"/><circle r="117"/><circle r="92"/>
+            <path id="star" d="M0-188 44-44 188 0 44 44 0 188-44 44-188 0-44-44Z M0-164 164 0 0 164-164 0Z"/>
+            <use href="#star" transform="rotate(45)"/>
+          </svg>
+          <div id="top" class="zone-grid"></div>
+          <div class="axis zone-grid">
+            <div id="leftExtra"></div>
+            <span id="phase">Loading…</span>
+            <div id="rightExtra"></div>
+          </div>
+          <div id="bottom" class="zone-grid"></div>
+        </div>
+        <div class="seat" id="player"></div>
+        <div id="turn" hidden>
+          <div id="phases" role="group" aria-label="Jump to phase"></div>
+          <div id="outcome"></div>
+        </div>
+        <nav aria-label="Replay controls">
+          <button id="reset" disabled><svg aria-hidden="true"><use href="#reset"/></svg>Reset</button>
+          <button id="previous" disabled aria-label="Previous step"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span id="step">Step 0 / 0</span>
+          <button id="next" disabled aria-label="Next step"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span id="action" aria-live="polite">Preset position</span>
+        </nav>
+        <div id="decision" hidden>
+          <span id="consequence"></span>
+          <button id="replan">Resolve &amp; replan</button>
+        </div>
+      </section>
+      <aside id="logPane" aria-label="Analysis">
+        <div class="tabs">
+          <button id="lines" aria-pressed="true">Lines</button>
+          <button id="compare" aria-pressed="false" disabled>Compare</button>
+          <button id="replay" aria-pressed="false" disabled>Replay</button>
+          <button id="report" aria-pressed="false" disabled>Report</button>
+        </div>
+        <div id="panel" tabindex="0"></div>
+      </aside>
+      <aside id="calcPane" hidden aria-label="Calculate Steps">
+        <div class="live-section">
+          <span class="eyebrow">Calculate Steps</span>
+          <button id="calculate">Calculate</button>
+        </div>
+        <div id="calcSource"></div>
+        <div id="calcStatus" role="status"></div>
+        <div id="calcLines" tabindex="0" aria-label="Projected combo lines"></div>
+      </aside>
+    </div>
+  </main>
+  <dialog aria-labelledby="inspectTitle">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="inspectTitle"></h2>
+    <div id="contents"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "One-card Ki-sikil",
+  "description": "Start from a single Ki-sikil and keep the unseen draw in hand.",
+  "deck": "EvilTwin.json",
+  "hand": [36326160],
+  "targets": [
+    { "label": "Trouble Sunny", "card": 93672138 },
+    { "label": "Desirae equipped with Sequence", "card": 82135803, "equippedWith": 49867899 },
+    { "label": "A Bao returns at End Phase", "card": 4731783, "returned": true },
+    { "label": "Chamber set", "card": 80801743, "zone": "BackRow", "set": true },
+    { "label": "Draw retained", "retainDraw": true }
+  ]
+}

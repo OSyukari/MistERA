@@ -1,0 +1,217 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_enema_v_onTarget_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pd_com_bodyEquipment_enema_v_onTarget_Begin_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_bodyEquipment_enema_v_onTarget_Begin_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_bodyEquipment_enema_v_onTarget_Begin_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_enema_v_onTarget_Begin_recv_1",
+                                "pd_com_bodyEquipment_enema_v_onTarget_Begin_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_bodyEquipment_enema_v_onTarget_Begin_restrained_1",
+                                        "pd_com_bodyEquipment_enema_v_onTarget_Begin_restrained_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_enema_v_onTarget_Begin_doer_1",
+                                "pd_com_bodyEquipment_enema_v_onTarget_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_enema_v_onTarget_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_order_1",
+                                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_recv_1",
+                                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_recv_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_doer_1",
+                                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_bodyEquipment_enema_v_onTarget_Begin_ts_1": "「……」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Begin_sleep_1": "「唔嗯……湿湿的……」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Begin_unc_1": "「……唔……」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Begin_recv_1": "「呀嗯……！液体流进小穴深处了，又胀又痒的……」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Begin_recv_2": "「唔……好羞人呀，感觉随时要溢出来了……」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Begin_doer_1": "「别紧张，轻轻把里面填满哦～」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Begin_doer_2": "「感觉怎么样？是不是暖暖胀胀的？」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_order_1": "「这种命令我才不听呢！」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_order_2": "「我拒绝！」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_recv_1": "「不要往里面灌奇怪的东西啦！快拿开！」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_recv_2": "「讨厌！放开我！」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_doer_1": "「被严词拒绝了呢，好吧，收起来啦。」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Refuse_doer_2": "「那先算了。」",
+                "pd_com_bodyEquipment_enema_v_onTarget_Begin_restrained_1": "“唔……手脚被绑着根本动不了……$target$，你要对我冲洗深处吗？”$self$挣了挣束缚，语气发紧。",
+                "pd_com_bodyEquipment_enema_v_onTarget_Begin_restrained_2": "挣不开身上的束缚，$self$咬住下唇盯着$target$，只能眼睁睁看着对方靠近。"
+            }
+        }
+    }
+}

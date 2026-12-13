@@ -1,0 +1,339 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_jogging_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_jogging_Begin_self_1",
+                                "pd_com_furniture_jogging_Begin_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_jogging_Begin_doer_1",
+                                "pd_com_furniture_jogging_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_jogging_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_jogging_Ongoing_self_1",
+                                "pd_com_furniture_jogging_Ongoing_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_jogging_Ongoing_doer_1",
+                                "pd_com_furniture_jogging_Ongoing_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_jogging",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "pain",
+                                "sad"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_jogging_self_fail_1",
+                                "pd_com_furniture_jogging_self_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_jogging_self_ok_1",
+                                        "pd_com_furniture_jogging_self_ok_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "sad"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_jogging_doer_fail_1",
+                                "pd_com_furniture_jogging_doer_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_jogging_doer_ok_1",
+                                        "pd_com_furniture_jogging_doer_ok_2"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_jogging_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_com_furniture_jogging_Tryjoin_1",
+                                "pd_com_furniture_jogging_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_jogging_Tryjoin_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_jogging_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pd_com_furniture_jogging_Joined_1",
+                                "pd_com_furniture_jogging_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_jogging_Joined_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_jogging_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_com_furniture_jogging_Join_Refused_1",
+                                "pd_com_furniture_jogging_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_jogging_Join_Refused_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_jogging_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_com_furniture_jogging_Join_doer_1",
+                                "pd_com_furniture_jogging_Join_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_jogging_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_com_furniture_jogging_JoinFailed_doer_1",
+                                "pd_com_furniture_jogging_JoinFailed_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_furniture_jogging_Begin_self_1": "「活动开筋骨，出发去慢跑啦！」",
+                "pd_com_furniture_jogging_Begin_self_2": "「今天也要元气满满地跑上一圈！」",
+                "pd_com_furniture_jogging_Begin_doer_1": "「一起慢跑吗？可别把我甩太远哦！」",
+                "pd_com_furniture_jogging_Begin_doer_2": "「好耶，两个人一起跑更有干劲！」",
+                "pd_com_furniture_jogging_Ongoing_self_1": "「呼、呼……感觉身体慢慢热起来了！」",
+                "pd_com_furniture_jogging_Ongoing_self_2": "「一二、一二……保持这个节奏！」",
+                "pd_com_furniture_jogging_Ongoing_doer_1": "「呼……你还挺能跑的嘛，加油！」",
+                "pd_com_furniture_jogging_Ongoing_doer_2": "「风吹过来好凉快，继续冲一段！」",
+                "pd_com_furniture_jogging_self_ok_1": "「呼——出了一身汗，感觉整个人都轻盈了！」",
+                "pd_com_furniture_jogging_self_ok_2": "「跑完步超爽的！待会儿喝口水吧！」",
+                "pd_com_furniture_jogging_doer_ok_1": "「一起跑完全程啦！感觉超级有成就感！」",
+                "pd_com_furniture_jogging_doer_ok_2": "「配合得真默契，下次继续一起慢跑吧！」",
+                "pd_com_furniture_jogging_self_fail_1": "「哈啊……哈啊……不行了，腿像灌了铅一样……」",
+                "pd_com_furniture_jogging_self_fail_2": "「呜，跑得太猛了，好累呀……」",
+                "pd_com_furniture_jogging_doer_fail_1": "「哈啊……你跑得也太快了吧，让我喘口气……」",
+                "pd_com_furniture_jogging_doer_fail_2": "「不行了不行了，先原地走走缓一缓……」",
+                "pd_com_furniture_jogging_Tryjoin_1": "“$target$，你在慢跑吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_com_furniture_jogging_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起慢跑怎么样？”",
+                "pd_com_furniture_jogging_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起慢跑。",
+                "pd_com_furniture_jogging_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了慢跑的节奏。",
+                "pd_com_furniture_jogging_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你慢跑了。”$self$停下脚步，礼貌地退开。",
+                "pd_com_furniture_jogging_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_com_furniture_jogging_Join_doer_1": "“来得正好，$target$，一起慢跑更有意思。”$self$挪出一点空位招呼道。",
+                "pd_com_furniture_jogging_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方加入。",
+                "pd_com_furniture_jogging_Join_fb_1": "“来吧，一起慢跑正好。”$self$朝$target$笑了笑。",
+                "pd_com_furniture_jogging_JoinFailed_doer_1": "“不好意思啊$target$，这边现在不太方便加人慢跑，下次吧。”$self$带着歉意摆摆手。",
+                "pd_com_furniture_jogging_JoinFailed_doer_2": "$self$停顿了一下，“现在人手或空间不太够，只能先这样了。”",
+                "pd_com_furniture_jogging_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。"
+            }
+        }
+    }
+}

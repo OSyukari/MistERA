@@ -1,0 +1,127 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_primary_school_student_lesson",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_primary_school_student_lesson_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 接受 ｜ 判定成功",
+                                    "responses": [
+                                        "pb_jp_primary_school_student_lesson_2"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "relaxed"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_primary_school_student_lesson_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
+                                    "responses": [
+                                        "pb_jp_primary_school_student_lesson_4"
+                                    ],
+                                    "extraSelfPortraitTags": [
+                                        "happy",
+                                        "relaxed"
+                                    ]
+                                }
+                            ],
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_primary_school_student_lesson_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_primary_school_student_lesson_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_primary_school_student_lesson_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_primary_school_student_lesson_1": "有道题粗心算错了，$self$有点不好意思地拿橡皮擦掉重算。",
+                "pb_jp_primary_school_student_lesson_2": "“这些题全都做对了，挺简单的嘛。”$self$合上练习册，露出轻松的笑容。",
+                "pb_jp_primary_school_student_lesson_3": "坐着听久了有点坐不住，$self$暗自伸了个懒腰。",
+                "pb_jp_primary_school_student_lesson_4": "顺顺利利上完这堂课，内容全记牢了，$self$满意地收起课本。",
+                "pb_jp_primary_school_student_lesson_Ongoing_1": "$self$一笔一划跟着记笔记，偶尔和$target$核对一下练习题。",
+                "pb_jp_primary_school_student_lesson_Ongoing_2": "$self$听得一丝不苟，把老师强调的要点都圈了出来。"
+            }
+        }
+    }
+}

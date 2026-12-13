@@ -1,0 +1,111 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_enema_v_self_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_enema_v_self_Begin_self_1",
+                                "pd_com_bodyEquipment_enema_v_self_Begin_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_enema_v_self_Begin_doer_1",
+                                "pd_com_bodyEquipment_enema_v_self_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_bodyEquipment_enema_v_self_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_enema_v_self_Refuse_order_1",
+                                "pd_com_bodyEquipment_enema_v_self_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_enema_v_self_Refuse_self_1",
+                                "pd_com_bodyEquipment_enema_v_self_Refuse_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pd_com_bodyEquipment_enema_v_self_Refuse_doer_1",
+                                "pd_com_bodyEquipment_enema_v_self_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_bodyEquipment_enema_v_self_Begin_self_1": "「嗯唔……液体顺着里面流进去了，湿漉漉的好奇怪的感觉……」",
+                "pd_com_bodyEquipment_enema_v_self_Begin_self_2": "「呼……小腹暖暖胀胀的，好羞人呀……」",
+                "pd_com_bodyEquipment_enema_v_self_Begin_doer_1": "「呀……被你盯着看我往里面灌东西，脸都红透了啦……」",
+                "pd_com_bodyEquipment_enema_v_self_Begin_doer_2": "「唔嗯……全注进去了，感觉随时会流出来……」",
+                "pd_com_bodyEquipment_enema_v_self_Refuse_order_1": "「让我自己往里面灌东西？！才不要呢！」",
+                "pd_com_bodyEquipment_enema_v_self_Refuse_order_2": "「这种命令我拒绝！」",
+                "pd_com_bodyEquipment_enema_v_self_Refuse_self_1": "「现在不想弄这个啦。」",
+                "pd_com_bodyEquipment_enema_v_self_Refuse_self_2": "「先算了吧。」",
+                "pd_com_bodyEquipment_enema_v_self_Refuse_doer_1": "「不要！太羞人了啦！」",
+                "pd_com_bodyEquipment_enema_v_self_Refuse_doer_2": "「我拒绝！」"
+            }
+        }
+    }
+}

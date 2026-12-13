@@ -8,6 +8,117 @@
                     "template": "commandResult",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestStomach_onTarget_fainted_st_1",
+                                "pd_com_furniture_ingestStomach_onTarget_fainted_st_2",
+                                "pd_com_furniture_ingestStomach_onTarget_fainted_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestStomach_onTarget_fainted_recv_1",
+                                        "pd_com_furniture_ingestStomach_onTarget_fainted_recv_2",
+                                        "pd_com_furniture_ingestStomach_onTarget_fainted_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestStomach_onTarget_sleeping_st_1",
+                                "pd_com_furniture_ingestStomach_onTarget_sleeping_st_2",
+                                "pd_com_furniture_ingestStomach_onTarget_sleeping_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestStomach_onTarget_sleeping_recv_1",
+                                        "pd_com_furniture_ingestStomach_onTarget_sleeping_recv_2",
+                                        "pd_com_furniture_ingestStomach_onTarget_sleeping_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestStomach_onTarget_timestop_st_1",
+                                "pd_com_furniture_ingestStomach_onTarget_timestop_st_2",
+                                "pd_com_furniture_ingestStomach_onTarget_timestop_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestStomach_onTarget_timestop_recv_1",
+                                        "pd_com_furniture_ingestStomach_onTarget_timestop_recv_2",
+                                        "pd_com_furniture_ingestStomach_onTarget_timestop_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
@@ -15,7 +126,45 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestStomach_onTarget_1"
+                                "com_furniture_ingestStomach_onTarget_1",
+                                "com_furniture_ingestStomach_onTarget_5",
+                                "com_furniture_ingestStomach_onTarget_6"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestStomach_onTarget_restrained_1",
+                                        "pd_com_furniture_ingestStomach_onTarget_restrained_2",
+                                        "pd_com_furniture_ingestStomach_onTarget_restrained_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestStomach_onTarget_woken_1",
+                                        "pd_com_furniture_ingestStomach_onTarget_woken_2",
+                                        "pd_com_furniture_ingestStomach_onTarget_woken_3"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +175,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestStomach_onTarget_2"
+                                "com_furniture_ingestStomach_onTarget_2",
+                                "com_furniture_ingestStomach_onTarget_3",
+                                "com_furniture_ingestStomach_onTarget_4"
                             ]
                         }
                     ]
@@ -39,6 +190,117 @@
                     "template": "commandAct",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_st_1",
+                                "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_st_2",
+                                "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_recv_1",
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_recv_2",
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_st_1",
+                                "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_st_2",
+                                "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_recv_1",
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_recv_2",
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_st_1",
+                                "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_st_2",
+                                "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_recv_1",
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_recv_2",
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
@@ -46,7 +308,28 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestStomach_onTarget_Begin_1"
+                                "com_furniture_ingestStomach_onTarget_Begin_1",
+                                "com_furniture_ingestStomach_onTarget_Begin_5",
+                                "com_furniture_ingestStomach_onTarget_Begin_6"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_restrained_1",
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_restrained_2",
+                                        "pd_com_furniture_ingestStomach_onTarget_Begin_restrained_3"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -57,7 +340,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestStomach_onTarget_Begin_2"
+                                "com_furniture_ingestStomach_onTarget_Begin_2",
+                                "com_furniture_ingestStomach_onTarget_Begin_3",
+                                "com_furniture_ingestStomach_onTarget_Begin_4"
                             ]
                         }
                     ]
@@ -77,7 +362,9 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestStomach_onTarget_Ongoing_1"
+                                "com_furniture_ingestStomach_onTarget_Ongoing_1",
+                                "com_furniture_ingestStomach_onTarget_Ongoing_3",
+                                "com_furniture_ingestStomach_onTarget_Ongoing_4"
                             ]
                         },
                         {
@@ -88,7 +375,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestStomach_onTarget_Ongoing_2"
+                                "com_furniture_ingestStomach_onTarget_Ongoing_2",
+                                "com_furniture_ingestStomach_onTarget_Ongoing_5",
+                                "com_furniture_ingestStomach_onTarget_Ongoing_6"
                             ]
                         }
                     ]
@@ -107,7 +396,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_furniture_ingestStomach_onTarget_Refuse_1"
+                                "com_furniture_ingestStomach_onTarget_Refuse_1",
+                                "com_furniture_ingestStomach_onTarget_Refuse_6",
+                                "com_furniture_ingestStomach_onTarget_Refuse_7"
                             ]
                         },
                         {
@@ -118,7 +409,9 @@
                             },
                             "_comment": "受方 ｜ 拒绝",
                             "responses": [
-                                "com_furniture_ingestStomach_onTarget_Refuse_2"
+                                "com_furniture_ingestStomach_onTarget_Refuse_2",
+                                "com_furniture_ingestStomach_onTarget_Refuse_4",
+                                "com_furniture_ingestStomach_onTarget_Refuse_5"
                             ]
                         },
                         {
@@ -129,7 +422,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_furniture_ingestStomach_onTarget_Refuse_3"
+                                "com_furniture_ingestStomach_onTarget_Refuse_3",
+                                "com_furniture_ingestStomach_onTarget_Refuse_8",
+                                "com_furniture_ingestStomach_onTarget_Refuse_9"
                             ]
                         }
                     ]
@@ -140,15 +435,78 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "com_furniture_ingestStomach_onTarget_1": "(unimplemented)",
-                "com_furniture_ingestStomach_onTarget_2": "(unimplemented)",
-                "com_furniture_ingestStomach_onTarget_Begin_1": "(unimplemented)",
-                "com_furniture_ingestStomach_onTarget_Begin_2": "(unimplemented)",
-                "com_furniture_ingestStomach_onTarget_Ongoing_1": "(unimplemented)",
-                "com_furniture_ingestStomach_onTarget_Ongoing_2": "(unimplemented)",
-                "com_furniture_ingestStomach_onTarget_Refuse_1": "(unimplemented)",
-                "com_furniture_ingestStomach_onTarget_Refuse_2": "(unimplemented)",
-                "com_furniture_ingestStomach_onTarget_Refuse_3": "(unimplemented)"
+                "com_furniture_ingestStomach_onTarget_1": "“咳……总算咽下去了，这味道可真不怎么样。”",
+                "com_furniture_ingestStomach_onTarget_2": "“好了，总算全咽下去了。”",
+                "com_furniture_ingestStomach_onTarget_Begin_1": "“拿来吧，我自己咽下去就行。”",
+                "com_furniture_ingestStomach_onTarget_Begin_2": "“来，张嘴，把这个咽下去。”",
+                "com_furniture_ingestStomach_onTarget_Ongoing_1": "“唔……$target$，别盯着我看呀，怪尴尬的。”",
+                "com_furniture_ingestStomach_onTarget_Ongoing_2": "“$target$，别在旁边看着了，我这儿正喂着呢。”",
+                "com_furniture_ingestStomach_onTarget_Refuse_1": "“这种事你自己去弄，别指使我。”",
+                "com_furniture_ingestStomach_onTarget_Refuse_2": "“这什么东西啊？我不吃。”",
+                "com_furniture_ingestStomach_onTarget_Refuse_3": "“不肯吃就算了，我也懒得硬塞。”",
+                "pd_com_furniture_ingestStomach_onTarget_timestop_st_1": "$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_ingestStomach_onTarget_timestop_st_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动。",
+                "pd_com_furniture_ingestStomach_onTarget_timestop_recv_1": "$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_ingestStomach_onTarget_timestop_recv_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动。",
+                "pd_com_furniture_ingestStomach_onTarget_sleeping_st_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_furniture_ingestStomach_onTarget_sleeping_st_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_furniture_ingestStomach_onTarget_sleeping_recv_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_furniture_ingestStomach_onTarget_sleeping_recv_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_furniture_ingestStomach_onTarget_fainted_st_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_furniture_ingestStomach_onTarget_fainted_st_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_furniture_ingestStomach_onTarget_fainted_recv_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_furniture_ingestStomach_onTarget_fainted_recv_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_furniture_ingestStomach_onTarget_restrained_1": "“哈啊……被绑着什么都做不了，只能任你摆布……”$self$喘了口气，耳根微微发红。",
+                "pd_com_furniture_ingestStomach_onTarget_restrained_2": "“总算咽下去了……”$self$靠在原地缓了口气，嘴角还留着一点湿意。",
+                "pd_com_furniture_ingestStomach_onTarget_woken_1": "“唔……刚才睡着了，怎么突然……”$self$迷迷糊糊睁开眼，看清是$target$后才慢慢回过神来。",
+                "pd_com_furniture_ingestStomach_onTarget_woken_2": "被这阵动静弄醒，$self$揉了揉惺忪的睡眼，虽有些意外，还是默许了$target$继续。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_st_1": "$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_st_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_recv_1": "$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_recv_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_st_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_st_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_recv_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_recv_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_st_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_st_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_recv_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_recv_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_restrained_1": "“唔……手脚被绑着根本动不了……$target$，你要对我喂食吗？”$self$挣了挣束缚，语气发紧。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_restrained_2": "挣不开身上的束缚，$self$咬住下唇盯着$target$，只能眼睁睁看着对方靠近。",
+                "pd_com_furniture_ingestStomach_onTarget_sleeping_st_3": "睡梦中的$self$顺着本能咽下嘴里的东西，随即继续安睡。",
+                "com_furniture_ingestStomach_onTarget_Begin_3": "$self$捏着东西凑近$target$，放轻了声音：“别乱动，慢慢吞。”",
+                "com_furniture_ingestStomach_onTarget_Begin_4": "“我喂你吧，小心别呛到了。”",
+                "pd_com_furniture_ingestStomach_onTarget_sleeping_recv_3": "睡梦中的$self$顺着本能咽下嘴里的东西，随即继续安睡。",
+                "pd_com_furniture_ingestStomach_onTarget_fainted_st_3": "$self$喉间被动地动了一下，神智却依旧没有清醒的迹象。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_recv_3": "$self$双目紧闭，任由身旁的人把东西凑到自己唇边。",
+                "pd_com_furniture_ingestStomach_onTarget_fainted_recv_3": "$self$喉间被动地动了一下，神智却依旧没有清醒的迹象。",
+                "com_furniture_ingestStomach_onTarget_Refuse_4": "$self$偏过头避开$target$递过来的手：“我现在不想吞这个。”",
+                "com_furniture_ingestStomach_onTarget_Refuse_5": "“拿走吧，别往我嘴边凑。”",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_st_3": "熟睡中的$self$无意识地抿了抿唇，并未察觉眼前的动静。",
+                "pd_com_furniture_ingestStomach_onTarget_woken_3": "“咳……刚醒就往嘴里塞东西，差点被你呛到。”$self$皱着眉缓了缓神。",
+                "com_furniture_ingestStomach_onTarget_Refuse_6": "$self$皱起眉摇摇头：“我不干，凭什么让我去喂？”",
+                "com_furniture_ingestStomach_onTarget_Refuse_7": "“别拿这种东西使唤我，我可不答应。”",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_fainted_st_3": "$self$双目紧闭，任由身旁的人把东西凑到自己唇边。",
+                "com_furniture_ingestStomach_onTarget_3": "$self$松开手退开半步：“没呛着吧？”",
+                "com_furniture_ingestStomach_onTarget_4": "“嗯，都吃进去了，缓口气吧。”",
+                "com_furniture_ingestStomach_onTarget_Begin_5": "$self$微微仰起头张开嘴，示意$target$把东西送过来。",
+                "com_furniture_ingestStomach_onTarget_Begin_6": "“慢点喂，别呛着我了。”",
+                "pd_com_furniture_ingestStomach_onTarget_restrained_3": "$self$抬起下巴冲$target$努了努嘴：“喂完了吧？手还是酸得很。”",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_recv_3": "被静止在时间里的$self$像人偶一样毫无反应，任由摆弄。",
+                "com_furniture_ingestStomach_onTarget_Ongoing_3": "$self$嘴里还含着东西没咽下去，只能朝$target$含糊地摇了摇头。",
+                "com_furniture_ingestStomach_onTarget_Ongoing_4": "“等我咽下去再说话……$target$你先别凑过来。”",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_restrained_3": "“手被绑着没法自己接，你喂的时候别太急。”$self$皱眉别过半边脸。",
+                "com_furniture_ingestStomach_onTarget_Ongoing_5": "$self$腾不出手，只朝旁边的$target$偏了下头：“稍微等会儿，马上弄完。”",
+                "com_furniture_ingestStomach_onTarget_Ongoing_6": "“你先站边上，$target$，别吓着呛到了。”",
+                "pd_com_furniture_ingestStomach_onTarget_timestop_st_3": "被静止在时间里的$self$毫无反应，连吞咽后的痕迹也停在唇角。",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_timestop_st_3": "被静止在时间里的$self$像人偶一样毫无反应，任由摆弄。",
+                "pd_com_furniture_ingestStomach_onTarget_timestop_recv_3": "被静止在时间里的$self$毫无反应，连吞咽后的痕迹也停在唇角。",
+                "com_furniture_ingestStomach_onTarget_5": "$self$舔了舔嘴角，朝$target$点点头：“吃下去了。”",
+                "com_furniture_ingestStomach_onTarget_6": "“行了，胃里头热乎乎的，已经吞下去了。”",
+                "com_furniture_ingestStomach_onTarget_Refuse_8": "$self$把手收了回来，顺手把东西放回原处：“随便你吧。”",
+                "com_furniture_ingestStomach_onTarget_Refuse_9": "“行吧，既然你不愿意，那就算了。”",
+                "pd_com_furniture_ingestStomach_onTarget_Begin_sleeping_recv_3": "熟睡中的$self$无意识地抿了抿唇，并未察觉眼前的动静。"
             }
         }
     }

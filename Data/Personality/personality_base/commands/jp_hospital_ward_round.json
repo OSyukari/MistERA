@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_hospital_ward_round",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_ward_round_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "sad"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_ward_round_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "sad"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_hospital_ward_round_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_ward_round_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "relaxed"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_hospital_ward_round_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "relaxed"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_hospital_ward_round_1": "有几项指标波动让人放心不下，$self$皱着眉多叮嘱了几句。",
+                "pb_jp_hospital_ward_round_2": "走完这一整层腿都有些沉，$self$在护士站停下来喘了口气。",
+                "pb_jp_hospital_ward_round_Ongoing_1": "$self$在床边翻看记录，轻声询问着今天的身体感受。",
+                "pb_jp_hospital_ward_round_Ongoing_2": "$self$仔细核对完各项体征变化，在病历上写下医嘱。"
+            }
+        }
+    }
+}

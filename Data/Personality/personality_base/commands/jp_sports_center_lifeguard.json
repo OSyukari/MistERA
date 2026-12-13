@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_sports_center_lifeguard",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_lifeguard_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "serious"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_lifeguard_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "serious"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_sports_center_lifeguard_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_lifeguard_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "confident"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_lifeguard_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "confident"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_sports_center_lifeguard_1": "水面上反光太刺眼，盯久了眼睛发酸，$self$眨了眨眼继续坚持。",
+                "pb_jp_sports_center_lifeguard_2": "高度集中注意力站完一班，后背都有些僵硬，$self$活动了下肩膀。",
+                "pb_jp_sports_center_lifeguard_Ongoing_1": "$self$吹哨提醒池边奔跑的泳客注意安全，神情专注而冷静。",
+                "pb_jp_sports_center_lifeguard_Ongoing_2": "$self$目不转睛地巡视着深水区与浅水区，不敢有丝毫懈怠。"
+            }
+        }
+    }
+}

@@ -117,18 +117,6 @@
                                 "com_bodyEquipment_fit_egg_a_onTarget_Begin_doer_2",
                                 "com_bodyEquipment_fit_egg_a_onTarget_Begin_doer_3"
                             ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "com_bodyEquipment_fit_egg_a_onTarget_Begin_fb_1",
-                                "com_bodyEquipment_fit_egg_a_onTarget_Begin_fb_2",
-                                "com_bodyEquipment_fit_egg_a_onTarget_Begin_fb_3"
-                            ]
                         }
                     ]
                 }
@@ -248,18 +236,6 @@
                                 "com_bodyEquipment_fit_egg_a_onTarget_doer_1",
                                 "com_bodyEquipment_fit_egg_a_onTarget_doer_2",
                                 "com_bodyEquipment_fit_egg_a_onTarget_doer_3"
-                            ]
-                        },
-                        {
-                            "requirement": {
-                                "requireSelfAction": false,
-                                "requireTargetAction": false
-                            },
-                            "_comment": "兜底（接受，任何状态）",
-                            "responses": [
-                                "com_bodyEquipment_fit_egg_a_onTarget_fb_1",
-                                "com_bodyEquipment_fit_egg_a_onTarget_fb_2",
-                                "com_bodyEquipment_fit_egg_a_onTarget_fb_3"
                             ]
                         }
                     ]

@@ -1,0 +1,455 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_device_insert_V_onTarget_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_insert_V_onTarget_Begin_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_insert_V_onTarget_Begin_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_insert_V_onTarget_Begin_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_device_insert_V_onTarget_Begin_recv_1",
+                                "pb_com_device_insert_V_onTarget_Begin_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_insert_V_onTarget_Begin_restrained_1",
+                                        "pb_com_device_insert_V_onTarget_Begin_restrained_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireSelfAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_device_insert_V_onTarget_Begin_doer_1",
+                                "pb_com_device_insert_V_onTarget_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_device_insert_V_onTarget",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_insert_V_onTarget_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_insert_V_onTarget_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_insert_V_onTarget_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_device_insert_V_onTarget_recv_1",
+                                "pb_com_device_insert_V_onTarget_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_insert_V_onTarget_restrained_1",
+                                        "pb_com_device_insert_V_onTarget_restrained_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_insert_V_onTarget_woken_1",
+                                        "pb_com_device_insert_V_onTarget_woken_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireSelfAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_device_insert_V_onTarget_doer_1",
+                                "pb_com_device_insert_V_onTarget_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_device_insert_V_onTarget_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_device_insert_V_onTarget_Refuse_order_1",
+                                "pb_com_device_insert_V_onTarget_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "fear",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pb_com_device_insert_V_onTarget_Refuse_recv_1",
+                                "pb_com_device_insert_V_onTarget_Refuse_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "_comment": "受方（被弄醒后） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_insert_V_onTarget_Refuse_woken_refuse_1",
+                                        "pb_com_device_insert_V_onTarget_Refuse_woken_refuse_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pb_com_device_insert_V_onTarget_Refuse_doer_1",
+                                "pb_com_device_insert_V_onTarget_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_device_insert_V_onTarget_Climax",
+                    "template": "commandClimax",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "受方 ｜ 高潮",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_device_insert_V_onTarget_Climax_recv_1",
+                                "pb_com_device_insert_V_onTarget_Climax_recv_2",
+                                "pb_com_device_insert_V_onTarget_Climax_recv_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 高潮（受方无法行动时也成立）",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pb_com_device_insert_V_onTarget_Climax_doer_1",
+                                "pb_com_device_insert_V_onTarget_Climax_doer_2",
+                                "pb_com_device_insert_V_onTarget_Climax_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_device_insert_V_onTarget_Begin_ts_1": "「……」",
+                "pb_com_device_insert_V_onTarget_Begin_sleep_1": "「嗯……唔……」",
+                "pb_com_device_insert_V_onTarget_Begin_unc_1": "「……唔……」",
+                "pb_com_device_insert_V_onTarget_Begin_recv_1": "「唔！你要把这个放进我小穴里吗……慢一点……」",
+                "pb_com_device_insert_V_onTarget_Begin_recv_2": "「等等，冰凉的器具抵上来了……」",
+                "pb_com_device_insert_V_onTarget_Begin_doer_1": "「放松点，我慢慢帮你放进去。」",
+                "pb_com_device_insert_V_onTarget_Begin_doer_2": "「别绷得太紧，马上就进去了。」",
+                "pb_com_device_insert_V_onTarget_ts_1": "「……」",
+                "pb_com_device_insert_V_onTarget_sleep_1": "「呼……嗯……」",
+                "pb_com_device_insert_V_onTarget_unc_1": "「……」",
+                "pb_com_device_insert_V_onTarget_recv_1": "「嗯啊……已经完全推进里面了……好胀好满……」",
+                "pb_com_device_insert_V_onTarget_recv_2": "「哈啊……里面被撑开了，身子在发抖……」",
+                "pb_com_device_insert_V_onTarget_doer_1": "「顺顺利利吃进去了呢，里面紧紧吸住了。」",
+                "pb_com_device_insert_V_onTarget_doer_2": "「很好，已经稳稳放进去了。」",
+                "pb_com_device_insert_V_onTarget_Refuse_order_1": "「这种命令我拒绝。」",
+                "pb_com_device_insert_V_onTarget_Refuse_order_2": "「我不会强迫别人用这个的。」",
+                "pb_com_device_insert_V_onTarget_Refuse_recv_1": "「住手！别把那种东西塞进我里面！」",
+                "pb_com_device_insert_V_onTarget_Refuse_recv_2": "「滚开，不许碰那里！」",
+                "pb_com_device_insert_V_onTarget_Refuse_doer_1": "「反抗得挺激烈啊，算了。」",
+                "pb_com_device_insert_V_onTarget_Refuse_doer_2": "「好吧，先不放了。」",
+                "pb_com_device_insert_V_onTarget_Climax_recv_1": "“唔……太深了、慢点……”$self$抓紧$target$的手腕，在失控的颤栗中到达了顶点。",
+                "pb_com_device_insert_V_onTarget_Climax_recv_2": "体内的胀满感骤然化作滚烫的浪潮，$self$仰起头，发出一声沙哑的低喘。",
+                "pb_com_device_insert_V_onTarget_Climax_recv_3": "$self$浑身一软，额前碎发被汗浸湿，好半天缓不过气来。",
+                "pb_com_device_insert_V_onTarget_Climax_doer_1": "看着$target$的反应，$self$呼吸骤然加重，自己也在这一刻忍不住达到了顶点。",
+                "pb_com_device_insert_V_onTarget_Climax_doer_2": "“哈……你这样谁受得了……”$self$喉间溢出一声低哼，手上的力道微微一松。",
+                "pb_com_device_insert_V_onTarget_Climax_doer_3": "$self$按住额头喘了口粗气，眼神发暗，身体还带着高潮后的余颤。",
+                "pb_com_device_insert_V_onTarget_Climax_fb_1": "$self$骤然绷紧了肩膀，随即发出一声沉重的喘息。",
+                "pb_com_device_insert_V_onTarget_Climax_fb_2": "“唔……哈啊……”$self$闭上眼，缓缓平复着剧烈的心跳。",
+                "pb_com_device_insert_V_onTarget_restrained_1": "“唔……被绑着真是被动……”$self$呼出一口浊气，压下心里的焦躁。",
+                "pb_com_device_insert_V_onTarget_restrained_2": "$self$动弹不得地承受完塞入器具，额角渗出一层薄汗，眼神透着无奈。",
+                "pb_com_device_insert_V_onTarget_woken_1": "“唔……吵醒我了啊，怎么回事？”$self$半睁开眼清醒了两秒，见是$target$便没再多说什么。",
+                "pb_com_device_insert_V_onTarget_woken_2": "刚从睡梦中惊醒，$self$揉着额角缓了口气，略显无奈地接受了眼前的状况。",
+                "pb_com_device_insert_V_onTarget_Begin_restrained_1": "“啧，被绑住没法反抗……$target$，你想干什么？”$self$绷紧肩膀，盯着靠近的对方。",
+                "pb_com_device_insert_V_onTarget_Begin_restrained_2": "$self$试着扯了扯束缚却纹丝不动，只能沉着脸迎上$target$的动作。",
+                "pb_com_device_insert_V_onTarget_Refuse_woken_refuse_1": "“喂！刚把我弄醒就来这个，先停手！”$self$瞬间清醒，一把挡开了$target$。",
+                "pb_com_device_insert_V_onTarget_Refuse_woken_refuse_2": "被人从睡梦中搅醒，$self$皱紧眉头露出不悦的神色，干脆利落地拒绝了。"
+            }
+        }
+    }
+}

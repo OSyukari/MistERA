@@ -132,6 +132,7 @@
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requirePermission": true
                                     },
@@ -148,6 +149,7 @@
                                     ],
                                     "variants": [
                                         {
+                                            "requireSelfOnly": true,
                                             "extraSelfPortraitTags": [
                                                 "sex",
                                                 "doer",
@@ -165,6 +167,7 @@
                                     ]
                                 },
                                 {
+                                    "requireSelfOnly": true,
                                     "extraSelfPortraitTags": [
                                         "sex",
                                         "doer",
@@ -389,6 +392,7 @@
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requireMaster": true,
                                     "requireSelfNotMaster": true,
                                     "_comment": "2.5.4 开始独自撸管 无允许 口上文（有主人在场：第三方命令/注视，$target$ 可用）",
@@ -398,6 +402,7 @@
                                     ],
                                     "variants": [
                                         {
+                                            "requireSelfOnly": true,
                                             "requirement": {
                                                 "requirePermission": true
                                             },
@@ -416,6 +421,7 @@
                                     ]
                                 },
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requirePermission": true
                                     },
@@ -675,10 +681,12 @@
                             "requireSelfOnly": true,
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requireSelfNotMaster": true,
                                     "requireMaster": true,
                                     "variants": [
                                         {
+                                            "requireSelfOnly": true,
                                             "requirement": {
                                                 "requireEPSuccessGTE": "Success"
                                             },
@@ -697,6 +705,7 @@
                                             ],
                                             "variants": [
                                                 {
+                                                    "requireSelfOnly": true,
                                                     "requirement": {
                                                         "requirePermission": true
                                                     },
@@ -716,6 +725,7 @@
                                             ]
                                         },
                                         {
+                                            "requireSelfOnly": true,
                                             "requirement": {
                                                 "requirePermission": true
                                             },
@@ -747,6 +757,7 @@
                                     ]
                                 },
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
@@ -765,6 +776,7 @@
                                     ],
                                     "variants": [
                                         {
+                                            "requireSelfOnly": true,
                                             "requirement": {
                                                 "requirePermission": true
                                             },
@@ -784,6 +796,7 @@
                                     ]
                                 },
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requirePermission": true
                                     },
@@ -1208,6 +1221,7 @@
                             "useActiveTags": false,
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccess": false,
                                         "requirePermission": true

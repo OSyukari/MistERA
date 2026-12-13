@@ -1,0 +1,339 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_stroll_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_stroll_Begin_self_1",
+                                "pd_com_furniture_stroll_Begin_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_stroll_Begin_doer_1",
+                                "pd_com_furniture_stroll_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_stroll_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_stroll_Ongoing_self_1",
+                                "pd_com_furniture_stroll_Ongoing_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 进行中",
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_stroll_Ongoing_doer_1",
+                                "pd_com_furniture_stroll_Ongoing_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_stroll",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_stroll_self_fail_1",
+                                "pd_com_furniture_stroll_self_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "独自（对象是自己） ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_stroll_self_ok_1",
+                                        "pd_com_furniture_stroll_self_ok_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 判定失败",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_stroll_doer_fail_1",
+                                "pd_com_furniture_stroll_doer_fail_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "_comment": "施方 ｜ 判定成功",
+                                    "extraSelfPortraitTags": [
+                                        "confident",
+                                        "happy"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_stroll_doer_ok_1",
+                                        "pd_com_furniture_stroll_doer_ok_2"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_stroll_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_com_furniture_stroll_Tryjoin_1",
+                                "pd_com_furniture_stroll_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_stroll_Tryjoin_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_stroll_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pd_com_furniture_stroll_Joined_1",
+                                "pd_com_furniture_stroll_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_stroll_Joined_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_stroll_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_com_furniture_stroll_Join_Refused_1",
+                                "pd_com_furniture_stroll_Join_Refused_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_stroll_Join_Refused_1"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_stroll_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_com_furniture_stroll_Join_doer_1",
+                                "pd_com_furniture_stroll_Join_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_stroll_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_com_furniture_stroll_JoinFailed_doer_1",
+                                "pd_com_furniture_stroll_JoinFailed_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_furniture_stroll_Begin_self_1": "「去外面逛一圈散散心吧～」",
+                "pd_com_furniture_stroll_Begin_self_2": "「好想吹吹风，出门走走好了！」",
+                "pd_com_furniture_stroll_Begin_doer_1": "「要一起去散步吗？太好了，走吧！」",
+                "pd_com_furniture_stroll_Begin_doer_2": "「正好想找人陪我随便逛逛呢！」",
+                "pd_com_furniture_stroll_Ongoing_self_1": "「微风吹在脸上好舒服呀……」",
+                "pd_com_furniture_stroll_Ongoing_self_2": "「平时都没仔细看过路边，原来挺好看的。」",
+                "pd_com_furniture_stroll_Ongoing_doer_1": "「慢悠悠地走着，感觉时间都慢下来了呢。」",
+                "pd_com_furniture_stroll_Ongoing_doer_2": "「你看那边，风景挺不错的吧？」",
+                "pd_com_furniture_stroll_self_ok_1": "「呼——散完步整个人都精神起来了！」",
+                "pd_com_furniture_stroll_self_ok_2": "「这一趟走得真痛快，心情大好！」",
+                "pd_com_furniture_stroll_doer_ok_1": "「和你一起散步超开心的！下次再约哦！」",
+                "pd_com_furniture_stroll_doer_ok_2": "「走完一圈浑身舒畅，感觉还能再聊一会儿呢。」",
+                "pd_com_furniture_stroll_self_fail_1": "「唔，好像走太远了，脚有点酸呢……」",
+                "pd_com_furniture_stroll_self_fail_2": "「稍微有点累啦，回去休息一下吧。」",
+                "pd_com_furniture_stroll_doer_fail_1": "「呼……是不是走得太急了点？稍微歇会儿吧。」",
+                "pd_com_furniture_stroll_doer_fail_2": "「脚底板有点酸啦，不过吹吹风还是挺好的。」",
+                "pd_com_furniture_stroll_Tryjoin_1": "“$target$，你在散步吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_com_furniture_stroll_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起散步怎么样？”",
+                "pd_com_furniture_stroll_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起散步。",
+                "pd_com_furniture_stroll_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了散步的节奏。",
+                "pd_com_furniture_stroll_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你散步了。”$self$停下脚步，礼貌地退开。",
+                "pd_com_furniture_stroll_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_com_furniture_stroll_Join_doer_1": "“来得正好，$target$，一起散步更有意思。”$self$挪出一点空位招呼道。",
+                "pd_com_furniture_stroll_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方加入。",
+                "pd_com_furniture_stroll_Join_fb_1": "“来吧，一起散步正好。”$self$朝$target$笑了笑。",
+                "pd_com_furniture_stroll_JoinFailed_doer_1": "“不好意思啊$target$，这边现在不太方便加人散步，下次吧。”$self$带着歉意摆摆手。",
+                "pd_com_furniture_stroll_JoinFailed_doer_2": "$self$停顿了一下，“现在人手或空间不太够，只能先这样了。”",
+                "pd_com_furniture_stroll_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。"
+            }
+        }
+    }
+}

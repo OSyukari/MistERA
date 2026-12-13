@@ -26,7 +26,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestStomach_self_2"
+                                "com_furniture_ingestStomach_self_2",
+                                "com_furniture_ingestStomach_self_3",
+                                "com_furniture_ingestStomach_self_4"
                             ]
                         }
                     ]
@@ -131,13 +133,15 @@
         "Entries": {
             "zh-cn": {
                 "com_furniture_ingestStomach_self_1": "(unimplemented)",
-                "com_furniture_ingestStomach_self_2": "(unimplemented)",
+                "com_furniture_ingestStomach_self_2": "“唔……总算咽下去了。”",
                 "com_furniture_ingestStomach_self_Begin_1": "(unimplemented)",
                 "com_furniture_ingestStomach_self_Begin_2": "(unimplemented)",
                 "com_furniture_ingestStomach_self_Ongoing_1": "(unimplemented)",
                 "com_furniture_ingestStomach_self_Ongoing_2": "(unimplemented)",
                 "com_furniture_ingestStomach_self_Refuse_2": "(unimplemented)",
-                "com_furniture_ingestStomach_self_Refuse_3": "(unimplemented)"
+                "com_furniture_ingestStomach_self_Refuse_3": "(unimplemented)",
+                "com_furniture_ingestStomach_self_3": "$self$抿了抿嘴唇，顺手抹掉嘴角的一点水渍：“味道真够冲的。”",
+                "com_furniture_ingestStomach_self_4": "“好了，已经吃进肚子里了。”"
             }
         }
     }

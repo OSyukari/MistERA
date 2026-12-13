@@ -13,6 +13,7 @@
                         "ID": "com_interaction_partyInvite",
                         "variants": [
                             {
+                                "requireSelfReceiver": true,
                                 "requirement": { "targetTags": ["erav_kanade_promise_accept"] },
                                 "responses": ["com_interaction_partyInvite_erav_kanade_promise_accept"]
                             }

@@ -81,7 +81,8 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "com_instrument_practice_outdoor_Begin_7",
-                                "com_instrument_practice_outdoor_Begin_8"
+                                "com_instrument_practice_outdoor_Begin_8",
+                                "com_instrument_practice_outdoor_Begin_10"
                             ]
                         }
                     ]
@@ -151,7 +152,9 @@
                                 }
                             ],
                             "responses": [
-                                "com_instrument_practice_outdoor_22"
+                                "com_instrument_practice_outdoor_31",
+                                "com_instrument_practice_outdoor_32",
+                                "com_instrument_practice_outdoor_33"
                             ],
                             "requirement": {
                                 "requireSelfAction": false,
@@ -163,6 +166,7 @@
                             "_comment": "自己（单人） → 自己 ｜ 接受",
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessLTE": "Failure"
                                     },
@@ -174,6 +178,7 @@
                                     ]
                                 },
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
@@ -186,7 +191,9 @@
                                 }
                             ],
                             "responses": [
-                                "com_instrument_practice_outdoor_10"
+                                "com_instrument_practice_outdoor_10",
+                                "com_instrument_practice_outdoor_34",
+                                "com_instrument_practice_outdoor_35"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -201,7 +208,8 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "com_instrument_practice_outdoor_27",
-                                "com_instrument_practice_outdoor_28"
+                                "com_instrument_practice_outdoor_28",
+                                "com_instrument_practice_outdoor_38"
                             ],
                             "variants": [
                                 {
@@ -223,7 +231,9 @@
                                         }
                                     ],
                                     "responses": [
-                                        "com_instrument_practice_outdoor_25"
+                                        "com_instrument_practice_outdoor_25",
+                                        "com_instrument_practice_outdoor_29",
+                                        "com_instrument_practice_outdoor_30"
                                     ]
                                 },
                                 {
@@ -245,7 +255,9 @@
                                         }
                                     ],
                                     "responses": [
-                                        "com_instrument_practice_outdoor_26"
+                                        "com_instrument_practice_outdoor_26",
+                                        "com_instrument_practice_outdoor_36",
+                                        "com_instrument_practice_outdoor_37"
                                     ]
                                 }
                             ]
@@ -307,7 +319,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_instrument_practice_outdoor_Refuse_11"
+                                "com_instrument_practice_outdoor_Refuse_11",
+                                "com_instrument_practice_outdoor_Refuse_13",
+                                "com_instrument_practice_outdoor_Refuse_14"
                             ]
                         },
                         {
@@ -402,7 +416,8 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "com_instrument_practice_outdoor_Ongoing_10",
-                                "com_instrument_practice_outdoor_Ongoing_11"
+                                "com_instrument_practice_outdoor_Ongoing_11",
+                                "com_instrument_practice_outdoor_Ongoing_13"
                             ],
                             "variants": [
                                 {
@@ -481,7 +496,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_instrument_practice_outdoor_Joined_4",
-                                "com_instrument_practice_outdoor_Joined_5"
+                                "com_instrument_practice_outdoor_Joined_5",
+                                "com_instrument_practice_outdoor_Joined_6"
                             ]
                         }
                     ]
@@ -514,7 +530,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_instrument_practice_outdoor_Tryjoin_4",
-                                "com_instrument_practice_outdoor_Tryjoin_5"
+                                "com_instrument_practice_outdoor_Tryjoin_5",
+                                "com_instrument_practice_outdoor_Tryjoin_6"
                             ]
                         }
                     ]
@@ -547,7 +564,8 @@
                             "_comment": "兜底分支",
                             "responses": [
                                 "com_instrument_practice_outdoor_Join_Refused_4",
-                                "com_instrument_practice_outdoor_Join_Refused_5"
+                                "com_instrument_practice_outdoor_Join_Refused_5",
+                                "com_instrument_practice_outdoor_Join_Refused_6"
                             ]
                         }
                     ]
@@ -652,15 +670,32 @@
                 "com_instrument_practice_outdoor_Ongoing_10": "$self$专注地沉浸在练习的旋律里，手指稳稳地配合着节奏。",
                 "com_instrument_practice_outdoor_Ongoing_11": "微风拂过，$self$一边演奏一边留神调整着音准与气息。",
                 "com_instrument_practice_outdoor_Joined_4": "$self$调好音后站到一旁，顺着目前的节拍加入了合奏。",
-                "com_instrument_practice_outdoor_Joined_5": "\"那我从这一段跟进来吧。\" $self$说着抬手准备演奏。",
-                "com_instrument_practice_outdoor_Tryjoin_4": "$self$拎着乐器走近，朝$target$笑了笑：\"一起合奏一段吗？\"",
-                "com_instrument_practice_outdoor_Tryjoin_5": "\"听起来不错，能加我一个吗？\" $self$站在旁边问道。",
-                "com_instrument_practice_outdoor_Join_Refused_4": "\"好吧，那我就在旁边安静听一会儿。\" $self$收起乐器退开半步。",
-                "com_instrument_practice_outdoor_Join_Refused_5": "$self$点点头：\"没关系，你们先练，我待会儿再自己找时间。\"",
+                "com_instrument_practice_outdoor_Joined_5": "“那我从这一段跟进来吧。”$self$说着抬手准备演奏。",
+                "com_instrument_practice_outdoor_Tryjoin_4": "$self$拎着乐器走近，朝$target$笑了笑：“一起合奏一段吗？”",
+                "com_instrument_practice_outdoor_Tryjoin_5": "“听起来不错，能加我一个吗？”$self$站在旁边问道。",
+                "com_instrument_practice_outdoor_Join_Refused_4": "“好吧，那我就在旁边安静听一会儿。”$self$收起乐器退开半步。",
+                "com_instrument_practice_outdoor_Join_Refused_5": "$self$点点头：“没关系，你们先练，我待会儿再自己找时间。”",
                 "com_instrument_practice_outdoor_Begin_9": "(unimplemented)",
                 "com_instrument_practice_outdoor_Ongoing_12": "(unimplemented)",
-                "com_instrument_practice_outdoor_Refuse_11": "(unimplemented)",
-                "com_instrument_practice_outdoor_Refuse_12": "(unimplemented)"
+                "com_instrument_practice_outdoor_Refuse_11": "“不愿意听就算了，我自己找个清静地方练。”",
+                "com_instrument_practice_outdoor_Refuse_12": "(unimplemented)",
+                "com_instrument_practice_outdoor_29": "$self$缓缓吐出一口气，刚才卡壳的地方总算顺下来了。",
+                "com_instrument_practice_outdoor_30": "“这段总算拉顺了。”$self$轻轻点了点头，神情放松下来。",
+                "com_instrument_practice_outdoor_31": "$self$轻轻拍了两下手：“这段衔接得很稳嘛，比刚才顺多了。”",
+                "com_instrument_practice_outdoor_32": "“听着还不错，”$self$朝$target$点了点头，“再多练练肯定更好。”",
+                "com_instrument_practice_outdoor_33": "$self$舒了口气，示意$target$可以歇一会儿了。",
+                "com_instrument_practice_outdoor_34": "“嗯，比上一遍稳多了。”$self$低声自语了一句，活动了下发酸的手指。",
+                "com_instrument_practice_outdoor_35": "$self$放平呼吸，独自坐在长椅上回味着刚才的几段旋律。",
+                "com_instrument_practice_outdoor_Begin_10": "“我先从这段慢的开始练起。”$self$对$target$说了一声，便低下头专心弹奏。",
+                "com_instrument_practice_outdoor_36": "$self$皱起眉头停下手里的动作，低头检查起指法哪里不对。",
+                "com_instrument_practice_outdoor_37": "“还是差了点意思……”$self$揉了揉发酸的手腕，只好先停下来。",
+                "com_instrument_practice_outdoor_Ongoing_13": "$self$目不斜视地盯着乐谱，反复把同一个小节练得更熟些。",
+                "com_instrument_practice_outdoor_Refuse_13": "$self$把乐器往回一收，朝$target$点点头：“那不打扰你了。”",
+                "com_instrument_practice_outdoor_Refuse_14": "“行吧，既然你不想听，那我也就不在旁边吵了。”",
+                "com_instrument_practice_outdoor_38": "“今天就先练到这儿吧。”$self$活动了一下手指，把乐器放稳。",
+                "com_instrument_practice_outdoor_Join_Refused_6": "“行，那不打扰了。”$self$朝$target$示意了一下，转身走开。",
+                "com_instrument_practice_outdoor_Tryjoin_6": "$self$停下脚步，看样子是想跟着一块儿练会儿。",
+                "com_instrument_practice_outdoor_Joined_6": "$self$点点头找准拍子，跟着接上了下一段旋律。"
             }
         }
     }

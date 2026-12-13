@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_hotel_restaurant_service_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_hotel_restaurant_service_5",
+                                        "jp_hotel_restaurant_service_6",
+                                        "jp_hotel_restaurant_service_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_hotel_restaurant_service_2"
+                                "jp_hotel_restaurant_service_2",
+                                "jp_hotel_restaurant_service_3",
+                                "jp_hotel_restaurant_service_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_hotel_restaurant_service_Ongoing_1"
+                                "jp_hotel_restaurant_service_Ongoing_1",
+                                "jp_hotel_restaurant_service_Ongoing_3",
+                                "jp_hotel_restaurant_service_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_hotel_restaurant_service_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_hotel_restaurant_service_Interrupt_1",
+                                "jp_hotel_restaurant_service_Interrupt_2",
+                                "jp_hotel_restaurant_service_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_hotel_restaurant_service_1": "(unimplemented)",
-                "jp_hotel_restaurant_service_2": "(unimplemented)",
-                "jp_hotel_restaurant_service_Ongoing_1": "(unimplemented)",
-                "jp_hotel_restaurant_service_Ongoing_2": "(unimplemented)"
+                "jp_hotel_restaurant_service_2": "“这一轮翻台总算顺下来了，没出漏菜也没洒汤。”$self$把空托盘放回传菜口。",
+                "jp_hotel_restaurant_service_Ongoing_1": "$self$端着空盘从$target$身旁走过，顺口道：“人手正紧呢，要吃饭先找位子坐。”",
+                "jp_hotel_restaurant_service_Ongoing_2": "(unimplemented)",
+                "jp_hotel_restaurant_service_Ongoing_3": "“刚才那桌又加单了，我得先送过去，$target$你有事等我忙完这趟。”$self$脚步不停。",
+                "jp_hotel_restaurant_service_Ongoing_4": "$self$把餐具摆进托盘，见$target$在一旁看着，便笑道：“看着挺热闹吧？高峰期就是这样。”",
+                "jp_hotel_restaurant_service_3": "$self$抹了把额角的汗，小声嘀咕：“客人高峰总算过去了，总能喝口水。”",
+                "jp_hotel_restaurant_service_4": "“账单和桌号都对上了，这一阵忙得脚不沾地。”$self$靠在备餐台边缓了口气。",
+                "jp_hotel_restaurant_service_5": "“总算把这阵用餐高峰应付过去了，腿都要站麻了。”$self$端起水杯对$target$说道。",
+                "jp_hotel_restaurant_service_6": "$self$把托盘叠好收进柜台，轻松地对$target$笑了笑：“今天这几桌倒还算省心，没怎么催菜。”",
+                "jp_hotel_restaurant_service_7": "“客人们都走得差不多了，剩下的收拾完就能歇会儿。”$self$顺手擦了擦柜台边。",
+                "jp_hotel_restaurant_service_Interrupt_1": "“$target$？你是来吃饭的吗？找个空位坐吧。”$self$手里的托盘还没放下，抬头招呼道。",
+                "jp_hotel_restaurant_service_Interrupt_2": "$self$侧身避开通道，朝刚进来的$target$点点头：“这会儿刚过高峰，要吃点什么吗？”",
+                "jp_hotel_restaurant_service_Interrupt_3": "“哟，$target$，我这儿正忙着传菜呢，有事稍等我一分钟。”$self$边说边把餐盘放到桌上。"
             }
         }
     }

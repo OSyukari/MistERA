@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "com_recording_end_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "com_recording_end_5",
+                                        "com_recording_end_6",
+                                        "com_recording_end_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,30 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "com_recording_end_2"
+                                "com_recording_end_2",
+                                "com_recording_end_3",
+                                "com_recording_end_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_recording_end_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_recording_end_Interrupt_1",
+                                "com_recording_end_Interrupt_2",
+                                "com_recording_end_Interrupt_3"
                             ]
                         }
                     ]
@@ -38,7 +74,15 @@
         "Entries": {
             "zh-cn": {
                 "com_recording_end_1": "(unimplemented)",
-                "com_recording_end_2": "(unimplemented)"
+                "com_recording_end_2": "“嗯，这段就录到这儿吧。”",
+                "com_recording_end_3": "$self$确认录像已经停下并存好，这才松了口气。",
+                "com_recording_end_4": "“好了，总算把录像停下来了。”",
+                "com_recording_end_5": "“我这边把录像停掉了，$target$，接下来怎么办？”",
+                "com_recording_end_6": "$self$关掉录制后转过身看向$target$：“拍得应该差不多了。”",
+                "com_recording_end_7": "“好了，$target$，这段已经收尾存下来了。”",
+                "com_recording_end_Interrupt_1": "“$target$？你来得正好，我刚打算把录像停了。”",
+                "com_recording_end_Interrupt_2": "$self$听见脚步声回过头，朝$target$点点头：“正收尾呢，有事？”",
+                "com_recording_end_Interrupt_3": "“等我几秒钟，$target$，把这个关了就来。”"
             }
         }
     }

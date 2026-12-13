@@ -1,0 +1,19 @@
+{
+  "name": "Remove the 4,000 DEF wall",
+  "description": "The same battle-protected defender is vulnerable to effects. Lil-la has just been summoned with a Ki-sikil still on the field.",
+  "deck": "EvilTwin.json",
+  "budget": 256,
+  "position": {
+    "turn": 2,
+    "opponentLife": 3000,
+    "cards": [
+      { "id": 27204311, "zone": "Monster", "stance": "Defense" },
+      { "id": 73810864, "zone": "Monster" },
+      { "id": 36326160, "zone": "Monster" },
+      { "id": 36326160, "zone": "Monster" },
+      { "id": 27204311, "zone": "Monster", "player": 1, "stance": "Defense", "def": 4000, "protectedBattle": true }
+    ]
+  },
+  "prefix": [{ "action": "summon", "card": 36609519, "materials": [73810864, 36326160] }],
+  "targets": [{ "label": "Keep Nibiru", "card": 27204311 }]
+}

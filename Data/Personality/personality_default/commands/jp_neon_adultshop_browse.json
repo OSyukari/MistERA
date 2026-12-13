@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_adultshop_browse_1"
+                                "jp_neon_adultshop_browse_1",
+                                "jp_neon_adultshop_browse_5",
+                                "jp_neon_adultshop_browse_6"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_neon_adultshop_browse_2"
+                                        "jp_neon_adultshop_browse_2",
+                                        "jp_neon_adultshop_browse_11",
+                                        "jp_neon_adultshop_browse_12"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_neon_adultshop_browse_3"
+                                "jp_neon_adultshop_browse_3",
+                                "jp_neon_adultshop_browse_7",
+                                "jp_neon_adultshop_browse_8"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_neon_adultshop_browse_4"
+                                        "jp_neon_adultshop_browse_4",
+                                        "jp_neon_adultshop_browse_9",
+                                        "jp_neon_adultshop_browse_10"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_adultshop_browse_Begin_1"
+                                "jp_neon_adultshop_browse_Begin_1",
+                                "jp_neon_adultshop_browse_Begin_3",
+                                "jp_neon_adultshop_browse_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_adultshop_browse_Ongoing_1"
+                                "jp_neon_adultshop_browse_Ongoing_1",
+                                "jp_neon_adultshop_browse_Ongoing_3",
+                                "jp_neon_adultshop_browse_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,261 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_adultshop_browse_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_jp_neon_adultshop_browse_Tryjoin_1",
+                                "pd_jp_neon_adultshop_browse_Tryjoin_2",
+                                "jp_neon_adultshop_browse_Tryjoin_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_neon_adultshop_browse_Tryjoin_1",
+                                "jp_neon_adultshop_browse_Tryjoin_1",
+                                "jp_neon_adultshop_browse_Tryjoin_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_adultshop_browse_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "jp_neon_adultshop_browse_Joined_1",
+                                "pd_jp_neon_adultshop_browse_Joined_2",
+                                "jp_neon_adultshop_browse_Joined_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_neon_adultshop_browse_Joined_3",
+                                "jp_neon_adultshop_browse_Joined_4",
+                                "jp_neon_adultshop_browse_Joined_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_adultshop_browse_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "jp_neon_adultshop_browse_Join_Refused_4",
+                                "pd_jp_neon_adultshop_browse_Join_Refused_2",
+                                "jp_neon_adultshop_browse_Join_Refused_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_neon_adultshop_browse_Join_Refused_1",
+                                "jp_neon_adultshop_browse_Join_Refused_2",
+                                "jp_neon_adultshop_browse_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_adultshop_browse_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_neon_adultshop_browse_Join_doer_1",
+                                "pd_jp_neon_adultshop_browse_Join_doer_2",
+                                "pd_jp_neon_adultshop_browse_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_adultshop_browse_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_neon_adultshop_browse_JoinFailed_doer_1",
+                                "pd_jp_neon_adultshop_browse_JoinFailed_doer_2",
+                                "pd_jp_neon_adultshop_browse_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_adultshop_browse_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_neon_adultshop_browse_Interrupt_1",
+                                "jp_neon_adultshop_browse_Interrupt_2",
+                                "jp_neon_adultshop_browse_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_neon_adultshop_browse_1": "(unimplemented)",
-                "jp_neon_adultshop_browse_2": "(unimplemented)",
-                "jp_neon_adultshop_browse_3": "(unimplemented)",
-                "jp_neon_adultshop_browse_4": "(unimplemented)",
-                "jp_neon_adultshop_browse_Begin_1": "(unimplemented)",
+                "jp_neon_adultshop_browse_1": "“逛得差不多了吧？有些东西看着花哨，其实也就那样。”$self$把手里拎着看的绑带放回挂钩。",
+                "jp_neon_adultshop_browse_2": "“这件开档内衣的布料比想象中还薄，真要穿在身上估计跟没穿差不多。”$self$凑近$target$，嘴角带笑地压低声音。",
+                "jp_neon_adultshop_browse_3": "“花样太多了，看得人眼花缭乱，还是下次再慢慢研究吧。”$self$把包装盒放回原位。",
+                "jp_neon_adultshop_browse_4": "“嗯……这款小号跳蛋的手感倒是挺软的，难怪摆在最显眼的位置。”$self$心里默默记下牌子。",
+                "jp_neon_adultshop_browse_Begin_1": "“$target$，这排架子上全是情趣内衣和丝袜，你随便挑，不用不好意思。”$self$拨了拨面前的蕾丝吊带。",
                 "jp_neon_adultshop_browse_Begin_2": "(unimplemented)",
-                "jp_neon_adultshop_browse_Ongoing_1": "(unimplemented)",
-                "jp_neon_adultshop_browse_Ongoing_2": "(unimplemented)"
+                "jp_neon_adultshop_browse_Ongoing_1": "$self$拿着一盒震动器看说明，察觉$target$在旁边盯着，不禁问：“你也对这款感兴趣？”",
+                "jp_neon_adultshop_browse_Ongoing_2": "(unimplemented)",
+                "pd_jp_neon_adultshop_browse_Tryjoin_1": "“$target$，你在逛成人用品店吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_neon_adultshop_browse_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起逛逛怎么样？”",
+                "pd_jp_neon_adultshop_browse_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起逛成人用品店。",
+                "pd_jp_neon_adultshop_browse_Joined_2": "$self$轻快地站到$target$旁边：“正好我也想看看这边新上了什么款式。”",
+                "pd_jp_neon_adultshop_browse_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你逛成人用品店了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_neon_adultshop_browse_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢看。”",
+                "pd_jp_neon_adultshop_browse_Join_doer_1": "“来得正好，$target$，两个人一起挑还热闹些。”$self$往旁边让出一点空位招呼道。",
+                "pd_jp_neon_adultshop_browse_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手：“快来看看，这排新上的情趣内衣款式还挺大胆的。”",
+                "pd_jp_neon_adultshop_browse_Join_fb_1": "“来吧，一起逛成人用品店正好。”$self$朝$target$笑了笑。",
+                "pd_jp_neon_adultshop_browse_JoinFailed_doer_1": "“不好意思啊$target$，这边过道太窄挤不下了，下次再一起逛吧。”$self$带着歉意摆摆手。",
+                "pd_jp_neon_adultshop_browse_JoinFailed_doer_2": "$self$停顿了一下，“现在人有点多，不太方便凑一块儿，只能先这样了。”",
+                "pd_jp_neon_adultshop_browse_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_neon_adultshop_browse_5": "$self$拍了拍手，朝$target$偏了偏头：“我看完这排了，你那边挑得怎么样？”",
+                "jp_neon_adultshop_browse_6": "“这种店的灯光晃得人眼花，挑久了反倒拿不定主意。”$self$移开视线，准备往过道外走。",
+                "jp_neon_adultshop_browse_Ongoing_3": "“别光站着看我呀，$target$，这种店里哪有什么好害臊的，想看什么自己拿。”$self$把包装翻到背面。",
+                "jp_neon_adultshop_browse_Ongoing_4": "$self$顺手摸了摸展示用的硅胶假肉棒质感，随口朝$target$评价了一句：“比想象中软和不少。”",
+                "jp_neon_adultshop_browse_7": "$self$站久了觉得小腿有点发酸，草草扫完最后两排玩具就收手了。",
+                "jp_neon_adultshop_browse_8": "“有些道具尺寸看着也太夸张了，真用起来不会吃不消吗……”$self$暗自摇了摇头。",
+                "jp_neon_adultshop_browse_9": "$self$仔细看完那盒情趣内衣的背面图示，脸颊微热，小声嘀咕：“设计得还挺直白。”",
+                "jp_neon_adultshop_browse_10": "“原来润滑液还分这么多黏稠度，今天算长见识了。”$self$把试用品轻轻放稳。",
+                "jp_neon_adultshop_browse_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你挑东西了。”$self$停下脚步，礼貌地退开。",
+                "jp_neon_adultshop_browse_Join_Refused_2": "“行，那你慢慢逛，我去别处看看。”$self$干脆地转过身。",
+                "jp_neon_adultshop_browse_Join_Refused_3": "$self$收住步子：“没事，不打扰你了。”",
+                "pd_jp_neon_adultshop_browse_JoinFailed_doer_3": "“真不巧，这边不太好再加人，你先去别的区看看？”$self$略带抱歉地看了$target$一眼。",
+                "jp_neon_adultshop_browse_Begin_3": "$self$瞄了眼旁边摆着跳蛋和假肉棒的玻璃柜，偏头问$target$：“你平时来这种店，一般看哪一类？”",
+                "jp_neon_adultshop_browse_Begin_4": "“既来之则安之，反正店里也没几个外人，慢慢逛吧。”$self$说着往陈列玩具的架子走近半步。",
+                "jp_neon_adultshop_browse_Tryjoin_1": "$self$朝货架瞥了一眼：“正好路过，方便一起看看吗？”",
+                "jp_neon_adultshop_browse_Tryjoin_2": "“一个人挑多没意思，方便算我一个吗？”$self$走近了些问道。",
+                "jp_neon_adultshop_browse_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边，一起打量起货架。",
+                "jp_neon_adultshop_browse_Joined_2": "“那咱们一起参谋参谋，省得买回去不合适。”$self$兴致勃勃地指了指前方的展示柜。",
+                "pd_jp_neon_adultshop_browse_Join_doer_3": "“正好我拿不定主意呢，你来帮我参谋两眼。”$self$朝$target$扬了扬下巴。",
+                "jp_neon_adultshop_browse_Tryjoin_3": "“反正一个人逛这种店也怪闷的，介意搭个伴吗？”$self$顺手拿起货架边的小册子问。",
+                "jp_neon_adultshop_browse_Joined_3": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边，一起挑拣起架上的东西。",
+                "jp_neon_adultshop_browse_Joined_4": "$self$站到$target$身侧，朝货架扬了扬下巴：“走吧，先从服饰区还是玩具区看起？”",
+                "jp_neon_adultshop_browse_Joined_5": "“有人一起逛确实自在多了，有好东西互相推荐一下。”$self$笑着说道。",
+                "jp_neon_adultshop_browse_Join_Refused_4": "“啊，不方便的话没关系，那我就不打扰你挑选了。”$self$停下脚步，礼貌地退开。",
+                "jp_neon_adultshop_browse_Join_Refused_5": "“懂了懂了，这种东西确实还是自己挑比较自在，那我先走一步。”$self$摆摆手。",
+                "jp_neon_adultshop_browse_11": "$self$指了指货架上一排震动棒的型号说明，对$target$调侃道：“有些款看着挺小巧，马达劲头倒标得挺猛。”",
+                "jp_neon_adultshop_browse_12": "“润滑液和套子的种类真够全的，有几款味道还怪好闻的。”$self$把样品瓶盖拧回去。",
+                "jp_neon_adultshop_browse_Interrupt_1": "“呀，$target$？真巧，你也来这儿挑东西？”$self$把刚拿起来的包装盒放回架上，神色自然地打了声招呼。",
+                "jp_neon_adultshop_browse_Interrupt_2": "$self$扭头看见$target$，轻笑了一声：“别盯着我看呀，大家都是成年人，逛逛又怎么了。”",
+                "jp_neon_adultshop_browse_Interrupt_3": "“哟，$target$，你来的正好，帮我看看这排蕾丝款怎么样？”$self$随手朝货架扬了扬下巴。"
             }
         }
     }

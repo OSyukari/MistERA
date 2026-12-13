@@ -8,6 +8,117 @@
                     "template": "commandResult",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestVagina_onTarget_fainted_st_1",
+                                "pd_com_furniture_ingestVagina_onTarget_fainted_st_2",
+                                "pd_com_furniture_ingestVagina_onTarget_fainted_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestVagina_onTarget_fainted_recv_1",
+                                        "pd_com_furniture_ingestVagina_onTarget_fainted_recv_2",
+                                        "pd_com_furniture_ingestVagina_onTarget_fainted_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestVagina_onTarget_sleeping_st_1",
+                                "pd_com_furniture_ingestVagina_onTarget_sleeping_st_2",
+                                "pd_com_furniture_ingestVagina_onTarget_sleeping_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestVagina_onTarget_sleeping_recv_1",
+                                        "pd_com_furniture_ingestVagina_onTarget_sleeping_recv_2",
+                                        "pd_com_furniture_ingestVagina_onTarget_sleeping_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestVagina_onTarget_timestop_st_1",
+                                "pd_com_furniture_ingestVagina_onTarget_timestop_st_2",
+                                "pd_com_furniture_ingestVagina_onTarget_timestop_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestVagina_onTarget_timestop_recv_1",
+                                        "pd_com_furniture_ingestVagina_onTarget_timestop_recv_2",
+                                        "pd_com_furniture_ingestVagina_onTarget_timestop_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
@@ -15,7 +126,45 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestVagina_onTarget_1"
+                                "com_furniture_ingestVagina_onTarget_1",
+                                "com_furniture_ingestVagina_onTarget_3",
+                                "com_furniture_ingestVagina_onTarget_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestVagina_onTarget_restrained_1",
+                                        "pd_com_furniture_ingestVagina_onTarget_restrained_2",
+                                        "pd_com_furniture_ingestVagina_onTarget_restrained_3"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestVagina_onTarget_woken_1",
+                                        "pd_com_furniture_ingestVagina_onTarget_woken_2",
+                                        "pd_com_furniture_ingestVagina_onTarget_woken_3"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +175,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestVagina_onTarget_2"
+                                "com_furniture_ingestVagina_onTarget_2",
+                                "com_furniture_ingestVagina_onTarget_5",
+                                "com_furniture_ingestVagina_onTarget_6"
                             ]
                         }
                     ]
@@ -39,6 +190,117 @@
                     "template": "commandAct",
                     "variants": [
                         {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "fainted",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_st_1",
+                                "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_st_2",
+                                "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（fainted） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_recv_1",
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_recv_2",
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "_comment": "sleeping",
+                            "extraSelfPortraitTags": [
+                                "sleeping",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_st_1",
+                                "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_st_2",
+                                "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（sleeping） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_recv_1",
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_recv_2",
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_st_1",
+                                "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_st_2",
+                                "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_st_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（timestop） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_recv_1",
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_recv_2",
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_recv_3"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "requireSelfReceiver": true,
                             "requirement": {
                                 "requireSelfAction": false,
@@ -46,7 +308,28 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestVagina_onTarget_Begin_1"
+                                "com_furniture_ingestVagina_onTarget_Begin_1",
+                                "com_furniture_ingestVagina_onTarget_Begin_3",
+                                "com_furniture_ingestVagina_onTarget_Begin_4"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_restrained_1",
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_restrained_2",
+                                        "pd_com_furniture_ingestVagina_onTarget_Begin_restrained_3"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -57,7 +340,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestVagina_onTarget_Begin_2"
+                                "com_furniture_ingestVagina_onTarget_Begin_2",
+                                "com_furniture_ingestVagina_onTarget_Begin_5",
+                                "com_furniture_ingestVagina_onTarget_Begin_6"
                             ]
                         }
                     ]
@@ -77,7 +362,9 @@
                             },
                             "_comment": "受方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestVagina_onTarget_Ongoing_1"
+                                "com_furniture_ingestVagina_onTarget_Ongoing_1",
+                                "com_furniture_ingestVagina_onTarget_Ongoing_3",
+                                "com_furniture_ingestVagina_onTarget_Ongoing_4"
                             ]
                         },
                         {
@@ -88,7 +375,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_ingestVagina_onTarget_Ongoing_2"
+                                "com_furniture_ingestVagina_onTarget_Ongoing_2",
+                                "com_furniture_ingestVagina_onTarget_Ongoing_5",
+                                "com_furniture_ingestVagina_onTarget_Ongoing_6"
                             ]
                         }
                     ]
@@ -107,7 +396,9 @@
                             },
                             "_comment": "说话者拒绝下令，并向下令者回应",
                             "responses": [
-                                "com_furniture_ingestVagina_onTarget_Refuse_1"
+                                "com_furniture_ingestVagina_onTarget_Refuse_1",
+                                "com_furniture_ingestVagina_onTarget_Refuse_8",
+                                "com_furniture_ingestVagina_onTarget_Refuse_9"
                             ]
                         },
                         {
@@ -118,7 +409,9 @@
                             },
                             "_comment": "受方 ｜ 拒绝",
                             "responses": [
-                                "com_furniture_ingestVagina_onTarget_Refuse_2"
+                                "com_furniture_ingestVagina_onTarget_Refuse_2",
+                                "com_furniture_ingestVagina_onTarget_Refuse_4",
+                                "com_furniture_ingestVagina_onTarget_Refuse_5"
                             ]
                         },
                         {
@@ -129,7 +422,9 @@
                             },
                             "_comment": "施方（被受方拒绝后）",
                             "responses": [
-                                "com_furniture_ingestVagina_onTarget_Refuse_3"
+                                "com_furniture_ingestVagina_onTarget_Refuse_3",
+                                "com_furniture_ingestVagina_onTarget_Refuse_6",
+                                "com_furniture_ingestVagina_onTarget_Refuse_7"
                             ]
                         }
                     ]
@@ -140,15 +435,78 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "com_furniture_ingestVagina_onTarget_1": "(unimplemented)",
-                "com_furniture_ingestVagina_onTarget_2": "(unimplemented)",
-                "com_furniture_ingestVagina_onTarget_Begin_1": "(unimplemented)",
-                "com_furniture_ingestVagina_onTarget_Begin_2": "(unimplemented)",
-                "com_furniture_ingestVagina_onTarget_Ongoing_1": "(unimplemented)",
-                "com_furniture_ingestVagina_onTarget_Ongoing_2": "(unimplemented)",
-                "com_furniture_ingestVagina_onTarget_Refuse_1": "(unimplemented)",
-                "com_furniture_ingestVagina_onTarget_Refuse_2": "(unimplemented)",
-                "com_furniture_ingestVagina_onTarget_Refuse_3": "(unimplemented)"
+                "com_furniture_ingestVagina_onTarget_1": "“唔……凉凉的液体全流进深处了，小穴里面变得好涨……”$self$咬着唇轻喘，媚肉一缩一缩地把东西裹住。",
+                "com_furniture_ingestVagina_onTarget_2": "“好了，全挤进去了。小穴里现在是不是又滑又凉？”$self$抽出手指，看着$target$泛红的阴唇间正往外冒着液体。",
+                "com_furniture_ingestVagina_onTarget_Begin_1": "“唔……好冰，别一下全挤进小穴里。”$self$感觉到湿凉的管口抵住阴唇，腿心下意识地缩了缩。",
+                "com_furniture_ingestVagina_onTarget_Begin_2": "“腿再张开些，$target$，我先把这东西给你小穴挤进去。”$self$一手拨开对方湿软的阴唇，把冰凉的管嘴抵在穴口。",
+                "com_furniture_ingestVagina_onTarget_Ongoing_1": "“唔……别、别看这边啊，$target$……”被旁观者盯着往小穴里灌东西的模样，$self$羞耻得把脸埋进臂弯。",
+                "com_furniture_ingestVagina_onTarget_Ongoing_2": "$self$余光瞥见一旁注视着的$target$，手下故意放慢动作，把液体一点点往穴口深处挤：“要看着就看清楚点。”",
+                "com_furniture_ingestVagina_onTarget_Refuse_1": "“这种事凭什么听你的？要灌你自己去弄！”$self$冷着脸把东西往桌上一放，冲$target$摆了摆手。",
+                "com_furniture_ingestVagina_onTarget_Refuse_2": "“别拿那种东西往我小穴里灌！”$self$一把推开$target$的手，并拢双腿退开一步。",
+                "com_furniture_ingestVagina_onTarget_Refuse_3": "“行吧，你不愿意就算了，我收起来就是。”$self$啧了一声，把拿着东西的手收了回来。",
+                "pd_com_furniture_ingestVagina_onTarget_timestop_st_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_ingestVagina_onTarget_timestop_st_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_furniture_ingestVagina_onTarget_timestop_recv_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_ingestVagina_onTarget_timestop_recv_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_furniture_ingestVagina_onTarget_sleeping_st_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_furniture_ingestVagina_onTarget_sleeping_st_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_furniture_ingestVagina_onTarget_sleeping_recv_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_furniture_ingestVagina_onTarget_sleeping_recv_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_furniture_ingestVagina_onTarget_fainted_st_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_furniture_ingestVagina_onTarget_fainted_st_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_furniture_ingestVagina_onTarget_fainted_recv_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_furniture_ingestVagina_onTarget_fainted_recv_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_furniture_ingestVagina_onTarget_restrained_1": "“哈啊……被绑着什么都做不了，小穴里全被灌满滑溜溜的东西了……”$self$喘着气，脸色尴尬又恼火。",
+                "pd_com_furniture_ingestVagina_onTarget_restrained_2": "$self$被绑在原地无力反抗，只能任由灌进去的液体混着淫水顺着大腿根往外流，心里又急又羞。",
+                "pd_com_furniture_ingestVagina_onTarget_woken_1": "“唔……刚才睡着了，怎么腿间湿漉漉的……”$self$迷迷糊糊睁开眼，看清是$target$后才慢慢回过神来。",
+                "pd_com_furniture_ingestVagina_onTarget_woken_2": "被小穴传来的冰凉滑腻感弄醒，$self$揉了揉惺忪的睡眼，虽有些意外，还是默许了$target$继续。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_st_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_st_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_recv_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_recv_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_st_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_st_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_recv_1": "$self$在睡梦中轻轻动了动睫毛，呼吸依旧绵长平稳，没有醒来。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_recv_2": "“唔嗯……”$self$含糊地呢喃了一声，翻了个微小的幅度又沉沉睡去。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_st_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_st_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_recv_1": "$self$仍处于昏迷之中，呼吸微弱而均匀，对身旁的动静毫无反应。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_recv_2": "失去意识的$self$软软地垂着头，对外界的触碰没有任何回应。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_restrained_1": "“唔……手脚被绑着动不了……$target$，你要往我小穴里灌什么东西？”$self$挣了挣束缚，语气发紧。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_restrained_2": "挣不开身上的绳索，$self$咬住下唇瞪着$target$，感到冰凉的管嘴正顶上紧闭的阴唇。",
+                "com_furniture_ingestVagina_onTarget_3": "湿滑的液体混着淫水在穴道里打转，$self$稍微一夹腿就发出细碎的咕啾声，阴蒂也跟着发痒。",
+                "com_furniture_ingestVagina_onTarget_4": "“好满……总觉得随时会漏出来似的。”$self$红着脸扶住腰，感受着阴唇间湿漉漉的触感。",
+                "com_furniture_ingestVagina_onTarget_Begin_3": "$self$稍微把腿往外挪开些，红着脸小声叮嘱：“先在穴口外面抹开一点再往里推嘛。”",
+                "com_furniture_ingestVagina_onTarget_Begin_4": "冰凉的触感贴上湿软的穴口时，$self$轻吸了口气：“好……我尽量放松，你慢点。”",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_recv_3": "在凝滞的时间里，$self$僵立在原地，对紧贴上阴唇的触感一无所知。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_st_3": "$self$呼吸均匀地熟睡着，双腿微微松散着，对腿间凑近的动静毫无防备。",
+                "com_furniture_ingestVagina_onTarget_Refuse_4": "$self$嫌弃地皱起眉，拉下衣摆遮住腿心：“我才不要往下面挤这种东西，你自己留着用吧。”",
+                "com_furniture_ingestVagina_onTarget_Refuse_5": "“走开啦，谁准你往我小穴里灌东西的！”$self$红着脸瞪了$target$一眼，干脆转过身去。",
+                "pd_com_furniture_ingestVagina_onTarget_restrained_3": "“唔……好凉好满，别再往里按了……”$self$挣动了两下束缚，腿间却发出羞人的水声。",
+                "com_furniture_ingestVagina_onTarget_Ongoing_3": "湿凉的液体正往穴道深处钻，$self$红着眼尾瞥向旁观的$target$，想合拢双腿却根本合不上。",
+                "com_furniture_ingestVagina_onTarget_Ongoing_4": "“哈啊……这副样子被$target$全看光了……”$self$喘着粗气，腿根因羞耻和刺激微微发抖。",
+                "com_furniture_ingestVagina_onTarget_Refuse_6": "$self$挑了下眉，顺手收好东西：“你不想用就算了，本来还想帮你润润小穴的。”",
+                "com_furniture_ingestVagina_onTarget_Refuse_7": "“既然你这么抗拒，那这次就不勉强了。”$self$耸了耸肩，把东西放到一旁。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_st_3": "$self$昏沉地瘫软在原地，对腿间冰凉湿滑的触碰毫无知觉。",
+                "pd_com_furniture_ingestVagina_onTarget_sleeping_st_3": "$self$呼吸均匀地熟睡着，双腿微微松散着，对腿间凑近的动静毫无防备。",
+                "pd_com_furniture_ingestVagina_onTarget_timestop_recv_3": "在凝滞的时间里，$self$僵立在原地，对紧贴上阴唇的触感一无所知。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_sleeping_recv_3": "$self$呼吸均匀地熟睡着，双腿微微松散着，对腿间凑近的动静毫无防备。",
+                "com_furniture_ingestVagina_onTarget_Refuse_8": "$self$皱起眉看着$target$：“别拿这种下流的命令来使唤我，我不干。”",
+                "com_furniture_ingestVagina_onTarget_Refuse_9": "“抱歉，$target$，我可没有帮人往小穴里挤东西的义务。”$self$说完便收起手站到了一边。",
+                "com_furniture_ingestVagina_onTarget_5": "$self$用指腹在$target$湿漉漉的穴口搅弄了两下，混着淫水发出黏腻的水声：“嗯，真够滑的，待会儿肯定很好插。”",
+                "com_furniture_ingestVagina_onTarget_6": "“别夹那么紧，都要把里面的东西挤出来了。”$self$轻拍了下$target$的大腿内侧，指尖还沾着湿滑的液珠。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_timestop_st_3": "在凝滞的时间里，$self$僵立在原地，对紧贴上阴唇的触感一无所知。",
+                "pd_com_furniture_ingestVagina_onTarget_woken_3": "“嗯……？你往我小穴里灌了什么……”$self$刚醒过来还有些发懵，感受到穴道里流动的液体后脸一下子红了。",
+                "pd_com_furniture_ingestVagina_onTarget_fainted_st_3": "$self$昏沉地瘫软在原地，对腿间冰凉湿滑的触碰毫无知觉。",
+                "pd_com_furniture_ingestVagina_onTarget_timestop_st_3": "在凝滞的时间里，$self$僵立在原地，对紧贴上阴唇的触感一无所知。",
+                "com_furniture_ingestVagina_onTarget_Ongoing_5": "“别光在旁边站着看呀，$target$。”$self$一边继续往里送着东西，一边朝旁观者扬了扬下巴。",
+                "com_furniture_ingestVagina_onTarget_Ongoing_6": "发现$target$在旁边看着，$self$动作顿了半拍，随即更用力地按住管身往里挤压，湿滑的声响在空气里格外清楚。",
+                "pd_com_furniture_ingestVagina_onTarget_sleeping_recv_3": "$self$呼吸均匀地熟睡着，双腿微微松散着，对腿间凑近的动静毫无防备。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_restrained_3": "“别往里面挤……！”$self$扭动着想躲，被绑住的双腿却合不拢，只能任由那只手掰开腿心。",
+                "com_furniture_ingestVagina_onTarget_Begin_5": "$self$用指尖在$target$的阴蒂和穴口揉了揉：“先放松点再往里推，待会儿才不会不舒服。”",
+                "com_furniture_ingestVagina_onTarget_Begin_6": "“乖，别夹那么紧。”$self$低声哄着，稳稳拿住东西对准了$target$的小穴。",
+                "pd_com_furniture_ingestVagina_onTarget_Begin_fainted_recv_3": "$self$昏沉地瘫软在原地，对腿间冰凉湿滑的触碰毫无知觉。",
+                "pd_com_furniture_ingestVagina_onTarget_fainted_recv_3": "$self$昏沉地瘫软在原地，对腿间冰凉湿滑的触碰毫无知觉。"
             }
         }
     }

@@ -1,0 +1,351 @@
+{
+  "order": 50,
+  "data": [
+    {
+      "id": 41165831,
+      "name": "Unchained Soul of Sharvara",
+      "type": "Effect Monster",
+      "tags": [
+        "Soul",
+        "Unchained"
+      ],
+      "abilities": [
+        {
+          "id": "extend",
+          "from": "Hand",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "phase": "Main",
+          "target": {
+            "zone": "Monster",
+            "also": [
+              "BackRow"
+            ],
+            "filter": {
+              "race": "Fiend"
+            },
+            "side": "Mine",
+            "faceDownOr": true
+          },
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Target",
+              "to": "Graveyard",
+              "reason": "Destroy"
+            },
+            {
+              "$type": "Move",
+              "use": "Source",
+              "to": "Monster",
+              "reason": "Summon",
+              "ifSuccess": true
+            },
+            {
+              "$type": "Rule",
+              "kind": "Restrict",
+              "ifSuccess": true,
+              "whileSource": true,
+              "allow": {
+                "race": "Fiend"
+              }
+            }
+          ]
+        },
+        {
+          "id": "set",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "timing": "Trigger",
+          "on": "SentToGrave",
+          "eventSelf": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "BackRow",
+              "reason": "Set",
+              "choice": {
+                "zone": "Deck",
+                "filter": {
+                  "tag": "Unchained",
+                  "spellTrap": true
+                },
+                "side": "Mine"
+              }
+            }
+          ]
+        }
+      ],
+      "race": "Fiend",
+      "attribute": "FIRE",
+      "atk": 2000,
+      "level": 6,
+      "def": 1500
+    },
+    {
+      "id": 80801743,
+      "name": "Abominable Chamber of the Unchained",
+      "type": "Trap Card",
+      "tags": [
+        "Unchained"
+      ],
+      "abilities": [
+        {
+          "id": "summon",
+          "from": "BackRow",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "play": true,
+          "dispose": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Monster",
+              "reason": "Summon",
+              "choice": {
+                "zone": "Hand",
+                "also": [
+                  "Graveyard"
+                ],
+                "filter": {
+                  "tag": "Unchained",
+                  "monster": true
+                },
+                "side": "Mine",
+                "revivable": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "replace",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "timing": "Trigger",
+          "on": "Destroyed",
+          "eventSelf": true,
+          "wasSet": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Monster",
+              "reason": "Summon",
+              "choice": {
+                "zone": "Deck",
+                "filter": {
+                  "tag": "Unchained",
+                  "monster": true
+                },
+                "side": "Mine"
+              }
+            }
+          ]
+        }
+      ],
+      "race": "Normal"
+    },
+    {
+      "id": 24269961,
+      "name": "Unchained Soul Lord of Yama",
+      "type": "Link Monster",
+      "tags": [
+        "Soul",
+        "Unchained"
+      ],
+      "abilities": [
+        {
+          "id": "find",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Trigger",
+          "on": "Special",
+          "eventSelf": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Hand",
+              "reason": "Move",
+              "choice": {
+                "zone": "Deck",
+                "also": [
+                  "Graveyard"
+                ],
+                "filter": {
+                  "tag": "Unchained",
+                  "monster": true
+                },
+                "side": "Mine"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revive",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "timing": "Trigger",
+          "on": "Destroyed",
+          "eventSelf": false,
+          "eventSide": "Mine",
+          "alreadyPresent": true,
+          "cost": {
+            "zone": "Graveyard",
+            "side": "Mine",
+            "self": true
+          },
+          "payTo": "Banished",
+          "payAs": "Banish",
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Monster",
+              "reason": "Summon",
+              "choice": {
+                "zone": "Hand",
+                "also": [
+                  "Graveyard"
+                ],
+                "filter": {
+                  "race": "Fiend"
+                },
+                "side": "Mine",
+                "revivable": true
+              }
+            },
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Graveyard",
+              "reason": "Destroy",
+              "choice": {
+                "zone": "Monster",
+                "also": [
+                  "BackRow"
+                ],
+                "side": "Mine"
+              },
+              "optional": true,
+              "ifSuccess": true
+            }
+          ]
+        }
+      ],
+      "race": "Fiend",
+      "attribute": "DARK",
+      "atk": 2000,
+      "linkRating": 2,
+      "linkMarkers": 5,
+      "recipe": {
+        "kind": "Link",
+        "min": 2,
+        "max": 2,
+        "roles": [
+          {
+            "min": 2,
+            "max": 2,
+            "anyOf": [
+              {
+                "race": "Fiend"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 67680512,
+      "name": "Unchained Soul of Rage",
+      "type": "Link Monster",
+      "tags": [
+        "Soul",
+        "Unchained"
+      ],
+      "abilities": [
+        {
+          "id": "link",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "phase": "Main",
+          "timing": "Fast",
+          "opponentTurn": true,
+          "target": {
+            "zone": "Monster",
+            "side": "Opponent",
+            "faceUp": true,
+            "special": true
+          },
+          "steps": [
+            {
+              "$type": "LinkWithTarget",
+              "use": "Choose",
+              "choice": {
+                "zone": "ExtraDeck",
+                "filter": {
+                  "type": "Link Monster",
+                  "attribute": "DARK",
+                  "exceptId": 67680512
+                },
+                "side": "Mine"
+              }
+            }
+          ]
+        },
+        {
+          "id": "retrieve",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "timing": "Trigger",
+          "on": "Destroyed",
+          "eventSelf": true,
+          "onFieldBefore": true,
+          "target": {
+            "zone": "Graveyard",
+            "filter": {
+              "race": "Fiend",
+              "exceptId": 67680512
+            },
+            "side": "Mine"
+          },
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Target",
+              "to": "Hand",
+              "reason": "Move"
+            }
+          ]
+        }
+      ],
+      "race": "Fiend",
+      "attribute": "DARK",
+      "atk": 1800,
+      "linkRating": 2,
+      "linkMarkers": 130,
+      "recipe": {
+        "kind": "Link",
+        "min": 2,
+        "max": 2,
+        "roles": [
+          {
+            "min": 1,
+            "max": 1,
+            "anyOf": [
+              {
+                "tag": "Soul"
+              }
+            ]
+          },
+          {
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
+    }
+  ]
+}

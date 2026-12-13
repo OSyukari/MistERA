@@ -54,6 +54,7 @@
                                     }
                                 },
                                 "displayName": "com_tattoo_fit_chest_self",
+                                "kojoID": "com_tattoo_fit_chest_self",
                                 "useBaseDescription": false,
                                 "description_begin": {
                                     "Entries": [
@@ -102,7 +103,8 @@
                                         "treatDoerAsReceiver": false
                                     }
                                 },
-                                "displayName": "com_tattoo_fit_chest_onTarget"
+                                "displayName": "com_tattoo_fit_chest_onTarget",
+                                "kojoID": "com_tattoo_fit_chest_onTarget"
                             }
                         ],
                         "AcceptanceCheck": {
@@ -238,6 +240,7 @@
                                     }
                                 },
                                 "displayName": "com_tattoo_fit_arm_self",
+                                "kojoID": "com_tattoo_fit_arm_self",
                                 "useBaseDescription": false,
                                 "description_begin": {
                                     "Entries": [
@@ -286,7 +289,8 @@
                                         "treatDoerAsReceiver": false
                                     }
                                 },
-                                "displayName": "com_tattoo_fit_arm_onTarget"
+                                "displayName": "com_tattoo_fit_arm_onTarget",
+                                "kojoID": "com_tattoo_fit_arm_onTarget"
                             }
                         ],
                         "AcceptanceCheck": {
@@ -423,6 +427,7 @@
                                     }
                                 },
                                 "displayName": "com_tattoo_fit_lower_self",
+                                "kojoID": "com_tattoo_fit_lower_self",
                                 "useBaseDescription": false,
                                 "description_begin": {
                                     "Entries": [
@@ -471,7 +476,8 @@
                                         "treatDoerAsReceiver": false
                                     }
                                 },
-                                "displayName": "com_tattoo_fit_lower_onTarget"
+                                "displayName": "com_tattoo_fit_lower_onTarget",
+                                "kojoID": "com_tattoo_fit_lower_onTarget"
                             }
                         ],
                         "AcceptanceCheck": {

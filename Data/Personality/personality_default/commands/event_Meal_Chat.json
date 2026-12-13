@@ -1,0 +1,150 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Meal_Chat",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_marriage",
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "_comment": "亲密关系｜餐桌闲聊回应",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_Meal_Chat_intimate_1",
+                                "pd_Meal_Chat_intimate_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeGTE": "Like"
+                            },
+                            "_comment": "好感以上｜餐桌闲聊回应",
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_Meal_Chat_like_1",
+                                "pd_Meal_Chat_like_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底｜餐桌闲聊回应",
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_Meal_Chat_1",
+                                "pd_Meal_Chat_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "Meal_Chat_Approach",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireRelationshipTypes": [
+                                    "relationship_couple",
+                                    "relationship_marriage",
+                                    "relationship_fwb"
+                                ]
+                            },
+                            "_comment": "亲密关系｜主动找对方搭话",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_Meal_Chat_Approach_intimate_1",
+                                "pd_Meal_Chat_Approach_intimate_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "requireSelfAttitudeGTE": "Like"
+                            },
+                            "_comment": "好感以上｜主动找对方搭话",
+                            "extraSelfPortraitTags": [
+                                "resting",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_Meal_Chat_Approach_like_1",
+                                "pd_Meal_Chat_Approach_like_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "兜底｜主动找对方搭话",
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_Meal_Chat_Approach_1",
+                                "pd_Meal_Chat_Approach_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_Meal_Chat_intimate_1": "「嘻嘻，跟你边吃边聊，感觉平常的饭菜都变香了呢。」",
+                "pd_Meal_Chat_intimate_2": "「真的假的呀？那你待会儿可要再多跟我说说！」",
+                "pd_Meal_Chat_like_1": "「哈哈，难怪呢！和你聊天时间过得真快。」",
+                "pd_Meal_Chat_like_2": "「嗯嗯，我也是这么想的！来，别光顾着说，多吃点菜。」",
+                "pd_Meal_Chat_1": "「哦，原来是这样啊……边吃边聊也挺不错的。」",
+                "pd_Meal_Chat_2": "「嗯，饭菜趁热吃最好，慢慢来吧。」",
+                "pd_Meal_Chat_Approach_intimate_1": "「干嘛一个人埋头吃呀，陪我聊聊天嘛～」",
+                "pd_Meal_Chat_Approach_intimate_2": "「今天的菜味道怎么样？我正好坐你旁边，聊聊今天的事吧。」",
+                "pd_Meal_Chat_Approach_like_1": "「难得凑在一桌吃饭，不介意我跟你聊几句吧？」",
+                "pd_Meal_Chat_Approach_like_2": "「看你吃得挺安静的，今天过得顺心吗？」",
+                "pd_Meal_Chat_Approach_1": "「正好同桌，随便聊聊解解闷吧？」",
+                "pd_Meal_Chat_Approach_2": "「这顿饭还合你胃口吗？一个人吃怪冷清的。」"
+            }
+        }
+    }
+}

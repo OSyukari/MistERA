@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_park_sandpit_1"
+                                "jp_park_sandpit_1",
+                                "jp_park_sandpit_5",
+                                "jp_park_sandpit_6"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_park_sandpit_2"
+                                        "jp_park_sandpit_2",
+                                        "jp_park_sandpit_11",
+                                        "jp_park_sandpit_12"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_park_sandpit_3"
+                                "jp_park_sandpit_3",
+                                "jp_park_sandpit_7",
+                                "jp_park_sandpit_8"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_park_sandpit_4"
+                                        "jp_park_sandpit_4",
+                                        "jp_park_sandpit_9",
+                                        "jp_park_sandpit_10"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_park_sandpit_Begin_1"
+                                "jp_park_sandpit_Begin_1",
+                                "jp_park_sandpit_Begin_3",
+                                "jp_park_sandpit_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_park_sandpit_Ongoing_1"
+                                "jp_park_sandpit_Ongoing_1",
+                                "jp_park_sandpit_Ongoing_3",
+                                "jp_park_sandpit_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,259 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_sandpit_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "jp_park_sandpit_Tryjoin_1",
+                                "pd_jp_park_sandpit_Tryjoin_2",
+                                "jp_park_sandpit_Tryjoin_2"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_park_sandpit_Tryjoin_3",
+                                "jp_park_sandpit_Tryjoin_4",
+                                "jp_park_sandpit_Tryjoin_5"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_sandpit_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pd_jp_park_sandpit_Joined_1",
+                                "pd_jp_park_sandpit_Joined_2",
+                                "jp_park_sandpit_Joined_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_park_sandpit_Joined_1",
+                                "jp_park_sandpit_Joined_1",
+                                "jp_park_sandpit_Joined_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_sandpit_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_jp_park_sandpit_Join_Refused_1",
+                                "pd_jp_park_sandpit_Join_Refused_2",
+                                "jp_park_sandpit_Join_Refused_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_park_sandpit_Join_Refused_1",
+                                "jp_park_sandpit_Join_Refused_2",
+                                "jp_park_sandpit_Join_Refused_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_sandpit_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_park_sandpit_Join_doer_1",
+                                "pd_jp_park_sandpit_Join_doer_2",
+                                "pd_jp_park_sandpit_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_sandpit_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_park_sandpit_JoinFailed_doer_1",
+                                "pd_jp_park_sandpit_JoinFailed_doer_2",
+                                "pd_jp_park_sandpit_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_park_sandpit_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_park_sandpit_Interrupt_1",
+                                "jp_park_sandpit_Interrupt_2",
+                                "jp_park_sandpit_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_park_sandpit_1": "(unimplemented)",
-                "jp_park_sandpit_2": "(unimplemented)",
-                "jp_park_sandpit_3": "(unimplemented)",
-                "jp_park_sandpit_4": "(unimplemented)",
-                "jp_park_sandpit_Begin_1": "(unimplemented)",
+                "jp_park_sandpit_1": "“哎呀，还是散了……”$self$盯着滑塌下去的沙堆叹了口气，转头对$target$摊摊手。",
+                "jp_park_sandpit_2": "“你看这边，总算没塌。”$self$松开手退后半步，拍了拍指缝里的沙粒给$target$看。",
+                "jp_park_sandpit_3": "“啧，又塌了一角……”$self$皱起眉，把散落的细沙重新拢到一起。",
+                "jp_park_sandpit_4": "“嗯，这样就挺像样了。”$self$满意地端详着自己堆出的形状，轻轻吁了口气。",
+                "jp_park_sandpit_Begin_1": "“$target$，你也想堆点什么吗？那我占这边。”$self$挽起袖子，在沙坑边缘蹲了下来。",
                 "jp_park_sandpit_Begin_2": "(unimplemented)",
-                "jp_park_sandpit_Ongoing_1": "(unimplemented)",
-                "jp_park_sandpit_Ongoing_2": "(unimplemented)"
+                "jp_park_sandpit_Ongoing_1": "“$target$？站着看多没意思，要不你也蹲下来试试？”$self$抽空抬头朝旁边瞥了一眼。",
+                "jp_park_sandpit_Ongoing_2": "(unimplemented)",
+                "pd_jp_park_sandpit_Tryjoin_1": "“$target$，你在在沙坑里玩吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_park_sandpit_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起在沙坑里玩怎么样？”",
+                "pd_jp_park_sandpit_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起在沙坑里玩。",
+                "pd_jp_park_sandpit_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了在沙坑里玩的节奏。",
+                "pd_jp_park_sandpit_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你在沙坑里玩了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_park_sandpit_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_jp_park_sandpit_Join_doer_1": "“来得正好，$target$，一起在沙坑里玩更有意思。”$self$挪出一点空位招呼道。",
+                "pd_jp_park_sandpit_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方加入。",
+                "pd_jp_park_sandpit_Join_fb_1": "“来吧，一起在沙坑里玩正好。”$self$朝$target$笑了笑。",
+                "pd_jp_park_sandpit_JoinFailed_doer_1": "“不好意思啊$target$，这边现在不太方便加人进沙坑，下次吧。”$self$带着歉意摆摆手。",
+                "pd_jp_park_sandpit_JoinFailed_doer_2": "$self$停顿了一下，“这会儿沙坑边挤不下这么多人了，只能先这样。”",
+                "pd_jp_park_sandpit_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_park_sandpit_Tryjoin_1": "“$target$，你在沙坑里玩吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_park_sandpit_Tryjoin_2": "“沙坑这边地方还挺宽敞的，$target$，不介意我也在旁边占一块吧？”$self$说着停在了沙坑边。",
+                "pd_jp_park_sandpit_Join_doer_3": "“这块沙地正好够两个人用，$target$，你站这边就行。”$self$往旁边让了半步。",
+                "jp_park_sandpit_5": "$self$把手里没捏住的沙子抖落，略显无奈地看向$target$：“这沙子太干了，怎么堆都挂不住。”",
+                "jp_park_sandpit_6": "“算了，今天就到这儿吧。”$self$搓了搓手上的沙粒，朝$target$偏了偏头。",
+                "jp_park_sandpit_Join_Refused_1": "“行，那你自己玩吧，我不凑热闹了。”$self$朝$target$摆了摆手，转身往旁边走去。",
+                "jp_park_sandpit_Joined_1": "$self$点点头，顺势在$target$身旁选了处沙地。",
+                "jp_park_sandpit_Joined_2": "“人多点确实热闹些，那我也开始了。”$self$轻松地说完便动起手来。",
+                "jp_park_sandpit_Ongoing_3": "$self$停下手里的动作，把旁边的沙地腾出一块给$target$看：“别光看着啊，沙子还挺细的。”",
+                "jp_park_sandpit_Ongoing_4": "“我只是随便打发时间，不用这么盯着我看吧。”$self$笑了笑，继续低头拍打沙堆。",
+                "jp_park_sandpit_Joined_3": "“谢啦，$target$，那我就在你旁边找块空地。”$self$心情不错地弯腰蹲了下来。",
+                "jp_park_sandpit_Begin_3": "$self$看了眼面前松软的沙地，冲$target$抬了抬下巴：“先说好，待会儿可别把沙子扬到我这边。”",
+                "jp_park_sandpit_Begin_4": "“好久没碰沙子了，手感还挺软的。”$self$试着抓了一把细沙，又扭头看了一眼$target$。",
+                "jp_park_sandpit_Join_Refused_2": "$self$略显尴尬地笑了笑：“抱歉打扰了，你继续。”",
+                "jp_park_sandpit_Join_Refused_3": "“嗯，那我再去别处转转。”$self$没再多留，顺着边上走开了。",
+                "jp_park_sandpit_7": "$self$低头看着手里留不住的干沙，嘟囔了一句：“果然还是缺了点水。”",
+                "jp_park_sandpit_8": "“算了，没堆成也没办法。”$self$站起身，拍了拍沾满沙子的手掌。",
+                "jp_park_sandpit_Tryjoin_3": "“$target$，你在沙坑里玩吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_park_sandpit_Tryjoin_4": "$self$停在沙坑外沿，朝$target$打量了一眼：“我能一起玩吗？”",
+                "jp_park_sandpit_Tryjoin_5": "“看你玩得挺专注的，介意多我一个吗？”$self$轻松地开口问了一句。",
+                "pd_jp_park_sandpit_JoinFailed_doer_3": "“抱歉，$target$，刚才没法多留出空位来，回头再一起玩。”$self$朝对方点了点头。",
+                "jp_park_sandpit_9": "$self$把边角多余的沙子拨开，低声自语道：“比刚才顺手多了。”",
+                "jp_park_sandpit_10": "看着稳稳立住的沙堆，$self$忍不住弯了弯嘴角，顺手拍掉膝盖上的沙尘。",
+                "jp_park_sandpit_11": "$self$把最后一点沙土压实，抬起头冲$target$笑了一下：“比我想的还要稳当。”",
+                "jp_park_sandpit_12": "“我这边差不多成型了，$target$，你那边弄得怎么样？”$self$顺手拂去手背上的沙灰。",
+                "jp_park_sandpit_Interrupt_1": "“哟，$target$，你也来公园逛逛？”$self$停下手上的动作，抬眼看向刚走近的人。",
+                "jp_park_sandpit_Interrupt_2": "$self$拍了拍手上的沙土，略有些意外地冲$target$打了个招呼：“正好路过这边？”",
+                "jp_park_sandpit_Interrupt_3": "“别笑话我啊，$target$，偶尔碰碰沙子还挺解压的。”$self$说着往旁边挪了半步。"
             }
         }
     }

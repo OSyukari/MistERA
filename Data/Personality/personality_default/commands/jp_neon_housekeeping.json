@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_neon_housekeeping_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_neon_housekeeping_5",
+                                        "jp_neon_housekeeping_6",
+                                        "jp_neon_housekeeping_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_neon_housekeeping_2"
+                                "jp_neon_housekeeping_2",
+                                "jp_neon_housekeeping_3",
+                                "jp_neon_housekeeping_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_neon_housekeeping_Ongoing_1"
+                                "jp_neon_housekeeping_Ongoing_1",
+                                "jp_neon_housekeeping_Ongoing_3",
+                                "jp_neon_housekeeping_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_neon_housekeeping_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_neon_housekeeping_Interrupt_1",
+                                "jp_neon_housekeeping_Interrupt_2",
+                                "jp_neon_housekeeping_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_neon_housekeeping_1": "(unimplemented)",
-                "jp_neon_housekeeping_2": "(unimplemented)",
-                "jp_neon_housekeeping_Ongoing_1": "(unimplemented)",
-                "jp_neon_housekeeping_Ongoing_2": "(unimplemented)"
+                "jp_neon_housekeeping_2": "“床单、台面和用品都规整好了，这间屋总算弄利索了。”$self$把抹布叠好放回提篮。",
+                "jp_neon_housekeeping_Ongoing_1": "$self$顺手把备品摆齐，瞥见$target$站在门口：“地板刚擦过还有点潮，先别踩进来。”",
+                "jp_neon_housekeeping_Ongoing_2": "(unimplemented)",
+                "jp_neon_housekeeping_3": "$self$扫了一眼整洁的房间，小声嘀咕：“赶在下一批客人进来前弄完，时间刚刚好。”",
+                "jp_neon_housekeeping_4": "“收拾完这一趟胳膊有点酸，先喘口气吧。”$self$随手拍了拍袖口上的灰。",
+                "jp_neon_housekeeping_Ongoing_3": "“我这儿正收拾房间呢，$target$你站着看半天，是有事找我？”$self$手下利落地抻平床角。",
+                "jp_neon_housekeeping_Ongoing_4": "$self$把用完的喷瓶放回篮里，对$target$道：“很快就能弄完，你稍微等一下。”",
+                "jp_neon_housekeeping_5": "“房间总算都理顺了，你那边应该也收尾了吧？”$self$把清洁用品放回篮子，转向$target$。",
+                "jp_neon_housekeeping_6": "$self$活动了一下酸痛的肩膀，对$target$笑道：“今天这屋子比想象中好收拾，没花太久。”",
+                "jp_neon_housekeeping_7": "“用品都补齐了，终于可以歇一会儿。”$self$冲$target$点了点头。",
+                "jp_neon_housekeeping_Interrupt_1": "“呀，$target$，我正整理这间房呢，没挡着你吧？”$self$停下手里的活看向门口。",
+                "jp_neon_housekeeping_Interrupt_2": "$self$往旁边让了半步，好让$target$看清通道：“有事找我吗？”",
+                "jp_neon_housekeeping_Interrupt_3": "“我这就快弄完了，$target$，你要用这间屋的话稍等两分钟。”$self$提醒了一句。"
             }
         }
     }

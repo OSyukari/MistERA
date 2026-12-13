@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_sports_center_filtration_service_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_sports_center_filtration_service_5",
+                                        "jp_sports_center_filtration_service_6",
+                                        "jp_sports_center_filtration_service_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_sports_center_filtration_service_2"
+                                "jp_sports_center_filtration_service_2",
+                                "jp_sports_center_filtration_service_3",
+                                "jp_sports_center_filtration_service_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_sports_center_filtration_service_Ongoing_1"
+                                "jp_sports_center_filtration_service_Ongoing_1",
+                                "jp_sports_center_filtration_service_Ongoing_3",
+                                "jp_sports_center_filtration_service_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sports_center_filtration_service_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_sports_center_filtration_service_Interrupt_1",
+                                "jp_sports_center_filtration_service_Interrupt_2",
+                                "jp_sports_center_filtration_service_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_sports_center_filtration_service_1": "(unimplemented)",
-                "jp_sports_center_filtration_service_2": "(unimplemented)",
-                "jp_sports_center_filtration_service_Ongoing_1": "(unimplemented)",
-                "jp_sports_center_filtration_service_Ongoing_2": "(unimplemented)"
+                "jp_sports_center_filtration_service_2": "“水压表和回水都正常了，这轮保养算过关。”$self$核对完最后一个阀门，轻声自语道。",
+                "jp_sports_center_filtration_service_Ongoing_1": "“$target$，机房里闷又吵，别站太靠近水泵。”$self$在机器嗡鸣声里提高嗓门提醒了一句。",
+                "jp_sports_center_filtration_service_Ongoing_2": "(unimplemented)",
+                "jp_sports_center_filtration_service_Ongoing_3": "$self$刚把过滤罐的反冲洗阀拧回原位，回头冲$target$摆摆手：“快弄好了，就差再看一眼压力。”",
+                "jp_sports_center_filtration_service_Ongoing_4": "“过滤系统一天不盯紧就不行，不然池水很快会浑。”$self$对着旁观的$target$说道。",
+                "jp_sports_center_filtration_service_3": "$self$听着水泵重新平稳运转的嗡嗡声，松了口气：“没出什么暗病就好。”",
+                "jp_sports_center_filtration_service_4": "“手上一股机油味和氯水味……”$self$合上记录本，搓了搓指尖准备去洗手。",
+                "jp_sports_center_filtration_service_5": "“过滤罐和水泵都跑顺了，$target$，你那边读数也正常吧？”$self$擦了擦手上的水渍问道。",
+                "jp_sports_center_filtration_service_6": "$self$把工具收进包里，朝$target$松了口气：“机房里真热，出去透口气吧。”",
+                "jp_sports_center_filtration_service_7": "“今天这几台设备还算听话，$target$，没耗费太多功夫。”$self$合上检修盖说道。",
+                "jp_sports_center_filtration_service_Interrupt_1": "“哎，$target$？机房里水气大，进来小心脚下管线。”$self$转过头大声招呼了一句。",
+                "jp_sports_center_filtration_service_Interrupt_2": "$self$刚关掉反冲洗开关，见$target$站在门口便问道：“找我有事吗？我这儿还要盯一会儿表。”",
+                "jp_sports_center_filtration_service_Interrupt_3": "“$target$，稍等我把这颗螺丝拧紧就出来，里面太吵了。”$self$朝来人抬了抬手。"
             }
         }
     }

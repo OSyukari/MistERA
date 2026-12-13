@@ -1,0 +1,111 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_beads_self_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_beads_self_Begin_self_1",
+                                "pb_com_bodyEquipment_fit_beads_self_Begin_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_beads_self_Begin_doer_1",
+                                "pb_com_bodyEquipment_fit_beads_self_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "com_bodyEquipment_fit_beads_self_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_beads_self_Refuse_order_1",
+                                "pb_com_bodyEquipment_fit_beads_self_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_beads_self_Refuse_self_1",
+                                "pb_com_bodyEquipment_fit_beads_self_Refuse_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "disappointed",
+                                "serious"
+                            ],
+                            "responses": [
+                                "pb_com_bodyEquipment_fit_beads_self_Refuse_doer_1",
+                                "pb_com_bodyEquipment_fit_beads_self_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_com_bodyEquipment_fit_beads_self_Begin_self_1": "「唔……一颗接一颗地推进后穴，每进去一颗都让人绷紧……」",
+                "pb_com_bodyEquipment_fit_beads_self_Begin_self_2": "「呼……总算全都塞进去了，里面一节一节的好明显。」",
+                "pb_com_bodyEquipment_fit_beads_self_Begin_doer_1": "「唔……当着你的面一颗颗塞进去，太难为情了……」",
+                "pb_com_bodyEquipment_fit_beads_self_Begin_doer_2": "「哈啊……都放进去了……」",
+                "pb_com_bodyEquipment_fit_beads_self_Refuse_order_1": "「让我自己塞拉珠？我拒绝。」",
+                "pb_com_bodyEquipment_fit_beads_self_Refuse_order_2": "「这种事我做不到。」",
+                "pb_com_bodyEquipment_fit_beads_self_Refuse_self_1": "「现在不想戴这个。」",
+                "pb_com_bodyEquipment_fit_beads_self_Refuse_self_2": "「算了吧。」",
+                "pb_com_bodyEquipment_fit_beads_self_Refuse_doer_1": "「不要，我拒绝。」",
+                "pb_com_bodyEquipment_fit_beads_self_Refuse_doer_2": "「那里不行。」"
+            }
+        }
+    }
+}

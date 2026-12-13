@@ -1,0 +1,56 @@
+/* The board determines the grid row height. Narrow screens use the existing
+   standalone panel height. Long history scrolls inside the available space. */
+.playing-duel #logPane {
+  contain:size;
+}
+.playing-duel #logPane #panel {
+  flex:1 1 0;
+  height:0;
+  min-height:0;
+  max-height:none;
+  overflow:hidden;
+}
+.playing-duel #logPane .live-section { flex-shrink:0 }
+.playing-duel .live-log {
+  flex:1 1 0;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  scrollbar-color:var(--border) var(--ink);
+}
+.playing-duel .live-event {
+  grid-template-columns:max-content minmax(0,1fr);
+  font-variant-numeric:tabular-nums;
+}
+.playing-duel .live-event b { min-width:2ch }
+.log-archive {
+  flex-basis:100%;
+  overflow-wrap:anywhere;
+  user-select:all;
+}
+.log-archive strong { display:block; color:var(--gold) }
+.bot-event .live-event { margin-bottom:0 }
+.bot-decision {
+  margin:0 4px 8px 16px;
+  padding:4px 8px;
+  border-left:2px solid var(--border);
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.bot-decision summary { cursor:pointer; color:var(--mint) }
+.bot-decision small { color:var(--muted); font-size:12px }
+.bot-decision summary small { margin-left:6px; white-space:nowrap }
+.bot-decision[open] { border-color:var(--mint) }
+.bot-decision p { margin:4px 0 }
+.bot-decision strong { display:block; margin-top:8px; color:var(--gold) }
+.bot-decision pre {
+  max-height:22vh;
+  overflow:auto;
+  margin:4px 0;
+  padding:6px;
+  background:var(--ink);
+  white-space:pre-wrap;
+  font-size:12px;
+}

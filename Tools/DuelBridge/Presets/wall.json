@@ -1,0 +1,15 @@
+{
+  "name": "Protected 4,000 DEF wall",
+  "description": "The defender has a simulated 4,000 DEF and battle destruction immunity. No removal is available.",
+  "deck": "EvilTwin.json",
+  "budget": 128,
+  "position": {
+    "turn": 2,
+    "opponentLife": 3000,
+    "cards": [
+      { "id": 27204311, "zone": "Monster", "stance": "Defense" },
+      { "id": 27204311, "zone": "Monster", "player": 1, "stance": "Defense", "def": 4000, "protectedBattle": true }
+    ]
+  },
+  "targets": [{ "label": "Keep Nibiru", "card": 27204311 }]
+}

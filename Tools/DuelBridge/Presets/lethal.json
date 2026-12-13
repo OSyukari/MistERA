@@ -1,0 +1,15 @@
+{
+  "name": "Open field · 1,800 LP",
+  "description": "Engraver can recycle a second copy to revive. Its battle position must be chosen at the summon.",
+  "deck": "EvilTwin.json",
+  "budget": 256,
+  "position": {
+    "turn": 2,
+    "opponentLife": 1800,
+    "cards": [
+      { "id": 60764609, "zone": "Graveyard" },
+      { "id": 60764609, "zone": "Graveyard" }
+    ]
+  },
+  "targets": [{ "label": "Bring Engraver back", "card": 60764609 }]
+}

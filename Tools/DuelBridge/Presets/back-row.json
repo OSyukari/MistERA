@@ -1,0 +1,17 @@
+{
+  "name": "Lil-la against a set card",
+  "description": "Lil-la has just been summoned beside Ki-sikil. Compare clearing the opponent's unknown back row now with giving up the trigger.",
+  "deck": "EvilTwin.json",
+  "position": {
+    "turn": 2,
+    "cards": [
+      { "id": 73810864, "zone": "Monster" },
+      { "id": 36326160, "zone": "Monster" },
+      { "id": 36326160, "zone": "Monster" },
+      { "id": 80801743, "zone": "BackRow", "player": 1, "set": true },
+      { "id": 14558128, "zone": "Hand", "player": 1 }
+    ]
+  },
+  "prefix": [{ "action": "summon", "card": 36609519, "materials": [73810864, 36326160] }],
+  "targets": [{ "label": "Trouble Sunny", "card": 93672138 }]
+}

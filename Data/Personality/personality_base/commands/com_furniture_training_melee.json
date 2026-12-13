@@ -12,6 +12,7 @@
                             "_comment": "自己（单人） → 自己",
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },

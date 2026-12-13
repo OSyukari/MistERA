@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_sports_center_inspect_equipment",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_inspect_equipment_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_inspect_equipment_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_sports_center_inspect_equipment_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_inspect_equipment_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "confident"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_sports_center_inspect_equipment_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "serious",
+                                "confident"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_sports_center_inspect_equipment_1": "发现两处螺丝松动得厉害，多花了不少时间加固。",
+                "pb_jp_sports_center_inspect_equipment_2": "蹲上蹲下检查完一整圈，膝盖有点发酸，$self$揉了揉腿。",
+                "pb_jp_sports_center_inspect_equipment_Ongoing_1": "$self$仔细测试每台器械的阻力与限位，把小问题当场拧紧修好。",
+                "pb_jp_sports_center_inspect_equipment_Ongoing_2": "$self$逐项在清单上打钩记录，一丝不苟。"
+            }
+        }
+    }
+}

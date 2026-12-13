@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_lick",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_toy_lick_self_1",
+                                "pd_com_toy_lick_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pd_com_toy_lick_doer_1",
+                                "pd_com_toy_lick_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_toy_lick_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_toy_lick_Refuse_self_1",
+                                "pd_com_toy_lick_Refuse_self_2"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（拒绝下令）",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pd_com_toy_lick_Refuse_order_1",
+                                "pd_com_toy_lick_Refuse_order_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_toy_lick_self_1": "「嗯唔……轻轻舔着玩具，总觉得嘴唇和身子都热起来了……」",
+                "pd_com_toy_lick_self_2": "「呼……像在练习一样，怪让人脸红的呢。」",
+                "pd_com_toy_lick_doer_1": "「呀……你在旁边看着我舔这个，好羞人呀……」",
+                "pd_com_toy_lick_doer_2": "「唔……别笑话我嘛，我会认真做的……」",
+                "pd_com_toy_lick_Refuse_order_1": "「让我去舔那种玩具给你看？！才不要呢！」",
+                "pd_com_toy_lick_Refuse_order_2": "「太羞耻了，我拒绝！」",
+                "pd_com_toy_lick_Refuse_self_1": "「现在不想舔这个啦。」",
+                "pd_com_toy_lick_Refuse_self_2": "「先算了吧。」"
+            }
+        }
+    }
+}

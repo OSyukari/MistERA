@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_shrine_omikuji_1"
+                                "jp_shrine_omikuji_1",
+                                "jp_shrine_omikuji_9",
+                                "jp_shrine_omikuji_10"
                             ],
                             "variants": [
                                 {
@@ -24,7 +26,9 @@
                                     },
                                     "_comment": "施方 ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_shrine_omikuji_2"
+                                        "jp_shrine_omikuji_2",
+                                        "jp_shrine_omikuji_5",
+                                        "jp_shrine_omikuji_6"
                                     ]
                                 }
                             ]
@@ -37,16 +41,21 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_shrine_omikuji_3"
+                                "jp_shrine_omikuji_3",
+                                "jp_shrine_omikuji_7",
+                                "jp_shrine_omikuji_8"
                             ],
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },
                                     "_comment": "独自（对象是自己） ｜ 接受 ｜ 判定成功",
                                     "responses": [
-                                        "jp_shrine_omikuji_4"
+                                        "jp_shrine_omikuji_4",
+                                        "jp_shrine_omikuji_11",
+                                        "jp_shrine_omikuji_12"
                                     ]
                                 }
                             ]
@@ -68,7 +77,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_shrine_omikuji_Begin_1"
+                                "jp_shrine_omikuji_Begin_1",
+                                "jp_shrine_omikuji_Begin_3",
+                                "jp_shrine_omikuji_Begin_4"
                             ]
                         },
                         {
@@ -99,7 +110,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_shrine_omikuji_Ongoing_1"
+                                "jp_shrine_omikuji_Ongoing_1",
+                                "jp_shrine_omikuji_Ongoing_3",
+                                "jp_shrine_omikuji_Ongoing_4"
                             ]
                         },
                         {
@@ -115,20 +128,259 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_omikuji_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "jp_shrine_omikuji_Tryjoin_4",
+                                "pd_jp_shrine_omikuji_Tryjoin_2",
+                                "jp_shrine_omikuji_Tryjoin_5"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "jp_shrine_omikuji_Tryjoin_1",
+                                "jp_shrine_omikuji_Tryjoin_2",
+                                "jp_shrine_omikuji_Tryjoin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_omikuji_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pd_jp_shrine_omikuji_Joined_1",
+                                "pd_jp_shrine_omikuji_Joined_2",
+                                "jp_shrine_omikuji_Joined_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_shrine_omikuji_Joined_1",
+                                "jp_shrine_omikuji_Joined_1",
+                                "jp_shrine_omikuji_Joined_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_omikuji_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_jp_shrine_omikuji_Join_Refused_1",
+                                "pd_jp_shrine_omikuji_Join_Refused_2",
+                                "jp_shrine_omikuji_Join_Refused_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_jp_shrine_omikuji_Join_Refused_1",
+                                "jp_shrine_omikuji_Join_Refused_1",
+                                "jp_shrine_omikuji_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_omikuji_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_jp_shrine_omikuji_Join_doer_1",
+                                "pd_jp_shrine_omikuji_Join_doer_2",
+                                "pd_jp_shrine_omikuji_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_omikuji_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_jp_shrine_omikuji_JoinFailed_doer_1",
+                                "pd_jp_shrine_omikuji_JoinFailed_doer_2",
+                                "pd_jp_shrine_omikuji_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_shrine_omikuji_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_shrine_omikuji_Interrupt_1",
+                                "jp_shrine_omikuji_Interrupt_2",
+                                "jp_shrine_omikuji_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "jp_shrine_omikuji_1": "(unimplemented)",
-                "jp_shrine_omikuji_2": "(unimplemented)",
-                "jp_shrine_omikuji_3": "(unimplemented)",
-                "jp_shrine_omikuji_4": "(unimplemented)",
-                "jp_shrine_omikuji_Begin_1": "(unimplemented)",
+                "jp_shrine_omikuji_1": "“唔……这支签上的话弯弯绕绕的，看着不太妙啊。”$self$撇了撇嘴，把签纸递向$target$那边示意了一下。",
+                "jp_shrine_omikuji_2": "“上面写得还挺吉利的，看着心情都好起来了。”$self$折好签纸，眉眼弯弯地对$target$说道。",
+                "jp_shrine_omikuji_3": "“这写的都是什么啊……还是系在绳上算了。”$self$皱起眉，不太情愿地把签纸折了起来。",
+                "jp_shrine_omikuji_4": "“嗯，比想象中好多了，最近应该能顺顺利利的。”$self$满意地收起签纸，嘴角轻轻扬起。",
+                "jp_shrine_omikuji_Begin_1": "“$target$，先看看这支签上写了什么，希望别抽到太绕的词。”$self$捏着签条，转头朝$target$扬了扬。",
                 "jp_shrine_omikuji_Begin_2": "(unimplemented)",
-                "jp_shrine_omikuji_Ongoing_1": "(unimplemented)",
-                "jp_shrine_omikuji_Ongoing_2": "(unimplemented)"
+                "jp_shrine_omikuji_Ongoing_1": "“$target$，怎么站在旁边不声不响的？你也想抽一支试试吗？”$self$察觉到视线，抬头朝$target$问道。",
+                "jp_shrine_omikuji_Ongoing_2": "(unimplemented)",
+                "pd_jp_shrine_omikuji_Tryjoin_1": "“$target$，你在在神社抽签吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_jp_shrine_omikuji_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起在神社抽签怎么样？”",
+                "pd_jp_shrine_omikuji_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起在神社抽签。",
+                "pd_jp_shrine_omikuji_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了在神社抽签的节奏。",
+                "pd_jp_shrine_omikuji_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你在神社抽签了。”$self$停下脚步，礼貌地退开。",
+                "pd_jp_shrine_omikuji_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢抽。”",
+                "pd_jp_shrine_omikuji_Join_doer_1": "“来得正好，$target$，一起在神社抽签更有意思。”$self$挪出一点空位招呼道。",
+                "pd_jp_shrine_omikuji_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方加入。",
+                "pd_jp_shrine_omikuji_Join_fb_1": "“来吧，一起在神社抽签正好。”$self$朝$target$笑了笑。",
+                "pd_jp_shrine_omikuji_JoinFailed_doer_1": "“不好意思啊$target$，签架这边现在不太方便再加人，下次吧。”$self$带着歉意摆摆手。",
+                "pd_jp_shrine_omikuji_JoinFailed_doer_2": "$self$停顿了一下，“这会儿人挤在台前转不开身，只能先这样了。”",
+                "pd_jp_shrine_omikuji_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "jp_shrine_omikuji_Joined_1": "$self$点点头，顺势站到$target$身旁的空处。",
+                "jp_shrine_omikuji_Joined_2": "“一起抽签还能互相看看签文，那我也开始了。”$self$轻松地说完便拿起签筒。",
+                "jp_shrine_omikuji_5": "$self$把签文从头到尾看了一遍，冲$target$晃了晃纸条：“这支不错，我收好留着。”",
+                "jp_shrine_omikuji_6": "“虽然只是图个彩头，但看到好话还是挺高兴的，$target$，你那支怎么样？”$self$笑着问道。",
+                "jp_shrine_omikuji_7": "$self$盯着不太合心意的签文嘟囔了一句：“早知道刚才不急着抽那一下了。”",
+                "jp_shrine_omikuji_8": "“运势一般般啊，权当个提醒吧。”$self$摇摇头，叹了口气把纸条捏在手里。",
+                "pd_jp_shrine_omikuji_Join_doer_3": "“签筒还有多余的，$target$，你也过来抽一支试试手气吧。”$self$往旁边让了半步。",
+                "jp_shrine_omikuji_Begin_3": "$self$低头辨认着竹签上的编号，冲$target$笑了一下：“你也抽到了吗？待会儿一起去换签文。”",
+                "jp_shrine_omikuji_Begin_4": "“每次摇签筒都挺紧张的，$target$，你平时信这个吗？”$self$顺手把签筒放回原位。",
+                "jp_shrine_omikuji_Ongoing_3": "$self$捏着签纸停顿了一下，冲旁观的$target$晃了晃：“先别急着问，我自己还没看明白这几句呢。”",
+                "jp_shrine_omikuji_Ongoing_4": "“你要是也在等看结果，稍微等我念完这行。”$self$朝$target$笑了一下，视线又落回纸面。",
+                "jp_shrine_omikuji_9": "$self$盯着签文看了两眼，无奈地叹了口气：“算了，坏运气还是系在这里留给神明处理吧。”",
+                "jp_shrine_omikuji_10": "“上面写着最近诸事需谨慎，$target$，看来今天手气一般。”$self$摇摇头苦笑一声。",
+                "jp_shrine_omikuji_Joined_3": "“谢啦，$target$，那我也去拿个签筒摇摇看。”$self$心情不错地伸出手。",
+                "jp_shrine_omikuji_Join_Refused_1": "$self$略显尴尬地笑了笑：“抱歉打扰了，你继续。”",
+                "jp_shrine_omikuji_Join_Refused_2": "“嗯，那我到别处逛逛再来。”$self$没再多留，转身走开了。",
+                "jp_shrine_omikuji_Tryjoin_1": "“$target$，你在神社抽签吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_shrine_omikuji_Tryjoin_2": "$self$停在社务所旁，朝$target$看了一眼：“我能一起抽一支吗？”",
+                "jp_shrine_omikuji_Tryjoin_3": "“看你抽得挺认真的，$target$，介意多我一个吗？”$self$轻松地开口问了一句。",
+                "jp_shrine_omikuji_Join_Refused_3": "“行，那你先看你的签吧，我不凑过来了。”$self$朝$target$摆了摆手，转身往旁边走去。",
+                "pd_jp_shrine_omikuji_JoinFailed_doer_3": "“抱歉，$target$，刚才没法多腾出空位来，回头再一起抽。”$self$朝对方点了点头。",
+                "jp_shrine_omikuji_Tryjoin_4": "“$target$，你在神社抽签吗？方便加我一个吗？”$self$走近几步问道。",
+                "jp_shrine_omikuji_Tryjoin_5": "“我也想试试今天的手气，$target$，能跟你一起抽吗？”$self$停在签筒旁问道。",
+                "jp_shrine_omikuji_11": "$self$把签文细细读完，小声自语道：“还真是句好彩头，就信这一次吧。”",
+                "jp_shrine_omikuji_12": "看着纸上工整的吉言，$self$心情轻快地把它折好收进怀里。",
+                "jp_shrine_omikuji_Interrupt_1": "“哎，$target$？你也来求签吗？”$self$正看着手里的签条，听见动静抬头打了个招呼。",
+                "jp_shrine_omikuji_Interrupt_2": "$self$把抽出来的竹签放回筒里，冲刚走近的$target$笑了笑：“刚摇出一支，正准备看看签文呢。”",
+                "jp_shrine_omikuji_Interrupt_3": "“真巧啊，$target$，要不要也顺手抽一支？”$self$侧过身让出一点地方。"
             }
         }
     }

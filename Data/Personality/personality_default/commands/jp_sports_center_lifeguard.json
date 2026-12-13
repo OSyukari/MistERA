@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_sports_center_lifeguard_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_sports_center_lifeguard_5",
+                                        "jp_sports_center_lifeguard_6",
+                                        "jp_sports_center_lifeguard_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_sports_center_lifeguard_2"
+                                "jp_sports_center_lifeguard_2",
+                                "jp_sports_center_lifeguard_3",
+                                "jp_sports_center_lifeguard_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_sports_center_lifeguard_Ongoing_1"
+                                "jp_sports_center_lifeguard_Ongoing_1",
+                                "jp_sports_center_lifeguard_Ongoing_3",
+                                "jp_sports_center_lifeguard_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sports_center_lifeguard_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_sports_center_lifeguard_Interrupt_1",
+                                "jp_sports_center_lifeguard_Interrupt_2",
+                                "jp_sports_center_lifeguard_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_sports_center_lifeguard_1": "(unimplemented)",
-                "jp_sports_center_lifeguard_2": "(unimplemented)",
-                "jp_sports_center_lifeguard_Ongoing_1": "(unimplemented)",
-                "jp_sports_center_lifeguard_Ongoing_2": "(unimplemented)"
+                "jp_sports_center_lifeguard_2": "“这一班平平安安的，没人抽筋也没人呛水，真不错。”$self$把哨子摘下来，轻声自语了一句。",
+                "jp_sports_center_lifeguard_Ongoing_1": "“$target$，在泳池边走动注意点，刚上岸的地方湿滑。”$self$在高椅上抽空提醒了一句。",
+                "jp_sports_center_lifeguard_Ongoing_2": "(unimplemented)",
+                "jp_sports_center_lifeguard_3": "$self$揉了揉一直盯着反光水面有些发干的眼睛，舒了口气：“总算能下来走动走了。”",
+                "jp_sports_center_lifeguard_4": "检查了一遍池边的救生圈位置，$self$点点头，把遮阳帽取下来放到一旁。",
+                "jp_sports_center_lifeguard_Ongoing_3": "$self$目光仍扫着泳道，顺口朝旁边的$target$说道：“今天下水的人不算多，看着还算省心。”",
+                "jp_sports_center_lifeguard_Ongoing_4": "“找我有事的话稍微等我换班啊，$target$，这会儿眼睛不能离开水面太久。”$self$偏头说了一句。",
+                "jp_sports_center_lifeguard_5": "“这一班总算站完了，$target$，你那半边泳池也没出什么状况吧？”$self$从高椅上下来问道。",
+                "jp_sports_center_lifeguard_6": "$self$晃了晃一直举着望向水面的脖子，对$target$笑道：“有人一起看着果然踏实多了。”",
+                "jp_sports_center_lifeguard_7": "“哨子收好，咱们去阴凉处喝口水吧，$target$。”$self$舒了口气说道。",
+                "jp_sports_center_lifeguard_Interrupt_1": "“哎，$target$，你怎么到泳池这边来了？”$self$在高椅上低头看了来人一眼，“我这儿还得盯着水面，不能下来太久。”",
+                "jp_sports_center_lifeguard_Interrupt_2": "$self$冲刚走近的$target$点点头：“今天池里人不多，有事的话站梯子下边说就行。”",
+                "jp_sports_center_lifeguard_Interrupt_3": "“$target$，池边刚溅了水挺滑的，走过来小心点啊。”$self$说着抬手示意了一下。"
             }
         }
     }

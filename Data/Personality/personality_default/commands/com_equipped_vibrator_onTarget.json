@@ -1,0 +1,400 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_equipped_vibrator_onTarget_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pd_com_equipped_vibrator_onTarget_Begin_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_equipped_vibrator_onTarget_Begin_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_equipped_vibrator_onTarget_Begin_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pd_com_equipped_vibrator_onTarget_Begin_recv_1",
+                                "pd_com_equipped_vibrator_onTarget_Begin_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_equipped_vibrator_onTarget_Begin_restrained_1",
+                                        "pd_com_equipped_vibrator_onTarget_Begin_restrained_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_equipped_vibrator_onTarget_Begin_doer_1",
+                                "pd_com_equipped_vibrator_onTarget_Begin_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_equipped_vibrator_onTarget",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（时停中）",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty",
+                                        "silence",
+                                        "idle"
+                                    ],
+                                    "responses": [
+                                        "pd_com_equipped_vibrator_onTarget_ts_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（睡眠中）",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_equipped_vibrator_onTarget_sleep_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "unconscious"
+                                ],
+                                "excludeSelfTags": [
+                                    "sleeping"
+                                ]
+                            },
+                            "variants": [
+                                {
+                                    "requireSelfReceiver": true,
+                                    "requirement": {
+                                        "requireSelfAction": false
+                                    },
+                                    "_comment": "受方（昏迷（非睡眠））",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pd_com_equipped_vibrator_onTarget_unc_1"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "_comment": "受方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_equipped_vibrator_onTarget_recv_1",
+                                "pd_com_equipped_vibrator_onTarget_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "restrained"
+                                        ]
+                                    },
+                                    "_comment": "受方（被束缚） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "awkward",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_equipped_vibrator_onTarget_restrained_1",
+                                        "pd_com_equipped_vibrator_onTarget_restrained_2"
+                                    ]
+                                },
+                                {
+                                    "requirement": {
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "_comment": "受方（被弄醒后） ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "awkward"
+                                    ],
+                                    "responses": [
+                                        "pd_com_equipped_vibrator_onTarget_woken_1",
+                                        "pd_com_equipped_vibrator_onTarget_woken_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_equipped_vibrator_onTarget_doer_1",
+                                "pd_com_equipped_vibrator_onTarget_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_equipped_vibrator_onTarget_Refuse",
+                    "template": "commandRefuse",
+                    "variants": [
+                        {
+                            "requireRefusalContext": "DeclinedOrder",
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "说话者拒绝下令，并向下令者回应",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pd_com_equipped_vibrator_onTarget_Refuse_order_1",
+                                "pd_com_equipped_vibrator_onTarget_Refuse_order_2"
+                            ]
+                        },
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "受方 ｜ 拒绝",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "angry"
+                            ],
+                            "responses": [
+                                "pd_com_equipped_vibrator_onTarget_Refuse_recv_1",
+                                "pd_com_equipped_vibrator_onTarget_Refuse_recv_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireEPSuccess": false,
+                                        "selfTags": [
+                                            "justWokenUp"
+                                        ]
+                                    },
+                                    "useActiveTags": false,
+                                    "_comment": "受方（被弄醒后） ｜ 拒绝",
+                                    "extraSelfPortraitTags": [
+                                        "surprised",
+                                        "angry"
+                                    ],
+                                    "responses": [
+                                        "pd_com_equipped_vibrator_onTarget_Refuse_woken_refuse_1",
+                                        "pd_com_equipped_vibrator_onTarget_Refuse_woken_refuse_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "_comment": "施方（被受方拒绝后）",
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "responses": [
+                                "pd_com_equipped_vibrator_onTarget_Refuse_doer_1",
+                                "pd_com_equipped_vibrator_onTarget_Refuse_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_equipped_vibrator_onTarget_Begin_ts_1": "「……」",
+                "pd_com_equipped_vibrator_onTarget_Begin_sleep_1": "「唔嗯……好麻……」",
+                "pd_com_equipped_vibrator_onTarget_Begin_unc_1": "「……唔……」",
+                "pd_com_equipped_vibrator_onTarget_Begin_recv_1": "「呀啊！！别突然打开震动呀，差点叫出声了啦！」",
+                "pd_com_equipped_vibrator_onTarget_Begin_recv_2": "「唔嗯……你这个坏蛋，快调小一点嘛……」",
+                "pd_com_equipped_vibrator_onTarget_Begin_doer_1": "「叮咚～开关打开咯！让我好好欣赏你的反应吧～」",
+                "pd_com_equipped_vibrator_onTarget_Begin_doer_2": "「嘿嘿，要不要再调高一档试试？」",
+                "pd_com_equipped_vibrator_onTarget_ts_1": "「……」",
+                "pd_com_equipped_vibrator_onTarget_sleep_1": "「嗯啊……呼……」",
+                "pd_com_equipped_vibrator_onTarget_unc_1": "「……」",
+                "pd_com_equipped_vibrator_onTarget_recv_1": "「啊嗯……不行了、里面被震得酥麻发烫，站都站不稳了……」",
+                "pd_com_equipped_vibrator_onTarget_recv_2": "「哈啊……求你饶了我吧，声音都要藏不住了……」",
+                "pd_com_equipped_vibrator_onTarget_doer_1": "「哇，脸红得像苹果一样，腿也在打颤呢！」",
+                "pd_com_equipped_vibrator_onTarget_doer_2": "「反应太可爱了，真舍不得关掉呀～」",
+                "pd_com_equipped_vibrator_onTarget_Refuse_order_1": "「让我去按别人的开关捉弄人家？才不干！」",
+                "pd_com_equipped_vibrator_onTarget_Refuse_order_2": "「我拒绝！」",
+                "pd_com_equipped_vibrator_onTarget_Refuse_recv_1": "「不许按！快把遥控器拿远点！」",
+                "pd_com_equipped_vibrator_onTarget_Refuse_recv_2": "「讨厌！现在绝对不行啦！」",
+                "pd_com_equipped_vibrator_onTarget_Refuse_doer_1": "「被按住手不让按了呢，好吧好吧，先饶过你～」",
+                "pd_com_equipped_vibrator_onTarget_Refuse_doer_2": "「真遗憾，下次再试吧。」",
+                "pd_com_equipped_vibrator_onTarget_restrained_1": "“哈啊……被绑着什么都做不了，只能任你摆布……”$self$喘了口气，耳根微微发红。",
+                "pd_com_equipped_vibrator_onTarget_restrained_2": "$self$无力地靠在束缚里，感受着启动震动器具留下的余韵，呼吸凌乱。",
+                "pd_com_equipped_vibrator_onTarget_woken_1": "“唔……刚才睡着了，怎么突然……”$self$迷迷糊糊睁开眼，看清是$target$后才慢慢回过神来。",
+                "pd_com_equipped_vibrator_onTarget_woken_2": "被这阵动静弄醒，$self$揉了揉惺忪的睡眼，虽有些意外，还是默许了$target$继续。",
+                "pd_com_equipped_vibrator_onTarget_Begin_restrained_1": "“唔……手脚被绑着根本动不了……$target$，你要对我启动震动器具吗？”$self$挣了挣束缚，语气发紧。",
+                "pd_com_equipped_vibrator_onTarget_Begin_restrained_2": "挣不开身上的束缚，$self$咬住下唇盯着$target$，只能眼睁睁看着对方靠近。",
+                "pd_com_equipped_vibrator_onTarget_Refuse_woken_refuse_1": "“等等！我刚被你弄醒，别趁人睡着就乱来啊！”$self$猛地清醒过来，立刻推开了$target$。",
+                "pd_com_equipped_vibrator_onTarget_Refuse_woken_refuse_2": "刚睁开眼就遇上这种事，$self$又惊又气地护住身子，果断拒绝了。"
+            }
+        }
+    }
+}

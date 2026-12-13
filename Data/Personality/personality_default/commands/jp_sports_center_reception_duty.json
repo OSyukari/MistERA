@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "jp_sports_center_reception_duty_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "jp_sports_center_reception_duty_5",
+                                        "jp_sports_center_reception_duty_6",
+                                        "jp_sports_center_reception_duty_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "jp_sports_center_reception_duty_2"
+                                "jp_sports_center_reception_duty_2",
+                                "jp_sports_center_reception_duty_3",
+                                "jp_sports_center_reception_duty_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "jp_sports_center_reception_duty_Ongoing_1"
+                                "jp_sports_center_reception_duty_Ongoing_1",
+                                "jp_sports_center_reception_duty_Ongoing_3",
+                                "jp_sports_center_reception_duty_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "jp_sports_center_reception_duty_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "jp_sports_center_reception_duty_Interrupt_1",
+                                "jp_sports_center_reception_duty_Interrupt_2",
+                                "jp_sports_center_reception_duty_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "jp_sports_center_reception_duty_1": "(unimplemented)",
-                "jp_sports_center_reception_duty_2": "(unimplemented)",
-                "jp_sports_center_reception_duty_Ongoing_1": "(unimplemented)",
-                "jp_sports_center_reception_duty_Ongoing_2": "(unimplemented)"
+                "jp_sports_center_reception_duty_2": "“登记表和储物柜钥匙都核对过了，没出差错。”$self$把签字笔插回笔筒，轻声自语了一句。",
+                "jp_sports_center_reception_duty_Ongoing_1": "“$target$，先别靠在刷卡机这边，后面还有会员要进来打卡。”$self$抽空朝旁边示意了一下。",
+                "jp_sports_center_reception_duty_Ongoing_2": "(unimplemented)",
+                "jp_sports_center_reception_duty_Ongoing_3": "$self$刚把储物柜手环递给客人，抬头冲旁观的$target$笑笑：“这会儿正好是进场高峰，稍微有点忙。”",
+                "jp_sports_center_reception_duty_Ongoing_4": "“你要是不急着去器械区，就在旁边沙发上坐会儿吧。”$self$说着又低头核对起登记簿。",
+                "jp_sports_center_reception_duty_3": "$self$活动了一下有些僵硬的肩膀，舒了口气：“这一班前台总算顺顺当当地熬过去了。”",
+                "jp_sports_center_reception_duty_4": "把柜台上的宣传单理齐，$self$点点头：“嗯，等下一班来交接就行。”",
+                "jp_sports_center_reception_duty_5": "“进场登记和手环都清点好了，$target$，你那边账目对得上吧？”$self$合上文件夹问道。",
+                "jp_sports_center_reception_duty_6": "$self$看着重新安静下来的前台大厅，冲$target$松了口气：“高峰期过去就好办多了。”",
+                "jp_sports_center_reception_duty_7": "“幸好有你一起顶班，$target$，不然一个人真是忙不过来。”$self$靠在台边笑了笑。",
+                "jp_sports_center_reception_duty_Interrupt_1": "“您好，请……啊，是$target$呀，我正忙着给会员登记呢。”$self$看清来人后笑了一下。",
+                "jp_sports_center_reception_duty_Interrupt_2": "$self$放下手里的刷卡器，冲前台外头的$target$点点头：“找我有事，还是来锻炼的？”",
+                "jp_sports_center_reception_duty_Interrupt_3": "“$target$，稍等我把这手里的单子录完就来招呼你。”$self$说着抬手示意了一下。"
             }
         }
     }

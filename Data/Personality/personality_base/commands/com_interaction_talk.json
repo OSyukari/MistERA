@@ -356,6 +356,44 @@
                                     "responses": [
                                         "pb_com_interaction_talk_2"
                                     ]
+                                },
+                                {
+                                    "requirement": {
+                                        "requireEPSuccessGTE": "Success"
+                                    },
+                                    "variants": [
+                                        {
+                                            "requirement": {
+                                                "requireSelfAttitudeGTE": "Like"
+                                            },
+                                            "extraSelfPortraitTags": [
+                                                "happy",
+                                                "excited",
+                                                "surprised",
+                                                "intrigued",
+                                                "relaxed"
+                                            ],
+                                            "_comment": "2.5.3 成功（正面反馈）行动结束结果",
+                                            "responses": [
+                                                "pb_com_interaction_talk_5"
+                                            ]
+                                        }
+                                    ],
+                                    "_comment": "2.5.4 成功（负面反馈）行动结束结果",
+                                    "extraSelfPortraitTags": [
+                                        "frustrated",
+                                        "pouting",
+                                        "complaining",
+                                        "glare",
+                                        "teary",
+                                        "doubt",
+                                        "bored",
+                                        "annoyed",
+                                        "disappointed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_interaction_talk_4"
+                                    ]
                                 }
                             ],
                             "responses": [

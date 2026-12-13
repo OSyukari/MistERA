@@ -1,0 +1,118 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_masturbate",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "selfTags": [
+                                    "timestop"
+                                ]
+                            },
+                            "_comment": "timestop",
+                            "extraSelfPortraitTags": [
+                                "doll",
+                                "empty"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_masturbate_timestop_st_1",
+                                "pd_com_furniture_masturbate_timestop_st_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "requireSelfAction": false,
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（timestop） → 玩家 ｜ 接受",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_masturbate_timestop_player_1",
+                                        "pd_com_furniture_masturbate_timestop_player_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "happy"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_masturbate_self_1",
+                                "pd_com_furniture_masturbate_self_2"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "timestop"
+                                        ],
+                                        "requireTargetAction": false
+                                    },
+                                    "_comment": "独自 timestop",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pd_com_furniture_masturbate_timestop_so_1",
+                                        "pd_com_furniture_masturbate_timestop_so_2"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "extraSelfPortraitTags": [
+                                "shy",
+                                "surprised"
+                            ],
+                            "responses": [
+                                "pd_com_furniture_masturbate_doer_1",
+                                "pd_com_furniture_masturbate_doer_2"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pd_com_furniture_masturbate_self_1": "「哈啊……唔……好舒服，腿都有点发软了……」",
+                "pd_com_furniture_masturbate_self_2": "「呼……差点发出太大声音，还好没被人发现……」",
+                "pd_com_furniture_masturbate_doer_1": "「呀……！你、你一直在旁边看着吗……太羞人了……」",
+                "pd_com_furniture_masturbate_doer_2": "「唔嗯……被你盯着看，反而更让人心跳加速了……」",
+                "pd_com_furniture_masturbate_timestop_so_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_masturbate_timestop_so_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_furniture_masturbate_timestop_st_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_masturbate_timestop_st_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。",
+                "pd_com_furniture_masturbate_timestop_player_1": "时间仿佛凝固了一瞬，$self$保持着原本的神态一动不动，对眼前的举动毫无察觉。",
+                "pd_com_furniture_masturbate_timestop_player_2": "$self$的双眼空洞地定格在原处，连睫毛都没有颤动分毫。"
+            }
+        }
+    }
+}

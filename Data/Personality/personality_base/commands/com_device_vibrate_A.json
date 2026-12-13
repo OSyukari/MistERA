@@ -139,13 +139,76 @@
                         {
                             "requireSelfOnly": true,
                             "requirement": {
-                                "requireSelfAction": false
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
                                 "pb_com_device_vibrate_A_self_1",
                                 "pb_com_device_vibrate_A_self_2",
                                 "pb_com_device_vibrate_A_self_3"
+                            ],
+                            "variants": [
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "unconscious"
+                                        ],
+                                        "requireTargetAction": false,
+                                        "excludeSelfTags": [
+                                            "sleeping"
+                                        ]
+                                    },
+                                    "_comment": "独自 fainted",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_vibrate_A_fainted_so_1",
+                                        "pb_com_device_vibrate_A_fainted_so_2"
+                                    ]
+                                },
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "sleeping"
+                                        ],
+                                        "requireTargetAction": false
+                                    },
+                                    "_comment": "独自 sleeping",
+                                    "extraSelfPortraitTags": [
+                                        "sleeping",
+                                        "relaxed"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_vibrate_A_sleeping_so_1",
+                                        "pb_com_device_vibrate_A_sleeping_so_2"
+                                    ]
+                                },
+                                {
+                                    "requireSelfOnly": true,
+                                    "requirement": {
+                                        "requireSelfAction": false,
+                                        "selfTags": [
+                                            "timestop"
+                                        ],
+                                        "requireTargetAction": false
+                                    },
+                                    "_comment": "独自 timestop",
+                                    "extraSelfPortraitTags": [
+                                        "doll",
+                                        "empty"
+                                    ],
+                                    "responses": [
+                                        "pb_com_device_vibrate_A_timestop_so_1",
+                                        "pb_com_device_vibrate_A_timestop_so_2"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -336,7 +399,13 @@
                 "pb_com_device_vibrate_A_Climax_self_3": "“啧……被这玩意儿震到高潮……哈啊……”",
                 "pb_com_device_vibrate_A_Climax_fb_1": "“唔……撑不住了……要、要泄了——！”",
                 "pb_com_device_vibrate_A_Climax_fb_2": "$self$咬紧牙关，浑身一震闷哼着迎来了高潮。",
-                "pb_com_device_vibrate_A_Climax_fb_3": "“啧……被这玩意儿震到高潮……哈啊……”"
+                "pb_com_device_vibrate_A_Climax_fb_3": "“啧……被这玩意儿震到高潮……哈啊……”",
+                "pb_com_device_vibrate_A_timestop_so_1": "$self$维持着静止的姿态毫无反应，神色定格在时间停滞的那一刻。",
+                "pb_com_device_vibrate_A_timestop_so_2": "空气仿佛凝结，$self$目光直视前方，对周围的一切全无知觉。",
+                "pb_com_device_vibrate_A_sleeping_so_1": "$self$在沉睡中微微皱了下眉，呼吸很快又恢复平稳，并未醒来。",
+                "pb_com_device_vibrate_A_sleeping_so_2": "“唔……”$self$喉间溢出一声模糊的梦呓，依旧陷在深眠之中。",
+                "pb_com_device_vibrate_A_fainted_so_1": "$self$昏迷不醒，眉头紧锁却发不出半点声音，对外界全无反应。",
+                "pb_com_device_vibrate_A_fainted_so_2": "$self$依旧没有恢复意识，身体沉沉地松弛着，任由动静发生。"
             }
         }
     }

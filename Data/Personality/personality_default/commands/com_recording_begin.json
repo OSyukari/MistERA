@@ -16,6 +16,19 @@
                             "_comment": "施方 ｜ 接受",
                             "responses": [
                                 "com_recording_begin_1"
+                            ],
+                            "variants": [
+                                {
+                                    "requirement": {
+                                        "targetBaseID": "PLAYER"
+                                    },
+                                    "_comment": "自己（单人） → 玩家 ｜ 接受",
+                                    "responses": [
+                                        "com_recording_begin_5",
+                                        "com_recording_begin_6",
+                                        "com_recording_begin_7"
+                                    ]
+                                }
                             ]
                         },
                         {
@@ -26,7 +39,9 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "com_recording_begin_2"
+                                "com_recording_begin_2",
+                                "com_recording_begin_3",
+                                "com_recording_begin_4"
                             ]
                         }
                     ]
@@ -46,7 +61,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_recording_begin_Ongoing_1"
+                                "com_recording_begin_Ongoing_1",
+                                "com_recording_begin_Ongoing_3",
+                                "com_recording_begin_Ongoing_4"
                             ]
                         },
                         {
@@ -62,6 +79,27 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_recording_begin_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_recording_begin_Interrupt_1",
+                                "com_recording_begin_Interrupt_2",
+                                "com_recording_begin_Interrupt_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -69,9 +107,19 @@
         "Entries": {
             "zh-cn": {
                 "com_recording_begin_1": "(unimplemented)",
-                "com_recording_begin_2": "(unimplemented)",
-                "com_recording_begin_Ongoing_1": "(unimplemented)",
-                "com_recording_begin_Ongoing_2": "(unimplemented)"
+                "com_recording_begin_2": "“好了，画面应该已经开始录了。”",
+                "com_recording_begin_Ongoing_1": "“$target$，我正录着呢，别挡着镜头啊。”",
+                "com_recording_begin_Ongoing_2": "(unimplemented)",
+                "com_recording_begin_Ongoing_3": "$self$抬眼瞥了旁边的$target$一下，手上的动作没停：“怎么，你也想入镜？”",
+                "com_recording_begin_Ongoing_4": "“还在录呢，$target$，说话小声点。”",
+                "com_recording_begin_3": "$self$低头确认了一下指示灯，自言自语道：“这样角度应该没问题吧。”",
+                "com_recording_begin_4": "“嗯，先让它这么录着吧。”",
+                "com_recording_begin_5": "“我这边已经开录了，$target$，你那边准备好了吗？”",
+                "com_recording_begin_6": "$self$调了调朝向，朝$target$偏过头：“应该都拍进去了。”",
+                "com_recording_begin_7": "“行了，画面已经开始录下来了。”",
+                "com_recording_begin_Interrupt_1": "“啊，$target$？正好在录像呢，你先别急着凑过来。”",
+                "com_recording_begin_Interrupt_2": "$self$听见动静转过脸，朝$target$抬了抬下巴：“找我有事？我正开着录像呢。”",
+                "com_recording_begin_Interrupt_3": "“怎么了$target$？要是避嫌的话先站边上一点。”"
             }
         }
     }

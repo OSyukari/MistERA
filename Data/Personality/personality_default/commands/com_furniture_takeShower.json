@@ -1092,7 +1092,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_takeShower_13"
+                                "com_furniture_takeShower_13",
+                                "com_furniture_takeShower_14",
+                                "com_furniture_takeShower_15"
                             ],
                             "variants": [
                                 {
@@ -1160,7 +1162,9 @@
                                 }
                             ],
                             "responses": [
-                                "com_furniture_takeShower_Ongoing_Fallback_1"
+                                "com_furniture_takeShower_Ongoing_Fallback_1",
+                                "com_furniture_takeShower_Ongoing_Fallback_4",
+                                "com_furniture_takeShower_Ongoing_Fallback_5"
                             ],
                             "requirement": {
                                 "allowRecording": true
@@ -1183,7 +1187,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_takeShower_Ongoing_8"
+                                "com_furniture_takeShower_Ongoing_8",
+                                "com_furniture_takeShower_Ongoing_9",
+                                "com_furniture_takeShower_Ongoing_10"
                             ],
                             "variants": [
                                 {
@@ -1421,6 +1427,218 @@
                         }
                     ]
                 }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_takeShower_Tryjoin",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "happy"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 尝试加入",
+                            "responses": [
+                                "pd_com_furniture_takeShower_Tryjoin_1",
+                                "pd_com_furniture_takeShower_Tryjoin_2",
+                                "com_furniture_takeShower_Tryjoin_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_takeShower_Tryjoin_1",
+                                "com_furniture_takeShower_Tryjoin_2",
+                                "com_furniture_takeShower_Tryjoin_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_takeShower_Joined",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入成功",
+                            "responses": [
+                                "pd_com_furniture_takeShower_Joined_1",
+                                "pd_com_furniture_takeShower_Joined_2",
+                                "com_furniture_takeShower_Joined_1"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_takeShower_Joined_1",
+                                "com_furniture_takeShower_Joined_2",
+                                "com_furniture_takeShower_Joined_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_takeShower_Join_Refused",
+                    "template": "interaction",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "加入者 → 玩家 ｜ 加入被拒绝",
+                            "responses": [
+                                "pd_com_furniture_takeShower_Join_Refused_1",
+                                "pd_com_furniture_takeShower_Join_Refused_2",
+                                "com_furniture_takeShower_Join_Refused_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false,
+                                "requireEPSuccess": false,
+                                "allowRecording": true
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "awkward",
+                                "relaxed"
+                            ],
+                            "_comment": "兜底分支",
+                            "responses": [
+                                "pd_com_furniture_takeShower_Join_Refused_1",
+                                "com_furniture_takeShower_Join_Refused_1",
+                                "com_furniture_takeShower_Join_Refused_2"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_takeShower_Join",
+                    "template": "commandJoin",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false
+                            },
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "受方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_com_furniture_takeShower_Join_recv_1",
+                                "pd_com_furniture_takeShower_Join_recv_2",
+                                "pd_com_furniture_takeShower_Join_recv_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "extraSelfPortraitTags": [
+                                "happy",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 加入者 ｜ 接受",
+                            "responses": [
+                                "pd_com_furniture_takeShower_Join_doer_1",
+                                "pd_com_furniture_takeShower_Join_doer_2",
+                                "pd_com_furniture_takeShower_Join_doer_3"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_takeShower_JoinFailed",
+                    "template": "commandJoinFailed",
+                    "variants": [
+                        {
+                            "requireSelfReceiver": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "受方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_com_furniture_takeShower_JoinFailed_recv_1",
+                                "pd_com_furniture_takeShower_JoinFailed_recv_2",
+                                "pd_com_furniture_takeShower_JoinFailed_recv_3"
+                            ]
+                        },
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireEPSuccess": false
+                            },
+                            "useActiveTags": false,
+                            "extraSelfPortraitTags": [
+                                "sorry",
+                                "relaxed"
+                            ],
+                            "_comment": "施方 → 未能加入的人 ｜ 未能加入",
+                            "responses": [
+                                "pd_com_furniture_takeShower_JoinFailed_doer_1",
+                                "pd_com_furniture_takeShower_JoinFailed_doer_2",
+                                "pd_com_furniture_takeShower_JoinFailed_doer_3"
+                            ]
+                        }
+                    ]
+                }
             }
         ]
     },
@@ -1557,7 +1775,7 @@
                 "com_furniture_takeShower_12": "$self$把用完的洗漱用品归回架子上，偏头等$target$一起收拾。",
                 "com_furniture_takeShower_Refuse_Fallback_1": "$self$摇了摇头，拒绝了这个提议。",
                 "com_furniture_takeShower_Begin_Fallback_1": "$self$点了点头，没有多说什么。",
-                "com_furniture_takeShower_Ongoing_Fallback_1": "$self$点了点头，没有多说什么。",
+                "com_furniture_takeShower_Ongoing_Fallback_1": "“$target$，别站在边上一直看呀，怪让人不自在的。”",
                 "com_furniture_takeShower_Fallback_1": "$self$擦干身上的水珠换好干净衣服，神清气爽地走出浴室。",
                 "com_furniture_takeShower_Fallback_2": "$self$拧干滴水的发梢，洗去一身疲乏后舒坦地呼了口气。",
                 "com_furniture_takeShower_Ongoing_Fallback_2": "温热的水流顺着肩背滑落，$self$闭上眼安静地冲刷着。",
@@ -1572,9 +1790,44 @@
                 "kojo_shower_sex_after": "$self$靠在墙边微微喘息着，朝$target$露出带着余韵的笑容：\"哈啊……在浴室里做这种事，感觉浑身都软掉了……\"",
                 "kojo_shower_group_bath": "$self$把肩膀浸进温热的池水里，满足地叹了口气：\"啊……果然洗完之后一起泡进浴池里最舒服了。\"",
                 "kojo_shower_group_end": "$self$起身擦干身上的水珠，笑着对$target$说道：\"洗得真痛快，早点擦干别着凉了哦。\"",
-                "com_furniture_takeShower_13": "(unimplemented)",
+                "com_furniture_takeShower_13": "“好了，冲干净了，拿毛巾擦一擦吧。”",
                 "com_furniture_takeShower_Ongoing_7": "(unimplemented)",
-                "com_furniture_takeShower_Ongoing_8": "(unimplemented)"
+                "com_furniture_takeShower_Ongoing_8": "“$target$，我这边还没冲完呢，你先出去等吧。”",
+                "pd_com_furniture_takeShower_Tryjoin_1": "“$target$，你在冲澡吗？方便加我一个吗？”$self$走近几步问道。",
+                "pd_com_furniture_takeShower_Tryjoin_2": "$self$探头看了看，“正好我也有空，一起冲澡怎么样？”",
+                "pd_com_furniture_takeShower_Joined_1": "“太好了，那我就不客气啦。”$self$笑着凑到$target$身边一起冲澡。",
+                "pd_com_furniture_takeShower_Joined_2": "$self$轻快地站到$target$旁边，自然地融入了冲澡的节奏。",
+                "pd_com_furniture_takeShower_Join_Refused_1": "“啊，不方便的话没关系，那我就不打扰你冲澡了。”$self$停下脚步，礼貌地退开。",
+                "pd_com_furniture_takeShower_Join_Refused_2": "$self$点点头，“好吧，那我先去忙别的，你慢慢来。”",
+                "pd_com_furniture_takeShower_Join_doer_1": "“来得正好，$target$，一起冲澡更有意思。”$self$挪出一点空位招呼道。",
+                "pd_com_furniture_takeShower_Join_doer_2": "$self$抬头看见$target$过来，笑着招招手让对方加入。",
+                "pd_com_furniture_takeShower_Join_fb_1": "“来吧，一起冲澡正好。”$self$朝$target$笑了笑。",
+                "pd_com_furniture_takeShower_Join_recv_1": "“$target$也要一起吗？嗯，多个人热闹些。”$self$往旁边让了让。",
+                "pd_com_furniture_takeShower_Join_recv_2": "$self$朝刚加入的$target$点点头，神色自然地腾出空间。",
+                "pd_com_furniture_takeShower_JoinFailed_doer_1": "“不好意思啊$target$，这边现在不太方便加人冲澡，下次吧。”$self$带着歉意摆摆手。",
+                "pd_com_furniture_takeShower_JoinFailed_doer_2": "$self$停顿了一下：“这会儿空间不大方便加人，只能先这样了。”",
+                "pd_com_furniture_takeShower_JoinFailed_fb_1": "“不好意思，这边现在加不进来了，等会儿再说吧。”$self$朝$target$致意。",
+                "pd_com_furniture_takeShower_JoinFailed_recv_1": "“抱歉，$target$，这次不太方便让你一起进来。”$self$轻声说道。",
+                "pd_com_furniture_takeShower_JoinFailed_recv_2": "$self$略带歉意地摇摇头，示意现在不适合再添人。",
+                "com_furniture_takeShower_Ongoing_Fallback_4": "$self$往水雾深处缩了缩，朝$target$偏过头：“还没洗完呢。”",
+                "com_furniture_takeShower_Ongoing_Fallback_5": "“你先去忙你的吧，$target$，洗完我再出去。”",
+                "pd_com_furniture_takeShower_JoinFailed_recv_3": "“这儿地方小，挤不下了，$target$你等下一轮吧。”$self$朝$target$摆了摆手。",
+                "com_furniture_takeShower_Join_Refused_1": "$self$摆摆手往后退了两步：“没事，我晚点再过来冲。”",
+                "com_furniture_takeShower_Join_Refused_2": "“明白了，那我不凑热闹了。”$self$顺手带上了门。",
+                "com_furniture_takeShower_Tryjoin_1": "“介意我也进去冲一下吗，$target$？”$self$在门口停步问道。",
+                "pd_com_furniture_takeShower_Join_doer_3": "“快过来吧$target$，正好一块儿把背也搓了。”$self$朝水柱旁让了让。",
+                "com_furniture_takeShower_14": "$self$关掉花洒顺手递过一条干毛巾：“水温没问题吧？”",
+                "com_furniture_takeShower_15": "“总算洗完了，$target$，先擦干别着凉。”",
+                "com_furniture_takeShower_Join_Refused_3": "“行，那我待会儿再来洗，你先用吧。”$self$转身退出去。",
+                "com_furniture_takeShower_Joined_1": "“谢啦$target$，正好一起把身子冲暖和。”$self$接过水雾里的空位。",
+                "com_furniture_takeShower_Tryjoin_2": "$self$探头看了一眼里面：“我也想顺便冲个澡，能一起吗？”",
+                "com_furniture_takeShower_Tryjoin_3": "“正好我也浑身黏糊糊的，不介意多我一个吧？”",
+                "com_furniture_takeShower_Joined_2": "$self$站到水雾里空着的一侧，顺手试了试水温：“挺舒服的。”",
+                "com_furniture_takeShower_Joined_3": "“那我就一起洗了，省得等下排队。”",
+                "pd_com_furniture_takeShower_Join_recv_3": "“进来吧$target$，水温刚好着呢。”$self$往一侧挪出空位。",
+                "pd_com_furniture_takeShower_JoinFailed_doer_3": "“等我们冲完就出来，$target$你先去忙别的吧。”$self$抱歉地笑了笑。",
+                "com_furniture_takeShower_Ongoing_9": "$self$隔着水雾瞥了旁边的$target$一眼，抬手把花洒调转方向：“别一直站在门口看。”",
+                "com_furniture_takeShower_Ongoing_10": "“快洗好了，$target$，有事出去再说。”"
             },
             "en-us": {
                 "kojo_shower_accept_self": "$self$ agrees. \"Yes, I'll go take a shower.\"",

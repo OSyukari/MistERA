@@ -1,0 +1,94 @@
+{
+    "Character_Personalities": {
+        "looselist": [
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_university_teachers_lesson",
+                    "template": "commandResult",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_university_teachers_lesson_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_university_teachers_lesson_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "thinking",
+                                "serious"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_base",
+                "Entry": {
+                    "ID": "jp_university_teachers_lesson_Ongoing",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requireSelfDoer": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "施方 ｜ 接受",
+                            "responses": [
+                                "pb_jp_university_teachers_lesson_Ongoing_1"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ]
+                        },
+                        {
+                            "requireSelfOnly": true,
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "独自（对象是自己） ｜ 接受",
+                            "responses": [
+                                "pb_jp_university_teachers_lesson_Ongoing_2"
+                            ],
+                            "extraSelfPortraitTags": [
+                                "confident",
+                                "serious"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "pb_jp_university_teachers_lesson_1": "讨论环节发散得有点远，收尾时稍微拖了几分钟堂，$self$歉意地点点头。",
+                "pb_jp_university_teachers_lesson_2": "有几个难点感觉台下反应平平，$self$暗自记下准备下次换种讲法。",
+                "pb_jp_university_teachers_lesson_Ongoing_1": "$self$在白板上勾勒出框架，不时抛出问题引导台下讨论。",
+                "pb_jp_university_teachers_lesson_Ongoing_2": "$self$结合最新案例把理论讲活，语调沉稳有条理。"
+            }
+        }
+    }
+}

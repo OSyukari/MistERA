@@ -146,6 +146,7 @@
                             "_comment": "自己（单人） → 自己 ｜ 接受",
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessLTE": "Failure"
                                     },
@@ -155,6 +156,7 @@
                                     ]
                                 },
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },

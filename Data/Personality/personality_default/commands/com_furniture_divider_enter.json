@@ -15,7 +15,9 @@
                             },
                             "_comment": "施方 ｜ 接受",
                             "responses": [
-                                "com_furniture_divider_enter_1"
+                                "com_furniture_divider_enter_1",
+                                "com_furniture_divider_enter_5",
+                                "com_furniture_divider_enter_6"
                             ]
                         },
                         {
@@ -26,7 +28,60 @@
                             },
                             "_comment": "独自（对象是自己） ｜ 接受",
                             "responses": [
-                                "com_furniture_divider_enter_2"
+                                "com_furniture_divider_enter_2",
+                                "com_furniture_divider_enter_3",
+                                "com_furniture_divider_enter_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_divider_enter_Begin",
+                    "template": "commandAct",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "targetBaseID": "PLAYER"
+                            },
+                            "_comment": "NPC → 玩家",
+                            "responses": [
+                                "com_furniture_divider_enter_Begin_1",
+                                "com_furniture_divider_enter_Begin_2",
+                                "com_furniture_divider_enter_Begin_3"
+                            ]
+                        },
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "兜底",
+                            "responses": [
+                                "com_furniture_divider_enter_Begin_4"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "personality_default",
+                "Entry": {
+                    "ID": "com_furniture_divider_enter_Interrupt",
+                    "template": "commandInterrupt",
+                    "variants": [
+                        {
+                            "requirement": {
+                                "requireSelfAction": false,
+                                "requireTargetAction": false
+                            },
+                            "_comment": "当前动作中的 NPC → 新来的人 ｜ 接受",
+                            "responses": [
+                                "com_furniture_divider_enter_Interrupt_1",
+                                "com_furniture_divider_enter_Interrupt_2",
+                                "com_furniture_divider_enter_Interrupt_3"
                             ]
                         }
                     ]
@@ -37,8 +92,19 @@
     "Dictionary": {
         "Entries": {
             "zh-cn": {
-                "com_furniture_divider_enter_1": "(unimplemented)",
-                "com_furniture_divider_enter_2": "(unimplemented)"
+                "com_furniture_divider_enter_1": "$self$扫了一眼隔间里的陈设：“地方不算大，将就着用吧。”",
+                "com_furniture_divider_enter_2": "“嗯……里面倒挺安静的，先待一会儿吧。”",
+                "com_furniture_divider_enter_3": "$self$站稳后独自打量起这片隔出来的空间。",
+                "com_furniture_divider_enter_4": "“总算有个能避开外头视线的地方了。”",
+                "com_furniture_divider_enter_5": "“你站那边还是这边？别挡着门口。”",
+                "com_furniture_divider_enter_6": "$self$往里挪了半步，留出门口的空位给$target$。",
+                "com_furniture_divider_enter_Begin_1": "“进来吧，$target$，里面比外头清静些。”",
+                "com_furniture_divider_enter_Begin_2": "$self$往旁边让出半步，回头看了一眼$target$有没有跟上。",
+                "com_furniture_divider_enter_Begin_3": "“总算进来了，先看看里面怎么样。”",
+                "com_furniture_divider_enter_Begin_4": "$self$迈步走进隔间，打量着里面的空间。",
+                "com_furniture_divider_enter_Interrupt_1": "“咦，$target$？你怎么也进来了？”",
+                "com_furniture_divider_enter_Interrupt_2": "$self$闻声转过头，见是$target$便收住了脚步：“找我有事？”",
+                "com_furniture_divider_enter_Interrupt_3": "“刚进来就碰上你了，$target$，外头出什么事了？”"
             }
         }
     }
