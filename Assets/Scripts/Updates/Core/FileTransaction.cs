@@ -31,6 +31,12 @@ namespace MistEra.Updates
 
     public static class FileTransaction
     {
+        // Only raised during inspection, before the journal or any live change.
+        internal sealed class InvalidStageException : IOException
+        {
+            public InvalidStageException(string message) : base(message) { }
+        }
+
         private const string TemporaryFolder = ".updates/tmp";
 
         // All public operations own the installation lock. Callers must not hold it recursively.
@@ -86,7 +92,7 @@ namespace MistEra.Updates
                 if (after != null)
                 {
                     source = UpdateValidation.Resolve(stagedRoot, after.path, verified);
-                    UpdateValidation.Require(SameSize(source, after), "Staged file is missing or incomplete: " + path);
+                    if (!SameSize(source, after)) throw new InvalidStageException("Staged file is missing or incomplete: " + path);
                 }
                 sources[journal.entries.Count] = source;
                 paths[journal.entries.Count] = target;
@@ -380,13 +386,13 @@ namespace MistEra.Updates
                         UpdateValidation.Require((entry.Attributes & FileAttributes.ReparsePoint) == 0, "Links/reparse points are forbidden: " + entry.FullName);
                         if ((entry.Attributes & FileAttributes.Directory) != 0) continue;
                         string relative = entry.FullName.Substring(directory.FullName.Length + 1).Replace(Path.DirectorySeparatorChar, '/');
-                        UpdateValidation.Require(expected.TryGetValue(relative, out long size), "Unexpected staged file: " + prefix + relative);
-                        UpdateValidation.Require(((FileInfo)entry).Length == size, "Staged file is incomplete: " + prefix + relative);
+                        if (!expected.TryGetValue(relative, out long size)) throw new InvalidStageException("Unexpected staged file: " + prefix + relative);
+                        if (((FileInfo)entry).Length != size) throw new InvalidStageException("Staged file is incomplete: " + prefix + relative);
                         matched++;
                     }
-                    UpdateValidation.Require(matched == expected.Count, "Staged folder is missing files: " + folder);
+                    if (matched != expected.Count) throw new InvalidStageException("Staged folder is missing files: " + folder);
                 }
-                else UpdateValidation.Require(expected.Count == 0, "Staged folder is missing: " + folder);
+                else if (expected.Count != 0) throw new InvalidStageException("Staged folder is missing: " + folder);
                 bool existed = Directory.Exists(live);
                 if (existed || hasStaged) result.Add(new TransactionFolder { path = folder, existed = existed ? 1 : 0 });
             }

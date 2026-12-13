@@ -418,6 +418,78 @@ internal static class Tests
                 UpdateJson.Write(Helper.Resolve(payload, "game-files.json"), Inventory(payload, "Save/campaign.json"));
                 Reject(() => Install(f.root, f.transaction, f.ticket));
             });
+            Test("retry after interrupted backup rebuilds unjournaled copies", () =>
+            {
+                var f = Fixture();
+                Write(f.transaction, "backup/MistEra.exe", "partial");
+                Install(f.root, f.transaction, f.ticket);
+                Invoke("Rollback", f.root, f.transaction, f.ticket.nonce);
+                Check(File.ReadAllText(Helper.Resolve(f.root, "MistEra.exe")) == "old game", "Retry used incomplete backup.");
+            });
+            Test("long target fails before journal and flags staging for cleanup", () =>
+            {
+                var f = Fixture();
+                PrepareArchive(f.root, f.transaction, f.ticket);
+                string payload = Helper.Resolve(f.root, f.ticket.stagedRoot);
+                string name = new string('a', 220);
+                Write(payload, name, "data");
+                var inventory = UpdateJson.Read<FileInventory>(Helper.Resolve(payload, "game-files.json"));
+                inventory.files.AddRange(Inventory(payload, name).files);
+                UpdateJson.Write(Helper.Resolve(payload, "game-files.json"), inventory);
+                try { Invoke("ApplyHandoff", f.root, f.transaction, f.ticket); throw new Exception("Long path accepted."); }
+                catch (PathTooLongException) { }
+                Check(!File.Exists(Helper.Resolve(f.transaction, "build-journal.json")), "Journal published before preflight.");
+                Check(UpdateJson.Read<Dictionary<string, string>>(Helper.Resolve(f.transaction, "failed-build.json"))["nonce"] == f.ticket.nonce, "Missing cleanup marker.");
+                Check(File.ReadAllText(Helper.Resolve(f.root, "MistEra.exe")) == "old game", "Preflight changed game.");
+            });
+            Test("legacy journal with an impossible temporary name can roll back", () =>
+            {
+                var f = Fixture();
+                Install(f.root, f.transaction, f.ticket);
+                string path = Helper.Resolve(f.transaction, "build-journal.json");
+                var journal = UpdateJson.Read<Journal>(path);
+                journal.state = "prepared";
+                string name = new string('x', 220);
+                journal.changes.Add(new Change { path = name, after = new UpdateFile { path = name, size = 1, sha256 = new string('a', 64) } });
+                UpdateJson.Write(path, journal);
+                Invoke("FinishInstall", f.root, f.transaction, f.ticket.nonce);
+                Check(UpdateJson.Read<Journal>(path).state == "rolledBack", "Legacy failure prevented rollback.");
+                Check(File.ReadAllText(Helper.Resolve(f.root, "MistEra.exe")) == "old game", "Legacy rollback incomplete.");
+            });
+            Test("repair falls back to rollback when replacement is locked", () =>
+            {
+                var f = Fixture();
+                Install(f.root, f.transaction, f.ticket);
+                string path = Helper.Resolve(f.transaction, "build-journal.json");
+                var journal = UpdateJson.Read<Journal>(path);
+                journal.state = "prepared";
+                UpdateJson.Write(path, journal);
+                string target = Write(f.root, "Presets/custom.json", "old default");
+                using var held = File.Open(target, FileMode.Open, FileAccess.Read, FileShare.Read);
+                Invoke("FinishInstall", f.root, f.transaction, f.ticket.nonce);
+                Check(UpdateJson.Read<Journal>(path).state == "rolledBack", "Failed repair stayed prepared.");
+                Check(!File.Exists(target + "." + f.ticket.nonce + ".tmp"), "Replacement temp survived rollback.");
+                Check(File.ReadAllText(Helper.Resolve(f.root, "MistEra.exe")) == "old game", "Failed repair left a partial install.");
+            });
+            Test("repair preserves journal when staging and backups are corrupt", () =>
+            {
+                var f = Fixture();
+                Install(f.root, f.transaction, f.ticket);
+                string path = Helper.Resolve(f.transaction, "build-journal.json");
+                var journal = UpdateJson.Read<Journal>(path);
+                journal.state = "prepared";
+                UpdateJson.Write(path, journal);
+                Write(f.root, "MistEra.exe", "old game");
+                Write(f.transaction, "verified/game/MistEra.exe", "bad game");
+                Write(f.transaction, "backup/MistEra.exe", "bad copy");
+                Reject(() => Invoke("FinishInstall", f.root, f.transaction, f.ticket.nonce));
+                Check(UpdateJson.Read<Journal>(path).state == "prepared", "Failed repair discarded journal.");
+                Check(File.ReadAllText(Helper.Resolve(f.root, "MistEra.exe")) == "old game", "Repair installed corrupt bytes.");
+                Check(File.Exists(Helper.Resolve(f.transaction, "backup/obsolete.dat")), "Recovery files lost.");
+                Write(f.transaction, "backup/MistEra.exe", "old game");
+                Invoke("FinishInstall", f.root, f.transaction, f.ticket.nonce);
+                Check(UpdateJson.Read<Journal>(path).state == "rolledBack", "Repair retry did not restore previous version.");
+            });
             Test("prepared journal recovery reverses partial apply", () =>
             {
                 var f = Fixture();

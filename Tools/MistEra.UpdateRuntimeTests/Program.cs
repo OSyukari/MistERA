@@ -9,14 +9,25 @@ using MistEra.Updates;
 
 static class Program
 {
-    static readonly string Scratch = Path.Combine(AppContext.BaseDirectory, "sandbox", Guid.NewGuid().ToString("N"));
+    // Keep normal fixture roots short enough for the Windows staging and metadata limits.
+    static readonly string Scratch = Path.Combine(Path.GetTempPath(), "MistRT-" + Guid.NewGuid().ToString("N").Substring(0, 12));
     static int passed;
-    static void Main()
+    static void Main(string[] args)
     {
         Console.WriteLine("Linked production runtime tests with Unity/game stubs; not actual Unity player tests.");
         Directory.CreateDirectory(Scratch);
         try
         {
+            Test("failed helper stage retires on boot and a fresh build can be staged", FailedBuild);
+            Test("prepared journal takes priority over a failure marker", PreparedBuild);
+            Test("damaged helper copy releases the pending build for retry", DamagedHelper);
+            Test("excessively long staged mod path fails before changing live files", LongModPath);
+            Test("incomplete mod staging can be replaced and installed", MissingStage);
+            Test("failed rollback keeps recovery files and blocks startup", BlockedRollback);
+            Test("unreadable optional failure marker does not block boot", BadMarker);
+            Test("unresolved move journal protects its separate staging directory", PendingMove);
+            Test("long temporary receipt path is rejected before install", LongReceipt);
+            if (args.SequenceEqual(new[] { "--recovery" })) return;
             Test("recursive shared owners plus dependency, exact size and confirmation", SharedClosure);
             Test("missing shared owner replacement blocks before download", MissingOwner);
             Test("incompatible shared owner replacement blocks before download", IncompatibleOwner);
@@ -46,10 +57,116 @@ static class Program
         finally { Directory.Delete(Scratch, true); }
     }
     static void Test(string name, Action action) { action(); passed++; Console.WriteLine("PASS " + name); }
+    static string BuildStage(UpdateService s, bool failed)
+    {
+        var root = Get<string>(s, "root");
+        UpdateJson.Write(Path.Combine(root, "build-info.json"), s.InstalledBuild);
+        var id = Guid.NewGuid().ToString("D");
+        var dir = Path.Combine(root, ".updates", "transactions", id);
+        var record = new StagedBuildRecord
+        {
+            approved = 1, transaction = id,
+            manifest = new GameRelease { buildNumber = 11, version = "2", buildId = "new", executable = "game.exe",
+                releaseTag = "new", asset = "game.7z", size = 1, sha256 = new string('a', 64), payloadRoot = "Game" }
+        };
+        UpdateJson.Write(Path.Combine(dir, "staged-build.json"), record);
+        if (failed) UpdateJson.Write(Path.Combine(dir, "failed-build.json"), new UpdateAcknowledgement { nonce = id });
+        return dir;
+    }
+    static void FailedBuild()
+    {
+        var s = Service();
+        var dir = BuildStage(s, true);
+        Call(s, "LoadLocalState");
+        Check(!s.HasPendingBuild, "Failed build still pending");
+        Call(s, "RetireTransactions");
+        Check(!Directory.Exists(dir), "Failed helper staging still active");
+        BuildStage(s, false);
+        Call(s, "LoadLocalState");
+        Check(s.HasPendingBuild, "Fresh build ignored");
+    }
+    static void PreparedBuild()
+    {
+        var s = Service();
+        var dir = BuildStage(s, true);
+        UpdateJson.Write(Path.Combine(dir, "build-journal.json"), new UpdateBuildJournal
+            { schema = 1, state = "prepared", nonce = Path.GetFileName(dir) });
+        Call(s, "LoadLocalState");
+        Call(s, "DiscardFailedStage", Path.GetFileName(dir));
+        Check(Get<string>(s, "interruptedBuild") == dir && Directory.Exists(dir), "Lost recovery journal");
+    }
+    static void DamagedHelper()
+    {
+        var s = Service();
+        var dir = BuildStage(s, false);
+        Put(s, "UpdateTools/MistEra.Updater.exe", "helper");
+        Put(s, Path.Combine(dir, "helper/MistEra.Updater.exe"), "x");
+        Call(s, "LoadLocalState");
+        s.RestartToUpdate();
+        Check(s.Error != "" && !s.HasPendingBuild && !Directory.Exists(dir), "Broken helper still pending");
+    }
+    static void LongModPath()
+    {
+        var s = Service();
+        var record = Stage(s, Mod("m"));
+        record.packages[0].files[0].path = "Mods/m/" + new string('a', 190) + ".png";
+        s.InstallStagedMods();
+        Check(s.Error.Contains("Path too long for Windows") && !s.HasStagedMods, "Expected path error: " + s.Error);
+        Check(!Directory.Exists(Path.Combine(Get<string>(s, "root"), "Mods/m")), "Live folder changed");
+    }
+    static void MissingStage()
+    {
+        var s = Service();
+        var record = Stage(s, Mod("m"));
+        var dir = Path.Combine(Get<string>(s, "root"), ".updates/transactions", record.transaction);
+        File.Delete(Path.Combine(dir, "batch/Mods/m/data.txt"));
+        s.InstallStagedMods();
+        Check(s.Error.Contains("missing") && !s.HasStagedMods && !Directory.Exists(dir), "Broken batch retained: " + s.Error);
+        Stage(s, Mod("m"));
+        s.InstallStagedMods();
+        Check(s.Error == "" && Read(s, "Mods/m/data.txt") == "a", "Retry failed: " + s.Error);
+    }
+    static void BlockedRollback()
+    {
+        var s = Service();
+        var root = Get<string>(s, "root");
+        var id = Guid.NewGuid().ToString("N");
+        var journal = Path.Combine(root, ".updates/transactions", id, "journal.json");
+        UpdateJson.Write(journal, new TransactionJournal { id = id, installRoot = root, state = "prepared",
+            entries = { new TransactionEntry { path = "Mods/m/data.txt", before = FileSpec("Mods/m/data.txt") } } });
+        Check(!s.RecoverBeforeBoot() && File.Exists(journal) && s.RecoveryMessage.Contains(".updates"), "Unsafe startup after rollback failure");
+    }
+    static void BadMarker()
+    {
+        var s = Service();
+        var dir = BuildStage(s, false);
+        Put(s, Path.Combine(dir, "failed-build.json"), "{");
+        Check(s.RecoverBeforeBoot() && s.HasPendingBuild, "Damaged marker blocked startup or lost approval");
+    }
+    static void PendingMove()
+    {
+        var s = Service();
+        var record = Stage(s, Mod("m"));
+        var root = Get<string>(s, "root");
+        var dir = Path.Combine(root, ".updates/transactions", record.transaction);
+        var id = Guid.NewGuid().ToString("N");
+        UpdateJson.Write(Path.Combine(root, ".updates/transactions", id, "journal.json"), new TransactionJournal
+            { id = id, installRoot = root, state = "rollingBack", mode = "move", stagedRoot = Path.Combine(dir, "batch") });
+        Call(s, "DiscardFailedStage", record.transaction);
+        Check(Directory.Exists(dir) && s.HasStagedMods, "Discarded rollback data");
+    }
+    static void LongReceipt()
+    {
+        var s = Service();
+        Set(s, "root", Path.Combine(Get<string>(s, "root"), new string('r', 54)));
+        Stage(s, Mod("m"));
+        s.InstallStagedMods();
+        Check(s.Error.Contains("Path too long for Windows") && s.Error.Contains(".updates/packages/") && !s.HasStagedMods, "Receipt path check failed: " + s.Error);
+    }
     static UpdateService Service()
     {
         var service = new UpdateService();
-        Set(service, "root", Path.Combine(Scratch, Guid.NewGuid().ToString("N")));
+        Set(service, "root", Path.Combine(Scratch, Guid.NewGuid().ToString("N").Substring(0, 8)));
         Directory.CreateDirectory(Get<string>(service, "root"));
         Set(service, "InstalledBuild", new BuildInfo { buildId = "runtime-test", version = "1", buildNumber = 10, channel = "full", executable = "game.exe" });
         Set(service, "BootReady", true);
@@ -142,7 +259,7 @@ static class Program
     }
     static StagedModRecord Stage(UpdateService s, ModPackage p)
     {
-        var record = new StagedModRecord { approved = 1, transaction = Guid.NewGuid().ToString("N") };
+        var record = new StagedModRecord { approved = 1, transaction = Guid.NewGuid().ToString("N").Substring(0, 12) };
         var receipt = Receipt(p); record.packages.Add(receipt);
         var path = ".updates/transactions/" + record.transaction;
         Put(s, path + "/batch/" + receipt.files[0].path, "a");

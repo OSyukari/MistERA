@@ -132,6 +132,8 @@ namespace MistEra.Updates
         private string runningPackage;  // package id of a single-package install/delete running now (mod manager row progress)
         private bool bootSnapshotComplete;
         private StagedBuildRecord pendingBuild;
+        // Only set during staging or validation, never while live files may be changing.
+        private string stagingId;
 
         private void Awake()
         {
@@ -201,6 +203,8 @@ namespace MistEra.Updates
                 if (interruptedBuild != null)
                     RecoveryMessage = "A game update was interrupted and the updater could not be started (" + ex.Message + "). Close the game and run " +
                         RepairHelperHint + " to finish it.";
+                else RecoveryMessage = "Update recovery failed. Keep the .updates folder and its backups. " +
+                    "Close other game instances and retry. If this persists, contact support. " + ex.Message;
                 Fail("Update recovery failed. Gameplay must not start: " + ex.Message);
                 return false;
             }
@@ -337,6 +341,55 @@ namespace MistEra.Updates
             return true;
         }
 
+        private void DiscardFailedStage(string id)
+        {
+            try
+            {
+                Require(UpdateValidation.TransactionId(id), "Invalid staging identity.");
+                using var gate = UpdateFiles.AcquireLock(root);
+                string directory = Local(".updates/transactions/" + id);
+                if (!Directory.Exists(directory)) return;
+                // Move only the failed payload. Journals and their backups belong to recovery.
+                if (File.Exists(UpdateValidation.Resolve(directory, "journal.json")) ||
+                    File.Exists(UpdateValidation.Resolve(directory, "build-journal.json"))) return;
+                // A mod move journal lives separately from its approved batch. A rollback
+                // can still need that batch even if the batch itself has no journal.
+                foreach (string other in Directory.EnumerateDirectories(Local(".updates/transactions")))
+                {
+                    string path = UpdateValidation.Resolve(other, "journal.json");
+                    if (!File.Exists(path)) continue;
+                    string state = UpdateJson.Read<TransactionJournal>(path).state;
+                    if (state != "committed" && state != "rolledBack") return;
+                }
+                string trash = Local(".updates/trash");
+                Directory.CreateDirectory(trash);
+                string target = Path.Combine(trash, Guid.NewGuid().ToString("N"));
+                Directory.Move(directory, target);
+                if (pendingBuild?.transaction == id) pendingBuild = null;
+                stagedMods.RemoveAll(record => record.transaction == id);
+                _ = Task.Run(() =>
+                {
+                    try { DeleteTrashTree(target, trash); }
+                    catch (Exception ex) { Debug.LogWarning("UpdateService: deferred staging cleanup: " + ex.Message); }
+                });
+            }
+            catch (Exception ex) { Debug.LogWarning("UpdateService: kept failed stage " + id + ": " + ex.Message); }
+        }
+
+        private static bool FailedBuildStage(string directory, string id)
+        {
+            try
+            {
+                string path = UpdateValidation.Resolve(directory, "failed-build.json");
+                return File.Exists(path) && UpdateJson.Read<UpdateAcknowledgement>(path).nonce == id;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("UpdateService: ignoring unreadable failure marker for " + id + ": " + ex.Message);
+                return false;
+            }
+        }
+
         private void LoadLocalState()
         {
             string info = Local(".updates/installed-build.json");
@@ -372,12 +425,14 @@ namespace MistEra.Updates
                     if (journal.state == "prepared") interruptedBuild = directory;
                 }
                 string buildPath = UpdateValidation.Resolve(directory, "staged-build.json");
-                if (File.Exists(buildPath))
+                // The helper exited after the game closed but before publishing a journal.
+                // Never let a failure marker override an interrupted live install.
+                if (File.Exists(buildPath) && !File.Exists(journalPath) && !FailedBuildStage(directory, id))
                 {
                     var record = UpdateJson.Read<StagedBuildRecord>(buildPath);
                     Require(record.schema == 1 && record.approved == 1 && record.transaction == id && Guid.TryParseExact(id, "D", out _), "Invalid staged build approval.");
                     UpdateValidation.ValidateBuild(record.manifest);
-                    if (InstalledBuild != null && IsNewer(record.manifest) && !File.Exists(UpdateValidation.Resolve(directory, "build-journal.json")) &&
+                    if (InstalledBuild != null && IsNewer(record.manifest) &&
                         (pendingBuild == null || record.manifest.buildNumber > pendingBuild.manifest.buildNumber)) pendingBuild = record;
                 }
                 string modsPath = UpdateValidation.Resolve(directory, "staged-mods.json");
@@ -681,6 +736,9 @@ namespace MistEra.Updates
                 else yield return next;
             }
             while (stack.Count > 0) { try { (stack.Pop() as IDisposable)?.Dispose(); } catch { } }
+            if (failure != null && stagingId != null && !(failure is OperationCanceledException))
+                DiscardFailedStage(stagingId);
+            stagingId = null;
             if (failure != null)
             {
                 // the panel shows only the message; Player.log keeps the operation, stage and stack trace for diagnosis
@@ -939,6 +997,7 @@ namespace MistEra.Updates
             Require(assetUrls.TryGetValue(BuildKey(AvailableBuild), out string url), "Build download URL is unavailable; check releases again.");
             var manifest = UpdateJson.Parse<GameRelease>(JsonConvert.SerializeObject(AvailableBuild, ApiSettings));
             string id = Guid.NewGuid().ToString("D");
+            stagingId = id;
             string transaction = Local(".updates/transactions/" + id);
             string archive = UpdateValidation.Resolve(transaction, "archive.7z");
             Step = BuildStep.Downloading; SetStatus("status_downloading_build", "Downloading game build..."); Publish();
@@ -974,6 +1033,7 @@ namespace MistEra.Updates
                 token.ThrowIfCancellationRequested();
                 UpdateJson.Write(UpdateValidation.Resolve(transaction, "staged-build.json"), new StagedBuildRecord { approved = 1, transaction = id, manifest = manifest });
             });
+            stagingId = null;
             pendingBuild = new StagedBuildRecord { approved = 1, transaction = id, manifest = manifest };
             SetStatus("status_build_staged", "Build staged. Restart to apply it with the updater helper."); Progress = 1; Publish();
         }
@@ -1056,6 +1116,7 @@ namespace MistEra.Updates
             do batchId = Guid.NewGuid().ToString("N").Substring(0, 12);
             while (Directory.Exists(Local(".updates/transactions/" + batchId)) || File.Exists(Local(".updates/completed-batches/" + batchId + ".json")));
             var record = new StagedModRecord { approved = 1, transaction = batchId };
+            stagingId = batchId;
             string transaction = Local(".updates/transactions/" + record.transaction);
             string payload = transaction;
             for (int index = 0; index < plan.Count; index++)
@@ -1121,6 +1182,7 @@ namespace MistEra.Updates
                 token.ThrowIfCancellationRequested();
                 UpdateJson.Write(UpdateValidation.Resolve(transaction, "staged-mods.json"), record);
             });
+            stagingId = null;
             stagedMods.Add(record);
             if (CanInstallStagedMods) yield return CommitStagedRoutine();
             else { SetStatus("status_mods_staged", "Mod batch staged. Return to the title screen to install, then restart."); Progress = 1; Publish(); }
@@ -1198,6 +1260,21 @@ namespace MistEra.Updates
             var affected = new HashSet<string>(record.packages.Select(p => p.package.id), Paths);
             Require(affected.Count == record.packages.Count, "Duplicate package in staged batch.");
             ValidateRootOwnership(record.packages.Select(r => r.package).ToList(), installed);
+            // The game folder may have moved since download. Check a persisted batch before
+            // creating receipts or dispatching any live moves. Leave local conflicts retryable.
+            stagingId = record.transaction;
+            foreach (var receipt in record.packages)
+            {
+                ValidateReceipt(receipt);
+                RequireMetadataFits(payload, ReceiptPath(receipt.package.id));
+                foreach (var file in receipt.files)
+                {
+                    token.ThrowIfCancellationRequested();
+                    RequirePathFits(Path.Combine(payload, file.path), Path.Combine(root, file.path), file.path);
+                }
+            }
+            RequireMetadataFits(payload, ".updates/completed-batches/" + record.transaction + ".json");
+            stagingId = null;
             var untouched = installed.Where(r => !affected.Contains(r.package.id)).ToList();
             var old = new Dictionary<string, UpdateFile>(Paths);
             var next = new Dictionary<string, UpdateFile>(Paths);
@@ -1211,8 +1288,6 @@ namespace MistEra.Updates
             }
             foreach (var receipt in record.packages)
             {
-                ValidateReceipt(receipt);
-                // each staged file is checked (path, links, size) by FileTransaction before anything changes
                 foreach (var file in receipt.files) AddConsistent(next, file);
                 token.ThrowIfCancellationRequested();
                 string path = ReceiptPath(receipt.package.id);
@@ -1248,7 +1323,15 @@ namespace MistEra.Updates
             var folders = SwapFolders(record, installed, sharedTargets);
             // FileTransaction owns its own lock. Cancellation after this point must wait for durable commit/rollback.
             SetStage(BuildStep.Installing, "status_installing_mods", "Installing staged mod batch...");
-            FileTransaction.Install(root, payload, new FileInventory { files = next.Values.ToList() }, new FileInventory { files = old.Values.ToList() }, progress: p => Progress = p, folders: folders);
+            try
+            {
+                FileTransaction.Install(root, payload, new FileInventory { files = next.Values.ToList() }, new FileInventory { files = old.Values.ToList() }, progress: p => Progress = p, folders: folders);
+            }
+            catch (FileTransaction.InvalidStageException)
+            {
+                stagingId = record.transaction;
+                throw;
+            }
         }
 
         /// <summary>Package roots (old and new, "Mods/..." paths, outermost only) the transaction replaces as whole folders:
@@ -1562,6 +1645,8 @@ namespace MistEra.Updates
                 var inventory = UpdateFiles.Inventory(source);
                 Require(inventory.files.Any(f => f.path == "MistEra.Updater.exe"), "The packaged updater helper is missing.");
                 DiskSpace(inventory.files.Sum(f => f.size));
+                stagingId = id;
+                RequireMetadataFits(transaction, "handoff.json");
                 SetStage(BuildStep.PreparingRestart, "status_preparing_helper", "Preparing updater helper...");
                 long total = inventory.files.Sum(f => Math.Max(1L, f.size)), done = 0;
                 foreach (var file in inventory.files)
@@ -1574,6 +1659,7 @@ namespace MistEra.Updates
                 // verified and extracted right after the download: only check the staged tree is still complete
                 SetStage(BuildStep.Checking, "status_checking_staged_build", "Checking staged game files...");
                 ValidateBuildTree(UpdateValidation.Resolve(transaction, StagedBuildTree(transaction, pendingBuild.manifest)), pendingBuild.manifest, token, p => Progress = p);
+                stagingId = null;
             });
             cancellation.Token.ThrowIfCancellationRequested();
             using var parent = Process.GetCurrentProcess();
@@ -1605,7 +1691,11 @@ namespace MistEra.Updates
                 while (!ready)
                 {
                     cancellation.Token.ThrowIfCancellationRequested();
-                    Require(!helper.HasExited, "Updater helper exited before readiness. See " + UpdateValidation.Resolve(transaction, "helper.log"));
+                    if (helper.HasExited)
+                    {
+                        stagingId = id;
+                        throw new InvalidDataException("Updater exited before readiness. Check the installation and download the update again.");
+                    }
                     if (File.Exists(readyPath))
                     {
                         var response = UpdateJson.Read<UpdateHelperReady>(readyPath);
@@ -1842,8 +1932,13 @@ namespace MistEra.Updates
             Require(dependencies.SetEquals(package.dependencies), "Staged dependencies differ from confirmed catalog batch.");
         }
 
-        /// <summary>Completeness check of an extracted build (no hashing: the archive hash and 7z's per-file CRCs already
-        /// cover content): every listed file exists with its listed size, nothing unlisted, identity matches the manifest.</summary>
+        private static void RequireMetadataFits(string directory, string relative)
+        {
+            // UpdateJson.Write creates a sibling with a 32-digit GUID before publishing.
+            string file = Path.Combine(directory, relative);
+            RequirePathFits(file + ".00000000000000000000000000000000.tmp", file, relative);
+        }
+
         /// <summary>
         /// The game's runtime cannot open paths over Windows' 260-character limit: checked from the archive listing, before anything
         /// is extracted, so the update fails with the file named instead of "could not find a part of the path" halfway through.
@@ -1863,7 +1958,8 @@ namespace MistEra.Updates
         private static string StagedBuildTree(string transaction, GameRelease manifest) =>
             Directory.Exists(UpdateValidation.Resolve(transaction, "b")) ? "b" : "extracted/" + manifest.payloadRoot;
 
-        private static void ValidateBuildTree(string tree, GameRelease manifest, CancellationToken token, Action<float> progress = null)
+        /// <summary>Every listed file exists at its listed size, nothing unlisted, identity matches the manifest.</summary>
+        private void ValidateBuildTree(string tree, GameRelease manifest, CancellationToken token, Action<float> progress = null)
         {
             UpdateValidation.ValidateBuild(manifest);
             var inventory = UpdateJson.Read<FileInventory>(UpdateValidation.Resolve(tree, "game-files.json"));
@@ -1873,6 +1969,7 @@ namespace MistEra.Updates
             {
                 token.ThrowIfCancellationRequested();
                 Require(!BuildProtected(file.path) && file.path != "game-files.json", "Build inventory targets protected content: " + file.path);
+                RequirePathFits(Path.Combine(tree, file.path), Path.Combine(root, file.path), file.path);
                 string path = UpdateValidation.Resolve(tree, file.path);
                 Require(File.Exists(path) && new FileInfo(path).Length == file.size, "Extracted build file is missing or incomplete: " + file.path);
                 listed.Add(file.path);

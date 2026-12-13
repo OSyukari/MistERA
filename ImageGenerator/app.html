@@ -153,6 +153,11 @@
   .stagepick span { color: var(--muted); }
   .wf .row b { font-size: 14px; }
   .wf .grid { grid-template-columns: auto 1fr auto; }
+  #modeEditor .modeLine { display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:8px; margin:8px 0; align-items:center; }
+  #modeEditor .modeLine > * { min-width:0; }
+  #modeEditor .editLine { grid-template-columns: 2fr 1.4fr 2fr auto; }
+  #modeEditor textarea { resize:vertical; font:inherit; color:inherit; background:var(--panel); }
+  #modeEditor h3 { margin:18px 0 6px; }
   .chip.ok { border-color: var(--pick); color: var(--pick); }
   .chip.miss { border-color: #d33a3a; color: #d33a3a; font-weight: 600; }
   .chip.warn { border-color: var(--stale); color: var(--stale); }
@@ -177,6 +182,10 @@
   .shot { position: relative; }
   .shot .badge { position: absolute; left: 4px; top: 4px; font-size: 11px; padding: 0 6px; border-radius: 8px; background: rgba(0, 0, 0, .6); color: #fff; }
   .shot button[data-act=hide-preview] { position: absolute; top: 4px; right: 4px; padding: 0 6px; }
+  button[data-image-prompts] { font-size: 11px; padding: 1px 6px; }
+  .shot button[data-image-prompts] { position: absolute; right: 4px; bottom: 4px; }
+  #captureImage { display: block; max-width: 100%; max-height: 28vh; margin: 8px auto; }
+  #captureNote, #captureName, #captureBody h3 span { overflow-wrap: anywhere; }
   .entries { display: flex; flex-wrap: wrap; gap: 4px; }
   .entry { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; border: 1px solid var(--line); border-radius: 12px; padding: 1px 7px 1px 2px;
     background: var(--panel); cursor: pointer; }
@@ -380,6 +389,7 @@
       <button id="wfFolder" title="Open the tool's workflows folder">Open workflows folder</button>
       <span class="note" id="wfStatus"></span>
     </div>
+    <p class="note">For one workflow across all stages, import an API export with every branch enabled. Open Modes &amp; prompts to choose branches, edit parameters and capture text.</p>
     <div class="card" id="wfForm" hidden>
       <h3>Import</h3>
       <div class="grid">
@@ -402,11 +412,36 @@
     <div id="wfList"></div>
   </div>
 </section>
+<dialog id="modeEditor">
+  <h2 id="modeTitle"></h2>
+  <h3>Image branches</h3>
+  <p class="note">Export the API with all branches enabled. Pick one input per rgthree Any Switch to skip the other branches. Original keeps the workflow wiring.</p>
+  <div id="modeSwitches"></div>
+  <label>Optional ComfyUI editor JSON for group names <input type="file" id="modeGroups" accept=".json"></label>
+  <p class="note" id="groupStatus"></p>
+  <h3>Parameter overrides</h3>
+  <p class="note">Choose a stage, node and input. Other inputs keep their original values.</p>
+  <div id="modeParams"></div>
+  <button id="addParam">+ Parameter</button>
+  <h3>Captured outputs</h3>
+  <p class="note">Save evaluated text in every generated PNG. Output numbers start at 0. For a ttN 7-box node, concat is output 7.</p>
+  <div id="modeCaptures"></div>
+  <button id="addCapture">+ Output</button>
+  <label><input type="checkbox" style="flex:none" id="allDefaults"> Use this workflow as the default for Pose, Quick and Full</label>
+  <div class="row"><button class="primary" id="saveModes">Save</button><button id="cancelModes">Cancel</button><span class="wferr" id="modeError"></span></div>
+</dialog>
 <dialog id="templatesDialog">
   <h2>Templates &amp; workflows</h2>
   <p class="note">templates: one file per template in the tool's templates folder, named after the template: slots with their emotion, scene, action, role and the category folder (routes), and the ComfyUI graph of each stage. workflows: the imported ComfyUI graphs, with the placeholders they fill; stages: the default graph of each stage.</p>
   <textarea id="templatesJson" spellcheck="false"></textarea>
   <div class="row" style="margin-top:8px"><button class="primary" id="applyTemplates">Save</button><button id="closeTemplates">Cancel</button><span class="note" id="templatesError"></span></div>
+</dialog>
+<dialog id="captureDialog" aria-labelledby="captureTitle">
+  <form method="dialog" class="pphead"><h2 id="captureTitle">Captured prompts</h2><button aria-label="Close">×</button></form>
+  <div class="note" id="captureName"></div>
+  <img id="captureImage" alt="Selected image">
+  <div role="status" id="captureNote"></div>
+  <div id="captureBody"></div>
 </dialog>
 <dialog id="seedDialog" style="width: min(360px, 94vw)">
   <form id="seedForm">
@@ -570,9 +605,10 @@
       var image = images.get(index), preview = source && slotPreview(source.folder, source.template, index);
       var generated = image ? '<figure><button type="button" data-template-image="' + esc(image.path) + '" title="Open generated image">' +
         '<img loading="lazy" src="' + esc(imageUrl(image.path, image.mtime)) + '" alt="Generated image"></button><figcaption class="note">Generated · seed ' +
-        esc(image.imageSeed ?? image.seed) + '</figcaption></figure>' : '';
+        esc(image.imageSeed ?? image.seed) + '</figcaption>' + promptButton(image.path) + '</figure>' : '';
       var debug = preview ? '<figure><img loading="lazy" src="' + esc(previewUrl(preview)) + '" alt="Slot preview"><figcaption class="note">' +
-        esc(STAGE_NAMES[preview.stage] || "Slot") + ' preview' + (preview.seed == null ? '' : ' · seed ' + esc(preview.seed)) + '</figcaption></figure>' : '';
+        esc(STAGE_NAMES[preview.stage] || "Slot") + ' preview' + (preview.seed == null ? '' : ' · seed ' + esc(preview.seed)) + '</figcaption>' +
+        promptButton(preview.file, true) + '</figure>' : '';
       cell.innerHTML = generated + debug;
     });
   }
@@ -1460,7 +1496,8 @@
     var it = current;
     if (!it) return;
     $("gallery").innerHTML = (it.samples || []).map(function (s) {
-      return '<img src="' + esc(imageUrl(s.path, s.mtime)) + '" data-path="' + esc(s.path) + '" title="' + esc(s.path) + '" loading="lazy" alt="">';
+      return '<div><img src="' + esc(imageUrl(s.path, s.mtime)) + '" data-path="' + esc(s.path) + '" title="' + esc(s.path) + '" loading="lazy" alt="">' +
+        promptButton(s.path) + '</div>';
     }).join("");
     $("galleryNote").textContent = it.images ? "· " + it.images + (it.images > (it.samples || []).length ? ", first " + it.samples.length : "") : "";
   }
@@ -1498,9 +1535,9 @@
     if (preview) return '<div class="shot"><img src="' + esc(previewUrl(preview)) + '" data-preview title="Seed ' + esc(preview.seed) +
       ' · Click to copy · Double-click to edit" alt="' + esc(STAGE_NAMES[preview.stage]) + ' preview">' +
       '<span class="badge">' + esc(STAGE_NAMES[preview.stage]) + ' preview</span>' +
-      '<button data-act="hide-preview" aria-label="Hide preview" title="Hide preview">✕</button></div>';
+      '<button data-act="hide-preview" aria-label="Hide preview" title="Hide preview">✕</button>' + promptButton(preview.file, true) + '</div>';
     if (picked && picked.path) return '<div class="shot"><img src="' + esc(imageUrl(picked.path, picked.mtime)) + '" data-open="' +
-      esc(picked.path) + '" title="' + esc(picked.path) + ' · double-click to open" alt=""></div>';
+      esc(picked.path) + '" title="' + esc(picked.path) + ' · double-click to open" alt="">' + promptButton(picked.path) + '</div>';
     return '<div class="shot">' + (busy ? "Rendering..." : entries.length ? "No image yet" : "No image entry yet") + '</div>';
   }
   function drawSlots() {
@@ -1609,12 +1646,56 @@
       if (token === panelSerial) $("ppBody").innerHTML = panelSection("This slot cannot be built", [{ text: e.message }], true);
     });
   }
-  $("ppBody").addEventListener("click", function (e) {
+  // Read the actual PNG, independent of the slot's current seed and workflow.
+  function promptButton(path, preview) {
+    if (!/\.png$/i.test(path)) return "";
+    return '<button type="button" data-image-prompts="' + esc(path) + '"' + (preview ? ' data-stored-preview' : '') +
+      ' title="Inspect the prompts saved in this PNG">Inspect prompts</button>';
+  }
+  var captureSerial = 0;
+  async function inspectImage(e) {
+    var button = e.target.closest("[data-image-prompts]");
+    if (!button) return;
+    var path = button.dataset.imagePrompts, token = ++captureSerial;
+    var body = $("captureBody"), note = $("captureNote");
+    $("captureName").textContent = path;
+    $("captureImage").src = button.parentElement.querySelector("img").src;
+    body.replaceChildren();
+    note.textContent = "Reading image metadata…";
+    $("captureDialog").showModal();
+    try {
+      var result = await work("imagePrompts", button.hasAttribute("data-stored-preview") ? { preview: path } : { path: path });
+      if (token !== captureSerial) return;
+      var record = result.record;
+      if (!record) { note.textContent = "No captured prompts were saved in this image."; return; }
+      note.textContent = [record.workflow, STAGE_NAMES[record.stage] || record.stage, "Seed " + record.seed].join(" · ");
+      var prompts = Object.entries(record.prompts || {});
+      body.innerHTML = prompts.map(function (pair) {
+        return panelSection(pair[0], [{ text: pair[1] }]);
+      }).join("") || '<p class="note">No outputs were captured for this image.</p>';
+    } catch (error) {
+      if (token === captureSerial) note.textContent = "Cannot read image prompts. " + error.message;
+    }
+  }
+  ["slots", "editorSlotTargets", "gallery"].forEach(function (id) { $(id).addEventListener("click", inspectImage); });
+  $("captureDialog").addEventListener("close", function () {
+    captureSerial++;
+    $("captureImage").removeAttribute("src");
+  });
+  $("ppBody").addEventListener("click", copySection);
+  $("captureBody").addEventListener("click", copySection);
+  function copySection(e) {
     var b = e.target.closest("[data-copy]");
     if (!b) return;
     var text = [].map.call(b.closest(".pps").querySelectorAll("pre"), function (p) { return p.textContent; }).join("\n\n");
-    navigator.clipboard.writeText(text).then(function () { setStatus("Copied."); }, function (err) { setStatus(err.message, "err"); });
-  });
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = "Copied";
+      setTimeout(function () { b.textContent = "Copy"; }, 1500);
+    }, function (err) {
+      if (b.closest("#captureDialog")) b.textContent = "Copy failed";
+      else setStatus(err.message, "err");
+    });
+  }
   function panelShows(it, tid, index) { return panelSlot && panelSlot.folder === key(it.name) && panelSlot.tid === tid && panelSlot.index === index; }
   $("slots").addEventListener("change", function (e) {
     var input = e.target.closest("[data-slot-target]");
@@ -1634,7 +1715,7 @@
     templateChanged();
   });
   $("slots").addEventListener("click", async function (e) {
-    if (e.target.closest(".slot-target")) return;
+    if (e.target.closest(".slot-target, [data-image-prompts]")) return;
     var card = e.target.closest(".slot");
     if (!card || !configured(current)) return;
     var it = current, tid = currentTab(), index = Number(card.getAttribute("data-index")), k = slotKey(it, tid, index);
@@ -1891,7 +1972,7 @@
   function workflowSelect(stage, value, emptyLabel, attrs) {
     var names = Object.keys(settings.workflows || {});
     function option(n) { return '<option value="' + esc(n) + '"' + (n === value ? " selected" : "") + ">" + esc(n) + (workflowProblem(n) ? " ⚠" : "") + "</option>"; }
-    var same = names.filter(function (n) { return (settings.workflows[n].stage || "full") === stage; });
+    var same = names.filter(function (n) { return settings.workflows[n].modes || (settings.workflows[n].stage || "full") === stage; });
     var other = names.filter(function (n) { return same.indexOf(n) < 0; });
     return "<select " + attrs + '><option value="">' + esc(emptyLabel) + "</option>" + same.map(option).join("") +
       (other.length ? '<optgroup label="Other stages">' + other.map(option).join("") + "</optgroup>" : "") +
@@ -1967,11 +2048,12 @@
       return '<div class="card wf" data-wf="' + esc(name) + '">' +
         '<div class="row"><b>' + esc(name) + "</b>" + (workflowProblem(name) ? '<span class="wferr">⚠ cannot render its stage</span>' : "") +
         '<span class="note">' + esc(e.file) + "</span><span style=\"margin-left:auto\"></span>" +
+        '<button data-wfact="modes"' + (!a || a.error ? ' disabled' : '') + '>Modes &amp; prompts…</button>' +
         '<button data-wfact="open" title="Open the workflow file">Open</button>' +
         '<button data-wfact="reimport" title="Import another file (or a new export) as this workflow">Re-import...</button>' +
         '<button data-wfact="remove" title="Remove this workflow and its copy in the tool folder">Remove</button></div>' +
         '<div class="grid">' +
-          '<span>Stage</span><select data-field="stage">' + STAGES.map(function (s) { return '<option value="' + s + '"' + (s === stage ? " selected" : "") + ">" + STAGE_NAMES[s] + "</option>"; }).join("") + "</select><span></span>" +
+          '<span>Primary stage</span><select data-field="stage">' + STAGES.map(function (s) { return '<option value="' + s + '"' + (s === stage ? " selected" : "") + ">" + STAGE_NAMES[s] + "</option>"; }).join("") + "</select><span></span>" +
           '<span title="The model family: a folder\'s character LoRAs are chosen per family">Family</span><input type="text" data-field="family" list="wfFamilies" spellcheck="false" value="' + esc(e.family || "") + '"><span></span>' +
           '<span>Output node</span><select data-field="output" aria-label="Output node">' + workflowNodeOptions(a, "output", e.output) + '</select><span></span>' +
           '<span title="Uses the scene LoRAs saved in the workflow">Scene / action / composition LoRA loader</span><select data-field="sceneLoraNode" aria-label="Scene / action / composition LoRA loader">' + workflowNodeOptions(a, "sceneLoraNode", e.sceneLoraNode) + '</select><span></span>' +
@@ -1983,6 +2065,182 @@
         (a && a.warnings.length ? '<ul class="wfwarn">' + a.warnings.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "") +
         '<p class="note">' + (uses.length ? "Used by: " + esc(uses.join(", ")) : "Not used by a stage default or a template") + "</p></div>";
     }).join("") : '<p class="empty">No workflows imported yet.</p>';
+  }
+  function openModes(name, entry, nodes) {
+    const byId = new Map(nodes.map(n => [n.id, n]));
+    const modes = entry.modes || {}, labels = copyOf(entry.groupNames);
+    const switches = nodes.filter(n => Object.keys(n.branches).length);
+    const parameters = nodes.filter(n => Object.keys(n.parameters).length);
+    const error = $("modeError");
+    $("modeTitle").textContent = name + " · Modes & prompts";
+    error.textContent = $("groupStatus").textContent = $("modeGroups").value = "";
+    $("allDefaults").checked = false;
+    $("modeParams").replaceChildren();
+    $("modeCaptures").replaceChildren();
+
+    function dropdown(pairs, selected, title) {
+      const el = document.createElement("select");
+      el.title = title;
+      for (const [value, label] of pairs) el.add(new Option(label, value));
+      if (selected != null) {
+        el.value = selected;
+        if (el.selectedIndex < 0) el.add(new Option(selected + " · unavailable", selected, true, true));
+      }
+      return el;
+    }
+    function nodeOptions(list) { return list.map(n => [n.id, n.id + " · " + n.name]); }
+    function line(container, ...fields) {
+      const row = document.createElement("div"), remove = document.createElement("button");
+      row.className = "modeLine editLine";
+      remove.textContent = "Remove";
+      remove.onclick = () => row.remove();
+      row.append(...fields, remove);
+      $(container).append(row);
+      return row;
+    }
+    function branchName(field, link) {
+      const id = link[0];
+      return field + " · " + (labels[id] || byId.get(id)?.name || "Missing") + " (" + id + ")";
+    }
+    const routes = [];
+    $("modeSwitches").innerHTML = switches.length ?
+      '<div class="modeLine"><b>Switch</b><b>Pose</b><b>Quick</b><b>Full</b></div>' :
+      '<p class="note">No connected rgthree Any Switch in this export.</p>';
+    for (const n of switches) {
+      const row = document.createElement("div");
+      row.className = "modeLine";
+      const label = document.createElement("span");
+      label.textContent = n.id + " · " + n.name;
+      row.append(label);
+      for (const stage of STAGES) {
+        const pairs = Object.entries(n.branches).map(([k, v]) => [k, branchName(k, v)]);
+        const select = dropdown([["", "Original"], ...pairs], modes[stage]?.switches?.[n.id], STAGE_NAMES[stage]);
+        routes.push({n, stage, select});
+        row.append(select);
+      }
+      $("modeSwitches").append(row);
+    }
+    $("modeGroups").onchange = async function () {
+      const file = this.files[0];
+      if (!file) return;
+      try {
+        const editor = JSON.parse(await file.text());
+        if (this.files[0] !== file) return;
+        const matched = {};
+        for (const n of editor.nodes) {
+          const [x,y] = [n.pos[0], n.pos[1]];
+          const group = editor.groups.find(({bounding:[a,b,w,h]}) => x >= a && x <= a+w && y >= b && y <= b+h);
+          if (group && byId.has(String(n.id))) matched[n.id] = group.title;
+        }
+        if (!switches.some(n => Object.values(n.branches).some(([id]) => matched[id])))
+          throw Error("No matching switch inputs in these groups.");
+        for (const id of Object.keys(labels)) delete labels[id];
+        Object.assign(labels, matched);
+        for (const {n, stage, select} of routes) {
+          const matches = [];
+          for (const option of select.options) {
+            const link = n.branches[option.value];
+            if (!link) continue;
+            option.textContent = branchName(option.value, link);
+            const group = (labels[link[0]] || "").trim().toLowerCase();
+            if (group === stage || (stage === "quick" && group === "preview")) matches.push(option.value);
+          }
+          if (!select.value && matches.length === 1) select.value = matches[0];
+        }
+        if (!$("modeCaptures").children.length) {
+          editor.nodes.filter(n => /^FINAL PROMPT\s+\d+$/i.test(n.title || "") &&
+            byId.get(String(n.id))?.class === "ttN text7BOX_concat")
+            .sort((a,b) => a.title.localeCompare(b.title))
+            .forEach(n => capture({node:String(n.id), slot:7, label:n.title}));
+        }
+        $("groupStatus").textContent = "Matched group names. Review the branches and captured outputs before saving.";
+      } catch (e) { $("groupStatus").textContent = "Check the editor JSON. " + e.message; }
+    };
+    function parameter(stage, id, key, value) {
+      const stageBox = dropdown(Object.entries(STAGE_NAMES), stage, "Stage");
+      const node = dropdown(nodeOptions(parameters), id, "Node");
+      const field = dropdown([], null, "Parameter");
+      const input = document.createElement("textarea");
+      input.rows = 1;
+      const row = line("modeParams", node, field, input);
+      row.prepend(stageBox);
+      row.style.gridTemplateColumns = "1fr 2fr 1.4fr 2fr auto";
+      const original = () => byId.get(node.value)?.parameters[field.value];
+      function resetValue() {
+        input.value = String(original() ?? "");
+        input.title = "Original · " + input.value;
+      }
+      function refresh(selected) {
+        field.replaceChildren();
+        for (const k of Object.keys(byId.get(node.value)?.parameters || {})) field.add(new Option(k, k));
+        if (selected != null) {
+          field.value = selected;
+          if (field.selectedIndex < 0) field.add(new Option(selected + " · unavailable", selected, true, true));
+        }
+        resetValue();
+      }
+      node.onchange = () => refresh();
+      field.onchange = resetValue;
+      refresh(key);
+      if (value !== undefined) input.value = String(value);
+      row.save = result => {
+        const type = typeof original(), raw = input.value;
+        if (type === "undefined") throw Error("Select an available parameter.");
+        const v = type === "number" ? Number(raw) : type === "boolean" ? raw.trim() === "true" : raw;
+        if ((type === "number" && (!raw.trim() || !Number.isFinite(v) || (Number.isInteger(v) && !Number.isSafeInteger(v)))) ||
+            (type === "boolean" && !["true","false"].includes(raw.trim()))) throw Error(field.value + " needs a " + type + " value.");
+        const fields = result[stageBox.value].inputs[node.value] ??= Object.create(null);
+        if (Object.hasOwn(fields, field.value)) throw Error("Duplicate parameter for " + stageBox.value + " · " + field.value);
+        fields[field.value] = v;
+      };
+    }
+    function capture(saved) {
+      const node = dropdown(nodeOptions(nodes), saved?.node, "Text output node");
+      const slot = document.createElement("input"), label = document.createElement("input");
+      label.type = "text";
+      label.placeholder = "Prompt name";
+      slot.type = "number"; slot.min = 0; slot.title = "Output index (zero-based)";
+      node.onchange = () => {
+        const n = byId.get(node.value);
+        slot.value = n?.class === "ttN text7BOX_concat" ? 7 : 0;
+        label.value = n?.name || "";
+      };
+      node.onchange();
+      if (saved) { slot.value = saved.slot; label.value = saved.label; }
+      line("modeCaptures", node, slot, label).read = () => {
+        if (!byId.has(node.value) || !label.value.trim() || !slot.value || !slot.validity.valid)
+          throw Error("Choose a node, output number and name for each capture.");
+        return {node: node.value, slot: Number(slot.value), label: label.value.trim()};
+      };
+    }
+    for (const stage of STAGES)
+      for (const [id, fields] of Object.entries(modes[stage]?.inputs || {}))
+        for (const [key, value] of Object.entries(fields)) parameter(stage, id, key, value);
+    (entry.captures || []).forEach(capture);
+    $("addParam").disabled = !parameters.length;
+    $("addParam").onclick = () => parameter("pose");
+    $("addCapture").onclick = () => capture();
+    $("cancelModes").onclick = () => $("modeEditor").close();
+    $("saveModes").onclick = () => {
+      try {
+        const workflows = copyOf(settings.workflows), profile = workflows[name];
+        profile.modes = Object.fromEntries(STAGES.map(s => [s, {inputs:Object.create(null), switches:{}}]));
+        profile.groupNames = labels;
+        for (const {n, stage, select} of routes) {
+          if (!select.value) continue;
+          if (!n.branches[select.value]) throw Error("Choose a connected branch for " + n.name);
+          profile.modes[stage].switches[n.id] = select.value;
+        }
+        for (const row of $("modeParams").children) row.save(profile.modes);
+        profile.captures = Array.from($("modeCaptures").children, row => row.read());
+        if (new Set(profile.captures.map(c => c.label)).size !== profile.captures.length) throw Error("Use distinct prompt names.");
+        const changes = {workflows};
+        if ($("allDefaults").checked) changes.stages = Object.fromEntries(STAGES.map(s => [s, name]));
+        saveSettings(changes);
+        $("modeEditor").close();
+      } catch (e) { error.textContent = e.message; }
+    };
+    $("modeEditor").showModal();
   }
   function alertWorkflow(name, analysis, stage) {
     var lines = [];
@@ -2089,6 +2347,7 @@
     var b = e.target.closest("[data-wfact]"), card = e.target.closest("[data-wf]");
     if (!b || !card) return;
     var name = card.getAttribute("data-wf"), entry = settings.workflows[name], act = b.getAttribute("data-wfact");
+    if (act === "modes") { openModes(name, entry, wfInfo.workflows[name].nodes); return; }
     if (act === "open") { send({ cmd: "openTool", path: entry.file }); return; }
     if (act === "reimport") { await openWorkflowImport(name); return; }
     var uses = workflowUses(name);

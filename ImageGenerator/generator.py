@@ -24,6 +24,8 @@ from mistera_action_selector.nodes import MistEraActionSelector
 from mistera_action_selector.roles import actor_identity
 from mistera_action_selector.scene_builder import MistEraSceneBuilder
 from sdstudio import UNCLASSIFIED, classifier_routes, import_presets
+import png_prompts
+import workflow_modes
 
 # the classifier's own files, so both tools treat the same folders as work folders
 GENERATOR_FILE = "_image_generator.json"
@@ -566,7 +568,7 @@ def resolve_actor_tags(tags, seed, index):
     return unique(resolved)
 
 
-# ---------------------------------------------------------------- workflows: imported ComfyUI API files, one per stage
+# ---------------------------------------------------------------- workflows: imported ComfyUI API files shared across stages
 
 STAGES = ("pose", "quick", "full")
 # the $keyword$ placeholders the generator fills in a workflow's text inputs
@@ -659,7 +661,8 @@ def node_info(node_id, node):
     meta = node.get("_meta")
     title = meta.get("title") if isinstance(meta, dict) else None
     kind = node["class_type"]
-    return {"id": node_id, "name": title.strip() if isinstance(title, str) and title.strip() else kind, "class": kind}
+    return {"id": node_id, "name": title.strip() if isinstance(title, str) and title.strip() else kind, "class": kind,
+            **workflow_modes.controls(node)}
 
 
 def analyze_workflow(entry, graph=None):
@@ -755,7 +758,7 @@ def import_workflow(cfg, request):
     graph = load_graph(source)
     entry = {**(cfg["workflows"].get(name, {}) if request.get("replace") else {}),
              "file": f"{WORKFLOW_DIR}/{name}.json", "source": str(source), "stage": stage, "family": request.get("family", "").strip()}
-    entry.pop("inputs", None)
+    entry.setdefault("captures", workflow_modes.detect_captures(graph))
     if "nodes" in request:
         selected = request["nodes"]
         check(isinstance(selected, dict), "Workflow node selections must be an object")
@@ -950,7 +953,8 @@ def graph_for(plan, profile):
         for field, value in fields.items():
             check(field in inputs(node), f"Workflow {plan['workflow']}: node {node} has no input {field}")
             inputs(node)[field] = value
-    analysis = analyze_workflow(profile, graph)
+    workflow_modes.configure(graph, profile.get("modes", {}).get(plan["stage"], {}))
+    analysis = analyze_workflow({**profile, "stage": plan["stage"]}, graph)
     plan["warnings"] = [f"{plan['workflow']} lacks ${k}$" for k in analysis["missing"]]
     character_loader = analysis["characterLoraNode"]
     if plan["loras"]:
@@ -982,6 +986,11 @@ def graph_for(plan, profile):
                 text = re.sub(r",(\s*,)+", ",", text)
                 inputs(node)[field] = text.lstrip(", ") if PLACEHOLDER.match(value) else text
     visit(output)
+    # Pose may only condition on prompt 1. Evaluate the other requested text
+    # outputs too, without pulling their downstream samplers into the job.
+    for capture in profile.get("captures", []):
+        check(capture["node"] in graph, f"Missing captured node {capture['node']}")
+        visit(capture["node"])
     if plan["loras"] and character_loader and character_loader not in used:
         plan["warnings"].append(f"Character LoRA loader {character_loader} is disconnected from output {output}")
     scene_loader = analysis["sceneLoraNode"]
@@ -1065,7 +1074,7 @@ def http(url, payload=None):
         raise ValueError(f"ComfyUI HTTP {error.code}: {error.read(8192).decode(errors='replace')}") from error
 
 
-def render_comfy(url, graph, output):
+def render_comfy(url, graph, output, probes):
     url = url.rstrip("/")
     check(urlsplit(url).scheme in ("http", "https"), "Invalid ComfyUI URL")
     job = json.loads(http(url + "/prompt", {"prompt": graph, "client_id": str(uuid.uuid4())}))["prompt_id"]
@@ -1079,7 +1088,7 @@ def render_comfy(url, graph, output):
             check(len(images) == 1, "Workflow must return one image at the configured output")
             data = http(url + "/view?" + urlencode({k: images[0][k] for k in ("filename", "subfolder", "type")}))
             check(data.startswith(b"\x89PNG\r\n\x1a\n"), "Workflow must return a PNG")
-            return data, job
+            return data, job, workflow_modes.read_captures(history["outputs"], probes)
         time.sleep(0.5)
     raise TimeoutError(f"Timed out waiting for ComfyUI job {job}")
 
@@ -1118,6 +1127,12 @@ def available_classifier_routes(cfg):
 def run(request):
     mode = request["mode"]
     cfg = request["config"]
+    if mode == "imagePrompts":
+        preview = "preview" in request
+        root = (Path(request["dataDir"]) / "previews" if preview else Path(cfg["root"])).resolve()
+        path = (root / request["preview" if preview else "path"]).resolve()
+        check(path.is_relative_to(root) and path.is_file(), "Image unavailable")
+        return {"record": png_prompts.extract(path.read_bytes()) if path.suffix.lower() == ".png" else None}
     if mode == "scan":
         return scan(cfg, request["dataDir"])
     if mode == "describe":
@@ -1169,12 +1184,15 @@ def run(request):
     plan, profile, template = prepare(request)
     check(profile.get("provider", "comfy") == "comfy", "Unsupported provider")
     graph, output = graph_for(plan, profile)
+    probes = workflow_modes.add_captures(graph, profile.get("captures", []))
     plan["graphHash"] = hashlib.sha256(json.dumps(graph, sort_keys=True).encode()).hexdigest()
     plan["entry"] = entry["id"] if entry else None
     if mode == "inspect":
         plan["sent"] = sampler_prompts(graph)
         return plan
-    image, plan["promptId"] = render_comfy(cfg["endpoint"], graph, output)
+    image, plan["promptId"], plan["prompts"] = render_comfy(cfg["endpoint"], graph, output, probes)
+    if probes:
+        image = png_prompts.embed(image, {key: plan[key] for key in ("stage", "workflow", "seed", "prompts")})
     data_dir = Path(request["dataDir"])
     work = Path(plan["folderPath"]).resolve()
     plan["mode"] = mode

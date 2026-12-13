@@ -208,8 +208,7 @@ internal static class Program
         {
             NoGameProcesses(root);
             NoPendingTransactions(root, transaction);
-            string payload = ValidatePayload(root, transaction, ticket);
-            if (ticket.mode == "build") Install(root, transaction, ticket, payload);
+            ApplyHandoff(root, transaction, ticket);
         }
         Say("Starting the game...");
         var launch = new ProcessStartInfo(executable) { UseShellExecute = false, WorkingDirectory = root };
@@ -232,6 +231,27 @@ internal static class Program
             Thread.Sleep(500);
         }
         Say("Game launched. Recovery data retained in " + transaction);
+    }
+
+    // Called under the installation lock after the game exits. A failure before the journal
+    // was published left the live build untouched. The next game boot can retire the staging.
+    private static void ApplyHandoff(string root, string transaction, Handoff ticket)
+    {
+        try
+        {
+            string payload = ValidatePayload(root, transaction, ticket);
+            if (ticket.mode == "build") Install(root, transaction, ticket, payload);
+        }
+        catch
+        {
+            try
+            {
+                if (ticket.mode == "build" && !File.Exists(Resolve(transaction, "build-journal.json")))
+                    AtomicJson(Resolve(transaction, "failed-build.json"), new { ticket.nonce });
+            }
+            catch (Exception ex) { Say("Could not mark failed staging for cleanup: " + ex.Message); }
+            throw;
+        }
     }
 
     private sealed class Acknowledgement
@@ -337,36 +357,43 @@ internal static class Program
         if (journal.state != "prepared") return;
         Say("Finishing the interrupted game update...");
         bool[] installed = CheckRecoveryTargets(root, journal);
+        try
+        {
+            ResumeInstall(root, transaction, journal, installed);
+        }
+        catch (Exception ex)
+        {
+            Say("Could not finish the update: " + ex.Message + " Restoring the previous version.");
+            RecoverOrReport(root, transaction, nonce);
+        }
+    }
+
+    private static void ResumeInstall(string root, string transaction, Journal journal, bool[] installed)
+    {
+        string nonce = journal.nonce;
         string prefix = Path.GetFullPath(transaction).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-        bool complete = true;
-        for (int i = 0; i < journal.changes.Count && complete; i++)
+        for (int i = 0; i < journal.changes.Count; i++)
         {
             var change = journal.changes[i];
             if (change.after == null || installed[i]) continue;
             // only ever copy from this transaction's own staging
-            complete = change.source != null && Path.GetFullPath(change.source).StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && SameSize(change.source, change.after);
-        }
-        if (!complete)
-        {
-            Say("Staged update files are missing; restoring the previous version instead.");
-            Rollback(root, transaction, nonce);
-            return;
+            Require(change.source != null && Path.GetFullPath(change.source).StartsWith(prefix, StringComparison.OrdinalIgnoreCase), "Invalid staged source.");
+            NoLinks(change.source);
+            Require(Matches(change.source, change.after), "Missing or corrupt staged file: " + change.path);
         }
         for (int i = 0; i < journal.changes.Count; i++)
         {
             Progress("Installing", i + 1, journal.changes.Count);
             var change = journal.changes[i];
             string target = Resolve(root, change.path);
-            string temporary = target + "." + nonce + ".tmp";
-            NoLinks(temporary);
-            if (File.Exists(temporary)) File.Delete(temporary);
+            ClearReplacementTemp(target, nonce);
             if (installed[i]) continue;
             if (change.after == null) { if (File.Exists(target)) File.Delete(target); continue; }
             NoLinks(change.source);
             Replace(change.source, target, nonce);
         }
         journal.state = "committed";
-        AtomicJson(path, journal);
+        AtomicJson(Resolve(transaction, "build-journal.json"), journal);
         Say("Installation complete.");
     }
 
@@ -554,6 +581,12 @@ internal static class Program
         {
             Require(targets.Add(path), "Conflicting installation targets: " + path);
             string target = Resolve(root, path);
+            // Unity needs short absolute paths. The .NET helper can use longer paths, but the
+            // temporary name used by both install and rollback must fit a Windows component.
+            if (target.Length >= 260)
+                throw new PathTooLongException("Path too long for Windows: " + target + ". Move the game to a shorter folder and retry.");
+            if (Path.GetFileName(target + "." + ticket.nonce + ".tmp").Length > 255)
+                throw new PathTooLongException("File name too long for replacement: " + path + ". A shorter file name is needed in the package.");
             Require(!Directory.Exists(target), "File target is a directory: " + path);
             UpdateFile Describe(string file) => new UpdateFile { path = path, size = new FileInfo(file).Length, sha256 = Hash(file) };
             // the replaced file is hashed once: its backup and rollback are checked against this
@@ -633,6 +666,9 @@ internal static class Program
             Progress("Backing up", i + 1, backups.Count);
             var change = backups[i];
             string backup = Resolve(transaction, "backup/" + change.path);
+            // A killed helper may have left an incomplete copy here. No journal exists yet,
+            // so the live file is still authoritative. Never truncate a possibly linked file.
+            if (File.Exists(backup)) File.Delete(backup);
             CopyDurable(Resolve(root, change.path), backup);
             Require(SameSize(backup, change.before), "Backup copy is incomplete: " + change.path);
         }
@@ -660,7 +696,7 @@ internal static class Program
         }
         catch
         {
-            Rollback(root, transaction, ticket.nonce);
+            RecoverOrReport(root, transaction, ticket.nonce);
             throw;
         }
     }
@@ -676,6 +712,16 @@ internal static class Program
         output.Flush(durable);
     }
 
+    private static void ClearReplacementTemp(string target, string nonce)
+    {
+        string temporary = target + "." + nonce + ".tmp";
+        // An older helper may have prepared a journal before discovering an impossible
+        // filename. No such temp could exist, and probing it can itself block rollback.
+        if (Path.GetFileName(temporary).Length > 255) return;
+        NoLinks(temporary);
+        if (File.Exists(temporary)) File.Delete(temporary);
+    }
+
     private static void Replace(string source, string target, string nonce, bool durable = true)
     {
         string temporary = target + "." + nonce + ".tmp";
@@ -683,6 +729,16 @@ internal static class Program
         Require(!File.Exists(temporary), "Replacement temporary file already exists: " + temporary);
         CopyDurable(source, temporary, durable);
         File.Move(temporary, target, true);
+    }
+
+    private static void RecoverOrReport(string root, string transaction, string nonce)
+    {
+        try { Rollback(root, transaction, nonce); }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Rollback failed: " + ex.Message + " Keep " + transaction +
+                " for recovery. Close the game and run UpdateTools\\MistEra.Updater.exe to retry repair.", ex);
+        }
     }
 
     private static void Rollback(string root, string transaction, string nonce)
@@ -697,9 +753,7 @@ internal static class Program
         foreach (var change in journal.changes.AsEnumerable().Reverse())
         {
             string target = Resolve(root, change.path);
-            string temporary = target + "." + nonce + ".tmp";
-            NoLinks(temporary);
-            if (File.Exists(temporary)) File.Delete(temporary);
+            ClearReplacementTemp(target, nonce);
             if (change.before != null && Matches(target, change.before)) continue;
             if (change.before != null) Replace(Resolve(transaction, "backup/" + change.path), target, nonce);
             else if (File.Exists(target)) File.Delete(target);

@@ -25,14 +25,26 @@ namespace UnityEngine
     }
     public class GameObject { public GameObject(string n) { } public T AddComponent<T>() where T : new() => new T(); }
     public enum RuntimePlatform { WindowsPlayer }
+    public enum NetworkReachability { NotReachable, ReachableViaLocalAreaNetwork }
+    public enum RuntimeInitializeLoadType { SubsystemRegistration }
+    public sealed class RuntimeInitializeOnLoadMethodAttribute : Attribute
+    {
+        public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType type) { }
+    }
     public static class Application
     {
         public static bool isEditor = false;
+        public static NetworkReachability internetReachability = NetworkReachability.ReachableViaLocalAreaNetwork;
+        public static string persistentDataPath = "unused";
         public static RuntimePlatform platform = RuntimePlatform.WindowsPlayer;
         public static string dataPath = "unused", temporaryCachePath = "unused";
         public static void Quit() { }
     }
-    public static class Debug { public static void LogException(Exception e) => throw e; }
+    public static class Debug
+    {
+        public static void LogException(Exception e) => throw e;
+        public static void LogWarning(string message) => Console.Error.WriteLine(message);
+    }
     public static class Time { public static float realtimeSinceStartup => (float)Environment.TickCount64 / 1000; }
     public static class Mathf { public static float Clamp01(float f) => Math.Clamp(f, 0, 1); }
 }
@@ -51,7 +63,7 @@ namespace UnityEngine.Networking
     public class WebOperation { public bool isDone = true; }
     public class UnityWebRequest : IDisposable
     {
-        public enum Result { Success }
+        public enum Result { Success, ConnectionError }
         public UnityWebRequest(string u, string m) { }
         public int redirectLimit, timeout; public long responseCode; public ulong downloadedBytes;
         public string error; public Result result; public DownloadHandlerFile downloadHandler;
@@ -68,8 +80,10 @@ public class scr_System_CentralControl
     public static scr_System_CentralControl current;
     public UpdateSettings UpdateSetting = new UpdateSettings(); public ModSettings ModSetting = new ModSettings(); public void SaveUserPref() { }
 }
-public class Loaded { public string id, folderPath; public bool enabled; }
-public class scr_System_Serializer { public static scr_System_Serializer current; public List<Loaded> Mods = new List<Loaded>(), AssetPacks = new List<Loaded>(); }
+public class ModInfo { public string id, folderPath; public bool enabled; public List<string> dependencies = new List<string>(); }
+public class Loaded : ModInfo { }
+public static class ModLoader { public static List<ModInfo> InactiveCopies = new List<ModInfo>(); }
+public class scr_System_Serializer { public static scr_System_Serializer current; public List<ModInfo> Mods = new List<ModInfo>(), AssetPacks = new List<ModInfo>(); }
 public class scr_System_SceneManager { public static scr_System_SceneManager current = new scr_System_SceneManager(); public bool SceneLoading; }
 public static class GlobalValues { public const string IntroScene = "Intro", GameScene = "Game"; }
 public static class AssetsLoader
