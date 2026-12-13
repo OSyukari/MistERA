@@ -27,6 +27,20 @@ public class EventLineSnapshot
 
 public static class EventUtility
 {
+    // Role scopes identify a single participant. Never pick an arbitrary actor when two slots share the tag.
+    internal static Character_Trainable FindCampaignRole(List<string> arguments)
+    {
+        if (arguments == null || arguments.Count == 0 || string.IsNullOrEmpty(arguments[0])) return null;
+        Character_Trainable match = null;
+        foreach (var actor in scr_System_CampaignManager.current.AllCharacters)
+        {
+            if (!CampaignRoles.Has(actor, arguments[0])) continue;
+            if (match != null) return null;
+            match = actor;
+        }
+        return match;
+    }
+
     static readonly string[] SexualRelationshipTypeIDs = new[]
     {
         "relationship_couple", "relationship_marriage", "relationship_fwb", "relationship_slave"
@@ -668,6 +682,8 @@ public static class EventUtility
             case "isPlayer":
                 //if (debug) Debug.Log($"excludePlayer {c.FirstName} {scr_System_CampaignManager.current.Player == c}");
                 return scr_System_CampaignManager.current.Player == c;
+            case "hasCampaignRole":
+                return r.parameters.Count >= 2 && CampaignRoles.Has(c, r.parameters[1]);
             case "isActorBaseID":
                 if (r.parameters.Count < 2) return false;
                 else return c.BaseID == r.parameters[1];
@@ -1348,6 +1364,16 @@ public static class EventUtility
                         }
                     }
                     break;
+                case TargetScope.CampaignRole_Unrestricted:
+                {
+                    var actor = FindCampaignRole(scope.extraScopeArguments);
+                    if (actor == null || list.Contains(actor)) break;
+                    bool valid = true;
+                    foreach (var cond in scope.chara_conditions)
+                        if (!isValid(cond, ev, actor)) { valid = false; break; }
+                    if (valid) list.Add(actor);
+                    break;
+                }
                 case TargetScope.BaseID_Unrestricted:
                     if (scope.extraScopeArguments.Count >= 1)
                     {

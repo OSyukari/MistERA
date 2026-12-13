@@ -70,7 +70,7 @@
         ],
         "initialRelationship": [
             {
-                "baseID": "ErAV_Player",
+                "campaignRoleTag": "campaign_erav_player",
                 "initialBiologicalRelationship": "relationship_sibling",
                 "initialBiologicalRelationship_isA": false,
                 "initialPersonalRelationship": "relationship_housemate",

@@ -873,13 +873,21 @@ public class CombatInstance
         // from.Attack.damageTypes;
 
         var hpdmg = Mathf.Ceil(-amount - posDmg);
-        stat.HP.ModValue(hpdmg);
+        float hpChange = stat.HP.ApplyAndGetDelta(hpdmg);
         if (hpdmg < 0) stat.AddOrModStatus("chara_status_pain_physical", -hpdmg);
         ActorStats[target.RefID].Reset(this);
-        from.AddFinalMessage(LocalizeDictionary.QueryThenParse("ActionResult_tooltip_receiveDamage")
-            .Replace("$self$", GetName(target.RefID))
-            .Replace("$posturedmg$", $"{(posDmg == 0 ? "-0" : posDmg.ToString("+0;-#"))}")
-            .Replace("$hpdmg$", $"{(hpdmg == 0 ? "-0" : hpdmg.ToString("+0;-#"))}"));
+        if (posDmg != 0 && hpChange != 0)
+            from.AddFinalMessage(LocalizeDictionary.QueryThenParse("ActionResult_tooltip_receiveDamage")
+                .Replace("$self$", GetName(target.RefID))
+                .Replace("$posturedmg$", ExperienceLog.FormatBarChange(posDmg))
+                .Replace("$hpdmg$", ExperienceLog.FormatBarChange(hpChange)));
+        else if (posDmg != 0)
+            from.AddFinalMessage(LocalizeDictionary.QueryThenParse("ActionResult_tooltip_postureMod")
+                .Replace("$self$", GetName(target.RefID))
+                .Replace("$amount$", ExperienceLog.FormatBarChange(posDmg)));
+        else if (hpChange != 0)
+            from.AddFinalMessage(GetName(target.RefID) + " " + LocalizeDictionary.QueryThenParse("stats_derived_extended_hp")
+                + ExperienceLog.FormatBarChange(hpChange));
 
         if (ActorStats[target.RefID].HP.Value != stat.HP.Value) Debug.LogError($"COMBAT ERROR INCONSISTENCY DETECTED IN {target.FirstName} receiving {amount} damage, current HP at {stat.HP.Value} combatCopy {ActorStats[target.RefID].HP.Value}");
         // damaging hp already reduces posture max

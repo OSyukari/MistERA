@@ -1,0 +1,11 @@
+{
+  "routes": {"solo": "portrait"},
+  "slots": [
+    {"name": "happy", "emotion": "happy", "scene": "solo, portrait, looking at viewer"},
+    {"name": "sad", "emotion": "sad", "scene": "solo, portrait, looking at viewer"},
+    {"name": "angry", "emotion": "angry", "scene": "solo, portrait, looking at viewer"},
+    {"name": "surprised", "emotion": "surprised", "scene": "solo, portrait, looking at viewer"},
+    {"name": "serious", "emotion": "serious", "scene": "solo, portrait, looking at viewer"},
+    {"name": "relaxed", "emotion": "relaxed", "scene": "solo, portrait, looking at viewer"}
+  ]
+}

@@ -136,6 +136,13 @@ public class Job_CharaCOM : Job
                 ss += "|job does not offer in allusableCOM "+desiredCOM.ID+"|";
                 return false;
             }
+            // A same-room approach can arrive without a room interrupt. Never run the normal
+            // initiation package on top of the solo participant's encounter.
+            else if (desiredCOM.comTags.Contains("initSex") && SleepSexUtility.TryAnimalArrival(c, Owner))
+            {
+                actorJobComplete.Add(c.RefID);
+                return false;
+            }
             else if (desiredCOM.comTags.Contains("initSex") && Owner == scr_System_CampaignManager.current.Player
                 && SleepSexUtility.TryHandOffToPlayer(c, Owner))
             {   // an NPC's sex initiation on the player: the player's own event decides (Docs/SleepSex plan §5.6)

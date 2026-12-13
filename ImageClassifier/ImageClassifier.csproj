@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Standalone image classifier: dotnet publish ImageClassifier -c Release -> Tools/ImageClassifier/ImageClassifier.exe (one file). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+    <PublishDir>$(MSBuildProjectDirectory)/../Tools/ImageClassifier/</PublishDir>
+    <AssemblyName>ImageClassifier</AssemblyName>
+    <RootNamespace>ImageClassifier</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DefineConstants>$(DefineConstants);IMAGE_CLASSIFIER_PORTRAIT_TEST_STUBS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" Version="1.24.4" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="4.159.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- shared with the Unity editor tool (Tools/Image Classifier); edited there, never copied -->
+    <Compile Include="../Assets/Scripts/ImageClassifier/*.cs" Link="Shared/%(Filename)%(Extension)" />
+    <Compile Include="../Assets/Editor/ImageClassifier/ImageAnalysis.cs" Link="Shared/ImageAnalysis.cs" />
+    <Compile Include="../Assets/Editor/ImageClassifier/ImageClassifyMover.cs" Link="Shared/ImageClassifyMover.cs" />
+    <Compile Include="../Assets/Editor/ImageClassifier/ImageRuleLinter.cs" Link="Shared/ImageRuleLinter.cs" />
+    <Compile Include="../Assets/Editor/ImageClassifier/ImageReport.cs" Link="Shared/ImageReport.cs" />
+    <Compile Include="../Assets/Editor/ImageClassifier/ImageTagTask.cs" Link="Shared/ImageTagTask.cs" />
+    <Compile Include="../Assets/Editor/ImageClassifier/ImageWorkFolders.cs" Link="Shared/ImageWorkFolders.cs" />
+    <!-- portrait handler / character pairing views: the game's template builder over the same runtime stubs as the report tests -->
+    <Compile Include="../Assets/Editor/ImageClassifier/PortraitUsage.cs" Link="Shared/PortraitUsage.cs" />
+    <Compile Include="../Assets/Editor/ImageClassifier/PortraitPairing.cs" Link="Shared/PortraitPairing.cs" />
+    <Compile Include="../Assets/Scripts/CharacterData/GlobalPortraitTemplate.cs" Link="Shared/GlobalPortraitTemplate.cs" />
+    <Compile Include="../Tools/MistEra.ImageClassifierTests/PortraitRuntimeStubs.cs" Link="Shared/PortraitRuntimeStubs.cs" />
+    <EmbeddedResource Include="../Assets/Editor/ImageClassifier/DatabaseReport_Template.html" LogicalName="DatabaseReport_Template.html" />
+    <EmbeddedResource Include="ui/app.html" LogicalName="app.html" />
+  </ItemGroup>
+  <!-- packages ship native symbols, import libs and API docs; the publish folder keeps only the exe -->
+  <Target Name="PublishExeOnly" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb' Or '%(Extension)' == '.xml' Or '%(Extension)' == '.lib'" />
+    </ItemGroup>
+  </Target>
+  <!-- WebView2 also references its WPF control; this WinForms app only needs Core and WinForms. -->
+  <Target Name="RemoveWebView2WpfReference" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference->WithMetadataValue('Filename', 'Microsoft.Web.WebView2.Wpf'))" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,8 @@
+[
+    {"op":"expect","option":0,"name":"TEXT_LINKBTN","enabled":true},
+    {"op":"hover","option":0,"name":"TEXT_LINKBTN"},
+    {"op":"click","option":0,"name":"TEXT_LINKBTN"},
+    {"op":"expect","name":"Begin","enabled":false,"tooltip":"No Player Character Selection"},
+    {"op":"click","name":"Select Player"},
+    {"op":"expect","name":"PresetName","text":"[John Doe]","enabled":true}
+]

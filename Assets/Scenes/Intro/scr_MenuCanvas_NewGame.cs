@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using TMPro;
 using System;
 
-public class scr_MenuCanvas_NewGame : scr_Menu
+public partial class scr_MenuCanvas_NewGame : scr_Menu
 {
     public scr_newgame_charaselect player;
     public scr_newgame_option campaign;
@@ -123,6 +123,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
 
         if (GetButton_ConfirmCampaignStart != null) GetButton_ConfirmCampaignStart.Reset();
         lastDisplayedPortraitChara = null;
+        RefreshInheritance();
         RefreshTooltipPanel();
         ValidateAll();
     }
@@ -169,6 +170,8 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             RegisterFixedButton(player.clearSelection, new ButtonValidator_clearPlayer(this));
             if (player.subRect != null) player.subRect.gameObject.SetActive(false);
         }
+
+        InitializeInheritance();
 
         foreach (scr_SelectableText button in GetComponentsInChildren<scr_SelectableText>(true))
         {
@@ -239,6 +242,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
 
     public override void Notify(int optionID)
     {
+        if (inheritancePanel != null) return;
         if (GetButton_ConfirmCampaignStart != null) GetButton_ConfirmCampaignStart.Reset();
 
         if (!validatorsByID.TryGetValue(optionID, out ButtonValidator validator)) return;
@@ -257,8 +261,12 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                     case 9999:
                         scr_System_SceneManager.current.UnloadLastCanvasFromScene();
                         break;
+                    case 1001:
+                        OpenInheritance();
+                        break;
                     case 1000:
                         var selection = BuildStartSelection();
+                        if (!CheckInheritanceBeforeStart(selection)) break;
                         scr_System_CampaignManager.current.StartNewGame(selection, c);
                         break;
                     default:
@@ -356,7 +364,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         RectTransform playerRect = rect_playerSelect != null ? rect_playerSelect : (player != null ? player.selfRect : null);
 
         RegisterHoverRect(campRect, GetCampaignHoverTooltip);
-        RegisterCharacterHoverRect(playerRect, () => c, () => GetCharacterHoverTooltip(c, "Select Player Character"));
+        RegisterCharacterHoverRect(playerRect, () => c, () => GetCharacterHoverTooltip(c, InheritText("Select Player Character", "请选择玩家角色")));
     }
 
     public void LockHoverEvents()
@@ -597,7 +605,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         }
         if (GetPresetChoice(group) != null)
         {
-            body += (string.IsNullOrEmpty(body) ? "" : "\n") + "(Locked by selected preset character)";
+            body += (string.IsNullOrEmpty(body) ? "" : "\n") + InheritText("(Locked by selected preset character)", "（已由所选预设角色锁定）");
         }
         else if (group.BoundCharacterSlot != null && GetAvailableChoices(group).Count == 1)
         {
@@ -625,11 +633,19 @@ public class scr_MenuCanvas_NewGame : scr_Menu
 
         string title = group != null && !string.IsNullOrEmpty(group.DisplayName) && group.DisplayName != group.ID
             ? group.DisplayName
-            : "Companion";
-        if (!string.IsNullOrEmpty(cfg.fixedBaseID)) return $"<b>{title}</b>\nCharacter unavailable ({cfg.fixedBaseID}).";
-        string req = cfg.required ? "Required" : "Optional";
-        string gender = !string.IsNullOrEmpty(cfg.requireAppearance) ? $", {cfg.requireAppearance} only" : "";
-        return $"<b>{title} ({req}{gender})</b>\nClick to select a character.";
+            : InheritText("Companion", "同伴");
+        if (!string.IsNullOrEmpty(cfg.fixedBaseID))
+            return $"<b>{title}</b>\n" + InheritText($"Character unavailable ({cfg.fixedBaseID}).", $"角色不可用（{cfg.fixedBaseID}）。");
+        string req = cfg.required ? InheritText("Required", "必选") : InheritText("Optional", "可选");
+        string gender = !string.IsNullOrEmpty(cfg.requireAppearance)
+            ? InheritText($", {cfg.requireAppearance} only", $"，仅限{AppearanceLabel(cfg.requireAppearance)}外观") : "";
+        return $"<b>{title} ({req}{gender})</b>\n" + InheritText("Click to select a character.", "点击选择角色。");
+    }
+
+    private static string AppearanceLabel(string value)
+    {
+        if (!Enum.TryParse<Humanoid_GenderAppearance>(value, true, out var appearance)) return value;
+        return LocalizeDictionary.QueryThenParse("GenderAppearance_" + appearance);
     }
 
     private static Humanoid_GenderAppearance GetCharaAppearance(Character_Trainable chara)
@@ -643,13 +659,17 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         if (chara == null) return emptyPrompt;
         string header = $"<b>{chara.FullName}</b>";
         var lines = new List<string>();
-        lines.Add($"Appearance: {GetCharaAppearance(chara)}");
-        if (chara.Race != null && !string.IsNullOrEmpty(chara.Race.DisplayName)) lines.Add($"Race: {chara.Race.DisplayName}");
+        lines.Add(InheritText("Appearance: ", "外观：") + AppearanceLabel(GetCharaAppearance(chara).ToString()));
+        if (chara.Race != null && !string.IsNullOrEmpty(chara.Race.DisplayName))
+            lines.Add(InheritText("Race: ", "种族：") + chara.Race.DisplayName);
         var tpl = chara.Template;
         if (tpl != null)
         {
-            lines.Add($"STR {tpl.stat_STR} | CON {tpl.stat_CON} | PSY {tpl.stat_PSY} | WIL {tpl.stat_WIL}");
-            if (tpl.Height > 0 || tpl.Weight > 0) lines.Add($"Height: {tpl.Height}cm | Weight: {tpl.Weight}kg");
+            lines.Add(InheritText($"STR {tpl.stat_STR} | CON {tpl.stat_CON} | PSY {tpl.stat_PSY} | WIL {tpl.stat_WIL}",
+                $"力量 {tpl.stat_STR} | 体质 {tpl.stat_CON} | 心灵 {tpl.stat_PSY} | 意志 {tpl.stat_WIL}"));
+            if (tpl.Height > 0 || tpl.Weight > 0)
+                lines.Add(InheritText($"Height: {tpl.Height}cm | Weight: {tpl.Weight}kg",
+                    $"身高：{tpl.Height} 厘米 | 体重：{tpl.Weight} 千克"));
             if (!string.IsNullOrEmpty(tpl.characterComment))
             {
                 string comment = LocalizeDictionary.QueryThenParse(tpl.characterComment);
@@ -1005,6 +1025,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             currentHoveredKey = restoreKey;
         }
 
+        RefreshInheritance();
         RebuildOverviewTooltip();
         RefreshTooltipPanel();
     }
@@ -1112,6 +1133,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         var sel = new CampaignStartSelection
         {
             campaign = currentCampaign,
+            inheritance = inheritance,
             rootOption = currentCampaign_option
         };
         var activeGroups = new List<CampaignOptionGroup>();
@@ -1250,7 +1272,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             if (!string.IsNullOrEmpty(parent.currentCampaign?.forbidPCSelect)
                 || !string.IsNullOrEmpty(parent.currentCampaign_option?.forbidPCSelect))
             {
-                tooltip = "character choice restricted by campaign";
+                tooltip = InheritText("character choice restricted by campaign", "当前战役限制了角色选择。");
                 return false;
             }
             return true;
@@ -1319,7 +1341,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             if (choices.Count <= 1) return false;
             if (parent.GetPresetChoice(group, choices) != null)
             {
-                tooltip = "Locked by selected preset character";
+                tooltip = InheritText("Locked by selected preset character", "已由所选预设角色锁定");
                 return false;
             }
             return true;
@@ -1436,7 +1458,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
         {
             if (parent.c == null)
             {
-                AddTooltip("No Player Character Selection\n");
+                AddTooltip(InheritText("No Player Character Selection\n", "尚未选择玩家角色。\n"));
                 this.state = ButtonValidator_States.Invalid;
                 return false;
             }
@@ -1444,7 +1466,8 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             var (playerRaceID, playerRaceTemplate) = parent.GetRaceRequirements(lifted);
             if (!scr_Menu_CharaSelect.MatchesRaceRequirements(parent.c, playerRaceID, playerRaceTemplate))
             {
-                AddTooltip("Player character must be a standard human with no race template (or select 外界来客)");
+                AddTooltip(InheritText("Player character must be a standard human with no race template (or select 外界来客)",
+                    "玩家角色必须是未使用种族模板的普通人类，也可以选择「外界来客」。"));
                 this.state = ButtonValidator_States.Invalid;
                 return false;
             }
@@ -1460,7 +1483,7 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                 string title = group.DisplayName == group.ID ? cfg.slotKey : group.DisplayName;
                 if (string.IsNullOrEmpty(cfg.slotKey) || !usedSlots.Add(cfg.slotKey))
                 {
-                    AddTooltip($"Invalid or duplicate starting character slot ({title}).");
+                    AddTooltip(InheritText($"Invalid or duplicate starting character slot ({title}).", $"初始角色栏位无效或重复（{title}）。"));
                     this.state = ButtonValidator_States.Invalid;
                     return false;
                 }
@@ -1469,8 +1492,8 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                 {
                     if (!cfg.required && string.IsNullOrEmpty(cfg.fixedBaseID)) continue;
                     AddTooltip(string.IsNullOrEmpty(cfg.fixedBaseID)
-                        ? $"Select a character for {title}."
-                        : $"Starting character is unavailable ({cfg.fixedBaseID}).");
+                        ? InheritText($"Select a character for {title}.", $"请为「{title}」选择角色。")
+                        : InheritText($"Starting character is unavailable ({cfg.fixedBaseID}).", $"初始角色不可用（{cfg.fixedBaseID}）。"));
                     this.state = ButtonValidator_States.Invalid;
                     return false;
                 }
@@ -1479,7 +1502,8 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                     var (raceID, raceTemplate) = parent.GetRaceRequirements(lifted, cfg);
                     if (!scr_Menu_CharaSelect.MatchesRaceRequirements(chosen, raceID, raceTemplate))
                     {
-                        AddTooltip($"{chosen.FullName} doesn't meet the race requirements for {title}.");
+                        AddTooltip(InheritText($"{chosen.FullName} doesn't meet the race requirements for {title}.",
+                            $"{chosen.FullName} 不符合「{title}」的种族要求。"));
                         this.state = ButtonValidator_States.Invalid;
                         return false;
                     }
@@ -1487,14 +1511,16 @@ public class scr_MenuCanvas_NewGame : scr_Menu
                 if (!string.IsNullOrEmpty(cfg.requireAppearance)
                     && !string.Equals(GetCharaAppearance(chosen).ToString(), cfg.requireAppearance, StringComparison.OrdinalIgnoreCase))
                 {
-                    AddTooltip($"{title} requires {cfg.requireAppearance} appearance.");
+                    AddTooltip(InheritText($"{title} requires {cfg.requireAppearance} appearance.",
+                        $"「{title}」要求角色外观为{AppearanceLabel(cfg.requireAppearance)}。"));
                     this.state = ButtonValidator_States.Invalid;
                     return false;
                 }
                 if ((!string.IsNullOrEmpty(chosen.BaseID) && usedCharacterIDs.Contains(chosen.BaseID))
                     || (!string.IsNullOrEmpty(chosen.baseTemplateID) && usedCharacterIDs.Contains(chosen.baseTemplateID)))
                 {
-                    AddTooltip($"{chosen.FullName} is already assigned to another starting role.");
+                    AddTooltip(InheritText($"{chosen.FullName} is already assigned to another starting role.",
+                        $"{chosen.FullName} 已分配至其他初始角色栏位。"));
                     this.state = ButtonValidator_States.Invalid;
                     return false;
                 }
@@ -1523,7 +1549,8 @@ public class scr_MenuCanvas_NewGame : scr_Menu
             }
             if (requiresFamilyName && !hasDefaultFamilyName && string.IsNullOrWhiteSpace(parent.c.LastName))
             {
-                AddTooltip("Selected family relationship requires a family name on the player character");
+                AddTooltip(InheritText("Selected family relationship requires a family name on the player character",
+                    "所选亲属关系要求玩家角色有姓氏。"));
                 this.state = ButtonValidator_States.Invalid;
                 return false;
             }

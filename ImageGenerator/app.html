@@ -1,0 +1,2116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Generator</title>
+<!--
+  The page of ImageGenerator.exe (embedded resource): the Mods folder tree, the actions on the ticked work folders and the
+  configuration of the focused folder. Layout and controls copy ImageClassifier/ui/app.html so both read as one tool: a work
+  folder is the same folder for both (first folder from Assetpacks down with a tag file or images), and each one the generator
+  works on holds its own _image_generator.json beside the classifier's files. Native work goes through chrome.webview messages,
+  see GeneratorWindow.OnMessageAsync; the Python worker (generator.py) scans, builds the prompts and renders.
+-->
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #deded8; --accent: #3a6fd8;
+    --pick: #1f9d55; --stale: #b06a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --panel: #1f1f1e; --text: #e6e6e1; --muted: #9a9a93; --line: #34342f; --accent: #7aa2f7; --pick: #4cc38a; --stale: #e0a040; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 10px 16px 8px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 18px; white-space: nowrap; }
+  h2 { margin: 0; font-size: 17px; }
+  h3 { margin: 4px 0 8px; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; }
+  label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+  label.grow { flex: 1 1 320px; }
+  label.grow input { flex: 1; min-width: 0; }
+  input[type=text], input[type=number], input[type=search], select, textarea { font: inherit; color: var(--text); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
+  input[type=number] { width: 150px; }
+  input[readonly] { color: var(--muted); }
+  button { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+    padding: 2px 10px; cursor: pointer; white-space: nowrap; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button.primary { color: #fff; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .55; cursor: default; }
+  details.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; margin: 8px 0 0; padding: 4px 12px; font-size: 13px; }
+  details.panel > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
+  .grid { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; margin: 6px 0 4px; }
+  .grid > span { color: var(--muted); }
+  .grid input[type=text], .grid select { width: 100%; }
+  .grid .whole { grid-column: 1 / -1; }
+  .grid .whole select { width: auto; min-width: 260px; }
+  .status { display: flex; gap: 10px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--muted); min-height: 20px; }
+  .status progress { width: 220px; height: 10px; accent-color: var(--accent); }
+  .status.err #status { color: #d33a3a; font-weight: 600; }
+  .status.done #status { color: var(--pick); }
+  .note { color: var(--muted); font-size: 12px; }
+
+  .split { flex: 1; display: flex; min-height: 0; }
+  aside { width: 520px; min-width: 320px; max-width: 75vw; resize: horizontal; overflow: hidden; display: flex; flex-direction: column;
+    border-right: 1px solid var(--line); background: var(--bg); }
+  aside.folded { width: 34px !important; min-width: 34px; resize: none; }
+  aside.folded > :not(#unfold) { display: none !important; }
+  #unfold { display: none; margin: 8px 4px; padding: 2px 0; }
+  aside.folded > #unfold { display: block; }
+  .tools { padding: 8px 10px 6px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .tools .search { display: flex; gap: 6px; }
+  .tools input[type=search] { flex: 1; min-width: 0; }
+  .tr button.fold { width: 22px; padding: 0; }
+  .tools .count { margin-left: auto; color: var(--muted); font-size: 12px; }
+  #tree { flex: 1; overflow: auto; padding: 4px 0; font-size: 13px; }
+  .tr { display: flex; align-items: center; gap: 6px; padding: 1px 10px 1px calc(10px + var(--d) * 16px); min-height: 24px; }
+  .tr:hover { background: rgba(128, 128, 128, .08); }
+  .tr.focus { background: rgba(58, 111, 216, .18); }
+  .tr .caret { width: 14px; text-align: center; color: var(--muted); cursor: pointer; user-select: none; flex: 0 0 auto; }
+  .tr .nm { flex: 1 1 60px; min-width: 40px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+  .tr.group > .nm { font-weight: 600; }
+  .tr .st { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .tr .st.gen { color: var(--pick); font-weight: 600; }
+  .tr .st.stale { color: var(--stale); }
+  .tr button { flex: 0 0 auto; font-size: 11px; padding: 0 6px; }
+  .empty { color: var(--muted); padding: 12px; }
+  .actions { border-top: 1px solid var(--line); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; max-height: 45%; overflow: auto; }
+  .actions h3 { margin: 4px 0 0; }
+  #log { font-size: 12px; color: var(--muted); white-space: pre-wrap; margin: 0; }
+
+  .main { flex: 1; position: relative; min-width: 0; overflow: hidden; display: flex; }
+  #empty { margin: auto; padding: 20px; color: var(--muted); text-align: center; max-width: 520px; }
+  #editor { flex: 1; overflow: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .edhead { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .edhead h2 { margin-right: auto; }
+  .ed { display: grid; grid-template-columns: minmax(360px, 36%) 1fr; gap: 10px; align-items: start; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; margin-bottom: 10px; font-size: 13px; }
+  .card > label { display: flex; width: 100%; margin-top: 6px; }
+  .card > label select { flex: 1; min-width: 0; }
+  details > summary { cursor: pointer; color: var(--muted); padding: 2px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
+  .tabs button.on { border-color: var(--accent); font-weight: 600; }
+  .tabs button.off { opacity: .6; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { font-size: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 1px 9px; cursor: pointer; user-select: none; background: var(--panel); }
+  .chip.cloth { border-color: var(--accent); }
+  .chip.off { opacity: .45; text-decoration: line-through; }
+  .chip:hover { border-color: var(--accent); }
+  .cat { margin: 0 0 8px; }
+  .cathead { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; margin-bottom: 3px; }
+  .cathead b { font-size: 12px; }
+  .chip.lora { display: inline-flex; align-items: center; gap: 4px; padding-right: 3px; border-color: var(--accent); }
+  .chip.lora.off { border-color: var(--line); }
+  .chip.lora .x { border: 0; background: none; padding: 0 4px; font-size: 13px; line-height: 1; color: var(--muted); text-decoration: none; }
+  .chip.lora .x:hover { color: #d33a3a; }
+  .lorafam { margin: 8px 0 4px; }
+  .lorafam .chips { margin: 4px 0; }
+  .lorasearch { position: relative; }
+  .lorasearch input { width: 100%; }
+  .loramenu { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; max-height: 300px; overflow: auto; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+  .loramenu > div { padding: 3px 8px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+  .loramenu > div:hover, .loramenu > div.on { background: rgba(58, 111, 216, .18); }
+  .loramenu .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hovercard { position: fixed; z-index: 20; width: 300px; max-height: 80vh; overflow: auto; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); padding: 8px 10px; font-size: 12px; pointer-events: none; }
+  .hovercard img, .hovercard video { display: block; width: 100%; max-height: 360px; object-fit: contain; border-radius: 4px; margin-bottom: 6px; background: var(--bg); }
+  .hovercard b { display: block; font-size: 13px; margin-bottom: 2px; overflow-wrap: anywhere; }
+  .hovercard p { margin: 4px 0 0; overflow-wrap: anywhere; }
+  .slotsbar h3 { margin-right: auto; }
+  .views { margin: 0 8px; }
+  .views button.on { border-color: var(--accent); font-weight: 600; }
+  #wfAlert { color: #d33a3a; font-weight: 700; }
+  .library-view { flex: 1; min-height: 0; overflow: auto; }
+  .library-wrap { max-width: 1100px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .library-toolbar { justify-content: space-between; }
+  #templateEditorFields { grid-template-columns: auto minmax(0, 1fr); }
+  .template-editor-field { display: contents; }
+  #editorSlotTargets { display: grid; gap: 4px; max-height: 35rem; overflow: auto; margin: 6px 0; }
+  #editorSlotTargets [data-target-default], .slot-target input { width: 4.5rem; }
+  .editor-slot-head { justify-content: space-between; }
+  .editor-slot-media { display: flex; gap: 8px; flex-wrap: wrap; }
+  .editor-slot-media figure { margin: 4px 0; }
+  .editor-slot-media img { display: block; width: 100px; height: 112px; object-fit: contain; background: var(--bg); }
+  .editor-slot-media button { padding: 0; }
+  .clothing-muted { opacity: .55; }
+  .slot-target { justify-content: space-between; }
+  .template-card .row b { font-size: 14px; }
+  .template-card-actions { margin-left: auto; }
+  #sdstudioReview { max-height: 22rem; overflow: auto; }
+  #sdstudioReview .grid { grid-template-columns: minmax(11rem, 2fr) minmax(8rem, 1fr) minmax(10rem, 1fr); }
+  #sdstudioReview label { display: block; overflow-wrap: anywhere; }
+  .sdstudio-slot { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .sdstudio-prompts { margin: 4px 0; }
+  .sdstudio-prompts h4 { margin: 6px 0 2px; }
+  .sdstudio-prompts pre { margin: 0 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .stagepick { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; margin: 4px 0; }
+  .stagepick select { width: 100%; }
+  .stagepick span { color: var(--muted); }
+  .wf .row b { font-size: 14px; }
+  .wf .grid { grid-template-columns: auto 1fr auto; }
+  .chip.ok { border-color: var(--pick); color: var(--pick); }
+  .chip.miss { border-color: #d33a3a; color: #d33a3a; font-weight: 600; }
+  .chip.warn { border-color: var(--stale); color: var(--stale); }
+  .chip.unused { opacity: .5; }
+  .wfwarn { color: var(--stale); margin: 4px 0 0; padding-left: 18px; }
+  .wferr { color: #d33a3a; font-weight: 600; }
+  .kw { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 12px; }
+  .kw code { font: 12px Consolas, "Cascadia Mono", monospace; }
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 6px 0 8px; }
+  .slot { border: 1px solid var(--line); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 5px; background: var(--bg); min-width: 0; }
+  .slot.busy { border-color: var(--accent); }
+  .slothead { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+  .slothead b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .slothead .note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shot { aspect-ratio: 2 / 3; display: flex; align-items: center; justify-content: center; background: var(--panel); border-radius: 4px; overflow: hidden;
+    color: var(--muted); font-size: 12px; text-align: center; }
+  .shot img { width: 100%; height: 100%; object-fit: contain; }
+  .shot img[data-open] { cursor: zoom-in; }
+  .shot img[data-preview] { cursor: copy; }
+  .slot { cursor: pointer; }
+  .slot.open { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .shot { position: relative; }
+  .shot .badge { position: absolute; left: 4px; top: 4px; font-size: 11px; padding: 0 6px; border-radius: 8px; background: rgba(0, 0, 0, .6); color: #fff; }
+  .shot button[data-act=hide-preview] { position: absolute; top: 4px; right: 4px; padding: 0 6px; }
+  .entries { display: flex; flex-wrap: wrap; gap: 4px; }
+  .entry { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; border: 1px solid var(--line); border-radius: 12px; padding: 1px 7px 1px 2px;
+    background: var(--panel); cursor: pointer; }
+  .entry.on { border-color: var(--accent); font-weight: 600; }
+  .entry img, .entry i { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; display: block; background: var(--bg); }
+  .entry.stale { font-style: italic; }
+  .entries button { font-size: 11px; padding: 0 8px; border-radius: 12px; }
+  .slot .row { flex-wrap: nowrap; gap: 4px; }
+  .slot .row button { flex: 1 1 auto; min-width: 0; padding: 2px 4px; }
+  .slot .row button[aria-pressed=true] { border-color: var(--accent); }
+  .slot .row button[data-act=reroll], .slot .row button[data-act=delete] { flex: 0 0 26px; }
+  #promptPanel { flex: 0 0 400px; max-width: 45%; overflow: auto; border-left: 1px solid var(--line); background: var(--bg); padding: 10px 14px; }
+  .pphead { display: flex; align-items: center; gap: 8px; }
+  .pphead h2 { margin-right: auto; overflow-wrap: anywhere; }
+  .pphead button { font-size: 16px; padding: 0 8px; }
+  .pps { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px 6px; margin: 8px 0; }
+  .pps h3 { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+  .pps h3 span { margin-right: auto; }
+  .pps h3 button { font-size: 11px; padding: 0 6px; text-transform: none; letter-spacing: 0; }
+  .pps pre { font: 12px/1.4 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 4px; }
+  .pps .sub { color: var(--muted); font-size: 12px; margin: 6px 0 2px; }
+  .pps.err pre { color: #d33a3a; }
+  #charData { font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40vh; overflow: auto; margin: 4px 0; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+  .gallery img { width: 100%; height: 104px; object-fit: cover; border-radius: 4px; cursor: zoom-in; display: block; background: var(--bg); }
+  #image { display: block; max-width: 100%; max-height: 60vh; object-fit: contain; margin: 6px 0; }
+  #result { font: 12px/1.4 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 50vh; overflow: auto; margin: 6px 0 0; }
+  dialog { width: min(880px, 94vw); background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; }
+  dialog::backdrop { background: rgba(0, 0, 0, .45); }
+  dialog label { display: flex; width: 100%; margin: 8px 0; }
+  dialog label input, dialog label select { flex: 1; min-width: 0; }
+  #templatesJson { width: 100%; height: 55vh; font: 13px Consolas, "Cascadia Mono", monospace; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>Image Generator</h1>
+    <nav class="tabs views" id="views" aria-label="Views"><button data-view="folders" class="on" aria-current="page">Folders</button><button data-view="templates">Templates</button><button data-view="workflows">Workflows <span id="wfAlert"></span></button></nav>
+    <label class="grow" title="The Mods folder (Mods/Assetpacks, Mods/<mod>/Assetpacks); its work folders are the folders below">Root <input type="text" id="root" spellcheck="false"></label>
+    <button data-browse="root">Browse...</button>
+    <button id="refresh" title="Find the work folders again and re-read their generator configurations">Refresh</button>
+  </div>
+  <details class="panel" id="more">
+    <summary>Settings</summary>
+    <div class="grid">
+      <span>Python</span><input type="text" id="python" spellcheck="false" title="Python 3.13 or newer; it runs generator.py"><button data-browse="python">Browse...</button>
+      <span>ComfyUI URL</span><input type="text" id="endpoint" spellcheck="false" title="Where the workflow is queued"><span></span>
+      <span>Templates</span><input type="text" id="templatesInfo" readonly tabindex="-1" title="Templates (slots and the category folders they sort into), imported workflows and the stage defaults"><button id="editTemplates">Edit JSON...</button>
+    </div>
+  </details>
+  <div class="status" id="status-row"><progress id="progress" max="1" hidden></progress><span id="status"></span><button id="stop" hidden>Stop</button><button id="cancel" hidden>Cancel</button></div>
+</header>
+<div class="split" id="foldersView">
+  <aside id="side">
+    <button id="unfold" title="Show the folder panel">»</button>
+    <div class="tools">
+      <div class="search">
+        <input type="search" id="search" placeholder="Search folder paths (every word must match)" spellcheck="false">
+        <button id="fold" title="Fold the folder panel">«</button>
+      </div>
+      <div class="row">
+        <button id="sel-all" title="Tick the folders with a generator configuration">Select all</button>
+        <button id="sel-none">Unselect all</button>
+        <button id="pickFolder" title="Pick any existing folder under the root and add templates to it">Select folder...</button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <div id="tree"></div>
+    <div class="actions">
+      <h3>Ticked folders</h3>
+      <div class="row">
+        <button class="primary" id="runFull" title="Generate images up to each enabled slot's target in the ticked folders">Generate ticked</button>
+        <button id="runQuick" title="Replace each slot's preview with a quick character render">Quick ticked</button>
+        <button id="runPose" title="Replace each slot's preview with a pose render">Pose ticked</button>
+      </div>
+      <pre id="log"></pre>
+    </div>
+  </aside>
+  <section class="main">
+    <div id="empty">Choose a work folder on the left, or use Select folder to open an existing folder. Enable generation, add a template, and choose a folder character if the template needs one.</div>
+    <div id="editor" hidden>
+      <div class="edhead">
+        <h2 id="edTitle"></h2><span class="note" id="edNote"></span>
+        <button id="edOpen" title="Open this folder in Explorer">Open folder</button>
+        <button id="edClassifier" title="Show this work folder in the Image Classifier">Image Classifier</button>
+        <button id="edRemove" title="Delete this folder's _image_generator.json; the images stay">Remove config</button>
+      </div>
+      <div class="ed">
+        <div>
+          <div class="card">
+            <label title="Optional for imported SDStudio slots">Folder character <select id="character"></select></label>
+            <div class="row" id="enableRow" hidden><button id="enable" class="primary">Enable generation here</button><span class="note">writes _image_generator.json</span></div>
+            <div id="loras"></div>
+            <details><summary>Character data (characterDBs.json)</summary><pre id="charData"></pre></details>
+          </div>
+          <div class="card" id="templateCard" hidden>
+            <h3>Templates</h3>
+            <div class="row"><select id="templateType" aria-label="Template type"></select><button id="addTemplate">Add template</button></div>
+            <div class="tabs" id="tabs"></div>
+            <div class="row" id="templateIdentity" hidden>
+              <label>Display name <input type="text" id="tDisplayName"></label>
+              <button id="deleteTemplate" title="Remove this template from the folder">Delete template</button>
+            </div>
+            <p class="note" id="templateNote"></p>
+            <div id="templateFields" hidden>
+            <div class="grid">
+              <span>Generate</span><label><input type="checkbox" id="tEnabled"> enabled for this folder</label><span></span>
+              <div class="row whole" id="folderActorRow" hidden><label><input type="checkbox" id="useFolderActor"> Use folder character in slots without a preset actor</label></div>
+              <label for="tState">Clothing state</label><select id="tState"><option value="template">Template default</option><option value="clothed">Clothed</option><option value="naked">Naked</option></select><span></span>
+              <span id="tClothingLabel" title="The outfit is what the character DB puts on the character (its clothed tags that the naked prompt lacks). No clothing and Custom outfit switch every clothing tag off; each one can be switched on again below.">Clothing</span>
+              <select id="tClothing"><option value="default">Default outfit (character DB)</option><option value="none">No clothing</option><option value="custom">Custom outfit</option></select><span></span>
+              <span id="tOutfitLabel">Outfit tags</span><input type="text" id="tOutfit" spellcheck="false" placeholder="swimsuit, bikini"><span></span>
+              <span>Add tags</span><input type="text" id="tAdded" spellcheck="false" placeholder="tag, tag"><span></span>
+              <div class="row whole" id="partnerRow"><label title="The other character of a paired slot">Partner <select id="tPartner"></select></label></div>
+              <div class="row whole" id="extraPartnerRow"><label>Second partner (third actor) <select id="tExtraPartner"></select></label></div>
+              <span title="Workflow overrides for this copy of the template">Workflows</span>
+              <div class="stagepick" id="tWorkflows"></div><span></span>
+            </div>
+            <h3 title="Click a tag to switch it off or on again; the choices are saved in this template's entry">Character tags</h3>
+            <div id="tTags"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card" id="slotsCard" hidden>
+            <div class="row slotsbar">
+              <h3>Slots <span class="note" id="slotsNote"></span></h3>
+              <button id="poseTemplate" title="Replace each slot's preview with a pose render">Pose all</button>
+              <button id="quickTemplate" title="Replace each slot's preview with a quick character render">Quick all</button>
+              <button id="renderTemplate" class="primary" title="Generate images up to each slot's target">Generate all</button>
+            </div>
+            <div class="slots" id="slots"></div>
+          </div>
+          <details class="card" id="galleryCard">
+            <summary>Folder images <span class="note" id="galleryNote"></span></summary>
+            <div class="gallery" id="gallery"></div>
+          </details>
+        </div>
+      </div>
+    </div>
+    <aside id="promptPanel" hidden>
+      <div class="pphead"><h2 id="ppTitle"></h2><button id="ppClose" title="Close the prompt panel">×</button></div>
+      <p class="note" id="ppNote"></p>
+      <div class="tabs" id="ppStages"><button data-stage="pose">Pose</button><button data-stage="quick">Quick</button><button data-stage="full">Full</button></div>
+      <div id="ppBody"></div>
+    </aside>
+  </section>
+</div>
+<section class="library-view" id="templatesView" aria-labelledby="templatesTitle" hidden>
+  <div class="library-wrap">
+    <div class="row library-toolbar">
+      <h2 id="templatesTitle">Templates</h2>
+      <button class="primary" id="importSDStudio">Import SDStudio...</button>
+      <button id="templatePageJson">Edit JSON...</button>
+      <button id="templatesFolder" title="Open the tool's templates folder: one JSON file per template, named after the template">Open templates folder</button>
+    </div>
+    <form class="card" id="sdstudioImportForm" hidden>
+      <h3>Import SDStudio</h3>
+      <label>Name <input id="sdstudioName" type="text" required></label>
+      <p class="note" id="sdstudioSummary"></p>
+      <details open><summary>Review slots and classifier suggestions</summary><div id="sdstudioReview"></div></details>
+      <div id="sdstudioNames"></div>
+      <div class="row"><button type="submit" class="primary">Save template</button><button type="button" id="cancelSDStudio">Cancel</button><span id="sdstudioStatus" class="note" role="status"></span></div>
+    </form>
+    <form class="card" id="templateEditorForm" aria-labelledby="templateEditorTitle" hidden>
+      <h3 id="templateEditorTitle">Edit template</h3>
+      <div class="grid" id="templateEditorFields">
+        <label for="editorTemplateName">Name</label><input id="editorTemplateName" type="text" pattern=".*\S.*" required>
+        <div class="template-editor-field" id="editorDefaultPartnerRow">
+          <label for="editorDefaultPartner">Default partner</label><select id="editorDefaultPartner"></select>
+        </div>
+        <div class="template-editor-field" id="editorExtraPartnerRow">
+          <label for="editorExtraPartner">Default second partner (third actor)</label><select id="editorExtraPartner"></select>
+        </div>
+      </div>
+      <details id="editorSlotTargetSection">
+        <summary>Slot settings</summary>
+        <div class="row">
+          <label>Images from <select id="editorMediaSource"></select></label>
+          <span class="note" id="editorMediaNote"></span>
+        </div>
+        <div id="editorSlotTargets"></div>
+      </details>
+      <div id="editorRouteNames"></div>
+      <div class="row"><button type="submit" class="primary">Save</button><button type="button" id="cancelTemplateEditor">Cancel</button><span class="note" id="templateEditorStatus" role="status"></span></div>
+    </form>
+    <div id="templateDefinitionList"></div>
+  </div>
+</section>
+<section class="library-view" id="workflowsView" hidden>
+  <div class="library-wrap">
+    <div class="card">
+      <h3>Default workflow of each stage</h3>
+      <div class="stagepick" id="wfDefaults"></div>
+      <p class="note">Pose: a very quick render with actors_simple, to check positions. Quick: actors_simple and actors_complex with short sampling, to check the character. Full: the final render (more passes, highres). A template can choose its own workflow per stage in its card.</p>
+    </div>
+    <div class="row">
+      <button class="primary" id="wfImport" title="Copy a ComfyUI API workflow (Workflow > Export (API)) into the tool's workflows folder">Import workflow...</button>
+      <button id="wfCheck" title="Read every workflow again (a newer export over its source file is copied in)">Check again</button>
+      <button id="wfFolder" title="Open the tool's workflows folder">Open workflows folder</button>
+      <span class="note" id="wfStatus"></span>
+    </div>
+    <div class="card" id="wfForm" hidden>
+      <h3>Import</h3>
+      <div class="grid">
+        <span>File</span><input type="text" id="wfSource" readonly><span></span>
+        <span>Name</span><input type="text" id="wfName" spellcheck="false"><span></span>
+        <span>Stage</span><select id="wfStage"><option value="pose">Pose preview</option><option value="quick">Quick preview</option><option value="full">Full generation</option></select><span></span>
+        <span title="The model family: a folder's character LoRAs are chosen per family">Family</span><input type="text" id="wfFamily" spellcheck="false" list="wfFamilies"><span></span>
+        <label for="wfImportOutput">Output node</label><select id="wfImportOutput"></select><span></span>
+        <label for="wfImportSceneLora" title="Uses the scene LoRAs saved in the workflow">Scene / action / composition LoRA loader</label><select id="wfImportSceneLora"></select><span></span>
+        <label for="wfImportCharacterLora" title="Receives the folder's enabled character LoRAs">Character LoRA loader</label><select id="wfImportCharacterLora"></select><span></span>
+      </div>
+      <datalist id="wfFamilies"></datalist>
+      <div class="row"><button class="primary" id="wfDoImport">Import</button><button id="wfCancel">Cancel</button><span class="note" id="wfFormNote"></span></div>
+    </div>
+    <details class="card">
+      <summary>Keywords a workflow can use</summary>
+      <p class="note">Write them as $keyword$ in any text input of the workflow; the generator fills them before queuing it.</p>
+      <div id="wfKeywords"></div>
+    </details>
+    <div id="wfList"></div>
+  </div>
+</section>
+<dialog id="templatesDialog">
+  <h2>Templates &amp; workflows</h2>
+  <p class="note">templates: one file per template in the tool's templates folder, named after the template: slots with their emotion, scene, action, role and the category folder (routes), and the ComfyUI graph of each stage. workflows: the imported ComfyUI graphs, with the placeholders they fill; stages: the default graph of each stage.</p>
+  <textarea id="templatesJson" spellcheck="false"></textarea>
+  <div class="row" style="margin-top:8px"><button class="primary" id="applyTemplates">Save</button><button id="closeTemplates">Cancel</button><span class="note" id="templatesError"></span></div>
+</dialog>
+<dialog id="seedDialog" style="width: min(360px, 94vw)">
+  <form id="seedForm">
+    <h2 id="seedTitle">Edit seed</h2>
+    <label>Seed <input id="seedValue" type="text" inputmode="numeric" pattern="[0-9]+" required></label>
+    <div class="row"><button class="primary" type="submit">Save</button><button id="cancelSeed" type="button">Cancel</button></div>
+  </form>
+</dialog>
+<div id="loraInfo" class="hovercard" hidden></div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var settings = null, items = [], catalog = {}, tree = null, current = null, unticked = {}, scanError = null;
+  var running = false, refreshing = false, stop = false, serial = 0, saves = Promise.resolve();
+  var pending = new Map(), configSaves = new Map();
+  // open rows and the last used template / partner (lower-case paths and IDs)
+  var expandedRows = {}, lastTab = null, templatePicks = {};
+  // the slot cards: the image entry each card has picked ("folder|template|slot" keys), the slot being rendered, the prompt panel's slot
+  var slotPick = {}, debugPreviews = {}, busySlot = "", panelSlot = null, panelSerial = 0;
+  try { expandedRows = JSON.parse(localStorage.getItem("generator.expanded") || "{}") || {}; } catch (e) { expandedRows = {}; }
+  function remember(name, value) { try { localStorage.setItem("generator." + name, JSON.stringify(value)); } catch (e) {} }
+  try { lastTab = JSON.parse(localStorage.getItem("generator.lastTab") || "null");
+    templatePicks = JSON.parse(localStorage.getItem("generator.templatePicks") || "{}") || {};
+    unticked = JSON.parse(localStorage.getItem("generator.unticked") || "{}") || {}; } catch (e) {}
+  function setFolded(folded) {
+    $("side").classList.toggle("folded", folded);
+    try { localStorage.setItem("generator.folded", folded ? "1" : "0"); } catch (e) {}
+  }
+  try { if (localStorage.getItem("generator.folded") === "1") $("side").classList.add("folded"); } catch (e) {}
+  $("fold").addEventListener("click", function () { setFolded(true); });
+  $("unfold").addEventListener("click", function () { setFolded(false); });
+
+  function send(message) { window.chrome.webview.postMessage(message); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function key(name) { return name.toLowerCase(); }
+  function tags(text) { return String(text || "").split(",").map(function (t) { return t.trim(); }).filter(Boolean); }
+  function newSeed() { return Math.floor(Math.random() * 2147483647); }
+
+  // ---- the host (GeneratorWindow.OnMessageAsync): every call answers { id, value | error }
+  window.chrome.webview.addEventListener("message", function (e) {
+    var m = e.data;
+    if (m.id != null) {
+      var p = pending.get(m.id);
+      if (!p) return;
+      pending.delete(m.id);
+      if (m.error) p.reject(Error(m.error)); else p.resolve(m.value);
+      return;
+    }
+    if (m.type === "settings") {
+      var first = settings == null, moved = settings != null && settings.root !== m.settings.root;
+      settings = m.settings;
+      if (moved) debugPreviews = {};
+      fillSettings();
+      if (first || moved) refresh();
+      else {
+        // templates, workflows or stage defaults changed: the editor and the workflows tab follow
+        if (current && !running) drawEditor();
+        drawWorkflows();
+      }
+      if (!$("templatesView").hidden) drawTemplateDefinitions();
+      var workflowState = JSON.stringify([settings.workflows, settings.stages]);
+      if (workflowState !== lastWorkflowState) { lastWorkflowState = workflowState; checkWorkflows(); }
+    }
+  });
+  function call(fields) {
+    return new Promise(function (resolve, reject) { var id = ++serial; pending.set(id, { resolve: resolve, reject: reject }); send(Object.assign({ id: id }, fields)); });
+  }
+  // generator.py: the app's settings go with every request; a saved image comes back as a data URL when wanted
+  function work(mode, fields, withImage) {
+    return call({ cmd: "worker", withImage: !!withImage, request: Object.assign({ mode: mode, config: {
+      root: settings.root, endpoint: settings.endpoint, templates: settings.templates, workflows: settings.workflows, stages: settings.stages } }, fields || {}) });
+  }
+  function saveSettings(values) { send({ cmd: "settings", settings: values }); }
+
+  // ---- settings
+  var textFields = ["root", "python", "endpoint"];
+  function fillSettings() {
+    textFields.forEach(function (k) { $(k).value = settings[k] || ""; });
+    $("templatesInfo").value = availableTemplateTypes(settings.templates).length + " templates · " + Object.keys(settings.workflows).length + " workflows";
+  }
+  textFields.forEach(function (k) { $(k).addEventListener("change", function () { send({ cmd: "settings", settings: (function () { var s = {}; s[k] = $(k).value; return s; })() }); }); });
+  $("root").addEventListener("keydown", function (e) { if (e.key === "Enter") $("root").blur(); });
+  document.querySelectorAll("[data-browse]").forEach(function (b) { b.addEventListener("click", function () { send({ cmd: "browse", field: b.getAttribute("data-browse") }); }); });
+  var templateEdit = null, templateSaving = false, templateMediaSources = new Map();
+  function templateName(type, template) { return (template && template.displayName) || type; }
+  function availableTemplateTypes(templates) { return Object.keys(templates).filter(function (type) { return !templates[type].hidden; }); }
+  function templateOptions(templates) {
+    return availableTemplateTypes(templates).map(function (type) {
+      return '<option value="' + esc(type) + '">' + esc(templateName(type, templates[type])) + '</option>';
+    }).join("");
+  }
+  function duplicateName(name, names) {
+    var candidate = name, index = 2;
+    while (names.has(candidate)) candidate = name + " " + index++;
+    return candidate;
+  }
+  function hasGroupSlots(template) { return (template.slots || []).some(function (slot) { return !slot.retired && slot.group; }); }
+  function drawTemplateDefinitions() {
+    if (!settings) return;
+    var types = availableTemplateTypes(settings.templates);
+    $("templateDefinitionList").innerHTML = types.length ? types.map(function (type) {
+      var t = settings.templates[type];
+      var slots = (t.slots || []).filter(function (slot) { return !slot.retired; }).length;
+      var details = slots + (slots === 1 ? " slot" : " slots");
+      if (paired(t)) details += " · Default partner: " + (characterName(t.defaultPartner) || "None");
+      if (hasGroupSlots(t)) details += " · Default second partner: " + (characterName(t.defaultExtraPartner) || "None");
+      return '<section class="card template-card" data-template-type="' + esc(type) + '">' +
+        '<div class="row"><b>' + esc(templateName(type, t)) + '</b><span class="row template-card-actions">' +
+        '<button type="button" data-template-action="edit">Edit</button><button type="button" data-template-action="duplicate">Duplicate</button></span></div>' +
+        '<p class="note">' + esc(details) + '</p></section>';
+    }).join("") : '<p class="empty">No templates configured.</p>';
+    setTemplateEditorControls();
+  }
+  function setTemplateEditorControls() {
+    $("templatesView").querySelectorAll("button, input, select").forEach(function (control) {
+      var unclassifiedStem = control.matches("[data-sdstudio-stem]") &&
+        control.closest("[data-sdstudio-slot]").querySelector("[data-sdstudio-category]").value === "unclassified";
+      control.disabled = running || templateSaving || unclassifiedStem || (control.id === "editorMediaSource" && !templateMediaSources.size);
+    });
+  }
+  function fillTemplatePartnerFields(t, partner, extraPartner) {
+    $("editorDefaultPartnerRow").hidden = !paired(t);
+    $("editorExtraPartnerRow").hidden = !hasGroupSlots(t);
+    characterOptions($("editorDefaultPartner"), partner, true);
+    characterOptions($("editorExtraPartner"), extraPartner, true);
+    $("editorDefaultPartner").options[0].textContent = $("editorExtraPartner").options[0].textContent = "No default";
+  }
+  function refreshTemplateMedia() {
+    if (!templateEdit) return;
+    var select = $("editorMediaSource"), previous = select.value, preferred = "", withMedia = "";
+    var folders = current && !items.some(function (it) { return it.name === current.name; }) ? items.concat(current) : items;
+    templateMediaSources.clear();
+    folders.filter(configured).forEach(function (it) {
+      Object.entries(it.config.templates).forEach(function ([id, entry]) {
+        if (entry.type !== templateEdit.sourceType) return;
+        var key = JSON.stringify([it.name, id]);
+        templateMediaSources.set(key, { folder: it, template: id, label: it.name + " · " + instanceName(entry) });
+        if (current && configured(current) && it.name === current.name && id === currentTab()) preferred = key;
+        if (!withMedia && ((it.entries || []).some(function (image) { return image.template === id && image.path; }) ||
+            Object.keys(it.previews || {}).some(function (slot) { return slot.startsWith(id + "|"); }))) withMedia = key;
+      });
+    });
+    select.innerHTML = templateMediaSources.size ? Array.from(templateMediaSources, function ([key, source]) {
+      return '<option value="' + esc(key) + '">' + esc(source.label) + '</option>';
+    }).join("") : '<option>No folder copies</option>';
+    if (templateMediaSources.size) select.value = templateMediaSources.has(previous) ? previous : preferred || withMedia || templateMediaSources.keys().next().value;
+    $("editorMediaNote").textContent = templateMediaSources.size ? "" : "Add this template to a folder to see its renders here.";
+    drawTemplateMedia();
+    setTemplateEditorControls();
+  }
+  function drawTemplateMedia() {
+    var source = templateMediaSources.get($("editorMediaSource").value);
+    var images = new Map();
+    if (source) (source.folder.entries || []).forEach(function (image) {
+      if (image.template === source.template && image.path && (!images.has(image.slot) || (image.mtime || 0) >= (images.get(image.slot).mtime || 0)))
+        images.set(image.slot, image);
+    });
+    $("editorSlotTargets").querySelectorAll("[data-slot-media]").forEach(function (cell) {
+      var index = Number(cell.closest("[data-sdstudio-slot]").getAttribute("data-sdstudio-slot"));
+      var image = images.get(index), preview = source && slotPreview(source.folder, source.template, index);
+      var generated = image ? '<figure><button type="button" data-template-image="' + esc(image.path) + '" title="Open generated image">' +
+        '<img loading="lazy" src="' + esc(imageUrl(image.path, image.mtime)) + '" alt="Generated image"></button><figcaption class="note">Generated · seed ' +
+        esc(image.imageSeed ?? image.seed) + '</figcaption></figure>' : '';
+      var debug = preview ? '<figure><img loading="lazy" src="' + esc(previewUrl(preview)) + '" alt="Slot preview"><figcaption class="note">' +
+        esc(STAGE_NAMES[preview.stage] || "Slot") + ' preview' + (preview.seed == null ? '' : ' · seed ' + esc(preview.seed)) + '</figcaption></figure>' : '';
+      cell.innerHTML = generated + debug;
+    });
+  }
+  function closeTemplateEditor() {
+    templateEdit = null;
+    templateMediaSources.clear();
+    $("templateEditorForm").hidden = true;
+    $("templateEditorStatus").textContent = "";
+  }
+  $("templateDefinitionList").addEventListener("click", function (e) {
+    var button = e.target.closest("[data-template-action]"), card = e.target.closest("[data-template-type]");
+    if (!button || !card || running || templateSaving) return;
+    if (templateEdit && templateEdit.changed && !confirm("Discard unsaved template changes?")) return;
+    var type = card.getAttribute("data-template-type"), duplicate = button.getAttribute("data-template-action") === "duplicate";
+    var t = copyOf(settings.templates[type]), name = templateName(type, t);
+    if (duplicate) {
+      name = duplicateName(name, new Set(Object.entries(settings.templates).map(function ([id, definition]) { return templateName(id, definition); })));
+      t.manual = true;
+    }
+    var edit = templateEdit = { id: duplicate ? "template-" + crypto.randomUUID() : type, sourceType: type, definition: t, routes: null, changed: false };
+    $("templateEditorTitle").textContent = duplicate ? "Duplicate template" : "Edit template";
+    $("editorTemplateName").value = name;
+    fillTemplatePartnerFields(t, t.defaultPartner, t.defaultExtraPartner);
+    $("editorSlotTargetSection").open = !!t.actorOptional;
+    $("editorSlotTargets").innerHTML = (t.slots || []).map(function (slot, index) {
+      if (slot.retired) return "";
+      return '<div class="sdstudio-slot" data-sdstudio-slot="' + index + '"><div class="row editor-slot-head"><b>' + esc(slotTitle(slot)) +
+        '</b><label>Target images <input type="number" min="0" max="' + Number.MAX_SAFE_INTEGER +
+        '" step="1" placeholder="1" data-target-default="' + index + '" value="' + esc(slot.targetImageCount ?? "") + '"></label></div>' +
+        (t.actorOptional ? '<div class="grid" data-editor-slot-route></div>' : '') + '<div class="editor-slot-media" data-slot-media></div>' +
+        (slot.promptGroups ? sdstudioSuggestion(slot.classifierSuggestion) + sdstudioPromptInspection(slot) : '') + '</div>';
+    }).join("");
+    $("templateEditorStatus").textContent = "";
+    $("templateEditorForm").hidden = false;
+    $("editorMediaSource").replaceChildren();
+    refreshTemplateMedia();
+    if (t.actorOptional) loadTemplateRoutes(edit);
+    $("editorTemplateName").focus();
+    $("editorTemplateName").select();
+  });
+  $("templateEditorForm").addEventListener("input", function (e) {
+    if (templateEdit && e.target.id !== "editorMediaSource") templateEdit.changed = true;
+    if (e.target.matches("[data-sdstudio-stem]")) e.target.setCustomValidity("");
+  });
+  $("editorMediaSource").addEventListener("change", drawTemplateMedia);
+  $("editorSlotTargets").addEventListener("change", function (e) {
+    if (templateEdit?.routes) changeSlotRoute(e, templateEdit.definition.slots, templateEdit.routes, "editor");
+  });
+  $("editorSlotTargets").addEventListener("click", function (e) {
+    var image = e.target.closest("[data-template-image]");
+    if (image) send({ cmd: "openFile", path: image.getAttribute("data-template-image") });
+  });
+  $("templateEditorForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (!templateEdit || running || templateSaving) return;
+    var id = templateEdit.id, name = $("editorTemplateName").value.trim();
+    if (!name) return;
+    var templates = copyOf(settings.templates), t = templates[id] || templateEdit.definition;
+    if (templateEdit.routes && !saveSlotRoutes($("editorSlotTargets"), t.slots, templateEdit.routes)) return;
+    if (name !== id) t.displayName = name; else delete t.displayName;
+    if (paired(t)) t.defaultPartner = $("editorDefaultPartner").value;
+    if (hasGroupSlots(t)) t.defaultExtraPartner = $("editorExtraPartner").value;
+    $("editorSlotTargets").querySelectorAll("[data-target-default]").forEach(function (input) {
+      var slot = t.slots[Number(input.getAttribute("data-target-default"))];
+      if (!slot || slot.retired) return;
+      if (input.value === "") delete slot.targetImageCount;
+      else slot.targetImageCount = input.valueAsNumber;
+    });
+    templates[id] = t;
+    templateSaving = true;
+    setTemplateEditorControls();
+    $("templateEditorStatus").textContent = "Saving…";
+    try {
+      await call({ cmd: "settings", settings: { templates: templates } });
+      closeTemplateEditor();
+      setStatus("Saved template " + name + ".");
+    } catch (error) { $("templateEditorStatus").textContent = error.message; }
+    finally { templateSaving = false; setTemplateEditorControls(); }
+  });
+  $("cancelTemplateEditor").addEventListener("click", closeTemplateEditor);
+  $("templatePageJson").addEventListener("click", function () { $("editTemplates").click(); });
+  var sdstudioImport = null;
+  function sdstudioSuggestion(suggestion) {
+    if (!suggestion) return "";
+    var route = suggestion.category ? suggestion.category + (suggestion.name ? "/" + suggestion.name : "") : "No suitable route";
+    var status = suggestion.status === "LowConfidence" ? "low confidence" : (suggestion.status || "unrated").toLowerCase();
+    var evidence = [].concat(suggestion.filenameHint ? ["Scene name matched " + suggestion.filenameHint] : [], suggestion.reasons || []);
+    return '<p class="note" title="' + esc(evidence.join(" · ")) + '">Classifier suggestion: ' + esc(route + " · " + status) + '</p>';
+  }
+  function sdstudioPromptInspection(slot, review) {
+    function prompt(label, text) { return text ? '<h4>' + esc(label) + '</h4><pre>' + esc(text) + '</pre>' : ''; }
+    function actors(values) {
+      return (values || []).map(function (text, index) { return prompt("Preset actor " + (index + 1), text); }).join("");
+    }
+    var html = actors(slot.actorPrompts) + prompt("Scene", slot.scene) + prompt("Action", slot.actionText) + prompt("Location", slot.location) + prompt("Negative", slot.negative);
+    (slot.promptGroups || []).forEach(function (group, index) {
+      html += '<details><summary>Prompt group ' + (index + 1) + ' · ' + group.length + (group.length === 1 ? ' choice' : ' choices') + '</summary>';
+      html += group.map(function (choice, i) {
+        var cues = prompt("Scene", choice.scene) + prompt("Action", choice.action) + prompt("Expression", choice.expression) +
+          prompt("Preset appearance", choice.appearance) + actors(choice.actors);
+        return '<h4>Choice ' + (i + 1) + '</h4>' + (cues || '<p class="note">Empty choice</p>');
+      }).join("") + '</details>';
+    });
+    if (review?.matchTags?.length) html += prompt("Classifier input tags shared by all choices", review.matchTags.join(", "));
+    return '<details class="sdstudio-prompts"><summary>Inspect prompts</summary>' + (html || '<p class="note">No prompt text</p>') + '</details>';
+  }
+  function routeDatalists(routes, prefix) {
+    return Object.entries(routes).map(function ([category, names]) {
+      return '<datalist id="' + prefix + '-names-' + esc(category) + '">' + names.map(function (name) {
+        return '<option value="' + esc(name) + '"></option>';
+      }).join("") + '</datalist>';
+    }).join("");
+  }
+  function slotRouteFields(slot, routes, prefix, index) {
+    var category = slot.category || "unclassified", categories = ["unclassified", ...Object.keys(routes).filter(function (name) { return name !== "unclassified"; })];
+    if (!categories.includes(category)) categories.push(category);
+    var id = prefix + "-" + index;
+    return '<select id="' + id + '-category" data-sdstudio-category aria-label="Output category for ' + esc(slotTitle(slot)) + '">' +
+      categories.map(function (name) {
+        var label = name === "unclassified" ? "Unclassified" : name + (routes[name] ? "" : " · unavailable");
+        return '<option value="' + esc(name) + '"' + (name === category ? ' selected' : '') + '>' + esc(label) + '</option>';
+      }).join("") + '</select><input type="text" id="' + id + '-stem" data-sdstudio-stem aria-label="Classifier name for ' + esc(slotTitle(slot)) +
+      '" required' + (category === "unclassified" ? ' disabled' : ' list="' + prefix + '-names-' + esc(category) + '"') + ' value="' + esc(slot.name) + '">';
+  }
+  async function loadTemplateRoutes(edit) {
+    $("templateEditorStatus").textContent = "Reading classifier routes…";
+    try {
+      var routes = await work("classifierRoutes");
+      if (templateEdit !== edit) return;
+      edit.routes = routes;
+      $("editorRouteNames").innerHTML = routeDatalists(routes, "editor");
+      $("editorSlotTargets").querySelectorAll("[data-editor-slot-route]").forEach(function (row) {
+        var index = Number(row.closest("[data-sdstudio-slot]").getAttribute("data-sdstudio-slot"));
+        row.innerHTML = '<label for="editor-' + index + '-category">Output category</label>' + slotRouteFields(edit.definition.slots[index], routes, "editor", index);
+      });
+      $("templateEditorStatus").textContent = Object.keys(routes).length ? "" : "Classifier routes unavailable.";
+      setTemplateEditorControls();
+    } catch (error) { if (templateEdit === edit) $("templateEditorStatus").textContent = error.message; }
+  }
+  function changeSlotRoute(e, slots, routes, prefix) {
+    if (!e.target.matches("[data-sdstudio-category]")) return;
+    var row = e.target.closest("[data-sdstudio-slot]"), category = e.target.value, stem = row.querySelector("[data-sdstudio-stem]");
+    var slot = slots[Number(row.getAttribute("data-sdstudio-slot"))];
+    stem.setCustomValidity("");
+    stem.disabled = category === "unclassified";
+    if (stem.disabled) {
+      stem.removeAttribute("list");
+      stem.value = slot.name;
+    } else {
+      stem.setAttribute("list", prefix + "-names-" + category);
+      if (category === slot.category) stem.value = slot.name;
+      else if (!(routes[category] || []).includes(stem.value)) {
+        var suggested = slot.classifierSuggestion;
+        stem.value = suggested?.category === category && routes[category]?.includes(suggested.name) ? suggested.name : "";
+      }
+    }
+  }
+  function saveSlotRoutes(container, slots, routes) {
+    for (var row of container.querySelectorAll("[data-sdstudio-slot]")) {
+      var select = row.querySelector("[data-sdstudio-category]"), input = row.querySelector("[data-sdstudio-stem]");
+      if (!select || !input) continue;
+      var slot = slots[Number(row.getAttribute("data-sdstudio-slot"))], category = select.value, stem = input.value.trim();
+      if (category === "unclassified") slot.category = category;
+      else if (category !== slot.category || stem !== slot.name) {
+        if (!(routes[category] || []).includes(stem)) {
+          input.setCustomValidity("Choose a classifier name for this category.");
+          input.reportValidity();
+          return false;
+        }
+        Object.assign(slot, { category: category, name: stem });
+      }
+    }
+    return true;
+  }
+  $("importSDStudio").addEventListener("click", async function () {
+    if (running || templateSaving) return;
+    templateSaving = true;
+    setTemplateEditorControls();
+    try {
+      var files = await call({ cmd: "pickSDStudio" });
+      if (!files || !files.length) return;
+      setStatus("Reading SDStudio presets…");
+      var result = await work("inspectSDStudio", { files: files });
+      sdstudioImport = result;
+      $("sdstudioName").value = duplicateName(result.name, new Set(Object.entries(settings.templates).map(function ([id, definition]) { return templateName(id, definition); })));
+      $("sdstudioSummary").textContent = result.template.slots.length + " slots · all unclassified by default";
+      $("sdstudioStatus").textContent = result.warnings.join(" · ");
+      $("sdstudioNames").innerHTML = routeDatalists(result.routes, "sdstudio");
+      $("sdstudioReview").innerHTML = result.template.slots.map(function (slot, index) {
+        var review = result.review[index], prefix = "sdstudio-" + index;
+        return '<section class="sdstudio-slot" data-sdstudio-slot="' + index + '"><div class="grid"><label for="' + prefix + '-category" title="' + esc(review.source) + '">' +
+          esc(slot.displayName) + '<br><span class="note">' + esc(review.actor) + '</span></label>' + slotRouteFields(slot, result.routes, "sdstudio", index) + '</div>' +
+          sdstudioSuggestion(review.suggestion) + sdstudioPromptInspection(slot, review) + '</section>';
+      }).join("");
+      $("sdstudioImportForm").hidden = false;
+      setStatus("Review the SDStudio import.");
+    } catch (error) { setStatus(error.message, "err"); }
+    finally {
+      templateSaving = false;
+      setTemplateEditorControls();
+      if (!$("sdstudioImportForm").hidden) $("sdstudioName").focus();
+    }
+  });
+  $("sdstudioReview").addEventListener("input", function (e) {
+    if (e.target.matches("[data-sdstudio-stem]")) e.target.setCustomValidity("");
+  });
+  $("sdstudioReview").addEventListener("change", function (e) {
+    if (sdstudioImport) changeSlotRoute(e, sdstudioImport.template.slots, sdstudioImport.routes, "sdstudio");
+  });
+  function closeSDStudioImport() {
+    sdstudioImport = null;
+    $("sdstudioImportForm").hidden = true;
+  }
+  $("cancelSDStudio").addEventListener("click", closeSDStudioImport);
+  $("sdstudioImportForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (!sdstudioImport || running || templateSaving) return;
+    var name = $("sdstudioName").value.trim();
+    if (!name) return;
+    var template = copyOf(sdstudioImport.template);
+    if (!saveSlotRoutes($("sdstudioReview"), template.slots, sdstudioImport.routes)) return;
+    template.displayName = name;
+    var templates = copyOf(settings.templates);
+    templates["template-" + crypto.randomUUID()] = template;
+    templateSaving = true;
+    setTemplateEditorControls();
+    try {
+      await call({ cmd: "settings", settings: { templates: templates } });
+      closeSDStudioImport();
+      setStatus("Imported " + name + " with " + template.slots.length + " slots.");
+    } catch (error) { $("sdstudioStatus").textContent = error.message; }
+    finally { templateSaving = false; setTemplateEditorControls(); }
+  });
+  $("editTemplates").addEventListener("click", function () {
+    $("templatesJson").value = JSON.stringify({ templates: settings.templates, workflows: settings.workflows, stages: settings.stages }, null, 2);
+    $("templatesError").textContent = "";
+    $("templatesDialog").showModal();
+  });
+  $("closeTemplates").addEventListener("click", function () { $("templatesDialog").close(); });
+  $("applyTemplates").addEventListener("click", async function () {
+    try {
+      var value = JSON.parse($("templatesJson").value);
+      ["templates", "workflows", "stages"].forEach(function (k) { if (!value[k] || typeof value[k] !== "object") throw Error("Expected a { templates, workflows, stages } object."); });
+      // a template's id is its file name: a bad one fails the save, which the page must show
+      await call({ cmd: "settings", settings: { templates: value.templates, workflows: value.workflows, stages: value.stages } });
+      $("templatesDialog").close();
+    } catch (e) { $("templatesError").textContent = e.message; }
+  });
+  $("templatesFolder").addEventListener("click", function () { send({ cmd: "openTool", path: "templates" }); });
+
+  // ---- status
+  function setStatus(text, kind) {
+    $("status").textContent = text || "";
+    $("status-row").className = "status" + (kind ? " " + kind : "");
+  }
+  function setRunning(state, fraction, canStop) {
+    running = state;
+    document.querySelectorAll("header input, header button, aside input, aside select, aside button, #editor input, #editor select, #editor button").forEach(function (el) {
+      if (el.id !== "cancel" && el.id !== "search" && el.id !== "stop" && !el.closest("#views")) el.disabled = state;
+    });
+    setTemplateEditorControls();
+    $("cancel").hidden = !state;
+    $("stop").hidden = !(state && canStop);
+    $("stop").disabled = !canStop || stop;
+    $("progress").hidden = !state || fraction == null;
+    if (fraction != null) $("progress").value = fraction;
+    if (!state) {
+      // controls that stay off while idle: folders without a configuration, the outfit unless custom, Enable without a character
+      render();
+      var template = current && configured(current) ? definition(current, currentTab()) : null;
+      if (template) updateClothingControls(template, entry(currentTab()));
+      $("enable").disabled = false;
+      drawSlots();
+    }
+  }
+  $("cancel").addEventListener("click", function () { stop = true; send({ cmd: "cancel" }); setStatus("Canceling..."); });
+  $("stop").addEventListener("click", function () { stop = true; $("stop").disabled = true; setStatus("Stopping after this slot..."); });
+
+  // ---- folders
+  function item(name) { for (var i = 0; i < items.length; i++) if (key(items[i].name) === key(name)) return items[i]; return null; }
+  function configured(it) { return !!(it.config && !it.error); }
+  function ticked(it) { return configured(it) && !unticked[key(it.name)]; }
+  function guess(name) {
+    // a folder is offered the character whose portrait handler path it ends with (nikke_cinderella/cinderella)
+    var path = "/" + name.toLowerCase(), best = "", bestKey = "";
+    Object.keys(catalog).forEach(function (k) {
+      (catalog[k].handlers || []).forEach(function (h) {
+        h = String(h || "").toLowerCase();
+        if (h && path.endsWith("/" + h) && h.length > best.length) { best = h; bestKey = k; }
+      });
+    });
+    return bestKey;
+  }
+  async function refresh() {
+    if (!settings || refreshing) return;
+    refreshing = true;
+    setRunning(true, null, false);
+    setStatus("Loading folders...");
+    var problem = null;
+    try { var scan = await work("scan"); items = scan.items; catalog = scan.catalog || {}; }
+    catch (e) { items = []; catalog = {}; problem = e.message; }
+    // nothing can be saved or rendered until the root's folders and characters could be read
+    scanError = problem;
+    // a picked folder that is not in the tree yet stays focused until it has a configuration
+    if (current && !item(current.name) && !current.external) current = null;
+    else if (current) current = item(current.name) || current;
+    tree = buildTree();
+    setRunning(false);
+    render();
+    drawEditor();
+    if (!$("templatesView").hidden) drawTemplateDefinitions();
+    if (templateEdit) {
+      fillTemplatePartnerFields(templateEdit.definition, $("editorDefaultPartner").value, $("editorExtraPartner").value);
+      refreshTemplateMedia();
+    }
+    if (problem) setStatus(problem, "err");
+    else {
+      var count = items.filter(configured).length;
+      setStatus(items.length + " work folders under " + settings.root + " · " + count + " with a generator configuration.");
+    }
+    refreshing = false;
+  }
+  function buildTree() {
+    var root = { name: "", path: "", children: [], map: {}, desc: [] };
+    items.forEach(function (it) {
+      var node = root, path = "";
+      root.desc.push(it);
+      it.name.split("/").forEach(function (part) {
+        path = path ? path + "/" + part : part;
+        var child = node.map[key(part)];
+        if (!child) { child = { name: part, path: path, children: [], map: {}, desc: [] }; node.map[key(part)] = child; node.children.push(child); }
+        node = child;
+        node.desc.push(it);
+      });
+      node.item = it;
+    });
+    return root;
+  }
+  function words() { return $("search").value.toLowerCase().split(/\s+/).filter(Boolean); }
+  function shown(it, w) { for (var i = 0; i < w.length; i++) if (it.name.toLowerCase().indexOf(w[i]) < 0) return false; return true; }
+  function characterName(id) { return catalog[id] ? catalog[id].name : id; }
+  function rowState(it) {
+    if (it.error) return { text: it.images + " img · config unreadable", stale: true };
+    if (!it.config) return { text: it.images + " img · no generator config" };
+    var n = Object.values(it.config.templates).filter(function (entry) { return entry.enabled && settings.templates[entry.type]; }).length;
+    return { text: (characterName(it.config.character) || "No folder character") + " · " + n + " template" + (n === 1 ? "" : "s") + " · " + it.images + " img", gen: true };
+  }
+  function render() {
+    var w = words(), searching = w.length > 0, html = "";
+    var count = 0, hidden = 0, matches = 0;
+    items.forEach(function (it) {
+      var vis = shown(it, w);
+      if (vis) matches++;
+      if (ticked(it)) { count++; if (!vis) hidden++; }
+    });
+    function draw(node, depth) {
+      var list = node.desc.filter(function (it) { return shown(it, w); });
+      if (!list.length) return;
+      var configs = list.filter(configured), sel = list.filter(ticked).length;
+      var expanded = searching || !!expandedRows[key(node.path)], leaf = !!node.item;
+      var st = leaf ? rowState(node.item) : { text: sel + " of " + configs.length + " ticked" };
+      html += '<div class="tr' + (leaf ? "" : " group") + (current && key(current.name) === key(node.path) ? " focus" : "") + '" data-path="' + esc(node.path) + '" style="--d:' + depth + '">' +
+        '<span class="caret" data-act="fold">' + (node.children.length && !searching ? (expanded ? "▾" : "▸") : "") + "</span>" +
+        (node.children.length && !searching
+          ? '<button class="fold" data-act="expandall" title="Expand every folder under it">+</button>' +
+            '<button class="fold" data-act="collapseall" title="Collapse every folder under it">−</button>'
+          : "") +
+        '<input type="checkbox" data-act="tick" title="Tick this folder for the actions below"' + (configs.length && sel === configs.length ? " checked" : "") +
+          (sel && sel < configs.length ? " data-mixed" : "") + (configs.length ? "" : " disabled") + ">" +
+        '<span class="nm" data-act="focus" title="' + esc(node.path) + '">' + esc(node.name) + "</span>" +
+        '<span class="st' + (st.gen ? " gen" : "") + (st.stale ? " stale" : "") + '" title="' + esc(st.text) + '">' + esc(st.text) + "</span>" +
+        (configs.length ? '<button data-act="render" title="Render every slot of the enabled templates of ' + (leaf ? "this folder into its category folders" : "the configured folders under it") + '">Render</button>' : "") +
+        (leaf ? '<button data-act="open" title="Open this folder in Explorer">Open</button>' : "") +
+        "</div>";
+      if (expanded) node.children.forEach(function (c) { draw(c, depth + 1); });
+    }
+    if (tree) tree.children.forEach(function (c) { draw(c, 0); });
+    if (!items.length) html = '<p class="empty">No work folders found under the root. A work folder is the first folder, from Assetpacks down, that has a tag file, images of its own or a generator configuration.</p>';
+    else if (!html) html = '<p class="empty">No work folder path contains every search word.</p>';
+    $("tree").innerHTML = html;
+    $("tree").querySelectorAll("input[data-mixed]").forEach(function (b) { b.indeterminate = true; });
+    $("count").textContent = (searching ? matches + " of " + items.length + " match · " : "") + count + " ticked" + (hidden ? " (" + hidden + " hidden)" : "");
+  }
+  function nodeAt(path) {
+    var node = tree;
+    path.split("/").forEach(function (part) { node = node && node.map[key(part)]; });
+    return node;
+  }
+  $("tree").addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el || el.disabled) return;
+    var row = el.closest(".tr"), node = nodeAt(row.getAttribute("data-path")), act = el.getAttribute("data-act");
+    if (!node) return;
+    if (act === "fold") {
+      if (expandedRows[key(node.path)]) delete expandedRows[key(node.path)]; else expandedRows[key(node.path)] = true;
+      remember("expanded", expandedRows);
+      render();
+    } else if (act === "expandall" || act === "collapseall") {
+      (function walk(n) {
+        if (!n.children.length) return;
+        if (act === "expandall") expandedRows[key(n.path)] = true; else delete expandedRows[key(n.path)];
+        n.children.forEach(walk);
+      })(node);
+      remember("expanded", expandedRows);
+      render();
+    } else if (act === "tick") {
+      // while searching, only the matching configured folders below this row change
+      var w = words(), on = el.checked;
+      node.desc.forEach(function (it) { if (configured(it) && shown(it, w)) { if (on) delete unticked[key(it.name)]; else unticked[key(it.name)] = true; } });
+      remember("unticked", unticked);
+      render();
+    } else if (act === "focus" && node.item) {
+      current = node.item;
+      render();
+      drawEditor();
+    } else if (act === "render") {
+      run(node.desc.filter(configured), "full");
+    } else if (act === "open" && node.item) {
+      send({ cmd: "open", path: node.item.name });
+    }
+  });
+  $("search").addEventListener("input", render);
+  function tickConfigured(on) { items.forEach(function (it) { if (configured(it)) { if (on) delete unticked[key(it.name)]; else unticked[key(it.name)] = true; } }); remember("unticked", unticked); render(); }
+  $("sel-all").addEventListener("click", function () { tickConfigured(true); });
+  $("sel-none").addEventListener("click", function () { tickConfigured(false); });
+  $("refresh").addEventListener("click", refresh);
+  $("runFull").addEventListener("click", function () { run(items.filter(ticked), "full"); });
+  $("runQuick").addEventListener("click", function () { run(items.filter(ticked), "quick"); });
+  $("runPose").addEventListener("click", function () { run(items.filter(ticked), "pose"); });
+
+  // ---- the focused folder's configuration (_image_generator.json)
+  function characterOptions(select, selected, empty) {
+    var keys = Object.keys(catalog).sort(function (a, b) { return catalog[a].name.localeCompare(catalog[b].name); });
+    var missing = !!selected && !Object.hasOwn(catalog, selected);
+    select.innerHTML = (empty ? '<option value="">— choose a character —</option>' : "") + keys.map(function (k) {
+      return '<option value="' + esc(k) + '">' + esc(catalog[k].name) + " · " + esc(k) + "</option>";
+    }).join("") + (missing ? '<option value="' + esc(selected) + '">' + esc(selected) + ' · unavailable</option>' : "");
+    if (selected || empty) select.value = selected || "";
+  }
+  function families() {
+    var list = [];
+    Object.keys(settings.workflows).forEach(function (id) { var family = settings.workflows[id].family || id; if (list.indexOf(family) < 0) list.push(family); });
+    return list;
+  }
+  function entry(tid) { return current.config.templates[tid]; }
+  function value(field, fallback) { var e = current.config.templates[currentTab()]; return e && e[field] != null ? e[field] : fallback; }
+  function definition(it, tid) { var e = it.config.templates[tid]; return e && settings.templates[e.type]; }
+  function instanceName(e) { return e.displayName || templateName(e.type, settings.templates[e.type]); }
+  function partnerDefaultLabel(id) { return id ? "Template default · " + characterName(id) : "No template default"; }
+  function currentTab() {
+    var templates = current.config.templates, picked = templatePicks[key(current.name)];
+    if (Object.hasOwn(templates, picked || lastTab)) return picked || lastTab;
+    return Object.keys(templates)[0];
+  }
+  function pickTemplate(tid) {
+    if (tid) templatePicks[key(current.name)] = tid; else delete templatePicks[key(current.name)];
+    remember("templatePicks", templatePicks);
+  }
+  // every change is saved at once; the saves run one after another
+  function saveConfig(name, config) {
+    if (scanError) { setStatus(scanError, "err"); return saves; }
+    var savedKey = key(name), snapshot = copyOf(config);
+    configSaves.set(savedKey, snapshot);
+    setStatus("Saving " + name + "...");
+    saves = saves.then(function () { return work("saveConfig", { name: name, folderConfig: snapshot }); }).then(async function (saved) {
+      if (configSaves.get(savedKey) !== snapshot) return;
+      var it = item(saved.name);
+      if (!it) {
+        // a picked folder outside the tree's work folders becomes one with its file: look once more
+        await refresh();
+        if (configSaves.get(savedKey) !== snapshot) return;
+        it = item(saved.name);
+      }
+      configSaves.delete(savedKey);
+      var focused = current && key(current.name) === savedKey;
+      if (!it && focused) it = current;
+      if (!it) return;
+      it.config = saved.config; it.error = null; it.generator = true;
+      if (focused) current = it;
+      render();
+      if (focused) drawEditor();
+      setStatus("Saved " + saved.name + ".");
+    }).catch(function (e) {
+      if (configSaves.get(savedKey) === snapshot) { configSaves.delete(savedKey); setStatus(e.message, "err"); }
+    });
+    return saves;
+  }
+  function drawEditor() {
+    var it = current;
+    $("editor").hidden = !it; $("empty").hidden = !!it;
+    if (!it) { if (panelSlot) closePanel(); return; }
+    $("edTitle").textContent = it.name.split("/").pop();
+    $("edNote").textContent = it.name + (it.error ? " — " + it.error : "");
+    var ready = configured(it);
+    characterOptions($("character"), ready ? it.config.character : guess(it.name), true);
+    $("character").options[0].textContent = "No folder character";
+    $("enableRow").hidden = ready;
+    $("enable").disabled = running;
+    $("templateCard").hidden = !ready;
+    $("slotsCard").hidden = !ready;
+    if (ready) {
+      var info = catalog[it.config.character];
+      if (info) {
+        drawLoras();
+        $("charData").textContent = JSON.stringify({ name: info.name, actor_tags: info.actor_tags, short: info.short, clothing: info.clothing,
+          emotions: info.emotions, folders: info.handlers }, null, 2);
+      } else {
+        $("loras").innerHTML = "";
+        $("charData").textContent = "No folder character selected.";
+      }
+      drawTabs();
+      drawTemplate();
+    } else {
+      $("loras").innerHTML = "";
+      if (panelSlot) closePanel();
+    }
+    drawGallery();
+  }
+  function drawTabs() {
+    var on = currentTab(), selectedType = $("templateType").value;
+    $("templateType").innerHTML = templateOptions(settings.templates);
+    if (Object.hasOwn(settings.templates, selectedType)) $("templateType").value = selectedType;
+    $("addTemplate").disabled = running || !$("templateType").value;
+    $("tabs").innerHTML = Object.keys(current.config.templates).map(function (tid) {
+      var e = entry(tid);
+      return '<button data-tab="' + esc(tid) + '" class="' + (tid === on ? "on " : "") + (e.enabled ? "" : "off") + '" title="' + esc(templateName(e.type, settings.templates[e.type])) + '">' + esc(instanceName(e)) + "</button>";
+    }).join("");
+  }
+  function paired(template) { return (template.slots || []).some(function (s) { return !s.retired && (s.role || "solo") !== "solo"; }); }
+  function templateClothingState(template) {
+    var state = template.state || "clothed";
+    var states = new Set(template.slots.filter(function (slot) { return !slot.retired; }).map(function (slot) { return slot.state || state; }));
+    return states.size === 1 ? states.values().next().value : state;
+  }
+  function updateClothingControls(template, templateEntry) {
+    var inherited = templateClothingState(template);
+    var state = templateEntry.state || "template";
+    var naked = (state === "template" ? inherited : state) === "naked";
+    var hasActor = !!catalog[current.config.character] && (!template.actorOptional || templateEntry.useFolderActor !== false);
+    $("tState").options[0].textContent = "Template default (" + (inherited === "naked" ? "Naked" : "Clothed") + ")";
+    $("tState").disabled = running || !hasActor;
+    $("tClothing").disabled = running || !hasActor || naked;
+    $("tOutfit").disabled = running || !hasActor || naked || $("tClothing").value !== "custom";
+    $("tAdded").disabled = running || !hasActor;
+    $("tTags").hidden = !hasActor;
+    ["tClothingLabel", "tClothing", "tOutfitLabel", "tOutfit"].forEach(function (id) { $(id).classList.toggle("clothing-muted", naked); });
+    return naked;
+  }
+  function drawTemplate() {
+    var tid = currentTab(), e = entry(tid), template = definition(current, tid), info = catalog[current.config.character] || {};
+    $("templateIdentity").hidden = !e;
+    $("templateFields").hidden = !template;
+    $("slotsCard").hidden = !template;
+    if (e) {
+      $("tDisplayName").value = e.displayName;
+      $("tDisplayName").placeholder = templateName(e.type, template);
+    }
+    if (!template) {
+      $("templateNote").textContent = e ? "Template type unavailable: " + e.type : "Add a template to generate images in this folder.";
+      if (panelSlot) closePanel();
+      return;
+    }
+    $("tEnabled").checked = value("enabled", true) !== false;
+    $("folderActorRow").hidden = !template.actorOptional;
+    $("useFolderActor").checked = value("useFolderActor", true);
+    $("tState").value = value("state", "template");
+    $("tClothing").value = value("clothing", "default");
+    $("tOutfit").value = value("outfit", "");
+    var naked = updateClothingControls(template, e);
+    // the character's tags by category; a category from an optional prompt rule says when the character DB adds it
+    var off = value("disabledTags", []).map(key);
+    var nakedClothingTags = value("enabledClothingTags", []).map(key);
+    $("tTags").innerHTML = (info.categories || []).map(function (category) {
+      var notes = [];
+      var nakedClothing = naked && category.clothing;
+      if (nakedClothing) notes.push("Click an item to include it with the naked prompt");
+      else if (category.state === "clothed") notes.push("clothed slots");
+      else if (category.state === "naked") notes.push("naked slots");
+      if (category.group) notes.push("when the action uses " + category.group);
+      if (category.when) notes.push(category.when);
+      return '<div class="cat"><div class="cathead"><b>' + esc(category.label) + '</b><span class="note">' + esc(notes.join(" · ")) + "</span></div>" +
+        '<div class="chips">' + category.tags.map(function (tag) {
+          var disabled = nakedClothing ? !nakedClothingTags.includes(key(tag)) : off.includes(key(tag));
+          return '<span class="chip' + (category.clothing ? " cloth" : "") + (disabled ? " off" : "") + '" data-tag="' + esc(tag) + '"' +
+            (nakedClothing ? ' data-naked-clothing' : '') + ' title="' + esc(tag) + '">' + esc(tag) + "</span>";
+        }).join("") + "</div></div>";
+    }).join("");
+    $("tAdded").value = value("addedTags", []).join(", ");
+    var isPaired = paired(template);
+    $("partnerRow").hidden = !isPaired;
+    if (isPaired) {
+      characterOptions($("tPartner"), value("partner", ""), true);
+      $("tPartner").options[0].textContent = partnerDefaultLabel(template.defaultPartner);
+    }
+    $("extraPartnerRow").hidden = !hasGroupSlots(template);
+    if (!$("extraPartnerRow").hidden) {
+      characterOptions($("tExtraPartner"), value("extraPartner", ""), true);
+      $("tExtraPartner").options[0].textContent = partnerDefaultLabel(template.defaultExtraPartner);
+    }
+    var routes = new Set(Object.values(template.routes || {}));
+    template.slots.forEach(function (slot) { if (!slot.retired && slot.category) routes.add(slot.category); });
+    $("templateNote").textContent = routes.size ? "Output folders: " + Array.from(routes, function (category) { return category === "unclassified" ? "work folder (unclassified)" : category; }).join(", ") : "";
+    $("tWorkflows").innerHTML = STAGES.map(function (stage) {
+      var own = e.workflows[stage] || "", fallback = (template.workflows || {})[stage] || (settings.stages || {})[stage] || "";
+      return "<span>" + esc(STAGE_NAMES[stage]) + "</span>" + workflowSelect(stage, own, "default" + (fallback ? " (" + fallback + ")" : ", none set"), 'data-stage="' + stage + '"');
+    }).join("");
+    drawSlots();
+    // the open prompt panel follows the template's changes; another folder or template closes it
+    if (panelSlot) { if (panelSlot.folder === key(current.name) && panelSlot.tid === tid) loadPanel(); else closePanel(); }
+  }
+  function templateChanged() {
+    if (!configured(current)) return;
+    saveConfig(current.name, current.config);
+  }
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tab]");
+    if (!b) return;
+    pickTemplate(b.getAttribute("data-tab"));
+    drawTabs(); drawTemplate();
+  });
+  $("addTemplate").addEventListener("click", function () {
+    if (!current || running) return;
+    var type = $("templateType").value, templates = current.config.templates;
+    if (!Object.hasOwn(settings.templates, type)) return;
+    var id = "instance-" + crypto.randomUUID(), name = templateName(type, settings.templates[type]);
+    var uniqueName = duplicateName(name, new Set(Object.values(templates).map(instanceName)));
+    templates[id] = { type: type, displayName: uniqueName === name ? "" : uniqueName, enabled: true, seed: newSeed(), state: "template", clothing: "default", outfit: "",
+      disabledTags: [], addedTags: [], enabledClothingTags: [], targetImageCounts: {}, partner: "", extraPartner: "", workflows: {} };
+    pickTemplate(id);
+    drawTabs(); drawTemplate(); templateChanged();
+  });
+  $("deleteTemplate").addEventListener("click", function () {
+    var tid = currentTab(), e = entry(tid);
+    if (!e || running || !confirm("Delete “" + instanceName(e) + "” from this folder? Generated images will stay on disk.")) return;
+    delete current.config.templates[tid];
+    pickTemplate(null);
+    drawTabs(); drawTemplate(); templateChanged();
+  });
+  $("tDisplayName").addEventListener("change", function () {
+    var e = entry(currentTab()), name = this.value.trim();
+    e.displayName = name;
+    drawTabs(); templateChanged();
+  });
+  $("tEnabled").addEventListener("change", function () { entry(currentTab()).enabled = this.checked; drawTabs(); templateChanged(); });
+  $("useFolderActor").addEventListener("change", function () { entry(currentTab()).useFolderActor = this.checked; templateChanged(); drawTemplate(); });
+  $("tState").addEventListener("change", function () { entry(currentTab()).state = this.value; templateChanged(); drawTemplate(); });
+  // the clothing choice switches the clothing tags: off for No clothing / Custom outfit, on again for the default outfit
+  $("tClothing").addEventListener("change", function () {
+    var e = entry(currentTab()), clothing = catalog[current.config.character]?.clothing || [], lower = clothing.map(key);
+    e.clothing = this.value;
+    e.disabledTags = e.disabledTags.filter(function (tag) { return lower.indexOf(key(tag)) < 0; });
+    if (this.value !== "default") e.disabledTags = e.disabledTags.concat(clothing);
+    templateChanged(); drawTemplate();
+  });
+  $("tWorkflows").addEventListener("change", function (e) {
+    var select = e.target.closest("select[data-stage]");
+    if (!select) return;
+    var workflows = entry(currentTab()).workflows, stage = select.getAttribute("data-stage");
+    if (select.value) workflows[stage] = select.value; else delete workflows[stage];
+    templateChanged();
+  });
+  $("tOutfit").addEventListener("change", function () { entry(currentTab()).outfit = this.value.trim(); templateChanged(); });
+  $("tAdded").addEventListener("change", function () { entry(currentTab()).addedTags = tags(this.value); templateChanged(); });
+  $("tPartner").addEventListener("change", function () { entry(currentTab()).partner = this.value; templateChanged(); });
+  $("tExtraPartner").addEventListener("change", function () { entry(currentTab()).extraPartner = this.value; templateChanged(); });
+  $("tTags").addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip");
+    if (!chip || running) return;
+    var templateEntry = entry(currentTab()), tag = chip.getAttribute("data-tag");
+    var choices = chip.hasAttribute("data-naked-clothing") ? (templateEntry.enabledClothingTags ||= []) : templateEntry.disabledTags;
+    var at = choices.map(key).indexOf(key(tag));
+    if (at >= 0) choices.splice(at, 1); else choices.push(tag);
+    templateChanged(); drawTemplate();
+  });
+
+  // ---- character LoRAs: { family: [{ lora, on }] }, searched on ComfyUI (LoRA Manager when installed, else /models/loras)
+  var loraItems = {}, loraNames = null, lmMissing = false, loraTimer = 0, loraSerial = 0, refocusFamily = "", hoverLora = "";
+  function loraKey(name) { return String(name).replace(/\//g, "\\").toLowerCase(); }
+  function loraStem(name) { return String(name).split(/[\\/]/).pop().replace(/\.(safetensors|ckpt|pt|bin)$/i, ""); }
+  // the name ComfyUI's loaders take: the folder under models/loras and the file name, '\' separated
+  function lmName(lm) { var file = String(lm.file_path || "").split("/").pop(), folder = String(lm.folder || "").replace(/\//g, "\\"); return folder ? folder + "\\" + file : file; }
+  function loraList(family) {
+    var loras = current.config.loras || (current.config.loras = {});
+    return (loras[family] = (loras[family] || []).map(function (l) { return typeof l === "string" ? { lora: l, on: true } : l; }));
+  }
+  function drawLoras() {
+    // a search box that has the focus keeps it through the redraw (a pick saves, and the save draws again)
+    var active = document.activeElement, focused = active && active.classList.contains("lorainput") ? active.closest(".lorafam") : null;
+    if (focused) refocusFamily = focused.getAttribute("data-family");
+    $("loras").innerHTML = families().map(function (family) {
+      return '<div class="lorafam" data-family="' + esc(family) + '"><span class="note">LoRAs (' + esc(family) + ") · loaded whenever this folder's character is rendered; click one to switch it off or on</span>" +
+        '<div class="chips">' + loraList(family).map(function (l) {
+          return '<span class="chip lora' + (l.on ? "" : " off") + '" data-lora="' + esc(l.lora) + '">' + esc(loraStem(l.lora)) + '<button class="x" data-remove title="Remove">×</button></span>';
+        }).join("") + "</div>" +
+        '<div class="lorasearch"><input type="search" class="lorainput" spellcheck="false" placeholder="Search LoRAs by name to add"><div class="loramenu" hidden></div></div></div>';
+    }).join("");
+    if (refocusFamily) {
+      var input = $("loras").querySelector('.lorafam[data-family="' + CSS.escape(refocusFamily) + '"] .lorainput');
+      if (input) input.focus();
+      refocusFamily = "";
+    }
+  }
+  function changeLoras(family, change) {
+    var list = loraList(family);
+    change(list);
+    drawLoras();
+    templateChanged();
+  }
+  function addLora(family, name) {
+    name = String(name || "").trim();
+    if (!name) return;
+    refocusFamily = family;
+    changeLoras(family, function (list) { if (!list.some(function (l) { return loraKey(l.lora) === loraKey(name); })) list.push({ lora: name, on: true }); });
+  }
+  async function searchLoras(q, family) {
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean), found;
+    if (!lmMissing) {
+      try {
+        var page = await call({ cmd: "comfy", path: "/api/lm/loras/list?page=1&page_size=40&search=" + encodeURIComponent(q) });
+        found = (page.items || []).map(function (lm) { var name = lmName(lm); loraItems[loraKey(name)] = lm; return { name: name, lm: lm }; });
+      } catch (e) {
+        if (!/HTTP 404/.test(e.message)) throw e;
+        lmMissing = true;
+      }
+    }
+    if (!found) {
+      if (!loraNames) loraNames = await call({ cmd: "comfy", path: "/models/loras" });
+      found = loraNames.filter(function (n) { n = n.toLowerCase(); return words.every(function (w) { return n.indexOf(w) >= 0; }); })
+        .slice(0, 40).map(function (n) { return { name: n }; });
+    }
+    // the workflow family's own base model first
+    return found.filter(function (r) { return r.lm && key(r.lm.base_model || "") === key(family); })
+      .concat(found.filter(function (r) { return !(r.lm && key(r.lm.base_model || "") === key(family)); }));
+  }
+  function showMenu(box, html) { var menu = box.querySelector(".loramenu"); menu.innerHTML = html; menu.hidden = !html; }
+  $("loras").addEventListener("input", function (e) {
+    var input = e.target.closest(".lorainput");
+    if (!input) return;
+    var box = input.closest(".lorafam"), family = box.getAttribute("data-family"), q = input.value.trim(), token = ++loraSerial;
+    clearTimeout(loraTimer);
+    if (!q) { showMenu(box, ""); return; }
+    loraTimer = setTimeout(async function () {
+      var html;
+      try {
+        var found = await searchLoras(q, family);
+        html = found.length ? found.map(function (r, i) {
+          return '<div data-lora="' + esc(r.name) + '" data-add class="' + (i ? "" : "on") + '"><span class="nm">' + esc(loraStem(r.name)) + "</span>" +
+            '<span class="note">' + esc([r.lm && r.lm.base_model, r.name.indexOf("\\") >= 0 ? r.name.slice(0, r.name.lastIndexOf("\\")) : ""].filter(Boolean).join(" · ")) + "</span></div>";
+        }).join("") : '<div class="note">No LoRA name contains "' + esc(q) + '"; Enter adds it as typed.</div>';
+      } catch (err) { html = '<div class="note">ComfyUI is not reachable (' + esc(err.message) + '); Enter adds "' + esc(q) + '" as typed.</div>'; }
+      if (token === loraSerial && input.value.trim() === q) showMenu(box, html);
+    }, 250);
+  });
+  $("loras").addEventListener("keydown", function (e) {
+    var input = e.target.closest(".lorainput");
+    if (!input) return;
+    var box = input.closest(".lorafam");
+    if (e.key === "Escape") { showMenu(box, ""); return; }
+    if (e.key !== "Enter") return;
+    var first = box.querySelector(".loramenu [data-add]");
+    addLora(box.getAttribute("data-family"), first ? first.getAttribute("data-lora") : input.value);
+  });
+  $("loras").addEventListener("focusout", function (e) {
+    var input = e.target.closest(".lorainput");
+    if (input) setTimeout(function () { if (document.activeElement !== input) showMenu(input.closest(".lorafam"), ""); }, 150);
+  });
+  // mousedown: the pick lands before the search box loses focus and closes its list
+  $("loras").addEventListener("mousedown", function (e) {
+    var pick = e.target.closest("[data-add]");
+    if (!pick) return;
+    e.preventDefault();
+    addLora(pick.closest(".lorafam").getAttribute("data-family"), pick.getAttribute("data-lora"));
+  });
+  $("loras").addEventListener("click", function (e) {
+    var bubble = e.target.closest(".chip.lora");
+    if (!bubble || running) return;
+    var family = bubble.closest(".lorafam").getAttribute("data-family"), name = bubble.getAttribute("data-lora");
+    var remove = !!e.target.closest("[data-remove]");
+    changeLoras(family, function (list) {
+      var at = list.findIndex(function (l) { return loraKey(l.lora) === loraKey(name); });
+      if (at < 0) return;
+      if (remove) list.splice(at, 1); else list[at].on = !list[at].on;
+    });
+    hideLoraInfo();
+  });
+  // the LoRA Manager card of a bubble or search result, on hover
+  async function loraInfo(name) {
+    var k = loraKey(name);
+    if (k in loraItems || lmMissing) return loraItems[k] || null;
+    try {
+      var page = await call({ cmd: "comfy", path: "/api/lm/loras/list?page=1&page_size=40&search=" + encodeURIComponent(loraStem(name)) });
+      (page.items || []).forEach(function (lm) { loraItems[loraKey(lmName(lm))] = lm; });
+      if (!(k in loraItems)) loraItems[k] = null;
+    } catch (e) {
+      if (/HTTP 404/.test(e.message)) lmMissing = true;
+      return { error: e.message };
+    }
+    return loraItems[k];
+  }
+  function placeLoraInfo(el) {
+    var card = $("loraInfo"), r = el.getBoundingClientRect(), x = r.right + 8;
+    if (x + card.offsetWidth > innerWidth - 8) x = Math.max(8, r.left - card.offsetWidth - 8);
+    card.style.left = x + "px";
+    card.style.top = Math.max(8, Math.min(r.top, innerHeight - card.offsetHeight - 8)) + "px";
+  }
+  function loraInfoHtml(name, lm) {
+    if (!lm || lm.error) {
+      return "<b>" + esc(loraStem(name)) + '</b><p class="note">' + esc(name) + "</p><p>" +
+        esc(lm ? "ComfyUI is not reachable: " + lm.error : lmMissing ? "LoRA Manager is not installed in ComfyUI." : "LoRA Manager does not list this file.") + "</p>";
+    }
+    var html = "", url = lm.preview_url ? "https://comfy.mistera.invalid" + lm.preview_url : "";
+    if (url) html += /\.(mp4|webm)(&|$)/i.test(decodeURIComponent(lm.preview_url)) ? '<video src="' + esc(url) + '" autoplay muted loop playsinline></video>' : '<img src="' + esc(url) + '" alt="">';
+    html += "<b>" + esc(lm.model_name || loraStem(name)) + '</b><p class="note">' + esc(name) + "</p>";
+    var facts = [lm.base_model, lm.civitai && lm.civitai.name].filter(Boolean);
+    if (facts.length) html += "<p>" + esc(facts.join(" · ")) + "</p>";
+    var tips = {};
+    try { tips = JSON.parse(lm.usage_tips || "{}") || {}; } catch (e) {}
+    var tipText = Object.keys(tips).map(function (k) { return k + " " + tips[k]; }).join(", ");
+    if (tipText) html += "<p>Usage: " + esc(tipText) + "</p>";
+    var words = (lm.civitai && lm.civitai.trainedWords) || [];
+    if (words.length) html += "<p>Trigger words: " + esc(words.join(" | ")) + "</p>";
+    if (lm.tags && lm.tags.length) html += '<p class="note">' + esc(lm.tags.join(", ")) + "</p>";
+    if (lm.notes) html += "<p>" + esc(lm.notes) + "</p>";
+    return html;
+  }
+  function hideLoraInfo() { hoverLora = ""; $("loraInfo").hidden = true; }
+  document.addEventListener("mouseover", async function (e) {
+    var el = e.target.closest && e.target.closest("[data-lora]");
+    if (!el) { if (hoverLora) hideLoraInfo(); return; }
+    var name = el.getAttribute("data-lora"), card = $("loraInfo");
+    if (name === hoverLora) return;
+    hoverLora = name;
+    card.innerHTML = "<b>" + esc(loraStem(name)) + '</b><p class="note">' + esc(name) + '</p><p class="note">Loading...</p>';
+    card.hidden = false;
+    placeLoraInfo(el);
+    var lm = await loraInfo(name);
+    if (hoverLora !== name) return;
+    card.innerHTML = loraInfoHtml(name, lm);
+    placeLoraInfo(el);
+    card.querySelectorAll("img, video").forEach(function (media) {
+      media.addEventListener(media.tagName === "IMG" ? "load" : "loadedmetadata", function () { if (hoverLora === name) placeLoraInfo(el); });
+    });
+  });
+  // an existing configuration follows the selected character at once; a folder without one waits for Enable
+  $("character").addEventListener("change", function () {
+    if (!current || !configured(current)) return;
+    current.config.character = this.value;
+    saveConfig(current.name, current.config);
+  });
+  function newConfig(character) {
+    return { version: 3, character: character, loras: {}, templates: {} };
+  }
+  $("enable").addEventListener("click", function () {
+    if (!current) return;
+    saveConfig(current.name, newConfig($("character").value));
+  });
+  $("edOpen").addEventListener("click", function () { if (current) send({ cmd: "open", path: current.name }); });
+  $("edClassifier").addEventListener("click", function () { if (current) send({ cmd: "classifier", name: current.name }); });
+  $("edRemove").addEventListener("click", async function () {
+    if (!current || !current.path || !confirm("Remove the generator configuration of " + current.name + "? The images stay.")) return;
+    try { await work("removeConfig", { path: current.path }); await refresh(); setStatus("Removed " + current.name + " · _image_generator.json."); }
+    catch (e) { setStatus(e.message, "err"); }
+  });
+  // a folder the user picked: one of the tree's when it is listed there, otherwise held on its own until it has a configuration
+  $("pickFolder").addEventListener("click", async function () {
+    var picked;
+    try { picked = await call({ cmd: "pickFolder" }); } catch (e) { setStatus(e.message, "err"); return; }
+    if (!picked) return;
+    var root = settings.root.replace(/\//g, "\\").replace(/\\+$/, ""), base = root.toLowerCase() + "\\";
+    if (picked.toLowerCase().indexOf(base) !== 0) { setStatus("Choose a folder inside " + settings.root + ".", "err"); return; }
+    var name = picked.slice(root.length + 1).replace(/\\/g, "/");
+    try {
+      var it = item(name);
+      if (!it) { it = await work("describe", { path: picked }); it.external = true; }
+      current = it;
+      render(); drawEditor();
+      setStatus("Selected " + it.name + ".");
+    } catch (e) { setStatus(e.message, "err"); }
+  });
+
+  // ---- images of the folder
+  // the folder host serves the Mods root's images; the mtime makes a replaced image reload
+  function imageUrl(path, mtime) { return "https://folder.mistera.invalid/" + path.split("/").map(encodeURIComponent).join("/") + "?t=" + (mtime || 0); }
+  function drawGallery() {
+    var it = current;
+    if (!it) return;
+    $("gallery").innerHTML = (it.samples || []).map(function (s) {
+      return '<img src="' + esc(imageUrl(s.path, s.mtime)) + '" data-path="' + esc(s.path) + '" title="' + esc(s.path) + '" loading="lazy" alt="">';
+    }).join("");
+    $("galleryNote").textContent = it.images ? "· " + it.images + (it.images > (it.samples || []).length ? ", first " + it.samples.length : "") : "";
+  }
+  $("gallery").addEventListener("click", function (e) { var img = e.target.closest("img[data-path]"); if (img) send({ cmd: "openFile", path: img.getAttribute("data-path") }); });
+
+  // ---- the slot cards of the shown template: each slot's image entries (_image_generator_images.json: one seed and at
+  // most one image each) and the slot's one stored preview
+  function folderOf(it) { return { name: it.name, path: it.path, config: it.config }; }
+  function slotKey(it, tid, index) { return key(it.name) + "|" + tid + "|" + index; }
+  function slotTitle(slot) { return slot.displayName || slot.name; }
+  function slotEntries(it, tid, index) { return (it.entries || []).filter(function (e) { return e.template === tid && e.slot === index; }); }
+  function defaultImageTarget(slot) {
+    return Number.isSafeInteger(slot.targetImageCount) && slot.targetImageCount >= 0 ? slot.targetImageCount : 1;
+  }
+  function imageTarget(templateEntry, slot, index) {
+    return templateEntry.targetImageCounts?.[index] ?? defaultImageTarget(slot);
+  }
+  function slotPreview(it, tid, index) { return (it.previews || {})[tid + "|" + index] || null; }
+  function visiblePreview(it, tid, index) {
+    var preview = slotPreview(it, tid, index);
+    return preview && debugPreviews[slotKey(it, tid, index)] === preview.stage ? preview : null;
+  }
+  function previewUrl(preview) { return "https://preview.mistera.invalid/" + encodeURIComponent(preview.file) + "?t=" + preview.mtime; }
+  function stale(entry) { return !!entry.path && entry.imageSeed != null && entry.imageSeed !== entry.seed; }
+  // the entry a card works on: the one clicked, else the newest
+  function pickedEntry(it, tid, index) {
+    var list = slotEntries(it, tid, index), id = slotPick[slotKey(it, tid, index)];
+    return list.find(function (e) { return e.id === id; }) || list[list.length - 1] || null;
+  }
+  function upsertEntry(it, data) {
+    var list = it.entries || (it.entries = []), at = list.findIndex(function (e) { return e.id === data.id; });
+    if (at >= 0) list[at] = data; else list.push(data);
+  }
+  function slotShot(preview, picked, entries, busy) {
+    if (preview) return '<div class="shot"><img src="' + esc(previewUrl(preview)) + '" data-preview title="Seed ' + esc(preview.seed) +
+      ' · Click to copy · Double-click to edit" alt="' + esc(STAGE_NAMES[preview.stage]) + ' preview">' +
+      '<span class="badge">' + esc(STAGE_NAMES[preview.stage]) + ' preview</span>' +
+      '<button data-act="hide-preview" aria-label="Hide preview" title="Hide preview">✕</button></div>';
+    if (picked && picked.path) return '<div class="shot"><img src="' + esc(imageUrl(picked.path, picked.mtime)) + '" data-open="' +
+      esc(picked.path) + '" title="' + esc(picked.path) + ' · double-click to open" alt=""></div>';
+    return '<div class="shot">' + (busy ? "Rendering..." : entries.length ? "No image yet" : "No image entry yet") + '</div>';
+  }
+  function drawSlots() {
+    if (!current || !configured(current) || $("slotsCard").hidden) return;
+    var tid = currentTab(), template = definition(current, tid), templateEntry = entry(tid);
+    if (!template) return;
+    var count = template.slots.filter(function (slot) { return !slot.retired; }).length;
+    $("slotsNote").textContent = "· " + count + " slot" + (count === 1 ? "" : "s");
+    $("slots").innerHTML = template.slots.map(function (slot, index) {
+      if (slot.retired) return "";
+      var k = slotKey(current, tid, index), role = slot.role || "solo", entries = slotEntries(current, tid, index), picked = pickedEntry(current, tid, index);
+      var rendered = entries.filter(function (entry) { return entry.path; }).length;
+      var target = imageTarget(templateEntry, slot, index);
+      var preview = visiblePreview(current, tid, index);
+      var about = (slot.group ? "group" : role) + (slot.emotion ? " · " + slot.emotion : "") + (slot.action ? " · " + slot.action : "") + " → " + (slot.category || (template.routes || {})[role] || "?");
+      var open = panelSlot && panelSlot.folder === key(current.name) && panelSlot.tid === tid && panelSlot.index === index;
+      var chips = entries.map(function (e) {
+        var title = "Seed " + e.seed + " · Double-click to edit" + (e.path ? " · " + e.path + (stale(e) ? " (rendered with seed " + e.imageSeed + "; the new seed renders on the next Generate)" : "") : " · no image yet");
+        return '<span class="entry' + (picked && e.id === picked.id ? " on" : "") + (stale(e) ? " stale" : "") + '" data-entry="' + esc(e.id) + '" title="' + esc(title) + '">' +
+          (e.path ? '<img src="' + esc(imageUrl(e.path, e.mtime)) + '" alt="">' : "<i></i>") + esc(e.seed) + "</span>";
+      }).join("");
+      return '<div class="slot' + (busySlot === k ? " busy" : "") + (open ? " open" : "") + '" data-index="' + index + '" title="Click to show the prompts of this slot">' +
+        '<div class="slothead"><b title="' + esc(slotTitle(slot)) + '">' + esc(slotTitle(slot)) + '</b><span class="note" title="' + esc(about) + '">' + esc(about) + "</span></div>" +
+        slotShot(preview, picked, entries, busySlot === k) +
+        '<div class="row slot-target"><label title="Leave blank to use the template default">Target <input type="number" min="0" max="' +
+        Number.MAX_SAFE_INTEGER + '" step="1" data-slot-target placeholder="' + defaultImageTarget(slot) + '" value="' +
+        esc(templateEntry.targetImageCounts?.[index] ?? "") + '" aria-label="Target image count for ' + esc(slotTitle(slot)) + '"></label>' +
+        '<span class="note">' + rendered + ' / ' + target + ' saved</span></div>' +
+        '<div class="entries">' + chips + '<button data-act="add" title="Add an image entry with a new seed">+ Image</button></div>' +
+        '<div class="row"><button data-act="pose" aria-pressed="' + (preview && preview.stage === "pose" ? "true" : "false") + '" title="Show the pose preview. Click again to reroll.">Pose</button>' +
+        '<button data-act="quick" aria-pressed="' + (preview && preview.stage === "quick" ? "true" : "false") + '" title="Show the quick preview. Click again to reroll.">Quick</button>' +
+        '<button data-act="full" class="primary" title="Full render of the picked entry into its category folder; its earlier image is replaced (a slot without entries gets one)">Generate</button>' +
+        '<button data-act="reroll"' + (picked ? "" : " disabled") + ' title="New seed for the picked entry">↻</button>' +
+        '<button data-act="delete"' + (picked ? "" : " disabled") + ' title="Delete the picked entry and its image">✕</button></div></div>';
+    }).join("");
+    if (running) $("slots").querySelectorAll("button, input").forEach(function (control) { control.disabled = true; });
+  }
+
+  // ---- the prompt panel: one slot's prompts by section, and the text each sampler gets
+  function openPanel(index) {
+    panelSlot = { folder: key(current.name), tid: currentTab(), index: index };
+    $("promptPanel").hidden = false;
+    drawSlots();
+    loadPanel();
+  }
+  function closePanel() {
+    panelSlot = null;
+    $("promptPanel").hidden = true;
+    drawSlots();
+  }
+  $("ppClose").addEventListener("click", closePanel);
+  // the stage whose workflow the panel's "sent" sections show
+  var panelStage = "full";
+  try { panelStage = localStorage.getItem("generator.panelStage") || "full"; } catch (e) {}
+  $("ppStages").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-stage]");
+    if (!b) return;
+    panelStage = b.getAttribute("data-stage");
+    try { localStorage.setItem("generator.panelStage", panelStage); } catch (err) {}
+    loadPanel();
+  });
+  function panelSection(title, parts, err) {
+    return '<div class="pps' + (err ? " err" : "") + '"><h3><span>' + esc(title) + "</span>" + (err ? "" : '<button data-copy title="Copy this section">Copy</button>') + "</h3>" +
+      parts.map(function (p) { return (p.sub ? '<div class="sub">' + esc(p.sub) + "</div>" : "") + "<pre>" + esc(p.text) + "</pre>"; }).join("") + "</div>";
+  }
+  function panelHtml(plan) {
+    var html = "";
+    (plan.bindings || []).forEach(function (b, i) {
+      html += panelSection(characterName(b.id) + " · " + b.role + (b.emotion && b.emotion !== "none" ? " · " + b.emotion : ""),
+        [{ sub: "Detailed (actors_complex)", text: plan.details[i] || "" }, { sub: "Simple (actors_simple)", text: plan.simple[i] || "" }]);
+    });
+    for (var i = 0; i < plan.presetActors; i++) {
+      html += panelSection("Preset actor" + (plan.presetActors > 1 ? " " + (i + 1) : ""),
+        [{ sub: "Detailed (actors_complex)", text: plan.details[i] || "" }, { sub: "Simple (actors_simple)", text: plan.simple[i] || "" }]);
+    }
+    [["composition", "Composition"], ["action", "Action"], ["location", "Location"], ["scene", "Scene"], ["negative", "Negative"]].forEach(function (f) {
+      if (!plan[f[0]]) return;
+      var parts = [{ text: plan[f[0]] }];
+      if (plan.unresolved && plan.unresolved[f[0]]) parts.push({ sub: "Before the seed rolled its choices", text: plan.unresolved[f[0]] });
+      html += panelSection(f[1], parts);
+    });
+    if (plan.loras && plan.loras.length) html += panelSection("LoRAs", [{ text: plan.loras.join("\n") }]);
+    (plan.sent || []).forEach(function (s) {
+      html += panelSection("Sent · " + s.field + " → sampler" + (s.samplers.length > 1 ? "s " : " ") + s.samplers.join(", "),
+        [{ sub: "node " + s.node + " (" + s.class + ")", text: s.text }]);
+    });
+    html += '<p class="note">Seed ' + esc(plan.seed) + " · " + esc(STAGE_NAMES[plan.stage]) + " workflow " + esc(plan.workflow) +
+      (plan.stage === "full" ? " · into " + (plan.category === "unclassified" ? "work folder / " : esc(plan.category) + "/") + esc(plan.name) + "_n.png" : " · slot preview") + "</p>";
+    if (plan.warnings && plan.warnings.length) html = panelSection("Workflow warnings", [{ text: plan.warnings.join("\n") }], true) + html;
+    return html;
+  }
+  function loadPanel() {
+    if (!panelSlot || !configured(current)) return;
+    var tid = panelSlot.tid, index = panelSlot.index, template = definition(current, tid), slot = template && template.slots[index];
+    if (!slot || slot.retired) { closePanel(); return; }
+    var entry = panelStage === "full" ? pickedEntry(current, tid, index) : null, token = ++panelSerial;
+    var preview = visiblePreview(current, tid, index);
+    var seed = preview && preview.stage === panelStage ? preview.seed : undefined;
+    $("ppTitle").textContent = slotTitle(slot);
+    $("ppNote").textContent = instanceName(current.config.templates[tid]) + " · " + (panelStage === "full" ? (entry ? "image entry, seed " + entry.seed : "template seed") : "slot preview");
+    $("ppStages").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-stage") === panelStage); });
+    $("ppBody").innerHTML = '<p class="note">Building the prompt...</p>';
+    work("inspect", { folder: folderOf(current), template: tid, slot: index, stage: panelStage, entry: entry ? entry.id : null, seed: seed }).then(function (plan) {
+      if (token === panelSerial) $("ppBody").innerHTML = panelHtml(plan);
+    }, function (e) {
+      if (token === panelSerial) $("ppBody").innerHTML = panelSection("This slot cannot be built", [{ text: e.message }], true);
+    });
+  }
+  $("ppBody").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]");
+    if (!b) return;
+    var text = [].map.call(b.closest(".pps").querySelectorAll("pre"), function (p) { return p.textContent; }).join("\n\n");
+    navigator.clipboard.writeText(text).then(function () { setStatus("Copied."); }, function (err) { setStatus(err.message, "err"); });
+  });
+  function panelShows(it, tid, index) { return panelSlot && panelSlot.folder === key(it.name) && panelSlot.tid === tid && panelSlot.index === index; }
+  $("slots").addEventListener("change", function (e) {
+    var input = e.target.closest("[data-slot-target]");
+    if (!input || running || !configured(current)) return;
+    var tid = currentTab(), templateEntry = entry(tid);
+    var index = Number(input.closest(".slot").getAttribute("data-index"));
+    if (!input.checkValidity()) {
+      input.reportValidity();
+      return;
+    }
+    var overrides = templateEntry.targetImageCounts ||= {};
+    if (input.value === "") delete overrides[index];
+    else overrides[index] = input.valueAsNumber;
+    var rendered = slotEntries(current, tid, index).filter(function (entry) { return entry.path; }).length;
+    var target = imageTarget(templateEntry, definition(current, tid).slots[index], index);
+    input.closest(".slot-target").querySelector(".note").textContent = rendered + " / " + target + " saved";
+    templateChanged();
+  });
+  $("slots").addEventListener("click", async function (e) {
+    if (e.target.closest(".slot-target")) return;
+    var card = e.target.closest(".slot");
+    if (!card || !configured(current)) return;
+    var it = current, tid = currentTab(), index = Number(card.getAttribute("data-index")), k = slotKey(it, tid, index);
+    var chip = e.target.closest("[data-entry]"), button = e.target.closest("button[data-act]");
+    if (e.target.closest("[data-preview]")) {
+      var preview = visiblePreview(it, tid, index);
+      if (preview && e.detail === 1) {
+        navigator.clipboard.writeText(String(preview.seed)).then(function () { setStatus("Copied seed " + preview.seed + "."); },
+          function (err) { setStatus(err.message, "err"); });
+      }
+      return;
+    }
+    if (chip) {
+      slotPick[k] = chip.getAttribute("data-entry");
+      card.querySelectorAll("[data-entry]").forEach(function (entry) { entry.classList.toggle("on", entry === chip); });
+      if (!visiblePreview(it, tid, index)) {
+        card.querySelector(".shot").outerHTML = slotShot(null, pickedEntry(it, tid, index), slotEntries(it, tid, index), busySlot === k);
+      }
+      if (panelShows(it, tid, index)) loadPanel();
+      return;
+    }
+    if (!button) { openPanel(index); return; }
+    if (button.disabled || running) return;
+    var act = button.getAttribute("data-act"), picked = pickedEntry(it, tid, index);
+    if (act === "hide-preview") {
+      delete debugPreviews[k];
+      drawSlots();
+      if (panelShows(it, tid, index)) loadPanel();
+      return;
+    }
+    if (STAGES.indexOf(act) >= 0) {
+      var saved = slotPreview(it, tid, index);
+      if (act !== "full" && debugPreviews[k] !== act && saved && saved.stage === act && Number.isSafeInteger(saved.seed)) {
+        debugPreviews[k] = act;
+        drawSlots();
+        if (panelShows(it, tid, index)) loadPanel();
+        return;
+      }
+      var jobs = focusJobs([{ index: index, entry: act === "full" && picked ? picked.id : null }], act);
+      if (jobs) runJobs(jobs, act);
+      return;
+    }
+    if ((act === "reroll" || act === "delete") && !picked) return;
+    if (act === "delete" && picked.path && !confirm("Delete this image entry and its image " + picked.path + "?")) return;
+    try {
+      if (act === "add") {
+        var added = await work("addEntry", { folder: folderOf(it), template: tid, slot: index });
+        upsertEntry(it, added);
+        slotPick[k] = added.id;
+      } else if (act === "reroll") {
+        upsertEntry(it, await work("rerollEntry", { folder: folderOf(it), entry: picked.id }));
+      } else if (act === "delete") {
+        await work("deleteEntry", { folder: folderOf(it), entry: picked.id });
+        it.entries = it.entries.filter(function (e) { return e.id !== picked.id; });
+        delete slotPick[k];
+        if (picked.path) { await refresh(); setStatus("Deleted " + picked.path + "."); }
+      }
+      if (current === it) drawSlots();
+      if (panelShows(it, tid, index)) loadPanel();
+    } catch (err) { setStatus(err.message, "err"); }
+  });
+  var applySeedEdit = null;
+  function editSeed(title, seed, apply) {
+    applySeedEdit = apply;
+    $("seedTitle").textContent = title;
+    $("seedValue").value = seed;
+    $("seedValue").setCustomValidity("");
+    $("seedDialog").showModal();
+    $("seedValue").select();
+  }
+  $("cancelSeed").addEventListener("click", function () { $("seedDialog").close(); });
+  $("seedValue").addEventListener("input", function () { this.setCustomValidity(""); });
+  $("seedForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var input = $("seedValue"), seed = Number(input.value);
+    if (!Number.isSafeInteger(seed) || seed < 0) {
+      input.setCustomValidity("Enter a whole number from 0 to " + Number.MAX_SAFE_INTEGER + ".");
+      input.reportValidity();
+      return;
+    }
+    $("seedDialog").close();
+    try { await applySeedEdit(seed); } catch (err) { setStatus(err.message, "err"); }
+  });
+  $("slots").addEventListener("dblclick", function (e) {
+    var img = e.target.closest("img[data-open]");
+    if (img) { send({ cmd: "openFile", path: img.getAttribute("data-open") }); return; }
+    var card = e.target.closest(".slot"), chip = e.target.closest("[data-entry]"), previewImage = e.target.closest("[data-preview]");
+    if (!card || !(chip || previewImage) || running || !configured(current)) return;
+    var it = current, tid = currentTab(), index = Number(card.getAttribute("data-index"));
+    if (chip) {
+      var id = chip.getAttribute("data-entry");
+      var entry = slotEntries(it, tid, index).find(function (item) { return item.id === id; });
+      if (!entry) return;
+      editSeed("Edit image seed", entry.seed, async function (seed) {
+        upsertEntry(it, await work("setEntrySeed", { folder: folderOf(it), entry: entry.id, seed: seed }));
+        if (current === it) drawSlots();
+        if (panelShows(it, tid, index)) loadPanel();
+      });
+    } else {
+      var preview = visiblePreview(it, tid, index);
+      if (preview) editSeed("Edit preview seed", preview.seed, function (seed) {
+        var job = slotJob(it, tid, index, null);
+        job.seed = seed;
+        return runJobs([job], preview.stage);
+      });
+    }
+  });
+
+  // ---- rendering: one slot, one template, or the ticked folders
+  // A full render without an entry starts a new image entry for the slot.
+  function slotJob(it, tid, index, entry, count = 1) { return { it: it, tid: tid, index: index, entry: entry || null, count: count }; }
+  function* queuedRenders(jobs) {
+    for (var job of jobs) for (var remaining = job.count; remaining > 0; remaining--) yield job;
+  }
+  // Preview each slot once. Full batches fill the image target, using existing empty entries first.
+  function actorNeeded(slot, e, template, owner) {
+    if (!owner && !(template.actorOptional && (slot.role || "solo") === "solo" && !slot.action)) return "choose a folder character";
+    if ((slot.role || "solo") !== "solo" && !catalog[e.partner || template.defaultPartner]) return "choose a partner";
+    if (slot.group && !catalog[e.extraPartner || template.defaultExtraPartner]) return "choose a second partner";
+    return "";
+  }
+  function templateJobs(it, tid, mode, notes) {
+    var jobs = [];
+    var e = it.config.templates[tid], template = definition(it, tid);
+    template.slots.forEach(function (slot, index) {
+      if (slot.retired) return;
+      var entries = mode === "full" ? slotEntries(it, tid, index) : [];
+      var needed = mode === "full" ? imageTarget(e, slot, index) - entries.filter(function (entry) { return entry.path; }).length : 1;
+      if (needed <= 0) return;
+      var missing = actorNeeded(slot, e, template, it.config.character);
+      if (missing) {
+        notes.push(it.name + " · " + instanceName(e) + " · " + slotTitle(slot) + ": " + missing);
+        return;
+      }
+      if (mode !== "full") { jobs.push(slotJob(it, tid, index, null)); return; }
+      var pending = entries.filter(function (entry) { return !entry.path; }).slice(0, needed);
+      pending.forEach(function (entry) { jobs.push(slotJob(it, tid, index, entry.id)); });
+      if (needed > pending.length) jobs.push(slotJob(it, tid, index, null, needed - pending.length));
+    });
+    return jobs;
+  }
+  function jobsOf(it, notes, mode) {
+    // Only added and enabled templates contribute jobs.
+    var jobs = [];
+    Object.keys(it.config.templates).forEach(function (tid) {
+      var template = definition(it, tid), e = it.config.templates[tid];
+      if (!template || !e.enabled) return;
+      jobs = jobs.concat(templateJobs(it, tid, mode, notes));
+    });
+    return jobs;
+  }
+  var logLines = [];
+  function log(text) { logLines.push(text); $("log").textContent = logLines.join("\n"); $("log").scrollTop = $("log").scrollHeight; }
+  async function runJobs(jobs, mode, notes) {
+    if (running || refreshing) return;
+    var label = { pose: "Pose preview", quick: "Quick preview", full: "Full render" }[mode];
+    stop = false;
+    logLines = (notes || []).slice(); $("log").textContent = logLines.join("\n");
+    var done = 0, failed = 0, total = jobs.reduce(function (sum, job) { return sum + job.count; }, 0);
+    setRunning(true, 0, total > 1);
+    try {
+      await saves;
+      for (var job of queuedRenders(jobs)) {
+        if (stop) break;
+        var template = definition(job.it, job.tid), e = job.it.config.templates[job.tid];
+        setStatus(label + " " + (done + failed + 1) + " / " + total + ": " + job.it.name + " · " + instanceName(e) + " · " + slotTitle(template.slots[job.index]));
+        setRunning(true, (done + failed) / total, total > 1);
+        var k = slotKey(job.it, job.tid, job.index);
+        busySlot = k;
+        drawSlots();
+        try {
+          var preview = visiblePreview(job.it, job.tid, job.index), seed = job.seed;
+          if (mode !== "full" && seed == null && preview && preview.stage === mode) {
+            seed = newSeed();
+            if (seed === preview.seed) seed++;
+          }
+          var plan = await work(mode, { folder: folderOf(job.it), template: job.tid, slot: job.index, entry: job.entry, seed: seed });
+          if (plan.entryData) {
+            upsertEntry(job.it, plan.entryData);
+            slotPick[k] = plan.entryData.id;
+            delete debugPreviews[k];
+          }
+          if (plan.preview) {
+            (job.it.previews || (job.it.previews = {}))[job.tid + "|" + job.index] = plan.preview;
+            debugPreviews[k] = plan.preview.stage;
+          }
+          if (panelShows(job.it, job.tid, job.index) && job.it === current) loadPanel();
+          var warnings = (plan.warnings || []).concat(plan.warning ? [plan.warning] : []);
+          log((plan.path || "").replace(job.it.path + "\\", "") + " · " + plan.workflow + (warnings.length ? " — " + warnings.join("; ") : ""));
+          done++;
+        } catch (e) {
+          if (e.message === "Canceled.") throw e;
+          failed++;
+          log("FAILED " + job.it.name + " · " + instanceName(job.it.config.templates[job.tid]) + " · " + slotTitle(template.slots[job.index]) + ": " + e.message);
+        } finally {
+          busySlot = "";
+          drawSlots();
+        }
+      }
+      setRunning(true, null, false);
+      await refresh();
+      setStatus(label + ": " + done + " done" + (failed ? ", " + failed + " failed" : "") + (stop ? " · stopped" : "") + ".", failed ? "err" : "done");
+    } catch (e) {
+      setRunning(false);
+      if (e.message === "Canceled.") { setStatus("Canceled after " + done + " slot(s)."); refresh(); } else setStatus(e.message, "err");
+    }
+  }
+  function run(folders, mode) {
+    var jobs = [], notes = [];
+    folders.forEach(function (it) {
+      if (!configured(it)) { notes.push(it.name + ": no generator configuration, skipped"); return; }
+      if (it.config.character && !catalog[it.config.character]) { notes.push(it.name + ": unknown character " + it.config.character + ", skipped"); return; }
+      jobs = jobs.concat(jobsOf(it, notes, mode));
+    });
+    if (!jobs.length) {
+      logLines = notes;
+      $("log").textContent = notes.concat("Nothing to render. Check the ticked folders and their slot targets.").join("\n");
+      setStatus("Nothing to render.", "err");
+      return;
+    }
+    runJobs(jobs, mode, notes);
+  }
+  // renders of the shown template: the given [{ index, entry }], or the template's renders for the mode
+  function focusJobs(list, mode) {
+    if (scanError) { setStatus(scanError, "err"); return null; }
+    if (!configured(current)) { setStatus("Enable generation for this folder first.", "err"); return null; }
+    var tid = currentTab(), e = entry(tid), template = definition(current, tid), notes = [];
+    if (!template || !e.enabled) { setStatus("Enable a template for this folder first.", "err"); return null; }
+    var jobs = list ? list.filter(function (j) {
+      var slot = template.slots[j.index];
+      if (!slot || slot.retired) return false;
+      var missing = actorNeeded(slot, e, template, current.config.character);
+      if (missing) notes.push(slotTitle(slot) + ": " + missing);
+      return !missing;
+    }).map(function (j) { return slotJob(current, tid, j.index, j.entry); }) : templateJobs(current, tid, mode, notes);
+    if (!jobs.length) {
+      setStatus(notes[0] || "No renders needed for " + instanceName(e) + ". Adjust the slot targets or generate an individual image.", "err");
+      return null;
+    }
+    jobs.notes = notes;
+    return jobs;
+  }
+  [["poseTemplate", "pose"], ["quickTemplate", "quick"], ["renderTemplate", "full"]].forEach(function (b) {
+    $(b[0]).addEventListener("click", function () { var jobs = focusJobs(null, b[1]); if (jobs) runJobs(jobs, b[1], jobs.notes); });
+  });
+
+  // ---- workflows: the imported ComfyUI API workflows (settings.workflows), the default of each stage (settings.stages)
+  // and what each one supports (generator.py analyzes the files as they are now)
+  var STAGES = ["pose", "quick", "full"], STAGE_NAMES = { pose: "Pose", quick: "Quick", full: "Full" };
+  var wfInfo = null, lastWorkflowState = "";
+  function copyOf(value) { return JSON.parse(JSON.stringify(value || {})); }
+  // a workflow that cannot render its stage: unreadable, no image output, or lacking a keyword the stage needs
+  function workflowProblem(name) { var a = wfInfo && wfInfo.workflows[name]; return !!(a && (a.error || !a.output || a.missing.length)); }
+  function workflowSelect(stage, value, emptyLabel, attrs) {
+    var names = Object.keys(settings.workflows || {});
+    function option(n) { return '<option value="' + esc(n) + '"' + (n === value ? " selected" : "") + ">" + esc(n) + (workflowProblem(n) ? " ⚠" : "") + "</option>"; }
+    var same = names.filter(function (n) { return (settings.workflows[n].stage || "full") === stage; });
+    var other = names.filter(function (n) { return same.indexOf(n) < 0; });
+    return "<select " + attrs + '><option value="">' + esc(emptyLabel) + "</option>" + same.map(option).join("") +
+      (other.length ? '<optgroup label="Other stages">' + other.map(option).join("") + "</optgroup>" : "") +
+      (value && names.indexOf(value) < 0 ? '<option value="' + esc(value) + '" selected>' + esc(value) + " (not imported)</option>" : "") + "</select>";
+  }
+  function checkWorkflows() {
+    if (!settings) return;
+    $("wfStatus").textContent = "Reading the workflows...";
+    work("workflows").then(function (info) {
+      wfInfo = info;
+      var synced = Object.keys(info.workflows).filter(function (n) { return info.workflows[n].synced; });
+      $("wfStatus").textContent = synced.length ? "Copied in a newer source of " + synced.join(", ") + "." : "";
+      drawWorkflows();
+      if (current && !running) drawTemplate();
+    }, function (e) { $("wfStatus").textContent = e.message; });
+  }
+  // where a workflow is in use: the stage defaults and the templates' own choices
+  function workflowUses(name) {
+    var uses = [];
+    STAGES.forEach(function (stage) { if ((settings.stages || {})[stage] === name) uses.push("default " + STAGE_NAMES[stage]); });
+    Object.keys(settings.templates).forEach(function (tid) {
+      var own = settings.templates[tid].workflows || {};
+      STAGES.forEach(function (stage) { if (own[stage] === name) uses.push(tid + " · " + STAGE_NAMES[stage]); });
+    });
+    items.filter(configured).forEach(function (it) {
+      Object.values(it.config.templates).forEach(function (e) {
+        STAGES.forEach(function (stage) { if (e.workflows[stage] === name) uses.push(it.name + " · " + instanceName(e) + " · " + STAGE_NAMES[stage]); });
+      });
+    });
+    return uses;
+  }
+  function workflowNodeOptions(a, field, selected) {
+    selected = String(selected || "");
+    var nodes = a ? (field === "output" ? a.outputs : workflowLoaderOptions(a, field)) : [];
+    var other = a && field === "output" ? a.nodes.filter(function (node) {
+      return !nodes.some(function (output) { return output.id === node.id; });
+    }) : [];
+    var auto = field === "output" && nodes.length === 1 ? nodes[0] : !selected && a && nodes.find(function (node) { return node.id === a[field]; });
+    function label(node) { return node.id + " · " + node.name; }
+    function option(node) {
+      return '<option value="' + esc(node.id) + '"' + (node.id === selected ? " selected" : "") + '>' + esc(label(node)) + '</option>';
+    }
+    var first = auto ? "Auto · " + label(auto) : field === "output" ? "Select an output node" : "Auto";
+    var missing = selected && !nodes.concat(other).some(function (node) { return node.id === selected; });
+    return '<option value="">' + esc(first) + '</option>' + nodes.map(option).join("") +
+      (other.length ? '<optgroup label="Other nodes">' + other.map(option).join("") + '</optgroup>' : "") +
+      (missing ? '<option selected value="' + esc(selected) + '">' + esc(selected) + ' · unavailable</option>' : "");
+  }
+  function workflowLoaderOptions(a, field) { return field === "sceneLoraNode" ? a.sceneLoraLoaders : a.loraLoaders; }
+  function drawWorkflows() {
+    if (!settings) return;
+    var names = Object.keys(settings.workflows || {}), problems = names.filter(workflowProblem).length;
+    $("wfAlert").textContent = problems ? "⚠ " + problems : "";
+    $("wfDefaults").innerHTML = STAGES.map(function (stage) {
+      return "<span>" + STAGE_NAMES[stage] + "</span>" + workflowSelect(stage, (settings.stages || {})[stage] || "", "— none —", 'data-default="' + stage + '"');
+    }).join("");
+    $("wfFamilies").innerHTML = families().map(function (f) { return '<option value="' + esc(f) + '">'; }).join("");
+    if (wfInfo) {
+      $("wfKeywords").innerHTML = '<div class="kw">' + Object.keys(wfInfo.keywords).map(function (k) {
+        var needed = STAGES.filter(function (s) { return wfInfo.required[s].indexOf(k) >= 0; });
+        return "<code>$" + esc(k) + "$</code><span>" + esc(wfInfo.keywords[k]) + (needed.length ? " · required for " + needed.map(function (s) { return STAGE_NAMES[s]; }).join(", ") :
+          wfInfo.recommended.indexOf(k) >= 0 ? " · recommended" : "") + "</span>";
+      }).join("") + "</div>";
+    }
+    $("wfList").innerHTML = names.length ? names.map(function (name) {
+      var e = settings.workflows[name], a = wfInfo && wfInfo.workflows[name], stage = e.stage || "full", uses = workflowUses(name), chips = "";
+      if (a && !a.error) {
+        chips = Object.keys(wfInfo.keywords).map(function (k) {
+          var has = a.keywords.indexOf(k) >= 0, kind = has ? "ok" : wfInfo.required[stage].indexOf(k) >= 0 ? "miss" : wfInfo.recommended.indexOf(k) >= 0 ? "warn" : "unused";
+          return '<span class="chip ' + kind + '" title="' + esc(wfInfo.keywords[k] + (has ? "" : kind === "miss" ? " · REQUIRED for a " + STAGE_NAMES[stage] + " workflow, not in this one" : " · not used")) + '">$' + esc(k) + "$</span>";
+        }).join("") + a.unknown.map(function (k) { return '<span class="chip warn" title="Not a generator keyword: it stays as written">$' + esc(k) + "$ ?</span>"; }).join("");
+      }
+      return '<div class="card wf" data-wf="' + esc(name) + '">' +
+        '<div class="row"><b>' + esc(name) + "</b>" + (workflowProblem(name) ? '<span class="wferr">⚠ cannot render its stage</span>' : "") +
+        '<span class="note">' + esc(e.file) + "</span><span style=\"margin-left:auto\"></span>" +
+        '<button data-wfact="open" title="Open the workflow file">Open</button>' +
+        '<button data-wfact="reimport" title="Import another file (or a new export) as this workflow">Re-import...</button>' +
+        '<button data-wfact="remove" title="Remove this workflow and its copy in the tool folder">Remove</button></div>' +
+        '<div class="grid">' +
+          '<span>Stage</span><select data-field="stage">' + STAGES.map(function (s) { return '<option value="' + s + '"' + (s === stage ? " selected" : "") + ">" + STAGE_NAMES[s] + "</option>"; }).join("") + "</select><span></span>" +
+          '<span title="The model family: a folder\'s character LoRAs are chosen per family">Family</span><input type="text" data-field="family" list="wfFamilies" spellcheck="false" value="' + esc(e.family || "") + '"><span></span>' +
+          '<span>Output node</span><select data-field="output" aria-label="Output node">' + workflowNodeOptions(a, "output", e.output) + '</select><span></span>' +
+          '<span title="Uses the scene LoRAs saved in the workflow">Scene / action / composition LoRA loader</span><select data-field="sceneLoraNode" aria-label="Scene / action / composition LoRA loader">' + workflowNodeOptions(a, "sceneLoraNode", e.sceneLoraNode) + '</select><span></span>' +
+          '<span title="Receives the folder’s enabled character LoRAs">Character LoRA loader</span><select data-field="characterLoraNode" aria-label="Character LoRA loader">' + workflowNodeOptions(a, "characterLoraNode", e.characterLoraNode || e.loraNode) + '</select><span></span>' +
+        "</div>" +
+        '<p class="note">' + (e.source ? "Source " + esc(e.source) + " · a newer export over it is copied in whenever the workflow is read" : "No source file: the copy in the tool folder is the workflow") +
+          (e.inputs ? " · patches nodes " + esc(Object.keys(e.inputs).join(", ")) : "") + "</p>" +
+        (a ? (a.error ? '<p class="wferr">' + esc(a.error) + "</p>" : '<div class="chips">' + chips + "</div>") : '<p class="note">Reading...</p>') +
+        (a && a.warnings.length ? '<ul class="wfwarn">' + a.warnings.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "") +
+        '<p class="note">' + (uses.length ? "Used by: " + esc(uses.join(", ")) : "Not used by a stage default or a template") + "</p></div>";
+    }).join("") : '<p class="empty">No workflows imported yet.</p>';
+  }
+  function alertWorkflow(name, analysis, stage) {
+    var lines = [];
+    if (analysis.error) lines.push(analysis.error);
+    if (analysis.missing.length) lines.push("Missing for a " + STAGE_NAMES[stage] + " workflow: " + analysis.missing.map(function (k) { return "$" + k + "$"; }).join(", "));
+    if (analysis.recommendedMissing.length) lines.push("Not used (that part of the prompt is left out): " + analysis.recommendedMissing.map(function (k) { return "$" + k + "$"; }).join(", "));
+    lines = lines.concat(analysis.warnings);
+    if (lines.length) alert("Workflow " + name + ":\n\n" + lines.join("\n"));
+  }
+  async function importWorkflow(source, name, stage, family, replace, nodes) {
+    var result = await work("importWorkflow", { source: source, name: name, stage: stage, family: family, replace: replace, nodes: nodes });
+    var workflows = copyOf(settings.workflows), stages = copyOf(settings.stages);
+    workflows[result.name] = result.entry;
+    if (!stages[stage]) stages[stage] = result.name;
+    saveSettings({ workflows: workflows, stages: stages });
+    $("wfStatus").textContent = "Imported " + result.name + ".";
+    alertWorkflow(result.name, result.analysis, stage);
+  }
+  $("views").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-view]");
+    if (!b) return;
+    var view = b.getAttribute("data-view");
+    $("views").querySelectorAll("button[data-view]").forEach(function (button) {
+      var active = button === b;
+      $(button.getAttribute("data-view") + "View").hidden = !active;
+      button.classList.toggle("on", active);
+      if (active) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
+    });
+    if (view === "templates") {
+      drawTemplateDefinitions();
+      if (templateEdit) refreshTemplateMedia();
+    }
+    if (view === "workflows") { drawWorkflows(); checkWorkflows(); }
+  });
+  $("wfDefaults").addEventListener("change", function (e) {
+    var select = e.target.closest("[data-default]");
+    if (!select) return;
+    var stages = copyOf(settings.stages);
+    if (select.value) stages[select.getAttribute("data-default")] = select.value; else delete stages[select.getAttribute("data-default")];
+    saveSettings({ stages: stages });
+  });
+  var workflowImportFields = { output: "wfImportOutput", sceneLoraNode: "wfImportSceneLora", characterLoraNode: "wfImportCharacterLora" };
+  var workflowImportSerial = 0;
+  async function openWorkflowImport(name) {
+    var source;
+    try { source = await call({ cmd: "pickWorkflow" }); } catch (e) { $("wfStatus").textContent = e.message; return; }
+    if (!source) return;
+    var token = ++workflowImportSerial;
+    var stem = source.split(/[\\/]/).pop().replace(/\.json$/i, ""), lower = stem.toLowerCase();
+    var existing = settings.workflows[name] || {};
+    var stage = existing.stage || (/pose/.test(lower) ? "pose" : /quick|fast|test/.test(lower) ? "quick" : "full");
+    $("wfSource").value = source;
+    $("wfName").value = name || stem;
+    $("wfStage").value = stage;
+    $("wfFamily").value = name ? (existing.family || "") : (families()[0] || "");
+    $("wfFormNote").textContent = "Reading workflow nodes…";
+    $("wfDoImport").disabled = true;
+    Object.values(workflowImportFields).forEach(function (id) { $(id).replaceChildren(); });
+    $("wfForm").hidden = false;
+    $("wfName").focus();
+    try {
+      var selected = { stage: stage, output: existing.output, sceneLoraNode: existing.sceneLoraNode,
+        characterLoraNode: existing.characterLoraNode || existing.loraNode };
+      var a = await work("inspectWorkflow", { source: source, entry: selected });
+      if (token !== workflowImportSerial || $("wfForm").hidden) return;
+      Object.entries(workflowImportFields).forEach(function ([field, id]) {
+        var valid = (field === "output" ? a.nodes : workflowLoaderOptions(a, field)).some(function (node) { return node.id === String(selected[field]); });
+        $(id).innerHTML = workflowNodeOptions(a, field, valid ? selected[field] : "");
+      });
+      $("wfFormNote").textContent = "";
+      $("wfDoImport").disabled = false;
+    } catch (e) { if (token === workflowImportSerial) $("wfFormNote").textContent = e.message; }
+  }
+  $("wfImport").addEventListener("click", function () { openWorkflowImport(); });
+  $("wfCancel").addEventListener("click", function () { $("wfForm").hidden = true; });
+  $("wfDoImport").addEventListener("click", async function () {
+    var name = $("wfName").value.trim(), replace = !!settings.workflows[name];
+    if (!name) { $("wfFormNote").textContent = "Give the workflow a name."; return; }
+    if (replace && !confirm("A workflow named " + name + " is imported already. Replace it with this file?")) return;
+    try {
+      var nodes = Object.fromEntries(Object.entries(workflowImportFields).map(function ([field, id]) { return [field, $(id).value]; }));
+      await importWorkflow($("wfSource").value, name, $("wfStage").value, $("wfFamily").value.trim(), replace, nodes);
+      $("wfForm").hidden = true;
+    } catch (e) { $("wfFormNote").textContent = e.message; }
+  });
+  $("wfCheck").addEventListener("click", checkWorkflows);
+  $("wfFolder").addEventListener("click", function () { send({ cmd: "openTool", path: "workflows" }); });
+  $("wfList").addEventListener("change", function (e) {
+    var field = e.target.closest("[data-field]"), card = e.target.closest("[data-wf]");
+    if (!field || !card) return;
+    var workflows = copyOf(settings.workflows), entry = workflows[card.getAttribute("data-wf")], value = field.value.trim();
+    var fieldName = field.getAttribute("data-field"), a = wfInfo && wfInfo.workflows[card.getAttribute("data-wf")];
+    if (fieldName === "characterLoraNode") delete entry.loraNode;
+    if (value) entry[fieldName] = value; else delete entry[fieldName];
+    if ((fieldName === "sceneLoraNode" || fieldName === "characterLoraNode") && a && a.sceneLoraLoaders.length > 1 &&
+        entry.sceneLoraNode && String(entry.sceneLoraNode) === String(entry.characterLoraNode || entry.loraNode)) {
+      $("wfStatus").textContent = "Select different nodes for scene and character LoRAs.";
+      drawWorkflows();
+      return;
+    }
+    saveSettings({ workflows: workflows });
+  });
+  $("wfList").addEventListener("click", async function (e) {
+    var b = e.target.closest("[data-wfact]"), card = e.target.closest("[data-wf]");
+    if (!b || !card) return;
+    var name = card.getAttribute("data-wf"), entry = settings.workflows[name], act = b.getAttribute("data-wfact");
+    if (act === "open") { send({ cmd: "openTool", path: entry.file }); return; }
+    if (act === "reimport") { await openWorkflowImport(name); return; }
+    var uses = workflowUses(name);
+    if (!confirm("Remove the workflow " + name + "?" + (uses.length ? "\n\nIt is used by " + uses.join(", ") + "; they fall back to the stage default." : ""))) return;
+    try {
+      await work("removeWorkflow", { name: name });
+      var workflows = copyOf(settings.workflows), stages = copyOf(settings.stages), templates = copyOf(settings.templates);
+      delete workflows[name];
+      STAGES.forEach(function (stage) { if (stages[stage] === name) delete stages[stage]; });
+      Object.keys(templates).forEach(function (tid) {
+        var own = templates[tid].workflows;
+        if (!own) return;
+        STAGES.forEach(function (stage) { if (own[stage] === name) delete own[stage]; });
+        if (!Object.keys(own).length) delete templates[tid].workflows;
+      });
+      saveSettings({ workflows: workflows, stages: stages, templates: templates });
+      $("wfStatus").textContent = "Removed " + name + ".";
+    } catch (err) { $("wfStatus").textContent = err.message; }
+  });
+
+  send({ cmd: "ready" });
+})();
+</script>
+</body>
+</html>

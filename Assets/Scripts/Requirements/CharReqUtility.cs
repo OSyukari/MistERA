@@ -458,8 +458,8 @@ public static class CharaReqUtility
             if (enCost != 0f)
             {
                 //Debug.LogError($"EN COST DEDUCTION {q.cost_EN} FROM {m.Package.DisplayName} on {c.FirstName}");
-                if (msg != null) msg.exp.AddStats(c.RefID, "stats_derived_extended_energy", -enCost);
-                c.Stats.Energy.ModValue(-enCost);
+                float delta = c.Stats.Energy.ApplyAndGetDelta(-enCost);
+                if (delta != 0) msg?.exp.AddStats(c.RefID, "stats_derived_extended_energy", delta);
             }
         }
         if (q != null && q.cost_ST != 0f)
@@ -467,8 +467,8 @@ public static class CharaReqUtility
             float stCost = optionalStatCost && q.cost_ST > 0f ? Math.Min(c.Stats.Stamina.Value, q.cost_ST) : q.cost_ST;
             if (stCost != 0f)
             {
-                if (msg != null) msg.exp.AddStats(c.RefID, "stats_derived_extended_stamina", -stCost);
-                c.Stats.Stamina.ModValue(-stCost);
+                float delta = c.Stats.Stamina.ApplyAndGetDelta(-stCost);
+                if (delta != 0) msg?.exp.AddStats(c.RefID, "stats_derived_extended_stamina", delta);
                 // sweat: stamina spent fast enough for this round's length leaves traces (TraceDefinition.leaveOnStaminaCost)
                 if (com != null && stCost > 0f) TraceUtility.LeaveStaminaTraces(c, stCost, com);
             }
@@ -508,8 +508,8 @@ public static class CharaReqUtility
                 {
                     // Debug.Log($"interaction cost {cost} for {String.Join("|", tags)}");
                     //Debug.LogError($"interaction EN COST DEDUCTION {cost} FROM {m.Package.DisplayName} on {c.FirstName}");
-                    if (msg != null) msg.exp.AddStats(c.RefID, "stats_derived_extended_energy", cost);
-                    c.Stats.Energy.ModValue(cost);
+                    float delta = c.Stats.Energy.ApplyAndGetDelta(cost);
+                    if (delta != 0) msg?.exp.AddStats(c.RefID, "stats_derived_extended_energy", delta);
                 }
             }
         }
@@ -522,16 +522,13 @@ public static class CharaReqUtility
         var str = new List<string>();
         if (q.cost_EN != 0f)
         {
-            if (tooltip != null) str.Add($"{LocalizeDictionary.QueryThenParse("stats_derived_extended_energy")}{(-q.cost_EN).ToString("+0;-#")}");
-            //m.m.AddStats(c.RefID, "stats_derived_extended_energy", -q.cost_EN);
-           // Debug.LogError($"EN COST DEDUCTION {q.cost_EN} on {c.FirstName}");
-            c.Stats.Energy.ModValue(-q.cost_EN);
+            float delta = c.Stats.Energy.ApplyAndGetDelta(-q.cost_EN);
+            if (delta != 0 && tooltip != null) str.Add(LocalizeDictionary.QueryThenParse("stats_derived_extended_energy") + ExperienceLog.FormatBarChange(delta));
         }
         if (q.cost_ST != 0f)
         {
-            if (tooltip != null) str.Add($"{LocalizeDictionary.QueryThenParse("stats_derived_extended_stamina")}{(-q.cost_ST).ToString("+0;-#")}");
-            //m.m.AddStats(c.RefID, "stats_derived_extended_stamina", -q.cost_ST);
-            c.Stats.Stamina.ModValue(-q.cost_ST);
+            float delta = c.Stats.Stamina.ApplyAndGetDelta(-q.cost_ST);
+            if (delta != 0 && tooltip != null) str.Add(LocalizeDictionary.QueryThenParse("stats_derived_extended_stamina") + ExperienceLog.FormatBarChange(delta));
         }
         if (tooltip != null && str.Count > 0) tooltip.Add($"{c.CallName}： {String.Join(", ",str)}");
     }

@@ -6,6 +6,19 @@ using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
+public static partial class ImageReport
+{
+    static partial void WritePortraitViews(JsonTextWriter w, List<ImageReportFolder> folders, string rulesPath,
+        string masterListPath, string characterDbPath)
+    {
+        w.WritePropertyName("portrait");
+        PortraitUsage.Write(w, folders, rulesPath);
+        // character pairing view: characters (characterDBs.json) x commands (MasterList.json), resolved in the page
+        w.WritePropertyName("pairing");
+        PortraitPairing.Write(w, rulesPath, masterListPath, characterDbPath);
+    }
+}
+
 /// <summary>
 /// Portrait handler view of the image report (Docs/ImagePortraits/Plan_PortraitUsageReport.md): the global portrait template
 /// (GlobalPortraitTemplate.BuildTemplate, the game's own builder) applied to every folder root of the report the way

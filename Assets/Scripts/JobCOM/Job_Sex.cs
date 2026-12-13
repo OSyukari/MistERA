@@ -1452,11 +1452,44 @@ public class Job_Sex_Group : Job
     /// </summary>
     public bool ValidateUpgradeRetry(ActionPackage retry, ActionPackage parentAct)
     {
-        bool standIn = parentAct != null && !packages_current.Contains(parentAct);
+        if (parentAct == null) return false;
+        bool standIn = !packages_current.Contains(parentAct);
         if (standIn) AddPackage_Current(parentAct);
-        bool valid = retry.Validate();
-        if (standIn) RemovePackageAt_Current(packages_current.IndexOf(parentAct));
-        return valid;
+        try
+        {
+            return retry.Validate();
+        }
+        finally
+        {
+            if (standIn) RemovePackageAt_Current(packages_current.IndexOf(parentAct));
+        }
+    }
+
+    internal bool TryInjectUpgradeRetry(ActionPackage retry, ActionPackage refused, ActionPackage parentAct)
+    {
+        if (parentAct == null || !IsActOf(parentAct, retry.targetCOM.UpgradeParent, retry.DoerRefs, retry.ReceiverRefs)) return false;
+        foreach (var actor in retry.Actors)
+            if (actor == null || actor.CurrentJob != this || !actorRefID.Contains(actor.RefID)) return false;
+
+        bool parentSuspended = refused.upgradeResumeAct == parentAct
+            && (packages_previous.Contains(refused) || packages_completed.Contains(refused));
+        bool parentOngoing = FindOngoingAct(parentAct.targetCOM, retry.DoerRefs, retry.ReceiverRefs) == parentAct;
+        if (!parentSuspended && !parentOngoing)
+        {
+            Debug.Log($"Upgrade retry {retry.targetCOM.ID} skipped: its parent {parentAct.targetCOM.ID} is no longer available");
+            return false;
+        }
+        if (!ValidateUpgradeRetry(retry, parentAct))
+        {
+            Debug.Log($"Upgrade retry {retry.targetCOM.ID} failed validation: {string.Join(" | ", retry.tooltip)}");
+            return false;
+        }
+
+        if (parentOngoing) SuspendForUpgrade(parentAct);
+        if (parentSuspended) refused.upgradeResumeAct = null;
+        retry.upgradeResumeAct = parentAct;
+        InjectPackage(retry, true);
+        return true;
     }
 
     /// <summary>
@@ -1502,6 +1535,11 @@ public class Job_Sex_Group : Job
             // link over, so the parent stays aside for this round instead of coming back next to it (user 2026-12-10)
             else if (TakeOverStoppedUpgradeLink(ap))
                 skipExistingActors = true;
+            else
+            {
+                Debug.Log($"Upgrade {ap.targetCOM.ID} skipped: no ongoing or suspended parent {ap.targetCOM.upgradeFrom}");
+                return;
+            }
         }
         if (ap is ActionPackage_Sex)
         {

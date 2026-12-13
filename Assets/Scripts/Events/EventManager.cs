@@ -304,6 +304,9 @@ public class EventManager
     /// </summary>
     public void TickEventChains()
     {
+        // The resume transition also advances zero world minutes. Keep both schedules intact.
+        if (scr_System_Time.current.TimeStop) return;
+
         int count = activeChains.Count;
         if (count > 0)
         {

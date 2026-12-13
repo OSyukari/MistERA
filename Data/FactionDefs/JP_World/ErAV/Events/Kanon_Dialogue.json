@@ -14,8 +14,8 @@
                         },
                         {
                             "parameters": [
-                                "isActorBaseID",
-                                "ErAV_Player"
+                                "hasCampaignRole",
+                                "campaign_erav_player"
                             ]
                         }
                     ]
@@ -48,8 +48,8 @@
                         "chara_conditions": [
                             {
                                 "parameters": [
-                                    "isActorBaseID",
-                                    "ErAV_Companion"
+                                    "hasCampaignRole",
+                                    "campaign_erav_companion"
                                 ]
                             }
                         ],
@@ -259,7 +259,7 @@
                                 "_comment": "Kanade was taken as payment. Kanon comments on Kanade being gangbanged to cover the debt, and that the player should work harder or reconsider their limits.",
                                 "target_chara_conditions": {
                                     "victim": [
-                                        { "parameters": [ "isActorBaseID", "ErAV_Companion" ] }
+                                        { "parameters": [ "hasCampaignRole", "campaign_erav_companion" ] }
                                     ]
                                 },
                                 "UISpec": {
@@ -528,7 +528,7 @@
                     {
                         "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
                         "label": "job_intro_kanade_check",
-                        "_comment": "Presence resolved via the 'kanade' TargetValidator scope (AllCharaInSelfRoom + isActorBaseID ErAV_Companion, minTargetCount 1 with allowEventOnMinTargetCountMiss so absence doesn't block the event). When present, branch on her relationship with self so Kanon addresses younger sister / elder sister / mother / wife / girlfriend appropriately. If she's not there but is still owed an answer on her promise (erav_kanade_promise == 1), quietly resolve it without a remark.",
+                        "_comment": "Presence resolved via the 'kanade' TargetValidator scope (AllCharaInSelfRoom + hasCampaignRole campaign_erav_companion, minTargetCount 1 with allowEventOnMinTargetCountMiss so absence doesn't block the event). When present, branch on her relationship with self so Kanon addresses younger sister / elder sister / mother / wife / girlfriend appropriately. If she's not there but is still owed an answer on her promise (erav_kanade_promise == 1), quietly resolve it without a remark.",
                         "options": [
                             {
                                 "option": "kanade_present_younger_sister",

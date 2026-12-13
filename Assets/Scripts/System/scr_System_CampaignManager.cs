@@ -19,6 +19,7 @@ public class scr_System_CampaignManager_Serializable
     public int CurrentRoomRef;
     public CombatManager Combat;
     public Dictionary<int, Character_Trainable> Characters;
+    public PendingInheritance PendingInheritance;
     public Dictionary<int, Item_Instance> Items;
     public string campaignSettingID;
     public List<string> WorldPlanIDs;
@@ -278,6 +279,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         obj.Map = map;
         obj.Combat = this.Combat;
         obj.Characters = this.Index_referenceID;
+        obj.PendingInheritance = pendingInheritance;
         obj.campaignSettingID = CurrentCampaignID;
         obj.WorldPlanIDs = currentWorldPlanIDs;
         obj.ExpeditionInstances = this.Index_ExpeditionInstances;
@@ -356,6 +358,7 @@ public class scr_System_CampaignManager : MonoBehaviour
 
         foreach (var i in Index_referenceID.Values) i.DisposeInternal();
         Index_referenceID.Clear();
+        pendingInheritance = null;
 
         registeredPackagesByRoom.Clear();
 
@@ -403,6 +406,8 @@ public class scr_System_CampaignManager : MonoBehaviour
         organizations = obj.Factions;
         Index_ItemReferenceID = obj.Items;
         Index_referenceID = obj.Characters;
+        pendingInheritance = obj.PendingInheritance;
+        foreach (var actor in Index_referenceID.Values) CampaignRoles.Migrate(actor);
         // Room reconciliation can evacuate to this saved orphan room, not the previous campaign's instance.
         debugRoomRef = obj.debugRoomRef;
         debugRoom = map.GetRoomByRef(debugRoomRef);
@@ -464,6 +469,7 @@ public class scr_System_CampaignManager : MonoBehaviour
 
         // now rebuild full map data
         map.SerializationRebuilt(true);
+        FurnitureOccupancyUtility.ReconcileOnLoad(Index_JobReferenceID.Values, Index_referenceID.Values);
 
         if (obj.Combat != null) this.Combat = obj.Combat;
 
@@ -2655,6 +2661,7 @@ public class scr_System_CampaignManager : MonoBehaviour
 
     public void StartCampaign(CampaignStartSelection selection, Character_Trainable main, Character_Trainable sub = null)
     {
+        pendingInheritance = null;
         CampaignSettings camp = selection?.campaign;
         CampaignSettings_ExtraOptions camp_ex = selection?.rootOption;
         // Regular-load wipe (user decision 2.2): a brand-new campaign must never inherit a stale LLM
@@ -2678,6 +2685,7 @@ public class scr_System_CampaignManager : MonoBehaviour
 
         refIDCounter = 1000000;
 
+        CampaignRoles.Assign(main, selection, "player");
         main = InstantiateCharacter(main, debugRoom,0);
         //main = Register(main);
         var instantiatedSlotChars = new Dictionary<string, Character_Trainable>();
@@ -2686,6 +2694,7 @@ public class scr_System_CampaignManager : MonoBehaviour
             foreach (var kv in selection.selectedCharacters)
             {
                 if (kv.Value == null) continue;
+                CampaignRoles.Assign(kv.Value, selection, kv.Key);
                 var inst = InstantiateCharacter(kv.Value, debugRoom);
                 instantiatedSlotChars[kv.Key] = inst;
                 if (kv.Key == "companion" && sub == null) sub = inst;
@@ -2693,6 +2702,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         }
         if (sub != null && !instantiatedSlotChars.ContainsKey("companion"))
         {
+            CampaignRoles.Assign(sub, selection, "companion");
             sub = InstantiateCharacter(sub, debugRoom);
             instantiatedSlotChars["companion"] = sub;
         }
@@ -2943,7 +2953,12 @@ public class scr_System_CampaignManager : MonoBehaviour
                 if (slotKey.StartsWith("preset:"))
                 {
                     string presetID = slotKey.Substring("preset:".Length);
-                    comp = InstantiateCharacter_FromBaseID(presetID, debugRoom);
+                    comp = GetCharaTemplate(presetID);
+                    if (comp != null)
+                    {
+                        CampaignRoles.Assign(comp, selection, "companion");
+                        comp = InstantiateCharacter(comp, debugRoom);
+                    }
                     if (comp != null) instantiatedSlotChars["companion"] = comp;
                 }
                 else
@@ -3062,6 +3077,11 @@ public class scr_System_CampaignManager : MonoBehaviour
         // Run after playerInit, npcInit, companion placement, and social-identity faction joins so every
         // starting character (including companions and generated player homes) receives MapPlan itemDistributions.
         FactionGeneratorUtility.ApplyAllMapPlanItemDistributions();
+        if (selection?.inheritance != null)
+        {
+            selection.inheritanceSummary = selection.inheritance.Apply(Index_referenceID, out pendingInheritance);
+            selection.inheritance = null;
+        }
 
 #if UNITY_EDITOR
         // editor-only convenience: jp_debug_store is normally only brought in by world_kivotos_debug
@@ -3293,6 +3313,8 @@ public class scr_System_CampaignManager : MonoBehaviour
             Observer_LoadProgress?.Invoke(1f, "");
         }
         Observer_LoadComplete?.Invoke();
+        if (!string.IsNullOrEmpty(selection?.inheritanceSummary))
+            AddLog(-1, selection.inheritanceSummary);
         // launch all on-gamestart event
         scr_UpdateHandler.current.EventHandler.Trigger(Player, EventTrigger.OnCampaignStart);
         if (scr_UpdateHandler.current.EventHandler.Active)
@@ -3545,6 +3567,7 @@ public class scr_System_CampaignManager : MonoBehaviour
     {
         var room = Map.FindRoomByChara(c.RefID);
         if (room != null) room.RemoveChara(c);
+        pendingInheritance?.Forget(c.RefID);
         this.Index_referenceID.Remove(c.RefID);
         RecreationUtility.ForgetActivityCharacter(c.FactionManager);
         PermissionGrants.RemoveCharacter(c.RefID);
@@ -3948,6 +3971,14 @@ public class scr_System_CampaignManager : MonoBehaviour
         return list;
     }
 
+    PendingInheritance pendingInheritance;
+
+    internal void ApplyPendingInheritance(Character_Trainable actor)
+    {
+        if (pendingInheritance != null && pendingInheritance.TryConsume(actor, Index_referenceID) &&
+            pendingInheritance.Count == 0) pendingInheritance = null;
+    }
+
     protected Character_Trainable InstantiateCharacter(Character_Trainable c, Room_Instance room, int forceRefID = -1){
 
         if (c == null) return c;
@@ -3997,6 +4028,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         // meet the already-spawned characters this one's template presets a relationship with; characters
         // spawned later are met by WorldManager.MeetPresetRelationships at campaign start / load
         c.Relationships?.MeetPresetTargets();
+        if (!CharacterGeneration.IsDeferred) ApplyPendingInheritance(c);
         return c;
     }
 
@@ -4013,13 +4045,15 @@ public class scr_System_CampaignManager : MonoBehaviour
         return scr_System_Serializer.current.index_Characters_Bases.GetChara(ID);
     }
 
-    public Character_Trainable InstantiateCharacter_FromBaseID(string ID, Room_Instance room, int forceRefID = -1)
+    public Character_Trainable InstantiateCharacter_FromBaseID(string ID, Room_Instance room, int forceRefID = -1,
+        string fallbackPoolID = null)
     {
         //Debug.Log($"CampaignManager: Instantiate request for ID [{ID}]");
         Character_Trainable chara = GetCharaTemplate(ID);
 
         if (chara != null && map.HasRoomWithRef(room.RefID))
         {
+            if (fallbackPoolID != null) chara.fallbackPoolID = fallbackPoolID;
             return InstantiateCharacter(chara, room, forceRefID);
         }
         else

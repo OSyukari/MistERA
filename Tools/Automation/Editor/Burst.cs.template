@@ -1,0 +1,71 @@
+
+// Appended only to the generated benchmark copy of scr_UpdateHandler.
+public partial class scr_UpdateHandler
+{
+    static long ticks, allocations, gc, slices, steps, npc;
+    static int running;
+    static bool overlap;
+    static UnityEngine.Profiling.Recorder recorder;
+
+    // Match the Unity Test Framework AllocatingGCMemoryConstraint.
+    static void StartCounting()
+    {
+        recorder = UnityEngine.Profiling.Recorder.Get("GC.Alloc");
+        recorder.enabled = false;
+        recorder.FilterToCurrentThread();
+        recorder.enabled = true;
+    }
+
+    static int StopCounting()
+    {
+        recorder.enabled = false;
+        recorder.CollectFromAllThreads();
+        return recorder.sampleBlockCount;
+    }
+
+    public static JObject ReadBurst()
+    {
+        if (running != 0 || overlap) throw new InvalidOperationException("Overlapping or unfinished simulation");
+        StartCounting();
+        GC.KeepAlive(new byte[4096]);
+        int calibration = StopCounting();
+        if (calibration != 1) throw new InvalidOperationException("Expected one calibration allocation, saw " + calibration);
+        var data = new JObject {
+            ["ticks"] = ticks, ["frequency"] = System.Diagnostics.Stopwatch.Frequency,
+            ["allocations"] = allocations, ["calibration"] = calibration, ["gc"] = gc, ["slices"] = slices,
+            ["steps"] = steps, ["npc"] = npc
+        };
+        ticks = allocations = gc = slices = steps = npc = 0;
+        return data;
+    }
+
+    private IEnumerator SingleUpdate()
+    {
+        if (++running > 1) overlap = true;
+        try
+        {
+            using (var routine = (IDisposable)MeasuredRoutine())
+            {
+                var iterator = (IEnumerator)routine;
+                while (true)
+                {
+                    var collections = GC.CollectionCount(0);
+                    bool more;
+                    StartCounting();
+                    try
+                    {
+                        var start = System.Diagnostics.Stopwatch.GetTimestamp();
+                        more = iterator.MoveNext();
+                        ticks += System.Diagnostics.Stopwatch.GetTimestamp() - start;
+                    }
+                    finally { allocations += StopCounting(); }
+                    gc += GC.CollectionCount(0) - collections;
+                    slices++;
+                    if (!more) break;
+                    yield return iterator.Current;
+                }
+            }
+        }
+        finally { running--; }
+    }
+}

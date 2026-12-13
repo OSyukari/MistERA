@@ -5,6 +5,15 @@ from .characters import MistEraCharacterSelector
 from .inspector import MistEraActionDataInspector
 from .scene_builder import MistEraSceneBuilder
 
+# The desktop generator also imports these prompt functions outside ComfyUI.
+import sys
+if "server" in sys.modules and hasattr(sys.modules["server"], "PromptServer"):
+    from server import PromptServer
+    from .nodes import action_config
+    from .characters import character_config
+    PromptServer.instance.routes.post("/mistera/actions/config")(action_config)
+    PromptServer.instance.routes.post("/mistera/characters/config")(character_config)
+
 NODE_CLASS_MAPPINGS = {
     "MistEraActionRuleDefinitions": MistEraActionRuleDefinitions,
     "MistEraActionSelector": MistEraActionSelector,

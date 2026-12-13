@@ -621,7 +621,8 @@
                                         "operand": "eq",
                                         "value": "true"
                                     }
-                                }
+                                },
+                                {"validateChara":{"target":"doer","statID":"isCumReady","operand":"eq","value":"false"}}
                             ],
                             "texts": [
                                 "com_sex_P_doggy_description_after_4",
@@ -740,7 +741,7 @@
                     "Entries": [
                         {
                             "_comment": "receiver unconscious",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -759,7 +760,7 @@
                         },
                         {
                             "_comment": "receiver timestopped",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -778,7 +779,7 @@
                         },
                         {
                             "_comment": "someone else (non-participant) is ordering",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validatePackage": {
@@ -937,7 +938,7 @@
                     "Entries": [
                         {
                             "_comment": "receiver unconscious",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -956,7 +957,7 @@
                         },
                         {
                             "_comment": "receiver timestopped",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -975,7 +976,7 @@
                         },
                         {
                             "_comment": "someone else (non-participant) is ordering",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validatePackage": {

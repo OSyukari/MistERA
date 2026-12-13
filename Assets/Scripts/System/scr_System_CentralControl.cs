@@ -833,7 +833,7 @@ public class scr_System_CentralControl : MonoBehaviour
                     copy.globalSet = token;
                     if (entry.selfKeys != null && entry.selfKeys.Count > 0)
                         copy.RequireSelfContextKeys = copy.RequireSelfContextKeys.Concat(entry.selfKeys).Distinct().ToList();
-                    if (entry.equip?.Count > 0)
+                    if (entry.HasEquipmentCondition)
                         copy.RequireSelfContextKeys = copy.RequireSelfContextKeys.Concat(new[] { entry.EquipmentKey(index) }).ToList();
                     if (entry.targetKeys != null && entry.targetKeys.Count > 0)
                         copy.RequireTargetContextKeys = copy.RequireTargetContextKeys.Concat(entry.targetKeys).Distinct().ToList();
@@ -1484,6 +1484,11 @@ public class SaveFile
             }
         }
         return JsonConvert.DeserializeObject<SaveFile>(json, UtilityEX.SerializerSettings);
+    }
+
+    internal static void MigrateInheritedItems(JObject items, string version)
+    {
+        if (items != null) FixItemIDs(items, AtOrBeforeBuild(version ?? "", ShopItemIDsRenamedUpToBuild));
     }
 
     // Migrate persisted item and component IDs, wardrobe pieces, and retail references before they can be resolved.

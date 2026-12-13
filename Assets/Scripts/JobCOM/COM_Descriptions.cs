@@ -61,6 +61,7 @@ public class COM_Descriptions
     public class Description_Entry
     {
         public bool keepLooking = false;
+        public bool requireAllPairs = false;
         public List<COMDesc_Conditions> conditions = new List<COMDesc_Conditions>();
         // if textOptions exists, then 
         public List<string> texts = new List<string>();
@@ -156,44 +157,47 @@ public class COM_Descriptions
             for (int i = texts.Count - 1; i >= 0; i--) texts[i] += suffix;
             foreach (var entry in this.Entries) entry.AppendToText(suffix);
         }
-        public bool GetValidText( List<string> list,  ActionPackage ap)
+        public bool GetValidText(List<string> list, ActionPackage ap) => GetValidText(list, ap, null);
+
+        bool GetValidText(List<string> list, ActionPackage ap, List<EvaluationPackage> eventPairs)
         {
-            //Debug.LogError("GetValidText options [" + String.Join("\n", texts) + "]");
-            bool hasvalid = false;
-            foreach (var ep in ap.ListEP)
+            var pairs = eventPairs ?? ap.ListEP;
+            int validCount = 0;
+            // Child conditions and placeholders must refer to the same participants as the event.
+            bool scopeEvent = eventPairs != null || (pairs.Count > 1 && !requireAllPairs
+                && conditions != null && conditions.Exists(c => c.validateChara?.statID == "climaxed"
+                    || c.validateChara?.statID == "isCumReady"));
+            List<EvaluationPackage> matches = null;
+            for (int i = 0; i < pairs.Count; i++)
             {
-                if (ValidateConditions(ep)) hasvalid = true;
-            }
-
-            if (!hasvalid) return true;
-            else
-            {
-                // first add text to list
-                if (texts.Count > 0)
-                {// meaning we do add text here
-                    var randIndex = Utility.GetRandIndexFromListCount(texts);
-
-                    if (_texts.TryGetValue(randIndex, out string value)) list.Add(value);
-                    else
-                    {
-                        var s2 = LocalizeDictionary.QueryThenParse(texts[randIndex]);
-                        if (_texts.ContainsKey(randIndex)) _texts.Add(randIndex, s2);
-                        list.Add(s2);
-                    }
-                }
-
-                if (Entries != null && Entries.Count > 0)
+                var ep = pairs[i];
+                if (!ValidateConditions(ep))
                 {
-                    bool _keepLooking = true;
-                    foreach (var entry in Entries)
-                    {
-                        _keepLooking = (entry as Description_Entry).GetValidText( list,  ap);
-                        if (!_keepLooking) break;
-                    }
+                    if (requireAllPairs) return true;
+                    continue;
                 }
-                // then if this.stoplooking == true return this to block searching on the same level
-                return keepLooking;
+                // Copy only when the group actually splits. Never reroll a condition.
+                if (scopeEvent && matches == null && validCount != i)
+                    matches = pairs.GetRange(0, validCount);
+                matches?.Add(ep);
+                validCount++;
             }
+
+            if (validCount == 0) return true;
+            if (scopeEvent) eventPairs = matches ?? (validCount == pairs.Count ? pairs : pairs.GetRange(0, validCount));
+            if (texts.Count > 0)
+            {
+                var randIndex = Utility.GetRandIndexFromListCount(texts);
+                if (!_texts.TryGetValue(randIndex, out string value))
+                    value = LocalizeDictionary.QueryThenParse(texts[randIndex]);
+                if (eventPairs != null && eventPairs.Count < ap.ListEP.Count)
+                    UtilityEX.ReplaceActParticipants(eventPairs, ref value);
+                list.Add(value);
+            }
+            if (Entries != null)
+                foreach (var entry in Entries)
+                    if (!entry.GetValidText(list, ap, eventPairs)) break;
+            return keepLooking;
         }
         public bool GetValidText(ref List<string> list, ref EvaluationPackage evp)
         {

@@ -1,0 +1,10 @@
+[
+    {"op":"state","equals":{"ready":true,"time":"1980-08-01T07:00:00.0000000","energy":100,"maxEnergy":100}},
+    {"op":"hover","validator":"ButtonValidator_validateCOM","text":"[什么都不做]","tooltip":"耗时 1 分钟"},
+    {"op":"click","validator":"ButtonValidator_validateCOM","text":"[什么都不做]"},
+    {"op":"advanceLogs"},
+    {"op":"state","equals":{"ready":true,"event":false,"pending":false,"view":"View_Room","time":"1980-08-01T07:01:00.0000000"},
+     "elapsedMinutes":1,"checkEnergy":0,"narration":["^\\[什么都不做\\]$","John.*没做","^经过1分钟$"],
+     "exactText":"[什么都不做] John什么都没做 经过1分钟"},
+    {"op":"expect","name":"btn_recent_0","text":"[什么都不做]","enabled":true}
+]

@@ -1,10 +1,11 @@
 {
-    "_doc": "ErAV campaign. Reuses the shared 4LDK floor 'house_floor_4ldk' (defined in BGAssets/House_4ldk/house_layout_4ldk.json) — no copy. Protagonist baseID is forced to 'ErAV_Player' (referenced by NPC initialRelationship). Last name is forced via campaign_init_playerNameIDs's optional [firstName, middleName, lastName, displayFormat] arguments (empty string = keep the player-chosen value; only lastName is overridden here). NOTE: the engine also currently keys the player relationship by the literal 'PLAYER' token (RelationshipManager.cs:776), so ErAV_Player-based relationships resolve once that lookup also matches the player's baseID.",
+    "_doc": "Campaign role tags preserve the chosen character IDs. Debt Start also applies the Miyama surname only when the last name is blank.",
 
     "CampaignSettings": {
         "list": [
             {
                 "ID": "campaign_erav",
+                "playerRoleTags": ["campaign_player"],
                 "requirePlayerRaceID": "humanRace_human",
                 "requireRaceTemplate": "default",
                 "subOptions": [
@@ -31,7 +32,7 @@
                         "initializers": [
                             {
                                 "initClass": "campaign_init_playerNameIDs",
-                                "initArguments": ["JP_Sandbox_Player"]
+                                "initArguments": [""]
                             },
                             {
                                 "initClass": "campaign_init_playerPortrait_fromBaseID",
@@ -254,7 +255,7 @@
                                         "initializers": [
                                             {
                                                 "initClass": "campaign_init_companion",
-                                                "initArguments": ["companion", "JP_Sandbox_Companion", "membertype_family_member", ""]
+                                                "initArguments": ["companion", "", "membertype_family_member", ""]
                                             }
                                         ],
                                         "subOptions": [
@@ -263,6 +264,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "companion",
+                                                    "roleTags": ["campaign_companion"],
                                                     "requireAppearance": "",
                                                     "allowCustom": true,
                                                     "allowNPC": false,
@@ -510,6 +512,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "companion_ba",
+                                                    "roleTags": ["campaign_companion_ba"],
                                                     "required": true,
                                                     "settings": [
                                                         { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
@@ -541,6 +544,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "companion_pet",
+                                                    "roleTags": ["campaign_companion_pet"],
                                                     "inheritCampaignRaceRestrictions": false,
                                                     "settings": [
                                                         { "sourceOptionID": "jp_companion_pet", "groupID": "jp_opt_pet_rel" }
@@ -582,6 +586,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "roommate_1",
+                                                    "roleTags": ["campaign_roommate_1"],
                                                     "required": true,
                                                     "settings": [
                                                         { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
@@ -595,6 +600,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "roommate_2",
+                                                    "roleTags": ["campaign_roommate_2"],
                                                     "required": true,
                                                     "settings": [
                                                         { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
@@ -624,6 +630,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "father", "required": true, "requireAppearance": "Male",
+                                                    "roleTags": ["campaign_father"],
                                                     "settings": [
                                                         { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
                                                         { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_rel", "choiceIDs": ["jp_rel_parent"] }
@@ -635,6 +642,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "mother", "required": true, "requireAppearance": "Female",
+                                                    "roleTags": ["campaign_mother"],
                                                     "settings": [
                                                         { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
                                                         { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_rel", "choiceIDs": ["jp_rel_parent"] }
@@ -647,6 +655,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "younger_sibling",
+                                                    "roleTags": ["campaign_younger_sibling"],
                                                     "settings": [
                                                         { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_social" },
                                                         { "sourceOptionID": "jp_companion_with", "groupID": "jp_opt_companion_rel", "choiceIDs": ["jp_rel_younger_sibling"] }
@@ -659,6 +668,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "pet", "allowCustom": false, "inheritCampaignRaceRestrictions": false,
+                                                    "roleTags": ["campaign_pet"],
                                                     "settings": [
                                                         { "sourceOptionID": "jp_companion_pet", "groupID": "jp_opt_pet_rel" }
                                                     ],
@@ -678,12 +688,13 @@
                     },
                     {
                         "ID": "campaign_jp_sandbox_erav",
+                        "playerRoleTags": ["campaign_erav_player"],
                         "_doc_option": "ErAV Debt Start: fixed owned 4LDK home, default surname Miyama if empty, companion choice (default preset Kanade, or custom female with chosen relationship), and Kiryu-gumi debt.",
                         "providesDefaultPlayerFamilyName": true,
                         "initializers": [
                             {
                                 "initClass": "campaign_init_playerNameIDs",
-                                "initArguments": ["ErAV_Player", "", "", "ErAV_Miyama_lastname", "chara_fullname_lastToFirst", "ifEmpty"]
+                                "initArguments": ["", "", "", "ErAV_Miyama_lastname", "chara_fullname_lastToFirst", "ifEmpty"]
                             },
                             {
                                 "initClass": "campaign_init_playerPortrait_fromBaseID",
@@ -832,7 +843,7 @@
                                         "initializers": [
                                             {
                                                 "initClass": "campaign_init_companion",
-                                                "initArguments": ["companion", "ErAV_Companion", "membertype_family_member", "4ldk_floor_2L_roomsingle1", "", "jp_high_school", "membertype_jp_high_school_student"]
+                                                "initArguments": ["companion", "", "membertype_family_member", "4ldk_floor_2L_roomsingle1", "", "jp_high_school", "membertype_jp_high_school_student"]
                                             }
                                         ],
                                         "subOptions": [
@@ -841,6 +852,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "companion", "fixedBaseID": "ErAV_Kanade",
+                                                    "roleTags": ["campaign_companion", "campaign_erav_companion"],
                                                     "settings": [
                                                         { "sourceOptionID": "erav_companion_kanade", "groupID": "erav_opt_preset_companion_social" },
                                                         { "sourceOptionID": "erav_companion_custom", "groupID": "erav_opt_companion_rel", "choiceIDs": ["erav_rel_younger_sister"] }
@@ -860,7 +872,7 @@
                                         "initializers": [
                                             {
                                                 "initClass": "campaign_init_companion",
-                                                "initArguments": ["companion", "ErAV_Companion", "membertype_family_member", "4ldk_floor_2L_roomsingle1"]
+                                                "initArguments": ["companion", "", "membertype_family_member", "4ldk_floor_2L_roomsingle1"]
                                             }
                                         ],
                                         "subOptions": [
@@ -869,6 +881,7 @@
                                                 "type": "character",
                                                 "characterSlot": {
                                                     "slotKey": "companion",
+                                                    "roleTags": ["campaign_companion", "campaign_erav_companion"],
                                                     "required": true,
                                                     "requireAppearance": "Female",
                                                     "allowCustom": true,
@@ -1116,7 +1129,7 @@
         ],
         "memberTypes": [
             {
-                "_comment": "Household AV actress (ErAV: Kanade helping film at home before/without the filmstudio). Same relaxed sex-related acceptance as membertype_erav_kiryu_filmstudio_actor's female block, but scoped to the ErAV_Player protagonist via CharaReq.requireActorBaseID instead of a director membertype check - she is relaxed toward the player, not toward any studio director.",
+                "_comment": "Household AV actress (ErAV: Kanade helping film at home before/without the filmstudio). Same relaxed sex-related acceptance as membertype_erav_kiryu_filmstudio_actor's female block, but scoped to the campaign_erav_player protagonist via CharaReq.requireActorTags instead of a director membertype check - she is relaxed toward the player, not toward any studio director.",
                 "ID": "membertype_erav_miyama_household_actor",
                 "socialStandingKey": "membertype_erav_miyama_household_actor",
                 "isMember": true,
@@ -1152,30 +1165,30 @@
                         "Result_EvaluationPackage": { "modifierExplanation": "erav_filmstudio_actor_accept_reason", "modifierValue": 5 }
                     },
                     {
-                        "_comment": "家庭女优 · 承受方：玩家（ErAV_Player）发起性行为时，允许开启会话并触发女演员反应口上",
+                        "_comment": "家庭女优 · 承受方：玩家（campaign_erav_player）发起性行为时，允许开启会话并触发女演员反应口上",
                         "SelfReq": { "requireConscious": true, "requireFemale": true },
                         "Requirement_ActionPackage": { "targetComID": "com_interaction_initiateSex", "isDoer": false },
-                        "TargetReq": { "requireActorBaseID": ["ErAV_Player"] },
+                        "TargetReq": { "requireActorTags": ["campaign_erav_player"] },
                         "Result_EvaluationPackage": { "overrideResponse": "Accept", "overrideResponseExplanation": "erav_filmstudio_actor_accept_reason", "overrideKojoEventID": "com_interaction_initiateSex_erAV_F" }
                     },
                     {
-                        "_comment": "家庭女优 · 承受方：玩家（ErAV_Player）结束性行为时，允许结束（反应口上由结束总结播放，见下条）",
+                        "_comment": "家庭女优 · 承受方：玩家（campaign_erav_player）结束性行为时，允许结束（反应口上由结束总结播放，见下条）",
                         "SelfReq": { "requireConscious": true, "requireFemale": true },
                         "Requirement_ActionPackage": { "targetComID": "com_interaction_endOngoingSex", "isDoer": false },
-                        "TargetReq": { "requireActorBaseID": ["ErAV_Player"] },
+                        "TargetReq": { "requireActorTags": ["campaign_erav_player"] },
                         "Result_EvaluationPackage": { "overrideResponse": "Accept", "overrideResponseExplanation": "erav_filmstudio_actor_accept_reason" }
                     },
                     {
-                        "_comment": "家庭女优：与玩家（ErAV_Player）的性爱结束总结，口上改用女演员反应口上（不分总结结果）",
+                        "_comment": "家庭女优：与玩家（campaign_erav_player）的性爱结束总结，口上改用女演员反应口上（不分总结结果）",
                         "SelfReq": { "requireFemale": true },
                         "Requirement_KojoFetch": { "kojoIDs": ["SexScene_EndSummary_Kojo_relieved", "SexScene_EndSummary_Kojo_forcedAftermath", "SexScene_EndSummary_Kojo_forcedAftermathClimax", "SexScene_EndSummary_Kojo_painful", "SexScene_EndSummary_Kojo_satisfiedRough", "SexScene_EndSummary_Kojo_satisfied", "SexScene_EndSummary_Kojo_sore", "SexScene_EndSummary_Kojo_contentNonpenetrative", "SexScene_EndSummary_Kojo_unsatisfied", "SexScene_EndSummary_Kojo_neutral"] },
-                        "TargetReq": { "requireActorBaseID": ["ErAV_Player"] },
+                        "TargetReq": { "requireActorTags": ["campaign_erav_player"] },
                         "Result_EvaluationPackage": { "overrideKojoEventID": "com_interaction_endOngoingSex_erAV_F" }
                     },
                     {
-                        "_comment": "家庭女优：接受玩家（ErAV_Player）的同行邀请",
+                        "_comment": "家庭女优：接受玩家（campaign_erav_player）的同行邀请",
                         "Requirement_ActionPackage": { "targetComID": "com_interaction_partyInvite", "isDoer": false },
-                        "TargetReq": { "requireActorBaseID": ["ErAV_Player"] },
+                        "TargetReq": { "requireActorTags": ["campaign_erav_player"] },
                         "Result_EvaluationPackage": { "overrideResponse": "Accept", "overrideResponseExplanation": "erav_filmstudio_actor_partyinvite_accept_reason" }
                     }
                 ]

@@ -14,8 +14,8 @@
                         },
                         {
                             "parameters": [
-                                "isActorBaseID",
-                                "ErAV_Player"
+                                "hasCampaignRole",
+                                "campaign_erav_player"
                             ]
                         }
                     ]
@@ -30,9 +30,9 @@
                         "refKeys": [
                             "kanade"
                         ],
-                        "baseScope": "BaseID_Unrestricted",
+                        "baseScope": "CampaignRole_Unrestricted",
                         "extraScopeArguments": [
-                            "ErAV_Companion"
+                            "campaign_erav_companion"
                         ],
                         "minTargetCount": 1
                     },

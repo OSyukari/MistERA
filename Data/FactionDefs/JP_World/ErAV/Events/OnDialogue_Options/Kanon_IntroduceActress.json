@@ -13,7 +13,7 @@
                 "SelfValidator": {
                     "chara_conditions": [
                         { "parameters": [ "exists" ] },
-                        { "parameters": [ "isActorBaseID", "ErAV_Player" ] },
+                        { "parameters": [ "hasCampaignRole", "campaign_erav_player" ] },
                         {
                             "requireKojoVariable": {
                                 "variableID": "erav_kanon_offer",
@@ -42,8 +42,8 @@
                     },
                     {
                         "refkeys": [ "kanade" ],
-                        "baseScope": "BaseID_Unrestricted",
-                        "extraScopeArguments": [ "ErAV_Companion" ],
+                        "baseScope": "CampaignRole_Unrestricted",
+                        "extraScopeArguments": [ "campaign_erav_companion" ],
                         "minTargetCount": 1,
                         "allowEventOnMinTargetCountMiss": true
                     },

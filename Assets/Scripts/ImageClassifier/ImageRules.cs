@@ -26,6 +26,7 @@ public class ImageRules
     public EmotionPassSettings emotionPass;
 
     public const string DefaultNameSet = "file_names";
+    public const string PortraitSexVariantConfigKey = "SexPortraitVariantConfig";
     public const string RatingPrefix = "rating:";
     /// <summary>WD14 score on the face crop (emotion pass).</summary>
     public const string FacePrefix = "face:";

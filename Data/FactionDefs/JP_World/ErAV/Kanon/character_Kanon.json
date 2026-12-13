@@ -67,12 +67,12 @@
         ],
         "initialRelationship": [
             {
-                "baseID": "ErAV_Player",
+                "campaignRoleTag": "campaign_erav_player",
                 "initialPersonalRelationship": "relationship_acquaintance",
                 "initialPersonalRelationship_isA": false
             },
             {
-                "baseID": "ErAV_Companion",
+                "campaignRoleTag": "campaign_erav_companion",
                 "initialPersonalRelationship": "relationship_acquaintance",
                 "initialPersonalRelationship_isA": false
             }

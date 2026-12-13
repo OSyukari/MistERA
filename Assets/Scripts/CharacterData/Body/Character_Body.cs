@@ -424,6 +424,33 @@ public class Character_Body
     }
     //----------------------
     [JsonProperty] private List<BodyPart_Instance> body = null;
+
+    // Preview must not force generation of an uninitialized selection.
+    internal bool CanInheritFirst(string id)
+    {
+        if (body == null || body.Count == 0) return true;
+        foreach (var part in body)
+            if (part?.internals != null)
+                foreach (var organ in part.internals)
+                    if (organ != null && organ.sourceItemRef < 0 && organ.baseID == id && organ.CanLoseVirginity)
+                        return true;
+        return false;
+    }
+
+    // Relationship creation can precede body initialization. Never trigger AddMissing here.
+    internal void UpdateHistoricalLinks(Character_Trainable participant, bool removing)
+    {
+        if (body == null) return;
+        foreach (var part in body)
+        {
+            if (part?.internals == null) continue;
+            foreach (var organ in part.internals)
+            {
+                organ?.inheritedFirst?.UpdateLink(participant, removing);
+                organ?.inheritedUnaware?.UpdateLink(participant, removing);
+            }
+        }
+    }
     [JsonIgnore] public List<BodyPart_Instance> Body {
         get {
             if (body == null || body.Count < 1) AddMissing();
@@ -733,6 +760,7 @@ public class Character_Body
         ClearBodyCaches();
         AddMissing();
         NotifyTracesChanged();
+        ClimaxStartedThisRound = false;
         Climax = false;
         Cum = false;
         Stimulated = false;
@@ -789,6 +817,8 @@ public class Character_Body
 
     public void ClearLastInteractedRefs()
     {
+        // A frozen body retains stimulation and blockers, never the previous round's narration.
+        ClimaxStartedThisRound = false;
         foreach (var organ in Internals) organ.ClearLastInteractedRefs();
         if (!Owner.isTimeStoppedLoose)
         {
@@ -1736,6 +1766,7 @@ public class Character_Body
     }
 
     [JsonIgnore] public long ClimaxOccurrenceCount { get; private set; }
+    [JsonIgnore] public bool ClimaxStartedThisRound { get; private set; }
     [JsonIgnore] MessageCollect eventActCollector;
 
     /// <summary>Event AP boundary only. Does not touch stimulation, aftermath, or normal recovery.</summary>
@@ -1768,6 +1799,7 @@ public class Character_Body
 
     internal void ResetEventClimaxBlocker()
     {
+        ClimaxStartedThisRound = false;
         Climax = false;
         Cum = false;
         Stimulated = false;
@@ -1878,6 +1910,8 @@ public class Character_Body
     bool CheckClimaxCore(MessageCollect message, out bool climaxOccurred, ExperienceLog exp)
     {
         climaxOccurred = false;
+        // Strict stop excludes the resume phase, when deferred stimulation can resolve.
+        if (!Stimulated || Owner.isTimeStopped) return false;
         string climaxKeywords = "";
         string cumKeywords = "";
 
@@ -1885,14 +1919,9 @@ public class Character_Body
 
         //if (scr_UpdateHandler.current.skipCurrentRoundClimaxCheck) return;
         if (Owner.Stats.Climaxing == null) return false;
-        if (!Stimulated) return false;
         if (isClimaxing()) return true;
         if (Owner.Stats.SexStimulation.Severity >= Owner.Stats.CumThreshold) 
         {
-           // Debug.Log($"canclimax, checking timestop {scr_System_Time.current.TimeStopStrict && !Owner.CanActInTimeStop} or {Owner.Stats.Climaxing.Severity > 0}");
-            // forbid climax if timestopped
-            // BUT!! ALLOW CLIMAX DURING RESUME
-            if (Owner.isTimeStopped) return false;
             if (Owner.Stats.Climaxing.Severity > 0) return true; // block repeat climax if still lingering
 
             var intensity = Owner.Stats.SexStimulation.Severity;
@@ -1928,6 +1957,7 @@ public class Character_Body
                     if (!Climax)
                     {
                         ClimaxOccurrenceCount++;
+                        ClimaxStartedThisRound = true;
                         if (Owner.CurrentJob is Job_Sex_Group scene) scene.RecordSummaryClimax(Owner.RefID);
                     }
                     this.Climax = true;

@@ -121,6 +121,7 @@ public partial class Character_Wardrobe
     [JsonIgnore] HashSet<int> pendingEquipmentEvents;
 
     internal bool ManagesEquipmentEvent(int id) => equipmentEventPieces?.ContainsKey(id) == true;
+    internal bool IsOutgoingPiece(int id) => equipmentEventPieces != null && equipmentEventPieces.TryGetValue(id, out bool wanted) && !wanted;
 
     bool HasConflictingRemoval(int id, ItemComponent_Equippable equip)
     {
@@ -1043,6 +1044,7 @@ public partial class Character_Wardrobe
 
         // active pieces / override layers changed - not all of it goes through an equip
         owner.ClearRedressCache();
+        owner.PortraitManager?.InvalidateOutfitPortraits();
         // activeKey / activeOutdated changed: keepCurrent
         InvalidateWanted();
         owner.Redress();

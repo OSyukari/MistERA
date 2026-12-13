@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Classifier</title>
+<!--
+  The page of ImageClassifier.exe (embedded resource): the Mods folder tree, the pipeline steps on the ticked folders and the preview
+  of a Move / Rename run; the report (<root>/_image_database.html, made from Assets/Editor/ImageClassifier/DatabaseReport_Template.html)
+  shows in the frame. Colors and controls copy that template's so both read as one page. Native work goes through chrome.webview
+  messages, see MainWindow.OnMessage; the tree mirrors the Unity window's Mods section (ImageClassifierWindow.DrawModsFolder).
+-->
+<style>
+:root {
+  --bg: #f6f6f4; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #deded8; --accent: #3a6fd8;
+  --unmatched: #d33a3a; --pick: #1f9d55; --stale: #b06a00; --part: #e08a00;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --panel: #1f1f1e; --text: #e6e6e1; --muted: #9a9a93; --line: #34342f; --accent: #7aa2f7; --pick: #4cc38a; --stale: #e0a040; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 10px 16px 8px; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font-size: 18px; white-space: nowrap; }
+.row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; }
+label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+label.grow { flex: 1 1 320px; }
+label.grow input { flex: 1; min-width: 0; }
+input[type=text], input[type=number], input[type=search], select { font: inherit; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
+input[type=number] { width: 80px; }
+button { font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+  padding: 2px 10px; cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button.primary { color: #fff; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .55; cursor: default; }
+details.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; margin: 8px 0 0; padding: 4px 12px; font-size: 13px; }
+details.panel > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
+.grid { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; margin: 6px 0 4px; }
+.grid > span { color: var(--muted); }
+.grid input[type=text] { width: 100%; }
+.status { display: flex; gap: 10px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--muted); min-height: 20px; }
+.status progress { width: 220px; height: 10px; accent-color: var(--accent); }
+.status.err #status { color: var(--unmatched); font-weight: 600; }
+.status.done #status { color: var(--pick); }
+
+.split { flex: 1; display: flex; min-height: 0; }
+aside { width: 560px; min-width: 320px; max-width: 75vw; resize: horizontal; overflow: hidden; display: flex; flex-direction: column;
+  border-right: 1px solid var(--line); background: var(--bg); }
+aside.folded { width: 34px !important; min-width: 34px; resize: none; }
+aside.folded > :not(#unfold) { display: none !important; }
+#unfold { display: none; margin: 8px 4px; padding: 2px 0; }
+aside.folded > #unfold { display: block; }
+.tools { padding: 8px 10px 6px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.tools .search { display: flex; gap: 6px; }
+.tools input[type=search] { flex: 1; min-width: 0; }
+.tr button.fold { width: 22px; padding: 0; }
+.tools .count { margin-left: auto; color: var(--muted); font-size: 12px; }
+#tree { flex: 1; overflow: auto; padding: 4px 0; font-size: 13px; }
+.tr { display: flex; align-items: center; gap: 6px; padding: 1px 10px 1px calc(10px + var(--d) * 16px); min-height: 24px; }
+.tr:hover { background: rgba(128, 128, 128, .08); }
+.tr.focus { background: rgba(58, 111, 216, .18); }
+.tr .caret { width: 14px; text-align: center; color: var(--muted); cursor: pointer; user-select: none; flex: 0 0 auto; }
+.tr .nm { flex: 1 1 60px; min-width: 40px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr.group > .nm { font-weight: 600; }
+.tr .st { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.tr button { flex: 0 0 auto; }
+.tr .st.stale { color: var(--stale); }
+.tr button { font-size: 11px; padding: 0 6px; }
+.tr button.ok { min-width: 44px; }
+.tr button.ok.on { color: #fff; background: var(--pick); border-color: var(--pick); font-weight: 600; }
+.tr button.ok.part { color: var(--part); border-color: var(--part); font-weight: 600; }
+.empty { color: var(--muted); padding: 12px; }
+.actions { border-top: 1px solid var(--line); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; max-height: 50%; overflow: auto; }
+.actions h3 { margin: 4px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+#log { font-size: 12px; color: var(--muted); white-space: pre-wrap; margin: 0; }
+
+.main { flex: 1; position: relative; display: flex; min-width: 0; }
+#report { flex: 1; width: 100%; border: 0; background: var(--bg); }
+#noreport { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--muted); padding: 20px; text-align: center; }
+#plan { position: absolute; inset: 0; background: var(--bg); display: flex; flex-direction: column; padding: 14px 18px; gap: 8px; }
+#plan h2 { margin: 0; font-size: 17px; }
+#plan .note { color: var(--muted); font-size: 12px; margin: 0; }
+#plan .pf { font-size: 13px; }
+#plan .pf b { font-weight: 600; }
+#plan .rows { flex: 1; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+#plan table { border-collapse: collapse; width: 100%; font-size: 12px; }
+#plan td { padding: 2px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+#plan td.f { color: var(--muted); }
+#plan tr.low td.to::after { content: "  (low)"; color: var(--part); }
+#plan tr.skip td { color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>Image Classifier</h1>
+    <label class="grow" title="The Mods folder (Mods/Assetpacks, Mods/<mod>/Assetpacks), or any folder of asset packs">Root <input type="text" id="root" spellcheck="false"></label>
+    <button data-browse="root">Browse...</button>
+    <button id="refresh" title="Find the work folders again and re-read their analysis state">Refresh</button>
+  </div>
+  <details class="panel" id="more">
+    <summary>Settings</summary>
+    <div class="grid">
+      <span>Rules JSON</span><input type="text" id="rulesPath" spellcheck="false"><button data-browse="rulesPath">Browse...</button>
+      <span>WD14 models folder</span><input type="text" id="modelsFolder" spellcheck="false" title="Folder with <model>.onnx and <model>.csv"><button data-browse="modelsFolder">Browse...</button>
+      <span>Model</span><input type="text" id="model" spellcheck="false"><span></span>
+      <span>MasterList</span><input type="text" id="masterListPath" spellcheck="false" title="Game dump with the commands (DebugDumps/MasterList.json) for the Character pairing view"><button data-browse="masterListPath">Browse...</button>
+      <span>Character DB</span><input type="text" id="characterDbPath" spellcheck="false" title="characterDBs.json: characters and the folders their portraits use"><button data-browse="characterDbPath">Browse...</button>
+    </div>
+    <div class="row" style="margin-bottom:4px">
+      <label>Tag threshold <input type="number" id="threshold" min="0" max="1" step="0.01"></label>
+      <label>Character threshold <input type="number" id="characterThreshold" min="0" max="1" step="0.01"></label>
+      <label title="Images decoded in parallel per batch; the tag file is saved after each batch">Batch size <input type="number" id="batchSize" min="1" max="256" step="1"></label>
+    </div>
+  </details>
+  <div class="status" id="status-row"><progress id="progress" max="1" hidden></progress><span id="status"></span><button id="cancel" hidden>Cancel</button></div>
+</header>
+<div class="split">
+  <aside id="side">
+    <button id="unfold" title="Show the folder panel">»</button>
+    <div class="tools">
+      <div class="search">
+        <input type="search" id="search" placeholder="Search folder paths (every word must match)" spellcheck="false">
+        <button id="fold" title="Fold the folder panel">«</button>
+      </div>
+      <div class="row">
+        <button id="sel-all" title="While searching: the matching folders only">Select all</button>
+        <button id="sel-none" title="While searching: the matching folders only">Unselect all</button>
+        <button id="sel-report" title="Tick exactly the work folders of the images selected in the report (Save selection there)">Select from report</button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <div id="tree"></div>
+    <div class="actions">
+      <h3>Ticked folders</h3>
+      <div class="row">
+        <button class="primary" data-run="tag" title="Tag new and changed images with the built-in WD14 tagger, then analyze the folders and update the report">1. Tag</button>
+        <label title="Also tag images whose tags are up to date (eg. after changing the model)"><input type="checkbox" id="retag"> Re-tag all images</label>
+      </div>
+      <div class="row">
+        <button data-run="analyze" title="Classify every tagged image without moving anything (creates the category folders, writes _image_analysis.jsonl), then update the report">2. Analyze</button>
+        <button data-run="outdated" title="Analyze every tagged folder with a stale or missing analysis, ticked or not, then update the report">Analyze all outdated</button>
+      </div>
+      <div class="row">
+        <button data-run="move" title="Preview which images move into which category folder (names kept). Nothing moves until you confirm">3. Move to category folders</button>
+        <button data-run="unmove" title="Preview moving the images the tool put into category folders back to the work folder, so Move can classify them again. Hand-sorted images stay">Move back to root</button>
+      </div>
+      <div class="row">
+        <button data-run="rename" title="Preview the final names of the images in their category folders. Nothing is renamed until you confirm">4. Rename</button>
+        <button data-run="restore" title="Preview renaming every tagged image back to its recorded original name, in its current folder">Restore original names</button>
+      </div>
+      <div class="row">
+        <label title="A step's first pass on a folder takes confident images only, later passes of that step also low confidence (except moveLowConfidence: false categories). Unmatched images are never touched">Steps 3 + 4
+          <select id="lowConfidenceMode"><option value="0">Low confidence: per folder (2nd pass on)</option><option value="1">Confident only</option><option value="2">Include low confidence</option></select></label>
+      </div>
+      <div class="row">
+        <label title="Never the work folder itself"><input type="checkbox" id="deleteEmptyFolders"> Delete subfolders a move empties</label>
+        <label title="Off: category folders decide the category, the rules only name images. On: the rules choose again, except protected manual categories and performer folders"><input type="checkbox" id="reclassifySorted"> Re-classify images in category folders</label>
+      </div>
+      <div class="row"><button data-run="report" title="Rebuild the report from every folder's latest analysis">Update report only</button></div>
+      <pre id="log"></pre>
+    </div>
+  </aside>
+  <section class="main">
+    <iframe id="report" hidden></iframe>
+    <div id="noreport">No report yet. Tick folders, then Tag or Analyze them.</div>
+    <div id="plan" hidden>
+      <h2 id="plan-title"></h2>
+      <p class="note" id="plan-note"></p>
+      <div id="plan-folders"></div>
+      <div class="rows"><table><tbody id="plan-rows"></tbody></table></div>
+      <div class="row"><button class="primary" id="plan-confirm"></button><button id="plan-discard">Cancel</button><span class="note" id="plan-more"></span></div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var textFields = ["root", "rulesPath", "modelsFolder", "model", "masterListPath", "characterDbPath"];
+  var numberFields = ["threshold", "characterThreshold", "batchSize", "lowConfidenceMode"];
+  var boolFields = ["retag", "deleteEmptyFolders", "reclassifySorted"];
+  var running = false;
+  var items = [], unselected = {}, verified = {}, verifiedError = null, tree = null, focusName = null;
+  // open rows (lower-case paths); every row starts collapsed
+  var expandedRows = {};
+  try { expandedRows = JSON.parse(localStorage.getItem("classifier.expanded") || "{}") || {}; } catch (e) { expandedRows = {}; }
+  function saveExpanded() { try { localStorage.setItem("classifier.expanded", JSON.stringify(expandedRows)); } catch (e) {} }
+  // the folder panel folded to a strip (« / »)
+  function setFolded(folded) {
+    $("side").classList.toggle("folded", folded);
+    try { localStorage.setItem("classifier.folded", folded ? "1" : "0"); } catch (e) {}
+  }
+  try { if (localStorage.getItem("classifier.folded") === "1") $("side").classList.add("folded"); } catch (e) {}
+  $("fold").addEventListener("click", function () { setFolded(true); });
+  $("unfold").addEventListener("click", function () { setFolded(false); });
+
+  function send(message) { window.chrome.webview.postMessage(message); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function key(name) { return name.toLowerCase(); }
+
+  // ---- settings
+  function collect() {
+    var s = {};
+    textFields.forEach(function (k) { s[k] = $(k).value.trim(); });
+    numberFields.forEach(function (k) {
+      var v = k === "batchSize" || k === "lowConfidenceMode" ? parseInt($(k).value, 10) : parseFloat($(k).value);
+      if (isFinite(v)) s[k] = v;
+    });
+    boolFields.forEach(function (k) { s[k] = $(k).checked; });
+    return s;
+  }
+  function fill(s) {
+    textFields.forEach(function (k) { $(k).value = s[k] || ""; });
+    numberFields.forEach(function (k) { $(k).value = s[k]; });
+    boolFields.forEach(function (k) { $(k).checked = !!s[k]; });
+  }
+  textFields.concat(numberFields, boolFields).forEach(function (k) {
+    $(k).addEventListener("change", function () { send({ cmd: "settings", settings: collect() }); });
+  });
+  $("root").addEventListener("keydown", function (e) { if (e.key === "Enter") $("root").blur(); });
+  document.querySelectorAll("[data-browse]").forEach(function (b) {
+    b.addEventListener("click", function () { send({ cmd: "browse", field: b.getAttribute("data-browse") }); });
+  });
+
+  // ---- status
+  function setStatus(text, kind) {
+    $("status").textContent = text || "";
+    $("status-row").className = "status" + (kind ? " " + kind : "");
+  }
+  function setRunning(state) {
+    running = state.running;
+    document.querySelectorAll("header input, header button, aside input, aside select, aside button").forEach(function (el) {
+      if (el.id !== "cancel" && el.id !== "search") el.disabled = running;
+    });
+    $("cancel").hidden = !(running && state.cancellable);
+    var bar = $("progress");
+    bar.hidden = !running;
+    if (typeof state.fraction === "number") bar.value = state.fraction; else bar.removeAttribute("value");
+  }
+  $("cancel").addEventListener("click", function () { send({ cmd: "cancel" }); setStatus("Canceling..."); });
+
+  // ---- folder tree (ImageClassifierWindow.RefreshMods / DrawModsFolder)
+  function buildTree() {
+    var root = { name: "", path: "", children: [], map: {}, desc: [] };
+    items.forEach(function (it) {
+      var node = root, path = "";
+      root.desc.push(it);
+      it.name.split("/").forEach(function (part) {
+        path = path ? path + "/" + part : part;
+        var child = node.map[key(part)];
+        if (!child) { child = { name: part, path: path, children: [], map: {}, desc: [] }; node.map[key(part)] = child; node.children.push(child); }
+        node = child;
+        node.desc.push(it);
+      });
+      node.item = it;
+    });
+    return root;
+  }
+  function words() { return $("search").value.toLowerCase().split(/\s+/).filter(Boolean); }
+  function shown(it, w) { for (var i = 0; i < w.length; i++) if (it.name.toLowerCase().indexOf(w[i]) < 0) return false; return true; }
+  function rowState(it) {
+    var s = it.images + " img · ";
+    if (!it.tagged) return { text: s + "not tagged" };
+    if (!it.analyzed) return { text: s + "tagged, not analyzed" };
+    s += "analyzed " + it.analyzed;
+    return it.stale ? { text: "(!) " + s + " · out of date", stale: it.stale } : { text: s };
+  }
+  function render() {
+    var w = words(), searching = w.length > 0, html = "";
+    var selectedCount = 0, hiddenSelected = 0, matches = 0;
+    items.forEach(function (it) {
+      var sel = !unselected[key(it.name)], vis = shown(it, w);
+      if (vis) matches++;
+      if (sel) { selectedCount++; if (!vis) hiddenSelected++; }
+    });
+    function draw(node, depth) {
+      var shownItems = node.desc.filter(function (it) { return shown(it, w); });
+      if (!shownItems.length) return;
+      var sel = shownItems.filter(function (it) { return !unselected[key(it.name)]; }).length;
+      var expanded = searching || !!expandedRows[key(node.path)];
+      var leaf = !!node.item;
+      var ver = node.desc.filter(function (it) { return verified[key(it.name)]; }).length;
+      var okClass = ver === node.desc.length ? " on" : ver ? " part" : "";
+      var okLabel = leaf ? (ver ? "✓ OK" : "OK") : ver === node.desc.length ? "✓ All" : ver ? ver + "/" + node.desc.length : "OK";
+      var st = leaf ? rowState(node.item) : { text: sel + " of " + shownItems.length + " selected" };
+      html += '<div class="tr' + (leaf ? "" : " group") + (focusName && key(focusName) === key(node.path) ? " focus" : "") + '" data-path="' + esc(node.path) + '" style="--d:' + depth + '">' +
+        '<span class="caret" data-act="fold">' + (node.children.length && !searching ? (expanded ? "▾" : "▸") : "") + "</span>" +
+        (node.children.length
+          ? '<button class="fold" data-act="expandall" title="Expand every folder under it">+</button>' +
+            '<button class="fold" data-act="collapseall" title="Collapse every folder under it">−</button>'
+          : "") +
+        '<input type="checkbox" data-act="tick"' + (sel === shownItems.length ? " checked" : "") + (sel && sel < shownItems.length ? " data-mixed" : "") + ">" +
+        '<span class="nm" title="' + esc(node.path) + '">' + esc(node.name) + "</span>" +
+        '<span class="st' + (st.stale ? " stale" : "") + '" title="' + esc(st.stale || "") + '">' + esc(st.text) + "</span>" +
+        '<button class="ok' + okClass + '" data-act="ok"' + (verifiedError ? " disabled" : "") + ' title="Mark ' + (leaf ? "this folder" : "every folder under it") +
+          ' as correctly classified (saved to _image_database.json)">' + okLabel + "</button>" +
+        '<button data-act="update" title="Analyze ' + (leaf ? "this folder" : "the folders under it") + ', then update the report">Update</button>' +
+        '<button data-act="retag" title="Tag every image of ' + (leaf ? "this folder" : "the folders under it") + ' again, analyze, then update the report">Retag</button>' +
+        (leaf ? '<button data-act="open" title="Open this folder in Explorer">Open</button>' : "") +
+        "</div>";
+      if (expanded) node.children.forEach(function (c) { draw(c, depth + 1); });
+    }
+    if (tree) tree.children.forEach(function (c) { draw(c, 0); });
+    if (!items.length) html = '<p class="empty">No work folders found under the root. A work folder is the first folder, from Assetpacks down, that has a tag file or images of its own.</p>';
+    else if (!html) html = '<p class="empty">No work folder path contains every search word.</p>';
+    if (verifiedError) html = '<p class="empty">_image_database.json: ' + esc(verifiedError) + " - fix or remove it, then Refresh before toggling OK.</p>" + html;
+    $("tree").innerHTML = html;
+    $("tree").querySelectorAll("input[data-mixed]").forEach(function (b) { b.indeterminate = true; });
+    $("count").textContent = (searching ? matches + " of " + items.length + " match · " : "") + selectedCount + " of " + items.length + " selected" +
+      (hiddenSelected ? " (" + hiddenSelected + " hidden)" : "");
+  }
+  function nodeAt(path) {
+    var node = tree;
+    path.split("/").forEach(function (part) { node = node && node.map[key(part)]; });
+    return node;
+  }
+  function saveSelection() {
+    var list = [];
+    items.forEach(function (it) { if (unselected[key(it.name)]) list.push(it.name); });
+    send({ cmd: "select", unselected: list });
+  }
+  $("tree").addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el || el.disabled) return;
+    var row = el.closest(".tr"), node = nodeAt(row.getAttribute("data-path")), act = el.getAttribute("data-act");
+    if (!node) return;
+    var names = node.desc.map(function (it) { return it.name; });
+    if (act === "fold") {
+      if (expandedRows[key(node.path)]) delete expandedRows[key(node.path)]; else expandedRows[key(node.path)] = true;
+      saveExpanded();
+      render();
+    } else if (act === "expandall" || act === "collapseall") {
+      (function walk(n) {
+        if (!n.children.length) return;
+        if (act === "expandall") expandedRows[key(n.path)] = true; else delete expandedRows[key(n.path)];
+        n.children.forEach(walk);
+      })(node);
+      saveExpanded();
+      render();
+    } else if (act === "tick") {
+      // while searching, only the matching folders below this row change
+      var w = words(), on = el.checked;
+      node.desc.forEach(function (it) { if (shown(it, w)) { if (on) delete unselected[key(it.name)]; else unselected[key(it.name)] = true; } });
+      saveSelection();
+      render();
+    } else if (act === "ok") {
+      var allOn = node.desc.every(function (it) { return verified[key(it.name)]; });
+      send({ cmd: "verify", names: names, on: !allOn });
+    } else if (act === "update") {
+      send({ cmd: "run", action: "analyze", names: names, settings: collect() });
+    } else if (act === "retag") {
+      send({ cmd: "run", action: "tag", names: names, force: true, settings: collect() });
+    } else if (act === "open") {
+      send({ cmd: "open", name: node.path });
+    }
+  });
+  $("search").addEventListener("input", render);
+  function tickShown(on) {
+    var w = words();
+    items.forEach(function (it) { if (shown(it, w)) { if (on) delete unselected[key(it.name)]; else unselected[key(it.name)] = true; } });
+    saveSelection();
+    render();
+  }
+  $("sel-all").addEventListener("click", function () { tickShown(true); });
+  $("sel-none").addEventListener("click", function () { tickShown(false); });
+  $("sel-report").addEventListener("click", function () { send({ cmd: "selectFromReport" }); });
+  $("refresh").addEventListener("click", function () { send({ cmd: "refresh" }); });
+
+  // ---- runs on the ticked folders
+  document.querySelectorAll("[data-run]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (running) return;
+      $("log").textContent = "";
+      send({ cmd: "run", action: b.getAttribute("data-run"), settings: collect() });
+    });
+  });
+
+  // ---- preview of a Move / Rename / Restore run
+  var planText = {
+    move: ["3. Move to category folders", "Move", "File names are kept, so a wrong folder is easy to fix by hand before Rename. Move back to root can later put the images the tool moved back into the work folder."],
+    unmove: ["Move back to the work folder root", "Move back", "The images the tool moved into category folders go back to the work folder under their current names, so Move can classify them again. Hand-sorted images stay; a name taken in the work folder is skipped. The earlier Move and Rename passes count as undone: the next Move takes confident images first."],
+    rename: ["4. Rename files in category folders", "Rename", "Restore original names can later restore the file names."],
+    restore: ["Restore original names", "Restore", "Keeps the CURRENT folders, including manual relocations. No folders are deleted. Occupied names, missing or changed images and unsafe names are skipped; nothing is overwritten."]
+  };
+  function showPlan(plan) {
+    $("plan").hidden = !plan;
+    if (!plan) return;
+    var t = planText[plan.action];
+    var withMoves = plan.folders.filter(function (f) { return f.count > 0; }).length;
+    $("plan-title").textContent = t[0] + " - preview: " + plan.total + " images in " + withMoves + " of " + plan.folders.length + " folders";
+    $("plan-note").textContent = t[2];
+    $("plan-folders").innerHTML = plan.folders.map(function (f) { return '<div class="pf"><b>' + esc(f.name) + "</b> - " + esc(f.summary) + "</div>"; }).join("");
+    $("plan-rows").innerHTML = plan.rows.map(function (r) {
+      return r.to == null
+        ? '<tr class="skip"><td class="f">' + esc(r.folder) + '</td><td colspan="3">skipped: ' + esc(r.from) + "</td></tr>"
+        : "<tr" + (r.low ? ' class="low"' : "") + '><td class="f">' + esc(r.folder) + "</td><td>" + esc(r.from) + "</td><td>→</td><td class=\"to\">" + esc(r.to) + "</td></tr>";
+    }).join("");
+    $("plan-more").textContent = plan.more ? plan.more + " more not listed" : "";
+    $("plan-confirm").textContent = t[1] + " " + plan.total + " images in " + withMoves + " folders";
+    $("plan-confirm").disabled = plan.total === 0;
+  }
+  $("plan-confirm").addEventListener("click", function () { send({ cmd: "confirm" }); });
+  $("plan-discard").addEventListener("click", function () { send({ cmd: "discard" }); });
+
+  // ---- host messages
+  window.chrome.webview.addEventListener("message", function (e) {
+    var m = e.data;
+    switch (m.type) {
+      case "settings": fill(m.settings); break;
+      case "state":
+        setRunning(m);
+        setStatus(m.status, m.ok ? "done" : m.error ? "err" : null);
+        break;
+      case "folders":
+        items = m.items;
+        unselected = {};
+        (m.unselected || []).forEach(function (n) { unselected[key(n)] = true; });
+        verified = {};
+        (m.verified || []).forEach(function (n) { verified[key(n)] = true; });
+        verifiedError = m.verifiedError;
+        tree = buildTree();
+        render();
+        break;
+      case "focus":
+        // the Unity window's Exe button: open the folder's parents and show it
+        focusName = m.name;
+        var parts = m.name.split("/"), path = "";
+        parts.forEach(function (p) { path = path ? path + "/" + p : p; expandedRows[key(path)] = true; });
+        saveExpanded();
+        render();
+        var row = document.querySelector('.tr.focus');
+        if (row) row.scrollIntoView({ block: "center" });
+        break;
+      case "log": $("log").textContent = (m.lines || []).join("\n"); break;
+      case "plan": showPlan(m.plan); break;
+      case "report":
+        $("report").hidden = !m.url;
+        $("noreport").hidden = !!m.url;
+        if (m.url) $("report").src = m.url;
+        break;
+    }
+  });
+  send({ cmd: "ready" });
+})();
+</script>
+</body>
+</html>

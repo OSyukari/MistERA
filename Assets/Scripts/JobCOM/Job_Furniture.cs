@@ -496,6 +496,7 @@ public class Job_Furniture : Job
         //bool validJob = true;
         //bool validNonJob = true;
         if (IsReservedAgainst(c)) return false;
+        if (c.ScopeRef != ScopeRef && !FurnitureOccupancyUtility.CanLeaveDivider(c, out _)) return false;
         if (com != null && !this.ValidCOMs.Contains(com)) return false;
         // a GenerateAP command (e.g. getmeal) is only worth heading to when it has an item to make a package from
         if (com != null) return OccupancyAllowsSeeker(c, com) && AllowsActivityCommand(c, com) && com.HasGenerateAPItems(this) && com.GetValidVariant(c, false, this) >= 0;

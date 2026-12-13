@@ -1,0 +1,7 @@
+{
+  "routes": {"receiver": "human", "performer": "human_perform"},
+  "slots": [
+    {"name": "generic", "action": "standing_intimate", "role": "receiver"},
+    {"name": "generic", "action": "standing_intimate", "role": "performer"}
+  ]
+}

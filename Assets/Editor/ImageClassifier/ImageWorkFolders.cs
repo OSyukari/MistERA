@@ -17,6 +17,7 @@ using Newtonsoft.Json.Linq;
 public static class ImageWorkFolders
 {
     public const string AssetpacksFolder = "Assetpacks";
+    public const string WorkFolderMarker = "_image_work_folder";
     /// <summary>The merged report of every work folder, in Mods/.</summary>
     public const string ReportFileName = "_image_database.html";
     /// <summary>The report page's database, in Mods/ (Mods/ itself is never scanned for def json, only the mod folders inside it):
@@ -66,9 +67,20 @@ public static class ImageWorkFolders
         return found;
     }
 
+    /// <summary>Every work folder under a folder that is not a Mods root (eg. a pack outside the game), walked like an Assetpacks folder;
+    /// the folder itself when it has a tag file or images of its own.</summary>
+    public static List<string> FindUnder(string dir)
+    {
+        var found = new List<string>();
+        dir = Path.GetFullPath(dir).TrimEnd('\\', '/');
+        if (Directory.Exists(dir)) Walk(dir, found);
+        found.Sort((x, y) => string.Compare(DisplayName(dir, x), DisplayName(dir, y), StringComparison.OrdinalIgnoreCase));
+        return found;
+    }
+
     static void Walk(string dir, List<string> found)
     {
-        if (File.Exists(Path.Combine(dir, ImageTagStore.FileName)) || HasDirectImages(dir))
+        if (File.Exists(Path.Combine(dir, WorkFolderMarker)) || File.Exists(Path.Combine(dir, ImageTagStore.FileName)) || HasDirectImages(dir))
         {
             found.Add(Path.GetFullPath(dir).TrimEnd('\\', '/'));
             return;

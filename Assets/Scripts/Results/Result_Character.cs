@@ -84,15 +84,18 @@ public class Result_Character
         public double behaviorCooldownVariation = 1.0;
 
         [JsonIgnore]
-        public string Print
-        { get
-            {
-                List<string> s = new List<string>();
-                if (type != CharaResultType.none && value != "") s.Add($"{type}{value}");
-                if (modifyStatusValue != null && modifyStatusValue.isValid) s.Add(modifyStatusValue.Print());
-                if (trainBaseStat != null && trainBaseStat.isValid) s.Add(trainBaseStat.Print());
-                return String.Join(", ", s);
-            } }
+        public string Print => FormatResult(null);
+
+        // A null override preserves the preview. An empty one omits an unchanged bar.
+        public string FormatResult(string appliedBar)
+        {
+            List<string> s = new List<string>();
+            if (appliedBar == null && type != CharaResultType.none && value != "") s.Add($"{type}{value}");
+            if (!string.IsNullOrEmpty(appliedBar)) s.Add(appliedBar);
+            if (modifyStatusValue != null && modifyStatusValue.isValid) s.Add(modifyStatusValue.Print());
+            if (trainBaseStat != null && trainBaseStat.isValid) s.Add(trainBaseStat.Print());
+            return String.Join(", ", s);
+        }
     }
 
     public class TrainBaseStat

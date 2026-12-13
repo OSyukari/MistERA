@@ -6,6 +6,7 @@ using Newtonsoft.Json;
 public class CampaignSettings
 {
     public string ID = "";
+    public List<string> playerRoleTags;
     [JsonIgnore] public string DisplayName{get{ return LocalizeDictionary.QueryThenParse(ID);}}
     [JsonIgnore] public string Tooltip { get { return LocalizeDictionary.QueryThenParse(ID+"_tooltip"); } }
     public bool isAvailable = true;
@@ -63,6 +64,8 @@ public class CampaignSettings
 public class CampaignSettings_ExtraOptions
 {
     public string ID = "";
+    /// <summary>Additional player roles for this start option only.</summary>
+    public List<string> playerRoleTags;
     public List<string> tags = new List<string> ();
     [JsonIgnore] public string DisplayName { get { return LocalizeDictionary.QueryThenParse(ID); } }
     [JsonIgnore] public string Tooltip { get { return LocalizeDictionary.QueryThenParse(ID + "_tooltip"); } }
@@ -232,6 +235,7 @@ public class CampaignOptionGroup
 public class CampaignCharacterSlotConfig
 {
     public string slotKey = "companion";
+    public List<string> roleTags;
     public bool required = false;
     /// <summary>When set, this slot always contains the named character definition.</summary>
     public string fixedBaseID = "";
@@ -295,11 +299,83 @@ public class CampaignCharacterPreset
 
 public class CampaignStartSelection
 {
+    public CampaignInheritance inheritance;
+    internal string inheritanceSummary;
     public CampaignSettings campaign;
     public CampaignSettings_ExtraOptions rootOption;
     public List<CampaignSettings_ExtraOptions> selectedOptions = new List<CampaignSettings_ExtraOptions>();
     public Dictionary<string, Character_Trainable> selectedCharacters = new Dictionary<string, Character_Trainable>();
     public Dictionary<string, string> selectedChoiceIDs = new Dictionary<string, string>();
+}
+
+/// <summary>Campaign roles belong to an instance. They never replace the chosen character's identity.</summary>
+public static class CampaignRoles
+{
+    public static bool Has(Character_Trainable actor, string roleTag)
+        => !string.IsNullOrEmpty(roleTag) && actor?.campaignRoleTags?.Contains(roleTag) == true;
+
+    public static void Assign(Character_Trainable actor, CampaignStartSelection selection, string slotKey)
+    {
+        if (actor == null) return;
+        actor.campaignRoleTags = null;
+        actor.InvalidateActorTags();
+        if (slotKey == "player")
+        {
+            AddTags(actor, selection?.campaign?.playerRoleTags);
+            AddTags(actor, selection?.rootOption?.playerRoleTags);
+            if (selection?.selectedOptions != null)
+                foreach (var option in selection.selectedOptions)
+                    if (option != selection.rootOption) AddTags(actor, option?.playerRoleTags);
+            return;
+        }
+
+        // Only selected options participate. Several mutually exclusive choices reuse "companion".
+        AddSlotTags(actor, selection?.campaign?.subOptions, slotKey);
+        AddSlotTags(actor, selection?.rootOption?.subOptions, slotKey);
+        if (selection?.selectedOptions == null) return;
+        foreach (var option in selection.selectedOptions)
+            if (option != selection.rootOption) AddSlotTags(actor, option?.subOptions, slotKey);
+    }
+
+    static void AddSlotTags(Character_Trainable actor, List<CampaignOptionGroup> groups, string slotKey)
+    {
+        if (groups == null) return;
+        foreach (var group in groups)
+            if (group?.characterSlot != null && group.characterSlot.slotKey == slotKey)
+                AddTags(actor, group.characterSlot.roleTags);
+    }
+
+    static void AddTags(Character_Trainable actor, List<string> tags)
+    {
+        if (tags == null) return;
+        foreach (var tag in tags) Add(actor, tag);
+    }
+
+    static void Add(Character_Trainable actor, string tag)
+    {
+        if (string.IsNullOrWhiteSpace(tag) || Has(actor, tag)) return;
+        (actor.campaignRoleTags ??= new List<string>()).Add(tag);
+        actor.InvalidateActorTags();
+    }
+
+    // Old saves still use their original role IDs in persisted references. Leave those IDs intact.
+    public static void Migrate(Character_Trainable actor)
+    {
+        if (actor?.campaignRoleTags != null) return;
+        switch (actor?.BaseID)
+        {
+            case "JP_Sandbox_Player": Add(actor, "campaign_player"); break;
+            case "JP_Sandbox_Companion": Add(actor, "campaign_companion"); break;
+            case "ErAV_Player":
+                Add(actor, "campaign_player");
+                Add(actor, "campaign_erav_player");
+                break;
+            case "ErAV_Companion":
+                Add(actor, "campaign_companion");
+                Add(actor, "campaign_erav_companion");
+                break;
+        }
+    }
 }
 
 

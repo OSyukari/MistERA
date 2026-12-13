@@ -1,0 +1,236 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using Newtonsoft.Json.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace MistEraAutomation
+{
+    // Only installed in the automation copy. Never calls Notify, onClick.Invoke or gameplay commands.
+    public static class UiProbe
+    {
+        const BindingFlags Fields = BindingFlags.Instance | BindingFlags.NonPublic;
+        static readonly FieldInfo Valid = typeof(scr_SelectableText).GetField("isValid", Fields);
+        static readonly FieldInfo External = typeof(scr_HoverableText).GetField("tooltip_external", Fields);
+        static readonly Dictionary<int, GameObject> targets = new Dictionary<int, GameObject>();
+        static readonly Vector2[] samples = {
+            new Vector2(.5f,.5f), new Vector2(.2f,.5f), new Vector2(.8f,.5f),
+            new Vector2(.5f,.2f), new Vector2(.5f,.8f)
+        };
+        static GameObject hovered;
+
+        public static JObject Snapshot()
+        {
+            targets.Clear();
+            Canvas.ForceUpdateCanvases();
+            var roots = new JArray();
+            foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.InstanceID))
+                if (canvas.isActiveAndEnabled && canvas.isRootCanvas)
+                    roots.Add(Node(canvas.transform, ""));
+            return new JObject { ["width"] = Screen.width, ["height"] = Screen.height, ["roots"] = roots };
+        }
+
+        static JObject Node(Transform t, string parent)
+        {
+            var go = t.gameObject;
+            int id = go.GetInstanceID();
+            string path = parent + "/" + go.name + "[" + t.GetSiblingIndex() + "]";
+            var node = new JObject { ["id"] = id, ["name"] = go.name, ["path"] = path };
+            var bounds = BoundsOf(t);
+            node["bounds"] = new JArray(bounds.x, bounds.y, bounds.width, bounds.height);
+            var graphic = go.GetComponent<Graphic>();
+            node["visible"] = OnScreen(bounds) && (!graphic || Drawn(graphic));
+            var tmp = go.GetComponent<TMP_Text>();
+            if (tmp) node["text"] = tmp.GetParsedText();
+            else if (graphic is Text label) node["text"] = label.text;
+            var button = go.GetComponent<scr_SelectableText>();
+            var hover = go.GetComponent<scr_HoverableText>();
+            if (button || hover) DescribeTooltip(node, tmp, button, hover);
+            if (go.TryGetComponent<Toggle>(out var toggle)) node["toggled"] = toggle.isOn;
+            if (go.TryGetComponent<Slider>(out var slider)) node["value"] = slider.value;
+            if (go.TryGetComponent<Selectable>(out var control)) node["control"] = control.GetType().Name;
+            bool click = ExecuteEvents.CanHandleEvent<IPointerClickHandler>(go);
+            bool down = ExecuteEvents.CanHandleEvent<IPointerDownHandler>(go);
+            bool enter = ExecuteEvents.CanHandleEvent<IPointerEnterHandler>(go);
+            if (click || down || enter || button || hover || control)
+            {
+                targets[id] = go;
+                node["clickable"] = click || down;
+                node["hoverable"] = enter;
+                node["interactable"] = Enabled(go);
+                var names = new JArray();
+                foreach (var behaviour in go.GetComponents<MonoBehaviour>())
+                    if (behaviour is IEventSystemHandler) names.Add(behaviour.GetType().Name);
+                node["handlers"] = names;
+                var pointer = FindPoint(go, bounds, click || down);
+                node["hit"] = pointer != null;
+                if (pointer != null) node["point"] = new JArray(pointer.position.x, pointer.position.y);
+            }
+            var children = new JArray();
+            foreach (Transform child in t)
+                if (child.gameObject.activeInHierarchy) children.Add(Node(child, path));
+            node["children"] = children;
+            return node;
+        }
+
+        static void DescribeTooltip(JObject node, TMP_Text tmp, scr_SelectableText button, scr_HoverableText hover)
+        {
+            // Read last validated state without re-running gameplay validators or moving the system mouse.
+            var parts = new List<string>();
+            var links = new JArray();
+            if (tmp && tmp.textInfo != null)
+                for (int i = 0; i < tmp.textInfo.linkCount; i++)
+                {
+                    var link = tmp.textInfo.linkInfo[i];
+                    if (!link.textComponent || link.linkTextfirstCharacterIndex < 0 ||
+                        link.linkTextfirstCharacterIndex + link.linkTextLength > tmp.textInfo.characterCount) continue;
+                    string key = link.GetLinkID();
+                    string tip = LocalizeDictionary.HasKey(key) ? LocalizeDictionary.QueryThenParse(key) : "";
+                    links.Add(new JObject { ["id"] = key, ["text"] = link.GetLinkText(), ["tooltip"] = tip });
+                    if (!string.IsNullOrEmpty(tip)) parts.Add(tip);
+                }
+            node["links"] = links;
+            if (button)
+            {
+                node["optionId"] = button.optionID;
+                node["toggled"] = button.IsToggled;
+                node["validator"] = button.Validator?.GetType().Name;
+                node["state"] = button.Validator?.State.ToString();
+                if (button.optionID != -1 && button.Validator != null)
+                {
+                    string custom = button.GetCustomTooltip();
+                    if (!string.IsNullOrEmpty(custom)) parts.Add(custom);
+                }
+            }
+            if (hover && External.GetValue(hover) is string extra && extra.Length > 0) parts.Add(extra);
+            node["tooltip"] = string.Join("\n", parts);
+        }
+
+        static bool Enabled(GameObject go)
+        {
+            if (!go || !go.activeInHierarchy) return false;
+            var s = go.GetComponent<Selectable>();
+            if (s && (!s.isActiveAndEnabled || !s.IsInteractable())) return false;
+            var b = go.GetComponent<scr_SelectableText>();
+            return !b || (b.isActiveAndEnabled && !b.forbidNotify && b.optionID != -1 && (bool)Valid.GetValue(b));
+        }
+
+        static Rect BoundsOf(Transform t)
+        {
+            if (!(t is RectTransform rect)) return default;
+            var canvas = t.GetComponentInParent<Canvas>()?.rootCanvas;
+            var camera = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            Vector2 lo = Vector2.positiveInfinity, hi = Vector2.negativeInfinity;
+            foreach (var c in corners)
+            {
+                var point = RectTransformUtility.WorldToScreenPoint(camera, c);
+                lo = Vector2.Min(lo, point);
+                hi = Vector2.Max(hi, point);
+            }
+            return new Rect(lo, hi - lo);
+        }
+
+        static bool OnScreen(Rect bounds) => bounds.width > 0 && bounds.height > 0 &&
+            bounds.Overlaps(new Rect(0, 0, Screen.width, Screen.height));
+
+        static bool Drawn(Graphic g) => g.isActiveAndEnabled && !g.canvasRenderer.cull &&
+            g.canvasRenderer.GetInheritedAlpha() > 0 && g.color.a > 0;
+
+        static RaycastResult Ray(PointerEventData p)
+        {
+            var results = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(p, results);
+            foreach (var result in results) if (result.gameObject) return result;
+            return default;
+        }
+
+        static bool RoutesTo(GameObject target, GameObject hit, bool click)
+        {
+            if (!hit || !hit.transform.IsChildOf(target.transform)) return false;
+            if (!click) return true;
+            var handler = ExecuteEvents.GetEventHandler<IPointerClickHandler>(hit);
+            return handler ? handler == target : ExecuteEvents.GetEventHandler<IPointerDownHandler>(hit) == target;
+        }
+
+        static PointerEventData FindPoint(GameObject target, Rect bounds, bool click)
+        {
+            if (!EventSystem.current || !OnScreen(bounds)) return null;
+            var p = new PointerEventData(EventSystem.current) { pointerId = -1, button = PointerEventData.InputButton.Left };
+            foreach (var sample in samples)
+            {
+                p.position = Rect.NormalizedToPoint(bounds, sample);
+                if (!new Rect(0, 0, Screen.width, Screen.height).Contains(p.position)) continue;
+                p.pointerCurrentRaycast = Ray(p);
+                var hit = p.pointerCurrentRaycast.gameObject;
+                if (!RoutesTo(target, hit, click)) continue;
+                if (hit.TryGetComponent<Graphic>(out var graphic) && !Drawn(graphic)) continue;
+                return p;
+            }
+            return null;
+        }
+
+        static GameObject Resolve(int id)
+        {
+            if (!targets.TryGetValue(id, out var go) || !go || !go.activeInHierarchy)
+                throw new InvalidOperationException("Unknown or stale UI id. Take a new snapshot.");
+            return go;
+        }
+
+        static PointerEventData MoveTo(GameObject target, bool click)
+        {
+            Canvas.ForceUpdateCanvases();
+            var p = FindPoint(target, BoundsOf(target.transform), click);
+            if (p == null) throw new InvalidOperationException("No unblocked UI hit for " + target.name);
+            var hit = p.pointerCurrentRaycast.gameObject;
+            var common = hovered ? hovered.transform : null;
+            while (common && !hit.transform.IsChildOf(common)) common = common.parent;
+            for (var t = hovered ? hovered.transform : null; t && t != common; t = t.parent)
+                ExecuteEvents.Execute(t.gameObject, p, ExecuteEvents.pointerExitHandler);
+            hovered = p.pointerEnter = hit;
+            for (var t = hit.transform; t; t = t.parent)
+            {
+                if (t == common) break;
+                p.hovered.Add(t.gameObject);
+                ExecuteEvents.Execute(t.gameObject, p, ExecuteEvents.pointerEnterHandler);
+            }
+            for (var t = hit.transform; t; t = t.parent)
+                ExecuteEvents.Execute(t.gameObject, p, ExecuteEvents.pointerMoveHandler);
+            return p;
+        }
+
+        public static void Hover(int id) => MoveTo(Resolve(id), false);
+
+        public static void Click(int id)
+        {
+            var target = Resolve(id);
+            if (!Enabled(target)) throw new InvalidOperationException("Disabled control");
+            var p = MoveTo(target, true);
+            Canvas.ForceUpdateCanvases();
+            p.pointerCurrentRaycast = p.pointerPressRaycast = Ray(p);
+            var hit = p.pointerPressRaycast.gameObject;
+            if (!Enabled(target) || !RoutesTo(target, hit, true))
+                throw new InvalidOperationException("Control changed during hover");
+            var system = EventSystem.current;
+            if (ExecuteEvents.GetEventHandler<ISelectHandler>(hit) != system.currentSelectedGameObject)
+                system.SetSelectedGameObject(null, p);
+            p.pressPosition = p.position;
+            p.eligibleForClick = true;
+            p.clickCount = 1;
+            p.clickTime = Time.unscaledTime;
+            p.rawPointerPress = hit;
+            p.pointerClick = ExecuteEvents.GetEventHandler<IPointerClickHandler>(hit);
+            p.pointerPress = ExecuteEvents.ExecuteHierarchy(hit, p, ExecuteEvents.pointerDownHandler) ?? p.pointerClick;
+            if (p.pointerPress) ExecuteEvents.Execute(p.pointerPress, p, ExecuteEvents.pointerUpHandler);
+            if (!p.pointerClick) return; // down-only control
+            p.pointerCurrentRaycast = Ray(p);
+            if (!p.eligibleForClick || !Enabled(target) || !RoutesTo(target, p.pointerCurrentRaycast.gameObject, true) ||
+                !ExecuteEvents.Execute(p.pointerClick, p, ExecuteEvents.pointerClickHandler))
+                throw new InvalidOperationException("Pointer click did not reach the requested control");
+        }
+    }
+}

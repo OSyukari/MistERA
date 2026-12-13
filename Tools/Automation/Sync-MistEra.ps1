@@ -1,0 +1,154 @@
+#requires -Version 7.2
+# The caller holds the same exclusive lock until its Unity process has exited.
+[CmdletBinding()]
+param([switch]$Inspect, [IO.FileStream]$RunnerLock)
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+$source = [IO.Path]::GetFullPath("$PSScriptRoot\..\..")
+$workspace = 'E:\UnityProjects\MistEra_workspace'
+$project = "$workspace\Project"
+$owner = "$workspace\.sync-owner"
+$manifest = "$workspace\.sync-sha256.json"
+$template = 'Docs\TextAuthoring\Templates\kojo\response.json'
+
+function Assert-PlainPath([string]$Path) {
+    if ([IO.File]::GetAttributes($Path) -band [IO.FileAttributes]::ReparsePoint) {
+        throw "Refusing linked path: $Path"
+    }
+}
+
+function Get-ContentHash([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    try { [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)) }
+    finally { $stream.Dispose() }
+}
+
+function Get-SourceFiles([string]$Relative) {
+    $path = "$source\$Relative"
+    Assert-PlainPath $path
+    foreach ($entry in [IO.DirectoryInfo]::new($path).EnumerateFileSystemInfos()) {
+        $key = "$Relative\$($entry.Name)"
+        if ($entry.Name -match 'forbidCopy|^\.git$' -or
+            $key -match '^Assets\\(_Recovery|LLM)(\.meta)?$') { continue }
+        Assert-PlainPath $entry.FullName
+        if ($entry -is [IO.DirectoryInfo]) {
+            Get-SourceFiles $key
+        } elseif (($key -like 'Data\*' -and $entry.Extension -in '.json','.png','.webp','.jpg','.jpeg') -or
+                  ($key -like 'FontAssets\*' -and $entry.Extension -in '.ttf','.otf','.json') -or
+                  $key -eq 'Presets\Default Chara.json' -or ($key -notmatch '^(Data|FontAssets|Presets)\\')) {
+            $key
+        }
+    }
+}
+
+function Assert-PlainTree([string]$Root) {
+    Assert-PlainPath $Root
+    foreach ($entry in [IO.DirectoryInfo]::new($Root).EnumerateFileSystemInfos()) {
+        if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            throw "Refusing linked destination: $($entry.FullName)"
+        }
+        if ($entry -is [IO.DirectoryInfo]) { Assert-PlainTree $entry.FullName }
+    }
+}
+
+function Copy-VerifiedInput([string]$Key, [string]$Hash) {
+    $target = "$project\$Key"
+    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target))
+    $temp = "$workspace\$([guid]::NewGuid()).tmp"
+    [IO.File]::Copy("$source\$Key", $temp)
+    if ((Get-ContentHash $temp) -ne $Hash) { throw "Input changed while copying $Key" }
+    # Replace the directory entry instead of writing through a possible hard link.
+    [IO.File]::Move($temp, $target, $true)
+}
+
+if ($source -ne 'E:\UnityProjects\MistEra') { throw "Unexpected source $source" }
+foreach ($path in @('E:\UnityProjects', $source, $workspace, "$source\Tools", $PSScriptRoot,
+    "$source\Docs", "$source\Docs\TextAuthoring", "$source\Docs\TextAuthoring\Templates",
+    "$source\Docs\TextAuthoring\Templates\kojo", "$source\$template")) {
+    Assert-PlainPath $path
+}
+if (!$Inspect) {
+    if (!$RunnerLock -or !$RunnerLock.CanWrite -or $RunnerLock.Name -ne "$workspace\.runner.lock") {
+        throw 'Invoke through the runner with its exclusive workspace lock.'
+    }
+    Assert-PlainPath $RunnerLock.Name
+}
+if ([IO.File]::Exists($owner)) {
+    Assert-PlainPath $owner
+    if ([IO.File]::ReadAllText($owner) -cne $source) { throw 'Workspace owner mismatch.' }
+} elseif (Test-Path -LiteralPath $project) {
+    throw "Refusing existing unowned project at $project"
+}
+if (Test-Path -LiteralPath $project) {
+    Assert-PlainTree $project
+    $unityLock = "$project\Temp\UnityLockfile"
+    if ([IO.File]::Exists($unityLock)) {
+        # A crashed batch job may leave an unlocked file behind.
+        [IO.File]::Open($unityLock, 'Open', 'Read', 'None').Dispose()
+    }
+}
+if (Test-Path -LiteralPath "$source\Assets\Editor\MistEraAutomation") {
+    throw 'Reserved workspace adapter directory conflicts with source.'
+}
+$previous = @{}
+if ([IO.File]::Exists($manifest)) {
+    Assert-PlainPath $manifest
+    $previous = [IO.File]::ReadAllText($manifest) | ConvertFrom-Json -AsHashtable
+}
+$inputs = @{}
+$changed = [Collections.Generic.List[string]]::new()
+$stale = [Collections.Generic.List[string]]::new()
+$files = @('Assets','Packages','ProjectSettings','Data','FontAssets','Presets' | ForEach-Object { Get-SourceFiles $_ })
+foreach ($key in ($files + $template)) {
+    $hash = Get-ContentHash "$source\$key"
+    $inputs.Add($key, $hash)
+    $target = "$project\$key"
+    if (![IO.File]::Exists($target) -or (Get-ContentHash $target) -ne $hash) {
+        $changed.Add($key)
+    }
+}
+foreach ($folder in 'Assets','Packages','Data') {
+    $dir = "$project\$folder"
+    if (![IO.Directory]::Exists($dir)) { continue }
+    foreach ($file in [IO.Directory]::EnumerateFiles($dir,'*',[IO.SearchOption]::AllDirectories)) {
+        $key = [IO.Path]::GetRelativePath($project,$file)
+        if ($key -cmatch '^Assets\\Editor\\MistEraAutomation\\(AutomationEntry|Fixture|UiProbe|PlaySession|LogProbe|RenderProbe)\.cs$') { continue }
+        if ($key -match '\.(cs|dll|exe|asmdef|asmref|rsp|json)$' -and
+            !$previous.ContainsKey($key) -and !$inputs.ContainsKey($key)) {
+            throw "Unexpected workspace input: $key"
+        }
+    }
+}
+foreach ($key in $previous.Keys) {
+    if ($inputs.ContainsKey($key)) { continue }
+    $target = "$project\$key"
+    if ($key -notmatch '^(Assets|Packages|ProjectSettings|Data|FontAssets|Presets)\\' -or
+        $key -match '[:/]' -or [IO.Path]::GetFullPath($target) -cne $target) {
+        throw "Unsafe manifest key: $key"
+    }
+    if ([IO.File]::Exists($target)) {
+        if ((Get-ContentHash $target) -ne $previous[$key]) { throw "Modified obsolete input: $key" }
+        $stale.Add($key)
+    }
+}
+function Save-InputManifest($Map) {
+    $temp = "$workspace\$([guid]::NewGuid()).tmp"
+    [IO.File]::WriteAllText($temp, ($Map | ConvertTo-Json -Compress))
+    [IO.File]::Move($temp, $manifest, $true)
+}
+if (!$Inspect) {
+    if (![IO.File]::Exists($owner)) { [IO.File]::WriteAllText($owner, $source) }
+    # Retain stale entries until deletion succeeds, and journal new inputs before copying.
+    foreach ($key in $inputs.Keys) { $previous[$key] = $inputs[$key] }
+    Save-InputManifest $previous
+    foreach ($key in $changed) { Copy-VerifiedInput $key $inputs[$key] }
+    foreach ($key in $stale) { [IO.File]::Delete("$project\$key") }
+    Save-InputManifest $inputs
+}
+[pscustomobject]@{
+    Project = $project
+    Inspect = [bool]$Inspect
+    Files = $inputs.Count
+    Changed = $changed.Count
+    Obsolete = $stale.Count
+}

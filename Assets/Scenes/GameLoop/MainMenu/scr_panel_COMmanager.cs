@@ -3525,18 +3525,10 @@ public class scr_panel_COMmanager : scr_Menu
                 //return false;
                 return Deactivate();
             }
-            job = ap.job;
+            job = ap.FindRegisteredJobForHistory();
             if (job == null)
             {
                 tooltip = "fail 2";
-               // return false;
-                return Deactivate();
-            }
-            var job2 = scr_System_CampaignManager.current.FindJobInstanceByID(job.RefID, false);
-            if (job2 == null || job2 != job)
-            {
-                tooltip = "fail 3";
-               // return false;
                 return Deactivate();
             }
 

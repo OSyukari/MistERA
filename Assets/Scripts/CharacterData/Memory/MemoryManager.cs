@@ -705,6 +705,7 @@ public class MemoryManager
 
     public void NotifyCharaUnregister(Character_Trainable c)
     {
+        Owner?.Body?.UpdateHistoricalLinks(c, true);
         bool changed = false;
         foreach (var m in this.Entries)
         {

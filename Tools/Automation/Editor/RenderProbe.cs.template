@@ -1,0 +1,90 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace MistEraAutomation
+{
+    // The batch Editor has no screen backbuffer. Render overlay canvases into a
+    // temporary orthographic camera and restore them before the next input.
+    internal static class RenderProbe
+    {
+        internal static void Capture(string path, int width, int height)
+        {
+            if (!Application.isPlaying || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                throw new InvalidOperationException("Capture requires PlayMode with graphics enabled.");
+            if (width == 0 && height == 0) { width = Screen.width; height = Screen.height; }
+            if (width < 1 || height < 1 || width > 8192 || height > 8192 || width * height > 16777216)
+                throw new ArgumentOutOfRangeException(nameof(width), "Invalid capture size.");
+            Canvas.ForceUpdateCanvases();
+            var overlays = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.InstanceID)
+                .Where(c => c.isRootCanvas && c.isActiveAndEnabled && c.renderMode == RenderMode.ScreenSpaceOverlay)
+                .Select(c => (canvas:c, camera:c.worldCamera, distance:c.planeDistance)).ToArray();
+            if (overlays.Length == 0) throw new InvalidOperationException("No overlay UI");
+            var otherCameras = Camera.allCameras.OrderBy(c => c.depth).ToArray();
+            var previous = RenderTexture.active;
+            var target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);
+            Texture2D frame = null;
+            var go = new GameObject("Automation capture") { hideFlags = HideFlags.HideAndDontSave };
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                camera.enabled = false;
+                camera.targetTexture = target;
+                camera.orthographic = true;
+                camera.orthographicSize = height * .5f;
+                camera.clearFlags = CameraClearFlags.Depth;
+                camera.cullingMask = 0;
+                camera.transform.position = new Vector3(0,0,-10000);
+                RenderTexture.active = target;
+                GL.Clear(true, true, Color.black);
+                RenderTexture.active = previous;
+                foreach (var other in otherCameras)
+                {
+                    var original = other.targetTexture;
+                    try {
+                        if (!original) other.targetTexture = target;
+                        other.Render();
+                    } finally { other.targetTexture = original; }
+                }
+                foreach (var entry in overlays)
+                {
+                    var canvas = entry.canvas;
+                    camera.cullingMask |= 1 << canvas.gameObject.layer;
+                    canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                    canvas.worldCamera = camera;
+                    canvas.planeDistance = 100;
+                }
+                Canvas.ForceUpdateCanvases();
+                camera.Render();
+                RenderTexture.active = target;
+                frame = new Texture2D(width, height, TextureFormat.RGB24, false);
+                frame.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);
+                var rgb = frame.GetRawTextureData<byte>();
+                bool content = false;
+                for (int i = 3; i < rgb.Length; i += 3)
+                    if (rgb[i] != rgb[0] || rgb[i+1] != rgb[1] || rgb[i+2] != rgb[2]) { content = true; break; }
+                if (!content) throw new InvalidOperationException("GameView returned a uniform image.");
+                byte[] bytes = frame.EncodeToPNG();
+                if (bytes == null || bytes.Length < 33) throw new InvalidDataException("PNG encoding failed.");
+                using (var file = File.Open(path, FileMode.CreateNew, FileAccess.Write))
+                    file.Write(bytes, 0, bytes.Length);
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                foreach (var entry in overlays)
+                {
+                    entry.canvas.planeDistance = entry.distance;
+                    entry.canvas.worldCamera = entry.camera;
+                    entry.canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                }
+                UnityEngine.Object.DestroyImmediate(go);
+                Canvas.ForceUpdateCanvases();
+                RenderTexture.ReleaseTemporary(target);
+                if (frame) UnityEngine.Object.DestroyImmediate(frame);
+            }
+        }
+    }
+}

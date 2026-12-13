@@ -4,14 +4,12 @@
   "Portrait": {
     "useGlobalHandler": [
       { "path": "suzuki_misako/suzuki_misako_towel", "equip": [{ "itemTags": ["bathtowel"], "slots": ["Torso"], "visible": true }] },
-      { "path": "suzuki_misako/suzuki_misako_wedding", "equip": [{ "itemTags": ["clothing_wedding_dress"], "slots": ["Torso"], "visible": true }] },
-      { "path": "suzuki_misako/suzuki_misako_maid", "equip": [{ "itemTags": ["clothing_maid_uniform"], "slots": ["Torso"], "visible": true }] },
-      { "path": "suzuki_misako/suzuki_misako_bunnygirl", "equip": [{ "itemTags": ["clothing_bunnygirl"], "slots": ["Torso"], "visible": true }] },
+      { "path": "suzuki_misako/suzuki_misako_wedding", "outfitTags": ["clothing_wedding_dress"] },
+      { "path": "suzuki_misako/suzuki_misako_maid", "outfitTags": ["clothing_maid_uniform"] },
+      { "path": "suzuki_misako/suzuki_misako_bunnygirl", "outfitTags": ["clothing_bunnygirl"] },
       {
         "path": "suzuki_misako/suzuki_misako_swimwear",
-        "equip": [
-          { "itemTags": ["swimwear"], "slots": ["Torso", "Breasts", "Lower"], "visible": true }
-        ]
+        "outfitTags": ["swimwear"]
       },
       {
         "path": "suzuki_misako/suzuki_misako_outerwear_winter",

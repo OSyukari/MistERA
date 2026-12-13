@@ -9,15 +9,6 @@ using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-/// <summary>Scores for one image as returned by the WD14TaggerScoredPath node, or the error for that file.</summary>
-public class ComfyTagResult
-{
-    public Dictionary<string, float> rating = new Dictionary<string, float>();
-    public Dictionary<string, float> general = new Dictionary<string, float>();
-    public Dictionary<string, float> character = new Dictionary<string, float>();
-    public string error;
-}
-
 /// <summary>Face-crop emotion data for one image as returned by the MisteraFaceEmotion node.</summary>
 public class ComfyEmotionResult
 {
@@ -33,7 +24,7 @@ public class ComfyEmotionResult
 /// GET /object_info/&lt;node&gt; to check it is installed, POST /prompt with an API workflow template, then polls GET /history/&lt;id&gt;.
 /// Each node returns one JSON string at outputs.&lt;node id&gt;.&lt;outputKey&gt;[0]: { "&lt;path&gt;": { ... } | { error } }.
 /// </summary>
-public class ComfyTaggerClient : IDisposable
+public class ComfyTaggerClient : IImageTagger
 {
     static readonly TimeSpan PollInterval = TimeSpan.FromMilliseconds(250);
 
@@ -58,6 +49,14 @@ public class ComfyTaggerClient : IDisposable
     }
 
     public void Dispose() => http.Dispose();
+    public string Name => "ComfyUI";
+
+    public async Task PrepareAsync(string model, CancellationToken ct)
+    {
+        var models = await CheckNodeAsync(ct);
+        if (models.Count > 0 && !models.Contains(model))
+            throw new InvalidOperationException($"Model [{model}] is not installed in ComfyUI. Installed: {string.Join(", ", models)}");
+    }
 
     /// <summary>The template's inputs for the node (e.g. to hash them), without image_paths.</summary>
     public JObject TemplateInputs => (JObject)workflowTemplate[nodeId]["inputs"];
@@ -86,7 +85,7 @@ public class ComfyTaggerClient : IDisposable
     }
 
     /// <summary>Tags one batch of absolute paths. Every path gets a result (an error result when the whole prompt failed).</summary>
-    public async Task<Dictionary<string, ComfyTagResult>> TagBatchAsync(IReadOnlyList<string> absolutePaths, string model,
+    public async Task<Dictionary<string, ImageTagResult>> TagBatchAsync(IReadOnlyList<string> absolutePaths, string model,
         float threshold, float characterThreshold, IEnumerable<string> excludeTags, CancellationToken ct)
     {
         var inputs = new JObject
@@ -97,7 +96,7 @@ public class ComfyTaggerClient : IDisposable
             ["exclude_tags"] = string.Join(",", excludeTags),
         };
         return await RunBatchAsync(absolutePaths, inputs, "tags_json",
-            v => v.ToObject<ComfyTagResult>(), e => new ComfyTagResult { error = e }, ct);
+            v => v.ToObject<ImageTagResult>(), e => new ImageTagResult { error = e }, ct);
     }
 
     /// <summary>Emotion pass for one batch: face crop + WD14 on the crop + one VLM label (MisteraFaceEmotion).</summary>

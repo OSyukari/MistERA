@@ -184,6 +184,10 @@ public static class QuestUtility
 
         switch (scope.baseScope)
         {
+            case QuestTargetScope.CampaignRole_Unrestricted:
+                var role = EventUtility.FindCampaignRole(scope.extraScopeArguments);
+                if (role != null) list.Add(role);
+                break;
             case QuestTargetScope.BaseID_Unrestricted:
                 if (scope.extraScopeArguments.Count >= 1)
                 {

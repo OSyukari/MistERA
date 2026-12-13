@@ -32,29 +32,32 @@ public static class ResultCharaUtility
 
     public static void ApplyResult(Result_Character.Entry_Result r, I_IsJobGiver jobOwner, Character_Trainable c, ExperienceLog log = null, List<string> tooltips = null)
     {
-        int i;
+        string appliedBar = null;
+        void ApplyStat(Stats_Derived_Extended_Instance bar)
+        {
+            appliedBar = "";
+            if (bar == null || !int.TryParse(r.value, out int requested)) return;
+            float delta = bar.ApplyAndGetDelta(requested);
+            if (delta == 0) return;
+            log?.AddStats(c.RefID, bar.StoredParentID, delta);
+            if (tooltips != null)
+                appliedBar = LocalizeDictionary.QueryThenParse(bar.StoredParentID) + ExperienceLog.FormatBarChange(delta);
+        }
+
         //Debug.Log("COM_Results Result_Character from " + m.Package.targetCOM.displayName + " Apply on " + c.FirstName + " applying EntryResult "+type);
         switch (r.type)
         {
             case CharaResultType.statMod_ST:
-                if (!int.TryParse(r.value, out i) || c.Stats.Stamina == null) break;
-                i = c.Stats.Stamina.ModValue(i);
-                if (log != null && i != 0) log.AddStats(c.RefID, "stats_derived_extended_stamina", i);
+                ApplyStat(c.Stats.Stamina);
                 break;
             case CharaResultType.statMod_EN:
-                if (!int.TryParse(r.value, out i) || c.Stats.Energy == null) break;
-                i = c.Stats.Energy.ModValue(i);
-                if (log != null && i != 0) log.AddStats(c.RefID, "stats_derived_extended_energy", i);
+                ApplyStat(c.Stats.Energy);
                 break;
             case CharaResultType.statMod_HP:
-                if (!int.TryParse(r.value, out i) || c.Stats.HP == null) break;
-                i = c.Stats.HP.ModValue(i);
-                if (log != null && i != 0) log.AddStats(c.RefID, "stats_derived_extended_hp", i);
+                ApplyStat(c.Stats.HP);
                 break;
             case CharaResultType.statMod_MP:
-                if (!int.TryParse(r.value, out i) || c.Stats.MP == null) break;
-                i = c.Stats.MP.ModValue(i);
-                if (log != null && i != 0) log.AddStats(c.RefID, "stats_derived_extended_mp", i);
+                ApplyStat(c.Stats.MP);
                 break;
             case CharaResultType.redress:
                 //Debug.Log($"{c.FirstName} redress");
@@ -155,7 +158,11 @@ public static class ResultCharaUtility
             }
         }
 
-        if (tooltips != null) tooltips.Add($"{c.CallName} {r.Print}");
+        if (tooltips != null)
+        {
+            string result = r.FormatResult(appliedBar);
+            if (result.Length > 0) tooltips.Add($"{c.CallName} {result}");
+        }
 
         if (r.behaviorCooldown > 0 && r.behaviorCooldownID != "")
         {

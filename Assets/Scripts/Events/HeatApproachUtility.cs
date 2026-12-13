@@ -7,7 +7,7 @@ using System.Collections.Generic;
 /// lust still rises (her body is getting ready), he leaves her alone until he next completes any action (the refusal
 /// blacklist - typically a 15-minute break from the rest fallback) and tries again - never forcing, so she yields as her
 /// lust rises (D4, Q2). He also goes for a female masturbating alone; there the node only walks him over and witnessing
-/// her takes over: an instinct animal joins by force (SleepSexUtility.TryJoinOnEncounter -> TryForceJoinMasturbation).
+/// her triggers the same participant-owned encounter as walking in by chance.
 /// </summary>
 public static class HeatApproachUtility
 {
@@ -48,7 +48,7 @@ public static class HeatApproachUtility
     /// </summary>
     static readonly Dictionary<int, HashSet<int>> refusedBy = new Dictionary<int, HashSet<int>>();
 
-    static bool IsRefusedBy(Character_Trainable c, Character_Trainable target)
+    internal static bool IsRefusedBy(Character_Trainable c, Character_Trainable target)
         => refusedBy.TryGetValue(c.RefID, out var set) && set.Contains(target.RefID);
 
     /// <summary> ActionPackage.Execution, accepted: every actor that just completed an action forgets its refusals </summary>
@@ -89,9 +89,9 @@ public static class HeatApproachUtility
 
     /// <summary>
     /// The nearest reachable female c is attracted to and not blacklisted by (GetValidCharaCOMByTag: pathable, room access,
-    /// into stalls; confinedRooms - a prisoner's area): in heat, awake or asleep (Q3), or masturbating alone (not the
-    /// player). In heat the step comes from her Lust (D2): below Low an approach command, below High a crotch command, else
-    /// initiateSex. Masturbating: initiateSex only to walk him there - witnessing her decides (TryForceJoinMasturbation).
+    /// into stalls; confinedRooms - a prisoner's area): in heat, awake or asleep (Q3), or masturbating alone.
+    /// In heat the step comes from her Lust (D2): below Low an approach command, below High a crotch command, else
+    /// initiateSex. Masturbating: initiateSex only to walk him there - the participant decides on arrival.
     /// Starts the pursuit marker.
     /// </summary>
     public static bool TryApproach(Character_Trainable c, I_IsJobGiver locale, List<string> s, List<int> confinedRooms = null)
@@ -111,7 +111,7 @@ public static class HeatApproachUtility
         {
             var t = jobs[i].Owner;
             if (t?.Stats == null || t == c || t.IsDormant || t.Stats.Lust == null) continue;
-            bool masturbating = t != campaign.Player && IsMasturbatingAlone(t, out _);
+            bool masturbating = IsMasturbatingAlone(t, out _);
             if ((!masturbating && !IsInHeat(t)) || !Character_Relationship.IsSexuallyAttractedTo(c, t)) continue;
             if (IsRefusedBy(c, t)) continue;
             var room = t.CurrentRoom;
@@ -129,7 +129,7 @@ public static class HeatApproachUtility
         }
 
         var target = best.Owner;
-        // masturbating: only the walk - witnessing her (Map interrupt pass) joins by force
+        // masturbating: only the walk - the encounter handles the response
         string comID = IsMasturbatingAlone(target, out _)
             ? (best.allusableCOM_Contains(COM_InitiateSex) ? COM_InitiateSex : null)
             : PickStep(c, best, target);
@@ -180,7 +180,7 @@ public static class HeatApproachUtility
     /// ActionPackage refused branch (not forced): a heat step (Tag_HeatApproach), or the pursuer's initiateSex, refused by a
     /// receiver in heat. Her hidden lust still rises (COM.refusedLustGain / InitSexRefusedLustGain), he blacklists her
     /// until his next completed action. True = handled: the caller skips the refusal's relationship penalty, the refuse
-    /// event and forcing (TryResolveRefusedSexEntry). Not for a target masturbating alone - that one is forced.
+    /// event and forcing (TryResolveRefusedSexEntry). Solo encounters handle refusal separately.
     /// </summary>
     public static bool ResolveRefusal(ActionPackage ap)
     {
@@ -203,6 +203,11 @@ public static class HeatApproachUtility
     static void ApplyRefusal(Character_Trainable doer, Character_Trainable target, float gain)
     {
         if (gain != 0 && IsInHeat(target)) target.Stats.AddOrModStatus(LustHiddenID, gain);
+        RecordRefusal(doer, target);
+    }
+
+    internal static void RecordRefusal(Character_Trainable doer, Character_Trainable target)
+    {
         if (!refusedBy.TryGetValue(doer.RefID, out var set))
         {
             set = new HashSet<int>();

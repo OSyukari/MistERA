@@ -159,6 +159,23 @@ static class UnifiedReportTests
                 var empty = ImageReport.BuildReportJson(reportDir, "Mods", new List<ImageReportFolder> { entries[1] }, rules, "rules.json", DateTime.Now);
                 checks.Equal(JTokenType.Null, JObject.Parse(empty)["unused"].Type, "Unused");
             });
+
+            checks.Test("character pairing reports an unreadable MasterList and exports its commands", () =>
+            {
+                Directory.CreateDirectory(reportDir);
+                var masterList = Path.Combine(reportDir, "MasterList.json");
+                JObject Report(string path) => JObject.Parse(ImageReport.BuildReportJson(reportDir, "Mods", entries, rules,
+                    "rules.json", DateTime.Now, ImageWorkFolders.DatabaseFileName, masterListPath: path));
+
+                var missing = Report(masterList)["pairing"];
+                checks.Check(missing != null, "Pairing written without a MasterList");
+                checks.Check(((JArray)missing["errors"]).Any(e => ((string)e).StartsWith("commands not read from")), "Missing MasterList reported");
+
+                File.WriteAllText(masterList, "{\"COMs\":{\"list\":[{}, {\"ID\":\"sample_command\"}]}}");
+                var commands = (JArray)Report(masterList)["pairing"]["coms"];
+                checks.Equal(1, commands.Count, "Only commands with an ID exported");
+                checks.Equal("sample_command", (string)commands[0]["id"], "Command ID exported");
+            });
         }
         finally
         {

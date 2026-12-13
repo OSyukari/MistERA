@@ -1,0 +1,258 @@
+#requires -Version 7.2
+[CmdletBinding()]
+param(
+    [ValidateSet('Inspect','Prepare','Compile','Discover','Test','Menu','Shower','Failure','Timeout','Verify','Session')]
+    [string]$Action = 'Inspect',
+    [ValidateRange(10,7200)][int]$TimeoutSeconds = 1800,
+    [switch]$Benchmark,
+    [switch]$PendingInheritance
+)
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+if ($Benchmark -and $Action -ne 'Session') { throw 'Benchmark requires Session' }
+$source = [IO.Path]::GetFullPath("$PSScriptRoot\..\..")
+$root = 'E:\UnityProjects\MistEra_workspace'
+$project = "$root\Project"
+$profilePath = "$env:USERPROFILE\AppData\LocalLow\MistEraAutomation\Phase2"
+$testName = 'DialogueGreetingTests.DialogueGreetingEvent_CoversResponsiveChecksAllGreetingStatesAndCallback'
+if ($PendingInheritance) { $testName = 'CampaignInheritanceTests.PendingInheritance_SurvivesReloadAndConsumesOnce' }
+$sync = "$PSScriptRoot\Sync-MistEra.ps1"
+
+function Assert-PlainPath([string]$Path) {
+    while ($Path) {
+        $item = Get-Item -Force -LiteralPath $Path -ErrorAction SilentlyContinue
+        if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw "Refusing linked path $Path"
+        }
+        $Path = Split-Path -Parent $Path
+    }
+}
+
+function Get-ProtectionStamp {
+    # Compare metadata without reading personal file contents or saving filenames.
+    $hash = [Security.Cryptography.IncrementalHash]::CreateHash('SHA256')
+    $stamps = [ordered]@{}
+    try {
+        foreach ($dir in @('Assets','Data','Packages','ProjectSettings','FontAssets','Presets','Save','Mods','DebugDumps',
+                           "$env:USERPROFILE\AppData\LocalLow\Silent Forest\Mist Era")) {
+            if (![IO.Path]::IsPathRooted($dir)) { $dir = "$source\$dir" }
+            $key = Split-Path -Leaf $dir
+            if (![IO.Directory]::Exists($dir)) { $stamps[$key] = 'absent'; continue }
+            $entries = [IO.DirectoryInfo]::new($dir).GetFiles('*',[IO.SearchOption]::AllDirectories)
+            foreach ($file in ($entries | Sort-Object FullName)) {
+                $hash.AppendData([Text.Encoding]::UTF8.GetBytes("$($file.FullName)|$($file.Length)|$($file.LastWriteTimeUtc.Ticks)"))
+            }
+            $stamps[$key] = [Convert]::ToHexString($hash.GetHashAndReset())
+        }
+        $stamps
+    } finally { $hash.Dispose() }
+}
+
+function Set-ProjectIdentity {
+    $path = "$project\ProjectSettings\ProjectSettings.asset"
+    $settings = [IO.File]::ReadAllText($path)
+    foreach ($pair in @(@('companyName','Silent Forest','MistEraAutomation'),@('productName','Mist Era','Phase2'))) {
+        $pattern = '(?m)^  '+$pair[0]+': ('+$pair[1]+'|'+$pair[2]+')(?=\r?$)'
+        if ([regex]::Matches($settings,$pattern).Count -ne 1) { throw "Unexpected $($pair[0])" }
+        $settings = $settings -replace $pattern,("  "+$pair[0]+': '+$pair[2])
+    }
+    $temp = "$root\$([guid]::NewGuid()).tmp"
+    [IO.File]::WriteAllText($temp,$settings)
+    [IO.File]::Move($temp,$path,$true)
+    if (Select-String -Path "$project\ProjectSettings\UnityConnectSettings.asset" -Pattern 'm_Enabled: 1') {
+        throw 'Unity services enabled'
+    }
+    foreach ($pkg in ([xml](Get-Content -Raw "$project\Assets\packages.config")).packages.package) {
+        if (!(Test-Path -LiteralPath "$project\Assets\Packages\$($pkg.id).$($pkg.version)" -PathType Container)) {
+            throw "Missing NuGet package $($pkg.id)"
+        }
+    }
+    $adapter = "$project\Assets\Editor\MistEraAutomation"
+    [void][IO.Directory]::CreateDirectory($adapter)
+    foreach ($name in 'AutomationEntry','UiProbe','Fixture','PlaySession','LogProbe','RenderProbe') {
+        [IO.File]::Copy("$PSScriptRoot\Editor\$name.cs.template",$temp)
+        [IO.File]::Move($temp,"$adapter\$name.cs",$true)
+    }
+    foreach ($dir in 'Save','Mods','DebugDumps') { [void][IO.Directory]::CreateDirectory("$project\$dir") }
+}
+
+function Install-BurstProbe {
+    $path = "$project\Assets\Scripts\System\scr_UpdateHandler.cs"
+    $body = [IO.File]::ReadAllText($path)
+    $anchors = [ordered]@{
+        'private IEnumerator SingleUpdate()' = 'private IEnumerator MeasuredRoutine()'
+        'cnManager.FreeUpdateOneStep(ref totalUpdateTime, ref updateTime, 3, 3);' = 'steps++;'
+        'cnManager.FreeUpdateOneStep(ref totalUpdateTime, ref updateTime, 2, 0);' = 'npc++;'
+    }
+    foreach ($key in $anchors.Keys) {
+        if ([regex]::Matches($body,[regex]::Escape($key)).Count -ne 1) { throw "Simulation boundary changed: $key" }
+        $replacement = $anchors[$key]
+        if ($key.StartsWith('cnManager')) { $replacement = "$key $replacement" }
+        $body = $body.Replace($key,$replacement)
+    }
+    $temp = "$root\$([guid]::NewGuid()).tmp"
+    [IO.File]::WriteAllText($temp,$body + [Environment]::NewLine + [IO.File]::ReadAllText("$PSScriptRoot\Editor\Burst.cs.template"))
+    [IO.File]::Move($temp,$path,$true)
+}
+
+function Assert-EditorIdle {
+    foreach ($instance in Get-CimInstance Win32_Process -Filter "Name='Unity.exe'") {
+        if (!$instance.CommandLine -or ($instance.CommandLine.Replace('/','\')).Contains($project,[StringComparison]::OrdinalIgnoreCase)) {
+            throw "Unverified or busy Editor PID $($instance.ProcessId)"
+        }
+    }
+}
+
+function Invoke-EditorStep([string]$Step) {
+    Assert-EditorIdle
+    $identity = Get-Content "$project\ProjectSettings\ProjectSettings.asset"
+    if ($identity -cnotcontains '  companyName: MistEraAutomation' -or $identity -cnotcontains '  productName: Phase2') {
+        throw 'Unexpected workspace identity'
+    }
+    $log = "$run\$Step.log"
+    $xml = "$run\$Step.xml"
+    $info = [Diagnostics.ProcessStartInfo]::new($editor)
+    $info.UseShellExecute = $false
+    $info.CreateNoWindow = $true
+    $info.WorkingDirectory = $project
+    $info.Environment['MISTERA_PROJECT'] = $project
+    $info.Environment['MISTERA_PROFILE'] = $profilePath
+    $info.Environment['UPM_CACHE_ROOT'] = "$root\Cache\UPM"
+    $info.Environment['GIT_TERMINAL_PROMPT'] = '0'
+    $arguments = @('-batchmode','-nographics','-projectPath',$project,'-logFile',$log,
+                   '-disable-assembly-updater')
+    if ($Step -eq 'Session') {
+        $info.Environment['MISTERA_RUN'] = $run
+        $arguments = @($arguments | Where-Object { $_ -ne '-nographics' })
+        $arguments += @('-executeMethod','MistEraAutomation.PlaySession.Start')
+    } elseif ($Step -eq 'Test') {
+        $exact = '^'+[regex]::Escape($testName)+'$'
+        $arguments += @('-runTests','-testPlatform','EditMode','-testFilter',$exact,'-testResults',$xml)
+    } else {
+        $method = if ($Step -eq 'Timeout') { 'Compile' } else { $Step }
+        $arguments += @('-executeMethod',"MistEraAutomation.Entry.$method")
+    }
+    foreach ($arg in $arguments) { $info.ArgumentList.Add($arg) }
+    $process = [Diagnostics.Process]::Start($info)
+    $result = [ordered]@{ step=$Step; pid=$process.Id; started=[datetime]::UtcNow; status='Running'; log=$log }
+    try {
+        $limit = if ($Step -eq 'Timeout') { 100 } else { 1000*$TimeoutSeconds }
+        if ($Benchmark) {
+            $deadline = [datetime]::UtcNow.AddMilliseconds($limit)
+            while (!(Test-Path "$run\ready.json") -and !$process.HasExited -and [datetime]::UtcNow -lt $deadline) {
+                Start-Sleep -Milliseconds 250
+            }
+            if (!$process.HasExited -and (Test-Path "$run\ready.json")) {
+                try { & "$PSScriptRoot\Measure-Burst.ps1" -RunId $id -Deadline $deadline -RunnerLock $lock }
+                catch {
+                    $result.status = 'BenchmarkFailed'
+                    [void]$process.WaitForExit(15000)
+                    throw
+                }
+            }
+            $limit = [int][math]::Max(0.0,($deadline - [datetime]::UtcNow).TotalMilliseconds)
+        }
+        if (!$process.WaitForExit($limit)) {
+            $result.status = 'Timeout'
+            $process.Kill($true)
+            if (!$process.WaitForExit(15000)) { throw 'Editor termination unconfirmed' }
+            throw "Timeout during $Step"
+        }
+        $body = [IO.File]::ReadAllText($log)
+        if ($Benchmark -and $process.ExitCode -eq 0 -and !(Test-Path "$run\burst.json")) {
+            throw 'Missing benchmark evidence'
+        }
+        if ($body -match 'error CS\d+|Scripts have compiler errors') { $result.status = 'CompileFailed' }
+        elseif ($body -match 'MISTERA_FAIL') { $result.status = 'AdapterFailed' }
+        elseif ($process.ExitCode -ne 0) {
+            $result.status = if ($body -match 'No valid Unity Editor license|Licensing.*Failed to activate') {
+                'LicensingFailed'
+            } elseif (Test-Path $xml) { 'TestFailed' } else { 'EditorFailed' }
+        }
+        if ($result.status -ne 'Running') {
+            throw "Unity failed during $Step. See $log"
+        }
+        if ($Step -eq 'Test') {
+            [xml]$doc = Get-Content -Raw $xml
+            $cases = $doc.SelectNodes('//test-case')
+            if ($cases.Count -ne 1 -or $cases[0].fullname -cne $testName -or $cases[0].result -ne 'Passed' -or
+                $doc.DocumentElement.result -ne 'Passed') { throw "Unexpected test result. See $xml" }
+            $result.test = $testName
+        } else {
+            if ($body -notmatch 'MISTERA_ISOLATED' -or $body -notmatch "MISTERA_OK $Step\b") { throw "Missing evidence in $log" }
+            if ($Step -eq 'Discover') {
+                if ($body -notmatch 'MISTERA_OK Discover count=([1-9]\d*)') { throw 'No tests discovered' }
+                $result.discovered = [int]$Matches[1]
+                if (!$body.Contains("MISTERA_TEST $testName")) { throw 'Expected test absent' }
+            }
+        }
+        $result.status = 'Passed'
+    } finally {
+        if ($result.status -eq 'Running') { $result.status = 'EvidenceMissingOrInvalid' }
+        if (!$process.HasExited) {
+            try { $process.Kill($true); [void]$process.WaitForExit(15000) }
+            catch { Write-Warning $_ }
+        }
+        if ($process.HasExited) { $result.exitCode = $process.ExitCode }
+        else { $result.status = 'TerminationUnconfirmed' }
+        $result.ended = [datetime]::UtcNow
+        $process.Dispose()
+        $result | ConvertTo-Json | Set-Content "$run\$Step.json"
+        [pscustomobject]$result
+    }
+}
+
+if ($source -ne 'E:\UnityProjects\MistEra') { throw 'Unexpected checkout' }
+foreach ($path in @($source,$root,$profilePath,"$root\.runner.lock","$root\Cache\UPM")) { Assert-PlainPath $path }
+$versionText = Get-Content -Raw "$source\ProjectSettings\ProjectVersion.txt"
+if ($versionText -notmatch 'm_EditorVersionWithRevision: ([\w.]+) \(([a-f0-9]+)\)') { throw 'Missing Unity revision' }
+$version = $Matches[1]
+$revision = $Matches[2]
+$editor = "D:\Unity\Editors\$version\Editor\Unity.exe"
+if ((Get-Item $editor).VersionInfo.ProductVersion -ne "$($version)_$revision") { throw 'Wrong Unity version' }
+$framework = (Get-Content -Raw "$source\Packages\manifest.json" | ConvertFrom-Json).dependencies.'com.unity.test-framework'
+if ($framework -ne (Get-Content -Raw "$source\Packages\packages-lock.json" | ConvertFrom-Json).dependencies.'com.unity.test-framework'.version) {
+    throw 'Test Framework lock mismatch'
+}
+$editors = @(Get-Process -Name Unity -ErrorAction SilentlyContinue)
+[pscustomobject]@{Editor=$editor; Revision=$revision; Framework=$framework; FreeGB=[math]::Round((Get-PSDrive E).Free/1GB,1); Running=@($editors | ForEach-Object Id)}
+if ($Action -eq 'Inspect') { & $sync -Inspect; return }
+$lock = [IO.File]::Open("$root\.runner.lock",'OpenOrCreate','ReadWrite','None')
+try {
+    foreach ($name in 'Runs','Reports','Fixtures','Validation','Baselines','Cache') {
+        Assert-PlainPath "$root\$name"
+        [void][IO.Directory]::CreateDirectory("$root\$name")
+    }
+    $id = [guid]::NewGuid().ToString('N')
+    $run = "$root\Runs\$id"
+    [void][IO.Directory]::CreateDirectory($run)
+    Write-Host "Run $run"
+    $before = Get-ProtectionStamp
+    $status = 'Failed'
+    try {
+        Assert-EditorIdle
+        $summary = & $sync -RunnerLock $lock
+        $summary | ConvertTo-Json | Set-Content "$run\Sync.json"
+        $summary
+        Set-ProjectIdentity
+        if ($Benchmark) { Install-BurstProbe }
+        $steps = switch ($Action) {
+            'Verify' { 'Compile','Discover','Test','Shower','Menu' }
+            'Test' { 'Discover','Test' }
+            'Prepare' { }
+            default { $Action }
+        }
+        foreach ($step in $steps) { Invoke-EditorStep $step }
+        $status = 'Passed'
+    } finally {
+        $after = Get-ProtectionStamp
+        $lost = @($editors | Where-Object HasExited | ForEach-Object Id)
+        $differences = @($before.Keys | Where-Object { $before[$_] -ne $after[$_] })
+        $protected = !$differences.Count -and !$lost.Count
+        if (!$protected) { $status = 'Inconclusive' }
+        [ordered]@{action=$Action; run=$run; status=$status; version=$version; revision=$revision; framework=$framework;
+            before=$before; after=$after; changedRoots=$differences; exitedEditors=$lost; originalEditors=@($editors | ForEach-Object Id)} |
+            ConvertTo-Json | Set-Content "$root\Reports\$id.json"
+        if (!$protected) { throw 'Protected metadata or Editor state changed during run. Investigate before retrying.' }
+    }
+} finally { $lock.Dispose() }

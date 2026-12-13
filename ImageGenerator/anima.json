@@ -1,0 +1,480 @@
+{
+  "1": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "2": {
+    "inputs": {
+      "method": "rcas",
+      "method.strength": 0.8,
+      "image": [
+        "41",
+        0
+      ]
+    },
+    "class_type": "ImageSharpenKJ",
+    "_meta": {
+      "title": "Image Sharpen KJ"
+    }
+  },
+  "5": {
+    "inputs": {
+      "prompt": [
+        "44",
+        7
+      ],
+      "insert_lora": "CHOOSE",
+      "insert_embedding": "CHOOSE",
+      "opt_model": [
+        "18",
+        0
+      ],
+      "opt_clip": [
+        "18",
+        1
+      ]
+    },
+    "class_type": "Power Prompt (rgthree)",
+    "_meta": {
+      "title": "Power Prompt (rgthree)"
+    }
+  },
+  "6": {
+    "inputs": {
+      "use_custom_resolution": false,
+      "resolution": "832x1216 (13:19) (竖屏)",
+      "custom_width": 1024,
+      "custom_height": 1024
+    },
+    "class_type": "TTResolutionSelector",
+    "_meta": {
+      "title": "TT分辨率选择器"
+    }
+  },
+  "7": {
+    "inputs": {
+      "clip_name": "Qwen3-0.6B-heretic-abliterated-uncensored.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "9": {
+    "inputs": {
+      "width": [
+        "6",
+        0
+      ],
+      "height": [
+        "6",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "10": {
+    "inputs": {
+      "upscale_method": "nearest-exact",
+      "scale_by": 1.35,
+      "samples": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "LatentUpscaleBy",
+    "_meta": {
+      "title": "Upscale Latent By"
+    }
+  },
+  "11": {
+    "inputs": {
+      "add_noise": "enable",
+      "noise_seed": [
+        "43",
+        0
+      ],
+      "steps": 18,
+      "cfg": 6,
+      "sampler_name": "er_sde",
+      "scheduler": "beta57",
+      "start_at_step": 0,
+      "end_at_step": 10,
+      "return_with_leftover_noise": "disable",
+      "model": [
+        "5",
+        1
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "19",
+        0
+      ],
+      "latent_image": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "KSamplerAdvanced",
+    "_meta": {
+      "title": "KSampler (Advanced)"
+    }
+  },
+  "12": {
+    "inputs": {
+      "text1": "worst quality,low quality,score_1,score_2,score_3,artist name,blurry,jpeg artifacts,lowres,censor, monochrome, sweat, bad hands, missing fingers, extra fingers, extra digits, fewer digits, face backlighting, backlighting",
+      "text2": "",
+      "text3": "B4d4n4t0my",
+      "delimiter": ","
+    },
+    "class_type": "ttN text3BOX_3WAYconcat",
+    "_meta": {
+      "title": "3x TXT Loader MultiConcat"
+    }
+  },
+  "13": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": false,
+        "lora": "anima\\BadAnatomy.safetensors",
+        "strength": -0.65
+      },
+      "lora_2": {
+        "on": true,
+        "lora": "anima\\Anima_in_real_update_v2_epoch_20.safetensors",
+        "strength": 0.5
+      },
+      "lora_3": {
+        "on": true,
+        "lora": "anima\\anima-base-1-masterpiece-v51.safetensors",
+        "strength": 0.5
+      },
+      "lora_4": {
+        "on": false,
+        "lora": "anima\\rda-3.safetensors",
+        "strength": 0.35
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "24",
+        0
+      ],
+      "clip": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Scene / Action / Composition LoRAs"
+    }
+  },
+  "55": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "13",
+        0
+      ],
+      "clip": [
+        "13",
+        1
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Character LoRAs"
+    }
+  },
+  "18": {
+    "inputs": {
+      "__lm_autocomplete_meta_text": {
+        "version": 1,
+        "textWidgetName": "text"
+      },
+      "text": "",
+      "loras": {
+        "__value__": []
+      },
+      "model": [
+        "55",
+        0
+      ],
+      "clip": [
+        "55",
+        1
+      ]
+    },
+    "class_type": "Lora Loader (LoraManager)",
+    "_meta": {
+      "title": "ANIMA LORA"
+    }
+  },
+  "19": {
+    "inputs": {
+      "text": [
+        "12",
+        6
+      ],
+      "clip": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "20": {
+    "inputs": {
+      "images": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "MisteraOutput"
+    }
+  },
+  "23": {
+    "inputs": {
+      "text": "$actions$"
+    },
+    "class_type": "Textbox",
+    "_meta": {
+      "title": "Actors"
+    }
+  },
+  "24": {
+    "inputs": {
+      "ckpt_name": "anima\\miaomiaoHarem_anima12.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Load Checkpoint"
+    }
+  },
+  "27": {
+    "inputs": {
+      "separator": "||",
+      "values": [
+        "23",
+        0
+      ]
+    },
+    "class_type": "StringOutputList",
+    "_meta": {
+      "title": "String OutputList"
+    }
+  },
+  "29": {
+    "inputs": {
+      "text": "$actors_complex$"
+    },
+    "class_type": "Textbox",
+    "_meta": {
+      "title": "Textbox"
+    }
+  },
+  "30": {
+    "inputs": {
+      "separator": "||",
+      "values": [
+        "29",
+        0
+      ]
+    },
+    "class_type": "StringOutputList",
+    "_meta": {
+      "title": "String OutputList"
+    }
+  },
+  "32": {
+    "inputs": {
+      "join_with": ",BREAK ",
+      "string_list": [
+        "30",
+        0
+      ]
+    },
+    "class_type": "StringListToString",
+    "_meta": {
+      "title": "String List to String"
+    }
+  },
+  "34": {
+    "inputs": {
+      "text1": [
+        "44",
+        7
+      ],
+      "text2": ", BREAK",
+      "text3": [
+        "32",
+        0
+      ],
+      "text4": ", @polki,",
+      "text5": "",
+      "text6": "",
+      "text7": "",
+      "delimiter": ""
+    },
+    "class_type": "ttN text7BOX_concat",
+    "_meta": {
+      "title": "7x TXT Loader Concat"
+    }
+  },
+  "36": {
+    "inputs": {
+      "join_with": ", ",
+      "string_list": [
+        "27",
+        0
+      ]
+    },
+    "class_type": "StringListToString",
+    "_meta": {
+      "title": "String List to String"
+    }
+  },
+  "37": {
+    "inputs": {
+      "prompt": [
+        "34",
+        7
+      ],
+      "insert_lora": "CHOOSE",
+      "insert_embedding": "CHOOSE",
+      "opt_model": [
+        "18",
+        0
+      ],
+      "opt_clip": [
+        "18",
+        1
+      ]
+    },
+    "class_type": "Power Prompt (rgthree)",
+    "_meta": {
+      "title": "Power Prompt (rgthree)"
+    }
+  },
+  "39": {
+    "inputs": {
+      "add_noise": "enable",
+      "noise_seed": [
+        "43",
+        0
+      ],
+      "steps": 22,
+      "cfg": 5,
+      "sampler_name": "er_sde",
+      "scheduler": "beta57",
+      "start_at_step": 4,
+      "end_at_step": 9999,
+      "return_with_leftover_noise": "disable",
+      "model": [
+        "37",
+        1
+      ],
+      "positive": [
+        "37",
+        0
+      ],
+      "negative": [
+        "19",
+        0
+      ],
+      "latent_image": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "KSamplerAdvanced",
+    "_meta": {
+      "title": "KSampler (Advanced)"
+    }
+  },
+  "41": {
+    "inputs": {
+      "samples": [
+        "39",
+        0
+      ],
+      "vae": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "43": {
+    "inputs": {
+      "string": "$seed$",
+      "default": 0
+    },
+    "class_type": "cg_String to Int",
+    "_meta": {
+      "title": "String to Int"
+    }
+  },
+  "44": {
+    "inputs": {
+      "text1": [
+        "54",
+        0
+      ],
+      "text2": "$composition$, $location$, $scene$, ",
+      "text3": "$actors_simple$,",
+      "text4": [
+        "36",
+        0
+      ],
+      "text5": "",
+      "text6": "",
+      "text7": "",
+      "delimiter": ""
+    },
+    "class_type": "ttN text7BOX_concat",
+    "_meta": {
+      "title": "7x TXT Loader Concat"
+    }
+  },
+  "54": {
+    "inputs": {
+      "text1": "masterpiece, best quality, score_7, score_9, absurdres, newest, very aesthetic, ultra detailed, amazing quality, highres,",
+      "text2": "best quality, score_7, score_9,sensitive,very aesthetic, ultra detailed,fair skin,explicit,high contrast,photorealistic,raw photo,photo background,",
+      "text3": "masterpiece, best quality, score_7, score_9, sensitive, absurdres, newest, very aesthetic, ultra detailed, fair skin, explicit, high contrast, amazing quality, highres, photorealistic, raw photo, photo background, ",
+      "delimiter": ","
+    },
+    "class_type": "ttN text3BOX_3WAYconcat",
+    "_meta": {
+      "title": "3x TXT Loader MultiConcat"
+    }
+  }
+}

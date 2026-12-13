@@ -21,7 +21,7 @@ public static class GlobalPortraitTemplate
     public const string ConfigFileName = "Image_Generation_Config.json";
     public const string Placeholder = "$foldername$";
     /// <summary>portrait_global key of the sex handler variant rows (doer / receiver / none)</summary>
-    public const string SexVariantKey = "SexPortraitVariantConfig";
+    public const string SexVariantKey = ImageRules.PortraitSexVariantConfigKey;
     static readonly Dictionary<string, List<string>> stateKeywords = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
     static readonly List<string> stateOrder = new List<string>();
 

@@ -43,8 +43,20 @@ public class scr_HoverableText : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     int lastTrackedIndex = -1;
 
+    // A truncated filename may lose the closing TMP link tag. Use the selector's hit area instead.
+    public bool UseButtonBounds { get; set; }
+
     private void RefreshHover()
     {
+        if (UseButtonBounds && button != null)
+        {
+            if (lastTrackedIndex != -1 || Handler == null) return;
+            lastTrackedIndex = 0;
+            Handler.NotifyExit();
+            string message = button.GetCustomTooltip();
+            if (!string.IsNullOrEmpty(message)) Handler.NotifyHover(m_TextMeshPro, message);
+            return;
+        }
         //Debug.Log("Input Mouse Position : " + Input.mousePosition.ToString());
         int linkIndex = TMP_TextUtilities.FindIntersectingLink(m_TextMeshPro, Input.mousePosition, m_Camera);
         //linkIndex = 0;  // this is bad. but. hey. what can I do ?
@@ -91,6 +103,7 @@ public class scr_HoverableText : MonoBehaviour, IPointerEnterHandler, IPointerEx
     }
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (UseButtonBounds) RefreshHover();
         updating = true;
         //Debug.Log("OnPointerEnter");
 

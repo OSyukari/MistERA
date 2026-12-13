@@ -100,7 +100,7 @@ public class ActionPackage_PathTo : ActionPackage
 
         this.targetRoomRef = targetRoomRef;
 
-        if (path == null) duration = 1;
+        if (path == null || path.Count == 0) duration = 1;
         else{
 
             if (scr_System_CentralControl.current.LogPrefs.DLog_Pathing)
@@ -133,9 +133,9 @@ public class ActionPackage_PathTo : ActionPackage
     {
         isValid = true;
 
-        if (doerRef < 1)
+        if (Doer == null)
         {
-            tooltip.Add("ActionPackage preEvaluation : no doer detected in package "+DisplayName);
+            tooltip.Add(LocalizeDictionary.QueryThenParse("ui_ap_PreEvaluate_requireDoer"));
             isValid = false;
         }
 
@@ -145,21 +145,18 @@ public class ActionPackage_PathTo : ActionPackage
             isValid = false;
         }
 
-        // inside a room divider (stall): leaving it is an explicit step first (D2 - TryLeaveDividerForJob)
-        var doerChara = scr_System_CampaignManager.current.FindInstanceByID(doerRef);
-        if (doerChara != null && doerChara.ScopeRef != -1)
+        if (Doer != null && !FurnitureOccupancyUtility.CanLeaveDivider(Doer, out var reason))
         {
-            tooltip.Add(LocalizeDictionary.QueryThenParse("ui_divider_leaveFirst").Replace("$name$", doerChara.FirstName)
-                .Replace("$furniture$", FurnitureOccupancyUtility.ScopeName(doerChara)));
+            tooltip.Add(reason);
             isValid = false;
         }
 
-        if (path == null)
+        if (isValid && (path == null || path.Count == 0))
         {
-            tooltip.Add("ActionPackage_PathTo preEvaluation: cannot find valid path between doer["+doerRef+"] and targetroom["+ TargetRoom .RefID+ "]");
+            tooltip.Add($"ActionPackage_PathTo preEvaluation: cannot find valid path between doer[{doerRef}] and targetroom[{targetRoomRef}]");
             isValid = false;
         }
-        else
+        else if (isValid && doerRef != 0)
         {
             float totalCost = 0f;
             foreach (var pp in path)
@@ -174,7 +171,7 @@ public class ActionPackage_PathTo : ActionPackage
         }
 
         //displayName = "";
-        if (tooltip.Count > 0) {
+        if (tooltip.Count > 0 && scr_System_CentralControl.current.LogPrefs.DLog_Pathing) {
             //displayName += String.Join("\n", tooltip);
             Debug.Log("actorPackage pathTo PreEvaluate: [" + String.Join("\n", tooltip) + "]");
         }
@@ -208,7 +205,7 @@ public class ActionPackage_PathTo : ActionPackage
     /// <returns></returns>
     protected override bool Request(bool rebuildPackage = true, Memory_Response forceAccept = Memory_Response.None)
     {
-        return isValid;
+        return isValid && Doer != null && FurnitureOccupancyUtility.CanLeaveDivider(Doer, out _);
     }
     protected override void PackageBegin(MessageCollect m = null)
     {
@@ -218,7 +215,9 @@ public class ActionPackage_PathTo : ActionPackage
     protected override void PackageTick(MessageCollect m = null)
     {
         base.PackageTick(m);
-        if (firstTick) CheckWorldDoors();
+        if (!firstTick || path == null || path.Count == 0) return;
+        if (FurnitureOccupancyUtility.TryLeaveDividerForTravel(Doer)) CheckWorldDoors();
+        else DisablePackage();
     }
 
     void CheckWorldDoors()
@@ -261,6 +260,7 @@ public class ActionPackage_PathTo : ActionPackage
 
         
         toggleRepeat = false;
+        if (path == null || path.Count == 0 || !FurnitureOccupancyUtility.TryLeaveDividerForTravel(Doer)) return;
 
         while (path != null && path.Count > 0)
         {
@@ -295,7 +295,7 @@ public class ActionPackage_PathTo : ActionPackage
     public override void DisablePackage(bool extraTick = false)
     {
         base.DisablePackage(extraTick);
-        while (path.Count > 0) PathPop();
+        while (path != null && path.Count > 0) PathPop();
     }
 
     /// <summary> still walking: a step left and not at the target room yet (PlayerMeetUtility) </summary>

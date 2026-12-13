@@ -105,8 +105,8 @@
                     "Entries":[
                         {
                             "keepLooking":true,
-                            "conditions":[{"validateChara":{"statID":"climaxed","operand":"eq","value":"true","target":"doer"}}],
-                            "texts":[ "com_sex_oral_P_Force_description_after_7", "com_sex_oral_P_Force_description_after_8", "com_sex_oral_P_Force_description_after_9" ]
+                            "conditions":[{"validateChara":{"statID":"climaxed","operand":"eq","value":"true","target":"doer"}}, {"validateChara":{"target":"doer","statID":"isCumReady","operand":"eq","value":"false"}}],
+                            "texts":["com_sex_oral_P_Force_description_after_7", "com_sex_oral_P_Force_description_after_8", "com_sex_oral_P_Force_description_after_9", "com_sex_oral_P_Force_description_after_10", "com_sex_oral_P_Force_description_after_11", "com_sex_oral_P_Force_description_after_12"]
                         },
                         {
                             "keepLooking":true,
@@ -117,11 +117,6 @@
                             "keepLooking":true,
                             "conditions":[ { "validateChara":{"target":"receiver", "statID":"climaxed", "operand":"eq", "value":"true" } } ],
                             "texts":[ "com_sex_oral_P_Force_description_after_2", "com_sex_oral_P_Force_description_after_5", "com_sex_oral_P_Force_description_after_6" ]
-                        },
-                        {
-                            "keepLooking":true,
-                            "conditions":[ { "validateChara":{"target":"doer", "statID":"climaxed", "operand":"eq", "value":"true" } } ],
-                            "texts":[ "com_sex_oral_P_Force_description_after_10", "com_sex_oral_P_Force_description_after_11", "com_sex_oral_P_Force_description_after_12" ]
                         }
                     ]
                 },
@@ -129,34 +124,19 @@
                 {
                     "Entries":[
                         {
-                            "keepLooking":true,
-                            "conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}],
-                            "texts":[ "com_sex_oral_P_Force_description_begin_13", "com_sex_oral_P_Force_description_begin_14", "com_sex_oral_P_Force_description_begin_15" ]
-                        },
-                        {
-                            "keepLooking":true,
-                            "conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}],
-                            "texts":[ "com_sex_oral_P_Force_description_begin_16", "com_sex_oral_P_Force_description_begin_17", "com_sex_oral_P_Force_description_begin_18" ]
-                        },
-                        {
-                            "keepLooking":true,
-                            "conditions":[{"validatePackage":{"existsMaster_NonActor":true}}],
-                            "texts":[ "com_sex_oral_P_Force_description_begin_19", "com_sex_oral_P_Force_description_begin_20", "com_sex_oral_P_Force_description_begin_21" ]
-                        },
-                        {
-                            "keepLooking":false,
-                            "conditions":[{"validatePackage":{"existsMaster_NonActor":true}}],
-                            "texts":[ "com_sex_oral_P_Force_description_begin_4", "com_sex_oral_P_Force_description_begin_5", "com_sex_oral_P_Force_description_begin_6" ]
-                        },
-                        {
                             "keepLooking":false,
                             "conditions":[{"validateChara":{"statID":"isUnconscious","operand":"eq","value":"true","target":"receiver"}}],
-                            "texts":[ "com_sex_oral_P_Force_description_begin_7", "com_sex_oral_P_Force_description_begin_8", "com_sex_oral_P_Force_description_begin_9" ]
+                            "texts":["com_sex_oral_P_Force_description_begin_13", "com_sex_oral_P_Force_description_begin_14", "com_sex_oral_P_Force_description_begin_15", "com_sex_oral_P_Force_description_begin_7", "com_sex_oral_P_Force_description_begin_8", "com_sex_oral_P_Force_description_begin_9"]
                         },
                         {
                             "keepLooking":false,
                             "conditions":[{"validateChara":{"statID":"isTimestopped","operand":"eq","value":"true","target":"receiver"}}],
-                            "texts":[ "com_sex_oral_P_Force_description_begin_10", "com_sex_oral_P_Force_description_begin_11", "com_sex_oral_P_Force_description_begin_12" ]
+                            "texts":["com_sex_oral_P_Force_description_begin_16", "com_sex_oral_P_Force_description_begin_17", "com_sex_oral_P_Force_description_begin_18", "com_sex_oral_P_Force_description_begin_10", "com_sex_oral_P_Force_description_begin_11", "com_sex_oral_P_Force_description_begin_12"]
+                        },
+                        {
+                            "keepLooking":false,
+                            "conditions":[{"validatePackage":{"existsMaster_NonActor":true}}],
+                            "texts":["com_sex_oral_P_Force_description_begin_19", "com_sex_oral_P_Force_description_begin_20", "com_sex_oral_P_Force_description_begin_21", "com_sex_oral_P_Force_description_begin_4", "com_sex_oral_P_Force_description_begin_5", "com_sex_oral_P_Force_description_begin_6"]
                         },
                         {
                             "keepLooking":true,
@@ -250,17 +230,17 @@
                 {
                     "Entries":[
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validateChara":{ "target":"receiver", "statID":"isUnconscious", "operand":"eq", "value":"true" } } ],
                             "texts":[ "com_sex_oral_P_Force_deep_description_begin_1", "com_sex_oral_P_Force_deep_description_begin_2", "com_sex_oral_P_Force_deep_description_begin_3" ]
                         },
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validateChara":{ "target":"receiver", "statID":"isTimestopped", "operand":"eq", "value":"true" } } ],
                             "texts":[ "com_sex_oral_P_Force_deep_description_begin_4", "com_sex_oral_P_Force_deep_description_begin_5", "com_sex_oral_P_Force_deep_description_begin_6" ]
                         },
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validatePackage":{ "existsMaster_NonActor":true } } ],
                             "texts":[ "com_sex_oral_P_Force_deep_description_begin_7", "com_sex_oral_P_Force_deep_description_begin_8", "com_sex_oral_P_Force_deep_description_begin_9" ]
                         },

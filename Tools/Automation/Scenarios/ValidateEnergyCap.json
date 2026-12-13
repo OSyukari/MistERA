@@ -1,0 +1,8 @@
+[
+    {"op":"expect","option":0,"name":"TEXT_LINKBTN","enabled":true},
+    {"op":"validation","arg":"start01:EnergyCap"},
+    {"op":"click","option":1,"validator":"ButtonValidator_Load"},
+    {"op":"click","validator":"ButtonValidator_LoadSave","validationFile":true,"enabled":true},
+    {"op":"state","equals":{"ready":true,"view":"View_Room","player":"John","energy":100,"maxEnergy":100,"time":"1980-08-01T07:00:00.0000000","event":false,"pending":false}},
+    {"op":"expect","validator":"ButtonValidator_validateCOM","text":"[什么都不做]","enabled":true,"tooltip":"耗时 1 分钟"}
+]

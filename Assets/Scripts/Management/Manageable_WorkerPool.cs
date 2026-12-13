@@ -530,10 +530,9 @@ public static class FallbackWorkerManager
             return null;
         }
 
-        var c = scr_System_CampaignManager.current.InstantiateCharacter_FromBaseID(templateID, pool.Room);
+        var c = scr_System_CampaignManager.current.InstantiateCharacter_FromBaseID(templateID, pool.Room, fallbackPoolID: pool.ID);
         if (c == null) return null;
 
-        c.fallbackPoolID = pool.ID;
         pool.SetAssignedMemberType(c, assignedTypeID);
         pool.SetAssignedEstablishment(c, establishment);
         c.FactionManager.SetHomeFaction(pool.ID, poolType, false);

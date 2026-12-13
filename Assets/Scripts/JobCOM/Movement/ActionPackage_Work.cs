@@ -311,6 +311,12 @@ public class ActionPackage_Work : ActionPackage_PathTo, I_RedirectedLaunch
         switch (target != null ? target.state : WorkState.None)
         {
             case WorkState.GoTo:
+                if (c != null && !FurnitureOccupancyUtility.CanLeaveDivider(c, out var reason))
+                {
+                    tooltip.Add(reason);
+                    isValid = false;
+                    return false;
+                }
                 var path = scr_System_CampaignManager.current.Map.Findpath(doerRef, target.room.RefID);
                 float totalCost = 0f;
                 if (path != null) foreach (var pp in path) totalCost += pp.Tag.Cost;

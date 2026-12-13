@@ -7,8 +7,8 @@
                 "prerequisites":[
                     {
                         "refKeys":["hero"],
-                        "baseScope":"BaseID_Unrestricted",
-                        "extraScopeArguments":["ErAV_Player"],
+                        "baseScope":"CampaignRole_Unrestricted",
+                        "extraScopeArguments":["campaign_erav_player"],
                         "minTargetCount":1,
                         "maxTargetCount":1
                     },
@@ -19,7 +19,7 @@
                     },
                     {
                         "refKeys":["kanade"],
-                        "baseScope":"BaseID_Unrestricted", "extraScopeArguments":["ErAV_Companion"],
+                        "baseScope":"CampaignRole_Unrestricted", "extraScopeArguments":["campaign_erav_companion"],
                         "minTargetCount":1, "maxTargetCount":1,
                         "persistTargets":true
                     }
@@ -180,7 +180,7 @@
                     "AcceptanceMods":[
                         {
                             "Requirement_ActionPackage":{ "targetComID":"com_interaction_partyInvite", "isDoer":false },
-                            "TargetReq":{ "requireActorBaseID":["ErAV_Player"] },
+                            "TargetReq":{ "requireActorTags":["campaign_erav_player"] },
                             "Result_EvaluationPackage":{
                                 "overrideResponse":"Accept",
                                 "overrideResponseExplanation":"erav_kanade_promise_accept_reason",

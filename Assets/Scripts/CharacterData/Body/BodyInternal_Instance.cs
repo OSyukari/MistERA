@@ -74,11 +74,37 @@ public class BodyInternal_Instance : I_TraceHolder
 
     [JsonIgnore] public bool HasUnawareExperience { get { return this.unawareExperience != 0; } }
 
+    // Negative ticks cannot collide with a live memory or the rewritable generation marker (1).
+    internal const long HistoricalFirst = -1;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] internal InheritedHistory.Record inheritedFirst;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] internal InheritedHistory.Record inheritedUnaware;
+
+    internal void InheritFirst(bool unaware, string description, InheritedHistory.Record history)
+    {
+        if (unaware)
+        {
+            unawareExperience = HistoricalFirst;
+            unawareExpDesc = description;
+            unawareDescKey = unawareTargetName = unawareTargetPartID = unawareComID = "";
+            unawareComVariant = -1;
+            inheritedUnaware = history;
+        }
+        else
+        {
+            firstExperience = HistoricalFirst;
+            firstExpDesc = description;
+            inheritedFirst = history;
+            cache_firstEXP = null;
+        }
+    }
+
     /// <summary> body regenerate (Docs/Body/Plan_BodyRegenerate.md): the old organ's first / last / unaware experience records move to the new one </summary>
     public void CopyRecordsFrom(BodyInternal_Instance old)
     {
         if (old == null) return;
         firstExperience = old.firstExperience;
+        inheritedFirst = old.inheritedFirst;
+        inheritedUnaware = old.inheritedUnaware;
         lastExperience = old.lastExperience;
         firstExpDesc = old.firstExpDesc;
         lastExpDesc = old.lastExpDesc;
@@ -120,6 +146,7 @@ public class BodyInternal_Instance : I_TraceHolder
     {
         get
         {
+            if (inheritedUnaware != null && unawareExpDesc == "") return InheritedHistory.BeforeCampaign;
             var s = BuildUnawareDesc(unawareDescKey, unawareTargetName, unawareTargetPartID, unawareComID, unawareComVariant);
             return s ?? unawareExpDesc;
         }
@@ -145,7 +172,7 @@ public class BodyInternal_Instance : I_TraceHolder
     public void ClearExperienceCache() { cache_firstEXP = null; cache_lastEXP = null; }
     [JsonIgnore] public Memory_Entry FirstExperience { get
         {
-            if (firstExperience == 0) return null;
+            if (firstExperience <= 0) return null;
             if (Base.firstExperienceDesc == "") return null;
             if (cache_firstEXP == null)
             {
@@ -404,18 +431,21 @@ public class BodyInternal_Instance : I_TraceHolder
     }
     public void Draw_FirstExperience(scr_HoverableText box)
     {
-        if (Base.firstExperienceDesc == "") box.SetText("");    // this organ does not register first experience at all
-
-
-        string conscious = firstExpDesc == "" ? LocalizeDictionary.QueryThenParse(Base.firstExperienceDesc) : firstExpDesc;
+        box.SetExternalTooltip("");
+        if (Base.firstExperienceDesc == "") { box.SetText(""); return; }
+        string conscious = firstExpDesc != "" ? firstExpDesc : inheritedFirst != null
+            ? InheritedHistory.BeforeCampaign : LocalizeDictionary.QueryThenParse(Base.firstExperienceDesc);
         if (unawareExperience == 0) box.SetText(conscious);
         else if (firstExperience != 0) box.SetText($"{UnawareExperienceDesc}\n{conscious}");
         // unaware loss only: owner still believes they're a virgin
         else box.SetText(UnawareExperienceDesc + LocalizeDictionary.QueryThenParse("bodyPart_internal_unaware_marker"));
 
         var mem = FirstExperience;
-        if (mem == null && unawareExperience != 0) mem = Owner.Memory.FindEntryByDateTimeTick(unawareExperience);
-        if (mem != null) box.SetExternalTooltip(mem.ToString(false, true, true));
+        if (mem == null && unawareExperience > 0) mem = Owner.Memory.FindEntryByDateTimeTick(unawareExperience);
+        string tooltip = mem?.ToString(false, true, true) ?? "";
+        if (inheritedUnaware != null) tooltip = inheritedUnaware.AppendTooltip(tooltip, unawareExpDesc);
+        if (inheritedFirst != null) tooltip = inheritedFirst.AppendTooltip(tooltip, firstExpDesc);
+        box.SetExternalTooltip(tooltip);
     }
     public void Draw_LastExperience(scr_HoverableText box)
     {

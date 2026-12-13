@@ -97,6 +97,8 @@ public class Result_JobContainer
 
             protected void Lock(Job_Furniture job, ActionPackage package, EvaluationPackage m, Character_Trainable c)
             {
+                if (locationLock && job.IsDivider && (!FurnitureOccupancyUtility.IsInFurnitureRoom(c, job)
+                    || FurnitureOccupancyUtility.IsCarriedRef(c.RefID))) return;
                 job.SetContainer(c);
                 // restraint only: the lock gives no room (Docs/Prison/Plan_PrisonRework.md §6); its MemberType override
                 // comes from the lock command's saved choice (PrisonCommand.Resolve)

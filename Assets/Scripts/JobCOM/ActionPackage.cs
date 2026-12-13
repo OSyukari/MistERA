@@ -632,6 +632,7 @@ public abstract partial class ActionPackage
         if (doers.Count > 0) companions.Remove(doers[0]);
         string bedName = bed?.ParentInstance?.DisplayName ?? "";
         int bedJobRef = bed != null ? bed.RefID : -1;
+        var sleepFurniture = bed;
         if (bed != null && !bed.HoldsUnconscious) bed = null;
         string commandName = targetCOM.DisplayName(COMVariantID);
         int pending = 0;
@@ -642,6 +643,12 @@ public abstract partial class ActionPackage
         var playerLength = Character_Trainable.SleepLength.Scheduled;
         Character_Trainable playerWakeWith = null;
 
+        bool CanFinishSleepHere(Character_Trainable actor)
+        {
+            return sleepFurniture == null || (FurnitureOccupancyUtility.IsInFurnitureRoom(actor, sleepFurniture)
+                && actor.ScopeRef == sleepFurniture.ScopeRef && !FurnitureOccupancyUtility.IsCarriedRef(actor.RefID));
+        }
+
         void TryAskOrFinish()
         {
             if (!ready || pending != 0 || completed) return;
@@ -649,16 +656,16 @@ public abstract partial class ActionPackage
             {
                 askChecked = true;
                 bool playerStillSleeping = player != null && actors.Contains(player)
-                    && !undisturbed.Contains(player) && !diverted.Contains(player);
+                    && !undisturbed.Contains(player) && !diverted.Contains(player) && CanFinishSleepHere(player);
                 if (playerStillSleeping && !sawSilentEvent)
                 {
                     var newSleepers = new List<Character_Trainable>();
                     foreach (var c in actors)
-                        if (c != player && !undisturbed.Contains(c) && !diverted.Contains(c) && c.hasSleepNeed && !c.Stats.isSleeping)
+                        if (c != player && !undisturbed.Contains(c) && !diverted.Contains(c) && c.hasSleepNeed && !c.Stats.isSleeping && CanFinishSleepHere(c))
                             newSleepers.Add(c);
                     var asleepCompanions = new List<Character_Trainable>();
                     foreach (var c in sleeping)
-                        if (c != player && !diverted.Contains(c)) asleepCompanions.Add(c);
+                        if (c != player && !diverted.Contains(c) && CanFinishSleepHere(c)) asleepCompanions.Add(c);
                     var sleepCompanions = new List<Character_Trainable>(newSleepers);
                     sleepCompanions.AddRange(asleepCompanions);
 
@@ -689,11 +696,11 @@ public abstract partial class ActionPackage
             completed = true;
             // getting up with a companion: their length planned now, before anyone's Sleep - not when the question was
             // built (time may have passed since), so both sleeps end in the same minute
-            int playerMinutes = PlayerSleepChoice.CompanionMinutes(playerWakeWith);
+            int playerMinutes = PlayerSleepChoice.CompanionMinutes(playerWakeWith != null && CanFinishSleepHere(playerWakeWith) ? playerWakeWith : null);
             // Preserve the receiver sleeper's original timing; Enter itself is idempotent.
             foreach (var c in actors)
             {
-                if (diverted.Contains(c)) continue;
+                if (diverted.Contains(c) || !CanFinishSleepHere(c)) continue;
                 if (undisturbed.Contains(c))
                 {
                     if (bed != null) FurnitureOccupancyUtility.Enter(c, bed, OccupancyReason.Sleep);
@@ -855,6 +862,13 @@ public abstract partial class ActionPackage
             if (job_cached == null && jobRefID > -1) job_cached = scr_System_CampaignManager.current.FindJobInstanceByID(jobRefID);
             return job_cached;
         }
+    }
+
+    // Recent commands can outlive their job. Reject stale cached instances as well.
+    internal Job FindRegisteredJobForHistory()
+    {
+        var registered = scr_System_CampaignManager.current.FindJobInstanceByID(jobRefID, logMiss: false);
+        return job_cached == null || job_cached == registered ? registered : null;
     }
 
     public void SetJob(Job value)
@@ -3390,9 +3404,9 @@ public abstract partial class ActionPackage
                 var carrier = doer.Count > 0 ? doer[0] : null;
                 if (carrier != null && receiver.Count > 0 && receiver[0] != null && receiver[0].RefID == carrier.CarriedRefID)
                 {
-                    carrier.ClearCarried();
                     var carrierDivider = carrier.FurnitureLocation;
-                    if (carrierDivider != null && carrierDivider.IsDivider) FurnitureOccupancyUtility.Enter(receiver[0], carrierDivider, OccupancyReason.PutDown);
+                    if (carrierDivider == null || !carrierDivider.IsDivider) carrier.ClearCarried();
+                    else FurnitureOccupancyUtility.TryPutDownInFurniture(carrier, receiver[0], carrierDivider);
                 }
             }
             else if (targetCOM.comTags.Contains(FurnitureOccupancyUtility.Tag_PutDown))
@@ -3402,8 +3416,8 @@ public abstract partial class ActionPackage
                 var bed = job as Job_Furniture;
                 if (bed != null && carrier != null && receiver.Count > 0 && receiver[0] != null && receiver[0].RefID == carrier.CarriedRefID)
                 {
-                    carrier.ClearCarried();
-                    FurnitureOccupancyUtility.Enter(receiver[0], bed, OccupancyReason.PutDown);
+                    if (bed.HoldsUnconscious && FurnitureOccupancyUtility.HasRoomFor(bed, receiver[0].RefID))
+                        FurnitureOccupancyUtility.TryPutDownInFurniture(carrier, receiver[0], bed);
                 }
             }
             else if (targetCOM.comTags.Contains("sleep"))
@@ -4331,11 +4345,9 @@ public abstract partial class ActionPackage
     {
         // a refused upgrade (French kiss...): its parent act gets the round back right after this update step
         // (Job_Sex_Group PostUpdateTime -> ResumeUpgradeParent, injected into the running round), whatever the answer.
-        // The forced retry below validates with the parent standing in (its requireExisting), and injecting that retry
-        // sets the parent aside again (Job_Sex_Group.InjectPackage).
-        var upgradeScene = targetCOM != null && targetCOM.IsUpgrade && upgradeResumeAct != null ? job as Job_Sex_Group : null;
+        // The retry keeps track of that exact parent, even if it resumes before the refusal event dispatches.
+        var upgradeScene = targetCOM != null && targetCOM.IsUpgrade ? job as Job_Sex_Group : null;
         var upgradeParentAct = upgradeScene != null ? upgradeResumeAct : null;
-        bool upgradeParentResumed = upgradeScene != null;
 
         var targetDoer = this.doerRefs.Contains(0) ? scr_System_CampaignManager.current.Player : this.doer.Count == 1 ? this.doer[0] : null;
 
@@ -4423,7 +4435,7 @@ public abstract partial class ActionPackage
             if (showLog) failCallbacks.Add(() => scr_UpdateHandler.current.NotifyJobDescriptions(mm));// .m.Merge(mm, false));
             //failCallbacks.Add(() => scr_UpdateHandler.current.NotifyLogsSingleUpdate());
             // giving up on an upgrade: the update goes on with its parent act (same as the forced retry below)
-            if (upgradeParentResumed && targetDoer == scr_System_CampaignManager.current.Player) failCallbacks.Add(() => scr_UpdateHandler.current.ToggleCallbackUpdate());
+            if (upgradeParentAct != null && targetDoer == scr_System_CampaignManager.current.Player) failCallbacks.Add(() => scr_UpdateHandler.current.ToggleCallbackUpdate());
 
             ActionPackage forceAP = this.Copy();
             forceAP.temporaryM = mm;
@@ -4448,12 +4460,19 @@ public abstract partial class ActionPackage
                 appends.Add(forceAP.GetSuccessRateString());
                 if (targetDoer == scr_System_CampaignManager.current.Player || forceAP.SuccessRate >= 65)
                 {
-                    foreach (var c in targetReceivers)
+                    callbacks.Add(() =>
                     {
-                        callbacks.Add(() => c.Memory.AddEntry(pressured, new List<string>() { "forced" }, -1, true));
-                    }
-                    callbacks.Add(() => targetDoer.ChangeCurrentJob(job));
-                    callbacks.Add(() => job.InjectPackage( forceAP ));
+                        if (upgradeScene != null && !upgradeScene.TryInjectUpgradeRetry(forceAP, this, upgradeParentAct)) return;
+
+                        foreach (var c in targetReceivers)
+                            c.Memory.AddEntry(pressured, new List<string>() { "forced" }, -1, true);
+
+                        if (upgradeScene == null)
+                        {
+                            targetDoer.ChangeCurrentJob(job);
+                            job.InjectPackage(forceAP);
+                        }
+                    });
                     if (targetDoer == scr_System_CampaignManager.current.Player) callbacks.Add(() => scr_UpdateHandler.current.ToggleCallbackUpdate());
                 }
             }// else do not add callback

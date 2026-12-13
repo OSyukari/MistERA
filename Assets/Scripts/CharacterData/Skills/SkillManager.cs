@@ -37,6 +37,15 @@ public class SkillManager
         if (experienceLogs.ContainsKey(id)) experienceLogs[id] = 0;
     }
 
+    // Campaign creation only. Inherited XP can be fractional, and carries no round/debug grants.
+    internal void ImportExperience(string id, float value, bool replaceRemainder)
+    {
+        if (replaceRemainder || !experienceLogs.TryGetValue(id, out float previous) || value > previous)
+            experienceLogs[id] = value;
+    }
+
+    internal void RefreshInheritedSkills() => RefreshSkillsList();
+
     public void ModExperienceByID(string id, int value)
     {
         if (experienceLogs_currentRound.Count > 0) FinalizeExperience();

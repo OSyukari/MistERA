@@ -856,12 +856,10 @@ public class canvas_RoomDisplay : scr_Menu, IPointerClickHandler
             scr_System_CampaignManager.current.ChangeCurrentViewMode(ViewMode.View_Room);
             return;
         }
-        // inside a room divider (stall): leave it first - always explicit (the room buttons show why)
-        if (scr_System_CampaignManager.current.Player.ScopeRef != -1) return;
-        scr_System_CentralControl.current.AutoSave();
-
         var playerJob = scr_System_CampaignManager.current.Player.InteractionJob;
         ActionPackage_PathTo package = new ActionPackage_PathTo(playerJob, 0, room.RefID);
+        if (!package.Validate()) return;
+        scr_System_CentralControl.current.AutoSave();
         playerJob.AddPackage(new List<ActionPackage>() { package });
 
         scr_System_CampaignManager.current.FreeUpdate();
@@ -1285,13 +1283,10 @@ public class canvas_RoomDisplay : scr_Menu, IPointerClickHandler
                 this.tooltip = ttip.Replace("$time$", "0");
                 return true;
             }
-            else if (scr_System_CampaignManager.current.Player.ScopeRef != -1)
+            else if (!FurnitureOccupancyUtility.CanLeaveDivider(scr_System_CampaignManager.current.Player, out var reason))
             {
-                // inside a room divider (stall): leaving it is an explicit step first
-                var player = scr_System_CampaignManager.current.Player;
                 this.text.Toggle(true, false);
-                this.tooltip = ttip.Replace("$time$", "-") + "\n" + LocalizeDictionary.QueryThenParse("ui_divider_leaveFirst")
-                    .Replace("$name$", player.FirstName).Replace("$furniture$", FurnitureOccupancyUtility.ScopeName(player));
+                this.tooltip = ttip.Replace("$time$", "-") + "\n" + reason;
                 return false;
             }
             else if (!room.CanBeAccessedBy(scr_System_CampaignManager.current.Player))

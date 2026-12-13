@@ -1,0 +1,135 @@
+// Installed only under the isolated project's Assets/Editor.
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.TestTools.TestRunner.Api;
+using UnityEngine;
+
+namespace MistEraAutomation
+{
+    public static class Entry
+    {
+        static string expectedLog;
+
+        public static void Compile() => Run(nameof(Compile), () => "");
+
+        public static void Menu() => CheckMenu(nameof(Menu), "Tools/Recreation/Check Daily Main Type",
+            "Daily recreation main-type checks passed.");
+
+        public static void Shower() => CheckMenu(nameof(Shower), "Tools/Interactions/Check Shower Runtime",
+            "Shower runtime checks passed:");
+
+        static void CheckMenu(string name, string path, string success) => Run(name, () =>
+        {
+            expectedLog = success;
+            if (!EditorApplication.ExecuteMenuItem(path))
+                throw new InvalidOperationException("Menu unavailable: " + path);
+            if (!menuCompleted)
+                throw new InvalidOperationException("Missing completion log: " + success);
+            return "";
+        });
+
+        // Exercise a returning method that only reports failure through the log.
+        public static void Failure() => Run(nameof(Failure), () =>
+        {
+            Debug.LogError("Deliberate Phase 2 error probe");
+            return "";
+        });
+
+        public static void Discover()
+        {
+            try
+            {
+                Begin();
+                var api = ScriptableObject.CreateInstance<TestRunnerApi>();
+                api.RetrieveTestList(TestMode.EditMode, root =>
+                {
+                    try
+                    {
+                        int count = Inventory(root);
+                        if (count == 0)
+                            throw new InvalidOperationException("No EditMode cases discovered");
+                        Finish(nameof(Discover), " count=" + count);
+                    }
+                    catch (Exception e) { Fail(nameof(Discover), e); }
+                });
+            }
+            catch (Exception e) { Fail(nameof(Discover), e); }
+        }
+
+        static int Inventory(ITestAdaptor node)
+        {
+            if (!node.IsSuite)
+            {
+                Debug.Log("MISTERA_TEST " + node.FullName);
+                return 1;
+            }
+            int count = 0;
+            if (node.HasChildren)
+                foreach (var child in node.Children)
+                    count += Inventory(child);
+            return count;
+        }
+
+        static bool menuCompleted;
+        static bool loggedError;
+
+        static void Observe(string message, string stackTrace, LogType type)
+        {
+            if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+                loggedError = true;
+            if (type == LogType.Log && expectedLog != null &&
+                (expectedLog.EndsWith(":") ? message.StartsWith(expectedLog, StringComparison.Ordinal) : message == expectedLog))
+                menuCompleted = true;
+        }
+
+        static void Run(string operation, Func<string> action)
+        {
+            try
+            {
+                Begin();
+                Finish(operation, action());
+            }
+            catch (Exception e) { Fail(operation, e); }
+        }
+
+        static void RequirePath(string actual, string expected)
+        {
+            if (string.IsNullOrEmpty(actual) || string.IsNullOrEmpty(expected) ||
+                !string.Equals(Path.GetFullPath(actual).TrimEnd('/', '\\'),
+                               Path.GetFullPath(expected).TrimEnd('/', '\\'),
+                               StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException($"Unexpected path {actual}, expected {expected}");
+        }
+
+        internal static void Begin()
+        {
+            if (!Application.isBatchMode || Application.companyName != "MistEraAutomation" ||
+                Application.productName != "Phase2")
+                throw new InvalidOperationException("Expected Phase 2 batch Editor identity");
+            string project = Environment.GetEnvironmentVariable("MISTERA_PROJECT");
+            RequirePath(Directory.GetCurrentDirectory(), project);
+            RequirePath(Application.dataPath, Path.Combine(project, "Assets"));
+            RequirePath(Application.persistentDataPath, Environment.GetEnvironmentVariable("MISTERA_PROFILE"));
+            Debug.Log("MISTERA_ISOLATED");
+            menuCompleted = loggedError = false;
+            Application.logMessageReceived += Observe;
+        }
+
+        static void Finish(string operation, string details)
+        {
+            if (loggedError)
+                throw new InvalidOperationException("Editor reported an error during " + operation);
+            Application.logMessageReceived -= Observe;
+            Debug.Log("MISTERA_OK " + operation + details);
+            EditorApplication.Exit(0);
+        }
+
+        static void Fail(string operation, Exception error)
+        {
+            Application.logMessageReceived -= Observe;
+            Debug.LogError("MISTERA_FAIL " + operation + " " + error);
+            EditorApplication.Exit(1);
+        }
+    }
+}

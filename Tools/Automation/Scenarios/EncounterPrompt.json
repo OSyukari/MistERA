@@ -1,0 +1,6 @@
+[
+    {"op":"click","name":"Map"},
+    {"op":"click","text":"[走廊]","tooltipPattern":"房间内角色：[^\\s-]+ +[^\\s-]+ +[^\\s-]+","opensEvent":true},
+    {"op":"state","event":true,"equals":{"event":true,"waiting":true,"pending":true,"view":"View_Logs"},
+     "options":["[停下]","[停下并打招呼]","[继续前进]"],"narration":["John进入了走廊","John在走廊遇到了","^\\[停下\\]$","^\\[停下并打招呼\\]$","^\\[继续前进\\]$"]}
+]

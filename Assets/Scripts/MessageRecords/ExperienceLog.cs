@@ -6,6 +6,14 @@ using UnityEngine;
 
 public class ExperienceLog
 {
+    public static string FormatBarChange(double delta)
+    {
+        // Fractional caps can leave less than a hundredth. Never show a signed zero.
+        if (delta == 0) return "";
+        if (Math.Abs(delta) < 0.01) return (delta > 0 ? "+" : "") + delta.ToString("G2");
+        return delta.ToString("+0.##;-0.##");
+    }
+
     [JsonIgnore]
     public bool isPlayerLog
     {
@@ -345,8 +353,10 @@ public class ExperienceLog
                     if (kvp.Value != 0)
                     {
                         hasvalue = true;
+                        bool bar = kvp.Key == "stats_derived_extended_hp" || kvp.Key == "stats_derived_extended_mp" ||
+                                   kvp.Key == "stats_derived_extended_energy" || kvp.Key == "stats_derived_extended_stamina";
                         var format = (kvp.Key.StartsWith("relationship_", StringComparison.Ordinal) || kvp.Key.StartsWith("stats_base_", StringComparison.Ordinal)) ? "+0.##;-0.##" : "+0.#;-0.#";
-                        s += "" + LocalizeDictionary.QueryThenParse(kvp.Key) + "" + kvp.Value.ToString(format) + " ";
+                        s += LocalizeDictionary.QueryThenParse(kvp.Key) + (bar ? FormatBarChange(kvp.Value) : kvp.Value.ToString(format)) + " ";
                     }
                 }
             }

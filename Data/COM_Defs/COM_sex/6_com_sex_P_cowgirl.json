@@ -136,8 +136,13 @@
                 "description_after": {
                     "Entries": [
                         {
-                            "_comment": "Random result narration; former comment-only tiers share one text pool.",
-                            "keepLooking": true,
+                            "_comment": "Fallback when neither participant climaxed.",
+                            "requireAllPairs": true,
+                            "keepLooking": false,
+                            "conditions": [
+                                {"validateChara":{"target":"doer","statID":"climaxed","operand":"eq","value":"false"}},
+                                {"validateChara":{"target":"receiver","statID":"climaxed","operand":"eq","value":"false"}}
+                            ],
                             "texts": [
                                 "com_sex_P_cowgirl_description_after_2_1",
                                 "com_sex_P_cowgirl_description_after_2_2",
@@ -145,7 +150,7 @@
                             ]
                         },
                         {
-                            "_comment": "check cum branch, add this if doer can cum",
+                            "_comment": "Receiver ejaculated.",
                             "keepLooking": true,
                             "conditions": [
                                 {
@@ -193,7 +198,8 @@
                                         "operand": "eq",
                                         "value": "true"
                                     }
-                                }
+                                },
+                                {"validateChara":{"target":"receiver","statID":"isCumReady","operand":"eq","value":"false"}}
                             ],
                             "texts": [
                                 "com_sex_P_cowgirl_description_after_7",
@@ -207,7 +213,7 @@
                     "Entries": [
                         {
                             "_comment": "receiver unconscious",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -226,7 +232,7 @@
                         },
                         {
                             "_comment": "receiver timestopped",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -245,7 +251,7 @@
                         },
                         {
                             "_comment": "someone else (non-participant) is ordering",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validatePackage": {
@@ -260,8 +266,8 @@
                             ]
                         },
                         {
-                            "_comment": "if receiver is lewd or is estrus. blocks timestop or unconscious",
-                            "keepLooking": true,
+                            "_comment": "Receiver can act and is in estrus.",
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -270,32 +276,24 @@
                                         "operand": "eq",
                                         "value": "true"
                                     }
+                                },
+                                {
+                                    "validateChara": {
+                                        "target": "receiver",
+                                        "statID": "isInEstrus",
+                                        "operand": "eq",
+                                        "value": "true"
+                                    }
                                 }
                             ],
-                            "Entries": [
-                                {
-                                    "_comment": "receiver is estrus",
-                                    "keepLooking": false,
-                                    "conditions": [
-                                        {
-                                            "validateChara": {
-                                                "target": "receiver",
-                                                "statID": "isInEstrus",
-                                                "operand": "eq",
-                                                "value": "true"
-                                            }
-                                        }
-                                    ],
-                                    "texts": [
-                                        "com_sex_P_cowgirl_description_begin_2_1",
-                                        "com_sex_P_cowgirl_description_begin_2_2",
-                                        "com_sex_P_cowgirl_description_begin_2_3"
-                                    ]
-                                }
+                            "texts": [
+                                "com_sex_P_cowgirl_description_begin_2_1",
+                                "com_sex_P_cowgirl_description_begin_2_2",
+                                "com_sex_P_cowgirl_description_begin_2_3"
                             ]
                         },
                         {
-                            "_comment": "middle branch, no condition, always check",
+                            "_comment": "Fallback when no specific opening applies.",
                             "keepLooking": true,
                             "texts": [
                                 "com_sex_P_cowgirl_description_begin_1",
@@ -414,7 +412,7 @@
                     "Entries": [
                         {
                             "_comment": "receiver unconscious",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -433,7 +431,7 @@
                         },
                         {
                             "_comment": "receiver timestopped",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -452,7 +450,7 @@
                         },
                         {
                             "_comment": "someone else (non-participant) is ordering",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validatePackage": {
@@ -611,7 +609,7 @@
                     "Entries": [
                         {
                             "_comment": "receiver unconscious",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -630,7 +628,7 @@
                         },
                         {
                             "_comment": "receiver timestopped",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -649,7 +647,7 @@
                         },
                         {
                             "_comment": "someone else (non-participant) is ordering",
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validatePackage": {
@@ -725,10 +723,10 @@
                 "com_sex_P_cowgirl_description_begin_2_1":"$receiver.firstname$把$receiver.p$往上顶进$doer.firstname$的小穴",
                 "com_sex_P_cowgirl_description_begin_2_2":"$receiver.firstname$发着情把$receiver.p$往$doer.firstname$的阴道里撞",
 
-                "com_sex_P_cowgirl_description_after_1":"$receiver.firstname$把$receiver.p$顶进$doer.firstname$的小穴最深处",
-                "com_sex_P_cowgirl_description_after_2_1":"$doer.firstname$的小穴还裹着$receiver.p$一下下收紧",
-                "com_sex_P_cowgirl_description_after_2_2":"$doer.firstname$塌下腰把小穴留在$receiver.p$上没动",
-                "com_sex_P_cowgirl_description_after_2_3":"$receiver.p$还插在$doer.firstname$的小穴里没有拔出去",
+                "com_sex_P_cowgirl_description_after_1":"$receiver.firstname$射精时，腰背猛地一紧。",
+                "com_sex_P_cowgirl_description_after_2_1":"$doer.firstname$依旧跨坐在$receiver.firstname$身上，稳了稳重心。",
+                "com_sex_P_cowgirl_description_after_2_2":"$doer.firstname$双手撑在$receiver.firstname$身侧，稍稍放慢了节奏。",
+                "com_sex_P_cowgirl_description_after_2_3":"$doer.firstname$调整了一下坐姿，仍未与$receiver.firstname$分开。",
                 "com_sex_P_cowgirl_description_after_2_4":"$doer.firstname$摇着腰，因无法抑制的快乐而发出可爱的声音",
                 "com_sex_P_cowgirl_description_after_2_5":"$doer.firstname$大概已经习惯了，一边顺应快感被顶着，一边心甘情愿地摇晃着臀部。",
                 "com_sex_P_cowgirl_description_after_2_6":"$doer.firstname$继续不受控制地喘息着，同时吐出拒绝快感的话语。",
@@ -743,8 +741,8 @@
                 "com_sex_P_cowgirl_description_begin_3": "$doer.firstname$用自己的小穴从上面把$receiver.p$套住",
                 "com_sex_P_cowgirl_description_ongoing_1_3": "$receiver.firstname$抓住$doer.firstname$的腰把$doer.firstname$的小穴按在$receiver.p$上",
                 "com_sex_P_cowgirl_description_begin_2_3": "$receiver.firstname$按住$doer.firstname$的腰把$receiver.p$一直往上顶",
-                "com_sex_P_cowgirl_description_after_2": "$receiver.firstname$按住$doer.firstname$的腰把$doer.firstname$的胯往$receiver.p$上按",
-                "com_sex_P_cowgirl_description_after_3": "$doer.firstname$的小穴被$receiver.p$顶得更深",
+                "com_sex_P_cowgirl_description_after_2": "$receiver.firstname$在射精的瞬间屏住了呼吸。",
+                "com_sex_P_cowgirl_description_after_3": "$receiver.firstname$射精后，紧绷的肩膀渐渐放松下来。",
                 "com_sex_P_cowgirl_description_remove_2": "$doer.firstname$把小穴从$receiver.p$上面抬开",
                 "com_sex_P_cowgirl_description_remove_3": "$receiver.p$从$doer.firstname$的小穴里滑了出去",
 
@@ -757,12 +755,12 @@
                 "com_sex_P_cowgirl_description_begin_10": "$doer.firstname$依言扶着$receiver.p$对准自己的小穴坐了下去",
                 "com_sex_P_cowgirl_description_begin_11": "$doer.firstname$照着吩咐把$receiver.p$塞进自己的小穴里",
                 "com_sex_P_cowgirl_description_begin_12": "$doer.firstname$应下吩咐用自己的小穴从上面把$receiver.p$套住",
-                "com_sex_P_cowgirl_description_after_4": "$doer.firstname$的小穴把$receiver.p$绞得动弹不得",
-                "com_sex_P_cowgirl_description_after_5": "$doer.firstname$的小穴一阵阵抽紧裹住$receiver.p$",
-                "com_sex_P_cowgirl_description_after_6": "$doer.firstname$的小穴缩得死紧夹着$receiver.p$吸",
-                "com_sex_P_cowgirl_description_after_7": "$receiver.p$在$doer.firstname$的小穴里涨硬着跳",
-                "com_sex_P_cowgirl_description_after_8": "$receiver.p$顶在$doer.firstname$的小穴深处一下下地抖",
-                "com_sex_P_cowgirl_description_after_9": "$receiver.p$把$doer.firstname$的小穴撑得发紧又跳个不停",
+                "com_sex_P_cowgirl_description_after_4": "高潮来临时，$doer.firstname$一时没能坐稳，俯身撑住了身体。",
+                "com_sex_P_cowgirl_description_after_5": "$doer.firstname$在高潮中停下了动作，久久没能平复呼吸。",
+                "com_sex_P_cowgirl_description_after_6": "$doer.firstname$双膝发颤，直到高潮过去才重新坐稳。",
+                "com_sex_P_cowgirl_description_after_7": "身下的$receiver.firstname$达到了高潮，双手不由得攥紧。",
+                "com_sex_P_cowgirl_description_after_8": "$receiver.firstname$在高潮中仰起头，呼吸乱了几拍。",
+                "com_sex_P_cowgirl_description_after_9": "高潮过后，$receiver.firstname$缓缓松开了紧握的双手。",
 
                 "com_sex_P_cowgirl_overpen_description_begin_1": "$doer.firstname$扶着$receiver.p$对准自己的小穴坐下去让它捅进子宫",
                 "com_sex_P_cowgirl_overpen_description_begin_2": "$doer.firstname$对准自己的小穴坐下去让$receiver.p$顶进子宫里面",
@@ -818,10 +816,10 @@
                 "com_sex_P_cowgirl_description_begin_2_1":"Driven by lust, $doer.firstname$ sticks out their butt as if acting spoiled...",
                 "com_sex_P_cowgirl_description_begin_2_2":"$doer.firstname$ impales themselves on $receiver.firstname$'s penis like a beast, breathing heavily with the face of a female in heat...",
 
-                "com_sex_P_cowgirl_description_after_1":"At the moment of ejaculation, $receiver.firstname$ thrusts the penis deep into the erratic depths of $doer.firstname$'s vagina...",
-                "com_sex_P_cowgirl_description_after_2_1":"$doer.firstname$ trembles with every thrust, drool dripping uncontrollably from the corner of their mouth.",
-                "com_sex_P_cowgirl_description_after_2_2":"$doer.firstname$ moves their hips frantically, but seemingly far from pleasure, looking somewhat in pain.",
-                "com_sex_P_cowgirl_description_after_2_3":"Although $doer.firstname$ looks in pain, a hint of pleasure can be seen in their expression.",
+                "com_sex_P_cowgirl_description_after_1":"$receiver.firstname$ tenses up at the moment of ejaculation.",
+                "com_sex_P_cowgirl_description_after_2_1":"$doer.firstname$ steadies their weight, still astride $receiver.firstname$.",
+                "com_sex_P_cowgirl_description_after_2_2":"$doer.firstname$ braces both hands beside $receiver.firstname$ and slows down a little.",
+                "com_sex_P_cowgirl_description_after_2_3":"$doer.firstname$ shifts position without pulling away from $receiver.firstname$.",
                 "com_sex_P_cowgirl_description_after_2_4":"$doer.firstname$ shakes their waist, making cute noises from uncontrollable pleasure.",
                 "com_sex_P_cowgirl_description_after_2_5":"$doer.firstname$ seems used to it, shaking their hips willingly while yielding to the pleasure of being thrust into.",
                 "com_sex_P_cowgirl_description_after_2_6":"$doer.firstname$ continues to pant uncontrollably while spouting words denying the pleasure.",

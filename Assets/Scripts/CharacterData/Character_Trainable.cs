@@ -242,6 +242,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
 
 
     [JsonIgnore] public bool Climaxing { get { return Stats.Climaxing != null && Stats.Climaxing.Severity >= 1; } }
+    [JsonIgnore] public bool ClimaxedThisRound => Body.ClimaxStartedThisRound && !isTimeStopped;
 
     /// <summary>
     /// Return true if character is locked inside a furniture
@@ -371,6 +372,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     /// This field is empty in chara data, if chara data is re-deserealized then this field need to be manually copied
     /// </summary>
     [JsonProperty] protected string baseID = "";
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)] public List<string> campaignRoleTags;
     [JsonIgnore] public string BaseID { get { return baseID; } set {
 
             if (this.baseTemplateID == "") this.baseTemplateID = this.baseID;
@@ -557,9 +559,8 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             case "isInEstrus":  // check chara status depending on menstruation cycle, or if chara is drugged
                 //Debug.Log(FirstName + " Comparevalue isInEstrus [" + false + "] [" + operand + "] [" + value + "]");
                 return Utility.CompareValue(ReproCycle != null && ReproCycle.isEstrus, operand, value);
-            case "climaxed":    // check if chara has climaxed in current postupdatetime
-               // Debug.LogError(FirstName + " Comparevalue climaxed [" + this.Climaxing + "] [" + operand + "] [" + value + "]");
-                return Utility.CompareValue(this.Climaxing, operand, value); ;
+            case "climaxed":
+                return Utility.CompareValue(ClimaxedThisRound, operand, value);
             case "currentClimaxCount": // check chara consecutive climax count. how ? 
                 //Debug.LogError("Checking ConsecutiveClimaxCount on " + FirstName + " value is " + this.Status.ConsecutiveClimaxCount);
                 //Debug.Log(FirstName + " Comparevalue currentClimaxCount [" + this.Stats.ConsecutiveClimaxCount + "] [" + operand + "] [" + value + "]");
@@ -580,9 +581,8 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
                 //Debug.LogError(FirstName+" Comparevalue isTimestopped [" + isTimeStopped + "] [" + operand + "] [" + value + "]");
                 return Utility.CompareValue(isTimeStopped, operand, value);
 
-            case "isCumReady":  // check if chara is currently over cum threshold
-               // Debug.Log(FirstName + " Comparevalue isCumReady [" + (Stats.SexStimulation.Severity >= Stats.CumThreshold) + "] [" + operand + "] [" + value + "]");
-                return Utility.CompareValue(Body.isClimaxing(true), operand, value);
+            case "isCumReady":
+                return Utility.CompareValue(ClimaxedThisRound && Body.isClimaxing(true), operand, value);
 
             case "isFatigued":  // check if chara can act but currently low on stamina
                 return false;
@@ -1652,6 +1652,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             var genders = scr_System_CentralControl.current.GetGender(this);
             for (int i = 0; i < genders.Count; i++) tags.Add(genders[i].ToString());
             tags.AddRange(ActorKeywords);
+            if (campaignRoleTags != null) tags.AddRange(campaignRoleTags);
             cache.ContextOffset = tags.Count;
 
             if (scr_System_Time.current.TimeResume && !CanActInTimeStop) tags.Add("timeResume");
@@ -2375,7 +2376,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
             if (s != null) s.Add(ss);
             return;
         }
-        // inside a divider (stall) the current job doesn't take place in: leave it first - always explicit (D2)
+        // Leave the current divider before starting a job that needs another scope.
         if (FurnitureOccupancyUtility.TryLeaveDividerForJob(this))
         {
             if (log) ss += " | leaving " + FurnitureOccupancyUtility.ScopeName(this) + " first |";
@@ -4626,8 +4627,87 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     public void ClearRedressCache()
     {
         Wardrobe?.InvalidateWanted();
+        if (_portraitOutfitSource != null)
+        {
+            _portraitOutfitSource = null;
+            _portraitOutfit.Clear();
+        }
         if (_redressValid == null) return;
         for (int i = 0; i < _redressValid.Length; i++) _redressValid[i] = false;
+    }
+
+    [NonSerialized] List<PortraitManager.GlobalHandlerEntry> _portraitOutfit;
+    [NonSerialized] List<Item_Instance> _portraitPieces;
+    [NonSerialized] List<PortraitManager.GlobalHandlerEntry> _portraitOutfitSource;
+
+    internal bool MatchesPortraitOutfit(PortraitManager.GlobalHandlerEntry entry, List<PortraitManager.GlobalHandlerEntry> entries)
+    {
+        if (_portraitOutfitSource != entries)
+        {
+            if (_portraitOutfit == null) _portraitOutfit = new List<PortraitManager.GlobalHandlerEntry>();
+            _portraitOutfit.Clear();
+            int occupied = 0;
+            var worn = Body.EquippedItemRefs;
+            for (int i = 0; i < worn.Count; i++)
+                AddPortraitGarment(Body.ResolveEquip(worn[i]), true, entries, ref occupied);
+
+            // Newest removal first. Stowing a layer for rest prevents redressing but retains identity.
+            for (int i = (takenOffRefs?.Count ?? 0) - 1; i >= 0; i--)
+            {
+                int id = takenOffRefs[i];
+                if (id < 0 || worn.Contains(id)) continue;
+                var item = Body.ResolveEquip(id);
+                var comp = item?.Comp_Equippable;
+                if (comp == null || !Inventory.Contains(item) || Wardrobe?.OverridesLayer(comp.equipLayer) == true) continue;
+                AddPortraitGarment(item, false, entries, ref occupied);
+            }
+            if (Wardrobe != null)
+            {
+                if (_portraitPieces == null) _portraitPieces = new List<Item_Instance>();
+                Wardrobe.GetActivePieceItems(_portraitPieces);
+                for (int i = 0; i < _portraitPieces.Count; i++)
+                {
+                    var piece = _portraitPieces[i];
+                    if (!worn.Contains(piece.RefID) && !Wardrobe.IsOutgoingPiece(piece.RefID))
+                        AddPortraitGarment(piece, false, entries, ref occupied);
+                }
+                _portraitPieces.Clear();
+            }
+            _portraitOutfitSource = entries;
+        }
+        return _portraitOutfit.Contains(entry);
+    }
+
+    void AddPortraitGarment(Item_Instance item, bool worn, List<PortraitManager.GlobalHandlerEntry> entries, ref int occupied)
+    {
+        var comp = item?.Comp_Equippable;
+        if (comp == null || OutfitUtility.IsSexToy(item)) return;
+        // Three bits per layer. Ordinary underwear should not erase a removed outfit.
+        int slots = PortraitSlots(comp.equipSlot) | PortraitSlots(comp.coverSlot);
+        if (slots == 0) return;
+        int mask = slots << (3 * (int)comp.equipLayer);
+        // Outfit-defining replacements also compete across layers (e.g. Skin swimsuit vs Inner leotard).
+        // The unused None layer holds these shared slot bits.
+        if (!worn && (occupied & mask) != 0) return;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var tags = entries[i]?.outfitTags;
+            if (tags?.Count > 0 && ImageSpriteGate.ContainsAny(item.Tags, tags))
+            {
+                mask |= slots;
+                if (!worn && (occupied & slots) != 0) return;
+                if (!_portraitOutfit.Contains(entries[i])) _portraitOutfit.Add(entries[i]);
+            }
+        }
+        occupied |= mask;
+    }
+
+    static int PortraitSlots(List<BodyPartEquipSlot> slots)
+    {
+        if (slots == null) return 0;
+        return (slots.Contains(BodyPartEquipSlot.Torso) ? 1 : 0)
+             | (slots.Contains(BodyPartEquipSlot.Breasts) ? 2 : 0)
+             | (slots.Contains(BodyPartEquipSlot.Lower) ? 4 : 0);
     }
 
     internal void BuildRedressCandidates(BodyEquipLayer layer, List<Item_Instance> result,
@@ -4737,9 +4817,11 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
         ClearRedressCache();
     }
 
-    void NotePutOn(int id)
+    void NotePutOn(int id, bool lost = false)
     {
-        if (takenOffRefs != null && takenOffRefs.Remove(id)) ClearRedressCache();
+        if (takenOffRefs == null || !takenOffRefs.Remove(id)) return;
+        ClearRedressCache();
+        if (lost) PortraitManager?.InvalidateOutfitPortraits();
     }
 
     /// <summary> drop taken-off entries that are no longer owned (outfit pieces of an outfit taken off, items gone from the inventory) </summary>
@@ -4781,7 +4863,7 @@ public class Character_Trainable : ScriptableObject, I_Disposable, I_CharaGen
     public void OnInventoryItemLost(Item_Instance item)
     {
         if (item == null) return;
-        NotePutOn(item.RefID);  // gone: nothing to put back
+        NotePutOn(item.RefID, lost: true);  // gone: nothing to put back
         if (Body == null || !Body.IsEquipped(item.RefID)) return;
         if (!Body.UnequipItem(item.RefID)) return;
         var comp = item.Comp_Equippable;

@@ -1615,7 +1615,34 @@ window.REPORT = /*__REPORT_DATA__*/null;
     }
     // writes fileName next to this page: build(old text, "" when there is none) returns the new text, or throws to cancel the save.
     // say(status) reports progress; resolves true only when the file was written
+    // inside ImageClassifier.exe (WebView2) the app reads and writes the file next to this page itself: no folder picker
+    var host = window.chrome && window.chrome.webview, hostCalls = {}, hostSeq = 0;
+    if (host) host.addEventListener("message", function (e) {
+      var m = e.data;
+      if (m && m.type === "reportFile" && hostCalls[m.id]) { hostCalls[m.id](m); delete hostCalls[m.id]; }
+    });
+    function hostFile(name, text) {
+      return new Promise(function (res) {
+        var id = ++hostSeq;
+        hostCalls[id] = res;
+        host.postMessage({ cmd: "reportFile", id: id, name: name, text: text === undefined ? null : text });
+      });
+    }
     async function writeReportFile(fileName, build, say) {
+      if (host) {
+        try {
+          say("Writing " + fileName + "...");
+          var read = await hostFile(fileName);
+          if (read.error) throw new Error(read.error);
+          var wrote = await hostFile(fileName, build(read.text || ""));
+          if (wrote.error) throw new Error(wrote.error);
+          say("Saved to " + fileName);
+          return true;
+        } catch (e) {
+          say("Not saved: " + (e && e.message ? e.message : e));
+          return false;
+        }
+      }
       if (!window.showDirectoryPicker) {
         // no File System Access API (eg. Firefox): download it; it must then be moved into the page's folder by hand
         var link = document.createElement("a");

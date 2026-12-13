@@ -12,7 +12,7 @@
                 "SelfValidator": {
                     "chara_conditions": [
                         { "parameters": [ "exists" ] },
-                        { "parameters": [ "isActorBaseID", "ErAV_Player" ] },
+                        { "parameters": [ "hasCampaignRole", "campaign_erav_player" ] },
                         {
                             "requireKojoVariable": {
                                 "variableID": "erav_kanon_offer",

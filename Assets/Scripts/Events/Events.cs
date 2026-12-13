@@ -334,7 +334,9 @@ public enum TargetScope
     /// put into an MIA party (AddToPartyHidden). Exploration results with an event checking such a scope are not rolled
     /// while it misses its minTargetCount (ExpeditionUtility.CheckCast).
     /// </summary>
-    PartyMembersOfRef
+    PartyMembersOfRef,
+    /// <summary>Unique actor with the saved campaign role tag in extraScopeArguments[0], regardless of location.</summary>
+    CampaignRole_Unrestricted
 }
 
 public class EventScope_Target

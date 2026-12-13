@@ -1,0 +1,7 @@
+[
+    {"op":"state","event":true,"equals":{"event":true,"pending":true}},
+    {"op":"click","validator":"Button_OptionBtn","text":"[打招呼]","event":true},
+    {"op":"advanceLogs"},
+    {"op":"state","equals":{"ready":true,"event":false,"updating":false,"pending":false,"view":"View_Room","time":"1980-08-01T07:17:00.0000000"},
+     "elapsedMinutes":1,"narration":["^经过1分钟$","John向.+打了招呼"]}
+]

@@ -1937,6 +1937,48 @@
         ]
       },
       {
+        "ID": "OnAnimalSoloEncounter",
+        "allowDuplicate": true,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "request",
+            "question": "animal_solo_question",
+            "npcDecides": true,
+            "UISpec": { "portraitRefKey": "doer" },
+            "loadOptionsKey": "OnAnimalSoloEncounter",
+            "options": []
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "accepted",
+            "line": "animal_solo_accepted",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "refused",
+            "line": "animal_solo_refused",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "interrupted",
+            "line": "animal_solo_unavailable",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "forced_intro",
+            "line": "animal_solo_interrupted",
+            "UISpec": { "portraitRefKey": "doer" },
+            "nextEventID": "night_assault_sex",
+            "nextEntryLabel": "start"
+          },
+          { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "done", "line": "", "isLast": true }
+        ]
+      },
+      {
         "ID": "OnNPCSexApproachPlayer",
         "_comment": "An NPC's com_interaction_initiateSex reaching the player (SleepSexUtility.TryHandOffToPlayer, Docs/SleepSex/Plan_SleepSexBehaviorNodes.md §5.6). Self = the NPC, doer = NPC, picked/partner = player. C# loads the entry label: sleeping_intro (appendStrings for night_assault_sex already set) or request_q. Refusing goes by the NPC's morality (try_force_player -> forced_intro -> night_assault_sex, Docs/SleepSex/Plan_NightAssaultEvent.md), as an NPC target's refusal does (SleepSexUtility.TryResolveRefusedSexEntry).",
         "allowDuplicate": true,
@@ -2975,6 +3017,14 @@
         "sleep_restless_kept_line": "$self.name$翻了个身，强迫自己闭上眼睛，渐渐又睡了过去。",
         "npc_approach_sleeping_line": "睡梦中，你隐约感觉到被角被轻轻掀开——$doer.name$不知何时悄悄来到了你身边，带着一身燥热贴了上来。",
         "npc_approach_forced_line": "$doer.name$却不肯就此罢休，呼吸粗重，一把将你按住，毫不理会你的拒绝便贴了上来。",
+        "animal_solo_question": "$doer.name$凑到独处的$self.name$腿间，硬挺的肉棒直抵着$self.name$的臀肉蹭动。要让它加入吗？",
+        "animal_solo_accept": "接受",
+        "animal_solo_refuse": "拒绝",
+        "animal_solo_fail": "拒绝（会失败）",
+        "animal_solo_accepted": "$self.name$顺势分开双腿让出位置。$doer.name$立即贴了上来，硬挺的肉棒抵在$self.name$的臀肉间磨蹭。",
+        "animal_solo_refused": "$self.name$抬手推开了凑近的$doer.name$。它挺着硬邦邦的肉棒退开几步，停在原地没有再往前蹭。",
+        "animal_solo_unavailable": "短短片刻间现场情形有了变化。这场即将开始的交欢就此中断。",
+        "animal_solo_interrupted": "$self.name$伸手推拒$doer.name$却没能拦住。它强行压住$self.name$的腰胯，勃起的肉棒已经粗暴地顶在了臀缝间。",
         "npc_approach_request_question": "$doer.name$来到你身边，脸颊泛红，压低声音向你求欢。\n要答应吗？",
         "npc_approach_opt_accept": "答应$doer.name$",
         "npc_approach_opt_refuse": "拒绝",
@@ -3133,6 +3183,14 @@
         "sleep_restless_kept_line": "$self.name$ rolls over, forces their eyes shut, and slowly drifts off again.",
         "npc_approach_sleeping_line": "Half asleep, you feel the covers lift - $doer.name$ has slipped in beside you, pressing close with feverish heat.",
         "npc_approach_forced_line": "$doer.name$ won't take no for an answer - breathing hard, they pin you down and press against you, ignoring your refusal.",
+        "animal_solo_question": "$self.name$ pauses at the sound of footsteps. $doer.name$ is close now. Let them join?",
+        "animal_solo_accept": "Accept",
+        "animal_solo_refuse": "Refuse",
+        "animal_solo_fail": "Refuse (will fail)",
+        "animal_solo_accepted": "$self.name$ shifts over to make room for $doer.name$, who moves in close.",
+        "animal_solo_refused": "$self.name$ holds up a hand to stop $doer.name$. The animal backs off a few steps and keeps its distance.",
+        "animal_solo_unavailable": "Something has changed in the meantime, cutting the encounter short.",
+        "animal_solo_interrupted": "$self.name$ reaches out to block $doer.name$, but the animal pushes past anyway.",
         "npc_approach_request_question": "$doer.name$ comes to your side, cheeks flushed, and quietly asks you for sex.\nDo you accept?",
         "npc_approach_opt_accept": "Accept $doer.name$",
         "npc_approach_opt_refuse": "Refuse",

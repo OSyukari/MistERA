@@ -67,7 +67,7 @@
                 "description_begin": {
                     "Entries": [
                         {
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -81,7 +81,7 @@
                             "texts": ["com_sex_tribadism_begin_3", "com_sex_tribadism_begin_4", "com_sex_tribadism_begin_5"]
                         },
                         {
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validateChara": {
@@ -95,7 +95,7 @@
                             "texts": ["com_sex_tribadism_begin_6", "com_sex_tribadism_begin_7", "com_sex_tribadism_begin_8"]
                         },
                         {
-                            "keepLooking": true,
+                            "keepLooking": false,
                             "conditions": [
                                 {
                                     "validatePackage": {

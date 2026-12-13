@@ -84,7 +84,7 @@ public class ImageReportFolder
 /// injected as JSON; its look and behaviour are edited in the template only. Used for every Mods work folder (Mods/_image_database.html)
 /// and for a single folder (&lt;folder&gt;/_image_analysis.html).
 /// </summary>
-public static class ImageReport
+public static partial class ImageReport
 {
     public const string TemplatePath = "Assets/Editor/ImageClassifier/DatabaseReport_Template.html";
     public const string SingleFolderHtmlName = "_image_analysis.html";
@@ -277,7 +277,8 @@ public static class ImageReport
     /// <summary>Writes the HTML report next to reportPath's folder; image links are relative to it. Throws when the template is missing.
     /// selectionFile: the database file (ImageWorkFolders.DatabaseFileName, in the report's folder) the page saves its image selection and
     /// verified folders to, each into its own field; null = no saving.</summary>
-    public static void WriteHtml(string reportPath, string title, List<ImageReportFolder> folders, string rulesPath, string selectionFile = null)
+    public static void WriteHtml(string reportPath, string title, List<ImageReportFolder> folders, string rulesPath,
+        string selectionFile = null, string masterListPath = null, string characterDbPath = null)
     {
         var templateFile = Path.GetFullPath(TemplatePath);
         if (!File.Exists(templateFile)) throw new FileNotFoundException("HTML report template not found: " + templateFile);
@@ -287,7 +288,8 @@ public static class ImageReport
         ImageRules rules = null;
         try { rules = ImageRulesJsonLoader.Load(rulesPath); }
         catch (Exception) { /* the report still renders; unused rules and bold tags are left out */ }
-        var json = BuildReportJson(Path.GetDirectoryName(Path.GetFullPath(reportPath)), title, folders, rules, rulesPath, DateTime.Now, selectionFile);
+        var json = BuildReportJson(Path.GetDirectoryName(Path.GetFullPath(reportPath)), title, folders, rules, rulesPath, DateTime.Now,
+            selectionFile, masterListPath, characterDbPath);
         File.WriteAllText(reportPath, template.Replace(DataPlaceholder, json), new UTF8Encoding(false));
     }
 
@@ -302,10 +304,10 @@ public static class ImageReport
     ///   ImageWorkFolders.OverrideFileName in the report folder ({} when there is none),
     ///   verifiedFile, verifiedFolders (with selectionFile only): the database file and its verifiedFolders.folders,
     ///   portrait (with selectionFile only): the portrait handler view, shape on PortraitUsage.Write,
-    ///   pairing (with selectionFile only): the character pairing view's characters and commands, shape on PortraitPairing.Write }
+    ///   pairing (with selectionFile and a MasterList with commands): see PortraitPairing.WriteIfAvailable }
     /// </summary>
     public static string BuildReportJson(string reportDir, string title, List<ImageReportFolder> folders, ImageRules rules, string rulesPath, DateTime generated,
-        string selectionFile = null)
+        string selectionFile = null, string masterListPath = null, string characterDbPath = null)
     {
         var serializer = JsonSerializer.Create(CacheSettings);
         var sw = new StringWriter(new StringBuilder(1 << 20));
@@ -434,20 +436,17 @@ public static class ImageReport
             w.WritePropertyName("unused");
             WriteUnused(w, folders, rules);
 
-            // portrait handler view (Mods report only, with the selection: the same "Mods report" switch)
             if (selectionFile != null)
-            {
-                w.WritePropertyName("portrait");
-                PortraitUsage.Write(w, folders, rulesPath);
-                // character pairing view: characters (characterDBs.json) x commands (MasterList.json), resolved in the page
-                w.WritePropertyName("pairing");
-                PortraitPairing.Write(w, rulesPath, ImageClassifierSettings.MasterListPath, ImageClassifierSettings.CharacterDbPath);
-            }
+                WritePortraitViews(w, folders, rulesPath, masterListPath, characterDbPath);
             w.WriteEndObject();
         }
         // inside <script>: a "</script>" in a file name or reason must not close the tag
         return sw.ToString().Replace("</", "<\\/");
     }
+
+    // Available in hosts that include the game's portrait template builder.
+    static partial void WritePortraitViews(JsonTextWriter w, List<ImageReportFolder> folders, string rulesPath,
+        string masterListPath, string characterDbPath);
 
     /// <summary>[name, isperform] once per name.</summary>
     static void WriteClassName(JsonTextWriter w, HashSet<string> written, string name, bool isperform)

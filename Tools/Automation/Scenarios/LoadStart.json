@@ -1,0 +1,8 @@
+[
+    {"op":"expect","option":0,"name":"TEXT_LINKBTN","enabled":true},
+    {"op":"load","arg":"start01"},
+    {"op":"state","equals":{"ready":true,"time":"1980-08-01T07:00:00.0000000","updating":false,"pending":false,"event":false}},
+    {"op":"menu","arg":"Recreation"},
+    {"op":"menu","arg":"Shower"},
+    {"op":"snapshot"}
+]

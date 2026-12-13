@@ -1,10 +1,5 @@
 """Character prompt selection from the Unity-exported portrait template database."""
 
-import asyncio
-
-from aiohttp import web
-from server import PromptServer
-
 from .nodes import DEFAULT_CONFIG, MAX_CONFIG_BYTES, file_stamp, parse_json, require, resolve_path
 from .newemotions import append_emotion, append_main_custom, load_emotions, overlay_emotion, valid_emotions
 from .actor_package import (character_prompts, finalize_action_package, register_character,
@@ -136,8 +131,9 @@ def load_characters(db_path):
     return str(path), data
 
 
-@PromptServer.instance.routes.post("/mistera/characters/config")
 async def character_config(request):
+    import asyncio
+    from aiohttp import web
     try:
         body = bytearray()
         async for chunk in request.content.iter_chunked(8192):

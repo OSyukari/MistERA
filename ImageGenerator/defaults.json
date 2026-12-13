@@ -1,0 +1,14 @@
+{
+  "version": 8,
+  "root": "",
+  "python": "python",
+  "endpoint": "http://127.0.0.1:8188",
+  "workflows": {
+    "Anima full": {"file": "anima.json", "stage": "full", "family": "anima"},
+    "Anima quick": {"file": "anima.json", "stage": "quick", "family": "anima",
+      "inputs": {"11": {"model": ["37", 1], "positive": ["37", 0]}, "41": {"samples": ["11", 0]}, "20": {"images": ["41", 0]}}},
+    "Anima pose": {"file": "anima.json", "stage": "pose", "family": "anima",
+      "inputs": {"41": {"samples": ["11", 0]}, "20": {"images": ["41", 0]}}}
+  },
+  "stages": {"pose": "Anima pose", "quick": "Anima quick", "full": "Anima full"}
+}

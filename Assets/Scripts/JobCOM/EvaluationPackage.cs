@@ -1948,7 +1948,7 @@ public partial class EvaluationPackage : I_ResultStorage
         if (m == null) m = this.job.m;
         var results = new List<KojoCollector>();
 
-        if (Doer != null && Doer.RefID != 0 && Doer.Climaxing && Doer.Body.isClimaxing())
+        if (Doer != null && Doer.RefID != 0 && Doer.ClimaxedThisRound)
         {
             var kol = new KojoCollector(Doer, this.targetCOM.ID, "_Climax");
             kol.LoadEP(this, this.Receiver != null ? this.Receiver : this.Doer);
@@ -1958,7 +1958,7 @@ public partial class EvaluationPackage : I_ResultStorage
             if (msg != null) results.Add(msg);
             //Doer.Relationships.GetKOJOMessage_Climax(true, this, m);
         }
-        if (Receiver != null && Receiver.RefID != 0 && Receiver.Climaxing && Receiver.Body.isClimaxing())
+        if (Receiver != null && Receiver.RefID != 0 && Receiver.ClimaxedThisRound)
         {
             var kol = new KojoCollector(Receiver, this.targetCOM.ID, "_Climax");
             kol.LoadEP(this, this.Doer != null ? this.Doer : this.Receiver);
@@ -2104,6 +2104,8 @@ public partial class EvaluationPackage : I_ResultStorage
     [System.ComponentModel.DefaultValue(-1)]
     public int sexToyItemRef = -1;
     BodyInternal_Instance _doerInternal = null, _receiverInternal = null;
+    // Rendering text must not roll another part or attach an item via the lazy getters.
+    internal BodyInternal_Instance SelectedActOrgan(bool doer) => doer ? _doerInternal : _receiverInternal;
     [JsonIgnore]
     public BodyInternal_Instance doerInternal
     { get

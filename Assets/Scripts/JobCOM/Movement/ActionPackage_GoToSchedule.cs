@@ -184,7 +184,7 @@ public class ActionPackage_GoToSchedule : ActionPackage_PathTo
     }
 
     /// <summary>
-    /// PathTo's checks, except the doer may be the player (RefID 0) and the target is checked before the path,
+    /// PathTo's checks with the schedule target resolved before the path,
     /// plus: not while the doer's current job can't be interrupted (sex, medical care...). The COM json's
     /// requirements (req_Doers etc.) are applied afterwards in Evaluate.
     /// </summary>
@@ -214,6 +214,12 @@ public class ActionPackage_GoToSchedule : ActionPackage_PathTo
 
         // in sex (Job_Sex_Group) or any other job that can't be interrupted - no COM requirement flag covers this
         var c = FirstDoerInstance;
+        if (c != null && !FurnitureOccupancyUtility.CanLeaveDivider(c, out var reason))
+        {
+            tooltip.Add(reason);
+            isValid = false;
+            return false;
+        }
         if (!Ticked && c != null && c.CurrentJob != null && c.CurrentJob != job && !c.CurrentJob.CanBeInterrupted)
         {
             tooltip.Add(LocalizeDictionary.QueryThenParse("com_interaction_goto_schedule_busy").Replace("$name$", c.FirstName));

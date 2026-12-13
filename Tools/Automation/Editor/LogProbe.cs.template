@@ -1,0 +1,121 @@
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json.Linq;
+using TMPro;
+using UnityEngine;
+
+namespace MistEraAutomation
+{
+    // Observe TMP output in the displayed log panel only. ERA and AVG both draw every message.
+    // A row is one text widget revision and can contain embedded line breaks.
+    public static class LogProbe
+    {
+        static readonly JArray history = new JArray();
+        static readonly Dictionary<int, string> previous = new Dictionary<int, string>();
+        static readonly List<JObject> pending = new List<JObject>();
+        static readonly List<TMP_Text> labels = new List<TMP_Text>();
+        static scr_panel_logs panel;
+        static RectTransform lastRoot;
+        static int frame;
+
+        public static void Start()
+        {
+            history.Clear();
+            previous.Clear();
+            pending.Clear();
+            panel = null;
+            lastRoot = null;
+            TMPro_EventManager.TEXT_CHANGED_EVENT.Remove(Changed);
+            TMPro_EventManager.TEXT_CHANGED_EVENT.Add(Changed);
+            Canvas.willRenderCanvases -= CheckMode;
+            Canvas.willRenderCanvases += CheckMode;
+        }
+
+        static void Changed(UnityEngine.Object obj)
+        {
+            if (!(obj is TMP_Text label) || !label || !label.isActiveAndEnabled) return;
+            if (!panel) panel = label.GetComponentInParent<scr_panel_logs>();
+            if (panel && panel.isActiveAndEnabled) Observe(label);
+        }
+
+        static RectTransform ActiveRoot()
+        {
+            if (!panel || !panel.isActiveAndEnabled || !panel.displayGroup || panel.displayGroup.alpha <= 0) return null;
+            if (panel.cg_ERA && panel.cg_ERA.alpha > 0) return panel.rect_ERA;
+            if (panel.cg_AVG && panel.cg_AVG.alpha > 0) return panel.rect_AVG;
+            return null;
+        }
+
+        static void Observe(TMP_Text label)
+        {
+            var root = ActiveRoot();
+            if (!root || !label.transform.IsChildOf(root) || label.transform == root ||
+                !label.textInfo?.textComponent || label.color.a <= 0) return;
+            int id = label.GetInstanceID();
+            string text = label.GetParsedText();
+            if (previous.TryGetValue(id, out var last) && last == text) return;
+            previous[id] = text;
+
+            var block = label.transform;
+            while (block.parent != root) block = block.parent;
+            string type = "line";
+            if (block.TryGetComponent<scr_menu_question>(out var question))
+                type = question.Text && label.transform.IsChildOf(question.Text.transform) ? "question" : "option";
+            else if (block.TryGetComponent<scr_menu_inputField>(out _))
+                type = "input";
+
+            // TMP callbacks can arrive out of order within a canvas rebuild. Preserve the
+            // block's hierarchy position while it exists, even if AVG clears it before Read.
+            if (frame != Time.frameCount) Flush();
+            frame = Time.frameCount;
+            var clock = scr_System_Time.current;
+            pending.Add(new JObject {
+                ["id"] = id, ["frame"] = frame, ["type"] = type,
+                ["mode"] = root == panel.rect_ERA ? "ERA" : "AVG",
+                ["block"] = block.GetSiblingIndex(), ["child"] = label.transform.GetSiblingIndex(),
+                ["time"] = clock ? clock.getCurrentTime().ToString("O") : null,
+                ["text"] = text, ["raw"] = label.text
+            });
+        }
+
+        // Text that was populated while the log was hidden can become visible
+        // without another TMP change. Only rescan on a transition or explicit read.
+        static void CheckMode()
+        {
+            var root = ActiveRoot();
+            if (lastRoot == root) return;
+            lastRoot = root;
+            Sample();
+        }
+
+        static void Sample()
+        {
+            var root = ActiveRoot();
+            if (!root) return;
+            root.GetComponentsInChildren(false, labels);
+            foreach (var label in labels)
+                if (label.isActiveAndEnabled && !label.havePropertiesChanged) Observe(label);
+            labels.Clear();
+        }
+
+        static void Flush()
+        {
+            if (pending.Count == 0) return;
+            foreach (var row in pending.OrderBy(entry =>
+                ((int)entry["block"], (string)entry["type"] == "option" ? 1 : 0, (int)entry["child"])))
+            {
+                row["seq"] = history.Count + 1;
+                history.Add(row);
+            }
+            pending.Clear();
+        }
+
+        public static JArray Read()
+        {
+            if (!panel) panel = UnityEngine.Object.FindFirstObjectByType<scr_panel_logs>();
+            Sample();
+            Flush();
+            return (JArray)history.DeepClone();
+        }
+    }
+}

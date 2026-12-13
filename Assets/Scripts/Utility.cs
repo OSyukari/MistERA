@@ -911,16 +911,39 @@ public static class UtilityEX
         s = s.Replace("$firstname$", c.FirstName);
     }
 
-    public static void StringReplace(ActionPackage ap, ref string s)
+    // The act has already chosen its organs. Never roll a new choice while formatting a log.
+    static string PenisName(BodyInternal_Instance organ)
     {
-        StringReplace(ref s);
-        // %% ____ %% refers to static entry in dictionary
-        // $ ____ $ refers to local variable
-        //Debug.LogError("isDoerNull["+(evp.Doer == null) + "] isReceiverNull[" + (evp.Receiver == null) + "] isMasterNull[" + (evp.Master == null) + "]");
+        if (organ != null && organ.sourceItemRef >= 0 && organ.Base?.tags?.Contains("penis") == true)
+            return organ.DisplayName;
+        return LocalizeDictionary.QueryThenParse("bodyPart_internal_penis");
+    }
 
+    static string PenisName(List<EvaluationPackage> pairs, bool doer)
+    {
+        if (pairs.Count == 1) return PenisName(pairs[0].SelectedActOrgan(doer));
+        string first = null;
+        List<string> names = null;
+        foreach (var ep in pairs)
+        {
+            var organ = ep.SelectedActOrgan(doer);
+            if (organ?.Base?.tags?.Contains("penis") != true) continue;
+            var name = PenisName(organ);
+            if (first == null) first = name;
+            else if (first != name)
+            {
+                if (names == null) names = new List<string> { first };
+                if (!names.Contains(name)) names.Add(name);
+            }
+        }
+        return names != null ? string.Join(", ", names) : first ?? PenisName(null);
+    }
+
+    internal static void ReplaceActParticipants(List<EvaluationPackage> pairs, ref string s)
+    {
         List<string> doers = new List<string>(), receivers = new List<string>(), actors = new List<string>();
 
-        foreach(var ep in ap.ListEP)
+        foreach(var ep in pairs)
         {
             if (ep.Doer != null) doers.Add(ep.Doer.CallName);
             if (ep.Receiver != null && ep.Receiver != ep.Doer) receivers.Add(ep.Receiver.CallName);
@@ -936,8 +959,8 @@ public static class UtilityEX
             if (s.Contains("$doer.firstname$")) { s = s.Replace("$doer.firstname$", String.Join(", ", doers)); }
             if (s.Contains("$doer$")) { s = s.Replace("$doer$", String.Join(", ",doers)); }
 
-            s = s.Replace("$doer.p$", LocalizeDictionary.QueryThenParse("bodyPart_internal_penis"));
-            s = s.Replace("$doer.v$", LocalizeDictionary.QueryThenParse("bodyPart_internal_vagina"));
+            if (s.Contains("$doer.p$")) s = s.Replace("$doer.p$", PenisName(pairs, true));
+            if (s.Contains("$doer.v$")) s = s.Replace("$doer.v$", LocalizeDictionary.QueryThenParse("bodyPart_internal_vagina"));
         }
 
 
@@ -947,18 +970,23 @@ public static class UtilityEX
         {
             s = s.Replace("$receiver.firstname$", String.Join(", ", receivers));
 
-            s = s.Replace("$receiver.p$", LocalizeDictionary.QueryThenParse("bodyPart_internal_penis"));
-            s = s.Replace("$receiver.v$", LocalizeDictionary.QueryThenParse("bodyPart_internal_vagina"));
-        }
-
-        if (ap.Master != null)
-        {
-            s = s.Replace("$master.firstname$", ap.Master.FirstName);
+            if (s.Contains("$receiver.p$")) s = s.Replace("$receiver.p$", PenisName(pairs, false));
+            if (s.Contains("$receiver.v$")) s = s.Replace("$receiver.v$", LocalizeDictionary.QueryThenParse("bodyPart_internal_vagina"));
         }
 
         if (actors.Count > 0)
         {
             s = s.Replace("$actors.firstname", String.Join(", ", actors));
+        }
+    }
+
+    public static void StringReplace(ActionPackage ap, ref string s)
+    {
+        StringReplace(ref s);
+        ReplaceActParticipants(ap.ListEP, ref s);
+        if (ap.Master != null)
+        {
+            s = s.Replace("$master.firstname$", ap.Master.FirstName);
         }
 
         if (s.Contains("$comdesc$"))
@@ -985,7 +1013,7 @@ public static class UtilityEX
             if (s.Contains("$doer.firstname$")) { s = s.Replace("$doer.firstname$", evp.Doer.FirstName); doerReplaced = true; }
             if (s.Contains("$doer$")) { s = s.Replace("$doer$", evp.Doer.FirstName); doerReplaced = true; }
 
-            s = s.Replace("$doer.p$", LocalizeDictionary.QueryThenParse("bodyPart_internal_penis"));
+            if (s.Contains("$doer.p$")) s = s.Replace("$doer.p$", PenisName(evp.SelectedActOrgan(true)));
             s = s.Replace("$doer.v$", LocalizeDictionary.QueryThenParse("bodyPart_internal_vagina"));
 
         }
@@ -995,7 +1023,7 @@ public static class UtilityEX
             if(doerReplaced && evp.Doer != null && evp.Doer.RefID == evp.Receiver.RefID)s = s.Replace("$receiver.firstname$", LocalizeDictionary.QueryThenParse("Self"));
             else s = s.Replace("$receiver.firstname$", evp.Receiver.FirstName);
 
-            s = s.Replace("$receiver.p$", LocalizeDictionary.QueryThenParse("bodyPart_internal_penis"));
+            if (s.Contains("$receiver.p$")) s = s.Replace("$receiver.p$", PenisName(evp.SelectedActOrgan(false)));
             s = s.Replace("$receiver.v$", LocalizeDictionary.QueryThenParse("bodyPart_internal_vagina"));
         }else if (evp.DoerTargetTag.Contains("masturbate") && evp.Doer != null)
         {

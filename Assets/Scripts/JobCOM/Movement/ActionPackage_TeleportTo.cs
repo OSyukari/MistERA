@@ -72,6 +72,12 @@ public class ActionPackage_TeleportTo : ActionPackage
             isValid = false;
         }
 
+        if (Doer != null && !FurnitureOccupancyUtility.CanLeaveDivider(Doer, out var reason))
+        {
+            tooltip.Add(reason);
+            isValid = false;
+        }
+
         //displayName = "";
         if (tooltip.Count > 0)
         {
@@ -100,7 +106,7 @@ public class ActionPackage_TeleportTo : ActionPackage
     /// <returns></returns>
     protected override bool Request(bool rebuildPackage = true, Memory_Response forceAccept = Memory_Response.None)
     {
-        return isValid;
+        return isValid && Doer != null && FurnitureOccupancyUtility.CanLeaveDivider(Doer, out _);
     }
 
     /// <summary>
@@ -118,6 +124,7 @@ public class ActionPackage_TeleportTo : ActionPackage
 
 
         toggleRepeat = false;
+        if (!FurnitureOccupancyUtility.TryLeaveDividerForTravel(Doer)) return;
 
         var prev = Doer.CurrentRoom;
 

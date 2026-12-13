@@ -2,7 +2,7 @@
     "Events": {
         "list": [
             {
-                "_comment": "Kanade_DiscussAV. OnDialogue_Options on Kanade, available once erav_kanon_offer >= 2 (Kanon's offer accepted) and hidden once resolved: SelfValidator requires erav_kanade_household_actor to not exist (set on the player's self record when she agrees - quest stages read the hero's self relationship), and the kanade TargetValidator requires her erav_actress_status (her rel toward the player) to not be 2 (already signed to the filmstudio via Kanon_IntroduceActress). Opening branches on erav_kanade_promise: 3 = she was brought along to Kanon's office and steps forward first, willing; 2 = she was left behind and expresses dissatisfaction about the broken promise before agreeing; unset = the player never promised, so she simply resolves to help on hearing the request. All paths converge on an ask/accept question; accepting sets erav_kanade_household_actor=1 (player self), erav_actress_status=1 (kanade rel toward player - keeps her selectable on Kanon's roster for later re-signing) and swaps her household membership to membertype_erav_miyama_household_actor (relaxed acceptance toward the ErAV_Player protagonist). Declining sets nothing, so the option stays available.",
+                "_comment": "Kanade_DiscussAV. OnDialogue_Options on Kanade, available once erav_kanon_offer >= 2 (Kanon's offer accepted) and hidden once resolved: SelfValidator requires erav_kanade_household_actor to not exist (set on the player's self record when she agrees - quest stages read the hero's self relationship), and the kanade TargetValidator requires her erav_actress_status (her rel toward the player) to not be 2 (already signed to the filmstudio via Kanon_IntroduceActress). Opening branches on erav_kanade_promise: 3 = she was brought along to Kanon's office and steps forward first, willing; 2 = she was left behind and expresses dissatisfaction about the broken promise before agreeing; unset = the player never promised, so she simply resolves to help on hearing the request. All paths converge on an ask/accept question; accepting sets erav_kanade_household_actor=1 (player self), erav_actress_status=1 (kanade rel toward player - keeps her selectable on Kanon's roster for later re-signing) and swaps her household membership to membertype_erav_miyama_household_actor (relaxed acceptance toward the campaign_erav_player protagonist). Declining sets nothing, so the option stays available.",
                 "ID": "Kanade_DiscussAV",
                 "allowDuplicate": false,
                 "trigger": "OnDialogue_Options",
@@ -13,7 +13,7 @@
                 "SelfValidator": {
                     "chara_conditions": [
                         { "parameters": [ "exists" ] },
-                        { "parameters": [ "isActorBaseID", "ErAV_Player" ] },
+                        { "parameters": [ "hasCampaignRole", "campaign_erav_player" ] },
                         {
                             "requireKojoVariable": {
                                 "variableID": "erav_kanon_offer",
@@ -35,7 +35,7 @@
                         "refkeys": [ "kanade" ],
                         "baseScope": "CurrentTarget",
                         "chara_conditions": [
-                            { "parameters": [ "isActorBaseID", "ErAV_Companion" ] },
+                            { "parameters": [ "hasCampaignRole", "campaign_erav_companion" ] },
                             { "parameters": [ "isActiveFaction", "ErAV_miyama_Household" ] },
                             {
                                 "relationshipTargetKey": "self",

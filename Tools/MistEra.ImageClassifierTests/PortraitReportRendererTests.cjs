@@ -71,6 +71,7 @@ function element() {
   return {
     value: '', checked: false, open: false, innerHTML: '', textContent: '',
     style: { setProperty() {} },
+    classList: { toggle() {} },
     listeners: {},
     appendChild() {},
     addEventListener(type, listener) { this.listeners[type] = listener; },
@@ -78,22 +79,29 @@ function element() {
   };
 }
 
-function render({ empty = false, file = '', report = fixture() } = {}) {
+function render({ empty = false, file = '', report = fixture(), view = 'handler' } = {}) {
   const elements = new Map();
   function get(id) {
     if (!elements.has(id)) elements.set(id, element());
     return elements.get(id);
   }
+  const pairOption = Object.assign(get('view-pair'), { value: 'pair', hidden: true, disabled: true });
+  const viewSelect = get('f-view');
+  viewSelect.options = [{ value: 'class' }, { value: 'handler' }, pairOption];
+  Object.defineProperty(viewSelect, 'selectedIndex', {
+    get() { return this.options.findIndex(option => option.value === this.value); }
+  });
   get('f-file').value = file;
   const storage = new Map([
-    ['imgreport.view', 'handler'], ['imgreport.empty', empty ? '1' : '0']
+    ['imgreport.view', view], ['imgreport.empty', empty ? '1' : '0']
   ]);
   renderer.runInNewContext({
     window: { REPORT: report, scrollTo() {}, addEventListener() {} },
     location: { pathname: htmlPath.replace(/\\/g, '/') },
     document: {
       getElementById: get, createElement: element,
-      documentElement: element(), addEventListener() {}
+      body: element(), documentElement: element(),
+      addEventListener() {}, querySelector() { return { offsetHeight: 0 }; }
     },
     localStorage: {
       getItem: key => storage.get(key) ?? null,
@@ -128,6 +136,9 @@ function render({ empty = false, file = '', report = fixture() } = {}) {
 
   return {
     snapshot,
+    viewState() {
+      return { view: viewSelect.value, pairingHidden: pairOption.hidden, pairingDisabled: pairOption.disabled };
+    },
     async input(id, value) {
       get(id).value = value;
       assert.equal(typeof get(id).listeners.input, 'function', `${id} input listener`);

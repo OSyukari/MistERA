@@ -210,6 +210,21 @@ public class ImageClassifierWindow : EditorWindow
 
     static string ModsRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Mods"));
     static string ModsReportPath => Path.Combine(ModsRoot, ImageWorkFolders.ReportFileName);
+    /// <summary>The standalone classifier (ImageClassifier/README.md), published by dotnet publish ImageClassifier -c Release.</summary>
+    static string ExePath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Tools", "ImageClassifier", "ImageClassifier.exe"));
+
+    /// <summary>Opens ImageClassifier.exe on Mods; with a Mods-relative path only that folder and the folders under it are ticked there.
+    /// A running exe takes the request over (one window).</summary>
+    static void OpenInExe(string relativePath = null)
+    {
+        if (!File.Exists(ExePath))
+        {
+            EditorUtility.DisplayDialog("Image Classifier", "Not found: " + ExePath + "\n\nPublish it with: dotnet publish ImageClassifier -c Release", "Close");
+            return;
+        }
+        var arguments = $"--root \"{ModsRoot}\"" + (string.IsNullOrEmpty(relativePath) ? "" : $" --folder \"{relativePath}\"");
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(ExePath, arguments) { UseShellExecute = false });
+    }
 
     /// <summary>Finds the work folders again and re-reads their caches and image counts (no analysis).</summary>
     void RefreshMods()
@@ -391,6 +406,7 @@ public class ImageClassifierWindow : EditorWindow
                 }
                 GUI.backgroundColor = prevColor;
                 if (GUILayout.Button(new GUIContent("Open", "Open this folder in the file browser"), EditorStyles.miniButton, GUILayout.Width(40))) EditorUtility.OpenWithDefaultApp(Path.GetFullPath(f.path));
+                if (GUILayout.Button(new GUIContent("Exe", "Open ImageClassifier.exe on Mods with only this folder ticked"), EditorStyles.miniButton, GUILayout.Width(36))) OpenInExe(node.relativePath);
             }
             else
             {
@@ -429,6 +445,8 @@ public class ImageClassifierWindow : EditorWindow
                 }
                 GUI.backgroundColor = prevColor;
                 GUILayout.Space(44);
+                if (GUILayout.Button(new GUIContent("Exe", "Open ImageClassifier.exe on Mods with only the folders under " + node.relativePath + " ticked"),
+                        EditorStyles.miniButton, GUILayout.Width(36))) OpenInExe(node.relativePath);
             }
         }
         if (expanded)
@@ -473,6 +491,7 @@ public class ImageClassifierWindow : EditorWindow
                         "(Save selection there writes the selection of Mods/" + ImageWorkFolders.DatabaseFileName + "); every other folder is unticked"), GUILayout.Width(120)))
                     modsStatus = ApplyReportSelection();
                 if (GUILayout.Button(new GUIContent("Refresh list", "Find the work folders again and re-read their analysis state"), GUILayout.Width(90))) RefreshMods();
+                if (GUILayout.Button(new GUIContent("Open in Image Classifier", "Open ImageClassifier.exe on Mods (Tools/ImageClassifier/ImageClassifier.exe)"), GUILayout.Width(160))) OpenInExe();
                 GUILayout.FlexibleSpace();
                 int hiddenSelected = 0;
                 if (modsMatches != null) foreach (var f in selected) if (!modsMatches.Contains(f.name)) hiddenSelected++;
@@ -549,7 +568,11 @@ public class ImageClassifierWindow : EditorWindow
     {
         modsReportError = null;
         RefreshMods();
-        try { ImageReport.WriteHtml(ModsReportPath, "Mods asset packs", modsFolders, ImageClassifierSettings.RulesPath, ImageWorkFolders.DatabaseFileName); }
+        try
+        {
+            ImageReport.WriteHtml(ModsReportPath, "Mods asset packs", modsFolders, ImageClassifierSettings.RulesPath,
+                ImageWorkFolders.DatabaseFileName, ImageClassifierSettings.MasterListPath, ImageClassifierSettings.CharacterDbPath);
+        }
         catch (Exception e)
         {
             modsReportError = e.Message;

@@ -1,0 +1,9 @@
+[
+    {"op":"click","validator":"ButtonValidator_validateCOM","text":"[准备餐点（特殊）]"},
+    {"op":"expect","name":"btn_exit","text":"[结束食材准备]","enabled":true},
+    {"op":"click","name":"btn_exit","text":"[结束食材准备]"},
+    {"op":"advanceLogs"},
+    {"op":"state","equals":{"ready":true,"view":"View_Room","time":"1980-08-01T07:16:00.0000000"},
+     "elapsedMinutes":15,"narration":["^\\[准备餐点（特殊）\\]$","John.*(准备|餐)","John: .*下厨经验\\+1","^经过15分钟$"]},
+    {"op":"expect","name":"Map","enabled":true}
+]

@@ -1,0 +1,224 @@
+using System;
+using System.IO;
+using System.Linq;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace MistEraAutomation
+{
+    [InitializeOnLoad]
+    public static class PlaySession
+    {
+        static readonly string Run = Environment.GetEnvironmentVariable("MISTERA_RUN");
+        static int next = 1;
+        static double poll;
+        static bool started, failed;
+        static int errors;
+        static readonly JArray queued = new JArray();
+        static scr_System_CampaignManager observed;
+
+        static void OnQueue(MessageLog message, bool automatic)
+        {
+            try
+            {
+                queued.Add(new JObject {
+                    ["seq"] = queued.Count + 1, ["frame"] = Time.frameCount,
+                    ["type"] = message.GetType().Name, ["automatic"] = automatic,
+                    ["text"] = (message as Message_Text)?.GetPlainText() ??
+                               (message as Message_Question_Record)?.GetPlainText()
+                });
+            }
+            catch (Exception ex) { Debug.LogException(ex); }
+        }
+        static PlaySession()
+        {
+            if (!string.IsNullOrEmpty(Run) && Application.isBatchMode)
+                EditorApplication.playModeStateChanged += Changed;
+        }
+
+        public static void Start()
+        {
+            Entry.Begin();
+            if (string.IsNullOrEmpty(Run) || !Directory.Exists(Run) ||
+                !Guid.TryParseExact(Path.GetFileName(Run),"N",out _) ||
+                !string.Equals(Path.GetDirectoryName(Run),Path.GetFullPath(@"..\Runs"),StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Invalid session directory");
+            EditorSceneManager.OpenScene("Assets/System.unity");
+            EditorApplication.EnterPlaymode();
+        }
+
+        static void Changed(PlayModeStateChange mode)
+        {
+            if (mode != PlayModeStateChange.EnteredPlayMode) return;
+            Entry.Begin();
+            LogProbe.Start();
+            Application.logMessageReceived += (message, stack, type) => {
+                if (type == LogType.Exception || type == LogType.Assert || type == LogType.Error) errors++;
+            };
+            EditorApplication.update += Tick;
+        }
+
+        static JObject State()
+        {
+            var u = scr_UpdateHandler.current;
+            var t = scr_System_Time.current;
+            var c = scr_System_CampaignManager.current;
+            var player = Fixture.Ready ? c.Player : null;
+            return new JObject {
+                ["player"] = player == null ? null : player.FirstName,
+                ["energy"] = player == null ? null : JToken.FromObject(player.Stats.Energy.Value),
+                ["maxEnergy"] = player == null ? null : JToken.FromObject(player.Stats.Energy.MaxValue),
+                ["stamina"] = player?.Stats.Stamina?.Value,
+                ["hp"] = player?.Stats.HP?.Value,
+                ["mp"] = player?.Stats.MP?.Value,
+                ["maxStamina"] = player?.Stats.Stamina?.MaxValue,
+                ["maxHP"] = player?.Stats.HP?.MaxValue,
+                ["maxMP"] = player?.Stats.MP?.MaxValue,
+                ["scene"] = SceneManager.GetActiveScene().name,
+                ["scenes"] = new JArray(Enumerable.Range(0, SceneManager.sceneCount).Select(i=>SceneManager.GetSceneAt(i).name)),
+                ["ready"] = Fixture.Ready,
+                ["view"] = c == null ? null : c.CurrentViewMode.ToString(),
+                ["queued"] = queued.Count,
+                ["waiting"] = u != null && u.EventHandler.Active && u.EventHandler.Waiting,
+                ["time"] = t == null ? null : t.getCurrentTime().ToString("O"),
+                ["updating"] = u != null && u.Updating,
+                ["animating"] = u != null && u.Animating,
+                ["event"] = u != null && u.EventHandler.Active,
+                ["pending"] = u != null && u.NpcPhasePending,
+                ["target"] = c == null ? -1 : c.CurrentTargetRef,
+                ["errors"] = errors
+            };
+        }
+
+        static void Write(string file, JObject value)
+        {
+            string path = Path.Combine(Run,file);
+            File.WriteAllText(path+".tmp",value.ToString(Formatting.None));
+            File.Move(path+".tmp",path);
+        }
+
+        static void Tick()
+        {
+            if (EditorApplication.timeSinceStartup < poll || !EditorApplication.isPlaying) return;
+            poll = EditorApplication.timeSinceStartup + 0.1;
+            if (observed != scr_System_CampaignManager.current)
+            {
+                if (observed) observed.Observer_MessageLogs -= OnQueue;
+                observed = scr_System_CampaignManager.current;
+                if (observed) observed.Observer_MessageLogs += OnQueue;
+            }
+            if (!started)
+            {
+                started = true;
+                Write("ready.json",new JObject { ["pid"] = System.Diagnostics.Process.GetCurrentProcess().Id });
+            }
+            string key = next.ToString("D5");
+            string file = Path.Combine(Run,key+".request.json");
+            if (!File.Exists(file)) return;
+            var output = new JObject();
+            bool stop = false;
+            try
+            {
+                var request = JObject.Parse(File.ReadAllText(file));
+                string op = (string)request["op"];
+                string arg = (string)request["arg"];
+                output["before"] = State();
+                switch (op)
+                {
+                    case "snapshot": output["ui"] = UiProbe.Snapshot(); break;
+                    case "transcript":
+                        output["messages"] = LogProbe.Read();
+                        output["queue"] = queued;
+                        break;
+                    case "state": break;
+                    case "burst":
+                        var read = typeof(scr_UpdateHandler).GetMethod("ReadBurst");
+                        if (read == null || !Fixture.Ready) throw new InvalidOperationException("Expected settled benchmark session");
+                        output["burst"] = (JObject)read.Invoke(null, null);
+                        break;
+                    case "click": UiProbe.Click(int.Parse(arg)); break;
+                    case "hover": UiProbe.Hover(int.Parse(arg)); break;
+                    case "world":
+                        output["world"] = JObject.FromObject(new LLM_WorldState(false));
+                        break;
+                    case "character":
+                        var character = scr_System_CampaignManager.current.FindInstanceByID(int.Parse(arg));
+                        if (character == null) throw new InvalidOperationException("Unknown character");
+                        output["character"] = JObject.FromObject(new LLM_WorldState.CharaStorage(character,true));
+                        break;
+                    case "actions":
+                        var mgr = scr_System_CampaignManager.current;
+                        var state = new LLM_WorldState(false);
+                        var receiver = mgr.FindInstanceByID(int.Parse(arg));
+                        if (receiver == null) throw new InvalidOperationException("Unknown receiver");
+                        state.LoadInteractionData(mgr.Player, receiver);
+                        output["actions"] = JObject.FromObject(state.LoadedPossibleInteractions);
+                        break;
+                    case "capture": Fixture.Capture(arg); break;
+                    case "statsetup": Fixture.PrepareStats(arg); break;
+                    case "encountersetup": Fixture.PrepareEncounter(arg); break;
+                    case "npcfixtures": Fixture.CaptureNpcCases(arg); break;
+                    case "encounter": output["encounter"] = Fixture.Encounter(); break;
+                    case "validation": output["validation"] = Fixture.Export(arg); break;
+                    case "load": Fixture.Load(arg); break;
+                    case "browsercopy": output["copy"] = Fixture.Stage(arg); break;
+                    case "screenshot":
+                        int w = 0, h = 0;
+                        if (!string.IsNullOrEmpty(arg))
+                        {
+                            var size = arg.Split('x');
+                            if (size.Length != 2 || !int.TryParse(size[0],out w) || !int.TryParse(size[1],out h) ||
+                                w < 320 || h < 200 || w > 3840 || h > 2160)
+                                throw new ArgumentException("Expected WIDTHxHEIGHT within 320x200 to 3840x2160");
+                        }
+                        output["ui"] = UiProbe.Snapshot();
+                        output["image"] = key+".png";
+                        RenderProbe.Capture(Path.Combine(Run,key+".png"),w,h);
+                        break;
+                    case "menu":
+                        if (!Fixture.Ready) throw new InvalidOperationException("Load a settled fixture first");
+                        string path = arg == "Shower" ? "Tools/Interactions/Check Shower Runtime" :
+                            arg == "Recreation" ? "Tools/Recreation/Check Daily Main Type" : throw new ArgumentException("Unknown check");
+                        bool complete = false;
+                        void Observe(string message,string stack,LogType type) {
+                            if (type == LogType.Log && message.StartsWith(arg == "Shower" ? "Shower runtime checks passed:" : "Daily recreation main-type checks passed.")) complete=true;
+                        }
+                        int baseline = errors;
+                        Application.logMessageReceived += Observe;
+                        try {
+                            if (!EditorApplication.ExecuteMenuItem(path) || !complete || errors!=baseline)
+                                throw new InvalidOperationException("Menu check failed: "+arg);
+                        } finally { Application.logMessageReceived -= Observe; }
+                        break;
+                    case "stop":
+                        stop = true;
+                        output["messages"] = LogProbe.Read();
+                        output["queue"] = queued;
+                        break;
+                    default: throw new ArgumentException("Unknown operation");
+                }
+                output["state"] = State();
+                output["ok"] = true;
+            }
+            catch (Exception ex)
+            {
+                failed = true;
+                output["ok"] = false;
+                output["error"] = ex.ToString();
+            }
+            Write(key+".result.json",output);
+            next++;
+            if (stop)
+            {
+                EditorApplication.update -= Tick;
+                bool bad = failed || errors > 0;
+                Debug.Log((bad ? "MISTERA_FAIL" : "MISTERA_OK")+" Session errors="+errors);
+                EditorApplication.Exit(bad ? 1 : 0);
+            }
+        }
+    }
+}

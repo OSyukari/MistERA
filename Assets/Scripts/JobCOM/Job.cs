@@ -1121,6 +1121,17 @@ public class Job : IDisposable, I_Disposable
                 RemovePackageAt_Current(i);
                 continue;
             }
+            // a sex act without a valid variant (or command) must not be registered: the conflict check reads its
+            // variant's body tags (UtilityEX.DetectConflict2) - drop it, logged so its origin can be traced
+            if (p is ActionPackage_Sex && (p.targetCOM == null || p.COMVariantID < 0))
+            {
+                string itemInfo = p is ActionPackage_ItemSex itemSex ? $" item[{itemSex.itemSexSourceRef}]" : "";
+                Debug.LogError($"Job PreUpdateTime: dropping {p.GetType().Name} [{p.targetCOM?.ID ?? "null COM"}] variant {p.COMVariantID}{itemInfo} doers[{String.Join("|", p.DoerRefs)}] receivers[{String.Join("|", p.ReceiverRefs)}] in job {RefID} ({GetType().Name}), repeated {p.repeated}");
+                p.DisablePackage();
+                scr_System_CampaignManager.current.Unregister(p);
+                RemovePackageAt_Current(i);
+                continue;
+            }
             p.SetActive(current);
             scr_System_CampaignManager.current.Register(p);
             AddPackage_Previous(p);
@@ -1563,7 +1574,6 @@ public class Job : IDisposable, I_Disposable
         return true;
     }
 
-    //inject without conflict detection
     //skipExistingActors: don't re-AddActor actors already in the job (Job_Sex.AddActor would reset its ongoing packages)
     public virtual void InjectPackage(ActionPackage ap, bool skipExistingActors = false)
     {
@@ -1573,7 +1583,22 @@ public class Job : IDisposable, I_Disposable
             if (skipExistingActors && actorRefID.Contains(actorref)) continue;
             AddActor(actorref);
         }
-         scr_System_CampaignManager.current.Register(ap, false);
+
+        // Adding an actor can revalidate the injected package, moving it to the current queue or dropping it.
+        if (!packages_previous.Contains(ap) && !packages_current.Contains(ap))
+        {
+            string validation = ap.tooltip == null ? "" : string.Join(" | ", ap.tooltip.Where(detail => !string.IsNullOrWhiteSpace(detail)));
+            if (string.IsNullOrEmpty(validation)) validation = "no validation details recorded";
+            string upgradeParent = ap.targetCOM?.IsUpgrade == true ? ap.targetCOM.upgradeFrom : "none";
+            Debug.LogError($"Job.InjectPackage rejected {ap.GetType().Name} [{ap.targetCOM?.ID ?? "null COM"}] " +
+                $"variant {ap.COMVariantID}, upgrade parent [{upgradeParent}], doers[{string.Join("|", ap.DoerRefs)}] " +
+                $"receivers[{string.Join("|", ap.ReceiverRefs)}] in job {RefID} ({GetType().Name}). " +
+                $"Validation failed: {validation}");
+            ap.DisablePackage();
+            return;
+        }
+
+        scr_System_CampaignManager.current.Register(ap, false);
         Debug.Log($"Injectpackage {ap.DisplayName}, repeat? {ap.PackageRepeat}");
     }
 

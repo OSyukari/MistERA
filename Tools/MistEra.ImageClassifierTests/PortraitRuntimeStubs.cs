@@ -88,10 +88,4 @@ public class PortraitManager
     }
 }
 
-public static class ImageClassifierSettings
-{
-    // The standalone report harness does not use Unity EditorPrefs or game exports.
-    public static string MasterListPath => "";
-    public static string CharacterDbPath => "";
-}
 #endif

@@ -9,7 +9,8 @@ using Newtonsoft.Json;
 public enum QuestTargetScope
 {
     None,
-    BaseID_Unrestricted
+    BaseID_Unrestricted,
+    CampaignRole_Unrestricted
 }
 
 /// <summary>

@@ -20,6 +20,8 @@
 !Demo/
 !FontAssets/
 !Tools/
+!ImageClassifier/
+!ImageGenerator/
 
 !Assets/
 Assets/*
@@ -45,6 +47,9 @@ Assets/*
 *.shader
 *.txt
 Tools/7z/*
+# ImageClassifier.exe publish output and its 1.2 GB WD14 model
+Tools/ImageClassifier/
+Tools/ImageGenerator/
 *.unity
 *.renderTexture
 *.meta
@@ -103,3 +108,4 @@ Docs/TextAuthoring/Templates/*
 !.github/
 !.github/workflows/
 !.github/workflows/*.yml
+Tools/comfy/mistera_action_selector/__pycache__/*

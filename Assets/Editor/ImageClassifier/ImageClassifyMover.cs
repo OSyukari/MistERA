@@ -55,6 +55,8 @@ public class ImageMovePlan
     public int lowConfidenceNeverMoved; // low confidence in a moveLowConfidence: false category
     public int unmatched;
     public int keptOut;                 // moved out of a category folder into another folder by the user
+    /// <summary>Move back to root only: images left where they are ("path: reason"), eg. the name is taken at the root.</summary>
+    public readonly List<string> skipped = new List<string>();
 }
 
 public class ImageNameRestoreResult
@@ -139,8 +141,32 @@ public static class ImageClassifyMover
                         paths.Remove(m.to);
                     }
                 }
+                else if (pass.operation == UnmoveOperation)
+                {
+                    if (m.error == null) paths.Remove(m.from);
+                }
                 else if (m.error == null) paths.Add(m.to);
             }
+        return paths;
+    }
+
+    /// <summary>Paths of images whose folder a Move (or old single-step) pass chose - the directory changed - followed through later
+    /// renames in place (Rename, Restore). A rename inside a hand-sorted folder does not count: the user chose that folder.</summary>
+    static HashSet<string> ToolChosenFolderPaths(string folder)
+    {
+        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var pass in LoadLog(folder))
+        {
+            if (pass.undone) continue;
+            foreach (var m in pass.moves)
+            {
+                if (m.error != null) continue;
+                bool had = paths.Remove(m.from);
+                if (pass.operation == UnmoveOperation) continue;
+                bool sameFolder = string.Equals(Path.GetDirectoryName(m.from), Path.GetDirectoryName(m.to), StringComparison.OrdinalIgnoreCase);
+                if (sameFolder ? had : pass.operation != RestoreOperation) paths.Add(m.to);
+            }
+        }
         return paths;
     }
 
@@ -342,6 +368,70 @@ public static class ImageClassifyMover
     }
 
     const string RestoreOperation = "restoreOriginalNames";
+    const string UnmoveOperation = "moveToRoot";
+
+    /// <summary>
+    /// Move back to root, preview: every image a Move pass put into a category folder (ToolChosenFolderPaths) that is still there goes
+    /// back to the work folder root under its current name, so Move can classify it again. Hand-sorted images stay. A root name that is
+    /// taken (on disk or by another image of this plan) is skipped, never overwritten.
+    /// </summary>
+    public static ImageMovePlan PlanMoveToRoot(string folder, ImageRules rules)
+    {
+        folder = Path.GetFullPath(folder);
+        var plan = new ImageMovePlan { folder = folder, step = ImageClassifyStep.Move };
+        var categories = ImageAnalysis.CategoryIds(rules);
+        var reserved = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var path in ToolChosenFolderPaths(folder).OrderBy(p => p, StringComparer.OrdinalIgnoreCase))
+        {
+            var top = ImageAnalysis.CategoryFolder(path);
+            if (top == null || !categories.Contains(top) || !SafeRelativePath(path) || !File.Exists(Path.Combine(folder, path))) continue;
+            var to = Path.GetFileName(path);
+            if (reserved.Contains(to) || File.Exists(Path.Combine(folder, to)) || Directory.Exists(Path.Combine(folder, to)))
+            {
+                plan.skipped.Add($"{path}: {to} is taken in the work folder");
+                continue;
+            }
+            reserved.Add(to);
+            plan.moves.Add(new ImageMove { from = path.Replace('\\', '/'), to = to, category = top });
+        }
+        return plan;
+    }
+
+    /// <summary>
+    /// Executes a PlanMoveToRoot plan: moves the images, points their tag records at the new paths and logs a moveToRoot pass. The
+    /// earlier Move / Rename passes are marked undone, so the next Move is a first pass again (confident images only by default).
+    /// </summary>
+    public static ImageMovePass MoveToRoot(ImageMovePlan plan, ImageRules rules, MoveFile move, bool deleteEmptyFolders, Action<int, int> onProgress = null)
+    {
+        var folder = plan.folder;
+        var store = ImageTagStore.Load(folder);
+        if (store.BadLines > 0) throw new InvalidDataException("Tag file contains unreadable lines; repair it before moving images so metadata is not discarded.");
+        SaveRestoreStore(store);
+        var pass = new ImageMovePass { operation = UnmoveOperation, date = DateTime.Now.ToString("yyyy-MM-dd HH:mm"), rules = rules.sourcePath, settings = rules.settings };
+        if (plan.moves.Count == 0) return pass;
+        var touchedDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < plan.moves.Count; i++)
+        {
+            var m = plan.moves[i];
+            onProgress?.Invoke(i, plan.moves.Count);
+            var absFrom = store.AbsolutePath(m.from);
+            var absTo = store.AbsolutePath(m.to);
+            m.error = File.Exists(absTo) ? "target exists" : !File.Exists(absFrom) ? "source missing" : move(absFrom, absTo);
+            if (m.error == null)
+            {
+                store.RenameRecord(m.from, m.to);
+                touchedDirs.Add(Path.GetDirectoryName(absFrom));
+            }
+            pass.moves.Add(m);
+        }
+        var log = LoadLog(folder);
+        foreach (var p in log) if (IsClassifyPass(p)) p.undone = true;
+        log.Add(pass);
+        SaveLog(folder, log);
+        store.Compact(rules.excludedTags, out _);
+        if (deleteEmptyFolders) DeleteEmptyFolders(folder, touchedDirs);
+        return pass;
+    }
 
     static void AtomicWrite(string path, string text)
     {

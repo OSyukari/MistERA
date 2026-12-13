@@ -389,12 +389,10 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
     {
         _activeHoursCache = null;
         List<string> debugmsg = new List<string>();
-        if (managedChara != null)
+        foreach (var c in ManagedChara)
         {
-            foreach (var c in ManagedChara)
-            {
-                c.FactionManager.UpdateSchedule(ref debugmsg);
-            }
+            if (c == null) continue;
+            c.FactionManager.UpdateSchedule(ref debugmsg);
         }
         //Debug.Log($"Faction {this.FactionDisplayName} active hours changed!\n{String.Join("\n", debugmsg)}");
     }
@@ -2034,7 +2032,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
     public List<Job_CharaCOM> GetValidCharaCOMByTag(Character_Trainable chara, string tag,  ref string ss, bool restrainedOnly = true, bool allDistances = false)
     {
         List<Job_CharaCOM> possibleJobs = new List<Job_CharaCOM>();
-        foreach (var i in managedChara)
+        foreach (var i in ManagedChara)
         {
             if (i.RefID != chara.RefID &&
                 !FurnitureOccupancyUtility.IsInCarry(i) &&   // carrying / being carried (携带): not sought out

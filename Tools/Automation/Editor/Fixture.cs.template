@@ -1,0 +1,320 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using System.Security.Cryptography;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace MistEraAutomation
+{
+    public static class Fixture
+    {
+        const string Root = @"E:\UnityProjects\MistEra_workspace";
+        static bool loading;
+        static bool loadedStart, statCase;
+
+        // Test-only configuration. The actual command must still be clicked through the UI.
+        public static void PrepareStats(string mode)
+        {
+            Source("start01");
+            if (!loadedStart || !Ready || scr_System_CampaignManager.current.Player.FirstName != "John")
+                throw new InvalidOperationException("Requires dedicated start01 setup");
+            var stats = scr_System_CampaignManager.current.Player.Stats;
+            var results = scr_System_Serializer.current.MasterList.COMs.GetByID("com_interaction_waste_time").results_EP;
+            if (!statCase && (results.results_character.Count != 1 ||
+                results.results_character[0].entry_results.type != CharaResultType.statMod_EN ||
+                results.results_character[0].entry_results.value != "1"))
+                throw new InvalidOperationException("Idle definition changed");
+            if (mode == "one" || mode == "half" || mode == "hundredth")
+            {
+                if (statCase) throw new InvalidOperationException("Use a fresh session for ordinary idle");
+                stats.Energy.SetValue(stats.Energy.MaxValue - (mode == "one" ? 1f : mode == "half" ? .5f : .01f));
+                return;
+            }
+            var entries = new System.Collections.Generic.List<Result_Character>();
+            void Configure(Stats_Derived_Extended_Instance bar, CharaResultType type, float start, int amount)
+            {
+                bar.SetValue(start);
+                entries.Add(new Result_Character {
+                    entry_conditions = new Result_Character.Entry_Condition { applyToDoer = true },
+                    entry_results = new Result_Character.Entry_Result { type = type, value = amount.ToString() }
+                });
+            }
+            if (mode == "recover" || mode == "full")
+            {
+                float missing = mode == "full" ? 0 : 2;
+                Configure(stats.Energy, CharaResultType.statMod_EN, stats.Energy.MaxValue - missing, 5);
+                Configure(stats.Stamina, CharaResultType.statMod_ST, stats.Stamina.MaxValue - missing, 5);
+                Configure(stats.HP, CharaResultType.statMod_HP, stats.HP.MaxValue - missing, 5);
+                Configure(stats.MP, CharaResultType.statMod_MP, stats.MP.MaxValue - missing, 5);
+            }
+            else if (mode == "spend" || mode == "floor" || mode == "empty")
+            {
+                float initial = mode == "spend" ? 10 : mode == "floor" ? 2 : 0;
+                Configure(stats.Energy, CharaResultType.statMod_EN, initial, -5);
+                Configure(stats.Stamina, CharaResultType.statMod_ST, initial, -5);
+            }
+            else throw new ArgumentException("Unknown stat fixture");
+            statCase = true;
+            results.results_character = entries;
+        }
+        // Set up the saved world only. Arrival, decisions and resolution happen after reload.
+        static bool encounterSetup;
+        public static void PrepareEncounter(string mode)
+        {
+            Source("start01");
+            var campaign = scr_System_CampaignManager.current;
+            if (!loadedStart || !Ready || statCase || encounterSetup || campaign.Player.FirstName != "John"
+                || !Regex.IsMatch(mode, @"\A((player|npc)-(refuse|forced)|npc-accept)\z"))
+                throw new InvalidOperationException("Expected a fresh start01 and an encounter case");
+            encounterSetup = true;
+            var room = campaign.Player.CurrentRoom;
+            var home = campaign.Player.FactionManager.Faction_Home;
+            var target = campaign.Player;
+            if (mode.StartsWith("npc-"))
+            {
+                target = campaign.InstantiateCharacter_FromBaseID("Campaign1_Sensei_Template", room);
+                target.InitializeFaction(home, false);
+            }
+            target.FirstName = "Alex";
+            target.Birthday = new DateTime(1950, 1, 1);
+            foreach (int id in new List<int>(target.Body.EquippedItemRefs))
+                if (id >= 0) target.Body.UnequipItem(id);
+            target.Appearance = Humanoid_GenderAppearance.Female;
+            target.Body = new Character_Body(target) { Height = 165, Weight = 60 };
+            target.Body.SetBodyTrait(BodyTraitUtility.Resolve("trait_Size_P_none"), false);
+            target.Body.SetBodyTrait(BodyTraitUtility.Resolve("trait_Size_V_1"), false);
+            target.Body.AddMissing();
+            target.Stats.RefreshTraits();
+            target.Stats.RefreshAllStats(true);
+            target.RestoreAll();
+            var dog = campaign.InstantiateCharacter_FromBaseID("creature_animal_dog_template_1", room);
+            if (!FactionUtility.TryGetMemberType("membertype_house_pet", out var pet))
+                throw new InvalidOperationException("Missing pet member type");
+            dog.FactionManager.SetHomeFaction(home.ID, pet, false);
+            home.AddRoomOwnership(dog.RefID, room.RefID);
+            var master = scr_System_Serializer.current.MasterList;
+            dog.Stats.AddTrait(master.Traits_Groups.GetTraitByID("trait_GenderPreference_dontcare"));
+            ConfigureChoice(mode, target, dog);
+            var scene = new Job_Sex_Group(new List<int> { target.RefID }, room, true)
+            {
+                restrictDuration = 5, initiatorRef = target.RefID,
+                onJobEndEventID = SleepSexUtility.EventID_SleepSexEnd
+            };
+            if (campaign.Register(scene) < 0) throw new InvalidOperationException("Could not register solo scene");
+            dog.ChangeCurrentJob(target.InteractionJob, "com_interaction_initiateSex");
+        }
+
+        // Capture variants before advancing the clock so only the response conditions differ.
+        public static void CaptureNpcCases(string prefix)
+        {
+            foreach (var suffix in new[] { "Refuse", "Forced", "Accept" })
+                if (File.Exists(Source(prefix + suffix))) throw new IOException("Fixture already exists");
+            PrepareEncounter("npc-refuse");
+            var campaign = scr_System_CampaignManager.current;
+            Character_Trainable dog = null, target = null;
+            foreach (var id in campaign.Player.CurrentRoom.RoomCharaRefs)
+            {
+                var c = campaign.FindInstanceByID(id);
+                if (c.BaseID == "creature_animal_dog_template_1") dog = c;
+                if (c.FirstName == "Alex") target = c;
+            }
+            if (target == null || dog == null || dog.CurrentJob != target.InteractionJob)
+                throw new InvalidOperationException("Missing approach");
+            Capture(prefix + "Refuse");
+            ConfigureChoice("npc-forced", target, dog);
+            Capture(prefix + "Forced");
+            ConfigureChoice("npc-accept", target, dog);
+            Capture(prefix + "Accept");
+        }
+
+        static void ConfigureChoice(string mode, Character_Trainable target, Character_Trainable dog)
+        {
+            var master = scr_System_Serializer.current.MasterList;
+            dog.Stats.AddTrait(master.Traits_Groups.GetTraitByID(mode.EndsWith("-refuse")
+                ? "trait_Morality_medium" : "trait_Morality_instinct"));
+            if (mode == "npc-accept")
+            {
+                target.Stats.AddTrait(master.Traits_Groups.GetTraitByID("trait_GenderPreference_dontcare"));
+                target.Relationships.FindRelationshipWith(dog).SetPersonalRelationship(
+                    master.RelationshipTypes.GetByID("relationship_fwb"), true, false, false);
+            }
+            if (!target.isFemale || target.Age < 18 || target.WantSexWith(dog) != (mode == "npc-accept")
+                || SleepSexUtility.CanForce(dog, target) != !mode.EndsWith("-refuse"))
+                throw new InvalidOperationException($"Unexpected setup female={target.isFemale} age={target.Age} accepts={target.WantSexWith(dog)} force={SleepSexUtility.CanForce(dog,target)}");
+        }
+
+        public static JArray Encounter()
+        {
+            var campaign = scr_System_CampaignManager.current;
+            var rows = new JArray();
+            var refusal = typeof(HeatApproachUtility).GetMethod("IsRefusedBy",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            var occupants = campaign.Player.CurrentRoom.RoomCharaRefs;
+            foreach (int id in occupants)
+            {
+                var actor = campaign.FindInstanceByID(id);
+                var scene = campaign.FindSexJobForActor(id);
+                var refusedBy = new JArray();
+                if (actor.BaseID == "creature_animal_dog_template_1")
+                    foreach (int other in occupants)
+                        if (other != id && (bool)refusal.Invoke(null, new object[] { actor, campaign.FindInstanceByID(other) }))
+                            refusedBy.Add(other);
+                rows.Add(new JObject {
+                    ["refusedBy"] = refusedBy,
+                    ["id"] = id, ["base"] = actor.BaseID, ["name"] = actor.FirstName,
+                    ["job"] = actor.CurrentJob?.GetType().Name, ["duration"] = scene?.restrictDuration,
+                    ["actors"] = scene == null ? null : new JArray(scene.actorRefID),
+                    ["forcedBy"] = scene == null ? null : new JArray(scene.Rapist),
+                    ["canAct"] = actor.canAct, ["canMove"] = actor.canMove,
+                    ["morality"] = actor.Stats.GetTraitByGroupID("trait_Morality")?.ID
+                });
+            }
+            return rows;
+        }
+
+        static bool Idle => !loading && scr_System_SceneManager.current != null &&
+            !scr_System_SceneManager.current.SceneLoading && !scr_System_LoadingScreen.IsLoading();
+
+        public static bool Ready => Idle && SceneManager.GetSceneByPath(GlobalValues.GameScene).isLoaded &&
+            scr_System_CampaignManager.current != null && scr_System_Time.current != null &&
+            scr_UpdateHandler.current != null && !scr_UpdateHandler.current.Lock &&
+            !scr_UpdateHandler.current.NpcPhasePending && scr_System_CampaignManager.current.Player != null;
+
+        static void Plain(string path)
+        {
+            if ((File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
+                throw new InvalidOperationException("Linked fixture path: " + path);
+        }
+
+        static string Source(string id)
+        {
+            if (!Application.isPlaying || !Application.isBatchMode ||
+                !string.Equals(Path.GetFullPath(Application.dataPath), Root + @"\Project\Assets", StringComparison.OrdinalIgnoreCase) ||
+                Application.companyName != "MistEraAutomation" || Application.productName != "Phase2")
+                throw new InvalidOperationException("Expected isolated Play Mode");
+            if (!Regex.IsMatch(id ?? "", @"\A[a-zA-Z0-9_-]{1,64}\z"))
+                throw new ArgumentException("Use a short alphanumeric fixture identifier");
+            Plain(Root);
+            Plain(Root + @"\Fixtures");
+            return Root + @"\Fixtures\Scenario-" + id + ".json";
+        }
+
+        // Setup only. A fixture is immutable after publication, including on retries.
+        public static string Capture(string id)
+        {
+            if (statCase) throw new InvalidOperationException("Synthetic stat cases cannot be saved");
+            string path = Source(id);
+            if (!Ready) throw new InvalidOperationException("Campaign has not settled");
+            if (File.Exists(path)) throw new IOException("Fixture already exists");
+            string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            using (var output = new StreamWriter(File.Open(temp, FileMode.CreateNew, FileAccess.Write)))
+                output.Write(JsonConvert.SerializeObject(new SaveFile(true), Formatting.Indented, UtilityEX.SerializerSettings));
+            var check = UtilityEX.ReadSaveHolder(new FileInfo(temp)).InnerFile;
+            if (check == null || check.Campaign == null || check.Time == null)
+                throw new InvalidDataException("Incomplete fixture");
+            File.Move(temp, path);
+            return path;
+        }
+
+        static SaveFileHolder Copy(string id, bool browser)
+        {
+            string source = Source(id);
+            Plain(source);
+            var run = Path.GetFullPath(Environment.GetEnvironmentVariable("MISTERA_RUN"));
+            if (!string.Equals(Path.GetDirectoryName(run), Root + @"\Runs", StringComparison.OrdinalIgnoreCase) ||
+                !Guid.TryParseExact(Path.GetFileName(run), "N", out _))
+                throw new InvalidOperationException("Invalid run directory");
+            Plain(Root + @"\Runs");
+            Plain(run);
+            string dir = run;
+            if (browser)
+            {
+                Plain(Root + @"\Project");
+                dir = Root + @"\Project\Save";
+                Directory.CreateDirectory(dir);
+                Plain(dir);
+            }
+            string copy = Path.Combine(dir, "Scenario-" + id + "-" + Guid.NewGuid().ToString("N") + ".json");
+            File.Copy(source, copy, false);
+            var holder = UtilityEX.ReadSaveHolder(new FileInfo(copy));
+            if (holder.Version != Application.version || !scr_UpdateHandler.current.CanLoadSave(holder) ||
+                ModLoader.DescribeModListMismatch(holder.Mods) != null)
+                throw new InvalidDataException("Fixture version, mode or mods differ");
+            return holder;
+        }
+
+        public static string Stage(string id) => Copy(id, true).FilePath;
+
+        static string Digest(string path)
+        {
+            using (var input = File.OpenRead(path))
+            using (var sha = SHA256.Create())
+                return BitConverter.ToString(sha.ComputeHash(input)).Replace("-", "");
+        }
+
+        // Publish a candidate only inside the workspace. The load browser must select it.
+        public static JObject Export(string specification)
+        {
+            var parts = specification.Split(':');
+            if (parts.Length != 2 || !Regex.IsMatch(parts[1], @"\A[A-Za-z0-9_-]{1,32}\z"))
+                throw new ArgumentException("Expected fixture:case");
+            var source = Source(parts[0]);
+            Plain(source);
+            if (!Idle || !SceneManager.GetSceneByPath(GlobalValues.IntroScene).isLoaded ||
+                !scr_System_CampaignManager.current.ColdLoad)
+                throw new InvalidOperationException("A fresh Intro session is required");
+            var runId = Path.GetFileName(Environment.GetEnvironmentVariable("MISTERA_RUN"));
+            if (!Guid.TryParseExact(runId, "N", out _)) throw new InvalidDataException("Invalid run");
+            var name = $"Validation_{parts[1]}_{runId.Substring(0, 10)}.json";
+            Plain(Root + @"\Validation");
+            Plain(Root + @"\Project");
+            Plain(Root + @"\Project\Save");
+            var export = Path.Combine(Root, "Validation", name);
+            var browser = Path.Combine(Root, "Project", "Save", name);
+            var hash = Digest(source);
+            var header = UtilityEX.ReadSaveHolder(new FileInfo(source));
+            if (header.Version != Application.version || header.Language != LocalizeDictionary.Instance.Index.cachedLang ||
+                !scr_UpdateHandler.current.CanLoadSave(header) || ModLoader.DescribeModListMismatch(header.Mods) != null ||
+                !header.SaveDescription.Contains("$filename$"))
+                throw new InvalidDataException("Incompatible version, mode, language, mods or save description");
+            var data = header.InnerFile;
+            if (data == null || data.Campaign == null || data.Time == null || header.Mods == null)
+                throw new InvalidDataException("Incomplete validation fixture");
+            File.Copy(source, export, false);
+            // New creation time keeps the validation entry near the top of the browser.
+            using (var input = File.OpenRead(export))
+            using (var output = File.Open(browser, FileMode.CreateNew, FileAccess.Write))
+                input.CopyTo(output);
+            if (Digest(source) != hash || Digest(export) != hash || Digest(browser) != hash)
+                throw new IOException("Validation copy mismatch");
+            return new JObject {
+                ["file"] = name, ["fixture"] = parts[0], ["sha256"] = hash,
+                ["version"] = header.Version, ["safeMode"] = header.SafeMode, ["language"] = header.Language,
+                ["mods"] = JArray.FromObject(header.Mods), ["description"] = header.SaveDescription
+            };
+        }
+
+        // Preload the scenario only. Use Stage and the load browser to test the UI itself.
+        public static void Load(string id)
+        {
+            var manager = scr_System_CampaignManager.current;
+            if (!Idle || !SceneManager.GetSceneByPath(GlobalValues.IntroScene).isLoaded ||
+                manager == null || !manager.ColdLoad)
+                throw new InvalidOperationException("Start a fresh session and wait for the Intro scene");
+            var holder = Copy(id, false);
+            loadedStart = id == "start01";
+            loading = true;
+            void Complete()
+            {
+                manager.Observer_LoadComplete -= Complete;
+                loading = false;
+            }
+            manager.Observer_LoadComplete += Complete;
+            manager.StartLoadSave(holder);
+        }
+    }
+}

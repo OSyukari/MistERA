@@ -298,19 +298,32 @@ public class ActionPackage_DividerMove : ActionPackage_Interaction
     protected override void Execution(MessageCollect m = null, List<Action> eventCollector = null)
     {
         if (m == null) m = this.job?.m;
-        if (!requested) Request();
-        executeSuccessful = true;
-        ApplyMove(m);
+        if (!requested)
+        {
+            if (!CanCompleteMove())
+            {
+                executeSuccessful = false;
+                return;
+            }
+            Request();
+        }
+        executeSuccessful = ApplyMove(m);
     }
 
-    /// <summary>
-    /// Completion: everyone moves together - the doer, and with the player whoever of launchFollowers still can;
-    /// the rest stop following (logged).
-    /// </summary>
-    public void ApplyMove(MessageCollect m)
+    bool CanCompleteMove()
     {
         var divider = job as Job_Furniture;
-        if (divider == null) return;
+        var doer = DoerRefs.Count > 0 ? scr_System_CampaignManager.current.FindInstanceByID(DoerRefs[0]) : null;
+        return FurnitureOccupancyUtility.IsInFurnitureRoom(doer, divider)
+            && (!IsEnter || (doer.canMoveIgnoringTimestop && !FurnitureOccupancyUtility.IsCarriedRef(doer.RefID)))
+            && FurnitureOccupancyUtility.ValidateDividerActor(divider, doer, IsEnter, !IsEnter, out _);
+    }
+
+    /// <summary>Move the doer and eligible followers together when the divider action completes.</summary>
+    public bool ApplyMove(MessageCollect m)
+    {
+        if (!CanCompleteMove()) return false;
+        var divider = (Job_Furniture)job;
         var campaign = scr_System_CampaignManager.current;
         bool enter = IsEnter;
         var actors = Actors;
@@ -347,18 +360,20 @@ public class ActionPackage_DividerMove : ActionPackage_Interaction
             {
                 var c = movers[i];
                 if (enter) FurnitureOccupancyUtility.Enter(c, divider, OccupancyReason.Enter);
-                else if (c.FurnitureLocation == divider) FurnitureOccupancyUtility.Leave(c, OccupancyReason.LeaveCommand);
+                else if (c.FurnitureLocation == divider && FurnitureOccupancyUtility.CanLeaveDivider(c, out _))
+                    FurnitureOccupancyUtility.Leave(c, OccupancyReason.LeaveCommand);
             }
         }
         finally { FurnitureOccupancyUtility.EndBatch(); }
 
-        if (dropped == null || m == null) return;
+        if (dropped == null || m == null) return true;
         for (int i = 0; i < dropped.Count; i++) campaign.party.RemoveFromParty(dropped[i]);
         var desc = new DescriptionCollector(StoppedLine(Names(dropped)));
         desc.LoadActors(actorRefs);
         desc.LoadActors(dropped);
         desc.message_excludeRelated = desc.message;
         m.AddMessage_After(desc, RecordingRoom);
+        return true;
     }
 
     static string StoppedLine(string names)

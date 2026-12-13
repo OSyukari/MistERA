@@ -173,6 +173,9 @@ public class PortraitManager
         public List<string> targetKeys = new List<string>();
         /// <summary>All selectors must match currently equipped items when the portrait context is captured.</summary>
         public List<ImageSpriteEquipSelector> equip = null;
+        /// <summary>Any matching outfit garment, including pieces temporarily taken off.</summary>
+        public List<string> outfitTags = null;
+        internal bool HasEquipmentCondition => equip?.Count > 0 || outfitTags?.Count > 0;
         /// <summary>
         /// optional second folder (same path rules) merged into this entry, one layer: per variant, this folder's images first, then the
         /// fallback's for the same variant, so a fitting fallback image beats a less specific own one. Gated by this entry's keys.
@@ -1030,7 +1033,13 @@ public class PortraitManager
         return result;
     }
 
-    static bool HasEquipmentSelectors(List<GlobalHandlerEntry> entries) => entries.Exists(entry => entry?.equip?.Count > 0);
+    static bool HasEquipmentSelectors(List<GlobalHandlerEntry> entries) => entries.Exists(entry => entry?.HasEquipmentCondition == true);
+
+    internal void InvalidateOutfitPortraits()
+    {
+        if (GlobalHandlerEntries.Exists(entry => entry?.outfitTags?.Count > 0))
+            InvalidateEquipmentPortraits();
+    }
 
     internal void InvalidateEquipmentPortraits()
     {
@@ -1051,8 +1060,10 @@ public class PortraitManager
         for (int i = 0; i < entries.Count; i++)
         {
             var entry = entries[i];
-            if (entry?.equip?.Count > 0 && entry.equip.All(selector => selector != null && selector.Matches(Owner.Body)))
-                tags.Add(entry.EquipmentKey(i));
+            if (entry == null || !entry.HasEquipmentCondition) continue;
+            if (entry.equip?.Count > 0 && !entry.equip.All(selector => selector != null && selector.Matches(Owner.Body))) continue;
+            if (entry.outfitTags?.Count > 0 && !Owner.MatchesPortraitOutfit(entry, entries)) continue;
+            tags.Add(entry.EquipmentKey(i));
         }
     }
 

@@ -1144,8 +1144,7 @@ public class RelationshipManager
     {
         var existing = PeekRelationshipWith(target);
         if (existing != null) return existing;
-        var template = Owner.Template?.initialRelationship?.Find(preset => preset.baseID == target.BaseID
-            || (target.RefID == 0 && preset.baseID == "PLAYER"));
+        var template = FindPreset(target);
         var projected = new Character_Relationship(this, target, template);
         if (relationships_generic.TryGetValue(projected.TargetBaseID, out var generic)) projected.MergeWith(generic);
         else if (!string.IsNullOrEmpty(projected.TargetRaceID))
@@ -1187,6 +1186,13 @@ public class RelationshipManager
         for (int i = 0; i < presets.Count; i++)
         {
             var baseID = presets[i]?.baseID;
+            var role = presets[i]?.campaignRoleTag;
+            if (!string.IsNullOrEmpty(role))
+            {
+                foreach (var target in campaign.AllCharacters)
+                    if (CampaignRoles.Has(target, role)) MeetPresetTarget(target);
+                continue;
+            }
             if (string.IsNullOrEmpty(baseID)) continue;
             if (baseID == "PLAYER")
             {
@@ -1266,22 +1272,57 @@ public class RelationshipManager
         }
     }
 
+    /// <summary>Restore one direction's stored scores without replaying gains or copying relationship types.</summary>
+    public bool ImportScores(Character_Trainable other, float[] scores)
+    {
+        if (Owner == null || other == null || other == Owner || other.RefID < 0 || scores == null || scores.Length != 5)
+            return false;
+        for (int i = 0; i < scores.Length; i++)
+            if (float.IsNaN(scores[i]) || float.IsInfinity(scores[i])) return false;
+
+        if (!relationships.TryGetValue(other.RefID, out var rel))
+        {
+            // Apply destination defaults without a meeting's name changes or contact grants.
+            rel = ReadPermissionRelationship(other);
+            relationships.Add(other.RefID, rel);
+            InheritedHistory.Resolve(Owner, other);
+        }
+        rel.ModRelationValue(RelationshipScoreType.Trust, scores[0] - rel.Trust_Base);
+        rel.ModRelationValue(RelationshipScoreType.Goodwill, scores[1] - rel.Goodwill_Base);
+        rel.ModRelationValue(RelationshipScoreType.Desire, scores[2] - rel.Desire_Base);
+        rel.ModRelationValue(RelationshipScoreType.Badwill, scores[3] - rel.Badwill_Base);
+        rel.ModRelationValue(RelationshipScoreType.Fear, scores[4] - rel.Fear_Base);
+        rel.InitializeScoresFromTypes(silent: true);
+        return true;
+    }
+
+    presetRelationship FindPreset(Character_Trainable target)
+    {
+        var presets = Owner.Template?.initialRelationship;
+        if (presets == null || target == null) return null;
+        foreach (var preset in presets)
+        {
+            if (preset == null) continue;
+            if (!string.IsNullOrEmpty(preset.campaignRoleTag))
+            {
+                if (CampaignRoles.Has(target, preset.campaignRoleTag)) return preset;
+            }
+            else if (!string.IsNullOrEmpty(preset.baseID) &&
+                (preset.baseID == target.BaseID || (target.RefID == 0 && preset.baseID == "PLAYER")))
+                return preset;
+        }
+        return null;
+    }
+
     protected Character_Relationship MakeRelationshipWith(Character_Trainable chara)
     {
         if (chara == null) return null;
         if (chara.RefID < 0) return null;
 
         bool targetIsPlayer = chara.RefID == scr_System_CampaignManager.current.Player.RefID;
-        var targetBaseID = chara.BaseID;
         if (targetIsPlayer) Owner.CallName = "";
 
-        presetRelationship template = null;
-        if (Owner.Template != null)
-        {
-            // "PLAYER" is a legacy sentinel some data still uses for the player entry; prefer matching
-            // the real campaign-assigned baseID (set via campaign_init_playerNameIDs) when present.
-            template = Owner.Template.initialRelationship.Find(x => x.baseID == targetBaseID || (targetIsPlayer && x.baseID == "PLAYER"));
-        }
+        var template = FindPreset(chara);
         relationships.Add(chara.RefID, new Character_Relationship(this, chara, template));
 
         var returnValue = relationships[chara.RefID];
@@ -1317,6 +1358,7 @@ public class RelationshipManager
         if (!returnValue.hasRemoteContact && RemoteCommunicationUtility.QualifiesForRemoteContact(Owner, chara))
             RemoteCommunicationUtility.GrantRemoteContact(Owner, chara);
 
+        InheritedHistory.Resolve(Owner, chara);
         return returnValue;
     }
 
@@ -1327,9 +1369,7 @@ public class RelationshipManager
     /// </summary>
     internal bool HasOwnPreset(Character_Trainable other)
     {
-        if (Owner.Template == null || other == null) return false;
-        bool otherIsPlayer = other.RefID == scr_System_CampaignManager.current.Player.RefID;
-        return Owner.Template.initialRelationship.Exists(x => x.baseID == other.BaseID || (otherIsPlayer && x.baseID == "PLAYER"));
+        return FindPreset(other) != null;
     }
 
     /// <summary>
@@ -1369,6 +1409,7 @@ public class RelationshipManager
             var created = relationships[other.RefID];
             if (relationships_generic.TryGetValue(created.TargetBaseID, out var generic)) created.MergeWith(generic);
             created.InitializeScoresFromTypes();
+            InheritedHistory.Resolve(Owner, other);
         }
     }
 
@@ -1377,6 +1418,7 @@ public class RelationshipManager
     public class presetRelationship
     {
         public string baseID = "";
+        public string campaignRoleTag;
         public string initialBiologicalRelationship = "";
         public bool initialBiologicalRelationship_isA;
         //public string initialSocialRelationship="";

@@ -818,6 +818,9 @@ public static class FactionGeneratorUtility
             }
         }
 
+        // Household generation delays skill initialization and overwrites relationship presets.
+        foreach (var actor in newCharacters) campaign.ApplyPendingInheritance(actor);
+
         // Step 9: temp home / work / activity searches (after skills exist)
         RunAssignments(gen.tempHomeFactions, PostKind.TempHome, loc.worldID, byScopeKey, existingTarget, owner);
         RunAssignments(gen.workFactions, PostKind.Work, loc.worldID, byScopeKey, existingTarget, owner);

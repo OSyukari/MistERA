@@ -142,7 +142,7 @@ public static class ImageAnalysis
             result.rules.nameSets.TryGetValue(ImageRules.DefaultNameSet, out var fileNames);
             // names read from a _perform folder: an assetPrefix_perform entry starts with the name (prefix == name or name_...)
             var performNames = new HashSet<string>(StringComparer.Ordinal);
-            if (fileNames != null && root["portrait_global"]?[GlobalPortraitTemplate.SexVariantKey] is Newtonsoft.Json.Linq.JObject names)
+            if (fileNames != null && root["portrait_global"]?[ImageRules.PortraitSexVariantConfigKey] is Newtonsoft.Json.Linq.JObject names)
                 foreach (var block in names.Properties())
                     if (block.Value is Newtonsoft.Json.Linq.JObject rows)
                         foreach (var row in rows.Properties())

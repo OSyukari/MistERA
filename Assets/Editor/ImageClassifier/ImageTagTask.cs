@@ -5,6 +5,22 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
+public class ImageTagResult
+{
+    public Dictionary<string, float> rating = new Dictionary<string, float>();
+    public Dictionary<string, float> general = new Dictionary<string, float>();
+    public Dictionary<string, float> character = new Dictionary<string, float>();
+    public string error;
+}
+
+public interface IImageTagger : IDisposable
+{
+    string Name { get; }
+    Task PrepareAsync(string model, CancellationToken ct);
+    Task<Dictionary<string, ImageTagResult>> TagBatchAsync(IReadOnlyList<string> absolutePaths, string model,
+        float threshold, float characterThreshold, IEnumerable<string> excludeTags, CancellationToken ct);
+}
+
 /// <summary>Progress and outcome of a Tag run, read by the window.</summary>
 public class ImageTagProgress
 {
@@ -31,14 +47,12 @@ public class ImageTagProgress
 }
 
 /// <summary>
-/// Task 1 (Plan_ImageClassifier.md): tags every image under the folder (recursive) through ComfyUI and stores the scores in
-/// &lt;folder&gt;/_image_tags.jsonl. Resumable: images whose size + mtime match their record are skipped unless forced.
-/// Two batches are kept in flight so ComfyUI always has the next one queued.
+/// Tags every image under the folder and stores scores in &lt;folder&gt;/_image_tags.jsonl.
+/// Images whose size and mtime match their record are skipped unless forced.
 /// </summary>
 public static class ImageTagTask
 {
     public static readonly string[] ImageExtensions = { ".png", ".jpg", ".jpeg", ".webp" };
-    const int BatchesInFlight = 2;
     const int MaxConsecutiveBatchFailures = 3;
 
     public static bool IsImageFile(string path)
@@ -67,7 +81,19 @@ public static class ImageTagTask
 
     public static long UnixMs(DateTime utc) => new DateTimeOffset(utc, TimeSpan.Zero).ToUnixTimeMilliseconds();
 
-    public static async Task RunAsync(string folder, bool force, ImageTagProgress progress, Action onProgress, CancellationToken ct)
+#if UNITY_EDITOR
+    public static Task RunAsync(string folder, bool force, ImageTagProgress progress, Action onProgress, CancellationToken ct)
+    {
+        return RunAsync(folder, force, progress, onProgress, ct, ImageClassifierSettings.RulesPath, ImageClassifierSettings.Model,
+            ImageClassifierSettings.TagThreshold, ImageClassifierSettings.CharacterThreshold, ImageClassifierSettings.BatchSize, 2,
+            () => new ComfyTaggerClient(ImageClassifierSettings.ComfyUrl, ImageClassifierSettings.WorkflowPath),
+            store => RunEmotionPassAsync(store, force, progress, onProgress, ct));
+    }
+#endif
+
+    public static async Task RunAsync(string folder, bool force, ImageTagProgress progress, Action onProgress, CancellationToken ct,
+        string rulesPath, string model, float threshold, float characterThreshold, int batchSize, int batchesInFlight,
+        Func<IImageTagger> createTagger, Func<ImageTagStore, Task> runEmotionPass = null)
     {
         folder = Path.GetFullPath(folder);
         progress.status = "Scanning folder...";
@@ -78,7 +104,7 @@ public static class ImageTagTask
 
         // images moved or renamed by hand keep their record (no re-tag); the rules only tell which folders are category folders
         ImageRules rules;
-        try { rules = ImageRulesJsonLoader.Load(ImageClassifierSettings.RulesPath); }
+        try { rules = ImageRulesJsonLoader.Load(rulesPath); }
         catch (InvalidDataException) { rules = new ImageRules(); }
         var reconcile = ImageAnalysis.Reconcile(store, files, rules);
         progress.relinked = reconcile.relinked.Count;
@@ -94,9 +120,7 @@ public static class ImageTagTask
         }
         progress.toTag = pending.Count;
 
-        string model = ImageClassifierSettings.Model;
-        float threshold = ImageClassifierSettings.TagThreshold, characterThreshold = ImageClassifierSettings.CharacterThreshold;
-        var excluded = ImageRulesJsonLoader.ReadExcludedTags(ImageClassifierSettings.RulesPath);
+        var excluded = ImageRulesJsonLoader.ReadExcludedTags(rulesPath);
         store.BeginRun(new ImageTagHeader
         {
             model = model, threshold = threshold, characterThreshold = characterThreshold,
@@ -105,22 +129,21 @@ public static class ImageTagTask
 
         if (pending.Count > 0)
         {
-            using var client = new ComfyTaggerClient(ImageClassifierSettings.ComfyUrl, ImageClassifierSettings.WorkflowPath);
-            progress.status = "Checking ComfyUI...";
+            using var client = createTagger();
+            progress.status = $"Preparing {client.Name}...";
             onProgress();
-            var models = await client.CheckNodeAsync(ct);
-            if (models.Count > 0 && !models.Contains(model))
-                throw new InvalidOperationException($"Model [{model}] is not installed in ComfyUI. Installed: {string.Join(", ", models)}");
+            await client.PrepareAsync(model, ct);
 
-            int batchSize = Math.Max(1, ImageClassifierSettings.BatchSize);
+            batchSize = Math.Max(1, batchSize);
+            batchesInFlight = Math.Max(1, batchesInFlight);
             var batches = new List<List<(string abs, string rel, long size, long mtime)>>();
             for (int i = 0; i < pending.Count; i += batchSize) batches.Add(pending.GetRange(i, Math.Min(batchSize, pending.Count - i)));
 
-            var inFlight = new Queue<(Task<Dictionary<string, ComfyTagResult>> task, List<(string abs, string rel, long size, long mtime)> batch)>();
+            var inFlight = new Queue<(Task<Dictionary<string, ImageTagResult>> task, List<(string abs, string rel, long size, long mtime)> batch)>();
             int next = 0, consecutiveBatchFailures = 0;
             while (next < batches.Count || inFlight.Count > 0)
             {
-                while (inFlight.Count < BatchesInFlight && next < batches.Count)
+                while (inFlight.Count < batchesInFlight && next < batches.Count)
                 {
                     var batch = batches[next++];
                     inFlight.Enqueue((client.TagBatchAsync(batch.Select(b => b.abs).ToList(), model, threshold, characterThreshold, excluded, ct), batch));
@@ -129,7 +152,7 @@ public static class ImageTagTask
                 onProgress();
 
                 var (task, done) = inFlight.Dequeue();
-                Dictionary<string, ComfyTagResult> results;
+                Dictionary<string, ImageTagResult> results;
                 try
                 {
                     results = await task;
@@ -142,13 +165,13 @@ public static class ImageTagTask
                 }
                 catch (Exception e)
                 {
-                    // the batch is recorded as failed (retried next run); several in a row means ComfyUI is gone
+                    // Failed images are retried on the next run. Consecutive batch failures stop the run.
                     if (++consecutiveBatchFailures >= MaxConsecutiveBatchFailures)
                     {
                         await DrainAsync(inFlight);
                         throw new InvalidOperationException($"{MaxConsecutiveBatchFailures} batches failed in a row, stopping: {e.Message}", e);
                     }
-                    results = done.ToDictionary(d => d.abs, d => new ComfyTagResult { error = $"batch failed: {e.Message}" }, StringComparer.OrdinalIgnoreCase);
+                    results = done.ToDictionary(d => d.abs, d => new ImageTagResult { error = $"batch failed: {e.Message}" }, StringComparer.OrdinalIgnoreCase);
                 }
                 foreach (var item in done)
                 {
@@ -168,7 +191,7 @@ public static class ImageTagTask
             }
         }
 
-        await RunEmotionPassAsync(store, force, progress, onProgress, ct);
+        if (runEmotionPass != null) await runEmotionPass(store);
 
         progress.status = "Compacting tag file...";
         onProgress();
@@ -183,6 +206,7 @@ public static class ImageTagTask
         onProgress();
     }
 
+#if UNITY_EDITOR
     /// <summary>
     /// Phase 2: images whose category (by the current rules) is listed in emotion_pass.categories get the MisteraFaceEmotion node:
     /// face crop, WD14 on the crop ("face:" tags) and one VLM label ("vlm:"). Runs again when the image was re-tagged, the
@@ -270,9 +294,10 @@ public static class ImageTagTask
         using var sha = System.Security.Cryptography.SHA1.Create();
         return BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(text))).Replace("-", "").Substring(0, 12).ToLowerInvariant();
     }
+#endif
 
     /// <summary>On cancel: let the other in-flight batches finish failing/cancelling so no task is left unobserved.</summary>
-    static async Task DrainAsync(Queue<(Task<Dictionary<string, ComfyTagResult>> task, List<(string abs, string rel, long size, long mtime)> batch)> inFlight)
+    static async Task DrainAsync(Queue<(Task<Dictionary<string, ImageTagResult>> task, List<(string abs, string rel, long size, long mtime)> batch)> inFlight)
     {
         while (inFlight.Count > 0)
         {

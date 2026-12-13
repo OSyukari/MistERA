@@ -43,8 +43,8 @@ public static class MapUtility
     public static bool CanReachToInteract(Character_Trainable a, Character_Trainable b)
     {
         if (a == null || b == null) return false;
-        if (a.canMove) return true;
-        return a.CurrentRoom != null && a.CurrentRoom == b.CurrentRoom && CanInteract(a, b);
+        if (a.CurrentRoom != null && a.CurrentRoom == b.CurrentRoom && CanInteract(a, b)) return true;
+        return a.canMove && FurnitureOccupancyUtility.CanLeaveDivider(a, out _);
     }
 
     /// <summary> a and b (same room) see each other </summary>

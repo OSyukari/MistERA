@@ -1,0 +1,11 @@
+{
+  "manual": true,
+  "routes": {"receiver": "human"},
+  "state": "naked",
+  "partnerState": "naked",
+  "slots": [
+    {"name": "group_sex", "role": "receiver", "group": true, "actionText": "group sex, threesome"},
+    {"name": "group_sex_double_penetration", "role": "receiver", "group": true, "actionText": "group sex, double penetration"},
+    {"name": "group_sex_spitroast", "role": "receiver", "group": true, "actionText": "group sex, spitroast"}
+  ]
+}

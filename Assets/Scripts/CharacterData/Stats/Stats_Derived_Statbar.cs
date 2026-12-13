@@ -258,6 +258,21 @@ public class Stats_Derived_Extended_Instance
         return amount;
     }
 
+    // Preserve each overload's reduction rules and report the actual stored change.
+    public float ApplyAndGetDelta(int amount)
+    {
+        float before = Value;
+        ModValue(amount);
+        return Value - before;
+    }
+
+    public float ApplyAndGetDelta(float amount)
+    {
+        float before = Value;
+        ModValue(amount);
+        return Value - before;
+    }
+
     public void RestorePercent(float percent)
     {
         this.value = Math.Clamp(this.value + MaxValue * percent, 0, MaxValue);

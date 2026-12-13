@@ -87,11 +87,65 @@ public static class FurnitureOccupancyUtility
         return ap != null && ap.Validate() ? ap : null;
     }
 
+    public static bool CanLeaveDivider(Character_Trainable c, out string reason)
+    {
+        reason = null;
+        if (c.ScopeRef < 0) return true;
+        if (c.isRestrained)
+            reason = LocalizeDictionary.QueryThenParse("ui_divider_lockedInside").Replace("$furniture$", ScopeName(c));
+        else if (!c.canMoveIgnoringTimestop || IsCarriedRef(c.RefID))
+            reason = LocalizeDictionary.QueryThenParse("ui_divider_cannotMove");
+        else if (scr_System_CampaignManager.current.FindSexJobForActor(c.RefID) != null)
+            reason = LocalizeDictionary.QueryThenParse("ui_divider_endSexFirst");
+
+        if (reason == null) return true;
+        reason = reason.Replace("$name$", c.FirstName);
+        return false;
+    }
+
+    /// <summary>Step into the room's open area before the route starts or crosses a room door.</summary>
+    public static bool TryLeaveDividerForTravel(Character_Trainable c)
+    {
+        if (!CanLeaveDivider(c, out _)) return false;
+        if (c.RefID != 0)
+        {
+            if (c.ScopeRef >= 0) Leave(c, OccupancyReason.LeaveCommand);
+            return true;
+        }
+
+        var campaign = scr_System_CampaignManager.current;
+        BeginBatch();
+        try
+        {
+            foreach (int refID in new List<int>(campaign.PlayerPartyMembers))
+            {
+                var follower = campaign.FindInstanceByID(refID);
+                if (follower == null || follower.ScopeRef < 0) continue;
+                if (CanLeaveDivider(follower, out _))
+                {
+                    Leave(follower, OccupancyReason.LeaveCommand);
+                    continue;
+                }
+
+                campaign.party.RemoveFromParty(follower);
+                string line = LocalizeDictionary.QueryThenParse("ui_divider_stopFollowing")
+                    .Replace("$names$", follower.FirstName).Replace("$player$", c.FirstName);
+                var message = new DescriptionCollector(line);
+                message.LoadActors(follower.RefID, true, false);
+                message.message_excludeRelated = line;
+                scr_UpdateHandler.current?.AppendMessageBefore(message, follower.CurrentRoom);
+            }
+            if (c.ScopeRef >= 0) Leave(c, OccupancyReason.LeaveCommand);
+        }
+        finally { EndBatch(); }
+        return true;
+    }
+
     /// <summary>
-    /// D2 (always explicit): an NPC inside a divider whose current job needs another scope first leaves it - a Leave
+    /// An NPC inside a divider whose current job needs another scope first leaves it - a Leave
     /// package on the divider's job (not registered there). True = busy leaving, skip the job update this round.
-    /// Idle (no job), bound (restrained in a character container) or in a sex scene: stays. Not canMove - an imprisoned
-    /// character stays in their room but may still step out of a divider in it. Called by the character's own job update.
+    /// An imprisoned character who can move may still step out of a divider in their room. Called by the character's
+    /// own job update before it makes a package for the destination scope.
     /// </summary>
     public static bool TryLeaveDividerForJob(Character_Trainable c)
     {
@@ -99,9 +153,8 @@ public static class FurnitureOccupancyUtility
         var divider = c.FurnitureLocation;
         if (divider == null || !divider.IsDivider) return false;
         if (!TryGetRequiredScope(c.CurrentJob, c, out int need) || need == divider.RefID) return false;
-        if (c.isRestrained) return false;
         if (divider.hasActivePackge(c.RefID, COM_DividerLeave)) return true;
-        if (scr_System_CampaignManager.current.FindSexJobForActor(c.RefID) != null) return false;
+        if (!CanLeaveDivider(c, out _)) return false;
         var ap = MakeDividerPackage(divider, c, false);
         if (ap == null) return false;
         divider.AddPackage(new List<ActionPackage>(1) { ap });
@@ -153,12 +206,7 @@ public static class FurnitureOccupancyUtility
                 reason = LocalizeDictionary.QueryThenParse("ui_divider_notInside").Replace("$name$", c.FirstName).Replace("$furniture$", DividerName(furniture));
                 return false;
             }
-            if (leave && scr_System_CampaignManager.current.FindSexJobForActor(c.RefID) != null)
-            {
-                reason = LocalizeDictionary.QueryThenParse("ui_divider_endSexFirst").Replace("$name$", c.FirstName);
-                return false;
-            }
-            return true;
+            return !leave || CanLeaveDivider(c, out reason);
         }
         if (scope != -1)
         {
@@ -508,10 +556,57 @@ public static class FurnitureOccupancyUtility
         blockingOccupantCountMap = null;
     }
 
+    /// <summary>Reconcile saved occupancy against the restored map before gameplay resumes.</summary>
+    internal static void ReconcileOnLoad(IEnumerable<Job> jobs, IEnumerable<Character_Trainable> characters)
+    {
+        var campaign = scr_System_CampaignManager.current;
+        foreach (var job in jobs)
+        {
+            if (!(job is Job_Furniture furniture)) continue;
+            var occupants = furniture.OccupantRefs;
+            for (int i = occupants.Count - 1; i >= 0; i--)
+            {
+                int actorRef = occupants[i];
+                var actor = campaign.FindInstanceByID(actorRef);
+                var room = campaign.Map.FindRoomByChara(actorRef);
+                if (actor != null && actor.FurnitureLocationRefRaw == furniture.RefID
+                    && room != null && room.RefID == furniture.ParentRoomID) continue;
+
+                // Loading a stale entry is not a departure that triggers ownership reassignment.
+                furniture.Occupancy_Remove(actorRef);
+            }
+        }
+
+        foreach (var actor in characters)
+        {
+            int locationRef = actor.FurnitureLocationRefRaw;
+            if (locationRef < 0) continue;
+            var furniture = campaign.FindJobInstanceByID(locationRef, false) as Job_Furniture;
+            if (furniture == null || !furniture.HasOccupant(actor.RefID)) actor.SetFurnitureLocation(null);
+        }
+    }
+
+    internal static bool IsInFurnitureRoom(Character_Trainable c, Job_Furniture furniture)
+    {
+        if (c == null || furniture == null) return false;
+        var campaign = scr_System_CampaignManager.current;
+        var room = campaign.Map.FindRoomByChara(c.RefID);
+        return room != null && room.RefID == furniture.ParentRoomID
+            && campaign.FindJobInstanceByID(furniture.RefID, false) == furniture;
+    }
+
+    internal static void TryPutDownInFurniture(Character_Trainable carrier, Character_Trainable carried, Job_Furniture furniture)
+    {
+        if (!IsInFurnitureRoom(carrier, furniture) || !IsInFurnitureRoom(carried, furniture)
+            || carrier.ScopeRef != furniture.ScopeRef || !furniture.HasOccupancy) return;
+        carrier.ClearCarried();
+        Enter(carried, furniture, OccupancyReason.PutDown);
+    }
+
     /// <summary> Puts c into furniture's occupancy, leaving c's previous location first. Never checks capacity. </summary>
     public static bool Enter(Character_Trainable c, Job_Furniture furniture, OccupancyReason why)
     {
-        if (c == null || furniture == null || !furniture.HasOccupancy) return false;
+        if (!IsInFurnitureRoom(c, furniture) || !furniture.HasOccupancy) return false;
         // a carried character is in the player's arms, never in a furniture (安放 clears the carry before entering)
         if (IsCarriedRef(c.RefID)) return false;
         var current = c.FurnitureLocation;

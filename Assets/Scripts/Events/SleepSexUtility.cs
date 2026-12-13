@@ -21,6 +21,7 @@ public static class SleepSexUtility
     public const string EventID_EnterInvited = "OnEnterRoom_SleepSexInvited";
     public const string EventID_SexEncounter = "OnEnterRoom_SexEncounter";
     public const int MasturbationMaxMinutes = 60;
+    const int AnimalJoinMaxMinutes = 150;
     public const int FallbackCooldownHours = 8;
     public const int MasturbateCooldownHours = 20;
     /// <summary> once a night (Docs/SleepSex/Plan_NightAssaultEvent.md D5): set when a night assault starts, whatever its
@@ -897,8 +898,14 @@ public static class SleepSexUtility
     static bool TryJoinOnEncounter(Character_Trainable witness, Job_Sex_Group scene)
     {
         var campaign = scr_System_CampaignManager.current;
-        // an animal walking in on someone masturbating alone takes her by force - before its own walk there counts
-        if (TryForceJoinMasturbation(witness, scene)) return true;
+        // Handle the animal's own approach before ContinuesSleepSex suppresses it.
+        if (scene.actorRefID.Count == 1 && witness.Race?.RaceType.Contains("animal") == true)
+        {
+            var solo = campaign?.FindInstanceByID(scene.actorRefID[0]);
+            if (solo != null && TryAnimalEncounter(witness, solo, scene)) return true;
+            // Do not fall through to a second, generic initiation on this participant.
+            return ContinuesSleepSex(witness);
+        }
         // already on its way into a scene (an earlier encounter, an invitation): no event over it
         if (ContinuesSleepSex(witness)) return true;
         AvoidSeekerSpot(witness, scene.ParentRoom);
@@ -933,37 +940,127 @@ public static class SleepSexUtility
         return true;
     }
 
-    /// <summary>
-    /// An animal witnessing someone masturbating alone (user 2026-12-10, Docs/Heat/Plan_HeatApproach.md §9): no request -
-    /// by instinct it joins by force (CanForceSex: attracted; rapist with her as its victim, AddAuthoredParticipants), as
-    /// a refused initiation would end. Whether it walked over for her (TryFindHeatTargetNode_Animal) or just came in. Only
-    /// in her scope (a stall's scene once it has entered the stall - the divider entry re-runs the interrupt pass), never
-    /// with the player, and only if it could stop what it is doing and has the ST/EN to join.
-    /// </summary>
-    static bool TryForceJoinMasturbation(Character_Trainable witness, Job_Sex_Group scene)
-    {
-        var campaign = scr_System_CampaignManager.current;
-        if (campaign == null || witness?.Race == null || !witness.Race.RaceType.Contains("animal")) return false;
-        if (scene.actorRefID.Count != 1 || scene.actorRefID.Contains(0) || scene.Rapist.Count > 0) return false;
-        if (witness.IsDormant || !witness.canAct || !witness.canMove) return false;
-        // its walk to her (the heat node's interaction job) may be cut short; anything else uninterruptible may not
-        var target = campaign.FindInstanceByID(scene.actorRefID[0]);
-        if (target?.Stats == null || target == witness) return false;
-        if (witness.CurrentJob != null && !witness.CurrentJob.CanBeInterrupted && witness.CurrentJob != target.InteractionJob) return false;
-        if (!NPCMeetsJoinThreshold(witness) || !CanForceSex(witness, target, GetMorality(witness))) return false;
-        var room = witness.CurrentRoom;
-        if (room == null || scene.ParentRoom != room || scene.ScopeRef != ScopeOf(witness)) return false;
+    const string AnimalEncounter = "OnAnimalSoloEncounter";
+    // Room interrupts and interaction arrivals can both fire before deferred callbacks run.
+    static readonly HashSet<Job_Sex_Group> pendingAnimalEncounters = new HashSet<Job_Sex_Group>();
 
-        // re-jobbing a witness waits until the room's interrupt pass has finished
-        scr_UpdateHandler.current?.AddEventCallback(() =>
-        {
-            if (scene.IsEnded || witness.CurrentRoom != room || scene.ScopeRef != ScopeOf(witness)) return;
-            if (scene.actorRefID.Count != 1 || !scene.actorRefID.Contains(target.RefID)) return;
-            if (campaign.FindSexJobForActor(witness.RefID) != null) return;
-            try { scene.AddAuthoredParticipants(new List<int> { witness.RefID }, new List<int> { target.RefID }); }
-            catch (InvalidOperationException e) { Debug.LogWarning($"SleepSexUtility: forced masturbation join failed - {e.Message}"); }
-        });
+    internal static bool TryAnimalArrival(Character_Trainable animal, Character_Trainable target)
+    {
+        if (animal == scr_System_CampaignManager.current.Player || animal?.Race?.RaceType.Contains("animal") != true
+            || !HeatApproachUtility.IsMasturbatingAlone(target, out var scene)
+            || scene.invitedActorRef == animal.RefID) return false;
+        TryAnimalEncounter(animal, target, scene);
         return true;
+    }
+
+    static bool EligibleAnimalEncounter(Character_Trainable animal, Character_Trainable target, Job_Sex_Group scene)
+    {
+        if (scene.IsEnded || scene.actorRefID.Count != 1 || scene.actorRefID[0] != target.RefID
+            || scene.Rapist.Count != 0 || scene.invitedActorRef == animal.RefID || target == animal
+            || target.Stats == null || animal.Stats == null || animal.Stats.isConsciousnessUnconscious
+            || animal.IsDormant || !animal.canAct || !animal.canMove || !NPCMeetsJoinThreshold(animal)) return false;
+        if (animal.CurrentJob != null && animal.CurrentJob != target.InteractionJob && !animal.CurrentJob.CanBeInterrupted) return false;
+        var room = animal.CurrentRoom;
+        if (room == null || scene.ParentRoom != room || target.CurrentRoom != room
+            || scene.ScopeRef != ScopeOf(animal) || scene.ScopeRef != ScopeOf(target)) return false;
+        var campaign = scr_System_CampaignManager.current;
+        return campaign != null && !scr_System_CentralControl.current.isSafeMode
+            && !HeatApproachUtility.IsRefusedBy(animal, target)
+            && campaign.FindSexJobForActor(animal.RefID) == null
+            && campaign.FindSexJobForActor(target.RefID) == scene
+            && Character_Relationship.IsSexuallyAttractedTo(animal, target);
+    }
+
+    static bool TryAnimalEncounter(Character_Trainable animal, Character_Trainable target, Job_Sex_Group scene)
+    {
+        var update = scr_UpdateHandler.current;
+        if (update?.EventHandler == null || !EligibleAnimalEncounter(animal, target, scene)) return false;
+        if (pendingAnimalEncounters.Add(scene)) QueueAnimalEncounter(animal, target, scene, update);
+        return true;
+    }
+
+    // Keep callback captures off the unsuccessful interrupt path.
+    static void QueueAnimalEncounter(Character_Trainable animal, Character_Trainable target, Job_Sex_Group scene, scr_UpdateHandler update)
+    {
+        update.AddEventCallback(() =>
+        {
+            if (!EligibleAnimalEncounter(animal, target, scene))
+            {
+                pendingAnimalEncounters.Remove(scene);
+                return;
+            }
+
+            bool player = target == scr_System_CampaignManager.current.Player;
+            bool accept = !player && target.WantSexWith(animal);
+            bool forced = CanForce(animal, target);
+            var ev = new EventInstance(target, AnimalEncounter, "", immediateInit: false);
+            ev.displayOverride = player;
+            ev.Targets["doer"] = new List<Character_Trainable> { animal };
+            ev.StoredOptions[AnimalEncounter] = new List<Event.EventEntry.Options>(2)
+            {
+                new Event.EventEntry.Options
+                {
+                    option = "animal_solo_accept", isDefaultAccept = accept,
+                    onSelect = owner => ResolveAnimalEncounter(owner, animal, scene, true, false)
+                },
+                new Event.EventEntry.Options
+                {
+                    option = forced ? "animal_solo_fail" : "animal_solo_refuse",
+                    isDefaultAccept = !player && !accept, isDefaultCancel = player && !forced,
+                    onSelect = owner => ResolveAnimalEncounter(owner, animal, scene, false, forced)
+                }
+            };
+            ev.OnCompleted(() => pendingAnimalEncounters.Remove(scene));
+            ev.LoadNext(AnimalEncounter, "request");
+            if (!ev.isValid || !update.EventHandler.StartEvent(ev, false)) pendingAnimalEncounters.Remove(scene);
+        });
+    }
+
+    static void ResolveAnimalEncounter(EventInstance ev, Character_Trainable animal, Job_Sex_Group scene, bool accepted, bool forced)
+    {
+        var target = ev.Self;
+        var campaign = scr_System_CampaignManager.current;
+        bool player = target == campaign.Player;
+        // If the scene changed while the prompt was open, don't narrate a join that never happened.
+        ev.LoadNext(label: player ? "interrupted" : "done");
+        if (!EligibleAnimalEncounter(animal, target, scene)) return;
+        if (accepted)
+        {
+            if (!scene.TryJoinActors(new List<int> { animal.RefID }, out _) || !scene.actorRefID.Contains(animal.RefID)) return;
+            scene.restrictDuration = AnimalJoinMaxMinutes;
+            if (player)
+            {
+                campaign.ChangeCurrentTarget(animal.RefID);
+                ev.LoadNext(label: "accepted");
+            }
+            return;
+        }
+
+        bool canForce = forced && CanForce(animal, target);
+        if (animal.CurrentJob != null && animal.CurrentJob == target.InteractionJob) animal.ChangeCurrentJob(null);
+        if (!canForce)
+        {
+            HeatApproachUtility.RecordRefusal(animal, target);
+            if (player) ev.LoadNext(label: "refused");
+            return;
+        }
+        if (player)
+        {
+            ev.Targets["picked"] = new List<Character_Trainable> { target };
+            ev.Targets["partner"] = new List<Character_Trainable> { target };
+            PrepareForcedPlayerSex(ev, false);
+            scene.suppressEndEvent = true;
+            scene.suppressEndSummary = true;
+            scene.EndJob();
+            ev.LoadNext(label: "forced_intro");
+            return;
+        }
+        try
+        {
+            scene.AddAuthoredParticipants(new List<int> { animal.RefID }, new List<int> { target.RefID });
+            if (scene.actorRefID.Contains(animal.RefID)) scene.restrictDuration = AnimalJoinMaxMinutes;
+        }
+        catch (InvalidOperationException e) { Debug.LogWarning($"SleepSexUtility: animal join failed - {e.Message}"); }
     }
 
     /// <summary>
@@ -1529,10 +1626,13 @@ public static class SleepSexUtility
             () =>
             {
                 if (scene.IsEnded) return;
-                if (scene.ScopeRef >= 0 && campaign.FindJobInstanceByID(scene.ScopeRef, false) is Job_Furniture div && div.IsDivider)
-                    FurnitureOccupancyUtility.Enter(player, div, OccupancyReason.Enter);
+                if (scene.ScopeRef >= 0)
+                {
+                    var div = campaign.FindJobInstanceByID(scene.ScopeRef, false) as Job_Furniture;
+                    if (div == null || !div.IsDivider || !FurnitureOccupancyUtility.Enter(player, div, OccupancyReason.Enter)) return;
+                }
+                if (!scene.TryJoinActors(new List<int> { player.RefID }, out _)) return;
                 if (scene.invitedActorRef == player.RefID) scene.invitedWasJoined = true;
-                scene.TryJoinActors(new List<int> { player.RefID }, out _);
                 if (partner != null && partner.RefID != 0) campaign.ChangeCurrentTarget(partner.RefID);
             }
         };

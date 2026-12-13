@@ -116,7 +116,7 @@
                         },
                         {
                             "keepLooking":true,
-                            "conditions":[ { "validateChara":{ "target":"doer", "statID":"climaxed", "operand":"eq", "value":"true" } } ],
+                            "conditions":[ { "validateChara":{ "target":"doer", "statID":"climaxed", "operand":"eq", "value":"true" } }, {"validateChara":{"target":"doer","statID":"isCumReady","operand":"eq","value":"false"}} ],
                             "texts":[ "com_sex_P_missionary_A_description_after_7", "com_sex_P_missionary_A_description_after_8", "com_sex_P_missionary_A_description_after_9" ]
                         }
                     ]
@@ -125,17 +125,17 @@
                 {
                     "Entries":[ 
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validateChara":{ "target":"receiver", "statID":"isUnconscious", "operand":"eq", "value":"true" } } ],
                             "texts":[ "com_sex_P_missionary_A_description_begin_4", "com_sex_P_missionary_A_description_begin_5", "com_sex_P_missionary_A_description_begin_6" ]
                         },
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validateChara":{ "target":"receiver", "statID":"isTimestopped", "operand":"eq", "value":"true" } } ],
                             "texts":[ "com_sex_P_missionary_A_description_begin_7", "com_sex_P_missionary_A_description_begin_8", "com_sex_P_missionary_A_description_begin_9" ]
                         },
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validatePackage":{ "existsMaster_NonActor":true } } ],
                             "texts":[ "com_sex_P_missionary_A_description_begin_10", "com_sex_P_missionary_A_description_begin_11", "com_sex_P_missionary_A_description_begin_12" ]
                         },
@@ -217,17 +217,17 @@
                 {
                     "Entries":[
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validateChara":{ "target":"receiver", "statID":"isUnconscious", "operand":"eq", "value":"true" } } ],
                             "texts":[ "com_sex_P_missionary_A_overpen_description_begin_1", "com_sex_P_missionary_A_overpen_description_begin_2", "com_sex_P_missionary_A_overpen_description_begin_3" ]
                         },
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validateChara":{ "target":"receiver", "statID":"isTimestopped", "operand":"eq", "value":"true" } } ],
                             "texts":[ "com_sex_P_missionary_A_overpen_description_begin_4", "com_sex_P_missionary_A_overpen_description_begin_5", "com_sex_P_missionary_A_overpen_description_begin_6" ]
                         },
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validatePackage":{ "existsMaster_NonActor":true } } ],
                             "texts":[ "com_sex_P_missionary_A_overpen_description_begin_7", "com_sex_P_missionary_A_overpen_description_begin_8", "com_sex_P_missionary_A_overpen_description_begin_9" ]
                         },
@@ -329,17 +329,17 @@
                 {
                     "Entries":[
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validateChara":{ "target":"receiver", "statID":"isUnconscious", "operand":"eq", "value":"true" } } ],
                             "texts":[ "com_sex_P_missionary_A_force_description_begin_1", "com_sex_P_missionary_A_force_description_begin_2", "com_sex_P_missionary_A_force_description_begin_3" ]
                         },
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validateChara":{ "target":"receiver", "statID":"isTimestopped", "operand":"eq", "value":"true" } } ],
                             "texts":[ "com_sex_P_missionary_A_force_description_begin_4", "com_sex_P_missionary_A_force_description_begin_5", "com_sex_P_missionary_A_force_description_begin_6" ]
                         },
                         {
-                            "keepLooking":true,
+                            "keepLooking":false,
                             "conditions":[ { "validatePackage":{ "existsMaster_NonActor":true } } ],
                             "texts":[ "com_sex_P_missionary_A_force_description_begin_7", "com_sex_P_missionary_A_force_description_begin_8", "com_sex_P_missionary_A_force_description_begin_9" ]
                         },

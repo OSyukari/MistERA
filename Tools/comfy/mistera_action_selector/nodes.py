@@ -1,12 +1,8 @@
 """Action preferences and selected prompt templates; game predicates stay game-owned."""
 
-import asyncio
 import json
 import re
 from pathlib import Path
-
-from aiohttp import web
-from server import PromptServer
 
 from .action_data import preview_action_template, resolve_action_data, select_options
 from .roles import validate_roles
@@ -191,8 +187,9 @@ def file_stamp(config_path):
         return f"{path}|missing"
 
 
-@PromptServer.instance.routes.post("/mistera/actions/config")
 async def action_config(request):
+    import asyncio
+    from aiohttp import web
     try:
         # Bound the POST body as well as the selected file. No paths are read from query parameters.
         body = bytearray()
