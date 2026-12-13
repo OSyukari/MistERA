@@ -23,7 +23,7 @@ public class scr_Menu_AddSalesOrder : scr_Menu, IPointerClickHandler
     {
         Utility.DestroyAllChildrenFrom(itemList);
 
-        foreach (var item in sourceFaction.Inventory.Contents)
+        foreach (var item in sourceFaction.Inventory.AvailableContents)
         {
             if (!item.canBeSold) continue;
             if (sourceFaction.Currency == item.Base) continue;

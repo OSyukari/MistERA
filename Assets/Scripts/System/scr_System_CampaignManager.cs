@@ -506,6 +506,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         // factions whose template was removed from the data: homes move to current districts, residents are rehoused
         // (district / hotel) or removed, worker pools go. Needs the new districts (world reconciliation above) and loaded characters.
         FactionLoadCleanup.DropObsoleteFactions();
+        Manageable.RebuildInventoryLinks(organizations.Values);
         // saves from before the prison rework: jail markers, old prison locks become cells (Docs/Prison/Plan_PrisonRework.md §11)
         PrisonMigration.Run(Factions, Index_referenceID.Values);
 

@@ -68,7 +68,8 @@ public class initScript_ManagementOverview : MonoBehaviour
 
         if (report.tradeError) report_tradeResults.SetText(report.msg_tradeFailure);
         else report_tradeResults.SetText(report.msg_tradeSuccess);
-        report_tradeResults.SetExternalTooltip(String.Join("\n", report.tradeLogs) + (report.tradeWarnings.Count > 0 ? "\n" + Utility.WrapTextColor(String.Join("\n", report.tradeWarnings), scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color) : ""));
+        report_tradeResults.SetExternalTooltip(String.Join("\n", report.tradeLogs) + report.InventoryLinkSummary()
+            + (report.tradeWarnings.Count > 0 ? "\n" + Utility.WrapTextColor(String.Join("\n", report.tradeWarnings), scr_System_CentralControl.current.DisplaySetting.TextColor_conflict.Color) : ""));
 
         // -----------------print obligations (System 2 - salary/rent/fee/debt) report
         // Two kinds of content, kept in separate sections instead of interleaved per cadence: what actually
@@ -129,12 +130,13 @@ public class initScript_ManagementOverview : MonoBehaviour
 
 
         List<string> s_chara = new List<string>();
-        foreach (KeyValuePair<string, int> kvp in m.GetMaintenanceCost_Chara())
+        foreach (KeyValuePair<string, int> kvp in m.GetAvailableMaintenanceCost())
         {
             s_chara.Add(LocalizeDictionary.QueryThenParse("tag_" + kvp.Key) + " " + kvp.Value.ToString("+0;-#"));
         }
         if (s_chara.Count < 1) s_chara.Add(LocalizeDictionary.QueryThenParse("none"));
-        factionPopMaintenance.text = factionPopTooltip.Replace("$costs$", String.Join(" | ", s_chara));
+        string linkedLabel = m.InventoryPartners.Count > 0 ? LocalizeDictionary.QueryThenParse("faction_inventory_link_shared") + " · " : "";
+        factionPopMaintenance.text = linkedLabel + factionPopTooltip.Replace("$costs$", String.Join(" | ", s_chara));
 
 
         List<string> values = new List<string>();

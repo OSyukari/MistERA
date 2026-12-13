@@ -9,9 +9,45 @@
                     ]
                 },
                 "events": [
-                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rent", "line": "OnRentPaid_rent", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "rent",
+                        "options": [
+                            {
+                                "option": "named landlord",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": ["counterpartName"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "rent_named"] }
+                                ]
+                            },
+                            {
+                                "option": "unspecified landlord",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "rent_unnamed"] } ]
+                            }
+                        ]
+                    },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rent_named", "line": "OnRentPaid_rent", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rent_unnamed", "line": "OnRentPaid_rent_unnamed", "nextEntryLabel": "check_trust" },
                     { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "maintenance", "line": "OnRentPaid_maintenance", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
-                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "both", "line": "OnRentPaid_both", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "both",
+                        "options": [
+                            {
+                                "option": "named landlord",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": ["counterpartName"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "both_named"] }
+                                ]
+                            },
+                            {
+                                "option": "unspecified landlord",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "both_unnamed"] } ]
+                            }
+                        ]
+                    },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "both_named", "line": "OnRentPaid_both", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "both_unnamed", "line": "OnRentPaid_both_unnamed", "nextEntryLabel": "check_trust" },
                     { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "generic", "line": "OnRentPaid_generic", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
 
                     { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rent_payee", "line": "OnRentPaid_rent_payee", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
@@ -66,9 +102,45 @@
                     ]
                 },
                 "events": [
-                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rent", "line": "OnRentFailed_rent", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "rent",
+                        "options": [
+                            {
+                                "option": "named landlord",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": ["counterpartName"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "rent_named"] }
+                                ]
+                            },
+                            {
+                                "option": "unspecified landlord",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "rent_unnamed"] } ]
+                            }
+                        ]
+                    },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rent_named", "line": "OnRentFailed_rent", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rent_unnamed", "line": "OnRentFailed_rent_unnamed", "nextEntryLabel": "check_trust" },
                     { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "maintenance", "line": "OnRentFailed_maintenance", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
-                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "both", "line": "OnRentFailed_both", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
+                    {
+                        "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+                        "label": "both",
+                        "options": [
+                            {
+                                "option": "named landlord",
+                                "Results": [
+                                    { "Type": "ExistAppendStrings", "arguments": ["counterpartName"] },
+                                    { "Type": "JumpToLabel", "arguments": ["", "both_named"] }
+                                ]
+                            },
+                            {
+                                "option": "unspecified landlord",
+                                "Results": [ { "Type": "JumpToLabel", "arguments": ["", "both_unnamed"] } ]
+                            }
+                        ]
+                    },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "both_named", "line": "OnRentFailed_both", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
+                    { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "both_unnamed", "line": "OnRentFailed_both_unnamed", "nextEntryLabel": "check_trust" },
                     { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "generic", "line": "OnRentFailed_generic", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
 
                     { "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp", "label": "rent_payee", "line": "OnRentFailed_rent_payee", "tooltip": "target character: $target.name$", "nextEntryLabel": "check_trust" },
@@ -122,8 +194,10 @@
             "zh-cn": {
                 "OnRentPaid": "租金事件 - 已支付",
                 "OnRentPaid_rent": "$factionName$已向$counterpartName$支付$sourceName$的租金（$amount$）。",
+                "OnRentPaid_rent_unnamed": "$factionName$已支付$sourceName$的租金（$amount$）。",
                 "OnRentPaid_maintenance": "$factionName$已支付$sourceName$的房屋维护费（$amount$）。",
                 "OnRentPaid_both": "$factionName$已向$counterpartName$支付$sourceName$的租金与房屋维护费（$amount$）。",
+                "OnRentPaid_both_unnamed": "$factionName$已支付$sourceName$的租金与房屋维护费（$amount$）。",
                 "OnRentPaid_generic": "$factionName$已还清拖欠的租金（$amount$）。",
                 "OnRentPaid_resumed": "此前因欠款而中断的服务已恢复。",
                 "rent_trust_change": "$factionName$成员对管理者（$managers.name$）的信赖$trustChange$。",
@@ -135,8 +209,10 @@
 
                 "OnRentFailed": "租金事件 - 未支付",
                 "OnRentFailed_rent": "$factionName$未能向$counterpartName$支付$sourceName$的租金：需要$amount$，但仅有$available$。",
+                "OnRentFailed_rent_unnamed": "$factionName$未能支付$sourceName$的租金：需要$amount$，但仅有$available$。",
                 "OnRentFailed_maintenance": "$factionName$未能支付$sourceName$的房屋维护费：需要$amount$，但仅有$available$。",
                 "OnRentFailed_both": "$factionName$未能向$counterpartName$支付$sourceName$的租金与房屋维护费：需要$amount$，但仅有$available$。",
+                "OnRentFailed_both_unnamed": "$factionName$未能支付$sourceName$的租金与房屋维护费：需要$amount$，但仅有$available$。",
                 "OnRentFailed_generic": "$factionName$未能还清拖欠的租金：需要$amount$，但仅有$available$。",
 
                 "OnRentFailed_rent_payee": "$factionName$本期未能从$counterpartName$处收到$sourceName$的租金：需要$amount$，但对方仅有$available$。",
@@ -148,8 +224,10 @@
             "en-us": {
                 "OnRentPaid": "Rent Event - Paid",
                 "OnRentPaid_rent": "$factionName$ paid $sourceName$'s rent to $counterpartName$ ($amount$).",
+                "OnRentPaid_rent_unnamed": "$factionName$ paid $sourceName$'s rent ($amount$).",
                 "OnRentPaid_maintenance": "$factionName$ paid $sourceName$'s maintenance fee ($amount$).",
                 "OnRentPaid_both": "$factionName$ paid $sourceName$'s rent and maintenance to $counterpartName$ ($amount$).",
+                "OnRentPaid_both_unnamed": "$factionName$ paid $sourceName$'s rent and maintenance ($amount$).",
                 "OnRentPaid_generic": "$factionName$ paid off an outstanding rent balance ($amount$).",
                 "OnRentPaid_resumed": "Service, previously interrupted by the missed payment, has resumed.",
 
@@ -160,8 +238,10 @@
 
                 "OnRentFailed": "Rent Event - Unpaid",
                 "OnRentFailed_rent": "$factionName$ failed to pay $sourceName$'s rent to $counterpartName$: $amount$ needed, but only has $available$.",
+                "OnRentFailed_rent_unnamed": "$factionName$ failed to pay $sourceName$'s rent: $amount$ needed, but only has $available$.",
                 "OnRentFailed_maintenance": "$factionName$ failed to pay $sourceName$'s maintenance fee: $amount$ needed, but only has $available$.",
                 "OnRentFailed_both": "$factionName$ failed to pay $sourceName$'s rent and maintenance to $counterpartName$: $amount$ needed, but only has $available$.",
+                "OnRentFailed_both_unnamed": "$factionName$ failed to pay $sourceName$'s rent and maintenance: $amount$ needed, but only has $available$.",
                 "OnRentFailed_generic": "$factionName$ failed to pay off an outstanding rent balance: $amount$ needed, but only has $available$.",
 
                 "OnRentFailed_rent_payee": "$factionName$ did not receive $sourceName$'s rent from $counterpartName$ this cycle: $amount$ was due, but they only have $available$.",

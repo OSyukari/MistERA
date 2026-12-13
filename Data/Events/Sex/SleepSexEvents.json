@@ -2074,7 +2074,7 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "remote_q"
+                      "remote_gender"
                     ]
                   }
                 ]
@@ -2086,7 +2086,67 @@
                     "Type": "JumpToLabel",
                     "arguments": [
                       "",
-                      "face_q"
+                      "face_gender"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "remote_gender",
+            "options": [
+              {
+                "option": "male inviter",
+                "target_chara_conditions": {
+                  "inviter": [
+                    {
+                      "parameters": [
+                        "isMale"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "remote_male_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "female inviter",
+                "target_chara_conditions": {
+                  "inviter": [
+                    {
+                      "parameters": [
+                        "isFemale"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "remote_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "neutral inviter",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "remote_neutral_q"
                     ]
                   }
                 ]
@@ -2150,8 +2210,288 @@
           },
           {
             "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "remote_male_q",
+            "question": "sleep_invite_player_remote_male_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "inviter",
+              "selfTags": [
+                "blush"
+              ]
+            },
+            "options": [
+              {
+                "option": "sleep_invite_player_opt_interrupt",
+                "hideIfInvalid": true,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "can_interrupt_ap",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "interruptCurrentAP"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "interrupted"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_invite_player_opt_later",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dismiss"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "remote_neutral_q",
+            "question": "sleep_invite_player_remote_neutral_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "inviter",
+              "selfTags": [
+                "blush"
+              ]
+            },
+            "options": [
+              {
+                "option": "sleep_invite_player_opt_interrupt",
+                "hideIfInvalid": true,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "can_interrupt_ap",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "interruptCurrentAP"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "interrupted"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_invite_player_opt_later",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dismiss"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "face_gender",
+            "options": [
+              {
+                "option": "male inviter",
+                "target_chara_conditions": {
+                  "inviter": [
+                    {
+                      "parameters": [
+                        "isMale"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "face_male_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "female inviter",
+                "target_chara_conditions": {
+                  "inviter": [
+                    {
+                      "parameters": [
+                        "isFemale"
+                      ]
+                    }
+                  ]
+                },
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "face_q"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "neutral inviter",
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "face_neutral_q"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
             "label": "face_q",
             "question": "sleep_invite_player_face_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "inviter",
+              "selfTags": [
+                "blush"
+              ]
+            },
+            "options": [
+              {
+                "option": "sleep_invite_player_opt_interrupt",
+                "hideIfInvalid": true,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "can_interrupt_ap",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "interruptCurrentAP"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "interrupted"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_invite_player_opt_later",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dismiss"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "face_male_q",
+            "question": "sleep_invite_player_face_male_question",
+            "npcDecides": false,
+            "UISpec": {
+              "portraitRefKey": "inviter",
+              "selfTags": [
+                "blush"
+              ]
+            },
+            "options": [
+              {
+                "option": "sleep_invite_player_opt_interrupt",
+                "hideIfInvalid": true,
+                "self_chara_conditions": [
+                  {
+                    "parameters": [
+                      "appendStringEquals",
+                      "can_interrupt_ap",
+                      "true"
+                    ]
+                  }
+                ],
+                "Results": [
+                  {
+                    "Type": "ExecuteCallbackPermissive",
+                    "arguments": [
+                      "interruptCurrentAP"
+                    ]
+                  },
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "interrupted"
+                    ]
+                  }
+                ]
+              },
+              {
+                "option": "sleep_invite_player_opt_later",
+                "isDefaultCancel": true,
+                "Results": [
+                  {
+                    "Type": "JumpToLabel",
+                    "arguments": [
+                      "",
+                      "dismiss"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Question, Assembly-CSharp",
+            "label": "face_neutral_q",
+            "question": "sleep_invite_player_face_neutral_question",
             "npcDecides": false,
             "UISpec": {
               "portraitRefKey": "inviter",
@@ -3005,7 +3345,11 @@
         "sleep_cancel_companions_sleep": "$awake_npcs.name$没有再等，拉好被子，在$sleepBedName$上渐渐睡着了。",
         "sleep_cancel_companions_asleep": "$sleeping_companions.name$仍在$sleepBedName$上熟睡，没有被惊动。",
         "sleep_invite_player_remote_question": "<align=\"center\">【 深夜讯息 】</align>\n夜深人静之际，你的手机屏幕忽然亮了起来。$inviter.name$发来一条带着几分燥热与暧昧的讯息——她说自己躺在床上怎么也睡不着，正独自待在$invite_room$里，希望你能过去陪她。",
+        "sleep_invite_player_remote_male_question": "<align=\"center\">【 深夜讯息 】</align>\n夜深人静之际，你的手机屏幕忽然亮了起来。$inviter.name$发来一条带着几分燥热与暧昧的讯息——他说自己躺在床上怎么也睡不着，正独自待在$invite_room$里，希望你能过去陪他。",
+        "sleep_invite_player_remote_neutral_question": "<align=\"center\">【 深夜讯息 】</align>\n夜深人静之际，你的手机屏幕忽然亮了起来。$inviter.name$发来一条带着几分燥热与暧昧的讯息——说自己躺在床上怎么也睡不着，正独自待在$invite_room$里，想请你过去作伴。",
         "sleep_invite_player_face_question": "<align=\"center\">【 深夜邀约 】</align>\n临睡前，$inviter.name$面带绯红地凑近你身旁，压低声音在你耳边轻声诉说着难以排遣的燥热。她轻轻拉了拉你的衣角，邀请你一会儿去$invite_room$里陪她。",
+        "sleep_invite_player_face_male_question": "<align=\"center\">【 深夜邀约 】</align>\n临睡前，$inviter.name$面带绯红地凑近你身旁，压低声音在你耳边轻声诉说着难以排遣的燥热。他轻轻拉了拉你的衣角，邀请你一会儿去$invite_room$里陪他。",
+        "sleep_invite_player_face_neutral_question": "<align=\"center\">【 深夜邀约 】</align>\n临睡前，$inviter.name$面带绯红地凑近你身旁，压低声音在你耳边轻声诉说着难以排遣的燥热。说着，又轻轻拉了拉你的衣角，邀你一会儿去$invite_room$里坐坐。",
         "sleep_invite_player_opt_interrupt": "停下手头的事",
         "sleep_invite_player_opt_later": "知道了，继续手头的事",
         "sleep_invite_player_interrupted": "你停下了手头的动作，打算这就去$invite_room$看看。",
@@ -3171,7 +3515,11 @@
         "sleep_cancel_companions_sleep": "$awake_npcs.name$ did not wait any longer, pulling up the covers and drifting off to sleep on $sleepBedName$.",
         "sleep_cancel_companions_asleep": "$sleeping_companions.name$ remained fast asleep on $sleepBedName$, undisturbed.",
         "sleep_invite_player_remote_question": "<align=\"center\">[ Late-Night Message ]</align>\nIn the quiet of the night, your phone lights up with a restless, suggestive message from $inviter.name$. She says she can't fall asleep alone in $invite_room$ and is waiting for you to come keep her company.",
+        "sleep_invite_player_remote_male_question": "<align=\"center\">[ Late-Night Message ]</align>\nIn the quiet of the night, your phone lights up with a restless, suggestive message from $inviter.name$. He says he can't fall asleep alone in $invite_room$ and is waiting for you to come keep him company.",
+        "sleep_invite_player_remote_neutral_question": "<align=\"center\">[ Late-Night Message ]</align>\nIn the quiet of the night, your phone lights up with a restless, suggestive message from $inviter.name$. “I can’t sleep. I’m all alone in $invite_room$. Could you come keep me company?”",
         "sleep_invite_player_face_question": "<align=\"center\">[ Late-Night Invitation ]</align>\nBefore turning in, $inviter.name$ leans close with a warm flush, murmuring softly that she can't quiet the heat inside. Tugging lightly at your sleeve, she invites you to join her in $invite_room$ shortly.",
+        "sleep_invite_player_face_male_question": "<align=\"center\">[ Late-Night Invitation ]</align>\nBefore turning in, $inviter.name$ leans close with a warm flush, murmuring softly that he can't quiet the heat inside. Tugging lightly at your sleeve, he invites you to join him in $invite_room$ shortly.",
+        "sleep_invite_player_face_neutral_question": "<align=\"center\">[ Late-Night Invitation ]</align>\nBefore turning in, $inviter.name$ leans close with a warm flush, murmuring softly about the restless heat within. A gentle tug on your sleeve follows, along with an invitation to meet in $invite_room$ shortly.",
         "sleep_invite_player_opt_interrupt": "Stop what you're doing",
         "sleep_invite_player_opt_later": "Acknowledge and continue",
         "sleep_invite_player_interrupted": "You stop what you're doing, ready to head over to $invite_room$.",

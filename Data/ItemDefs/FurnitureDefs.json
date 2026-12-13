@@ -195,7 +195,8 @@
             "value":50000,
             "Tags":["industrial","rarity_common","electric"],
             "givesJob":
-            [ { "comTags":["furniture","cooking"] } ]
+            [ { "comTags":["furniture","production_cooking"] },
+                { "comTags":["furniture","cooking"] } ]
         },
         {
             "ID":"furniture_shower",

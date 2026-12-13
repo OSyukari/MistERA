@@ -46,10 +46,14 @@ public class COM_UseEnema : COM_UseItemCOM
         var invs = GatherAccessibleInventories(job, doers, receivers, master, jobFaction);
         for (int i = 0; i < invs.Count; i++)
         {
-            var contents = invs[i].Contents;
-            if (contents == null) continue;
-            for (int c = 0; c < contents.Count; c++)
-                if (IsEligibleLiquid(contents[c])) return true;
+            var partners = ItemUseNoteUtility.Partners(invs[i]);
+            for (int j = -1; j < partners.Count; j++)
+            {
+                var contents = (j < 0 ? invs[i] : partners[j].Inventory).Contents;
+                if (contents == null) continue;
+                for (int c = 0; c < contents.Count; c++)
+                    if (IsEligibleLiquid(contents[c])) return true;
+            }
         }
         return false;
     }
@@ -147,7 +151,7 @@ public class COM_UseEnema : COM_UseItemCOM
         var choices = new List<(Inventory inv, Item_Instance sample)>();
         for (int i = 0; i < invs.Count; i++)
         {
-            var contents = invs[i].Contents;
+            var contents = invs[i].AvailableContents;
             if (contents == null) continue;
             for (int c = 0; c < contents.Count; c++)
             {
@@ -211,10 +215,10 @@ public class COM_UseEnema : COM_UseItemCOM
             {
                 if (injected || !stillHere() || !IsEligibleOrgan(organ)) return;
                 injected = true;
-                var takenList = liquidSource.RemoveItem(liquidBaseID, 1);
-                if (takenList == null || takenList.Count == 0 || takenList[0] == null) return;
-                ItemUseNoteUtility.Note(liquidSource, actor, liquidBaseID, 1, DisplayName());
-                organ.Ingest(takenList[0]);
+                var taken = ItemUseNoteUtility.TakeOne(liquidSource, liquidBaseID, null, out var provider);
+                if (taken == null) return;
+                ItemUseNoteUtility.NoteTaken(liquidSource, provider, actor, liquidBaseID, DisplayName());
+                organ.Ingest(taken);
             }
         };
         ev.LoadNext(def, "");

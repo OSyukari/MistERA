@@ -20,6 +20,69 @@ public static class ShowerRuntimeTests
     static Event.EventEntry.Executor Exec(Event.EventEntry.ExecutionType type, params string[] args) =>
         new Event.EventEntry.Executor { Type = type, arguments = new List<string>(args) };
 
+    static void CheckBathroomUse(Character_Trainable first, Character_Trainable second)
+    {
+        var serializer = scr_System_Serializer.current;
+        var room = new Room_Instance(null, null);
+        Job_Furniture Facility(string id)
+        {
+            var furniture = new FurnitureInstance();
+            Set(furniture, "furnitureBaseRef", serializer.GetByNameOrID_FurnitureBase(id));
+            Require(furniture.FurnitureBase != null, "Missing bathroom fixture " + id);
+            return new Job_Furniture(room, furniture);
+        }
+
+        var toilet = Facility("furniture_bathroom_set");
+        var shower = Facility("furniture_shower");
+        var tub = Facility("furniture_bathtub");
+        var stall = Facility("furniture_toilet_shower_set");
+        var wash = serializer.MasterList.COMs.GetByID("com_furniture_takeShower");
+        var fix = serializer.MasterList.COMs.GetByID("com_furniture_restroom_fix");
+        Require(wash != null && fix != null && stall.IsDivider, "Missing privacy commands or stall");
+        var blocked = typeof(Job_Furniture).GetMethod("BathroomAssignmentBlocked", Fields);
+        bool Blocked(Job_Furniture job) => (bool)blocked.Invoke(job, new object[] { second });
+        toilet.AddActor(first.RefID, "com_furniture_restroom");
+        shower.AddActor(second.RefID, wash.ID);
+        tub.AddActor(second.RefID, "", "shower");
+        Set(first, "currentJobPointer", toilet);
+        Set(first, "currentJobRefID", 900003);
+        try
+        {
+            Require(toilet.OccupancyAllowsSeeker(second, fix), "Travel alone reserved the restroom");
+            Require(!Blocked(shower), "Travel blocked before first arrival");
+            room.AddChara(first);
+            Require(Blocked(shower) && Blocked(tub), "Occupied bathroom still accepted a travelling NPC");
+            Require(toilet.OccupancyAllowsSeeker(first, fix), "First arrival blocked itself");
+            Require(!toilet.OccupancyAllowsSeeker(second, fix), "Second arrival could use occupied restroom");
+            Require(!shower.OccupancyAllowsSeeker(second, wash) && !tub.OccupancyAllowsSeeker(second, wash),
+                "Shared room privacy ignored across standalone furniture");
+            Require(stall.OccupancyAllowsSeeker(second, wash), "Independent stall blocked by room claim");
+            Require(toilet.OccupancyAllowsSeeker(scr_System_CampaignManager.current.Player, fix),
+                "Explicit player use was blocked");
+            toilet.actorJobComplete.Add(first.RefID);
+            Require(!Blocked(shower) && shower.OccupancyAllowsSeeker(second, wash), "Completed job still held the room");
+        }
+        finally
+        {
+            Set(first, "currentJobPointer", null);
+            Set(first, "currentJobRefID", -1);
+        }
+
+        var leave = serializer.GetEventByID("CharaLeaveRoom");
+        var request = new EventInstance(second, "", "", immediateInit: false);
+        var guard = leave.SelfValidator.chara_conditions.Find(condition =>
+            condition.parameters.Count == 2 && condition.parameters[0] == "canBeRequestedToLeave" &&
+            condition.parameters[1] == "requestFrom");
+        Require(guard != null && !EventUtility.isValid(guard, request, second), "Missing requester accepted");
+        foreach (var actor in scr_System_CampaignManager.current.Player.CurrentRoom.RoomChara)
+        {
+            if (actor.RefID == 0 || !actor.canMove) continue;
+            request.Targets["requestFrom"] = new List<Character_Trainable> { actor };
+            Require(!EventUtility.isValid(guard, request, second), "Requester outside the target room accepted");
+            break;
+        }
+    }
+
     [MenuItem("Tools/Interactions/Check Shower Runtime")]
     public static void Run()
     {
@@ -30,6 +93,7 @@ public static class ShowerRuntimeTests
             doer.hideFlags = receiver.hideFlags = HideFlags.HideAndDontSave;
             Set(doer, "referenceID", 900001);
             Set(receiver, "referenceID", 900002);
+            CheckBathroomUse(doer, receiver);
             var part = new BodyPart_Instance();
             Set(part, "basePointer", new BodyPart_Base());
             receiver.Body = new Character_Body();

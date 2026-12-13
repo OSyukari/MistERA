@@ -520,6 +520,7 @@ public class Job_Furniture : Job
     /// </summary>
     public bool OccupancyAllowsSeeker(Character_Trainable c, COM com)
     {
+        if (BathroomInUse(c, com)) return false;
         if (com == null || !HasOccupancy) return true;
         if (com.isSleepCOM && HoldsUnconscious)
         {
@@ -543,6 +544,49 @@ public class Job_Furniture : Job
         }
         return true;
     }
+
+    // A standalone bathroom's privacy covers the room. A stall has its own occupancy rules.
+    bool StandaloneBathroom => !HasOccupancy &&
+        ParentInstance?.FurnitureBase?.Tags?.Contains(RequestLeaveUtility.AllowPrivacyFurnitureTag) == true;
+
+    bool AssignedPrivacyCommand(int actor)
+    {
+        if (!actorRefIDStorage.TryGetValue(actor, out var match)) return false;
+        if (!string.IsNullOrEmpty(match.comID))
+            return scr_System_Serializer.current.MasterList.COMs.GetByID(match.comID)?.comTags.Contains(RequestLeaveUtility.PrivacyTag) == true;
+        if (string.IsNullOrEmpty(match.tag)) return false;
+        var commands = allusableCOMs;
+        for (int i = 0; i < commands.Count; i++)
+            if (match.Match(commands[i]) && commands[i].comTags.Contains(RequestLeaveUtility.PrivacyTag)) return true;
+        return false;
+    }
+
+    // Registration precedes travel. Only actors physically present can claim the room, including
+    // the interval between arrival and their first action. No reservation state to save or expire.
+    bool BathroomInUse(Character_Trainable seeker, COM command)
+    {
+        if (command == null || !command.comTags.Contains(RequestLeaveUtility.PrivacyTag) ||
+            seeker == null || seeker.RefID == 0 || !StandaloneBathroom) return false;
+        return AnotherBathroomUser(seeker);
+    }
+
+    bool AnotherBathroomUser(Character_Trainable seeker)
+    {
+        var room = ParentRoom;
+        var people = room.RoomChara;
+        for (int i = 0; i < people.Count; i++)
+        {
+            var other = people[i];
+            if (other == null || other == seeker || !(other.CurrentJob is Job_Furniture use) ||
+                use.ParentRoom != room || !use.StandaloneBathroom || use.hasActorCompletedJob(other.RefID)) continue;
+            if (use.AssignedPrivacyCommand(other.RefID) ||
+                use.ActorHasTargetTag(other.RefID, RequestLeaveUtility.PrivacyTag)) return true;
+        }
+        return false;
+    }
+
+    internal bool BathroomAssignmentBlocked(Character_Trainable actor)
+        => actor.RefID != 0 && StandaloneBathroom && AssignedPrivacyCommand(actor.RefID) && AnotherBathroomUser(actor);
 
     /// <summary>
     /// True when c has granted permanent permission_share_bed to someone currently sleeping in this bed (occupantRefs)
@@ -792,6 +836,12 @@ public class Job_Furniture : Job
     }
 
 
+    internal COM_Match SpotAssignment(int actorRef)
+    {
+        return actorRefIDStorage.TryGetValue(actorRef, out var match) &&
+            match.comID == SleepSexUtility.COM_MasturbateSpot ? match : null;
+    }
+
     public override bool UpdateActorPackage(Character_Trainable c, out string ss)
     {
         /*
@@ -821,11 +871,21 @@ public class Job_Furniture : Job
         }
         else if (actorJobComplete.Contains(c.RefID) || c.RefID == 0)
         {
+            // Job selection runs before event callbacks. Keep this actor's completed
+            // spot assignment until StartSpotScene can check privacy and resolve it.
+            for (int i = 0; i < packages_completed.Count; i++)
+            {
+                if (packages_completed[i] is ActionPackage_SleepSexSpot spot &&
+                    spot.PendingAssignment != null && spot.PendingAssignment == SpotAssignment(c.RefID))
+                    return true;
+            }
             ss += c.FirstName + " have completed job, releasing";
             return false;
         }
 
         // pathing
+        // Returning false releases this assignment and resumes the ordinary NPC job search.
+        if (BathroomAssignmentBlocked(c)) return false;
         var charaRoom = scr_System_CampaignManager.current.GetCharaRoomInstance(c.RefID);
         var desiredCOMID = this.actorRefIDStorage[c.RefID].comID;
         var desiredCOM = this.allusableCOMs.Find(x=>x.ID == desiredCOMID);

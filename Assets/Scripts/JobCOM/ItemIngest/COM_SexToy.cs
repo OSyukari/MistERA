@@ -44,6 +44,19 @@ public class COM_SexToy : COM_Sex
 
     static Item_Instance FindUnequippedInInventory(Inventory inv, string baseID, List<Character_Trainable> doers, List<Character_Trainable> receivers)
     {
+        var item = FindUnequippedLocal(inv, baseID, doers, receivers);
+        if (item != null) return item;
+        var partners = ItemUseNoteUtility.Partners(inv);
+        for (int i = 0; i < partners.Count; i++)
+        {
+            item = FindUnequippedLocal(partners[i].Inventory, baseID, doers, receivers);
+            if (item != null) return item;
+        }
+        return null;
+    }
+
+    static Item_Instance FindUnequippedLocal(Inventory inv, string baseID, List<Character_Trainable> doers, List<Character_Trainable> receivers)
+    {
         if (inv?.Contents == null || string.IsNullOrEmpty(baseID)) return null;
         var contents = inv.Contents;
         for (int i = 0; i < contents.Count; i++)
@@ -144,10 +157,10 @@ public class COM_SexToy : COM_Sex
         {
             var factions = job.GetValidInventoryFactionsOf(doers, receivers, master);
             for (int i = 0; i < factions.Count; i++)
-                if (factions[i]?.Inventory != null && factions[i].Inventory.Contains(item)) return true;
+                if (ItemUseNoteUtility.PhysicalSource(factions[i]?.Inventory, item) != null) return true;
         }
         var fallback = job?.ParentRoom?.FactionOwner ?? job?.FactionOwner;
-        return fallback?.Inventory != null && fallback.Inventory.Contains(item);
+        return ItemUseNoteUtility.PhysicalSource(fallback?.Inventory, item) != null;
     }
 
     protected override bool ValidateCondition(List<string> tooltip, List<Character_Trainable> doers,

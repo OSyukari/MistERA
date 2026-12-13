@@ -15,7 +15,8 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3"/>
     <Compile Include="../Assets/Scripts/ImageClassifier/*.cs" Link="Shared/%(Filename)%(Extension)" />
     <EmbeddedResource Include="app.html" LogicalName="app.html"/>
-    <Content Include="generator.py;sdstudio.py;png_prompts.py;workflow_modes.py;defaults.json;anima.json" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
+    <EmbeddedResource Include="scene_editor.js;prompt_editor.js" LogicalName="%(Filename)%(Extension)"/>
+    <Content Include="generator.py;sdstudio.py;png_prompts.py;workflow_modes.py;scene_rules.py;prompt_settings.py;defaults.json;anima.json" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
     <Content Include="templates/*.json" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
     <Content Include="../Tools/comfy/mistera_action_selector/*.py" Link="mistera_action_selector/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
   </ItemGroup>

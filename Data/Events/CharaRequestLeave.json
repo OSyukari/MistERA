@@ -107,6 +107,9 @@
                 "cooldownRestrictTarget": false,
                 "manualCooldown": true,
                 "SelfValidator": {
+                    "chara_conditions": [
+                        { "parameters": [ "canBeRequestedToLeave", "requestFrom" ] }
+                    ],
                     "room_conditions": [
                         {
                             "parameters": [

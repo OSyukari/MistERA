@@ -291,7 +291,7 @@ public class initscript_roomEdit : MonoBehaviour
         Utility.DestroyAllChildrenFrom(inventoryList);
         if (currentFaction == null || currentFaction.Inventory == null) return;
 
-        foreach (var item in currentFaction.Inventory.Contents)
+        foreach (var item in currentFaction.Inventory.AvailableContents)
         {
             if (item.GetComp("ItemComponent_Furniture") == null) continue;
 

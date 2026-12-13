@@ -1,11 +1,14 @@
 #requires -Version 7.2
 [CmdletBinding()]
 param(
-    [ValidateSet('Inspect','Prepare','Compile','Discover','Test','Menu','Shower','Failure','Timeout','Verify','Session')]
+    [ValidateSet('Inspect','Prepare','Compile','Discover','Test','Menu','Shower','InventoryLink','Failure','Timeout','Verify','Session')]
     [string]$Action = 'Inspect',
     [ValidateRange(10,7200)][int]$TimeoutSeconds = 1800,
     [switch]$Benchmark,
-    [switch]$PendingInheritance
+    [ValidatePattern('\A[A-Za-z0-9_-]{1,64}\z')][string]$BenchmarkFixture = 'start01',
+    [switch]$PendingInheritance,
+    [switch]$UpgradeReload,
+    [switch]$SleepSpot
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -16,6 +19,8 @@ $project = "$root\Project"
 $profilePath = "$env:USERPROFILE\AppData\LocalLow\MistEraAutomation\Phase2"
 $testName = 'DialogueGreetingTests.DialogueGreetingEvent_CoversResponsiveChecksAllGreetingStatesAndCallback'
 if ($PendingInheritance) { $testName = 'CampaignInheritanceTests.PendingInheritance_SurvivesReloadAndConsumesOnce' }
+if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedActBeforeEitherResumePath' }
+if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
 
 function Assert-PlainPath([string]$Path) {
@@ -143,7 +148,7 @@ function Invoke-EditorStep([string]$Step) {
                 Start-Sleep -Milliseconds 250
             }
             if (!$process.HasExited -and (Test-Path "$run\ready.json")) {
-                try { & "$PSScriptRoot\Measure-Burst.ps1" -RunId $id -Deadline $deadline -RunnerLock $lock }
+                try { & "$PSScriptRoot\Measure-Burst.ps1" -RunId $id -Deadline $deadline -RunnerLock $lock -FixtureId $BenchmarkFixture }
                 catch {
                     $result.status = 'BenchmarkFailed'
                     [void]$process.WaitForExit(15000)

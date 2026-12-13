@@ -453,7 +453,7 @@
                 "event_transferItem_screen_loss": "$fromFaction$ lost $entry$",
 
                 "management_faction_name": "Faction Name",
-                "management_faction_work_tooltip": "Work factions don't need to meet their members' daily needs, but in exchange, good management won't raise members' trust.\nItem income and expenses are not shared between factions. To move items, use [Transfer Items To...] under [Trade Orders].\n\nIf an expedition is sent out from a work faction, that work faction must meet the daily needs of the expedition members.",
+                "management_faction_work_tooltip": "Work factions don't need to meet their members' daily needs, but in exchange, good management won't raise members' trust.\nEach faction keeps its own stock. Enable [Link inventory] for each faction under [Trade Orders] to cover shortages automatically. Use [Transfer Items To...] for manual transfers.\n\nIf an expedition is sent out from a work faction, that work faction must meet the daily needs of the expedition members.",
                 "management_faction_recreation_tooltip": "Recreation factions don't need to meet their members' daily needs. Members may book visits to their activities during free time.",
                 "management_faction_recreation_siblings_tooltip": "Other membership options:",
                 "management_modCount_add": "Click +1\nHold CTRL: +10\nHold SHIFT: +100\nHold CTRL and SHIFT: +1000",

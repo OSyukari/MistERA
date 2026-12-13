@@ -355,6 +355,7 @@
                             "requireSelfOnly": true,
                             "variants": [
                                 {
+                                    "requireSelfOnly": true,
                                     "requirement": {
                                         "requireEPSuccessGTE": "Success"
                                     },

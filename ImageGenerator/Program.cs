@@ -44,6 +44,7 @@ sealed class Settings
     /// and the default workflow of each stage ({ pose, quick, full }).</summary>
     public JsonObject workflows { get; set; } = new();
     public JsonObject stages { get; set; } = new();
+    public JsonObject actionDefaults { get; set; } = new();
 
     public static Settings Load()
     {
@@ -228,7 +229,7 @@ sealed class Settings
         var temp = Path.Combine(DataDirectory, Guid.NewGuid() + ".tmp");
         try
         {
-            File.WriteAllText(temp, JsonSerializer.Serialize(new { root, python, version, endpoint, workflows, stages },
+            File.WriteAllText(temp, JsonSerializer.Serialize(new { root, python, version, endpoint, workflows, stages, actionDefaults },
                 new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
             File.Move(temp, FilePath, true);
         }
@@ -305,6 +306,13 @@ sealed class GeneratorWindow : Form
         core.Settings.IsStatusBarEnabled = false;
         foreach (var host in new[] { AppHost, FolderHost, ComfyHost, PreviewHost })
             core.AddWebResourceRequestedFilter("https://" + host + "/*", CoreWebView2WebResourceContext.All, CoreWebView2WebResourceRequestSourceKinds.All);
+        static string Resource(string name)
+        {
+            using var reader = new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream(name), Encoding.UTF8);
+            return reader.ReadToEnd();
+        }
+        var page = Encoding.UTF8.GetBytes(Resource("app.html").Replace("/* prompt editors */",
+            Resource("scene_editor.js") + "\n" + Resource("prompt_editor.js")));
         core.WebResourceRequested += async (_, e) =>
         {
             var uri = new Uri(e.Request.Uri);
@@ -319,7 +327,7 @@ sealed class GeneratorWindow : Form
             }
             if (!e.Request.Uri.StartsWith(AppUrl, StringComparison.Ordinal)) return;
             e.Response = core.Environment.CreateWebResourceResponse(
-                Assembly.GetExecutingAssembly().GetManifestResourceStream("app.html"), 200, "OK",
+                new MemoryStream(page, writable: false), 200, "OK",
                 "Content-Type: text/html; charset=utf-8\r\nCache-Control: no-store");
         };
         // only the app page may show; the folder host serves the images of the work folders, the comfy host ComfyUI's files
@@ -390,6 +398,7 @@ sealed class GeneratorWindow : Form
         if (values["templates"] is JsonObject templates) settings.templates = (JsonObject)templates.DeepClone();
         if (values["workflows"] is JsonObject workflows) settings.workflows = (JsonObject)workflows.DeepClone();
         if (values["stages"] is JsonObject stages) settings.stages = (JsonObject)stages.DeepClone();
+        if (values["actionDefaults"] is JsonObject defaults) settings.actionDefaults = (JsonObject)defaults.DeepClone();
         settings.Save();
         Post(new { type = "settings", settings });
     }

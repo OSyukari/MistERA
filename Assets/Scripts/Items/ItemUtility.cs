@@ -33,10 +33,10 @@ public static class ItemUtility
     public static string AveragePricingString(SalesManager.ItemMatch order, Manageable faction)
     {
         if (order == null || faction == null || faction.Currency == null) return " - ";
-        var allItems = faction.Inventory.Contents.FindAll(order.ApplicableTo);
+        var allItems = faction.Inventory.AvailableContents.FindAll(order.ApplicableTo);
         if (allItems.Count == 1) return faction.GetPricingLabel(allItems[0], true, order.isVirtualGood);
 
-        var price = AveragePricing(faction.Inventory.Contents.FindAll(order.ApplicableTo)) / faction.Currency.value * (float)faction.priceMult;
+        var price = AveragePricing(allItems) / faction.Currency.value * (float)faction.priceMult;
 
         return faction.GetPricingLabel(price, true);
     }

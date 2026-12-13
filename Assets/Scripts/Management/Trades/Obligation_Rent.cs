@@ -98,10 +98,9 @@ public class Obligation_Rent : RecurringObligation
     /// (the underlying charge is one atomic transaction for the whole cycle) - only the label (which kind of
     /// charge that specific floor was) and the amount/floor name shown differ per floor. Falls back to a
     /// single "generic" firing for the whole remaining attempt if no floor accounts for it at all (owed still
-    /// carrying arrears from a floor GetRelevantFloors no longer tracks, e.g. vacated/sold). A floor with a
-    /// real rentFee but no concrete landlord (renting with an unspecified landlord, a pure Recycler
-    /// expenditure) is folded into "maintenance" wording instead of "rent"/"both", since there's no landlord
-    /// to name via $counterpartName$ in that case. On a successful cycle that just cleared a prior missed
+    /// carrying arrears from a floor GetRelevantFloors no longer tracks, e.g. vacated/sold). The label
+    /// reflects the fees charged even for an unspecified landlord. The default rent events check for
+    /// $counterpartName$ before naming the landlord. On a successful cycle that just cleared a prior missed
     /// payment (cycleWasSuspended), FireObligationEvent's resumed flag is also set on every firing, letting
     /// the event's own check_resumed branch decide whether to additionally call out that service has
     /// resumed. Fired both ways via FireObligationEventBothSides per floor - the label starts the tenant's
@@ -207,7 +206,7 @@ public class Obligation_Rent : RecurringObligation
             if (hasRentHere) floorAmount = AddInto(floorAmount, entry.rentCost.rentFee);
             if (floorAmount == null || floorAmount.itemCount <= 0) continue;
 
-            string label = hasRentHere && landlord != null ? (hasMaintenanceHere ? "both" : "rent") : "maintenance";
+            string label = hasRentHere ? (hasMaintenanceHere ? "both" : "rent") : "maintenance";
 
             // this floor's own event call carries its own single-floor trust narration - see doc comment
             FireObligationEventBothSides(manager, owner, eventID, label, label + "_payee", floorAmount, available, resumed,

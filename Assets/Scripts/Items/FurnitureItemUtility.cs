@@ -46,10 +46,10 @@ public static class FurnitureItemUtility
         createdInstance = null;
         if (!CanUnpack(item, out reason)) return false;
         var faction = targetRoom == null ? null : targetRoom.FactionOwner;
-        if (faction == null || !faction.Inventory.Contains(item)) { reason = "item not in this room's faction inventory"; return false; }
+        if (faction == null || !faction.Inventory.RemoveAvailableInstance(item)) { reason = "item unavailable to this faction"; return false; }
 
         var furnitureBase = (item.GetComp("ItemComponent_Furniture") as ItemComponent_Furniture).FurnitureBaseRef;
-        faction.Inventory.Remove(item);
+
         scr_System_CampaignManager.current.Unregister(item);
         createdInstance = targetRoom.AddFurniture(furnitureBase);
         return true;

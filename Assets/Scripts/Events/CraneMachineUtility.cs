@@ -52,7 +52,7 @@ public static class CraneMachineUtility
         }
         if (owner != null && owner.Inventory != null && inventoryTags != null && inventoryTags.Count > 0)
         {
-            foreach (var item in owner.Inventory.Contents)
+            foreach (var item in owner.Inventory.AvailableContents)
                 if (IsPrizeItem(item, inventoryTags)) return true;
         }
         return false;
@@ -72,7 +72,7 @@ public static class CraneMachineUtility
         }
         if (owner != null && owner.Inventory != null && inventoryTags != null && inventoryTags.Count > 0)
         {
-            foreach (var item in owner.Inventory.Contents)
+            foreach (var item in owner.Inventory.AvailableContents)
             {
                 if (!IsPrizeItem(item, inventoryTags)) continue;
                 int count = Math.Min(item.Count, MaxUnits);

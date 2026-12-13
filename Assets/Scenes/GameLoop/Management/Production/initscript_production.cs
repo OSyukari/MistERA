@@ -14,32 +14,98 @@ public class initscript_production : MonoBehaviour
 
 
     Manageable prev = null;
-    public void Initialize(Manageable m)
+    public void Initialize(Manageable m, bool forceRefresh = false)
     {
-        if (prev == m || m == null) return;
+        if (m == null || (!forceRefresh && prev == m)) return;
 
         color_enable = scr_System_CentralControl.current.DisplaySetting.TextColor_neutral.Color;
         color_disable = scr_System_CentralControl.current.DisplaySetting.TextColor_disabled.Color;
 
         ClearAllOrderLists();
 
-        RefreshPOList();
-        RefreshTAList();
+        BuildOrderSections(m);
         RefreshSalesList();
-        printedItems.Clear();
-
-
-        Utility.DestroyAllChildrenFrom(inventoryList);
-        foreach (var entry in parent.CurrentFaction.Inventory.ContentsPrintable)
-        {
-            var text = Instantiate(parent.prefab_text_link).GetComponent<scr_HoverableText>();
-            text.SetText(entry.Print());
-            text.SetExternalTooltip($"{(scr_System_CampaignManager.current.DebugMode ? $"{entry.RefID}\n" : "")}{entry.Tooltip}");
-            text.transform.SetParent(inventoryList.transform, false);
-            printedItems.Add(entry, text);
-        }
-        
+        RefreshInventory(m);
         prev = m;
+    }
+
+    private void AddInventoryRow(Item_Instance entry, string label, string breakdown)
+    {
+        var text = Instantiate(parent.prefab_text_link).GetComponent<scr_HoverableText>();
+        text.SetText(label);
+        string debug = scr_System_CampaignManager.current.DebugMode ? $"{entry.RefID}\n" : "";
+        text.SetExternalTooltip(debug + breakdown + entry.Tooltip);
+        text.transform.SetParent(inventoryList.transform, false);
+        printedItems.Add(entry, text);
+    }
+
+    private void RefreshInventory(Manageable faction)
+    {
+        printedItems.Clear();
+        Utility.DestroyAllChildrenFrom(inventoryList);
+        var partners = faction.InventoryPartners;
+        if (partners.Count == 0)
+        {
+            foreach (var item in faction.Inventory.ContentsPrintable)
+                AddInventoryRow(item, item.Print(), "");
+            return;
+        }
+
+        // A display row can span stacks. Keep the real instances untouched and retain
+        // separate rows for individual goods (including recordings matched by RefID).
+        var sources = new List<Manageable> { faction };
+        sources.AddRange(partners);
+        var rows = new List<(Item_Instance item, long[] quantities)>();
+        var stacks = new Dictionary<string, List<int>>();
+        for (int i = 0; i < sources.Count; i++)
+        {
+            foreach (var item in sources[i].Inventory.ContentsPrintable)
+            {
+                int rowIndex = -1;
+                // Inventory.AddItem uses canStackWith even for food with per-instance
+                // components. Preserve custom Print() units on specialized item types.
+                if (item.GetType() == typeof(Item_Instance) && !item.isVirtualGood)
+                {
+                    if (!stacks.TryGetValue(item.BaseID, out var candidates))
+                    {
+                        candidates = new List<int>();
+                        stacks.Add(item.BaseID, candidates);
+                    }
+                    foreach (int candidate in candidates)
+                    {
+                        if (!rows[candidate].item.canStackWith(item)) continue;
+                        rowIndex = candidate;
+                        break;
+                    }
+                    if (rowIndex < 0) candidates.Add(rows.Count);
+                }
+                if (rowIndex < 0)
+                {
+                    rowIndex = rows.Count;
+                    rows.Add((item, new long[sources.Count]));
+                }
+                rows[rowIndex].quantities[i] += item.Count;
+            }
+        }
+
+        string heading = LocalizeDictionary.QueryThenParse("faction_inventory_link_shared");
+        var lines = new List<string>();
+        foreach (var (row, quantities) in rows)
+        {
+            lines.Clear();
+            lines.Add(heading);
+            long total = 0;
+            for (int i = 0; i < sources.Count; i++)
+            {
+                total += quantities[i];
+                lines.Add($"{sources[i].FactionDisplayName} ×{quantities[i]}");
+            }
+            string label = total == row.Count ? row.Print() :
+                LocalizeDictionary.QueryThenParse(row.isCurrency ? "management_jobpost_payout_currency" : "management_jobpost_payout_item")
+                    .Replace("$item$", row.DisplayName).Replace("$count$", total.ToString());
+            AddInventoryRow(row, label, String.Join("\n", lines) + "\n\n");
+        }
+        RefreshItemHighlights();
     }
 
     Color32 color_enable, color_disable;
@@ -84,12 +150,45 @@ public class initscript_production : MonoBehaviour
         }
     }
 
+    // New orders belong to the selected faction. Insert them before the first partner
+    // heading even when that faction had no rows when the tab was opened.
+    RectTransform firstPartnerPO, firstPartnerTA;
+
+    RectTransform AddHeading(RectTransform list, Manageable source)
+    {
+        var heading = Instantiate(parent.prefab_text_link);
+        heading.GetComponent<scr_HoverableText>().SetText(source.FactionDisplayName);
+        heading.GetComponent<TMP_Text>().raycastTarget = false;
+        heading.SetParent(list, false);
+        return heading;
+    }
+
+    void BuildOrderSections(Manageable selected)
+    {
+        firstPartnerPO = firstPartnerTA = null;
+        var partners = selected.InventoryPartners;
+        if (partners.Count > 0)
+        {
+            AddHeading(list_orders, selected);
+            AddHeading(list_trades, selected);
+        }
+        RefreshPOList();
+        RefreshTAList();
+        foreach (var source in partners)
+        {
+            var po = AddHeading(list_orders, source);
+            var ta = AddHeading(list_trades, source);
+            if (firstPartnerPO == null) firstPartnerPO = po;
+            if (firstPartnerTA == null) firstPartnerTA = ta;
+            foreach (var order in source.ProductionOrders) MakePOButton(source, order);
+            foreach (var trade in source.TradeOrders) MakeTOButton(source, trade);
+        }
+    }
+
     public void RefreshPOList()
     {
-        //Debug.LogError("REFRESHING PO LIST!");
-        foreach (var order in parent.CurrentFaction.ProductionOrders) if (!loadOrders_Removal.ContainsKey(order)) MakePOButton(order);
-
-        //foreach(var order in loadedOrders_daily) if (!currentFaction.ProductionOrdersDaily.Contains(order)) DeletePOButton(order)
+        foreach (var order in parent.CurrentFaction.ProductionOrders)
+            if (!loadOrders_Removal.ContainsKey(order)) MakePOButton(parent.CurrentFaction, order, firstPartnerPO);
     }
 
     // List<Manageable.ProductionOrder> loadedOrders = null;
@@ -100,13 +199,14 @@ public class initscript_production : MonoBehaviour
     Dictionary<SalesManager.ItemMatch, button_ManageSalesOrder_RemoveCount> loadSales_Removal = new Dictionary<SalesManager.ItemMatch, button_ManageSalesOrder_RemoveCount>();
     public void RefreshTAList()
     {
-        foreach (var trade in parent.CurrentFaction.TradeOrders) if (!loadTrades_Removal.ContainsKey(trade)) MakeTOButton(trade);
+        foreach (var trade in parent.CurrentFaction.TradeOrders)
+            if (!loadTrades_Removal.ContainsKey(trade)) MakeTOButton(parent.CurrentFaction, trade, firstPartnerTA);
     }
 
     public scr_prOrderManage prefab_POEntry;
     public RectTransform list_orders, list_trades, list_retail;
     public scr_prefabTransactionManage prefab_TAEntry;
-    private void MakePOButton(Manageable.ProductionOrder order)
+    private void MakePOButton(Manageable source, Manageable.ProductionOrder order, RectTransform before = null)
     {
         int recipeHash = parent.AssertUniqueHashPublic(order.GetHashCode()) * 4;
         //if (loadOrders_Hash.ContainsKey(order)) return;
@@ -114,36 +214,42 @@ public class initscript_production : MonoBehaviour
         scr_prOrderManage entry = Instantiate(prefab_POEntry);
         entry.itemName.SetText(order.Recipe.DisplayName);
         entry.itemName.SetExternalTooltip(order.Recipe.Tooltip);
-        entry.itemCount.text = parent.CurrentFaction.Inventory.GetItemCount(order.Recipe.outputItemBaseID).ToString();
+        entry.itemCount.text = source.Inventory.GetItemCount(order.Recipe.outputItemBaseID).ToString();
         entry.orderAmount.text = order.CountABS.ToString();
         RectTransform rect = entry.GetComponent<RectTransform>();
 
         //entry.expectedWorkLoad.text = (order.Recipe.workAmount).ToString();
 
-        parent.RegisterButton(recipeHash + 1, entry.buttonPlus, new button_ManageProductionOrder_AddCount(parent, entry.orderAmount, order));
+        rect.SetParent(list_orders, false);
+        if (before != null) rect.SetSiblingIndex(before.GetSiblingIndex());
+        entry.RegisterPO(parent, source, order);
+        parent.RegisterButton(recipeHash + 1, entry.buttonPlus, new button_ManageProductionOrder_AddCount(parent, source, entry.orderAmount, order));
         parent.RegisterButton(recipeHash + 2, entry.button_orderType, new button_ManageProductionOrder_ChangeType(parent, entry.button_orderType, order));
-        parent.RegisterButton(recipeHash + 3, entry.buttonMinus, new button_ManageProductionOrder_ReduceCount(parent, entry.orderAmount, order));
+        parent.RegisterButton(recipeHash + 3, entry.buttonMinus, new button_ManageProductionOrder_ReduceCount(parent, source, entry.orderAmount, order));
         // the following validator also responsible for displaying warning message
         var remover = new button_ManageProductionOrder_RemoveCount(parent, recipeHash, order, entry.warningMsg, entry);
         parent.RegisterButton(recipeHash, entry.btn_action, remover);
 
-        rect.SetParent(list_orders, false);
-        entry.RegisterPO(parent, parent.CurrentFaction, order);
         loadOrders_Removal.Add(order, remover);
     }
 
 
-    private void MakeTOButton(Manageable.TradeOrder order)
+    private void MakeTOButton(Manageable source, Manageable.TradeOrder order, RectTransform before = null)
     {
         //TODO
         int recipeHash = parent.AssertUniqueHashPublic(order.GetHashCode()) * 4;
         scr_prefabTransactionManage entry = Instantiate(prefab_TAEntry);
         entry.ItemName.SetText(order.Display);
         entry.ItemName.SetExternalTooltip(order.Tooltip);
-        entry.ItemCount.text = parent.CurrentFaction.Inventory.GetItemCount(order.Entry.itemID).ToString();
-        entry.FactionName.text = order.TargetFaction == parent.CurrentFaction ? " - " : order.TargetFaction.FactionDisplayName;
+        entry.ItemCount.text = (order.IsInternalTransfer
+            ? source.Inventory.GetLocalItemCount(order.Entry.itemID)
+            : source.Inventory.GetItemCount(order.Entry.itemID)).ToString();
+        entry.FactionName.text = order.TargetFaction == source ? " - " : order.TargetFaction.FactionDisplayName;
 
         RectTransform rect = entry.GetComponent<RectTransform>();
+        rect.SetParent(list_trades, false);
+        if (before != null) rect.SetSiblingIndex(before.GetSiblingIndex());
+        entry.RegisterTR(parent, source, order);
 
         parent.RegisterButton(recipeHash + 1, entry.ButtonPlus, new button_ManageTradeOrder_AddCount(parent, entry.OrderAmount, order, entry));
         parent.RegisterButton(recipeHash + 2, entry.Button_orderType, new button_ManageTradeOrder_ChangeType(parent, entry.Button_orderType, order));
@@ -151,8 +257,6 @@ public class initscript_production : MonoBehaviour
         var remover = new button_ManageTradeOrder_RemoveCount(parent, recipeHash, order, entry.warningMsg, entry);
         parent.RegisterButton(recipeHash, entry.Btn_action, remover);
 
-        rect.SetParent(list_trades, false);
-        entry.RegisterTR(parent, parent.CurrentFaction, order);
         entry.UpdatePricingDisplay();
         loadTrades_Removal.Add(order, remover);
     }
@@ -218,6 +322,7 @@ public class initscript_production : MonoBehaviour
     // registrations) behind. Clear all three lists out before rebuilding for the newly selected faction.
     private void ClearAllOrderLists()
     {
+        if (parent.moveBoxScript != null) parent.moveBoxScript.OnPointerUp();
         foreach (var order in new List<Manageable.ProductionOrder>(loadOrders_Removal.Keys))
             DestroyPOMButton(order, loadOrders_Removal[order].ButtonID);
         Utility.DestroyAllChildrenFrom(list_orders);
@@ -292,12 +397,16 @@ public class initscript_production : MonoBehaviour
             var texts = new List<string>();
             if (this.order.Count > 0)
             {
-                foreach (var i in order.Recipe.itemRequirements) if (!parent.CurrentFaction.resourceWarnings.ContainsKey(i.itemID) || parent.CurrentFaction.resourceWarnings[i.itemID] < 0) texts.Add(alert_items.Replace("$itemname$", i.Print));
-                if (!parent.CurrentFaction.productionWarnings.ContainsKey(order.Recipe.jobKeyword) || parent.CurrentFaction.productionWarnings[order.Recipe.jobKeyword] < 0) texts.Add(alert_hours.Replace("$comname$", "tag_" + order.Recipe.jobKeyword));
+                var source = parentRect.targetFaction;
+                foreach (var i in order.Recipe.itemRequirements)
+                    if (!source.resourceWarnings.TryGetValue(i.itemID, out var available) || available < 0)
+                        texts.Add(alert_items.Replace("$itemname$", i.Print));
+                if (!source.productionWarnings.TryGetValue(order.Recipe.jobKeyword, out var hours) || hours < 0)
+                    texts.Add(alert_hours.Replace("$comname$", "tag_" + order.Recipe.jobKeyword));
                 this.warning.text = texts.Count > 0 ? Utility.WrapTextColor(String.Join(" ", texts), conflictColor) : "";
             }
 
-            if (!parent.CurrentFaction.HasProductionOrder(order))
+            if (!parentRect.targetFaction.HasProductionOrder(order))
             {
                 tooltip = "This Production Order no longer exists.";
                 return false;
@@ -307,7 +416,7 @@ public class initscript_production : MonoBehaviour
 
         public void OnClickButton()
         {
-            parent.CurrentFaction.RemoveProductionOrder(order);
+            parentRect.targetFaction.RemoveProductionOrder(order);
             parentRect.gameObject.SetActive(false);
             parent.initscript_production.DestroyPOMButton(order, buttonID);
             DestroyImmediate(parentRect.gameObject);
@@ -441,7 +550,7 @@ public class initscript_production : MonoBehaviour
 
         public override bool IsButtonValid()
         {
-            if (!parent.CurrentFaction.HasTradeOrder(order))
+            if (!entry.targetFaction.HasTradeOrder(order))
             {
                 tooltip = "This Trade Order no longer exists.";
                 return false;
@@ -501,7 +610,7 @@ public class initscript_production : MonoBehaviour
 
         public override bool IsButtonValid()
         {
-            if (!parent.CurrentFaction.HasTradeOrder(order))
+            if (!entry.targetFaction.HasTradeOrder(order))
             {
                 tooltip = "This Production Order no longer exists.";
                 return false;
@@ -560,12 +669,15 @@ public class initscript_production : MonoBehaviour
                 // reversed orders pay out Entry instead of Cost (see TradeOrder.ProcessOrder) - check
                 // whichever one this faction is actually on the hook for.
                 var paidItem = order.reversed ? order.Entry : order.Cost;
-                if (paidItem.itemID != "") if (!parent.CurrentFaction.resourceWarnings.ContainsKey(paidItem.itemID) || parent.CurrentFaction.resourceWarnings[paidItem.itemID] < 0) texts.Add(alert_items.Replace("$itemname$", paidItem.PrintName));
-                //if (!parent.CurrentFaction.productionWarnings.ContainsKey(order.Recipe.jobKeyword) || parent.CurrentFaction.productionWarnings[order.Recipe.jobKeyword] < 0) texts.Add(alert_hours.Replace("$comname$", order.Recipe.jobKeyword));
+                var source = parentRect.targetFaction;
+                if (paidItem.itemID != "" && (order.IsInternalTransfer
+                    ? source.Inventory.GetLocalItemCount(paidItem.itemID) < paidItem.itemCount * order.Count
+                    : !source.resourceWarnings.TryGetValue(paidItem.itemID, out var available) || available < 0))
+                    texts.Add(alert_items.Replace("$itemname$", paidItem.PrintName));
                 this.warning.text = texts.Count > 0 ? Utility.WrapTextColor(String.Join(" ", texts), conflictColor) : "";
             }
 
-            if (!parent.CurrentFaction.HasTradeOrder(order))
+            if (!parentRect.targetFaction.HasTradeOrder(order))
             {
                 tooltip = "This Production Order no longer exists.";
                 return false;
@@ -575,7 +687,7 @@ public class initscript_production : MonoBehaviour
 
         public void OnClickButton()
         {
-            parent.CurrentFaction.RemoveTradeOrder(order);
+            parentRect.targetFaction.RemoveTradeOrder(order);
             parentRect.gameObject.SetActive(false);
             parent.initscript_production.DestroyTOMButton(order, buttonID);
             DestroyImmediate(parentRect.gameObject);

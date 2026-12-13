@@ -32,18 +32,44 @@ public class FactionInventory : Inventory
         this.ownerCache = FactionOwner;
     }
 
-    public int TickTokenItem(string tokenTag, int count, Dictionary<string, int> tokenrecord = null)
+    void Note(Manageable provider, string id, int count)
+    {
+        if (count <= 0) return;
+        var receiver = (Manageable)ownerCache;
+        receiver.DailyReport.AddInventoryLinkRecord(provider, id, count);
+        provider.DailyReport.AddInventoryLinkRecord(receiver, id, -count);
+    }
+
+    // Each source offers its tokens and then its ordinary items before the next
+    // source is consulted. Negative remaining amounts are shortages.
+    public int ConsumeDaily(string tag, int remaining, Dictionary<string, int> tokens,
+        List<Item_Instance> items, List<string> messages)
+    {
+        remaining = TickTokenItem(tag, remaining, tokens);
+        if (remaining < 0) remaining = -TakeTaggedLocal(tag, -remaining, items, messages);
+        var linked = Partners;
+        for (int j = 0; remaining < 0 && j < linked.Count; j++)
+        {
+            var source = linked[j].Inventory;
+            remaining = source.TickTokenItem(tag, remaining, tokens, this);
+            if (remaining < 0) remaining = -source.TakeTaggedLocal(tag, -remaining, items, messages, this);
+        }
+        return remaining;
+    }
+
+    public int TickTokenItem(string tokenTag, int count, Dictionary<string, int> tokenrecord = null, FactionInventory receiver = null)
     {
         if (count >= 0) return count;   // count is a negative number
         var cTemp = Math.Abs(count);
         //Debug.LogError("TickTokenItem " + tokenTag + " " + count);
-        List<Item_Instance> items = Contents.FindAll(x => x.isToken && x.Count > 0 && x.Tags.Contains(tokenTag));
+        List<Item_Instance> items = Contents.FindAll(x => !x.markForDelete && x.isToken && x.Count > 0 && x.Tags.Contains(tokenTag));
 
         foreach (var i in items)
         {
             if (cTemp <= 0) break;
             var modValue = Math.Min(i.Count, cTemp);
             i.markTokenUsed += modValue;
+            receiver?.Note((Manageable)ownerCache, i.BaseID, modValue);
             count += modValue;
             foreach (string tag in i.Tags) if (tag != "" && tracker.ContainsKey(tag)) tracker[tag] -= modValue;
             cTemp -= modValue;
@@ -69,31 +95,15 @@ public class FactionInventory : Inventory
         var results = RemoveItem(baseID, 1);
         if (results.Count > 0)
         {
-           // Debug.Log($"remove item, is source null? {source == null}");
-            if (false && source != null)
-            {
-                // modify item based on source
-                if (source.RefID != 0)
-                {
-                    var result = results[0];
-                    result.nameOverwrite = "weired stuff";
-                    //Debug.Log($"remove item from {source.FirstName}, overwriting item to {result.DisplayName}");
-                    return result;
-                }
-            }
-            if (source != null && this.FactionOwner != null && this.FactionOwner.Faction != null && this.FactionOwner.Faction.MealManager != null)
-            {
-                var meal = this.FactionOwner.Faction.MealManager;
-                if (meal.CheckAdditives(source, results[0], results[0].Comp_Ingestible))
-                {
-                    //
-                }
-            }
-
-
+            ApplyMealAdditives(source, results[0]);
             return results[0];
         }
         return null;
+    }
+
+    public void ApplyMealAdditives(Character_Trainable source, Item_Instance item)
+    {
+        if (source != null) FactionOwner?.Faction?.MealManager?.CheckAdditives(source, item, item.Comp_Ingestible);
     }
 
     /// <summary>
@@ -105,11 +115,16 @@ public class FactionInventory : Inventory
     /// <returns></returns>
     public override bool RemoveItemByTag(string tag, int count, ref List<Item_Instance> list, ref List<string> message)
     {
+        return TakeTaggedLocal(tag, count, list, message) == 0;
+    }
+
+    int TakeTaggedLocal(string tag, int count, List<Item_Instance> list, List<string> message, FactionInventory receiver = null)
+    {
         var tempList = new Dictionary<string, int>();
 
         foreach (var item in this.Contents)
         {
-            if (item.isToken) continue;
+            if (item.markForDelete || item.isToken) continue;
             if (!item.Tags.Contains(tag)) continue;
             if (item.Count < 1) continue;
             if (!tempList.ContainsKey(item.BaseID)) tempList.Add(item.BaseID, 0);
@@ -119,7 +134,8 @@ public class FactionInventory : Inventory
         {
             if (count < 1) break;
             var removeCount = Math.Min(kvp.Value, count);
-            var temp = RemoveItem(kvp.Key, removeCount);
+            var temp = RemoveLocal(kvp.Key, removeCount);
+            receiver?.Note((Manageable)ownerCache, kvp.Key, removeCount);
 
             if (temp.Count > 0)
             {
@@ -131,11 +147,42 @@ public class FactionInventory : Inventory
             }
         }
 
-        return count == 0;
+        return count;
     }
+
     public override List<Item_Instance> RemoveItem(string baseID, int count)
     {
-        var lists = Contents.FindAll(x => x.BaseID == baseID);
+        var results = RemoveLocal(baseID, count);
+        if (Partners.Count != 0) CompleteWithdrawal(results, baseID, null, count);
+        return results;
+    }
+
+    void CompleteWithdrawal(List<Item_Instance> results, string baseID, Func<Item_Instance, bool> matches, int remaining)
+    {
+        foreach (var item in results) remaining -= item.Count;
+        var linked = Partners;
+        for (int j = 0; remaining > 0 && j < linked.Count; j++)
+        {
+            var source = linked[j];
+            var taken = matches == null ? source.Inventory.RemoveLocal(baseID, remaining)
+                                        : source.Inventory.RemoveMatchingLocal(matches, remaining);
+            foreach (var item in taken)
+            {
+                remaining -= item.Count;
+                Note(source, item.BaseID, item.Count);
+                results.Add(item);
+            }
+        }
+    }
+
+    public List<Item_Instance> RemoveLocal(string baseID, int count)
+    {
+        var lists = Contents.FindAll(x => x.BaseID == baseID && !x.markForDelete && x.Count > 0);
+        return WithdrawStacks(lists, count);
+    }
+
+    List<Item_Instance> WithdrawStacks(List<Item_Instance> lists, int count)
+    {
         var results = new List<Item_Instance>();
 
         for (int i = lists.Count - 1; i >= 0; i--)
@@ -174,7 +221,7 @@ public class FactionInventory : Inventory
     public int RemoveOwnStock(string baseID, int count)
     {
         int removed = 0;
-        var lists = Contents.FindAll(x => x != null && x.BaseID == baseID);
+        var lists = Contents.FindAll(x => x != null && !x.markForDelete && x.BaseID == baseID);
         for (int i = lists.Count - 1; i >= 0 && removed < count; i--)
         {
             var item = lists[i];
@@ -202,36 +249,44 @@ public class FactionInventory : Inventory
     /// </summary>
     public List<Item_Instance> RemoveItem(Func<Item_Instance, bool> matches, int count)
     {
-        var lists = Contents.FindAll(x => matches(x));
-        var results = new List<Item_Instance>();
-
-        for (int i = lists.Count - 1; i >= 0; i--)
-        {
-            var item = lists[i];
-            if (count < 1 || item == null) break;
-            if (item.isToken || !this.FactionOwner.isPlayerFaction)
-            {
-                var vvvv = WorldManager.Instantiate(item.BaseID, item.DisplayName, count);
-                results.Add(vvvv);
-                break;
-            }
-            else if (item.Count <= count)
-            {
-                count -= item.Count;
-                results.Add(item);
-                this.Remove(item); // must go through Remove() to update contentRefs (the persisted store), not just the Contents cache; Remove() also decrements the tag tracker
-            }
-            else
-            {
-                var vv = WorldManager.Instantiate(item.BaseID, item.nameOverwrite, count);
-                foreach (string tag in item.Tags) if (tag != "" && tracker.ContainsKey(tag)) tracker[tag] -= count;
-                item.ModCount(-count);
-                results.Add(vv);
-            }
-        }
-
+        var results = RemoveMatchingLocal(matches, count);
+        if (Partners.Count != 0) CompleteWithdrawal(results, null, matches, count);
         return results;
     }
+
+    List<Item_Instance> RemoveMatchingLocal(Func<Item_Instance, bool> matches, int count)
+    {
+        return WithdrawStacks(Contents.FindAll(x => !x.markForDelete && x.Count > 0 && matches(x)), count);
+    }
+
+    public int ConsumeStock(string baseID, int count)
+    {
+        var taken = RemoveOwnStock(baseID, count);
+        var linked = Partners;
+        for (int j = 0; taken < count && j < linked.Count; j++)
+        {
+            int supplied = linked[j].Inventory.RemoveOwnStock(baseID, count - taken);
+            Note(linked[j], baseID, supplied);
+            taken += supplied;
+        }
+        return taken;
+    }
+
+    public bool RemoveAvailableInstance(Item_Instance item)
+    {
+        if (Contains(item)) { Remove(item); return true; }
+        var linked = Partners;
+        for (int j = 0; j < linked.Count; j++)
+        {
+            if (!linked[j].Inventory.Contains(item)) continue;
+            linked[j].Inventory.Remove(item);
+            Note(linked[j], item.BaseID, item.Count);
+            return true;
+        }
+        return false;
+    }
+
+
     public void UpdateTimeMinute(TimeSpan t)
     {
         //Debug.LogError("INVENTORY UpdateTimeMinute " + t.Minutes);
@@ -292,7 +347,7 @@ public class FactionInventory : Inventory
             if (tracker_cache == null)
             {
                 tracker_cache = new Dictionary<string, int>();
-                foreach (var i in TrackedTags) if (!tracker_cache.ContainsKey(i)) tracker_cache.Add(i, this.GetItemCountByTag(i));
+                foreach (var i in TrackedTags) if (!tracker_cache.ContainsKey(i)) tracker_cache.Add(i, GetLocalItemCountByTag(i));
             }
 
             return tracker_cache;
@@ -518,7 +573,36 @@ public class Inventory
         if (list == null || list.Count < 1) return;
         foreach (var ii in list) AddItem(ii);
     }
+    [JsonIgnore] protected IReadOnlyList<Manageable> Partners =>
+        (this as FactionInventory)?.FactionOwner is Manageable owner ? owner.InventoryPartners : Array.Empty<Manageable>();
+
+    // Read-only view for selectors. Never persist, tick or mutate this list.
+    [JsonIgnore] public List<Item_Instance> AvailableContents
+    {
+        get
+        {
+            var linked = Partners;
+            if (linked.Count == 0) return Contents;
+            var all = new List<Item_Instance>(Contents);
+            for (int j = 0; j < linked.Count; j++) all.AddRange(linked[j].Inventory.Contents);
+            return all;
+        }
+    }
+
     public Item_Instance GetItem(string id)
+    {
+        var own = GetLocalItem(id);
+        if (own != null) return own;
+        var linked = Partners;
+        for (int j = 0; j < linked.Count; j++)
+        {
+            var found = linked[j].Inventory.GetLocalItem(id);
+            if (found != null) return found;
+        }
+        return null;
+    }
+
+    Item_Instance GetLocalItem(string id)
     {
         if (id == "") return null;
         foreach (var item in Contents)
@@ -538,21 +622,27 @@ public class Inventory
     {
         List<Item_Instance> results = new List<Item_Instance>();
         if (tag == "") return results;
-        foreach (var item in Contents)
-        {
-            if (!item.Tags.Contains(tag)) continue; //!= baseID) continue; // && !item.markForDelete) i += item.Count;
-            else if (item.markForDelete) continue;
-            else results.Add(item);
-            /*
-            if (!item.isToken && !item.markForDelete) i += item.Count;
-            else if (item.isToken && !item.markForDelete) i += item.InnerCount;*/
-        }
-
-        //Debug.Log("Faction check item [" + baseID + "] count result [" + i + "]");
+        AppendLocalMatches(tag, results);
+        var linked = Partners;
+        for (int j = 0; j < linked.Count; j++) linked[j].Inventory.AppendLocalMatches(tag, results);
         return results;
     }
 
+    void AppendLocalMatches(string tag, List<Item_Instance> results)
+    {
+        foreach (var item in Contents)
+            if (!item.markForDelete && item.Tags.Contains(tag)) results.Add(item);
+    }
+
     public int GetItemCount(string baseID)
+    {
+        long count = GetLocalItemCount(baseID);
+        var linked = Partners;
+        for (int j = 0; j < linked.Count; j++) count += linked[j].Inventory.GetLocalItemCount(baseID);
+        return (int)Math.Min(count, int.MaxValue);
+    }
+
+    public int GetLocalItemCount(string baseID)
     {
         int i = 0;
         if (baseID == "") return 0;
@@ -571,6 +661,14 @@ public class Inventory
     }
 
     public int GetItemCountByTag(string itemTag)
+    {
+        long count = GetLocalItemCountByTag(itemTag);
+        var linked = Partners;
+        for (int j = 0; j < linked.Count; j++) count += linked[j].Inventory.GetLocalItemCountByTag(itemTag);
+        return (int)Math.Min(count, int.MaxValue);
+    }
+
+    public int GetLocalItemCountByTag(string itemTag)
     {
         int i = 0;
         foreach (var item in Contents) if (item.Tags.Contains(itemTag) && !item.markForDelete) i += item.Count;
@@ -593,11 +691,16 @@ public class Inventory
         }
     }
 
-    public bool HasRequiredItems(ItemEntry entry, int count)
+    public bool HasRequiredItems(ItemEntry entry, int count, bool localOnly = false)
     {
         if (entry.itemID == "" || count == 0) return true;
-        if (GetItemCount(entry.itemID) < (entry.itemCount * count)) return false;
-        return true;
+        long need = (long)entry.itemCount * count;
+        if (need > int.MaxValue) return false;
+        long have = GetLocalItemCount(entry.itemID);
+        if (have >= need || localOnly) return have >= need;
+        var linked = Partners;
+        for (int j = 0; j < linked.Count && have < need; j++) have += linked[j].Inventory.GetLocalItemCount(entry.itemID);
+        return have >= need;
     }
 
     public bool HasWeapon()

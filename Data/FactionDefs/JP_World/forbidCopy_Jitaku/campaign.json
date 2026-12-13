@@ -1,5 +1,54 @@
 {
     "MapPlans":{
+        "worldInitAddons":[
+            {
+                "worldID":"world_erav_modern_jp",
+                "initializeResidences":[
+                    { "factionID":"Katsuragi_Household",   "districtID":"jp_district_houses",    "templateID":"jp_home_tpl_house_4ldk" }
+                ],
+                "npcInit":[
+                    {
+                        "initID":"init_jitaku_shouko",
+                        "actorBaseID":"Jitaku_Shouko",
+                        "Homefaction": {
+                            "factionID": "Katsuragi_Household",
+                            "guestStatus": "membertype_family_leader",
+                            "spawnFloorID": "house_floor_4ldk",
+                            "spawnRoomID": "4ldk_floor_2L_roomdouble",
+                            "setRoomOwnership": true
+                        },
+                        "TempHomefaction":null,
+                        "Workfactions":[]
+                    },
+                    {
+                        "initID":"init_jitaku_sayaka",
+                        "actorBaseID":"Jitaku_Sayaka",
+                        "Homefaction": {
+                            "factionID": "Katsuragi_Household",
+                            "guestStatus": "membertype_family_member",
+                            "spawnFloorID": "house_floor_4ldk",
+                            "spawnRoomID": "4ldk_floor_2L_roomsingle2",
+                            "setRoomOwnership": true
+                        },
+                        "TempHomefaction":null,
+                        "Workfactions":[]
+                    },
+                    {
+                        "initID":"init_jitaku_yuki",
+                        "actorBaseID":"Jitaku_Yuki",
+                        "Homefaction": {
+                            "factionID": "Katsuragi_Household",
+                            "guestStatus": "membertype_family_member",
+                            "spawnFloorID": "house_floor_4ldk",
+                            "spawnRoomID": "4ldk_floor_2L_roomsingle1",
+                            "setRoomOwnership": true
+                        },
+                        "TempHomefaction":null,
+                        "Workfactions":[]
+                    }
+                ]
+            }
+        ],
         "factionInit":
         [
             {

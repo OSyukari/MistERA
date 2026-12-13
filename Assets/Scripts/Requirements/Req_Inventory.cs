@@ -152,14 +152,14 @@ public class Requirement_Inventory
 
         if (transferItemTo == InventoryTransferMode.Consume)
         {
-            int taken = sourceFaction.Inventory.RemoveOwnStock(inventoryItemBaseID, count);
+            int taken = sourceFaction.Inventory.ConsumeStock(inventoryItemBaseID, count);
             ItemUseNoteUtility.Note(sourceFaction, user, inventoryItemBaseID, taken, purpose);
         }
         else if (transferItemTo == InventoryTransferMode.TransferToJobOwner)
         {
             var dest = job?.FactionOwner;
             if (dest != null && dest.Inventory == sourceFaction.Inventory) return;
-            int taken = sourceFaction.Inventory.RemoveOwnStock(inventoryItemBaseID, count);
+            int taken = sourceFaction.Inventory.ConsumeStock(inventoryItemBaseID, count);
             if (taken > 0 && dest != null && dest.Inventory != null)
                 dest.Inventory.AddItem(WorldManager.Instantiate(inventoryItemBaseID, "", taken));
             ItemUseNoteUtility.Note(sourceFaction, user, inventoryItemBaseID, taken, purpose);

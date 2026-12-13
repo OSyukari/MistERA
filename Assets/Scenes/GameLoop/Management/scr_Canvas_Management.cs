@@ -189,6 +189,8 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
     {
         //production_results.text = currentFaction.printDebugInfo_Orders();
         currentFaction.RefreshProductionAlertMSG();
+        foreach (var partner in currentFaction.InventoryPartners)
+            partner.RefreshProductionAlertMSG();
 
         //CurrentFaction.Inventory.PrintContent(ref inventoryList, prefab_text_link);
         //inventoryListing.text = CurrentFaction.Inventory.PrintContent(true, true);
@@ -458,8 +460,55 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
             }
 
         }
-        // build all presetLis
+        // Keep the inventory control in the transaction toolbar alongside Add Transfer.
+        if (buttonsByID.TryGetValue(22, out var transfer))
+        {
+            var link = Instantiate(transfer, transfer.transform.parent, false);
+            link.name = "faction_inventory_link";
+            link.transform.SetSiblingIndex(transfer.transform.GetSiblingIndex() + 1);
+            link.isButtonToggle = true;
+            link.SetTextPreInit(LocalizeDictionary.QueryThenParse("faction_inventory_link"));
+            RegisterButton(24, link, new InventoryLinkButton(this, link));
 
+            // The prefab positions fixed-width children. Give the fourth
+            // control its width and one spacing interval from the title.
+            var toolbar = transfer.transform.parent;
+            var title = (RectTransform)toolbar.GetChild(0);
+            var spacing = toolbar.GetComponent<HorizontalLayoutGroup>()?.spacing ?? 10f;
+            title.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
+                title.rect.width - ((RectTransform)link.transform).rect.width - spacing);
+        }
+
+    }
+
+    sealed class InventoryLinkButton : ButtonValidator, I_ButtonClickable
+    {
+        readonly scr_Canvas_Management canvas;
+        readonly scr_SelectableText button;
+
+        public InventoryLinkButton(scr_Canvas_Management canvas, scr_SelectableText button) : base(canvas)
+        {
+            this.canvas = canvas;
+            this.button = button;
+            tooltip = LocalizeDictionary.QueryThenParse("faction_inventory_link_tooltip");
+        }
+
+        public override bool IsButtonValid()
+        {
+            var faction = canvas.CurrentFaction;
+            button.Toggle(true, faction != null && faction.InventoryLinked);
+            return faction != null && faction.isPlayerManagedFaction;
+        }
+
+        public void OnClickButton()
+        {
+            var faction = canvas.CurrentFaction;
+            faction.SetInventoryLinked(!faction.InventoryLinked);
+            canvas.initialized_faction_overview = false;
+            canvas.initscript_production.Initialize(faction, true);
+            var campaign = scr_System_CampaignManager.current;
+            if (campaign.CurrentRoom != null) campaign.NotifyUpdate();
+        }
     }
 
     public void UnloadButton(List<int> buttons)
@@ -762,19 +811,19 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
     public class button_ManageProductionOrder_AddCount : ButtonValidator, I_ButtonClickable
     {
 
-        new scr_Canvas_Management parent;
+        readonly Manageable source;
         Manageable.ProductionOrder order;
         TMP_Text text;
-        public button_ManageProductionOrder_AddCount(scr_Canvas_Management parent, TMP_Text text, Manageable.ProductionOrder order) : base(parent)
+        public button_ManageProductionOrder_AddCount(scr_Canvas_Management parent, Manageable source, TMP_Text text, Manageable.ProductionOrder order) : base(parent)
         {
-            this.parent = parent;
+            this.source = source;
             this.order = order;
             this.text = text;
         }
 
         public override bool IsButtonValid()
         {
-            if (!parent.currentFaction.HasProductionOrder(order))
+            if (!source.HasProductionOrder(order))
             {
                 tooltip = "This Production Order no longer exists.";
                 return false;
@@ -819,19 +868,19 @@ public class scr_Canvas_Management : scr_Menu, IPointerClickHandler
     public class button_ManageProductionOrder_ReduceCount : ButtonValidator, I_ButtonClickable
     {
 
-        new scr_Canvas_Management parent;
+        readonly Manageable source;
         Manageable.ProductionOrder order;
         TMP_Text text;
-        public button_ManageProductionOrder_ReduceCount(scr_Canvas_Management parent, TMP_Text text, Manageable.ProductionOrder order) : base(parent)
+        public button_ManageProductionOrder_ReduceCount(scr_Canvas_Management parent, Manageable source, TMP_Text text, Manageable.ProductionOrder order) : base(parent)
         {
-            this.parent = parent;
+            this.source = source;
             this.order = order;
             this.text = text;
         }
 
         public override bool IsButtonValid()
         {
-            if (!parent.currentFaction.HasProductionOrder(order))
+            if (!source.HasProductionOrder(order))
             {
                 tooltip = "This Production Order no longer exists.";
                 return false;

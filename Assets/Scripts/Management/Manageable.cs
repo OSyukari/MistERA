@@ -1454,6 +1454,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
 
     public void NotifyFactionMemberChange()
     {
+        if (inventoryLink && !isPlayerManagedFaction) SetInventoryLinked(false);
         this.charaMaintenanceCostCache = null;
         this.Inventory?.InvalidateTracker();
     }
@@ -1630,6 +1631,38 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         FireDailyNeedFailureEvent();
         this.DailyReport.FinalizeReport();
         RefreshSalesInventory();
+    }
+
+    // Only membership persists. Physical inventories and their owners never change.
+    [JsonProperty("faction_inventory_link", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    bool inventoryLink;
+    [JsonIgnore] public bool InventoryLinked => inventoryLink && isPlayerManagedFaction;
+    [JsonIgnore] Manageable[] inventoryPartners = Array.Empty<Manageable>();
+    [JsonIgnore] public IReadOnlyList<Manageable> InventoryPartners => inventoryPartners;
+    public bool SharesInventoryWith(Manageable other) =>
+        other != null && Array.IndexOf(inventoryPartners, other) >= 0;
+
+    public void SetInventoryLinked(bool enabled)
+    {
+        if (enabled && !isPlayerManagedFaction || enabled == inventoryLink) return;
+        inventoryLink = enabled;
+        inventoryPartners = Array.Empty<Manageable>();
+        RebuildInventoryLinks(scr_System_CampaignManager.current.ActivityFactions);
+    }
+
+    public static void RebuildInventoryLinks(IEnumerable<Manageable> factions)
+    {
+        var group = new List<Manageable>();
+        foreach (var faction in factions)
+        {
+            faction.inventoryPartners = Array.Empty<Manageable>();
+            if (!faction.inventoryLink) continue;
+            if (faction.isPlayerManagedFaction) group.Add(faction);
+            else faction.inventoryLink = false;
+        }
+        group.Sort((a, b) => string.CompareOrdinal(a.ID, b.ID));
+        foreach (var member in group)
+            member.inventoryPartners = group.FindAll(f => f != member).ToArray();
     }
 
     [JsonProperty] protected FactionInventory _inventory;
@@ -3094,9 +3127,14 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         productionWarnings.Clear();
         resourceWarnings.Clear();
 
-        this.Inventory.AddContentToDict(ref this.resourceWarnings);
-
         AddJobCOMAlertInfo(ref productionWarnings);
+        AddResourceProjection(resourceWarnings);
+        foreach (var partner in inventoryPartners) partner.AddResourceProjection(resourceWarnings);
+    }
+
+    void AddResourceProjection(Dictionary<string, int> resourceWarnings)
+    {
+        Inventory.AddContentToDict(ref resourceWarnings);
 
         foreach (var order in ProductionOrders)
         {   // all resource input output for production orders
@@ -3113,7 +3151,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
 
         foreach(var order in TradeOrders)
         {
-            order.AddDictionaryRecords(ref resourceWarnings);
+            if (inventoryPartners.Length == 0 || !SharesInventoryWith(order.TargetFaction)) order.AddDictionaryRecords(ref resourceWarnings);
         }
     }
 
@@ -3535,6 +3573,11 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         // TargetFaction (and receives Cost from it) instead of the normal receive-Entry/pay-Cost direction.
         public bool reversed = false;
 
+        // Add Transfer creates a reversed, no-cost order. Paid purchases
+        // between managed factions still use normal affordability checks.
+        [JsonIgnore] public bool IsInternalTransfer => reversed && string.IsNullOrEmpty(Cost?.itemID)
+            && FactionOwner != null && FactionOwner.SharesInventoryWith(TargetFaction);
+
         [JsonIgnore]
         public int Count
         {
@@ -3544,7 +3587,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
                 if (orderType == ProductionOrderType.craftUntilCount)
                 {
                     var stockHolder = reversed ? TargetFaction.Inventory : FactionOwner.Inventory;
-                    var currentOwnCount = stockHolder.GetItemCount( Entry.itemID );
+                    var currentOwnCount = IsInternalTransfer ? stockHolder.GetLocalItemCount(Entry.itemID) : stockHolder.GetItemCount(Entry.itemID);
 
                     return Math.Max(0, (int)Math.Ceiling((decimal)(this.count - currentOwnCount) / Entry.itemCount));
                 }
@@ -3715,13 +3758,14 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
 
             //if (self == target) return true;
             var cc = Count;
-            if ((self == recycler || self.HasRequiredItems(Cost, cc)) && (target == recycler || target.HasRequiredItems(Entry, cc)))
+            bool local = IsInternalTransfer;
+            if ((self == recycler || self.HasRequiredItems(Cost, cc, local)) && (target == recycler || target.HasRequiredItems(Entry, cc, local)))
             {
                 if (Cost.itemID != "")
                 {
                     var cost_count = Cost.itemCount * cc;
                     if (self == recycler) target.AddItem(WorldManager.Instantiate(Cost.itemID, Cost.itemCountOverride ? "" : Cost.itemNameOverwrite, cost_count));
-                    else target.AddItem(self.RemoveItem(Cost.itemID, cost_count));
+                    else target.AddItem(local ? self.RemoveLocal(Cost.itemID, cost_count) : self.RemoveItem(Cost.itemID, cost_count));
                     if (self != recycler) selfFaction.DailyReport.AddTradeRecord(Cost.itemID, -cost_count);
                     if (target != recycler && target != self) otherFaction.DailyReport.AddTradeRecord(Cost.itemID, cost_count);
                 }
@@ -3731,7 +3775,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
                 {
                     var entry_count = Entry.itemCount * cc;
                     if (target == recycler) self.AddItem(WorldManager.Instantiate(Entry.itemID, Entry.itemCountOverride ? "" : Entry.itemNameOverwrite, entry_count));
-                    else self.AddItem(target.RemoveItem(Entry.itemID, entry_count));
+                    else self.AddItem(local ? target.RemoveLocal(Entry.itemID, entry_count) : target.RemoveItem(Entry.itemID, entry_count));
                     if (self != recycler) selfFaction.DailyReport.AddTradeRecord(Entry.itemID, entry_count);
                     if (target != recycler && target != self) otherFaction.DailyReport.AddTradeRecord(Entry.itemID, -entry_count);
                 }
@@ -3950,14 +3994,39 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         
     }
 
+    public Dictionary<string, int> GetAvailableMaintenanceCost()
+    {
+        var own = GetMaintenanceCost_Chara();
+        if (inventoryPartners.Length == 0) return own;
+        var combined = new Dictionary<string, int>(own);
+        foreach (var partner in inventoryPartners)
+            foreach (var pair in partner.GetMaintenanceCost_Chara())
+                combined[pair.Key] = (combined.TryGetValue(pair.Key, out var count) ? count : 0) + pair.Value;
+        return combined;
+    }
+
     [JsonIgnore] public Dictionary<string, List<int>> GetMaintenanceCost_Total
     {
         get
         {
             Dictionary<string, List<int>> total = new Dictionary<string, List<int>>();
-            Dictionary<string, int> costChara = GetMaintenanceCost_Chara();
-            Dictionary<Item_Base, int> costOrder = GetMaintenanceCost_Orders;
-            foreach (KeyValuePair<string, int> kvp in Inventory.tracker)
+            var costChara = GetAvailableMaintenanceCost();
+            var costOrder = GetMaintenanceCost_Orders;
+            var stock = Inventory.tracker;
+            if (inventoryPartners.Length > 0)
+            {
+                var tags = new HashSet<string>(stock.Keys);
+                tags.UnionWith(costChara.Keys);
+                foreach (var partner in inventoryPartners)
+                {
+                    tags.UnionWith(partner.Inventory.tracker.Keys);
+                    foreach (var pair in partner.GetMaintenanceCost_Orders)
+                        costOrder[pair.Key] = (costOrder.TryGetValue(pair.Key, out var count) ? count : 0) + pair.Value;
+                }
+                stock = new Dictionary<string, int>();
+                foreach (var tag in tags) stock[tag] = Inventory.GetItemCountByTag(tag);
+            }
+            foreach (KeyValuePair<string, int> kvp in stock)
             {
                 var list = new List<int>();
                 total.Add(kvp.Key, list);
@@ -3995,8 +4064,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         {
             List<Item_Instance> extraConsume = new List<Item_Instance>();
 
-            var itemConsume = Inventory.TickTokenItem(kvp.Key, kvp.Value, consumedTokens);
-            if (itemConsume < 0 && Inventory.RemoveItemByTag(kvp.Key, -itemConsume, ref extraConsume, ref consumeMessage)) itemConsume = 0;
+            var itemConsume = Inventory.ConsumeDaily(kvp.Key, kvp.Value, consumedTokens, extraConsume, consumeMessage);
             DailyCharaMaintenance.Add(new Tuple<string, int>(kvp.Key, itemConsume));
             //GetMaintenanceCost_Chara[kvp.Key] = Inventory.TickTokenItem(kvp.Key, kvp.Value);
 
@@ -4238,6 +4306,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             rallyJobID = -1;
             _rallyJob = null;
         }
+        if (inventoryLink) SetInventoryLinked(false);
         _inventory?.Destroy();
         DisposeInternal();
     }
@@ -4799,6 +4868,7 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
             manageError = false;
             manageLogs.Clear();
             tradeRegistry.Clear();
+            inventoryLinkRecords?.Clear();
             tradeWarnings.Clear();
             miscMessages.Clear();
             itemUseNotes.Clear();
@@ -4841,6 +4911,60 @@ public partial class Manageable : I_Disposable, I_IsJobGiver
         {
             if (this.tradeRegistry.ContainsKey(itemID)) this.tradeRegistry[itemID] += itemCount;
             else this.tradeRegistry.Add(itemID, itemCount);
+        }
+
+        // Keep both directions even if the same item moves back later. Internal transfers
+        // are notes only, never part of the faction's external trade balance.
+        sealed class InventoryLinkRecord
+        {
+            public string partnerName;
+            public Dictionary<string, long> received;
+            public Dictionary<string, long> provided;
+        }
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        Dictionary<string, InventoryLinkRecord> inventoryLinkRecords;
+
+        public void AddInventoryLinkRecord(Manageable other, string itemID, int signedCount)
+        {
+            if (signedCount == 0 || string.IsNullOrEmpty(itemID) || string.IsNullOrEmpty(other?.ID)) return;
+            inventoryLinkRecords ??= new Dictionary<string, InventoryLinkRecord>();
+            if (!inventoryLinkRecords.TryGetValue(other.ID, out var record))
+            {
+                record = new InventoryLinkRecord { partnerName = other.FactionDisplayName };
+                inventoryLinkRecords.Add(other.ID, record);
+            }
+            var items = signedCount > 0
+                ? (record.received ??= new Dictionary<string, long>())
+                : (record.provided ??= new Dictionary<string, long>());
+            items.TryGetValue(itemID, out long previous);
+            items[itemID] = previous + Math.Abs((long)signedCount);
+        }
+
+        // Format on demand so withdrawals after FinalizeReport also appear immediately.
+        public string InventoryLinkSummary()
+        {
+            if (inventoryLinkRecords == null || inventoryLinkRecords.Count == 0) return "";
+            var text = new System.Text.StringBuilder();
+            if (tradeLogs.Count > 0) text.Append('\n');
+            text.Append(LocalizeDictionary.QueryThenParse("faction_inventory_link_report"));
+            foreach (var record in inventoryLinkRecords.Values)
+            {
+                AppendItems(record.received, "faction_inventory_link_received", record.partnerName);
+                AppendItems(record.provided, "faction_inventory_link_provided", record.partnerName);
+            }
+            return text.ToString();
+
+            void AppendItems(Dictionary<string, long> items, string key, string name)
+            {
+                if (items == null || items.Count == 0) return;
+                text.Append('\n').Append(LocalizeDictionary.QueryThenParse(key).Replace("$name$", name));
+                foreach (var pair in items)
+                {
+                    var item = Masterlist_Items.GetByID(pair.Key);
+                    text.Append("\n  ").Append(item == null ? pair.Key : item.DisplayName).Append(" ×").Append(pair.Value);
+                }
+            }
         }
 
         public void AddTradeWarning(string message)

@@ -30,7 +30,7 @@ public class scr_prefab_additive : MonoBehaviour
 
         List<string> validFoods = new List<string>();
 
-        foreach(var food in faction.Inventory.Contents)
+        foreach(var food in faction.Inventory.AvailableContents)
         {
             if (food.isFoodAdditive) continue;
             if (!food.isFoodConsumable) continue;

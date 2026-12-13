@@ -13,6 +13,8 @@ namespace MistEraAutomation
 
         public static void Compile() => Run(nameof(Compile), () => "");
 
+        public static void InventoryLink() => Run(nameof(InventoryLink), InventoryLinkChecks.Run);
+
         public static void Menu() => CheckMenu(nameof(Menu), "Tools/Recreation/Check Daily Main Type",
             "Daily recreation main-type checks passed.");
 

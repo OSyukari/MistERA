@@ -16,11 +16,12 @@ import uuid
 
 APP = Path(__file__).resolve().parent
 sys.path[:0] = [str(APP), str(APP.parent / "Tools" / "comfy")]
-from mistera_action_selector.actor_package import character_prompts, register_character
-from mistera_action_selector.characters import MistEraCharacterSelector, load_characters
+from mistera_action_selector.actor_package import register_character, set_template, template_text
+from mistera_action_selector.characters import load_characters
 from mistera_action_selector.inline import resolve_prompt
 from mistera_action_selector.newemotions import append_emotion, load_emotions, overlay_emotion, valid_emotions
-from mistera_action_selector.nodes import MistEraActionSelector
+import prompt_settings as settings
+import scene_rules
 from mistera_action_selector.roles import actor_identity
 from mistera_action_selector.scene_builder import MistEraSceneBuilder
 from sdstudio import UNCLASSIFIED, classifier_routes, import_presets
@@ -454,6 +455,7 @@ def normalized(config, definitions):
                                         "clothing": entry.get("clothing", "default"), "outfit": entry.get("outfit", ""),
                                         "disabledTags": list(entry.get("disabledTags", [])), "addedTags": list(entry.get("addedTags", [])),
                                         "enabledClothingTags": list(entry.get("enabledClothingTags", [])),
+                                        **{k: entry[k] for k in ("promptDefaults", "slotPrompts") if k in entry},
                                         "targetImageCounts": dict(entry.get("targetImageCounts", {})),
                                         "partner": entry.get("partner", ""), "extraPartner": entry.get("extraPartner", ""),
                                         "workflows": dict(entry.get("workflows", {}))}
@@ -483,6 +485,7 @@ def validate_config(config, characters, definitions):
             value = entry.get(field, [])
             check(isinstance(value, list) and all(isinstance(tag, str) and tag.strip() for tag in value),
                   where + f"{field} must be an array of nonempty tags")
+        settings.validate(entry, where)
         counts = entry.get("targetImageCounts", {})
         check(isinstance(counts, dict) and all(re.fullmatch(r"0|[1-9][0-9]*", index) and type(count) is int and 0 <= count <= 2**53 - 1
               for index, count in counts.items()), where + "targetImageCounts must map slot indices to nonnegative safe integers")
@@ -808,11 +811,11 @@ def roll_prompt_groups(groups, seed):
     return selected
 
 
-def prepare(request):
+def prepare(request, editor=None):
     cfg = request["config"]
     folder = request["folder"]
     work = Path(folder["path"])
-    check(work.is_dir() and (work / GENERATOR_FILE).is_file(), f"{work} has no {GENERATOR_FILE}")
+    check(editor is not None or (work.is_dir() and (work / GENERATOR_FILE).is_file()), f"{work} has no {GENERATOR_FILE}")
     mods = Path(cfg["root"]).resolve()
     check(work.resolve().is_relative_to(mods), f"{work} is outside {mods}")
     db, rules = sources(cfg)
@@ -823,45 +826,98 @@ def prepare(request):
     template_id = request["template"]
     entry, template, slot = template_slot(cfg, config, template_id, request["slot"])
     entry = {**entry, "displayName": entry["displayName"] or template.get("displayName") or entry["type"]}
-    check(entry["enabled"], f"{entry['displayName']} is disabled for this folder")
+    check(editor is not None or entry["enabled"], f"{entry['displayName']} is disabled for this folder")
     stage = request.get("stage", "full")
-    workflow_name, profile = stage_workflow(cfg, entry, template, stage)
+    workflow_name, profile = stage_workflow(cfg, entry, template, stage) if editor is None else ("", {})
     seed = request.get("seed", entry.get("seed", 0))
     check(type(seed) is int and 0 <= seed <= 2**53 - 1, "Seed must be a nonnegative safe integer")
-    role = slot.get("role", "solo")
+    edits = settings.effective(entry, request["slot"], slot)
+    role, action_id = edits["role"], edits["actionId"]
+    partner = edits.get("partner") or entry["partner"] or template.get("defaultPartner")
+    extra = edits.get("extraPartner") or entry["extraPartner"] or template.get("defaultExtraPartner")
+    if editor is not None:
+        editor.update(actionId=action_id, role=role, group=edits["group"], partner=partner, extraPartner=extra,
+                      options=edits["options"], seed=seed, actors=[], fields={}, sceneRules=edits.get("sceneRules", False),
+                      stateTags=[k for k, v in emotions.items() if k in v.get("actorTags", [])], authored={
+                          **{k: slot.get(k, "") for k in ("scene", "location", "negative")},
+                          "action": slot.get("actionText", ""), **edits.get("fields", {})},
+                      scene={"tags": [], "rules": [], "derived": []})
     check(role in ("solo", "receiver", "performer"), f"Unknown role: {role}")
     variants = roll_prompt_groups(slot.get("promptGroups", []), seed)
     preset_actors = [*slot.get("actorPrompts", []), *(actor for variant in variants for actor in variant.get("actors", []))]
-    optional_actor = template.get("actorOptional") and role == "solo" and not slot.get("action")
+    optional_actor = template.get("actorOptional") and role == "solo" and not action_id
     if not optional_actor:
         check(owner, f"{entry['displayName']}: select a folder character")
     use_owner = bool(owner) and (not optional_actor or (not preset_actors and entry["useFolderActor"]))
     bindings = [(owner, role, slot.get("emotion", "none"), entry)] if use_owner else []
     if role != "solo":
-        partner = entry["partner"] or template.get("defaultPartner")
         check(isinstance(partner, str) and partner in characters, f"{entry['displayName']}: select a partner")
         bindings.append((partner, "receiver" if role == "performer" else "performer", slot.get("partnerEmotion", "none"), {}))
-        if slot.get("group"):
-            extra = entry["extraPartner"] or template.get("defaultExtraPartner")
+        if edits["group"]:
             check(isinstance(extra, str) and extra in characters, f"{entry['displayName']}: select a second partner for this slot")
             bindings.append((extra, "performer", "none", {}))
     data = None
-    if slot.get("action"):
-        options = {slot["action"]: slot.get("options", {})}
-        data = MistEraActionSelector().select(rules, slot["action"], json.dumps(options), seed=seed)["result"][3]
-    else:
-        check(role == "solo" or slot.get("actionText"), "Paired slots need an action ID or action text")
+    if action_id:
+        data = scene_rules.select(rules, action_id, edits["options"], cfg.get("actionDefaults", {}), seed)
+    elif edits.get("sceneRules") and bindings:
+        data = scene_rules.manual(rules, seed)
+    elif editor is None:
+        check(role == "solo" or edits.get("fields", {}).get("action", slot.get("actionText")) or edits.get("appendAction"),
+              "Paired slots need an action ID or action text")
     actors = []
+    controls = []
+    if editor is not None and data is not None:
+        editor["aliases"] = sorted(set(data.get("bindings", {})) | set(data.get("role_groups", {})) |
+                                   {"doer", "receiver", "actDoer", "actReceiver"})
     for index, (key, side, emotion, style) in enumerate(bindings):
         original = characters[key]
+        control, emotion = settings.actor_options(edits, index, emotions, emotion)
+        if data is None:
+            control["flags"] = {**edits.get("flags", {}), **control["flags"]}
+        default_side = side
+        if data is not None and control.get("role", "auto") != "auto":
+            side = control["role"]
+        if editor is not None:
+            alias = control.get("binding", "")
+            if data is not None and ((alias and alias not in editor["aliases"]) or (side == "binding" and not alias)):
+                editor["error"] = f"Choose a valid binding for {original['name']}. Preview uses the default role."
+                control["binding"] = ""
+                side = default_side
+            if emotion not in valid_emotions(emotions, original.get("actor_tags", [])):
+                editor["error"] = f"Choose a valid emotion for {original['name']}. Preview uses none."
+                emotion = "none"
+        controls.append(control)
+        bindings[index] = key, side, emotion, style
         check(emotion in valid_emotions(emotions, original.get("actor_tags", [])),
               f"{original['name']} ({key}) cannot use emotion {emotion!r}")
         record = overlay_emotion(original, emotions[emotion])
+        record["actor_tags"] = settings.apply_flags(record.get("actor_tags", []), control["flags"])
+        suppressed = {k: v for k, v in control.get("tags", {}).items() if not v}
+        if suppressed:
+            def filtered(text):
+                return ", ".join(settings.set_tags(split_tags(text), suppressed))
+            record["short_prompt"] = filtered(record["short_prompt"])
+            for groups in record.get("optional_prompts", {}).values():
+                for entries in groups.values():
+                    for rule in entries:
+                        rule["prompts"] = [filtered(text) for text in rule["prompts"]]
         if data is not None:
-            data = register_character(data, key, record, is_doer=side in ("performer", "solo"),
+            alias = control.get("binding", "")
+            check(side != "binding" or alias, "Select a binding before using binding-only mode")
+            data = register_character(data, key, record, actor_binding=alias, is_doer=side in ("performer", "solo"),
                                       is_receiver=side in ("receiver", "solo"), registration_id=str(index))
         actors.append((key, record, emotion, style))
+    append_to_package = data is not None and edits.get("appendAction") and "action" not in edits.get("fields", {})
+    if append_to_package:
+        set_template(data, ", ".join(filter(None, (template_text(data), edits["appendAction"]))))
+    data, scene_info = scene_rules.edit(data, edits.get("flags", {}), controls, seed)
+    if editor is not None:
+        editor["scene"] = scene_info
+        if data is not None:
+            editor["package"] = data
     action, composition = MistEraSceneBuilder().build(data) if data is not None else (slot.get("actionText", ""), "")
+    if data is not None and not action_id:
+        action = ", ".join(filter(None, (slot.get("actionText", ""), action)))
     scene = slot.get("scene", "")
     slot_expression = []
     appearance = []
@@ -887,21 +943,24 @@ def prepare(request):
         composition = ", ".join([*count_tags, "group" if len(actors) > 2 else "duo"]) + ". " + " ".join(roles)
     negative = ", ".join(text for text in (template.get("negative", ""), slot.get("negative", "")) if text.strip())
     authored = {"action": action, "composition": composition, "scene": scene, "location": slot.get("location", ""),
-                "negative": negative}
+                "negative": negative, **edits.get("fields", {})}
+    if editor is not None:
+        editor["authored"] = dict(authored)
+    if edits.get("appendAction") and not append_to_package:
+        authored["action"] = ", ".join(filter(None, (authored["action"], edits["appendAction"])))
     # the final text is built here, never by prompt nodes in the workflow: the same seed always rolls the same choices
     final = {key: resolve_prompt(value, seed, key) for key, value in authored.items()}
     details, simple = [], []
     model = profile.get("family") or workflow_name
     loras = [entry["lora"] for entry in config.get("loras", {}).get(model, []) if entry["on"]] if use_owner else []
     for index, (key, record, emotion, style) in enumerate(actors):
-        if data is None:
-            prompts = MistEraCharacterSelector().select(db, key, config_path=rules, emotion_id=emotion)["result"][:3]
-        else:
-            prompts = append_emotion(character_prompts(data, record, str(index)), emotions[emotion])
+        control = controls[index]
+        prompts = append_emotion(scene_rules.prompts(data, record, index, control), emotions[emotion])
         state_key = "state" if index == 0 else "partnerState"
         state = slot.get(state_key, template.get(state_key, "clothed"))
         if index == 0 and style["state"] != "template":
             state = style["state"]
+        state = control.get("state", state)
         tags = split_tags(prompts[{"support": 0, "naked": 1, "clothed": 2}[state]])
         actor_expression = slot_expression if index == 0 else []
         tags.extend(actor_expression)
@@ -913,21 +972,48 @@ def prepare(request):
         if index == 0 and state == "naked" and style["enabledClothingTags"]:
             enabled = folded(style["enabledClothingTags"])
             tags = unique([*tags, *(tag for tag in clothing_tags(record) if tag.casefold() in enabled)])
-        details.append(", ".join(resolve_actor_tags(tags, seed, index)))
+        overrides = control.get("tags", {})
+        tags = settings.set_tags(unique([*tags, *split_tags(control.get("extra", ""))]), overrides)
+        resolved = settings.set_tags(resolve_actor_tags(tags, seed, index), overrides, add=False)
+        details.append(", ".join(resolved))
         body_tags = split_tags(record["short_prompt"])
         expression_tags = split_tags(", ".join(emotions[emotion]["prompts"]))
         simple_tags = without([*body_tags, *expression_tags, *actor_expression], style)
-        simple.append(", ".join(resolve_actor_tags(simple_tags, seed, index)))
+        simple.append(", ".join(settings.set_tags(resolve_actor_tags(simple_tags, seed, index), overrides, add=False)))
+        if editor is not None:
+            context = scene_info["actors"][index]
+            flags = settings.apply_flags(unique([*record["actor_tags"], *context["flags"]]), control["flags"])
+            guards = [t.lstrip("!") for groups in record.get("optional_prompts", {}).values()
+                      for ruleset in groups.values() for rule in ruleset
+                      for guard in ("requireActorTags", "requireAnyActorTags", "excludeActorTags")
+                      for t in rule.get(guard, [])]
+            editor["actors"].append(dict(id=key, role=bindings[index][1], emotion=emotion, state=state,
+                                         flags=flags, guards=unique(guards), groups=context["groups"],
+                                         mainGroups=context.get("mainGroups", context["groups"]),
+                                         tags=unique([*tags, *resolved]), details=details[-1], simple=simple[-1]))
     if not bindings:
         for index, prompt in enumerate(preset_actors):
+            control = edits.get("actors", {}).get(str(index), {})
+            prompt = control.get("prompt", prompt)
             tags = split_tags(resolve_prompt(prompt, seed, f"presetActor{index}"))
             expression = slot_expression if index == 0 else []
             subject = [tag for tag in tags if re.fullmatch(r"[0-9]*\+?(?:girls?|boys?|futa|women|woman|men|man)", tag, re.I)]
-            simple.append(", ".join(unique([*subject, *expression])))
-            details.append(", ".join(resolve_actor_tags([*tags, *(appearance if index == 0 else []), *expression], seed, index)))
-    check(slot.get("category") or role in template.get("routes", {}),
+            overrides = control.get("tags", {})
+            simple.append(", ".join(settings.set_tags(unique([*subject, *expression]), overrides, add=False)))
+            resolved = resolve_actor_tags([*tags, *(appearance if index == 0 else []), *expression,
+                                           *split_tags(control.get("extra", ""))], seed, index)
+            effective_tags = settings.set_tags(resolved, overrides)
+            details.append(", ".join(effective_tags))
+            if editor is not None:
+                editor["actors"].append(dict(prompt=prompt, tags=effective_tags, details=details[-1], simple=simple[-1]))
+    if editor is not None:
+        editor["fields"] = final
+        return
+    # Prompt roles do not change the classification destination of an existing slot.
+    route = slot.get("role", "solo")
+    check(slot.get("category") or route in template.get("routes", {}),
           f"Template {template_id}: no category for role {role}; add routes.{role} or the slot's category")
-    category = component(slot.get("category") or template["routes"][role])
+    category = component(slot.get("category") or template["routes"][route])
     if category != UNCLASSIFIED:
         categories = {c["id"] for c in read(rules)["files_category"] if not c.get("hold")}
         check(category.removesuffix("_perform") in categories, f"Unknown classifier category: {category}")
@@ -1064,6 +1150,32 @@ def sampler_prompts(graph):
     return sorted(found.values(), key=lambda item: (item["field"] != "positive", int(item["samplers"][0]) if item["samplers"][0].isdigit() else 0))
 
 
+def validation_error(body):
+    """Put ComfyUI's specific node failure before its generic validation summary."""
+    try:
+        response = json.loads(body)
+    except ValueError:
+        return body
+    if not isinstance(response, dict):
+        return body
+    details = []
+    nodes = response.get("node_errors")
+    for key, node in nodes.items() if isinstance(nodes, dict) else ():
+        if not isinstance(node, dict):
+            continue
+        for problem in node.get("errors") or []:
+            if isinstance(problem, dict):
+                reason = " — ".join(str(problem[k]) for k in ("message", "details") if problem.get(k))
+                if reason:
+                    details.append(f"Node {key} ({node.get('class_type') or 'unknown'}): {reason}")
+    if details:
+        return "\n".join(details)
+    error = response.get("error")
+    if isinstance(error, dict):
+        return " — ".join(str(error[k]) for k in ("message", "details") if error.get(k)) or body
+    return body
+
+
 def http(url, payload=None):
     req = Request(url, data=json.dumps(payload).encode() if payload is not None else None,
                   headers={"Content-Type": "application/json"})
@@ -1071,7 +1183,8 @@ def http(url, payload=None):
         with urlopen(req, timeout=60) as response:
             return response.read()
     except HTTPError as error:
-        raise ValueError(f"ComfyUI HTTP {error.code}: {error.read(8192).decode(errors='replace')}") from error
+        body = error.read(65536).decode(errors="replace")
+        raise ValueError(f"ComfyUI HTTP {error.code}: {validation_error(body)}") from error
 
 
 def render_comfy(url, graph, output, probes):
@@ -1083,9 +1196,17 @@ def render_comfy(url, graph, output, probes):
         history = json.loads(http(url + "/history/" + job)).get(job)
         if history:
             if history.get("status", {}).get("status_str") == "error":
-                raise ValueError(f"ComfyUI job {job} failed: {history['status']['messages']}")
+                messages = history["status"].get("messages", [])
+                for event, info in reversed(messages):
+                    if event == "execution_error":
+                        reason = info.get("exception_message") or info.get("exception_type") or "Execution failed"
+                        raise ValueError(f"ComfyUI node {info.get('node_id')} ({info.get('node_type')}): {reason}\nJob {job}")
+                raise ValueError(f"ComfyUI job {job} failed: {messages}")
             images = history.get("outputs", {}).get(output, {}).get("images", [])
-            check(len(images) == 1, "Workflow must return one image at the configured output")
+            if len(images) != 1:
+                hint = ("Check the selected output node." if not images else
+                        "Check the batch size and whether a prompt node returns a list of separate values.")
+                raise ValueError(f"ComfyUI output {output} returned {len(images)} images. Expected exactly one. {hint}\nJob {job}")
             data = http(url + "/view?" + urlencode({k: images[0][k] for k in ("filename", "subfolder", "type")}))
             check(data.startswith(b"\x89PNG\r\n\x1a\n"), "Workflow must return a PNG")
             return data, job, workflow_modes.read_captures(history["outputs"], probes)
@@ -1127,6 +1248,17 @@ def available_classifier_routes(cfg):
 def run(request):
     mode = request["mode"]
     cfg = request["config"]
+    if mode == "promptEditor":
+        model = {}
+        try:
+            prepare(request, model)
+        except (KeyError, ValueError, OSError) as exc:
+            if not model:
+                raise
+            model["error"] = str(exc)
+        return model
+    if mode == "promptCatalog":
+        return scene_rules.catalog(sources(cfg)[1])
     if mode == "imagePrompts":
         preview = "preview" in request
         root = (Path(request["dataDir"]) / "previews" if preview else Path(cfg["root"])).resolve()

@@ -119,7 +119,7 @@ public class Requirement_Faction
                 bool existFood = false;
                 if (m.Inventory != null)
                 {
-                    foreach (var item in m.Inventory.Contents)
+                    foreach (var item in m.Inventory.AvailableContents)
                     {
                         if (item.isFoodConsumable)
                         {

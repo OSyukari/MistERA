@@ -34,6 +34,15 @@ public class COM_LubeToy : COM
         if (string.IsNullOrEmpty(baseID)) return null;
         bool HasMatch(Inventory inv)
         {
+            if (HasLocalMatch(inv)) return true;
+            var partners = ItemUseNoteUtility.Partners(inv);
+            for (int i = 0; i < partners.Count; i++)
+                if (HasLocalMatch(partners[i].Inventory)) return true;
+            return false;
+        }
+
+        bool HasLocalMatch(Inventory inv)
+        {
             if (inv?.Contents == null) return false;
             var contents = inv.Contents;
             for (int i = 0; i < contents.Count; i++)
@@ -111,16 +120,17 @@ public class COM_LubeToy : COM
             {
                 var factions = job.GetValidInventoryFactionsOf(doers, receivers, master);
                 for (int i = 0; i < factions.Count; i++)
-                    if (factions[i]?.Inventory != null && factions[i].Inventory.Contains(item)) return item;
+                    if (ItemUseNoteUtility.PhysicalSource(factions[i]?.Inventory, item) != null) return item;
             }
             var fallback = job?.ParentRoom?.FactionOwner ?? job?.FactionOwner ?? jobFaction;
-            return fallback?.Inventory != null && fallback.Inventory.Contains(item) ? item : null;
+            return ItemUseNoteUtility.PhysicalSource(fallback?.Inventory, item) != null ? item : null;
         }
         var inv = FindInventoryWithItem(baseID, job, doers, master, jobFaction, requireUnequipped: true, receivers: receivers);
         if (inv?.Contents == null) return null;
-        for (int i = 0; i < inv.Contents.Count; i++)
+        var contents = inv.AvailableContents;
+        for (int i = 0; i < contents.Count; i++)
         {
-            var it = inv.Contents[i];
+            var it = contents[i];
             if (it == null || it.BaseID != baseID || it.Comp_BodyInternal == null) continue;
             if (inv is CharacterInventory ci && ci.FactionOwner?.Body != null && ci.FactionOwner.Body.IsEquipped(it.RefID)) continue;
             bool worn = false;
@@ -185,10 +195,9 @@ public class COM_LubeToy : COM
             if (target?.Body == null) return;
             var organ = target.Body.GetRandomInternalWithTag(organTag);
             if (organ == null || !organ.AllowTraces) return;
-            var taken = lubeInv.RemoveItem(lubeID, 1);
-            if (taken == null || taken.Count == 0 || taken[0] == null) return;
-            var lubeItem = taken[0];
-            ItemUseNoteUtility.Note(lubeInv, actor, lubeID, 1, DisplayName());
+            var lubeItem = ItemUseNoteUtility.TakeOne(lubeInv, lubeID, null, out var wornProvider);
+            if (lubeItem == null) return;
+            ItemUseNoteUtility.NoteTaken(lubeInv, wornProvider, actor, lubeID, DisplayName());
             float amount = lubeItem.Comp_Ingestible != null && lubeItem.Comp_Ingestible.amount > 0f ? lubeItem.Comp_Ingestible.amount : 5f;
             TraceUtility.ApplyLiquidTrace(organ, LubeTraceID, amount, actor);
             scr_System_CampaignManager.current.Unregister(lubeItem);
@@ -203,24 +212,23 @@ public class COM_LubeToy : COM
         if (job is Job_Sex_Group sg && sg.RegisterActiveSexToy(toy, -1))
             ItemUseNoteUtility.NoteInPlace(toy, job, doers, receivers, master, actor, DisplayName());
 
-        var removed = lubeInv.RemoveItem(lubeID, 1);
-        if (removed == null || removed.Count == 0 || removed[0] == null) return;
-        var consumed = removed[0];
+        var consumed = ItemUseNoteUtility.TakeOne(lubeInv, lubeID, null, out var provider);
+        if (consumed == null) return;
         if (toyOrgan.canContain)
         {
-            if (!toyOrgan.Ingest(consumed)) lubeInv.AddItem(consumed);
-            else ItemUseNoteUtility.Note(lubeInv, actor, lubeID, 1, DisplayName());
+            if (!toyOrgan.Ingest(consumed)) provider.AddItem(consumed);
+            else ItemUseNoteUtility.NoteTaken(lubeInv, provider, actor, lubeID, DisplayName());
         }
         else if (toyOrgan.AllowTraces)
         {
             float amount = consumed.Comp_Ingestible != null && consumed.Comp_Ingestible.amount > 0f ? consumed.Comp_Ingestible.amount : 5f;
             TraceUtility.ApplyLiquidTrace(toyOrgan, LubeTraceID, amount, actor);
             scr_System_CampaignManager.current.Unregister(consumed);
-            ItemUseNoteUtility.Note(lubeInv, actor, lubeID, 1, DisplayName());
+            ItemUseNoteUtility.NoteTaken(lubeInv, provider, actor, lubeID, DisplayName());
         }
         else
         {
-            lubeInv.AddItem(consumed);
+            provider.AddItem(consumed);
         }
     }
 

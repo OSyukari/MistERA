@@ -73,7 +73,6 @@
         "_comment_initializeResidences": "Authored homes that belong to a residential district, not the world (Docs/Locations/Plan_HouseholdsIntoDistricts.md): each is instantiated from its own factionInit (mapPlanID empty = factionID) and registered as a home of districtID (ResidenceUtility.AdoptResidence: district block choice + runtime floor door). No world door, no world mesh. templateID = the district home template it counts as.",
         "initializeResidences":
         [
-            { "factionID":"Katsuragi_Household",   "districtID":"jp_district_houses",    "templateID":"jp_home_tpl_house_4ldk" },
             { "factionID":"ErAV_miyama_Household", "districtID":"jp_district_houses",    "templateID":"jp_home_tpl_house_4ldk" },
             { "factionID":"ErAV_Kiryu_Household",  "districtID":"jp_district_houses",    "templateID":"jp_home_tpl_house_4ldk" },
             { "factionID":"CoffinAnL_Household",   "districtID":"jp_district_apartment", "templateID":"jp_home_tpl_apt_2ldk" }
@@ -178,45 +177,6 @@
                 "TempHomefaction":null,
                 "Workfactions":[
                     { "factionID":"ErAV_KiryuGumi_Office", "guestStatus":"membertype_erav_kiryu_office_leader" }]
-            },
-            {
-                "initID":"init_jitaku_shouko",
-                "actorBaseID":"Jitaku_Shouko",
-                "Homefaction": {
-                    "factionID": "Katsuragi_Household",
-                    "guestStatus": "membertype_family_leader",
-                    "spawnFloorID": "house_floor_4ldk",
-                    "spawnRoomID": "4ldk_floor_2L_roomdouble",
-                    "setRoomOwnership": true
-                },
-                "TempHomefaction":null,
-                "Workfactions":[]
-            },
-            {
-                "initID":"init_jitaku_sayaka",
-                "actorBaseID":"Jitaku_Sayaka",
-                "Homefaction": {
-                    "factionID": "Katsuragi_Household",
-                    "guestStatus": "membertype_family_member",
-                    "spawnFloorID": "house_floor_4ldk",
-                    "spawnRoomID": "4ldk_floor_2L_roomsingle2",
-                    "setRoomOwnership": true
-                },
-                "TempHomefaction":null,
-                "Workfactions":[]
-            },
-            {
-                "initID":"init_jitaku_yuki",
-                "actorBaseID":"Jitaku_Yuki",
-                "Homefaction": {
-                    "factionID": "Katsuragi_Household",
-                    "guestStatus": "membertype_family_member",
-                    "spawnFloorID": "house_floor_4ldk",
-                    "spawnRoomID": "4ldk_floor_2L_roomsingle1",
-                    "setRoomOwnership": true
-                },
-                "TempHomefaction":null,
-                "Workfactions":[]
             }
         ],
         "_comment_holidayDefs": "One date resolves to at most ONE holiday (first entry wins on overlap) - multi-day festivals whose phases differ are split into separate entries sharing a theme tag. national_holiday = 放假, observance = 不放假. isHoliday = day off for work/recreation workModules (MapPlan.WorkModuleInit.holidayPayoutMultiplier / holidayTags_any / holidayTags_all - default tag). Rules: fixed (month/day), equinox (spring/autumn, computed), silverWeek (occurs only in years where respect-for-aged monday + bridge day + autumn equinox form one Mon-Wed run).",

@@ -396,10 +396,10 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
             && ((moveInnerItem && !ownedByWearer && job is Job_Sex_Group sg2 && sg2.FindActiveInHandToy(InnerItem.ID) != null) || source?.GetItem(InnerItem.ID) != null)
             && (target != null || wearer.Body.CanEquipWithoutReplacing(probe));
         int committedItemRef = int.MinValue;
-        void NoteItemUse()
+        void NoteItemUse(Inventory provider)
         {
             string purpose = DisplayName().Replace("$target$", wearer.FirstName).Replace("$targetname$", wearer.FirstName);
-            ItemUseNoteUtility.Note(source, actor, InnerItem.ID, 1, purpose);
+            ItemUseNoteUtility.NoteTaken(source, provider, actor, InnerItem.ID, purpose);
         }
 
         bool Commit()
@@ -427,16 +427,25 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
                 {
                     bool alreadyBorrowed = sgEquip.IsActiveBorrowedToy(reusedActive.RefID);
                     bool ownedByParticipant = sgEquip.IsParticipantOwnedToy(reusedActive.RefID);
+                    var loanSource = alreadyBorrowed || ownedByParticipant ? null : source;
+                    if (ItemUseNoteUtility.Partners(loanSource).Count > 0)
+                    {
+                        loanSource = ItemUseNoteUtility.PhysicalSource(loanSource, reusedActive);
+                        if (loanSource == null) return false;
+                    }
                     var prevReusedSlot = reusedActive.boundEquipSlot;
                     var reusedComp = EquipmentEventUtility.NormalizeConfigurableItem(reusedActive);
                     if (reusedComp != null && reusedComp.RequiresSlotConfig && targetSlot != BodyPartEquipSlot.None)
                         reusedActive.SetBoundEquipSlot(targetSlot);
                     // Register before CommitEquipItem so RefreshEquips triggered by equip already knows this is a temp/borrowed toy
-                    sgEquip.RegisterActiveSexToy(reusedActive, wearer.RefID, (alreadyBorrowed || ownedByParticipant) ? null : source, prevReusedSlot, borrowed: alreadyBorrowed || (!ownedByParticipant && source != null));
+                    sgEquip.RegisterActiveSexToy(reusedActive, wearer.RefID, loanSource, prevReusedSlot, borrowed: alreadyBorrowed || loanSource != null);
                     if (wearer.CommitEquipItem(reusedActive.RefID, target: target))
                     {
-                        if (!alreadyBorrowed && !ownedByParticipant && source != null && source.Contains(reusedActive))
-                            source.Remove(reusedActive);
+                        if (loanSource != null && loanSource.Contains(reusedActive))
+                        {
+                            loanSource.Remove(reusedActive);
+                            if (source != loanSource) NoteItemUse(loanSource);
+                        }
                         committedItemRef = reusedActive.RefID;
                         return true;
                     }
@@ -444,13 +453,7 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
                     reusedActive.SetBoundEquipSlot(prevReusedSlot);
                     return false;
                 }
-                Item_Instance device = null;
-                if (source is FactionInventory fi) device = fi.RemoveItem(InnerItem.ID, wearer);
-                else
-                {
-                    var taken = source.RemoveItem(InnerItem.ID, 1);
-                    if (taken != null && taken.Count > 0) device = taken[0];
-                }
+                var device = ItemUseNoteUtility.TakeOne(source, InnerItem.ID, wearer, out var deviceSource);
                 if (device == null) return false;
                 var prevDeviceSlot = device.boundEquipSlot;
                 var deviceComp = EquipmentEventUtility.NormalizeConfigurableItem(device);
@@ -458,37 +461,33 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
                     device.SetBoundEquipSlot(targetSlot);
                 bool isTempSexLoan = autoRemoveOnSexEnd && job is Job_Sex_Group;
                 if (isTempSexLoan)
-                    ((Job_Sex_Group)job).RegisterTempSexEquip(wearer, device, source, prevDeviceSlot);
+                    ((Job_Sex_Group)job).RegisterTempSexEquip(wearer, device, deviceSource, prevDeviceSlot);
                 if (wearer.CommitEquipItem(device.RefID, target: target))
                 {
                     if (isTempSexLoan)
                     {
                         committedItemRef = device.RefID;
-                        NoteItemUse();
+                        NoteItemUse(deviceSource);
                         return true;
                     }
                     if (wearer.Inventory.AddItem(device))
                     {
                         committedItemRef = device.RefID;
-                        NoteItemUse();
+                        NoteItemUse(deviceSource);
                         return true;
                     }
                     wearer.Body.UnequipItem(device.RefID);
                 }
                 if (isTempSexLoan) ((Job_Sex_Group)job).ClearWearerIfFailed(device.RefID, removeIfNew: true);
                 device.SetBoundEquipSlot(prevDeviceSlot);
-                source.AddItem(device);
+                deviceSource.AddItem(device);
                 return false;
             }
             Item_Instance consumed = null;
+            Inventory consumedSource = source;
             if (consumeInnerItem)
             {
-                if (source is FactionInventory fi) consumed = fi.RemoveItem(InnerItem.ID, wearer);
-                else
-                {
-                    var taken = source.RemoveItem(InnerItem.ID, 1);
-                    if (taken != null && taken.Count > 0) consumed = taken[0];
-                }
+                consumed = ItemUseNoteUtility.TakeOne(source, InnerItem.ID, wearer, out consumedSource);
                 if (consumed == null) return false;
             }
             var fitted = WorldManager.Instantiate(itemID);
@@ -500,14 +499,14 @@ public class COM_UseBodyEquipment : COM_UseItemCOM
                     if (consumed != null)
                     {
                         scr_System_CampaignManager.current.Unregister(consumed);
-                        NoteItemUse();
+                        NoteItemUse(consumedSource);
                     }
                     return true;
                 }
                 wearer.Body.UnequipItem(fitted.RefID);
             }
             if (fitted != null) scr_System_CampaignManager.current.Unregister(fitted);
-            if (consumed != null) source.AddItem(consumed);
+            if (consumed != null) consumedSource.AddItem(consumed);
             return false;
         }
         if (string.IsNullOrEmpty(comp.EquipEventID))

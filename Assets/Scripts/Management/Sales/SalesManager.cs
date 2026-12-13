@@ -652,6 +652,7 @@ public class SalesManager
         var validItemsByMatch = new Dictionary<ItemMatch, Dictionary<Item_Instance, int>>();
         var totalCountByMatch = new Dictionary<ItemMatch, int>();
         var representativeByMatch = new Dictionary<ItemMatch, Item_Instance>();
+        List<Item_Instance> stock = null;
         foreach (var match in salesOrder)
         {
             if (match.isDisabled) continue;
@@ -659,9 +660,10 @@ public class SalesManager
             var validItems = new Dictionary<Item_Instance, int>();
             int totalCount = 0;
             Item_Instance representative = null;
-            foreach (var item in Owner.Inventory.Contents)
+            stock ??= Owner.Inventory.AvailableContents;
+            foreach (var item in stock)
             {
-                if (!match.ApplicableTo(item)) continue;
+                if (item.markForDelete || item.Count <= 0 || !match.ApplicableTo(item)) continue;
                 validItems[item] = item.Count;
                 totalCount += item.Count;
                 if (representative == null) representative = item;
@@ -829,7 +831,7 @@ public class SalesManager
                 demandEntries.Add(new DemandEntry { inst = inst, soldKey = inst.clienteleID, demand = instDemand, limited = false });
             }
 
-            float expectedSalesMultiplier = GetExpectedSalesMultiplier(match);
+            float expectedSalesMultiplier = GetExpectedSalesMultiplier(match, representative);
 
             // Physical stock and the match's own order cap are shared across every clientele selling this
             // match today - compute the shared ceiling once, then deplete it as each clientele's share gets
@@ -840,6 +842,12 @@ public class SalesManager
                 : Math.Min(totalCount, match.orderType == Manageable.ProductionOrderType.craftCount ? match.orderCount : Math.Max(0, totalCount - match.orderCount));
 
             var validItems = validItemsByMatch[match];
+            // Keep weighted selection within one source at a time. Exhaust local
+            // stock before trying each linked inventory in withdrawal order.
+            var candidates = validItems;
+            var partners = Owner.InventoryPartners;
+            int sourceIndex = -1;
+            if (partners.Count > 0) candidates = new Dictionary<Item_Instance, int>();
             int matchTotalSold = 0;
             int matchTotalPayment = 0;
 
@@ -872,9 +880,18 @@ public class SalesManager
                 int remaining = wantToSell;
                 while (remaining > 0 && validItems.Count > 0)
                 {
-                    var picked = Utility.WeightedRandInDict(validItems);
+                    while (candidates.Count == 0 && sourceIndex < partners.Count)
+                    {
+                        var source = sourceIndex < 0 ? Owner : partners[sourceIndex];
+                        sourceIndex++;
+                        foreach (var item in source.Inventory.Contents)
+                            if (validItems.TryGetValue(item, out var available) && available > 0)
+                                candidates.Add(item, Math.Min(available, item.Count));
+                    }
+                    if (candidates.Count == 0) break;
+                    var picked = Utility.WeightedRandInDict(candidates);
                     bool isDigital = picked.isVirtualGood;
-                    int take = isDigital ? remaining : Math.Min(remaining, validItems[picked]);
+                    int take = isDigital ? remaining : Math.Min(remaining, candidates[picked]);
                     if (take <= 0) break;
 
                     int pickPayment = Owner.GetPrice(picked, isSell: true, perItem: true) * take;
@@ -891,8 +908,8 @@ public class SalesManager
                     if (!isDigital)
                     {
                         Owner.Inventory.RemoveItem(x => x == picked, take);
-                        validItems[picked] -= take;
-                        if (validItems[picked] <= 0) validItems.Remove(picked);
+                        candidates[picked] -= take;
+                        if (candidates[picked] <= 0) candidates.Remove(picked);
                     }
 
                     remaining -= take;
@@ -989,7 +1006,11 @@ public class SalesManager
     public float GetExpectedSalesMultiplier(ItemMatch match)
     {
         if (match == null) return 1f;
-        var representative = Owner.Inventory.Contents.Find(match.ApplicableTo);
+        return GetExpectedSalesMultiplier(match, Owner.Inventory.AvailableContents.Find(match.ApplicableTo));
+    }
+
+    float GetExpectedSalesMultiplier(ItemMatch match, Item_Instance representative)
+    {
         if (representative == null) return 1f;
 
         return GetPopularityMultiplier(match, representative) * representative.QualityModifier;
@@ -1283,7 +1304,7 @@ public class SalesManager
     {
         var lines = new List<string>();
         if (match == null) return lines;
-        var representative = Owner.Inventory.Contents.Find(match.ApplicableTo);
+        var representative = Owner.Inventory.AvailableContents.Find(match.ApplicableTo);
         if (representative == null) return lines;
 
         foreach (var inst in AllClientele)
@@ -1481,7 +1502,7 @@ public class SalesManager
 
         public void CollectItems(List<Item_Instance> targetList, Inventory inv)
         {
-            foreach (var item in inv.Contents)
+            foreach (var item in inv.AvailableContents)
             {
                 if (ApplicableTo(item) && !targetList.Contains(item)) targetList.Add(item);
             }
@@ -1502,7 +1523,7 @@ public class SalesManager
         public int CountInInventory(Inventory inv)
         {
             int c = 0;
-            foreach (var item in inv.Contents)
+            foreach (var item in inv.AvailableContents)
             {
                 if (ApplicableTo(item))
                 {

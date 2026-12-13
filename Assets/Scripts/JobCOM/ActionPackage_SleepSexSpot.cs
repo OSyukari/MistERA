@@ -10,6 +10,10 @@ using Newtonsoft.Json;
 /// </summary>
 public class ActionPackage_SleepSexSpot : ActionPackage_Interaction
 {
+    // Only live between Execution and this minute's callback drain. AddActor
+    // replaces the match even when the actor takes another job on the same furniture.
+    [JsonIgnore] internal Job.COM_Match PendingAssignment { get; private set; }
+
     [JsonIgnore] public override bool isTemporaryAP { get { return true; } }
 
     public ActionPackage_SleepSexSpot() : base()
@@ -55,7 +59,16 @@ public class ActionPackage_SleepSexSpot : ActionPackage_Interaction
         executeSuccessful = true;
         var spot = job as Job_Furniture;
         var c = doer.Count > 0 ? doer[0] : null;
-        if (spot == null || c == null) return;
-        scr_UpdateHandler.current?.AddEventCallback(() => SleepSexUtility.StartSpotScene(c, spot, targetCOM));
+        var handler = scr_UpdateHandler.current;
+        if (spot == null || c == null || handler == null) return;
+        PendingAssignment = spot.SpotAssignment(c.RefID);
+        if (PendingAssignment == null) return;
+        handler.AddEventCallback(() =>
+        {
+            var assignment = PendingAssignment;
+            PendingAssignment = null;
+            if (assignment != null && spot.SpotAssignment(c.RefID) == assignment)
+                SleepSexUtility.StartSpotScene(c, spot, targetCOM);
+        });
     }
 }

@@ -2340,7 +2340,13 @@ public class Job_Sex_Group : Job
         }
         Collect(c.Inventory);
         var factions = GetValidInventoryFactions(c);
-        for (int i = 0; i < factions.Count; i++) Collect(factions[i]?.Inventory);
+        for (int i = 0; i < factions.Count; i++)
+        {
+            var inventory = factions[i]?.Inventory;
+            Collect(inventory);
+            var partners = ItemUseNoteUtility.Partners(inventory);
+            for (int j = 0; j < partners.Count; j++) Collect(partners[j].Inventory);
+        }
         return ids;
     }
 

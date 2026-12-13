@@ -1,7 +1,8 @@
 #requires -Version 7.5
 # Called under the Session runner lock. Use a new process and fixture copy per series.
 param([Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{32}$')][string]$RunId,
-    [Parameter(Mandatory)][datetime]$Deadline, [Parameter(Mandatory)][IO.FileStream]$RunnerLock)
+    [Parameter(Mandatory)][datetime]$Deadline, [Parameter(Mandatory)][IO.FileStream]$RunnerLock,
+    [ValidatePattern('\A[A-Za-z0-9_-]{1,64}\z')][string]$FixtureId = 'start01')
 $ErrorActionPreference = 'Stop'
 # Scenario selectors intentionally omit optional keys.
 Set-StrictMode -Off
@@ -25,15 +26,15 @@ try {
     $inputs = Get-Content "$root\.sync-sha256.json" -Raw | ConvertFrom-Json -AsHashtable
     $identity = Get-Digest @($inputs.Keys | Sort-Object | ForEach-Object { "$_=$($inputs[$_])" })
     $start = [datetime]'1980-08-01T07:00:00'
-    $fixture = (Get-FileHash "$root\Fixtures\Scenario-start01.json").Hash
+    $fixture = (Get-FileHash "$root\Fixtures\Scenario-$FixtureId.json").Hash
     $setup = @(
         @{op='expect';option=0;name='TEXT_LINKBTN';enabled=$true}
-        @{op='load';arg='start01'}
+        @{op='load';arg=$FixtureId}
         @{op='state';equals=@{ready=$true;time=$start.ToString('O');player='John';energy=100;maxEnergy=100;view='View_Room'}}
     )
     $setup | ConvertTo-Json -Depth 6 | Out-File "$dir\setup.json" -NoClobber
     & $scenario $RunId "$dir\setup.json"
-    $copy = @(Get-ChildItem "$dir\Scenario-start01-*.json")
+    $copy = @(Get-ChildItem "$dir\Scenario-$FixtureId-*.json")
     if ($copy.Count -ne 1 -or (Get-FileHash $copy[0].FullName).Hash -cne $fixture) { throw 'Fixture mismatch' }
     $null = & $send $RunId burst -Raw
     $samples = foreach ($i in 1..13) {

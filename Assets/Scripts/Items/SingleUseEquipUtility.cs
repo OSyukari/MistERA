@@ -20,18 +20,18 @@ public static class SingleUseEquipUtility
         Character_Trainable takenBy = null, string purpose = "")
     {
         if (source?.Inventory == null || wearer == null || string.IsNullOrEmpty(baseID)) return false;
-        var item = source.Inventory.RemoveItem(baseID, wearer);
+        var item = ItemUseNoteUtility.TakeOne(source.Inventory, baseID, wearer, out var provider);
         if (item == null) return false;
         var worn = FindWorn(wearer, baseID);
         if (worn != null) wearer.UnequipItem(worn.RefID, takenOffBySelf: takenOffBySelf);
         // equip before adding: a worn item is never merged into a stack of the same item in the wearer's inventory
         if (!wearer.EquipItem(item.RefID, true))
         {
-            source.Inventory.AddItem(item);
+            provider.AddItem(item);
             return false;
         }
         wearer.Inventory.AddItem(item);
-        ItemUseNoteUtility.Note(source, takenBy ?? wearer, baseID, 1, purpose);
+        ItemUseNoteUtility.NoteTaken(source.Inventory, provider, takenBy ?? wearer, baseID, purpose);
         return true;
     }
 

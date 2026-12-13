@@ -51,6 +51,9 @@
   .status { display: flex; gap: 10px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--muted); min-height: 20px; }
   .status progress { width: 220px; height: 10px; accent-color: var(--accent); }
   .status.err #status { color: #d33a3a; font-weight: 600; }
+  #status, #log, #renderErrors { overflow-wrap: anywhere; }
+  #showErrors { flex-shrink: 0; }
+  #renderErrors { white-space: pre-wrap; max-height: 65vh; overflow: auto; user-select: text; }
   .status.done #status { color: var(--pick); }
   .note { color: var(--muted); font-size: 12px; }
 
@@ -100,6 +103,22 @@
   .chip.cloth { border-color: var(--accent); }
   .chip.off { opacity: .45; text-decoration: line-through; }
   .chip:hover { border-color: var(--accent); }
+  #builder { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; overflow-wrap: anywhere; }
+  #builder .chip:not(.off) { border-color: var(--accent); }
+  #builder .chip.forced { box-shadow: inset 0 -2px var(--stale); }
+  #builder .chip.forced.off { opacity: .7; }
+  #builder .chip { max-width: 100%; white-space: normal; }
+  #builder .undo { border: none; color: var(--accent); padding: 0 4px; }
+  #builder select, #builder input { min-width: 0; max-width: 100%; }
+  #builder .grid { grid-template-columns: auto minmax(0,1fr) auto; }
+  #builder details { margin: 6px 0; }
+  #builder summary { cursor: pointer; }
+  #builder .tabs { margin: 8px 0; }
+  #builder .tabs button.on { border-color: var(--accent); color: var(--accent); }
+  #builderSlot { width: 100%; margin: 4px 0; }
+  #builderBody[aria-busy=true] { opacity: .65; }
+  #builderMessage { margin: 5px 0; }
+  #builderActor .cathead { margin-top: 8px; }
   .cat { margin: 0 0 8px; }
   .cathead { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; margin-bottom: 3px; }
   .cathead b { font-size: 12px; }
@@ -237,8 +256,12 @@
       <span>Templates</span><input type="text" id="templatesInfo" readonly tabindex="-1" title="Templates (slots and the category folders they sort into), imported workflows and the stage defaults"><button id="editTemplates">Edit JSON...</button>
     </div>
   </details>
-  <div class="status" id="status-row"><progress id="progress" max="1" hidden></progress><span id="status"></span><button id="stop" hidden>Stop</button><button id="cancel" hidden>Cancel</button></div>
+  <div class="status" id="status-row"><progress id="progress" max="1" hidden></progress><span id="status" role="status"></span><button id="showErrors" hidden>View errors</button><button id="stop" hidden>Stop</button><button id="cancel" hidden>Cancel</button></div>
 </header>
+<dialog id="errorDialog" aria-labelledby="errorHeading">
+  <form method="dialog" class="pphead"><h2 id="errorHeading">Render errors</h2><button aria-label="Close">×</button></form>
+  <pre id="renderErrors"></pre>
+</dialog>
 <div class="split" id="foldersView">
   <aside id="side">
     <button id="unfold" title="Show the folder panel">»</button>
@@ -305,8 +328,17 @@
               <span title="Workflow overrides for this copy of the template">Workflows</span>
               <div class="stagepick" id="tWorkflows"></div><span></span>
             </div>
-            <h3 title="Click a tag to switch it off or on again; the choices are saved in this template's entry">Character tags</h3>
-            <div id="tTags"></div>
+            <div id="builder">
+              <h3>Prompt builder</h3>
+              <select id="builderSlot" aria-label="Preview slot"></select>
+              <div class="row"><select id="builderScope" aria-label="Edit scope"><option value="slot">This slot</option><option value="template">Template defaults</option></select>
+                <button id="builderReset">Reset overrides</button></div>
+              <div id="builderMessage" class="note" role="status"></div>
+              <div class="tabs"><button id="actorTab">Character tags</button><button id="sceneTab">Scene</button><button id="defaultsTab">Global options</button></div>
+              <div id="builderBody">
+                <div id="builderActor"></div><div id="builderScene" hidden></div><div id="builderDefaults" hidden></div>
+              </div>
+            </div>
             </div>
           </div>
         </div>
@@ -513,7 +545,8 @@
   // generator.py: the app's settings go with every request; a saved image comes back as a data URL when wanted
   function work(mode, fields, withImage) {
     return call({ cmd: "worker", withImage: !!withImage, request: Object.assign({ mode: mode, config: {
-      root: settings.root, endpoint: settings.endpoint, templates: settings.templates, workflows: settings.workflows, stages: settings.stages } }, fields || {}) });
+      root: settings.root, endpoint: settings.endpoint, templates: settings.templates, workflows: settings.workflows, stages: settings.stages,
+      actionDefaults: settings.actionDefaults || {} } }, fields || {}) });
   }
   function saveSettings(values) { send({ cmd: "settings", settings: values }); }
 
@@ -866,7 +899,7 @@
   }
   function setRunning(state, fraction, canStop) {
     running = state;
-    document.querySelectorAll("header input, header button, aside input, aside select, aside button, #editor input, #editor select, #editor button").forEach(function (el) {
+    document.querySelectorAll("header input, header button, aside input, aside select, aside button, #editor input, #editor select, #editor button, #editor textarea").forEach(function (el) {
       if (el.id !== "cancel" && el.id !== "search" && el.id !== "stop" && !el.closest("#views")) el.disabled = state;
     });
     setTemplateEditorControls();
@@ -904,6 +937,7 @@
   }
   async function refresh() {
     if (!settings || refreshing) return;
+    actionCatalog = null;
     refreshing = true;
     setRunning(true, null, false);
     setStatus("Loading folders...");
@@ -1153,7 +1187,6 @@
     $("tClothing").disabled = running || !hasActor || naked;
     $("tOutfit").disabled = running || !hasActor || naked || $("tClothing").value !== "custom";
     $("tAdded").disabled = running || !hasActor;
-    $("tTags").hidden = !hasActor;
     ["tClothingLabel", "tClothing", "tOutfitLabel", "tOutfit"].forEach(function (id) { $(id).classList.toggle("clothing-muted", naked); });
     return naked;
   }
@@ -1177,25 +1210,8 @@
     $("tState").value = value("state", "template");
     $("tClothing").value = value("clothing", "default");
     $("tOutfit").value = value("outfit", "");
-    var naked = updateClothingControls(template, e);
-    // the character's tags by category; a category from an optional prompt rule says when the character DB adds it
-    var off = value("disabledTags", []).map(key);
-    var nakedClothingTags = value("enabledClothingTags", []).map(key);
-    $("tTags").innerHTML = (info.categories || []).map(function (category) {
-      var notes = [];
-      var nakedClothing = naked && category.clothing;
-      if (nakedClothing) notes.push("Click an item to include it with the naked prompt");
-      else if (category.state === "clothed") notes.push("clothed slots");
-      else if (category.state === "naked") notes.push("naked slots");
-      if (category.group) notes.push("when the action uses " + category.group);
-      if (category.when) notes.push(category.when);
-      return '<div class="cat"><div class="cathead"><b>' + esc(category.label) + '</b><span class="note">' + esc(notes.join(" · ")) + "</span></div>" +
-        '<div class="chips">' + category.tags.map(function (tag) {
-          var disabled = nakedClothing ? !nakedClothingTags.includes(key(tag)) : off.includes(key(tag));
-          return '<span class="chip' + (category.clothing ? " cloth" : "") + (disabled ? " off" : "") + '" data-tag="' + esc(tag) + '"' +
-            (nakedClothing ? ' data-naked-clothing' : '') + ' title="' + esc(tag) + '">' + esc(tag) + "</span>";
-        }).join("") + "</div></div>";
-    }).join("");
+    updateClothingControls(template, e);
+    loadBuilder();
     $("tAdded").value = value("addedTags", []).join(", ");
     var isPaired = paired(template);
     $("partnerRow").hidden = !isPaired;
@@ -1274,15 +1290,7 @@
   $("tAdded").addEventListener("change", function () { entry(currentTab()).addedTags = tags(this.value); templateChanged(); });
   $("tPartner").addEventListener("change", function () { entry(currentTab()).partner = this.value; templateChanged(); });
   $("tExtraPartner").addEventListener("change", function () { entry(currentTab()).extraPartner = this.value; templateChanged(); });
-  $("tTags").addEventListener("click", function (e) {
-    var chip = e.target.closest(".chip");
-    if (!chip || running) return;
-    var templateEntry = entry(currentTab()), tag = chip.getAttribute("data-tag");
-    var choices = chip.hasAttribute("data-naked-clothing") ? (templateEntry.enabledClothingTags ||= []) : templateEntry.disabledTags;
-    var at = choices.map(key).indexOf(key(tag));
-    if (at >= 0) choices.splice(at, 1); else choices.push(tag);
-    templateChanged(); drawTemplate();
-  });
+  /* prompt editors */
 
   // ---- character LoRAs: { family: [{ lora, on }] }, searched on ComfyUI (LoRA Manager when installed, else /models/loras)
   var loraItems = {}, loraNames = null, lmMissing = false, loraTimer = 0, loraSerial = 0, refocusFamily = "", hoverLora = "";
@@ -1548,11 +1556,13 @@
     $("slotsNote").textContent = "· " + count + " slot" + (count === 1 ? "" : "s");
     $("slots").innerHTML = template.slots.map(function (slot, index) {
       if (slot.retired) return "";
-      var k = slotKey(current, tid, index), role = slot.role || "solo", entries = slotEntries(current, tid, index), picked = pickedEntry(current, tid, index);
+      var edit = promptChoices(templateEntry, index);
+      var k = slotKey(current, tid, index), role = edit.role || slot.role || "solo", entries = slotEntries(current, tid, index), picked = pickedEntry(current, tid, index);
       var rendered = entries.filter(function (entry) { return entry.path; }).length;
       var target = imageTarget(templateEntry, slot, index);
       var preview = visiblePreview(current, tid, index);
-      var about = (slot.group ? "group" : role) + (slot.emotion ? " · " + slot.emotion : "") + (slot.action ? " · " + slot.action : "") + " → " + (slot.category || (template.routes || {})[role] || "?");
+      var action = edit.actionId ?? slot.action, emotion = edit.actors?.[0]?.emotion ?? slot.emotion;
+      var about = ((edit.group ?? slot.group) && role !== "solo" ? "group" : role) + (emotion ? " · " + emotion : "") + (action ? " · " + action : "") + " → " + (slot.category || (template.routes || {})[slot.role || "solo"] || "?");
       var open = panelSlot && panelSlot.folder === key(current.name) && panelSlot.tid === tid && panelSlot.index === index;
       var chips = entries.map(function (e) {
         var title = "Seed " + e.seed + " · Double-click to edit" + (e.path ? " · " + e.path + (stale(e) ? " (rendered with seed " + e.imageSeed + "; the new seed renders on the next Generate)" : "") : " · no image yet");
@@ -1567,6 +1577,7 @@
         esc(templateEntry.targetImageCounts?.[index] ?? "") + '" aria-label="Target image count for ' + esc(slotTitle(slot)) + '"></label>' +
         '<span class="note">' + rendered + ' / ' + target + ' saved</span></div>' +
         '<div class="entries">' + chips + '<button data-act="add" title="Add an image entry with a new seed">+ Image</button></div>' +
+        '<div class="row"><button data-act="edit-prompt">Edit prompt' + (templateEntry.slotPrompts?.[index] ? ' •' : '') + '</button></div>' +
         '<div class="row"><button data-act="pose" aria-pressed="' + (preview && preview.stage === "pose" ? "true" : "false") + '" title="Show the pose preview. Click again to reroll.">Pose</button>' +
         '<button data-act="quick" aria-pressed="' + (preview && preview.stage === "quick" ? "true" : "false") + '" title="Show the quick preview. Click again to reroll.">Quick</button>' +
         '<button data-act="full" class="primary" title="Full render of the picked entry into its category folder; its earlier image is replaced (a slot without entries gets one)">Generate</button>' +
@@ -1578,6 +1589,7 @@
 
   // ---- the prompt panel: one slot's prompts by section, and the text each sampler gets
   function openPanel(index) {
+    loadBuilder(index);
     panelSlot = { folder: key(current.name), tid: currentTab(), index: index };
     $("promptPanel").hidden = false;
     drawSlots();
@@ -1730,6 +1742,7 @@
     }
     if (chip) {
       slotPick[k] = chip.getAttribute("data-entry");
+      loadBuilder(index);
       card.querySelectorAll("[data-entry]").forEach(function (entry) { entry.classList.toggle("on", entry === chip); });
       if (!visiblePreview(it, tid, index)) {
         card.querySelector(".shot").outerHTML = slotShot(null, pickedEntry(it, tid, index), slotEntries(it, tid, index), busySlot === k);
@@ -1740,9 +1753,16 @@
     if (!button) { openPanel(index); return; }
     if (button.disabled || running) return;
     var act = button.getAttribute("data-act"), picked = pickedEntry(it, tid, index);
+    if (act === "edit-prompt") {
+      $("builderScope").value = "slot";
+      loadBuilder(index);
+      $("builder").scrollIntoView({block:"nearest"});
+      return;
+    }
     if (act === "hide-preview") {
       delete debugPreviews[k];
       drawSlots();
+      loadBuilder(index);
       if (panelShows(it, tid, index)) loadPanel();
       return;
     }
@@ -1751,6 +1771,7 @@
       if (act !== "full" && debugPreviews[k] !== act && saved && saved.stage === act && Number.isSafeInteger(saved.seed)) {
         debugPreviews[k] = act;
         drawSlots();
+        loadBuilder(index);
         if (panelShows(it, tid, index)) loadPanel();
         return;
       }
@@ -1773,7 +1794,7 @@
         delete slotPick[k];
         if (picked.path) { await refresh(); setStatus("Deleted " + picked.path + "."); }
       }
-      if (current === it) drawSlots();
+      if (current === it && currentTab() === tid) { drawSlots(); loadBuilder(index); }
       if (panelShows(it, tid, index)) loadPanel();
     } catch (err) { setStatus(err.message, "err"); }
   });
@@ -1811,7 +1832,7 @@
       if (!entry) return;
       editSeed("Edit image seed", entry.seed, async function (seed) {
         upsertEntry(it, await work("setEntrySeed", { folder: folderOf(it), entry: entry.id, seed: seed }));
-        if (current === it) drawSlots();
+        if (current === it && currentTab() === tid) { drawSlots(); loadBuilder(index); }
         if (panelShows(it, tid, index)) loadPanel();
       });
     } else {
@@ -1832,9 +1853,10 @@
   }
   // Preview each slot once. Full batches fill the image target, using existing empty entries first.
   function actorNeeded(slot, e, template, owner) {
-    if (!owner && !(template.actorOptional && (slot.role || "solo") === "solo" && !slot.action)) return "choose a folder character";
-    if ((slot.role || "solo") !== "solo" && !catalog[e.partner || template.defaultPartner]) return "choose a partner";
-    if (slot.group && !catalog[e.extraPartner || template.defaultExtraPartner]) return "choose a second partner";
+    var edit = promptChoices(e, template.slots.indexOf(slot)), solo = (edit.role || slot.role || "solo") === "solo";
+    if (!owner && !(template.actorOptional && solo && !(edit.actionId ?? slot.action))) return "choose a folder character";
+    if (!solo && !catalog[edit.partner || e.partner || template.defaultPartner]) return "choose a partner";
+    if (!solo && (edit.group ?? slot.group) && !catalog[edit.extraPartner || e.extraPartner || template.defaultExtraPartner]) return "choose a second partner";
     return "";
   }
   function templateJobs(it, tid, mode, notes) {
@@ -1868,11 +1890,20 @@
     return jobs;
   }
   var logLines = [];
+  var renderErrors = [];
+  $("showErrors").onclick = function () {
+    $("renderErrors").textContent = renderErrors.join("\n\n");
+    $("errorDialog").showModal();
+    $("renderErrors").scrollTop = 0;
+  };
   function log(text) { logLines.push(text); $("log").textContent = logLines.join("\n"); $("log").scrollTop = $("log").scrollHeight; }
   async function runJobs(jobs, mode, notes) {
     if (running || refreshing) return;
     var label = { pose: "Pose preview", quick: "Quick preview", full: "Full render" }[mode];
     stop = false;
+    renderErrors = [];
+    $("showErrors").hidden = true;
+    var firstError = "";
     logLines = (notes || []).slice(); $("log").textContent = logLines.join("\n");
     var done = 0, failed = 0, total = jobs.reduce(function (sum, job) { return sum + job.count; }, 0);
     setRunning(true, 0, total > 1);
@@ -1909,7 +1940,16 @@
         } catch (e) {
           if (e.message === "Canceled.") throw e;
           failed++;
-          log("FAILED " + job.it.name + " · " + instanceName(job.it.config.templates[job.tid]) + " · " + slotTitle(template.slots[job.index]) + ": " + e.message);
+          var message = e.message || String(e);
+          if (failed === 1) {
+            firstError = message.trim().split(/\r?\n/)[0].replace(/^ValueError: /, "");
+            if (firstError.length > 240) firstError = firstError.slice(0, 237) + "…";
+          }
+          var context = job.it.name + " · " + instanceName(job.it.config.templates[job.tid]) + " · " + slotTitle(template.slots[job.index]);
+          renderErrors.push(label + " · " + context + "\n" + message);
+          $("showErrors").textContent = "View errors (" + failed + ")";
+          $("showErrors").hidden = false;
+          log("FAILED " + context + ": " + message);
         } finally {
           busySlot = "";
           drawSlots();
@@ -1917,7 +1957,9 @@
       }
       setRunning(true, null, false);
       await refresh();
-      setStatus(label + ": " + done + " done" + (failed ? ", " + failed + " failed" : "") + (stop ? " · stopped" : "") + ".", failed ? "err" : "done");
+      var summary = label + ": " + done + " done" + (failed ? ", " + failed + " failed" : "") + (stop ? " · stopped" : "") + ".";
+      if (failed) summary += (failed > 1 ? " First error: " : " ") + firstError;
+      setStatus(summary, failed ? "err" : "done");
     } catch (e) {
       setRunning(false);
       if (e.message === "Canceled.") { setStatus("Canceled after " + done + " slot(s)."); refresh(); } else setStatus(e.message, "err");

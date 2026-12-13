@@ -55,6 +55,24 @@ class ModeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             modes.read_captures({}, {"Prompt": "missing"})
 
+    def test_render_errors_identify_node_and_cause(self):
+        body = json.dumps({"error": {"message": "Validation failed"}, "node_errors": {
+            "42": {"class_type": "Loader", "errors": [{"message": "Invalid value", "details": "Missing model"}]}}})
+        self.assertEqual(worker.validation_error(body), "Node 42 (Loader): Invalid value — Missing model")
+        self.assertEqual(worker.validation_error("Server unavailable"), "Server unavailable")
+        error = {"node_id": "472", "node_type": "Sampler", "exception_message": "Out of memory"}
+        for history, expected in [
+            ({"status": {"status_str": "error", "messages": [["execution_error", error]]}},
+             "ComfyUI node 472 (Sampler): Out of memory"),
+            ({"outputs": {}}, "output 20 returned 0 images"),
+            ({"outputs": {"20": {"images": [{}, {}]}}}, "output 20 returned 2 images"),
+        ]:
+            with patch.object(worker, "http", side_effect=[b'{"prompt_id":"job"}', json.dumps({"job": history})]):
+                with self.assertRaises(ValueError) as failure:
+                    worker.render_comfy("http://example.invalid", {}, "20", {})
+                self.assertIn(expected, str(failure.exception))
+                self.assertIn("Job job", str(failure.exception))
+
     def test_job_to_preview_and_viewer(self):
         def http(url, payload=None):
             if url.endswith("/prompt"):

@@ -4627,7 +4627,7 @@ public static class EventUtility
                                 else
                                 {
                                     owner.Self.ChangeCurrentJob(null);
-                                    Debug.LogError($"{owner.Self.FirstName} job removed due to autoexit");
+                                    if (debug) Debug.Log($"{owner.Self.FirstName} job removed due to autoexit");
                                 }
                             }
                         }
@@ -4667,7 +4667,7 @@ public static class EventUtility
                                         if (j.GetExistingPackages(chara, true, true, true, false).Count < 1)
                                         {
                                             chara.ChangeCurrentJob(null);
-                                            Debug.LogError($"{chara.FirstName} job removed due to autoexit");
+                                            if (debug) Debug.Log($"{chara.FirstName} job removed due to autoexit");
                                         }
                                     }
                                 }
@@ -4866,13 +4866,16 @@ public static class EventUtility
                 var oneStepExit = path == null || path.Count() < 1 ? -1 : path.First().Target;
                 if (oneStepExit == -1) return false;
 #if UNITY_EDITOR
-                var targetRoom = scr_System_CampaignManager.current.Map.GetRoomByRef(oneStepExit);
-                var fromNames = "";
-                if (owner.Targets.TryGetValue("requestFrom", out var requestFrom2))
+                if (debug)
                 {
-                    foreach (var i in requestFrom2) fromNames += $"{i.FirstName} ";
+                    var targetRoom = scr_System_CampaignManager.current.Map.GetRoomByRef(oneStepExit);
+                    var fromNames = "";
+                    if (owner.Targets.TryGetValue("requestFrom", out var requestFrom2))
+                    {
+                        foreach (var i in requestFrom2) fromNames += $"{i.FirstName} ";
+                    }
+                    Debug.Log($"Execute LeaveRoom, [{owner.Self.FirstName}] one step exit from [{currentRoom.DisplayName}] to [{targetRoom.DisplayNameShort}], requested by [{fromNames}]");
                 }
-                Debug.LogError($"Execute LeaveRoom, [{owner.Self.FirstName}] one step exit from [{currentRoom.DisplayName}] to [{targetRoom.DisplayNameShort}], requested by [{fromNames}]");
 #endif
                 scr_System_CampaignManager.current.MoveCharacterTo(owner.Self, oneStepExit);
 
@@ -6058,7 +6061,7 @@ public static class EventUtility
                     {
                         if (payer != null && payer.Inventory != null)
                         {
-                            int taken = charges ? payer.Inventory.RemoveOwnStock(payItemID, payCount) : 0;
+                            int taken = charges ? payer.Inventory.ConsumeStock(payItemID, payCount) : 0;
                             if (taken > 0 && venue != null && venue != payer && venue.Inventory != null)
                                 venue.Inventory.AddItem(WorldManager.Instantiate(payItemID, "", taken));
                             if (taken > 0 || !charges)

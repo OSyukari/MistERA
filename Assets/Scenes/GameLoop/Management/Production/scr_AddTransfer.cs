@@ -39,14 +39,14 @@ public class scr_AddTransfer : scr_Menu, IPointerClickHandler
         ValidateAll();
     }
 
-    // item list depends only on sourceFaction, so it's built once per open; switching the
-    // target faction just updates targetFaction and re-validates (see Button_SelectTrade.IsButtonValid).
+    // Build the full list once. Switching to a linked target restricts each row to
+    // stock physically held by the source, so a transfer can change ownership.
     private void BuildRecipeList()
     {
         Utility.DestroyAllChildrenFrom(recipeList);
 
-        var counted = new Dictionary<string, int>();
-        foreach (var item in sourceFaction.Inventory.Contents)
+        var counted = new Dictionary<string, long>();
+        foreach (var item in sourceFaction.Inventory.AvailableContents)
         {
             if (item.isToken) continue;
             if (!counted.ContainsKey(item.BaseID)) counted.Add(item.BaseID, 0);
@@ -82,7 +82,6 @@ public class scr_AddTransfer : scr_Menu, IPointerClickHandler
         box.itemName.SetText(entry.Print);
         box.itemName.SetExternalTooltip(entry.Tooltip);
         box.pricing.text = "-";
-        box.ownedCount.SetText($"{sourceFaction.Inventory.GetItemCount(entry.itemID)}");
         RegisterButton(recipeHash, box.Button, new Button_SelectTrade(this, entry, box));
         box.GetComponent<RectTransform>().SetParent(recipeList, false);
     }
@@ -189,8 +188,16 @@ public class scr_AddTransfer : scr_Menu, IPointerClickHandler
 
         public override bool IsButtonValid()
         {
-            if (parent.targetFaction != null) box.factionName.text = parent.targetFaction.FactionDisplayName;
-            return parent.sourceFaction != null && parent.targetFaction != null && this.entry != null;
+            var source = parent.sourceFaction;
+            var target = parent.targetFaction;
+            if (source == null || target == null || entry == null) return false;
+            var count = source.SharesInventoryWith(target)
+                ? source.Inventory.GetLocalItemCount(entry.itemID)
+                : source.Inventory.GetItemCount(entry.itemID);
+            box.gameObject.SetActive(count > 0);
+            box.factionName.text = target.FactionDisplayName;
+            box.ownedCount.SetText(count.ToString());
+            return count > 0;
         }
 
         public void OnClickButton()

@@ -88,6 +88,11 @@ public class scr_prOrderManage : MonoBehaviour, IPointerEnterHandler
         if (isactive) return;
         if (parent.moveBoxScript != null)
         {
+            var moving = parent.moveBoxScript.script1;
+            if (moving == null || moving.targetFaction != targetFaction) return;
+            // Headers and insertions in earlier sections can shift both sibling indices.
+            moving.NotifyChanged();
+            NotifyChanged();
             var sib = parent.moveBoxScript.SiblingIndex;
             var cur = parent.moveBoxScript.CurrentIndex;
             if (sib == SiblingIndex || cur == CurrentIndex) return;

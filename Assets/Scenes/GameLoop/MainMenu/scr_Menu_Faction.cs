@@ -71,7 +71,7 @@ public class scr_Menu_Faction : MonoBehaviour
 
         if (isPlayerManaged)
         {
-            Dictionary<string, int> costChara = targetFaction.GetMaintenanceCost_Chara();
+            Dictionary<string, int> costChara = targetFaction.GetAvailableMaintenanceCost();
 
             List<string> s_chara = new List<string>();
             foreach (KeyValuePair<string, int> kvp in costChara)
@@ -79,6 +79,8 @@ public class scr_Menu_Faction : MonoBehaviour
                 s_chara.Add($"{GetTagString(kvp.Key)} {kvp.Value.ToString("+0;-#")}");
             }
             string extraTooltip = factionPopTooltip.Replace("$costs$", String.Join(" | ", s_chara));
+            if (targetFaction.InventoryPartners.Count > 0)
+                extraTooltip = LocalizeDictionary.QueryThenParse("faction_inventory_link_shared") + "\n" + extraTooltip;
             factionPopulation.SetExternalTooltip(extraTooltip);
 
             List<string> values = new List<string>();

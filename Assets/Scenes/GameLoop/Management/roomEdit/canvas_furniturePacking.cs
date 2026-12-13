@@ -52,7 +52,7 @@ public class canvas_furniturePacking : scr_Menu
 
             if (faction != null && faction.Inventory != null)
             {
-                foreach (var item in faction.Inventory.Contents)
+                foreach (var item in faction.Inventory.AvailableContents)
                 {
                     if (item.GetComp("ItemComponent_Furniture") == null) continue;
                     AddItemEntry(item, isManager);

@@ -266,6 +266,11 @@ public class ActionPackage_PathTo : ActionPackage
         {
             var pc = path[0];
 
+            // Final step, including simultaneous arrivals and restored paths. Leave the temporary
+            // path finished so UpdateActorPackage can release the job without moving the actor.
+            if (pc.Target == targetRoomRef && job is Job_Furniture furniture &&
+                furniture.BathroomAssignmentBlocked(Doer)) return;
+
             var prev = Doer.CurrentRoom;
 
            // scr_System_CampaignManager.current.AddLog(visible, recording ? Doer.CurrentRoom : null, -1, s, true, true);

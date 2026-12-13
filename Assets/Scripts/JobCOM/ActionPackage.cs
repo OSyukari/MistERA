@@ -3507,12 +3507,12 @@ public abstract partial class ActionPackage
                         }
                         continue;
                     }
-                    var instance = itemFaction.Inventory.RemoveItem(ingestCOM.InnerItem.ID, target);
+                    var instance = ItemUseNoteUtility.TakeOne(itemFaction.Inventory, ingestCOM.InnerItem.ID, target, out var provider);
                     if (instance != null && instance.Comp_Ingestible != null)
                     {
                         if (!target.Body.ConsumeIngestible(instance, ingestCOM.ingestBodyTag, true))
-                            itemFaction.Inventory.AddItem(instance);
-                        else ItemUseNoteUtility.Note(itemFaction, doer.Count > 0 ? doer[0] : target, ingestCOM.InnerItem.ID, 1, ingestCOM.DisplayName());
+                            provider.AddItem(instance);
+                        else ItemUseNoteUtility.NoteTaken(itemFaction.Inventory, provider, doer.Count > 0 ? doer[0] : target, ingestCOM.InnerItem.ID, ingestCOM.DisplayName());
                     }
                 }
             }
@@ -3919,6 +3919,9 @@ public abstract partial class ActionPackage
         if (string.IsNullOrEmpty(s)) return s;
         if (s.IndexOf("$furniture$", StringComparison.Ordinal) >= 0 && job is Job_Furniture jf && jf.ParentInstance != null)
             s = s.Replace("$furniture$", jf.ParentInstance.DisplayName);
+        if (this is ActionPackage_ProductionOrder production && s.IndexOf("$item$", StringComparison.Ordinal) >= 0
+            && production.order?.Recipe?.OutputItem is Item_Base output)
+            s = s.Replace("$item$", output.DisplayName);
         if (keyReplaceDictionary == null || keyReplaceDictionary.Count < 1) return s;
 
         foreach(var kvp in keyReplaceDictionary)
@@ -4224,17 +4227,6 @@ public abstract partial class ActionPackage
             UtilityEX.StringReplace(this, ref s);
             s = targetCOM.Replace(s);
             s = keyReplace(s);
-
-
-
-            if (this is ActionPackage_ProductionOrder)
-            {
-                var pOrderPackage = this as ActionPackage_ProductionOrder;
-                if (pOrderPackage != null && pOrderPackage.order != null && pOrderPackage.order.Recipe != null && pOrderPackage.order.Recipe.OutputItem != null)
-                {
-                    s = s.Replace("$item$", pOrderPackage.order.Recipe.OutputItem.DisplayName);
-                }
-            }
         }
 
         var desc = new DescriptionCollector("");
@@ -5132,6 +5124,9 @@ public abstract partial class ActionPackage
     {
         this.jobRefID = j.RefID;
         this.job_cached = j;
+        // The suspended act is serialized inline. Restoring a separate queue entry
+        // doesn't bind the instance ResumeUpgradeParent will actually repeat.
+        upgradeResumeAct?.ReEstablishParent(j);
         // save migration: a replaced command ID (restraint add / remove) becomes this furniture's own command
         if (COM_LegacyIDs.Migrate(ref targetCOMID, (j as Job_Furniture)?.FurnitureBaseID)) targetCOMCache = null;
 
