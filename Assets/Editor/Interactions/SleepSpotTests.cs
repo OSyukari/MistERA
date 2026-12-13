@@ -6,6 +6,67 @@ using UnityEngine;
 
 public class SleepSpotTests
 {
+    [Test]
+    public void BedtimeSearchIncludesAwakeVisitorsInSameRoom()
+    {
+        const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+        var previousCampaign = scr_System_CampaignManager.current;
+        var previousControl = scr_System_CentralControl.current;
+        var host = new GameObject("Bedtime visitor search");
+        host.SetActive(false);
+        var characters = new Dictionary<int, Character_Trainable>();
+        try
+        {
+            var campaign = scr_System_CampaignManager.current = host.AddComponent<scr_System_CampaignManager>();
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            var map = new Map_Instance();
+            typeof(scr_System_CampaignManager).GetField("map", fields).SetValue(campaign, map);
+            typeof(scr_System_CampaignManager).GetField("Index_referenceID", fields).SetValue(campaign, characters);
+            var rooms = (Dictionary<int, Room_Instance>)typeof(Map_Instance).GetField("Rooms", fields).GetValue(map);
+            rooms.Add(10, new Room_Instance());
+            rooms.Add(11, new Room_Instance());
+
+            Character_Trainable Place(int id, int room = 10)
+            {
+                var c = ScriptableObject.CreateInstance<Character_Trainable>();
+                characters.Add(id, c);
+                typeof(Character_Trainable).GetField("referenceID", fields).SetValue(c, id);
+                var job = new Job_CharaCOM(id);
+                typeof(Character_Trainable).GetField("interactionJobPointer", fields).SetValue(c, job);
+                typeof(Job).GetField("allusableCOMs_cache", fields).SetValue(job,
+                    new List<COM> { new COM { comTags = new List<string> { "initSex" } } });
+                map.charaRoomRef.Add(id, room);
+                rooms[room].RoomCharaRefs.Add(id);
+                return c;
+            }
+
+            var actor = Place(1);
+            var player = Place(0);
+            var visitor = Place(2);
+            var member = Place(3);
+            var away = Place(4, 11);
+            var sleeper = Place(5);
+            var statuses = (Dictionary<string, Status_Instance>)typeof(StatsManager)
+                .GetField("_statusInstances", fields).GetValue(sleeper.Stats);
+            statuses.Add(StatsUtility.Status_Sleeping, new Status_Instance());
+            var unavailable = Place(6);
+            unavailable.InteractionJob.allusableCOMs.Clear();
+
+            var jobs = new List<Job_CharaCOM> { member.InteractionJob };
+            var search = typeof(SleepSexUtility).GetMethod("AddAwakeRoomVisitors", BindingFlags.Static | BindingFlags.NonPublic);
+            search.Invoke(null, new object[] { actor, campaign, jobs });
+            CollectionAssert.AreEqual(new[] { member.InteractionJob, player.InteractionJob, visitor.InteractionJob }, jobs);
+            CollectionAssert.DoesNotContain(jobs, away.InteractionJob);
+        }
+        finally
+        {
+            scr_System_CampaignManager.current = previousCampaign;
+            scr_System_CentralControl.current = previousControl;
+            UnityEngine.Object.DestroyImmediate(host);
+            foreach (var c in characters.Values) UnityEngine.Object.DestroyImmediate(c);
+        }
+    }
+
     sealed class Furniture : Job_Furniture
     {
         public int RoomChecks { get; private set; }

@@ -1497,7 +1497,7 @@ public class Character_Relationship
         }
         if (personal != null) personal.RaiseInitialScores(scores, bonus, isA_Personal);
 
-        // ModRelationValue clamps Trust to TrustCap on any gain, so starting above the cap would get pulled down
+        // Cap only the preset increase. Keep any higher Trust already inherited or earned.
         int trustCap = TrustCap_Base
             + (bio == null ? 0 : bio.GetTrustCapIncrease(!isA_Bio))
             + (personal == null ? 0 : personal.GetTrustCapIncrease(!isA_Personal));
@@ -1521,6 +1521,13 @@ public class Character_Relationship
         if (!silent && scr_System_CentralControl.current.LogPrefs.DLog_Relationships) Debug.Log($"{Owner.FirstName} -> {targetBaseID} preset relationship scores initialized {Debug_RelationshipScores}");
     }
 
+    internal void RestoreInheritedTrust(float trust)
+    {
+        relationshipScores[(int)RelationshipScoreType.Trust] = trust;
+        _debugScoreTooltip.Clear();
+        Manager?.MarkMoodletsDirty();
+    }
+
     public void ModRelationValue(RelationshipScoreType type, float value, bool silent = true)
     {
         if (type == RelationshipScoreType.Goodwill || type == RelationshipScoreType.Badwill)
@@ -1529,7 +1536,11 @@ public class Character_Relationship
         }
         else if (type == RelationshipScoreType.Trust)
         {
-            relationshipScores[(int)type] = Math.Min(relationshipScores[(int)type] + value, TrustCap);
+            // Inheritance or a relationship downgrade can leave Trust above the current cap.
+            float current = relationshipScores[(int)type];
+            relationshipScores[(int)type] = value > 0
+                ? Math.Min(current + value, Math.Max(current, TrustCap))
+                : current + value;
         }
         else
         {

@@ -1287,7 +1287,7 @@ public class RelationshipManager
             relationships.Add(other.RefID, rel);
             InheritedHistory.Resolve(Owner, other);
         }
-        rel.ModRelationValue(RelationshipScoreType.Trust, scores[0] - rel.Trust_Base);
+        rel.RestoreInheritedTrust(scores[(int)RelationshipScoreType.Trust]);
         rel.ModRelationValue(RelationshipScoreType.Goodwill, scores[1] - rel.Goodwill_Base);
         rel.ModRelationValue(RelationshipScoreType.Desire, scores[2] - rel.Desire_Base);
         rel.ModRelationValue(RelationshipScoreType.Badwill, scores[3] - rel.Badwill_Base);

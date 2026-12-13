@@ -463,6 +463,8 @@ public static class SleepSexUtility
         confinedRooms ??= PrisonerJobRestriction.GetArea(c)?.Rooms;
         string ss = "";
         var jobs = locale.GetValidCharaCOMByTag(c, "initSex", ref ss, false, true);
+        int rosterCount = jobs.Count;
+        if (allowRequest) AddAwakeRoomVisitors(c, campaign, jobs);
         if (s != null && ss.Length > 0) s.Add(ss);
 
         Job_CharaCOM best = null;
@@ -474,10 +476,11 @@ public static class SleepSexUtility
             var room = t.CurrentRoom;
             if (!AllowsSleepSexTargetRoom(c, room) || !WithinConfinement(confinedRooms, room)) continue;
             bool valid;
-            if (t.Stats.isSleeping)
+            // Appended guests were already checked for sleep and consciousness.
+            if (i < rosterCount && t.Stats.isSleeping)
                 valid = CanTargetSleeper(c, t, morality) && !HasAwakeThirdPartyInScope(room, ScopeOf(t), c, t);
             // awake: in c's room - whatever divider either is in, the interaction job takes c out of its own / into theirs
-            else if (t.Stats.isConsciousnessUnconscious || room != c.CurrentRoom) valid = false;
+            else if (i < rosterCount && (t.Stats.isConsciousnessUnconscious || room != c.CurrentRoom)) valid = false;
             else valid = CanForceSex(c, t, morality) || (allowRequest && c.WantSexWith(t));
             if (!valid) continue;
             float desire = GetDesire(c, t);
@@ -497,6 +500,28 @@ public static class SleepSexUtility
         if (best.Owner.Stats.isSleeping) c.Relationships?.BehaviorCooldown(Cooldown_NightAssault, NightAssaultCooldownHours, 0);
         if (s != null) s.Add($"|sleep sex: going to {best.Owner.CallName} in [{best.ParentRoom?.DisplayName}]|");
         return true;
+    }
+
+    // The locale searches its roster. A guest (including the player) can share the
+    // bedroom without being on that roster. Keep roster order for equal Desire.
+    static void AddAwakeRoomVisitors(Character_Trainable actor, scr_System_CampaignManager campaign, List<Job_CharaCOM> jobs)
+    {
+        var room = actor.CurrentRoom;
+        if (room == null) return;
+        var occupants = room.RoomCharaRefs;
+        for (int i = 0; i < occupants.Count; i++)
+        {
+            if (occupants[i] == actor.RefID) continue;
+            var guest = campaign.FindInstanceByID(occupants[i]);
+            if (guest == null || guest.IsDormant || guest.CurrentRoom != room) continue;
+            var job = guest.InteractionJob;
+            if (job == null || jobs.Contains(job) || guest.Stats.isSleeping || guest.Stats.isConsciousnessUnconscious) continue;
+            // Same interaction gates as GetValidCharaCOMByTag. There is no room-to-room path.
+            if (FurnitureOccupancyUtility.IsInCarry(guest) || !MapUtility.CanReachToInteract(actor, guest)
+                || !scr_System_CentralControl.current.CanInteractWith(actor.RefID, guest.RefID)
+                || !job.HasAvailableCOMwithCOMTags("initSex")) continue;
+            jobs.Add(job);
+        }
     }
 
     public const string EventID_ApproachPlayer = "OnNPCSexApproachPlayer";

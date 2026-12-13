@@ -8,7 +8,8 @@ param(
     [ValidatePattern('\A[A-Za-z0-9_-]{1,64}\z')][string]$BenchmarkFixture = 'start01',
     [switch]$PendingInheritance,
     [switch]$UpgradeReload,
-    [switch]$SleepSpot
+    [switch]$SleepSpot,
+    [switch]$SleepVisitors
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -21,6 +22,7 @@ $testName = 'DialogueGreetingTests.DialogueGreetingEvent_CoversResponsiveChecksA
 if ($PendingInheritance) { $testName = 'CampaignInheritanceTests.PendingInheritance_SurvivesReloadAndConsumesOnce' }
 if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedActBeforeEitherResumePath' }
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
+if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
 
 function Assert-PlainPath([string]$Path) {

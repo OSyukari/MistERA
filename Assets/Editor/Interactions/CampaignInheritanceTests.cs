@@ -37,13 +37,19 @@ public class CampaignInheritanceTests
             return actor;
         }
 
+        void SetCap(Character_Relationship relation, int cap)
+        {
+            typeof(Character_Relationship).GetField("_trustCap", fields).SetValue(relation, cap);
+            typeof(Character_Relationship).GetField("_trustCap_cached", fields).SetValue(relation, true);
+        }
+
         // Seed empty destination slots so ImportScores needs no scene, localization or template lookups.
         Character_Relationship Slot(Character_Trainable owner, Character_Trainable other)
         {
             var slots = (Dictionary<int, Character_Relationship>)typeof(RelationshipManager)
                 .GetField("relationships", fields).GetValue(owner.Relationships);
             var relation = new Character_Relationship();
-            typeof(Character_Relationship).GetField("_trustCap_cached", fields).SetValue(relation, true);
+            SetCap(relation, 25);
             slots.Add(other.RefID, relation);
             return relation;
         }
@@ -77,8 +83,8 @@ public class CampaignInheritanceTests
             var player = Spawn(0, "new_player");
             var pending = Inherit(JObject.Parse(@"{'Characters':{
                 '0':{'baseID':'old_player','Relationships':{'relationships':{'41':{'relationshipScores':[0,15,0,0,0]}}}},
-                '41':{'baseID':'TCoAaL_Char_Ashley','Relationships':{'relationships':{'42':{'relationshipScores':[0,21,0,0,0]}}}},
-                '42':{'baseID':'TCoAaL_Char_Andrew','Relationships':{'relationships':{'41':{'relationshipScores':[0,34,0,0,0]}}},
+                '41':{'baseID':'TCoAaL_Char_Ashley','Relationships':{'relationships':{'42':{'relationshipScores':[400,21,0,0,0]}}}},
+                '42':{'baseID':'TCoAaL_Char_Andrew','Relationships':{'relationships':{'41':{'relationshipScores':[85.5,34,0,0,0]}}},
                       '_Skills':{'experienceLogs':{'test_general':12.5,'test_disabled':7}}},
                 '43':{'baseID':'ambiguous','_Skills':{'experienceLogs':{'test_general':1}}},
                 '44':{'baseID':'ambiguous','_Skills':{'experienceLogs':{'test_general':2}}}
@@ -111,6 +117,8 @@ public class CampaignInheritanceTests
             Assert.AreEqual(12.5f, andrew.Skills.GetExperience("test_general"));
             Assert.AreEqual(0f, andrew.Skills.GetExperience("test_disabled"));
             Assert.AreEqual(21f, forward.Goodwill_Base);
+            Assert.AreEqual(400f, forward.Trust_Base);
+            Assert.AreEqual(85.5f, reverse.Trust_Base);
             Assert.AreEqual(34f, reverse.Goodwill_Base);
             Assert.AreEqual(17f, fromPlayer.Goodwill_Base);
             Assert.AreEqual(0, pending.Count);
@@ -130,7 +138,40 @@ public class CampaignInheritanceTests
             Assert.IsTrue(pending.TryConsume(laterAshley, actors));
             Assert.AreEqual(21f, laterForward.Goodwill_Base);
             Assert.AreEqual(34f, laterReverse.Goodwill_Base);
+            Assert.AreEqual(400f, laterForward.Trust_Base);
+            Assert.AreEqual(85.5f, laterReverse.Trust_Base);
             Assert.AreEqual(0, pending.Count);
+
+            // Both participants present at campaign start. Replace existing Trust even above cap.
+            var immediate = Slot(player, andrew);
+            const RelationshipScoreType trust = RelationshipScoreType.Trust;
+            immediate.ModRelationValue(trust, 30);
+            Assert.AreEqual(25f, immediate.Trust_Base);
+            Inherit(JObject.Parse(@"{'Characters':{
+                '0':{'baseID':'old_player','Relationships':{'relationships':{'42':{'relationshipScores':[400,300,0,0,0]}}}},
+                '42':{'baseID':'TCoAaL_Char_Andrew'}
+            }}"));
+            Assert.AreEqual(400f, immediate.Trust_Base);
+            Assert.AreEqual(300f, immediate.Goodwill_Base);
+            var restored = Newtonsoft.Json.JsonConvert.DeserializeObject<Character_Relationship>(
+                Newtonsoft.Json.JsonConvert.SerializeObject(immediate, UtilityEX.SerializerSettings), UtilityEX.SerializerSettings);
+            SetCap(restored, 25);
+            Assert.AreEqual(400f, restored.Trust_Base);
+            restored.ModRelationValue(trust, 5);
+            Assert.AreEqual(400f, restored.Trust_Base);
+            restored.ModRelationValue(trust, -10);
+            Assert.AreEqual(390f, restored.Trust_Base);
+            SetCap(restored, 150);
+            restored.ModRelationValue(trust, 5);
+            Assert.AreEqual(390f, restored.Trust_Base);
+            SetCap(restored, 525);
+            restored.ModRelationValue(trust, 5);
+            Assert.AreEqual(395f, restored.Trust_Base);
+            SetCap(restored, 25);
+            restored.ModRelationValue(trust, -380);
+            Assert.AreEqual(15f, restored.Trust_Base);
+            restored.ModRelationValue(trust, 20);
+            Assert.AreEqual(25f, restored.Trust_Base);
         }
         finally
         {
