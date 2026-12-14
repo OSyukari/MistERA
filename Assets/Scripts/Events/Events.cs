@@ -271,7 +271,14 @@ public enum EventTrigger
     /// trigger gets a button (text = event ID, tooltip = "eventID_tooltip"); invalid ones stay visible, disabled, with
     /// their failed conditions appended to the tooltip (EventUtility.Diagnose).
     /// </summary>
-    OnDialogue_Permissions
+    OnDialogue_Permissions,
+    /// <summary>
+    /// Fired when a committed duel card effect emits a semantic trigger (EraDuelEvents.TryStartTrigger).
+    /// Events match via SelfValidator (appendStringEquals on duelCardId / duelTrigger) and select participants
+    /// strictly within duel-scoped TargetValidators (ScopeWithinRef on duelSource, duelTargets, duelOwner,
+    /// duelOpponent, duelFieldFemales, duelFieldMales, duelAll).
+    /// </summary>
+    OnDuelEffect
 }
 /// <summary>
 /// Ordered, 3 first are considered member of faction, and the rest is not (temp visitor / prisoner)

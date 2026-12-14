@@ -5,8 +5,86 @@ using MistEra.Duels;
 
 internal sealed partial class Program
 {
+    private static void CheckDamageBot(CardsDB db)
+    {
+        static void Require(bool ok, string problem)
+        {
+            if (!ok) throw new InvalidOperationException("Damage Step bot · " + problem);
+        }
+
+        static LiveMove Pick(LiveBot bot, DuelState s, int player, int source)
+        {
+            var offers = Legal(s, player, false).Where(m => m.source == source && m.kind == "activate").ToList();
+            Require(offers.Count > 0, $"no effect from slot {source} during {s.CurrentDamageStep}");
+            if (!offers.Any(m => s.ReactionAbility(m.play.activation).mandatory))
+                offers.Add(new LiveMove("pass", "Pass"));
+            var baseline = s.Fork();
+            int index = bot.Choose(null, s, player, offers);
+            Require(s.MatchesCheckpoint(baseline), "evaluating an offer changed the live battle");
+            return offers[index];
+        }
+
+        const int Azalea = 98462037, Hayate = 8491308, Raye = 26077387, Patron = 12375297,
+            Terminus = 25661743, Engage = 63166095, Baronne = 84815190, CrystalWing = 50954680;
+        var s = new DuelState(db);
+        int azalea = s.Add(Azalea, 0, CardZone.Monster);
+        int foe = s.Add(Baronne, 1, CardZone.Monster);
+        s.Add(Engage, 0, CardZone.Graveyard);
+        s.BeginPhase(Phase.Battle);
+        Require(s.DeclareAttack(azalea, foe) && s.AdvanceDamageStep(), "Azalea declaration");
+        var remove = Pick(new LiveBot(), s, 0, azalea);
+        Require(remove.kind == "activate" && remove.apply(s) && s.ResolveTop() &&
+            s.Zone(foe) == CardZone.Graveyard, "passed over Azalea's removal before losing a battle");
+
+        s = new DuelState(db, 8000, 500);
+        azalea = s.Add(Azalea, 0, CardZone.Monster);
+        foe = s.Add(Patron, 1, CardZone.Monster);
+        s.Add(Engage, 0, CardZone.Graveyard);
+        s.BeginPhase(Phase.Battle);
+        Require(s.DeclareAttack(azalea, foe) && s.AdvanceDamageStep(), "lethal declaration");
+        Require(Pick(new LiveBot(), s, 0, azalea).kind == "pass", "interrupted lethal damage with removal");
+
+        s = new DuelState(db);
+        int patron = s.Add(Patron, 1, CardZone.Monster);
+        int portal = s.Add(Terminus, 1, CardZone.Graveyard);
+        foe = s.Add(Baronne, 0, CardZone.Monster);
+        s.BeginPhase(Phase.Battle);
+        Require(s.DeclareAttack(foe, patron) && s.AdvanceDamageStep(), "Terminus declaration");
+        var intercept = Pick(new LiveBot(), s, 1, portal);
+        Require(intercept.kind == "activate" && intercept.apply(s) && s.ResolveTop() &&
+            s.Zone(foe) == CardZone.Banished, "missed a defensive Terminus activation");
+
+        s = new DuelState(db);
+        int hayate = s.Add(Hayate, 1, CardZone.Monster);
+        s.Add(Engage, 1, CardZone.Deck);
+        int raye = s.Add(Raye, 1, CardZone.Deck);
+        s.BeginPhase(Phase.Battle, true);
+        Require(s.DeclareAttack(hayate) && s.AdvanceDamageStep() && s.AdvanceDamageStep() &&
+            s.AdvanceDamageStep() && s.AdvanceDamageStep() &&
+            s.CurrentDamageStep == DamageStep.AfterCalculation, "Hayate calculation");
+        var bot = new LiveBot();
+        var send = Pick(bot, s, 1, hayate);
+        Require(send.kind == "activate" && send.apply(s) && !s.ResolveTop() && s.PendingChoice,
+            "missed Hayate's Graveyard setup");
+        var choices = Legal(s, 1, false);
+        var choice = choices[bot.Choose(null, s, 1, choices)];
+        Require(choice.source == raye && choice.apply(s) && s.Zone(raye) == CardZone.Graveyard,
+            "did not keep Hayate's chosen follow-up");
+
+        s = new DuelState(db);
+        int wing = s.Add(CrystalWing, 0, CardZone.Monster);
+        foe = s.Add(Baronne, 1, CardZone.Monster);
+        s.BeginPhase(Phase.Battle);
+        Require(s.DeclareAttack(wing, foe) && s.AdvanceDamageStep() && s.AdvanceDamageStep() &&
+            s.AdvanceDamageStep() && s.CurrentDamageStep == DamageStep.Calculation, "Crystal Wing calculation");
+        var boost = Pick(new LiveBot(), s, 0, wing);
+        Require(boost.kind == "activate" && boost.apply(s) && s.ResolveTop() &&
+            s.VisibleAttack(0, wing) == 6000, "missed mandatory Crystal Wing activation");
+    }
+
     internal static void CheckLiveBot()
     {
+        CheckDamageBot(TwinDeck());
         static void Require(bool ok, string problem)
         {
             if (!ok) throw new InvalidOperationException("Live bot · " + problem);

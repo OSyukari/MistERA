@@ -31,6 +31,8 @@ public class scr_System_CampaignManager_Serializable
     public List<int> temporaryJobs;
     public RecreationBoard RecreationBoard;
     public RecreationGroupRegistry RecreationGroups;
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public MistEra.Duels.EraDuelSave ActiveDuel;
     public PermissionGrantDatabase PermissionGrants;
     public QuestStateDatabase QuestStates;
     // LogsManager? dont need serializing, logs are throwaway lines anyway
@@ -41,6 +43,38 @@ public class scr_System_CampaignManager_Serializable
 
 public class scr_System_CampaignManager : MonoBehaviour
 {
+    [NonSerialized] public MistEra.Duels.EraDuelSave ActiveDuel;
+    internal MistEra.Duels.EraDuelHost ActiveDuelHost { get; private set; }
+
+    internal void SetDuelHost(MistEra.Duels.EraDuelHost host)
+    {
+        ActiveDuelHost = host;
+        ActiveDuel = host?.Save;
+    }
+
+    internal void RemoveDuelActor(Character_Trainable actor)
+    {
+        actor.Inventory.Destroy();
+        Unregister(actor);
+    }
+
+    // Rebuild once per campaign load, before the phone or next save can use
+    // a broken duel. Only the roster may decide which temporaries it owns.
+    private void RestoreActiveDuel(Action<Character_Trainable> removeActor)
+    {
+        if (ActiveDuel == null) return;
+        try
+        {
+            SetDuelHost(MistEra.Duels.EraDuelHost.Restore(ActiveDuel));
+        }
+        catch (System.IO.InvalidDataException ex)
+        {
+            var roster = ActiveDuel.roster;
+            SetDuelHost(null);
+            Debug.LogError($"Discarded invalid duel during campaign load. {ex.Message}");
+            roster?.Release(removeActor);
+        }
+    }
 
     public scr_CharPortraitBox CurrentTargetEX_Box = null;
     /// <summary>Current target's activity portrait box (non-banner); used by the debug sprite state panel.</summary>
@@ -292,6 +326,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         obj.LLMResponseStorage = this.LLMResponseStorage;
         obj.RecreationBoard = this.RecreationBoard;
         obj.RecreationGroups = this.RecreationGroups;
+        obj.ActiveDuel = ActiveDuel;
         obj.PermissionGrants = this.PermissionGrants.CreateSnapshot();
         obj.QuestStates = this.QuestStates.CreateSnapshot();
 
@@ -306,6 +341,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         {
             var chara = FindInstanceByID(i);
             if (chara == null) continue;
+            if (ActiveDuel?.roster?.Owns(i) == true) continue;
             if (chara.CurrentJob == null) Unregister(chara);
         }
         PartyCleanup();
@@ -385,6 +421,8 @@ public class scr_System_CampaignManager : MonoBehaviour
         QuestOverrideService.Reset();
         this.recreationBoard = obj.RecreationBoard;
         this.recreationGroups = obj.RecreationGroups;
+        ActiveDuelHost = null;
+        ActiveDuel = obj.ActiveDuel;
         this.permissionGrants = obj.PermissionGrants?.CreateSnapshot() ?? new PermissionGrantDatabase();
         this.questStates = obj.QuestStates?.CreateSnapshot() ?? new QuestStateDatabase();
 
@@ -407,7 +445,8 @@ public class scr_System_CampaignManager : MonoBehaviour
         Index_ItemReferenceID = obj.Items;
         Index_referenceID = obj.Characters;
         pendingInheritance = obj.PendingInheritance;
-        foreach (var actor in Index_referenceID.Values) CampaignRoles.Migrate(actor);
+        foreach (var actor in Index_referenceID.Values)
+            if (actor != null && ActiveDuel?.roster?.Owns(actor.RefID) != true) CampaignRoles.Migrate(actor);
         // Room reconciliation can evacuate to this saved orphan room, not the previous campaign's instance.
         debugRoomRef = obj.debugRoomRef;
         debugRoom = map.GetRoomByRef(debugRoomRef);
@@ -526,6 +565,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         // fixed-offer posts are world data, never saved: rebuilt now (unheld posted sessions dropped, held ones checked)
         RecreationBoard.RebuildAfterLoad();
         foreach (var i in Index_referenceID) i.Value.PostReloadUpdate();
+        RestoreActiveDuel(RemoveDuelActor);
         ActivityLifecycleLoading = false;
         RecreationUtility.RebuildActivityLifecycle(Index_referenceID.Values);
         QuestOverrideService.RebuildAll();
@@ -2662,6 +2702,7 @@ public class scr_System_CampaignManager : MonoBehaviour
 
     public void StartCampaign(CampaignStartSelection selection, Character_Trainable main, Character_Trainable sub = null)
     {
+        SetDuelHost(null);
         pendingInheritance = null;
         CampaignSettings camp = selection?.campaign;
         CampaignSettings_ExtraOptions camp_ex = selection?.rootOption;
@@ -3084,6 +3125,9 @@ public class scr_System_CampaignManager : MonoBehaviour
             selection.inheritance = null;
         }
 
+        // The Debug Room campaign has its own starting hall. All campaigns pass through debugRoom.
+        GrantDebugRoomPhone();
+
 #if UNITY_EDITOR
         // editor-only convenience: jp_debug_store is normally only brought in by world_kivotos_debug
         // (campaign1_start_debug's campaign_init_world). Force it in for every other start option too,
@@ -3121,6 +3165,13 @@ public class scr_System_CampaignManager : MonoBehaviour
 
         UpdateScene();
         scr_System_Time.current.UpdateTime(0, 0, 0, 0, true);
+    }
+
+    private void GrantDebugRoomPhone()
+    {
+        const string phone = "item_cellphone";
+        if (CurrentCampaignID == "campaign_debug_room" && Player.Inventory.GetLocalItemCount(phone) == 0)
+            Player.Inventory.AddItem(WorldManager.Instantiate(phone));
     }
 
     private void ApplyCampaignSocialIdentity(CampaignSettings_Initializer ini, Dictionary<string, Character_Trainable> instantiatedSlotChars)
@@ -3421,7 +3472,8 @@ public class scr_System_CampaignManager : MonoBehaviour
         foreach (KeyValuePair<int, Character_Trainable> entry in Index_referenceID)
         {
             var c = entry.Value;
-            if (c != null && (c.BaseID == baseID || c.baseTemplateID == baseID)) list.Add(entry.Key);
+            if (c != null && (c.BaseID == baseID || c.baseTemplateID == baseID)
+                && ActiveDuel?.roster?.Owns(entry.Key) != true) list.Add(entry.Key);
         }
         if (list.Count > 0) return list;
         else return null;
@@ -3566,6 +3618,7 @@ public class scr_System_CampaignManager : MonoBehaviour
 
     public void Unregister(Character_Trainable c)
     {
+        ActiveDuel?.roster?.Forget(c.RefID);
         var room = Map.FindRoomByChara(c.RefID);
         if (room != null) room.RemoveChara(c);
         pendingInheritance?.Forget(c.RefID);
@@ -4028,11 +4081,29 @@ public class scr_System_CampaignManager : MonoBehaviour
 
         // meet the already-spawned characters this one's template presets a relationship with; characters
         // spawned later are met by WorldManager.MeetPresetRelationships at campaign start / load
-        c.Relationships?.MeetPresetTargets();
-        if (!CharacterGeneration.IsDeferred) ApplyPendingInheritance(c);
+        if (!c.isTemporaryActor) c.Relationships?.MeetPresetTargets();
+        if (!CharacterGeneration.IsDeferred && !c.isTemporaryActor) ApplyPendingInheritance(c);
         return c;
     }
 
+
+    // Copy only character preset data. Live inventory, faction, relationship and job
+    // references must never be shared by a practice participant and its source.
+    public Character_Trainable CreatePracticeCopy(Character_Trainable source)
+    {
+        var settings = UtilityEX.SerializerSettings;
+        var preset = JsonConvert.DeserializeObject<Character_SerializableTrainable>(
+            JsonConvert.SerializeObject(source, settings), settings);
+        preset.Portrait = null;
+        var actor = JsonConvert.DeserializeObject<Character_Trainable>(
+            JsonConvert.SerializeObject(preset, settings), settings);
+        actor.baseTemplateID = source.baseTemplateID;
+        actor.Template = JsonConvert.DeserializeObject<CharaTrainableTemplate>(
+            JsonConvert.SerializeObject(source.Template, settings), settings);
+        actor.Template.Appearance = source.Appearance;
+        actor.isTemporaryActor = true;
+        return InstantiateCharacter(actor, TemporaryRoom);
+    }
 
     protected Character_Trainable GetCharaTemplate(string ID)
     {
@@ -4047,7 +4118,7 @@ public class scr_System_CampaignManager : MonoBehaviour
     }
 
     public Character_Trainable InstantiateCharacter_FromBaseID(string ID, Room_Instance room, int forceRefID = -1,
-        string fallbackPoolID = null)
+        string fallbackPoolID = null, bool temporaryActor = false)
     {
         //Debug.Log($"CampaignManager: Instantiate request for ID [{ID}]");
         Character_Trainable chara = GetCharaTemplate(ID);
@@ -4055,6 +4126,7 @@ public class scr_System_CampaignManager : MonoBehaviour
         if (chara != null && map.HasRoomWithRef(room.RefID))
         {
             if (fallbackPoolID != null) chara.fallbackPoolID = fallbackPoolID;
+            if (temporaryActor) chara.isTemporaryActor = true;
             return InstantiateCharacter(chara, room, forceRefID);
         }
         else
@@ -4967,15 +5039,17 @@ public static class WorldManager
     public static void MeetPresetRelationships(Dictionary<int, Character_Trainable> characters)
     {
         if (characters == null || characters.Count == 0) return;
+        var roster = scr_System_CampaignManager.current?.ActiveDuel?.roster;
         var byBaseID = new Dictionary<string, List<Character_Trainable>>();
         foreach (var chara in characters.Values)
         {
-            if (chara == null || string.IsNullOrEmpty(chara.BaseID)) continue;
+            if (chara == null || string.IsNullOrEmpty(chara.BaseID) || roster?.Owns(chara.RefID) == true) continue;
             if (!byBaseID.TryGetValue(chara.BaseID, out var list)) byBaseID[chara.BaseID] = list = new List<Character_Trainable>(1);
             list.Add(chara);
         }
         // MeetPresetTargets never adds characters, so iterating the dictionary while relationships are created is safe
-        foreach (var chara in characters.Values) chara?.Relationships?.MeetPresetTargets(byBaseID);
+        foreach (var chara in characters.Values)
+            if (chara != null && roster?.Owns(chara.RefID) != true) chara.Relationships?.MeetPresetTargets(byBaseID);
     }
 
     /// <summary>

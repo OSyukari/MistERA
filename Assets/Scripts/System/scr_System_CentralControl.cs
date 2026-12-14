@@ -1821,7 +1821,8 @@ public enum ViewMode
 {
     View_Logs,
     View_Room,
-    View_Combat
+    View_Combat,
+    View_Duel
     //View_Map
 }
 

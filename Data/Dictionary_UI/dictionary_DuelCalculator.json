@@ -1,0 +1,32 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "duel_Calc_title": "展开计算",
+        "duel_Calc_run": "计算",
+        "duel_Calc_again": "重新计算",
+        "duel_Calc_cancel": "取消",
+        "duel_Calc_ready": "从当前局面推演本回合可行的操作。",
+        "duel_Calc_locked": "在你的主要阶段或战斗阶段，处理完连锁、响应和选择后即可计算。",
+        "duel_Calc_searching": "正在推演…",
+        "duel_Calc_failed": "计算失败，请重试。",
+        "duel_Calc_none": "本次推演未找到可用路线。",
+        "duel_Calc_assumptions": "仅供参考。假设对方不响应，未知抽卡不参与展开。",
+        "duel_Calc_result": "路线 {0} · 攻击力合计 {1} · 手牌 {2} · 对方LP减少 {3}"
+      },
+      "en-us": {
+        "duel_Calc_title": "Combo calculator",
+        "duel_Calc_run": "Calculate",
+        "duel_Calc_again": "Recalculate",
+        "duel_Calc_cancel": "Cancel",
+        "duel_Calc_ready": "Project plays from the current position.",
+        "duel_Calc_locked": "Available during your Main or Battle Phase after responses, choices and chains resolve.",
+        "duel_Calc_searching": "Searching…",
+        "duel_Calc_failed": "Calculation failed. Try again.",
+        "duel_Calc_none": "No line found within the search limit.",
+        "duel_Calc_assumptions": "Projections assume no opposing responses and do not rely on unknown draws.",
+        "duel_Calc_result": "Line {0} · ATK {1} · Hand {2} · Opponent LP loss {3}"
+      }
+    }
+  }
+}

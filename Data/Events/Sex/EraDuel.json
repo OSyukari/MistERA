@@ -1,0 +1,92 @@
+{
+  "Events": {
+    "list": [
+      {
+        "ID": "EraDuel_Interaction",
+        "allowDuplicate": true,
+        "cooldownTime": 0,
+        "events": [
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "start",
+            "line": "era_duel_reveal",
+            "nextEntryLabel": "reaction"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "reaction",
+            "options": [
+              {
+                "option": "target reacts",
+                "Results": [
+                  { "Type": "GetKojoEntry", "arguments": ["receiver", "doer", "EraDuel_Target", "duelReaction"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "speak"] }
+                ]
+              },
+              {
+                "option": "default reaction",
+                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "fallback"] }]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "fallback",
+            "line": "era_duel_default_reaction",
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "speak",
+            "line": "$duelReaction$",
+            "UISpec": { "portraitRefKey": "receiver" },
+            "nextEntryLabel": "resolve"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Branch, Assembly-CSharp",
+            "label": "resolve",
+            "options": [
+              {
+                "option": "resolve command",
+                "Results": [
+                  { "Type": "ExecuteAPOnSingleChara", "arguments": ["doer", "receiver", "$duelCommand$", "1", "false", "false", "none", "full"] },
+                  { "Type": "JumpToLabel", "arguments": ["", "completed"] }
+                ]
+              },
+              {
+                "option": "command unavailable or refused",
+                "Results": [{ "Type": "JumpToLabel", "arguments": ["", "interrupted"] }]
+              }
+            ]
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "completed",
+            "line": "",
+            "Results": [{ "Type": "FlushMessageAll", "arguments": ["dc", "before", "kojo", "exp", "kojo_after", "after"] }],
+            "nextEntryLabel": "resume"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "resume",
+            "line": "era_duel_resume",
+            "isLast": true
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "interrupted",
+            "line": "",
+            "Results": [{ "Type": "FlushMessageAll", "arguments": ["ac", "before", "kojo", "exp", "kojo_after", "after"] }],
+            "nextEntryLabel": "stop"
+          },
+          {
+            "$type": "Event+EventEntry+EventEntry_Line, Assembly-CSharp",
+            "label": "stop",
+            "line": "era_duel_interrupted",
+            "isLast": true
+          }
+        ]
+      }
+    ]
+  }
+}

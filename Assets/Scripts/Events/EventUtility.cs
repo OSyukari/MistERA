@@ -1637,6 +1637,7 @@ public static class EventUtility
         foreach(var i in block.Results) Execute(owner, i);
 
         if (snap != null) parsed = EventLineSnapshot.Take(owner, block.line, block.tooltip, snap.PortraitRefKey);
+        if (parsed != null) owner.duelLine?.Invoke(parsed.content);
 
         // silent: the line goes into the expedition log entry - parsed after its Results, as the visible path parses at display time
         if (owner.silent && block.line != "") owner.SilentSink?.AddLine(UtilityEX.ParseEventEntry(owner, block.line));
@@ -2882,6 +2883,9 @@ public static class EventUtility
     /// <param name="requesterRefOverride">option APs: the requester EventAPPreview.requester resolved to (else event self / -1)</param>
     static bool ExecuteAPOnSingleChara(EventInstance owner, Event.EventEntry.Executor exec, bool resolveInEvent = false, int? requesterRefOverride = null, bool optionalStatCost = false, Action<string> onFailure = null, bool autoUndress = false, bool ignoreRequireExisting = false, bool allowUpgrade = false)
     {
+        // A duel runs the normal request and refusal path. Its event flushes the outcome on its own branch.
+        bool duel = owner.CurrentEventID == EraDuelEvents.EventId;
+        if (duel) resolveInEvent = true;
         bool untilClimax = exec.Type == Event.EventEntry.ExecutionType.ExecuteSexAPOnSingleCharaTillClimax;
         List<Character_Trainable> doers = null, receivers = null;
         var required = new List<Character_Trainable>();
@@ -2936,6 +2940,7 @@ public static class EventUtility
                 if (receivers != null) for (int i = 0; i < receivers.Count; i++) AppendActor(receivers[i]);
                 state = sb.Append(']').ToString();
             }
+            owner.duelDebug?.Invoke(reason);
             Debug.LogWarning($"Event AP failed: event={owner.CurrentEventID}, entry={owner.CurrentEntryLabel ?? "<none>"}, "
                 + $"source=[{owner.EntryResultsSource ?? "direct"}], executor={exec.Type}, COM={(exec.arguments != null && exec.arguments.Count > 2 ? exec.arguments[2] : "<missing>")}, "
                 + $"args=[{(exec.arguments == null ? "null" : string.Join(", ", exec.arguments))}], doers=[{Refs(doers, 0)}], receivers=[{Refs(receivers, 1)}], "
@@ -3020,7 +3025,7 @@ public static class EventUtility
         // a device fit's insertion act reads like a played act: its begin narration, seen as the player sees acts
         // (the completion line is left out - the begin line already says it)
         bool isFitEvent = EquipmentEventUtility.IsEquipEvent(owner);
-        bool skipJobSwap = sceneEntry || isDevicePulse || isItemSex || isEquipEvent;
+        bool skipJobSwap = duel || sceneEntry || isDevicePulse || isItemSex || isEquipEvent;
 
         var campaign = scr_System_CampaignManager.current;
         var collector = owner.EntryResultsSilentActive ? owner.message
@@ -3067,7 +3072,8 @@ public static class EventUtility
             foreach (var doer in doers)
             {
                 if (!skipJobSwap) doer.ChangeCurrentJob(job);
-                if (!skipJobSwap || campaign.Map.FindRoomByChara(doer.RefID)?.RefID != job.ParentRoom.RefID)
+                // The receiver's interaction job supplies AP context only. A duel never relocates participants.
+                if (!duel && (!skipJobSwap || campaign.Map.FindRoomByChara(doer.RefID)?.RefID != job.ParentRoom.RefID))
                     campaign.MoveCharacterTo(doer, job.ParentRoom);
             }
 
@@ -3139,6 +3145,9 @@ public static class EventUtility
                     ap.devicePulseOrgan = EquipmentEventUtility.GetEventEquipmentOrgan(owner);
                     ap.IgnoreRequireExisting = true;
                 }
+                // Scope the room exception to this event's validation and injection. Discarded packages
+                // never enter job history. Injected packages clear SourceEvent in the finally below.
+                if (duel) ap.SourceEvent = owner;
                 if (!ap.Validate())
                 {
                     if (iterCom != com)

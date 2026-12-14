@@ -20,6 +20,14 @@ namespace MistEra.Duels
             events.SequenceEqual(other.events) && modifiers.SequenceEqual(other.modifiers) &&
             Turn == other.Turn && ActivePlayer == other.ActivePlayer && CurrentPhase == other.CurrentPhase &&
             InSecondMain == other.InSecondMain &&
+            secondMain == other.secondMain && xyzBattled == other.xyzBattled && boostedXyz == other.boostedXyz &&
+            patronBoost == other.patronBoost && patronAttackOnly == other.patronAttackOnly &&
+            monsterActions == other.monsterActions && mainMonsterActions == other.mainMonsterActions &&
+            deckToHandBlocked == other.deckToHandBlocked &&
+            (banishAtEnd == null ? other.banishAtEnd == null :
+                other.banishAtEnd != null && banishAtEnd.SequenceEqual(other.banishAtEnd)) &&
+            (strikerReturns == null ? other.strikerReturns == null :
+                other.strikerReturns != null && strikerReturns.SequenceEqual(other.strikerReturns)) &&
             chain.SequenceEqual(other.chain) && PendingChoice == other.PendingChoice &&
             triggerWindow.SequenceEqual(other.triggerWindow) && used.SetEquals(other.used) &&
             resolving == other.resolving && cleanup.SequenceEqual(other.cleanup) && stamp == other.stamp &&
@@ -31,6 +39,10 @@ namespace MistEra.Duels
             delayedDraws.SequenceEqual(other.delayedDraws) && attackers.SequenceEqual(other.attackers) &&
             batches.SequenceEqual(other.batches) && batchDepth == other.batchDepth &&
             attacking == other.attacking && defending == other.defending && attackRevision == other.attackRevision &&
+            CurrentDamageStep == other.CurrentDamageStep && battleResult.Equals(other.battleResult) &&
+            forestLock == other.forestLock && openingVictim == other.openingVictim &&
+            openingDecided == other.openingDecided && openingProtected == other.openingProtected &&
+            (!PendingOpening || interruptedChoice == other.interruptedChoice && interruptedAccept == other.interruptedAccept) &&
             defendRevision == other.defendRevision && attackLive == other.attackLive && trimmingComplete == other.trimmingComplete;
     }
 }

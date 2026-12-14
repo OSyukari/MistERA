@@ -7,8 +7,8 @@ using MistEra.Duels;
 
 internal sealed partial class Program
 {
-    private static CardsDB TwinDeck() => DeckCatalog.Load(Path.Combine(Scripts, "Cards"))
-        .FromJson(File.ReadAllText(Path.Combine(Scripts, "Decks", "EvilTwin.json")));
+    private static CardsDB TwinDeck() => DeckCatalog.Load(Path.Combine(Scripts, "..", "..", "Data", "Cards"))
+        .FromJson(Scenario.ReadPreset(Scripts, "EvilTwin.json"));
 
     private static readonly Lazy<HashSet<int>> ArtIds = new(() => TwinDeck().data.Select(c => c.id).ToHashSet());
     private static string ArtPath(string route)
@@ -22,8 +22,9 @@ internal sealed partial class Program
 
     private static object MirrorCatalog()
     {
-        var db = TwinDeck();
-        var cards = db.data.Where(c => c.copies > 0).Select(c =>
+        var catalog = DeckCatalog.Load(Path.Combine(Scripts, "..", "..", "Data", "Cards"));
+        var evilTwin = catalog.FromJson(Scenario.ReadPreset(Scripts, "EvilTwin.json"));
+        var cards = evilTwin.data.Where(c => c.type != "Token").Select(c =>
         {
             var effects = new List<object>();
             void Add(string id, string name, string limit, string group = null) => effects.Add(new { id, name, limit, group });
@@ -36,7 +37,27 @@ internal sealed partial class Program
                 equip = c.equipment != null, continuous = c.race is "Continuous" or "Field",
                 attack = c.atk, defense = c.linkRating > 0 ? (int?)null : c.def, link = c.linkRating, effects };
         }).ToArray();
-        return new { cards, decks = new[] { new { name = "Evil Twin", ids = cards.SelectMany(c => Enumerable.Repeat(c.id, c.copies)) } } };
+        var deckDefs = new (string file, string name)[]
+        {
+            ("EvilTwin.json", "Evil Twin"),
+            ("Witchcrafter.json", "Witchcrafter"),
+            ("Dracotail.json", "Dracotail"),
+            ("Maliss.json", "Maliss"),
+            ("WhiteForestAzamina.json", "White Forest Azamina"),
+            ("Branded.json", "Branded"),
+            ("SkyStriker.ydk", "Sky Striker")
+        };
+        var decks = new List<object>();
+        foreach (var (file, name) in deckDefs)
+        {
+            string path = DeckCatalog.FindPreset(Path.Combine(Scripts, "..", "..", "Presets", "Decks"), file);
+            if (path == null) continue;
+            string text = File.ReadAllText(path);
+            var deckDb = file.EndsWith(".ydk", StringComparison.OrdinalIgnoreCase)
+                ? catalog.FromYdk(text) : catalog.FromJson(text);
+            decks.Add(new { name, ids = deckDb.data.Where(c => c.copies > 0).SelectMany(c => Enumerable.Repeat(c.id, c.copies)).ToArray() });
+        }
+        return new { cards, decks };
     }
 
     private static object MirrorRequest(HttpListenerRequest request, string route)

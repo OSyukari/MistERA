@@ -1,0 +1,465 @@
+{
+  "Cards": {
+    "modules": {
+      "EraShadDOLL": {
+        "order": 290,
+        "data": [
+          {
+            "id": 59530,
+            "name": "E.R.A.ShadDOLL Winda",
+            "type": "Fusion Monster",
+            "tags": [
+              "Shaddoll",
+              "EraShadDOLL",
+              "E.R.A"
+            ],
+            "archetype": "ShadDOLL",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1850,
+            "def": 1500,
+            "level": 6,
+            "eraGender": "Female",
+            "desc": "2 \"Shaddoll\" monsters. Cannot be destroyed by card effects. Main Phase: banish this card from field or GY; enthrall the opponent and negate 1 opponent's face-up monster.",
+            "auras": [
+              {
+                "kind": "ProtectEffectDestroy",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetFilter": {
+                  "cardId": 59530
+                }
+              }
+            ],
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "tag": "Shaddoll",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "enthrall",
+                "eraEvent": "doll",
+                "from": "Monster",
+                "alternateFrom": "Graveyard",
+                "selfBanish": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Choose",
+                    "change": "Silence",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "faceUp": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59532,
+            "references": {"cards": [20366274]},
+            "name": "E.R.A.ShadDOLL Construct",
+            "type": "Fusion Monster",
+            "tags": [
+              "Shaddoll",
+              "EraShadDOLL",
+              "E.R.A"
+            ],
+            "archetype": "ShadDOLL",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2800,
+            "def": 2500,
+            "level": 8,
+            "eraGender": "Female",
+            "desc": "1 \"El Shaddoll Construct\" + 1 Extra Deck monster. Cannot be targeted by opponent's card effects and inflicts piercing battle damage. When it inflicts battle damage: inflict 800 additional torment damage.",
+            "auras": [
+              {
+                "kind": "PreventOpponentTarget",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetFilter": {
+                  "cardId": 59532
+                }
+              },
+              {
+                "kind": "Piercing",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetFilter": {
+                  "cardId": 59532
+                }
+              }
+            ],
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Construct"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "type": "Fusion Monster"
+                    },
+                    {
+                      "type": "Synchro Monster"
+                    },
+                    {
+                      "type": "XYZ Monster"
+                    },
+                    {
+                      "type": "Link Monster"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "torment",
+                "eraEvent": "torment",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "BattleDamage",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": -800,
+                    "opponent": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59533,
+            "name": "E.R.A.ShadDOLL Wendigo",
+            "type": "Fusion Monster",
+            "tags": [
+              "Shaddoll",
+              "EraShadDOLL",
+              "E.R.A"
+            ],
+            "archetype": "ShadDOLL",
+            "race": "Psychic",
+            "attribute": "WIND",
+            "atk": 200,
+            "def": 2800,
+            "level": 6,
+            "eraGender": "Female",
+            "desc": "1 \"Shaddoll\" monster + 1 Fusion Monster. Main Phase: send this card from Extra Deck to GY; add 1 \"E.R.A\" card from Deck to hand. If Special Summoned: target 1 card opponent controls; banish it.",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Shaddoll",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "type": "Fusion Monster"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "extraSearch",
+                "from": "ExtraDeck",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "ExtraDeck",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "E.R.A"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "banishTarget",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Banished",
+                    "reason": "Banish"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59535,
+            "name": "E.R.A.ShadDOLL Vestarna",
+            "type": "Fusion Monster",
+            "tags": [
+              "Shaddoll",
+              "EraShadDOLL",
+              "E.R.A"
+            ],
+            "archetype": "ShadDOLL",
+            "race": "Spellcaster",
+            "attribute": "FIRE",
+            "atk": 1850,
+            "def": 1500,
+            "level": 6,
+            "eraGender": "Female",
+            "desc": "1 \"Shaddoll\" monster + 1 DARK Spellcaster monster. Inflicts piercing battle damage. Main Phase: gain 1000 LP and draw 1 card.",
+            "auras": [
+              {
+                "kind": "Piercing",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetFilter": {
+                  "cardId": 59535
+                }
+              }
+            ],
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Shaddoll",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Spellcaster",
+                      "attribute": "DARK"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "blackFlame",
+                "eraEvent": "flame",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 1000
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79530,
+            "name": "E.R.A.ShadDOLL Pulsate",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Shaddoll",
+              "EraShadDOLL",
+              "E.R.A"
+            ],
+            "archetype": "ShadDOLL",
+            "desc": "When activated: send 1 \"Shaddoll\" card from Deck to GY. Main Phase: take control of 1 opponent's face-up female monster and negate its effects.",
+            "abilities": [
+              {
+                "id": "open",
+                "eraEvent": "pulsate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Shaddoll"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "enslave",
+                "eraEvent": "pulsate",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "filter": {
+                    "eraGender": "Female"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Move",
+                    "takeControl": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 179530,
+            "name": "Shadow-Prison Bound Female Slave Token",
+            "type": "Token",
+            "tags": [
+              "Shaddoll",
+              "EraShadDOLL",
+              "E.R.A"
+            ],
+            "archetype": "ShadDOLL",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 4,
+            "eraGender": "Female",
+            "desc": "Generated by the cursed threads of \"E.R.A.ShadDOLL Pulsate\"."
+          },
+          {
+            "id": 79531,
+            "name": "E.R.A Shaddoll Fusion",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Shaddoll",
+              "EraShadDOLL",
+              "E.R.A"
+            ],
+            "archetype": "ShadDOLL",
+            "desc": "Main Phase: Fusion Summon 1 \"Shaddoll\" Fusion Monster from your Extra Deck using monsters from your hand or field.",
+            "abilities": [
+              {
+                "id": "open",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 100
+                  }
+                ]
+              },
+              {
+                "id": "fuse",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Shaddoll",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

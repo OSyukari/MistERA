@@ -1,0 +1,12 @@
+{
+    "baseID": "era_duel_1880",
+    "firstName": "era_duel_1880_name",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "humanRace_human",
+    "raceTemplate": "humanRaceAddon_Magician",
+    "Template": {
+        "Appearance": "Female",
+        "personalityID": "personality_default"
+    }
+}

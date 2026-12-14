@@ -15,12 +15,13 @@ using UnityEngine.UI;
 /// - Contacts screen listing the player's remote contacts (Character_Relationship.hasRemoteContact) via RemoteCommunicationUtility.GetContacts,
 ///   using a single scr_SelectableText button prefab (reusing parent canvas prefab_text_linkbutton).
 /// </summary>
-public class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
+public partial class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
 {
     public enum PhoneScreen
     {
         Home,
-        Contacts
+        Contacts,
+        Duel, Practice, Builder
     }
 
     public const int ID_BtnHome = 100;
@@ -50,6 +51,9 @@ public class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
 
     [Header("App Icons (Optional)")]
     public Sprite icon_Contacts;
+    public Sprite icon_DeckEdit;
+    public Sprite icon_PracticeDuels;
+    public Sprite icon_OnlineDuels;
 
     public class PhoneAppDef
     {
@@ -124,6 +128,7 @@ public class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
             icon = icon_Contacts,
             onOpen = () => OpenScreen(PhoneScreen.Contacts)
         });
+        RegisterDuelApp();
     }
 
     /// <summary>Called by scr_Panel_SexComTarget whenever the Phone tab is opened or game state updates.</summary>
@@ -136,6 +141,8 @@ public class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         if (!homeBuilt) BuildHomeApps();
         for (int i = 0; i < homeTiles.Count; i++) homeTiles[i]?.Refresh();
         if (currentScreen == PhoneScreen.Contacts) RebuildContacts();
+        if (DuelScreen || currentScreen == PhoneScreen.Builder) RenderCardPage();
+        else CloseCardPage();
 
         ApplyScreenState();
         ValidateAll();
@@ -160,6 +167,9 @@ public class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
 
     public void GoBack()
     {
+        if (CloseInfo()) return;
+        if (DuelScreen && GoBackInDuel()) return;
+        if (currentScreen == PhoneScreen.Builder && GoBackInBuilder()) return;
         if (navStack.Count > 0)
         {
             currentScreen = navStack.Pop();
@@ -174,13 +184,16 @@ public class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
     void ApplyScreenState()
     {
         if (screen_Home != null) screen_Home.SetActive(currentScreen == PhoneScreen.Home);
-        if (screen_Contacts != null) screen_Contacts.SetActive(currentScreen == PhoneScreen.Contacts);
+        if (screen_Contacts != null) screen_Contacts.SetActive(currentScreen != PhoneScreen.Home);
 
         RefreshAppearance();
 
         if (headerTitleText != null)
         {
-            string key = currentScreen == PhoneScreen.Contacts ? "phone_app_contacts" : "phone_title_home";
+            string key = currentScreen == PhoneScreen.Duel ? "phone_app_duel" :
+                currentScreen == PhoneScreen.Practice ? "phone_app_practice" :
+                currentScreen == PhoneScreen.Builder ? "phone_app_builder" :
+                currentScreen == PhoneScreen.Contacts ? "phone_app_contacts" : "phone_title_home";
             headerTitleText.text = LocalizeDictionary.QueryThenParse(key);
         }
     }
@@ -411,11 +424,14 @@ public class scr_panel_Cellphone : scr_Menu, IPointerClickHandler
         {
             clickable.OnClickButton();
         }
+        if (liveBoard && validator is DuelButton) return;
         ValidateAll();
     }
 
     protected override void OnDestroy()
     {
+        CloseCardPage(false);
+        DetachDuel();
         for (int i = 0; i < homeTiles.Count; i++)
         {
             if (homeTiles[i] != null) Destroy(homeTiles[i].gameObject);

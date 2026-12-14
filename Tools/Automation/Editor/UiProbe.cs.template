@@ -168,7 +168,15 @@ namespace MistEraAutomation
                 p.pointerCurrentRaycast = Ray(p);
                 var hit = p.pointerCurrentRaycast.gameObject;
                 if (!RoutesTo(target, hit, click)) continue;
-                if (hit.TryGetComponent<Graphic>(out var graphic) && !Drawn(graphic)) continue;
+                if (hit.TryGetComponent<Graphic>(out var graphic) && !Drawn(graphic))
+                {
+                    // The room portrait has an intentionally transparent hover surface.
+                    // Require the live raycast to land on that surface itself. A hidden
+                    // CanvasGroup, a clipped surface or any click still fails this check.
+                    if (click || hit != target || !target.GetComponent<scr_Panel_SexComTarget>() ||
+                        !graphic.isActiveAndEnabled || !graphic.raycastTarget || graphic.canvasRenderer.cull ||
+                        graphic.canvasRenderer.GetInheritedAlpha() <= 0 || graphic.color.a != 0) continue;
+                }
                 return p;
             }
             return null;

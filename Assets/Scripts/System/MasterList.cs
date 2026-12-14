@@ -61,6 +61,7 @@ public class MasterList
                 list.Add(TalkTopics);
                 // NPC sex act sequences (Docs/Sex/Plan_SexActSelection.md) - appended: merge pairs lists by position
                 list.Add(SexBehaviors);
+                list.Add(Cards);
             }
             return list;
         }
@@ -129,6 +130,7 @@ public class MasterList
     public Index_PermissionDefinitions PermissionDefinitions = new Index_PermissionDefinitions();
     public Index_TalkTopics TalkTopics = new Index_TalkTopics();
     public Index_SexBehaviors SexBehaviors = new Index_SexBehaviors();
+    public MistEra.Duels.DuelCardIndex Cards = new MistEra.Duels.DuelCardIndex();
     public void MergeWith(MasterList list)
     {
         for (int i = 0; i < this.List.Count; i++)

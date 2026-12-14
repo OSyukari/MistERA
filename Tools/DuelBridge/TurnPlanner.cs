@@ -70,37 +70,72 @@ internal sealed partial class Program
                     routes.Add(new BattleRoute(main, path.ToArray(), (live ? origin : start).Life(1) - state.Life(1),
                         Removed(start, state).Length, draws, state.Finished, verified));
                 if (state.Finished || remaining <= 0) return;
-                // Optional damage triggers must be considered before another
-                // declaration or phase transition closes the event window.
-                if (path.Count > 0 || midBattle)
+                // Replay the attack up to the relevant window. Treat's targets must
+                // be evaluated before the losing monster is sent to the graveyard.
+                void ExploreTriggers(int attacker, int target, DamageStep window)
                 {
+                    var paused = state.Fork();
+                    if (!paused.Fight(attacker, target, out string detail, out bool certain, out int damage, window) ||
+                        paused.CurrentDamageStep != window) return;
+                    var attack = new TurnAction(TurnKind.Attack, attacker, target, Detail: detail,
+                        Verified: certain, Damage: damage, PauseAt: window);
+                    var hidden = unseen.Concat(Drawn(state, paused, attack.Play())).ToList();
                     var offers = new List<Activation>();
-                    var masked = state.AnonymousFork(unseen);
+                    var masked = paused.AnonymousFork(hidden);
                     masked.CollectActivations(0, offers);
                     foreach (var a in offers)
                     {
                         var effect = masked.ScenarioCard(a.source).abilities[a.abilityIndex];
-                        if (effect.timing != Timing.Trigger || effect.on != DuelEvent.BattleDamage ||
-                            unseen.Contains(a.source) || unseen.Contains(a.cost)) continue;
-                        if (remaining-- <= 0) return;
-                        var trigger = new ComboPlay { kind = PlayKind.Activate, cardId = state.VisibleId(0,a.source),
+                        if (effect.timing != Timing.Trigger || effect.mandatory ||
+                            hidden.Contains(a.source) || hidden.Contains(a.cost)) continue;
+                        var trigger = new ComboPlay { kind = PlayKind.Activate, cardId = paused.VisibleId(0,a.source),
                             source = a.source, activation = a };
-                        var follow = state.Fork();
-                        if (!trigger.Replay(follow)) { unsupported++; continue; }
-                        var gained = Drawn(state, follow, trigger);
-                        path.Add(new TurnAction(TurnKind.Trigger, Summon:trigger));
-                        Visit(follow, draws + gained.Length, verified, unseen.Concat(gained).ToList());
-                        path.RemoveAt(path.Count - 1);
+                        var probeState = paused.Fork();
+                        if (!trigger.Start(probeState)) continue;
+                        var picks = new List<int>();
+                        if (probeState.ResolveTop()) picks.Add(-1);
+                        else if (probeState.PendingChoice) probeState.CollectChoices(0, picks);
+                        if (picks.Count == 0) unsupported++;
+                        foreach (int pick in picks)
+                        {
+                            if (remaining-- <= 0) return;
+                            var play = new ComboPlay { kind = trigger.kind, cardId = trigger.cardId,
+                                source = a.source, activation = a, choices = pick < 0 ? [] :
+                                    [new Decision(pick, selectedId:probeState.ChoiceId(0,pick))] };
+                            var follow = paused.Fork();
+                            var response = new TurnAction(TurnKind.Trigger, Summon:play);
+                            if (!response.Apply(follow)) { unsupported++; continue; }
+                            var gained = Drawn(paused, follow, play);
+                            path.Add(attack);
+                            path.Add(response);
+                            Visit(follow, draws + hidden.Count - unseen.Count + gained.Length,
+                                verified && certain, hidden.Concat(gained).ToList());
+                            path.RemoveRange(path.Count - 2, 2);
+                        }
                     }
                 }
-                int[] targets = Monsters(state, 1).DefaultIfEmpty(-1).ToArray();
+                bool early = false, after = false;
+                for (int i = 0; i < state.Count; i++)
+                {
+                    if (state.Controller(i) != 0 || unseen.Contains(i)) continue;
+                    foreach (var a in state.ScenarioCard(i).abilities)
+                    {
+                        if (a.from != state.Zone(i)) continue;
+                        early |= a.on == DuelEvent.DamageStepStart;
+                        after |= a.on is DuelEvent.BattleDamage or DuelEvent.Battled or DuelEvent.AfterCalculation;
+                    }
+                }
+                int[] targets = Monsters(state, 1).Append(-1).ToArray();
                 foreach (int attacker in Monsters(state, 0).OrderByDescending(state.Attack))
                 {
                     if (state.InDefense(attacker)) continue;
                     foreach (int target in targets)
                     {
+                        if (target < 0 && targets.Length > 1 && state.ScenarioCard(attacker).id != 8491308) continue;
                         if (remaining-- <= 0) return;
                         tried++;
+                        if (early && target >= 0) ExploreTriggers(attacker, target, DamageStep.Start);
+                        if (after) ExploreTriggers(attacker, target, DamageStep.AfterCalculation);
                         var branch = state.Fork();
                         if (!branch.Fight(attacker, target, out string detail, out bool certain, out int damage)) continue;
                         if (!certain) incomplete++;

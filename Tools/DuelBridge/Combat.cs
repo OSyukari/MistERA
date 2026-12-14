@@ -15,11 +15,6 @@ namespace MistEra.Duels
             detail = "Illegal attack declaration.";
             if (Turn < 2 || CurrentPhase != Phase.Battle || !Has(attacker) ||
                 Zone(attacker) != CardZone.Monster || InDefense(attacker)) return false;
-            if (Has(defender) && !cards[defender].up)
-            {
-                detail = "Face-down defender needs a flip and a new damage calculation.";
-                return false;
-            }
             return DeclareWithLimit(attacker, defender);
         }
 
@@ -29,12 +24,19 @@ namespace MistEra.Duels
         internal bool Fight(int attacker, int defender, out string detail, out bool verified)
             => Fight(attacker, defender, out detail, out verified, out _);
 
-        internal bool Fight(int attacker, int defender, out string detail, out bool verified, out int inflicted)
+        internal bool Fight(int attacker, int defender, out string detail, out bool verified, out int inflicted,
+            DamageStep pauseAt = DamageStep.None)
         {
             inflicted = 0;
             verified = false;
             int player = ActivePlayer, opponent = 1 - player;
             int start = Life(player), opposingStart = Life(opponent);
+            // A planner cannot project the identity or DEF of a hidden monster.
+            if (Has(defender) && !cards[defender].up)
+            {
+                detail = "Unrevealed defender";
+                return false;
+            }
             if (!StartAttack(attacker, defender, out detail)) return false;
             string adjustments = "";
             if (Life(player) != start) adjustments += $" · Paid {start - Life(player)} LP";
@@ -58,76 +60,134 @@ namespace MistEra.Duels
                 return false;
             }
 
-            return DamageAfterDeclaration(attacker, defender, adjustments, uncertainty, false,
+            return DamageAfterDeclaration(adjustments, uncertainty, pauseAt,
                 out detail, out verified, out inflicted);
         }
 
-        // A live response window has already charged attack costs and spent
-        // the declaration. Resume damage without declaring a second time.
-        internal string LiveDamage(int attacker, int defender)
+        internal string DamageLabel => CurrentDamageStep switch
+        {
+            DamageStep.Start => "Start of the Damage Step",
+            DamageStep.BeforeCalculation => "Before damage calculation",
+            DamageStep.Calculation => "Damage calculation",
+            DamageStep.AfterCalculation => "After damage calculation",
+            DamageStep.End => "End of the Damage Step",
+            _ => "Battle Phase"
+        };
+
+        // The live flow returns priority to both players between advances.
+        internal string NextBattleWindow(int attacker, int defender)
         {
             if (chain.Count != 0 || attacker != attacking || defender != defending)
                 throw new InvalidOperationException("Attack is not ready to resolve.");
             if (!attackLive) return "Attack negated";
-            if (Finished || !StillHere(attacker, attackRevision) || InDefense(attacker) ||
-                (defender >= 0 && !StillHere(defender, defendRevision)) ||
-                (defender < 0 && HasCards(1 - ActivePlayer, CardZone.Monster)))
+            var prior = CurrentDamageStep;
+            if (!AdvanceDamageStep()) throw new InvalidOperationException("Outstanding Damage Step decision.");
+            if (battleResult.interrupted) return "Attack stopped · combatants changed";
+            if (prior == DamageStep.Calculation)
             {
-                NegateAttack();
-                return "Attack stopped · combatants changed";
+                string text = DamageSummary();
+                if (!BattleReward(ref text)) throw new InvalidOperationException(text);
+                return text;
             }
-            if (!DamageAfterDeclaration(attacker, defender, "", null, true, out var detail, out _, out _))
-                throw new InvalidOperationException(detail);
+            if (CurrentDamageStep == DamageStep.End) return DamageLabel + DestructionSummary();
+            return CurrentDamageStep == DamageStep.None ? "Battle complete" : DamageLabel;
+        }
+
+        private string DamageSummary()
+        {
+            var b = battleResult;
+            string text = defending < 0 ? $"Direct · {b.attack} ATK" :
+                $"{b.attack} ATK vs {b.opposing} {(b.defense ? "DEF" : "ATK")}";
+            return text + $" · {b.amount} damage to {(b.recipient != ActivePlayer ? "opponent" : "self")}" +
+                (b.piercing ? " (piercing)" : "");
+        }
+
+        private string DestructionSummary()
+        {
+            string text = "";
+            if (battleResult.destroyedDefender) text += " · Destroyed " + cards[defending].card.name;
+            if (battleResult.destroyedAttacker) text += " · Destroyed " + cards[attacking].card.name;
+            return text;
+        }
+
+        private bool BattleReward(ref string detail)
+        {
+            if (Finished || battleResult.amount == 0 || battleResult.recipient == ActivePlayer ||
+                !BattleParticipant(attacking)) return true;
+            int count = BattleDraw(attacking);
+            if (count <= 0 || HasChange(attacking, Change.Silence) ||
+                !used.Add((ActivePlayer, attacking, "lab.drawOnHit", Limit.CopyTurn))) return true;
+            if (!Draw(ActivePlayer, count))
+            {
+                detail += " · Insufficient cards for battle draw";
+                return false;
+            }
+            detail += $" · Drew {count}";
+            return true;
+        }
+
+        // Offline projections pass optional effects and resolve forced triggers on the
+        // same chain as live play. Any available opposing response makes the line conditional.
+        internal bool ProjectMandatory(ref string uncertainty)
+        {
+            int first = MandatoryBattleEffect(attacking), second = MandatoryBattleEffect(defending);
+            if (first < 0 && second < 0) return true;
+            if (first >= 0 && !TryActivate(Controller(attacking), attacking, first)) return false;
+            if (second >= 0 && !TryActivate(Controller(defending), defending, second)) return false;
+            uncertainty ??= BattleUncertainty(1 - ActivePlayer);
+            while (ChainCount > 0) if (!ResolveTop()) return false;
+            return true;
+        }
+
+        internal bool FinishProjectedBattle()
+        {
+            string uncertainty = null;
+            while (attackLive)
+            {
+                var prior = CurrentDamageStep;
+                if (!ProjectMandatory(ref uncertainty) || !AdvanceDamageStep()) return false;
+                if (prior == DamageStep.Calculation)
+                {
+                    string detail = "";
+                    if (!BattleReward(ref detail)) return false;
+                }
+            }
+            return true;
+        }
+
+        internal string LiveDamage(int attacker, int defender)
+        {
+            string detail = NextBattleWindow(attacker, defender), uncertainty = null;
+            while (attackLive)
+            {
+                if (!ProjectMandatory(ref uncertainty)) throw new InvalidOperationException("Unresolved battle trigger");
+                detail += " · " + NextBattleWindow(attacker, defender);
+            }
             return detail;
         }
 
-        private bool DamageAfterDeclaration(int attacker, int defender, string adjustments, string uncertainty,
-            bool live, out string detail, out bool verified, out int inflicted)
+        private bool DamageAfterDeclaration(string adjustments, string uncertainty, DamageStep pauseAt,
+            out string detail, out bool verified, out int inflicted)
         {
             verified = false;
             inflicted = 0;
-            int player = ActivePlayer, opponent = 1 - player;
-            bool direct = defender == -1;
-            bool defendingInDefense = !direct && InDefense(defender);
-            int attack = Attack(attacker);
-            int opposing = direct ? 0 : defendingInDefense ? Defense(defender) : Attack(defender);
-            int margin = attack - opposing;
-            bool piercing = defendingInDefense && margin > 0 && Pierces(attacker);
-            int damage = defendingInDefense && margin > 0 && !piercing ? 0 : Math.Abs(margin);
-            int recipient = margin < 0 ? player : opponent;
-            if (!ApplyBattleDamage(recipient, damage))
+            detail = "";
+            while (attackLive)
             {
-                detail = "Combatants changed before damage calculation.";
-                return false;
-            }
-            if (recipient == opponent) inflicted = damage;
-            detail = direct ? $"Direct · {attack} ATK" :
-                $"{attack} ATK vs {opposing} {(defendingInDefense ? "DEF" : "ATK")}";
-            detail += $" · {damage} damage to {(recipient == opponent ? "opponent" : "self")}" +
-                (piercing ? " (piercing)" : "") + adjustments;
-            if (!Finished)
-            {
-                // An ATK tie destroys both except at zero. Against DEF, the
-                // attacking monster survives even when its controller takes damage.
-                bool tie = !defendingInDefense && margin == 0 && attack > 0;
-                if (!direct && (margin > 0 || tie)) detail += BattleDestruction(defender);
-                if (!direct && !defendingInDefense && (margin < 0 || tie)) detail += BattleDestruction(attacker);
-
-                if (damage > 0 && recipient == opponent && StillHere(attacker, attackRevision))
+                var prior = CurrentDamageStep;
+                if (!AdvanceDamageStep()) return false;
+                if (battleResult.interrupted) { detail = "Attack stopped · combatants changed"; break; }
+                if (prior == DamageStep.Calculation)
                 {
-                    int count = BattleDraw(attacker);
-                    if (count > 0 && !HasChange(attacker, Change.Silence) &&
-                        used.Add((player, attacker, "lab.drawOnHit", Limit.CopyTurn)))
-                    {
-                        if (!Draw(player, count))
-                        {
-                            detail += " · Insufficient cards for battle draw";
-                            return false;
-                        }
-                        detail += $" · Drew {count}";
-                    }
+                    detail = DamageSummary() + adjustments;
+                    if (battleResult.recipient != ActivePlayer) inflicted = battleResult.amount;
+                    if (!BattleReward(ref detail)) return false;
                 }
-                if (!live) uncertainty ??= BattleUncertainty(opponent);
+                if (!attackLive) break;
+                if (CurrentDamageStep == DamageStep.End) detail += DestructionSummary();
+                uncertainty ??= BattleUncertainty(1 - ActivePlayer);
+                if (!ProjectMandatory(ref uncertainty)) return false;
+                if (CurrentDamageStep == pauseAt) break;
             }
             verified = uncertainty == null;
             detail += uncertainty;
@@ -152,14 +212,6 @@ namespace MistEra.Duels
             return result;
         }
 
-        private string BattleDestruction(int slot)
-        {
-            string name = cards[slot].card.name;
-            if (BattleProtected(slot) || !CanMove(slot, CardZone.Graveyard, MoveReason.Destroy))
-                return $" · {name} protected";
-            Move(slot, CardZone.Graveyard, MoveReason.Destroy);
-            return $" · Destroyed {name}";
-        }
 
         internal string BattleUncertainty(int opponent)
         {
@@ -177,7 +229,7 @@ namespace MistEra.Duels
                 for (int k = 0; k < cards[i].card.abilities.Count; k++)
                 {
                     var effect = cards[i].card.abilities[k];
-                    if (effect.timing is not (Timing.Fast or Timing.Trigger) ||
+                    if (effect.timing is not (Timing.Fast or Timing.Trigger or Timing.Response) ||
                         !Available(opponent, i, k, out _, out _)) continue;
                     if (effect.cost != null && !Exists(effect.cost, opponent, i)) continue;
                     if (effect.target != null && !Exists(effect.target, opponent, i)) continue;

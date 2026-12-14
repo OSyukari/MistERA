@@ -1,0 +1,629 @@
+{
+  "Cards": {
+    "modules": {
+      "CenturIon": {
+        "order": 190,
+        "data": [
+          {
+            "id": 15005145,
+            "name": "Centur-Ion Primera",
+            "type": "Effect Monster",
+            "tags": [
+              "CenturIon"
+            ],
+            "archetype": "Centur-Ion",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1600,
+            "def": 1600,
+            "level": 4,
+            "tuner": true,
+            "eraGender": "Female",
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "CenturIon",
+                        "exceptId": 15005145
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "deployFromBackRow",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 42493140,
+            "name": "Centur-Ion Trudea",
+            "type": "Effect Monster",
+            "tags": [
+              "CenturIon"
+            ],
+            "archetype": "Centur-Ion",
+            "race": "Pyro",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 2000,
+            "level": 4,
+            "eraGender": "Female",
+            "abilities": [
+              {
+                "id": "placePair",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Deck"
+                      ],
+                      "filter": {
+                        "tag": "CenturIon",
+                        "monster": true,
+                        "exceptId": 42493140
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "deployFromBackRow",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Source",
+                    "change": "Level",
+                    "amount": 4,
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 96030710,
+            "name": "Centur-Ion Atrii",
+            "type": "Effect Monster",
+            "tags": [
+              "CenturIon"
+            ],
+            "archetype": "Centur-Ion",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 1400,
+            "level": 4,
+            "tuner": true,
+            "eraGender": "Female",
+            "abilities": [
+              {
+                "id": "drawOnSummon",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "requires": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "CenturIon"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Draw",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "id": "deployFromBackRow",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 78888899,
+            "name": "Centur-Ion Emeth VI",
+            "type": "Effect Monster",
+            "tags": [
+              "CenturIon"
+            ],
+            "archetype": "Centur-Ion",
+            "race": "Machine",
+            "attribute": "EARTH",
+            "atk": 2000,
+            "def": 3000,
+            "level": 8,
+            "abilities": [
+              {
+                "id": "swapIn",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "opponentTurn": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "CenturIon"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "BackRow"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "deployFromBackRow",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 97698279,
+            "name": "Centur-Ion Gargoyle II",
+            "type": "Effect Monster",
+            "tags": [
+              "CenturIon"
+            ],
+            "archetype": "Centur-Ion",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 3000,
+            "level": 8,
+            "abilities": [
+              {
+                "id": "summonHand",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "CenturIon"
+                  }
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "synchroMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Hand"
+                  }
+                ]
+              },
+              {
+                "id": "deployFromBackRow",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Source",
+                    "change": "Level",
+                    "amount": -4,
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 41371602,
+            "name": "Stand Up Centur-Ion!",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "CenturIon"
+            ],
+            "archetype": "Centur-Ion",
+            "abilities": [
+              {
+                "id": "open",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "excludeSelf": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "CenturIon",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "synchro",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "synchro": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "type": "Synchro Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 77765207,
+            "name": "Emblema Oath",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "CenturIon",
+              "Emblema"
+            ],
+            "archetype": "Emblema",
+            "abilities": [
+              {
+                "id": "placeMonster",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "sharedLimit": "oath",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "CenturIon",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "setST",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "sharedLimit": "oath",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "CenturIon",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 15982593,
+            "name": "Centur-Ion Legatia",
+            "type": "Synchro Monster",
+            "tags": [
+              "CenturIon",
+              "Legatia"
+            ],
+            "archetype": "Centur-Ion",
+            "race": "Machine",
+            "attribute": "LIGHT",
+            "atk": 3500,
+            "def": 2000,
+            "level": 12,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 3,
+              "tunerCount": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": true
+                },
+                {
+                  "min": 1,
+                  "max": 2,
+                  "tuner": false
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "drawPop",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Draw",
+                    "count": 1
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "endPlace",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "CenturIon",
+                        "monster": true,
+                        "nonLink": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 71858682,
+            "name": "Centur-Ion Auxila",
+            "type": "Synchro Monster",
+            "tags": [
+              "CenturIon",
+              "Auxila"
+            ],
+            "archetype": "Centur-Ion",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 3000,
+            "level": 12,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 3,
+              "tunerCount": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": true
+                },
+                {
+                  "min": 1,
+                  "max": 2,
+                  "tuner": false
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "CenturIon"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "endPlace",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "also": [
+                        "Banished"
+                      ],
+                      "filter": {
+                        "tag": "CenturIon",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

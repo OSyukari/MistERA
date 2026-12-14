@@ -6,6 +6,8 @@ globalThis.Live = (() => {
   const bar = byId("livebar"), duel = byId("duel"), error = byId("error");
   const storageKey = "duel-lab.match.v1.";
   const modes = ["idle", "bot", "player"];
+  const timingModes = ["Auto", "All", "Off"];
+  const timing = ["Auto", "Auto"];
   const places = {ExtraDeck:"Extra deck", Graveyard:"Graveyard", Deck:"Deck", Banished:"Banished",
     Monster:"Monster zone", BackRow:"Spell / trap", Attached:"Material", Hand:"Hand"};
   const labels = ["Player 1", "Player 2"];
@@ -115,13 +117,46 @@ globalThis.Live = (() => {
   const cards = () => game.state.cards;
   const canAdvance = () => !game.finished && !playerTurn();
 
+  // Only a pass explicitly identified by the server can be automated.
+  function timingPass() {
+    if (!game || paused || game.finished || !playerTurn()) return -1;
+    const mode = timing[game.actor], pass = game.timingPass;
+    if (mode === "All" || (mode === "Auto" && game.timingAuto !== false)) return -1;
+    return Number.isInteger(pass) && pass >= 0 && game.moves[pass]?.kind === "pass" ? pass : -1;
+  }
+
+  function timingButton(p) {
+    const position = game;
+    const toggle = button("", () => {
+      if (busy || game !== position || openingDialog.open) return;
+      const prior = timingPass();
+      timing[p] = timingModes[(timingModes.indexOf(timing[p]) + 1) % timingModes.length];
+      update();
+      if (prior !== timingPass()) {
+        decision();
+        controls();
+        schedule();
+      }
+    }, "live-timing");
+    function update() {
+      toggle.textContent = timing[p];
+      toggle.dataset.timing = timing[p];
+      toggle.setAttribute("aria-label", labels[p] + " response timing · " + timing[p]);
+    }
+    toggle.title = "Response timing · Auto asks at key moments. All asks every time. Off passes optional responses.";
+    update();
+    return toggle;
+  }
+
   function button(text, click, css) {
     const node = element("button", text, css);
     node.onclick = click;
     return node;
   }
   function fail(e) {
+    const passing = timingPass() >= 0;
     paused = true;
+    if (passing) decision();
     error.textContent = e.message;
     error.hidden = false;
   }
@@ -166,24 +201,35 @@ globalThis.Live = (() => {
     timer = null;
   }
   function pause(value) {
+    const prior = timingPass();
     paused = value;
+    if (prior !== timingPass()) decision();
     controls();
     schedule();
   }
   function schedule() {
     clearTimer();
-    if (!openingDialog.open && !busy && !paused && canAdvance())
-      timer = setTimeout(() => command("step", {action:-1}), 800);
+    if (openingDialog.open || busy || paused || game.finished) return;
+    const position = game, action = timingPass();
+    if (action < 0 && !canAdvance()) return;
+    const pending = setTimeout(() => {
+      if (timer !== pending || game !== position || openingDialog.open || busy || paused ||
+          action !== timingPass()) return;
+      return command("step", {action});
+    }, action < 0 ? 800 : 0);
+    timer = pending;
   }
   function controls() {
     bar.dataset.busy = busy;
     const toggle = byId("live-pause");
     toggle.textContent = paused ? "Resume" : "Pause";
-    toggle.disabled = game.finished;
+    toggle.disabled = game.finished || (paused && busy);
+    for (const id of ["player","opponent"])
+      for (const node of byId(id).querySelectorAll(".live-timing")) node.disabled = busy || game.finished;
     byId("live-single").disabled = busy || !canAdvance();
     picker.disabled = busy || picker.length <= 1;
     status.textContent = game.finished ? "Duel ended" : busy ? "Resolving…" :
-      paused ? "Paused" : playerTurn() ? "Your move" : game.actor < 0 ? "Resolving" :
+      paused ? "Paused" : timingPass() >= 0 ? "Passing…" : playerTurn() ? "Your move" : game.actor < 0 ? "Resolving" :
       labels[game.actor] + " · " + game.modes[game.actor];
     if (game.archive?.error) status.textContent += " · Archive error";
   }
@@ -239,7 +285,7 @@ globalThis.Live = (() => {
     return command("seek", {index});
   }
   function execute(move, debug) {
-    if (busy) return;
+    if (!game || busy || timingPass() >= 0) return;
     const list = debug ? selection.debug.moves : legal();
     const action = list.indexOf(move);
     if (action < 0) return;
@@ -393,6 +439,7 @@ globalThis.Live = (() => {
       switcher.setAttribute("aria-label", labels[p] + " control · " + mode);
       switcher.title = "Cycle Idle → Bot → Player";
       seat.firstElementChild.append(switcher);
+      if (mode === "player") seat.firstElementChild.append(timingButton(p));
       seat.dataset.priority = String(game.actor === p && !game.finished);
       const hand = seat.querySelector(".hand");
       zone(hand, p, "Hand", -1);
@@ -743,6 +790,10 @@ globalThis.Live = (() => {
 
   function decision() {
     dismiss();
+    if (timingPass() >= 0) {
+      if (dragging) endDrag();
+      return ask("Passing optional response…");
+    }
     const moves = legal();
     const pass = moves.find(m => m.kind === "pass");
     const phases = moves.filter(m => m.kind === "phase");
@@ -778,7 +829,7 @@ globalThis.Live = (() => {
   }
 
   function showActions(node, c, options) {
-    if (busy) return;
+    if (busy || timingPass() >= 0) return;
     preview.hidden = true;
     bubbles.replaceChildren();
     const names = {normal:"Summon",summon:"Special summon",activate:"Activate",attack:"Attack",set:"Set",
@@ -944,7 +995,7 @@ globalThis.Live = (() => {
     node.draggable = true;
     for (const img of node.querySelectorAll("img")) img.draggable = false;
     node.ondragstart = event => {
-      if (busy) return event.preventDefault();
+      if (busy || timingPass() >= 0) return event.preventDefault();
       dismiss();
       dragging = {card:c,debug};
       event.dataTransfer.setData("text/plain", String(c.slot));

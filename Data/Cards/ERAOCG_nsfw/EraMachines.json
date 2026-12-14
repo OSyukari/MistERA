@@ -1,0 +1,1658 @@
+{
+  "Cards": {
+    "modules": {
+      "EraMachines": {
+        "order": 153,
+        "data": [
+          {
+            "id": 39901,
+            "references": {"tags": ["狂逝の機械"]},
+            "name": "ィークギア・ドリルバイブゴーレム",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 3000,
+            "def": 3000,
+            "level": 8,
+            "eraGender": "Female",
+            "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n①：自分メインフェイズ中に相手フィールドにモンスターが存在する時、手札・墓地から発動できる。\n自分・相手の墓地の牝モンスター１体を除外してこのカードを特殊召喚する。\nこの効果を発動した後、ターン終了時まで自分は「狂逝の機械」モンスターしかＥＸデッキから特殊召喚できない。\n②：このカードが戦闘で相手モンスターを破壊し墓地へ送った時に発動できる。\n破壊したモンスターを相手フィールド上に特殊召喚し、そのモンスターに媚薬カウンターを１つ置く。\nこの効果で特殊召喚したモンスターの攻撃力・守備力は０になる。\n③：このカードは１度のバトルフェイズ中にこのカードに乗っている媚薬カウンターの数＋１回まで相手モンスターに攻撃できる。\n④：１ターンに１度、自分メインフェイズにこのカードに乗っている媚薬カウンターを全て取り除き発動できる。\n取り除いた数だけ相手フィールドのカードを破壊する。\nその後、このカードに媚薬カウンターを１つ置く。",
+            "abilities": [
+              {
+                "id": "Golem",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Call",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Revive defeated monster",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSide": "Opponent",
+                "battleParticipant": true,
+                "battleDestroyed": true,
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Revive",
+                    "use": "EventCard"
+                  }
+                ]
+              },
+              {
+                "id": "Discharge",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Discharge",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "also": [
+                        "BackRow"
+                      ]
+                    }
+                  },
+                  {
+                    "$type": "Machine",
+                    "effect": "Counter"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39902,
+            "references": {"tags": ["狂逝の機械"]},
+            "name": "ィークギア・シリコンチェーンソーゴーレム",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 3000,
+            "def": 3000,
+            "level": 8,
+            "eraGender": "Female",
+            "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n①：自分メインフェイズ中に相手フィールドにモンスターが存在する時、手札・墓地から発動できる。\n自分・相手の墓地の牝モンスター１体を除外してこのカードを特殊召喚する。\nこの効果を発動した後、ターン終了時まで自分は「狂逝の機械」モンスターしかＥＸデッキから特殊召喚できない。\n②：このカードが戦闘で相手モンスターを破壊し墓地へ送った時に発動できる。\n破壊したモンスターを相手フィールド上に特殊召喚し、そのモンスターに媚薬カウンターを１つ置く。\nこの効果で特殊召喚したモンスターの効果は無効化される。\n③：このカードの攻撃力は、このカードに乗っている媚薬カウンターの数×５００アップし、\n１度のバトルフェイズ中にこのカードの媚薬カウンターの数＋１回まで相手モンスターに攻撃できる。\n④：１ターンに１度、墓地の牝モンスターを除外して発動できる、\nこのカードに媚薬カウンターを１つ置く。",
+            "abilities": [
+              {
+                "id": "Golem",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Call",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Revive defeated monster",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSide": "Opponent",
+                "battleParticipant": true,
+                "battleDestroyed": true,
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Revive",
+                    "use": "EventCard"
+                  }
+                ]
+              },
+              {
+                "id": "Charge",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Counter"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39903,
+            "name": "ィークギア・フェイクペニスポーン",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1800,
+            "def": 500,
+            "level": 4,
+            "eraGender": "Female",
+            "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが召喚・特殊召喚した場合に発動できる。\nデッキから「狂逝の機械」モンスターカード１枚を手札に加える。\n②：このカードが牝性モンスターを攻撃する場合に発動できる。\nそのモンスターを発情させる。\nその後、フィールドの「狂逝の機械」カード１枚を選び、そのカードに媚薬カウンターを１つ置く。",
+            "abilities": [
+              {
+                "id": "Search monster",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "狂逝の機械",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Charge on attack",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSelf": true,
+                "battleParticipant": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Counter",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either",
+                      "filter": {
+                        "tag": "狂逝の機械"
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "BackRow"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39904,
+            "name": "ィークギア・アクメレーザーポーン",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1600,
+            "def": 1000,
+            "level": 4,
+            "eraGender": "Female",
+            "desc": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが手札・墓地に存在し、自分フィールドに「狂逝の機械」カードが存在する場合に発動できる。\nこのカードを特殊召喚する。この効果で特殊召喚したこのカードは、素材不可を持つ。\n②：このカードが召喚・特殊召喚した場合に発動できる。\nデッキから「狂逝の機械」魔法・罠カード１枚を手札に加える。\n③：自分・相手のメインフェイズに１度、相手フィールドの表側表示モンスター１体を対象として発動できる。\nそのモンスターの攻撃力・守備力はこのカードの攻撃力分ダウンし、発情させる。\nその後、フィールドの「狂逝の機械」カードを１枚を選び、そのカードに媚薬カウンターを１つ置く。",
+            "abilities": [
+              {
+                "id": "Deploy pawn",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "狂逝の機械"
+                  },
+                  "faceUpOnField": true,
+                  "also": [
+                    "BackRow"
+                  ]
+                },
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Recruit"
+                  }
+                ]
+              },
+              {
+                "id": "Search back row",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "狂逝の機械",
+                        "spellTrap": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Laser",
+                "from": "Monster",
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Laser",
+                    "use": "Target"
+                  },
+                  {
+                    "$type": "Machine",
+                    "effect": "Counter",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either",
+                      "filter": {
+                        "tag": "狂逝の機械"
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "BackRow"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39905,
+            "name": "ィークギア・リムズカットサンドバッグ",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 500,
+            "def": 1300,
+            "level": 2,
+            "eraGender": "Female",
+            "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n①：このカードが手札・墓地に存在し、自分フィールドに「狂逝の機械」カードが存在する場合に発動できる。\nこのカードを特殊召喚する。この効果で特殊召喚したこのカードは、素材不可を持つ。\n②：このカードは攻撃誘導を持ち、このカードの戦闘で発生する自分への戦闘ダメージは０となる。\n③：自分・相手のバトルフェイズ開始時に発動できる、\n相手フィールド上の全ての牝性モンスターは攻撃回数が１回増え、攻撃表示になり、可能なら攻撃しなければならない。",
+            "abilities": [
+              {
+                "id": "Deploy pawn",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "狂逝の機械"
+                  },
+                  "faceUpOnField": true,
+                  "also": [
+                    "BackRow"
+                  ]
+                },
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Recruit"
+                  }
+                ]
+              },
+              {
+                "id": "Provoke",
+                "from": "Monster",
+                "timing": "Trigger",
+                "phase": "Battle",
+                "on": "PhaseStart",
+                "limit": "CopyTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Provoke"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39906,
+            "name": "ィークギア・ウェアドッグゴーレム",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 2600,
+            "def": 1500,
+            "level": 6,
+            "eraGender": "Female",
+            "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが墓地に存在し、相手がモンスターを特殊召喚した時発動できる、\nこのカードを墓地から特殊召喚する。この効果で特殊召喚したこのカードは、素材不可を持つ。\n②：自分フィールド上のこのカードを除外して発動できる。\n手札・墓地から「狂逝の機械偽犬兵」以外の「狂逝の機械」モンスターを１体特殊召喚し\nこの効果で特殊召喚したモンスターは発情し、媚薬カウンターが１つ置かれる。\n③：このカードが戦闘する時発動できる。\n相手フィールドの全ての性別を持つモンスターを発情させる。",
+            "abilities": [
+              {
+                "id": "Return",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Opponent",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Recruit"
+                  }
+                ]
+              },
+              {
+                "id": "Replace",
+                "from": "Monster",
+                "selfBanish": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Awaken",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "tag": "狂逝の機械",
+                        "exceptId": 39906,
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39907,
+            "references": {"cards": [139907]},
+            "name": "ィークギア・ラクシュリーメイドノイド",
+            "type": "Fusion Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 3500,
+            "def": 3400,
+            "level": 10,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "狂逝の機械",
+                      "minLevel": 8
+                    }
+                  ]
+                },
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "eraGender": "Female"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "レベル8以上の「狂逝の機械」モンスター＋牝性モンスター２体\n「狂逝の瀟洒奉仕機」は１ターンに１度、以下の方法でもEXデッキから特殊召喚できる。\n自分フィールドのレベル８の「狂逝の機械」モンスター１体と、機械族・牝性モンスター２体をリリースした時、このカードをEXデッキから特殊召喚できる。\nこのカード名の③④の効果は１ターンに１度しか発動できない。\n①：自分フィールド上の融合モンスター以外の「狂逝の機械」モンスターの攻撃力は、自分の墓地にある牝性モンスター１体につき３００アップする。\n②：自分フィールド上の融合モンスター以外の「狂逝の機械」モンスターが攻撃する時、\n相手はダメージステップ終了時まで効果を発動できない。\n③：このカードが戦闘で相手モンスターを破壊した場合、自分の墓地の「狂逝の機械」モンスター1体を対象として発動できる。\n墓地に存在する「狂逝の機械」モンスターを特殊召喚する。\n④：１ターンに１度、相手がモンスター効果が発動した場合、自分・相手の墓地から牝性モンスターを除外して発動できる。\nその発動を無効にし除外する。その後自分フィールドに「狂逝の機械雑兵」トークン（機械族・地・星2・攻/守1500）を1体特殊召喚する。",
+            "abilities": [
+              {
+                "id": "Restore",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSide": "Opponent",
+                "battleParticipant": true,
+                "battleDestroyed": true,
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "tag": "狂逝の機械",
+                    "monster": true
+                  },
+                  "faceUpOnField": true,
+                  "revivable": true
+                },
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Restore",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "Guard",
+                "from": "Monster",
+                "timing": "Response",
+                "opponentResponse": true,
+                "response": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Negate",
+                    "activation": true
+                  },
+                  {
+                    "$type": "Machine",
+                    "effect": "Guard",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 139907,
+            "name": "狂逝の機械雑兵",
+            "type": "Token",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1500,
+            "def": 1500,
+            "level": 2,
+            "eraGender": "Female",
+            "desc": "「狂逝の瀟洒奉仕機」の効果で特殊召喚されるトークン。"
+          },
+          {
+            "id": 39908,
+            "name": "ィークギア・リトセントエスコートノイド",
+            "type": "Fusion Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1900,
+            "def": 3000,
+            "level": 8,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "狂逝の機械"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "eraGender": "Female"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "「狂逝の機械」モンスター＋牝性モンスター１体\n「狂逝の寡黙剣客」は１ターンに１度、以下の方法でもEXデッキから特殊召喚できる。\n自分フィールドの「狂逝の機械」モンスター１体と、機械族・牝性モンスター１体をリリースした時、このカードをEXデッキから守備表示で特殊召喚できる。\nこのカード名の②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：表側守備表示のこのカードは攻撃誘導を持ち、１ターンに１度戦闘・効果で破壊されない。\nまた、このカードは表側守備表示のままで攻撃できる。\nその場合、このカードは守備力を攻撃力として扱いダメージ計算を行う。\n②：相手モンスターの攻撃宣言時に、自分の墓地から機械族・牝性モンスターモンスターを除外して発動できる。\nその攻撃を無効にし、守備表示にする。\n③：相手が魔法・罠カードを発動した時に手札から「狂逝の機械」カードを墓地に送り発動できる。\nその発動を無効にする。",
+            "abilities": [
+              {
+                "id": "Stop attack",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Opponent",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "race": "Machine",
+                    "eraGender": "Female"
+                  },
+                  "faceUpOnField": true
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "StopAttack",
+                    "use": "EventCard"
+                  }
+                ]
+              },
+              {
+                "id": "Negate spell or trap",
+                "from": "Monster",
+                "timing": "Response",
+                "opponentResponse": true,
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "filter": {
+                    "tag": "狂逝の機械"
+                  },
+                  "faceUpOnField": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Negate",
+                    "activation": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39909,
+            "name": "ィークギア・リビルドテックノイド",
+            "type": "Fusion Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1200,
+            "def": 2500,
+            "level": 8,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "狂逝の機械"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "eraGender": "Female"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "「狂逝の機械」モンスター＋牝性モンスター１体\n「狂逝の堕具技師」は１ターンに１度、以下の方法でもEXデッキから特殊召喚できる。\n自分フィールドの「狂逝の機械」モンスター１体と、機械族・牝性モンスター１体をリリースした時、このカードをEXデッキから特殊召喚できる。\nこのカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：1ターンに１度、このカードが特殊召喚した場合に発動できる。\n相手の手札・墓地・デッキ・EXデッキからモンスター１体を召喚条件を無視して相手フィールド上に特殊召喚する。\nその後、手札から「狂逝の機械」モンスターを１体特殊召喚し、相手フィールドの攻撃力が一番高いモンスター１体に攻撃誘導を与える。\n②：１ターンに１度、このカード以外の自分フィールドの牝性モンスターを１体を生贄にして発動できる。\n生贄にした牝性モンスターよりレベルが２高い「狂逝の機械」モンスターをデッキから特殊召喚する。\n③：自分・相手のメインフェイズに相手フィールドにのみモンスターが存在する場合、\n墓地のこのカードと自分・相手の墓地の牝性モンスター１体を除外して発動できる。\nデッキから「狂逝の機械」モンスターを特殊召喚する。",
+            "abilities": [
+              {
+                "id": "Deploy both sides",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Deploy",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Opponent",
+                      "filter": {
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Graveyard",
+                        "Deck",
+                        "ExtraDeck"
+                      ]
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "tag": "狂逝の機械",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    },
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Machine",
+                    "effect": "Attract",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent"
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "Upgrade",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Monster",
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  },
+                  "excludeSelf": true,
+                  "faceUpOnField": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Upgrade",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "狂逝の機械",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Emergency deployment",
+                "from": "Graveyard",
+                "timing": "Fast",
+                "phase": "Main",
+                "selfBanish": true,
+                "absent": {
+                  "zone": "Monster"
+                },
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  },
+                  "excludeSelf": true,
+                  "faceUpOnField": true
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "狂逝の機械",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39910,
+            "references": {"tags": ["狂逝の機械"]},
+            "name": "ィークギア・スレイヴチェインプルマシン",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 300,
+            "def": 1500,
+            "level": 6,
+            "eraGender": "Female",
+            "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分メインフェイズに、手札から発動できる、\n自分のフィールド・墓地もしくは相手墓地の牝性モンスターを効果を無効にして自分の場に特殊召喚する、\nその後このカードを特殊召喚したモンスターに装備する。\n②：フィールド・魔法罠ゾーンにこのカードが表側表示で存在する時、自分メインフェイズに発動できる\n手札・フィールド・魔法罠ゾーンのモンスターを素材に融合召喚を行う。\n③：このカードを装備したモンスターは「狂逝の機械」として扱う。",
+            "abilities": [
+              {
+                "id": "Tow",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Tow",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Monster"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Tow fusion",
+                "from": "Monster",
+                "requireFaceUp": true,
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39911,
+            "name": "ィークギア・スプレンドバトラーノイド",
+            "type": "Fusion Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1600,
+            "def": 2900,
+            "level": 10,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "狂逝の機械",
+                      "minLevel": 6
+                    }
+                  ]
+                },
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "eraGender": "Female"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "レベル６以上の「狂逝の機械」モンスター＋牝性モンスター２体\n「狂逝の淫刑機人」は１ターンに１度、以下の方法でもEXデッキから特殊召喚できる。\n自分フィールドのレベル６以上の「狂逝の機械」モンスター１体と、機械族・牝性モンスター2体をリリースした時、このカードをEXデッキから特殊召喚できる。\nこのカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分・相手メインフェイズに１度、フィールド上のモンスター１体に媚薬カウンターを１つ乗せる。\nこの時、媚薬カウンターが３つ以上であればそのモンスターを自分・相手の魔法・罠ゾーンに置き、\n「狂逝の淫罰十字架」として扱う。\n②：相手フィールド上に性別を持つモンスターが特殊召喚された時に発動できる。\nそのモンスターの効果を無効にし媚薬カウンターを１つ乗せ、ターン終了時まで特殊召喚のための素材にできない。\n③：自分・相手ターン終了時、自分・相手フィールド・魔法罠ゾーンの「狂逝の淫罰十字架」を墓地に送り発動できる。\nデッキ・手札・墓地から「狂逝の機械」モンスターを特殊召喚する。\nこの効果で特殊召喚したモンスターは墓地に送ったモンスターとしても扱う。",
+            "abilities": [
+              {
+                "id": "Cross",
+                "from": "Monster",
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Either",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Cross",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "Restrict",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Opponent",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Bind",
+                    "use": "EventCard"
+                  }
+                ]
+              },
+              {
+                "id": "Release",
+                "from": "Monster",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "BackRow",
+                  "side": "Either",
+                  "filter": {
+                    "cardId": 139911
+                  },
+                  "faceUpOnField": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Release",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "狂逝の機械",
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Hand",
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 139911,
+            "name": "狂逝の淫罰十字架",
+            "type": "Token",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 500,
+            "def": 500,
+            "level": 2,
+            "eraGender": "Female",
+            "desc": "「狂逝の淫刑機人」の効果で特殊召喚されるトークン。"
+          },
+          {
+            "id": 39912,
+            "name": "ィークギア・ドラッグプラントボックス",
+            "type": "Effect Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 800,
+            "def": 2400,
+            "level": 6,
+            "eraGender": "Female",
+            "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分フィールド上に「狂逝の機械」カードが存在する時、手札から発動できる、\n自分の手札・デッキ、もしくは相手のデッキから牝モンスターを墓地に送りこのカードを手札から特殊召喚できる、\nその後フィールド上の性別を持つモンスター全てを発情させ媚薬カウンターを１つ置く。\nこの効果で発情した「狂逝の機械」モンスターは必ず攻撃できる。\n②：自分・相手メインフェイズに発動できる、このカードに媚薬カウンターを１つ置く、\nこの時媚薬カウンターが３つ以上あれば、媚薬カウンターを全て取り除きデッキから１枚カードをドローする。\n③：このカードがモンスターゾーンに存在する状態で、相手フィールド上に牝性モンスターが召喚・特殊召喚された時、\nそのモンスターを発情させ媚薬カウンターを１つ乗せる。",
+            "abilities": [
+              {
+                "id": "Infect",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "狂逝の機械"
+                  },
+                  "faceUpOnField": true,
+                  "also": [
+                    "BackRow"
+                  ]
+                },
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Infect",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Hand"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Cycle",
+                "from": "Monster",
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Cycle"
+                  }
+                ]
+              },
+              {
+                "id": "Spread on summon",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSide": "Opponent",
+                "mandatory": true,
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Counter",
+                    "use": "EventCard"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39913,
+            "name": "ィークギア・スレイヴプレイハウスフィールド",
+            "type": "Fusion Monster",
+            "race": "Machine",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1200,
+            "def": 3500,
+            "level": 10,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "狂逝の機械"
+                    }
+                  ]
+                },
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "eraGender": "Female"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "「狂逝の機械」モンスター＋牝性モンスター2体\nこのカードは融合召喚及び以下の方法でもEXデッキから特殊召喚できる。\n自分・相手の墓地・除外された「狂逝の機械」モンスター１体と、\n自牝性モンスターを２体デッキに戻し、EXデッキから特殊召喚できる。\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが特殊召喚された時に発動できる、\n自分のデッキから「狂逝の機械」永続魔法・永続罠カード１枚を魔法・罠ゾーンに表側表示で置く。\n②：自分のターン中に相手のＬＰが１０００以下の時に発動できる。\n相手の場に相手プレイヤーを特殊召喚する。\nこの効果は、対象の相手プレイヤーに応じて失敗する場合がある。\nこの効果で特殊召喚された相手プレイヤーは、\n攻撃力・守備力は０となり、効果は無効にされ、素材にできず、全裸となり発情する。\n③：相手モンスターの攻撃宣言時、そのモンスターに媚薬カウンターを１つ乗せる。\nこの時、媚薬カウンターが３つ以上乗っていればその攻撃を無効にする。\n④：自分フィールド上に攻撃力５０００以上の「狂逝の機械」モンスターが存在する時、\n自分の表側表示の「狂逝の機械」魔法・罠カードは破壊されない。",
+            "abilities": [
+              {
+                "id": "Place continuous card",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Place",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "race": "Continuous",
+                        "tag": "狂逝の機械",
+                        "spellTrap": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Summon opposing duelist",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Avatar"
+                  }
+                ]
+              },
+              {
+                "id": "Intercept",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Opponent",
+                "mandatory": true,
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Intercept",
+                    "use": "EventCard"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79891,
+            "name": "ィークギア・スレイブカスタムプラン",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：デッキから「狂逝の機械」カードを１枚手札に加える。\nその後、自分の手札を１枚選んで捨てる。\n②：自分のメインフェイズに、墓地のこのカードを除外して発動できる。\n自分・相手のフィールドと墓地から指定された素材を除外し、\n「狂逝の機械」モンスターを融合召喚する。",
+            "abilities": [
+              {
+                "id": "Search and discard",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "狂逝の機械"
+                      },
+                      "faceUpOnField": true
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Graveyard",
+                    "reason": "Discard",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand"
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "Banish fusion",
+                "from": "Graveyard",
+                "selfBanish": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "banishMaterials": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "狂逝の機械"
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79892,
+            "name": "ィークギア・アクメマネジメント",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "desc": "このカード名の効果は１ターンに１枚しか発動できない。\n①：以下の効果から１つを選択して発動できる。\n●デッキから「狂逝の機械」モンスターを１枚墓地に送り\n自分フィールド上の機械族・牝性モンスターを１体を対象に発動できる。\nそのモンスターは発情し、攻撃力は１０００アップし、\n「狂逝の機械」カードとしても扱う。\n●自分の手札・墓地から「狂逝の機械」モンスターカードを２枚除外して発動できる。\n手札・墓地からレベル８以上の「狂逝の機械」モンスターを１体特殊召喚する。",
+            "abilities": [
+              {
+                "id": "Customize",
+                "from": "Hand",
+                "play": true,
+                "continuous": true,
+                "activationLimit": true,
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Deck",
+                  "filter": {
+                    "tag": "狂逝の機械",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "race": "Machine",
+                    "eraGender": "Female"
+                  },
+                  "faceUpOnField": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Customize",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "Extend",
+                "from": "Hand",
+                "play": true,
+                "continuous": true,
+                "activationLimit": true,
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "sharedLimit": "Customize",
+                "cost": {
+                  "zone": "Hand",
+                  "filter": {
+                    "tag": "狂逝の機械",
+                    "monster": true
+                  },
+                  "faceUpOnField": true,
+                  "also": [
+                    "Graveyard"
+                  ]
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Extend",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "minLevel": 8,
+                        "tag": "狂逝の機械",
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79893,
+            "name": "ィークギア・プリズンキャッスル",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n①：このカードの発動時の効果処理として、自分フィールドか自分・相手の墓地の牝性モンスター１体まで選び除外する。\nその後除外したモンスターのレベルと同じ数の個別カウンターをこのカードに置く。\n②：自分フィールドの「狂逝の機械」モンスターが戦闘・効果で破壊される場合、\n代わりにこのカードの個別カウンターを1つ取り除くことができる。\n③：個別カウンターが８個以上乗ったこのカードが魔法＆罠ゾーンに存在する限り、\n自分の「狂逝の機械」モンスターが戦闘を行う場合、相手はダメージステップ終了時まで相手はカードの効果を発動できない。\n④：自分のレベル８以上の「狂逝の機械」モンスターが召喚、特殊召喚された時、\nフィールド上の全ての性別を持つモンスターを発情させ、媚薬カウンターを１つ置き、このカードに個別カウンターを１つ置く。\nこの効果で発情した「狂逝の機械」モンスターは必ず攻撃できる。",
+            "abilities": [
+              {
+                "id": "Castle",
+                "from": "Hand",
+                "play": true,
+                "continuous": true,
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Castle",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Monster"
+                      ]
+                    },
+                    "optional": true
+                  }
+                ]
+              },
+              {
+                "id": "Castle counters",
+                "from": "BackRow",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSide": "Mine",
+                "requireFaceUp": true,
+                "mandatory": true,
+                "eventFilter": {
+                  "minLevel": 8,
+                  "tag": "狂逝の機械"
+                },
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Spread"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79894,
+            "name": "ィークギア・スレイブチェインパッチワーク",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n①：自分の手札1枚を墓地に送り、自分フィールドの『狂逝の機械』モンスター1体と、相手フィールドのモンスター１体を墓地に送り発動できる、\nEXデッキから「狂逝の機械」融合モンスターを特殊召喚する。\nこのカードを発動するターン終了時まで、自分フィールド上のモンスターは直接攻撃できない。",
+            "abilities": [
+              {
+                "id": "Patchwork",
+                "from": "Hand",
+                "timing": "Fast",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "excludeSelf": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "noDirectAttack": true,
+                    "fromExtra": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "狂逝の機械"
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99665,
+            "references": {"tags": ["MC"]},
+            "name": "ィークギア・プリズナーコンテナ",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "desc": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分・相手ターンに自分・相手墓地の牝モンスターを除外し発動できる、\n自分フィールド上の「狂逝の機械」モンスター１体に媚薬カウンターを２つ乗せ、効果破壊耐性を付与する。\n②：相手のバトルフェイズ中に「狂逝の機械」モンスターが戦闘する時に発動できる、\n戦闘を行う「狂逝の機械」モンスターは媚薬カウンターが１つ乗り、１度だけ戦闘・効果では破壊されない。\n③：自分メインフェイズに手札のこのカードを墓地に送り発動できる、\n自分・相手のデッキから牝モンスターを墓地に送る。\nこの効果を発動した後、ターン終了時まで自分は「狂逝の機械」モンスターしかＥＸデッキから特殊召喚できない。",
+            "abilities": [
+              {
+                "id": "Shield",
+                "from": "BackRow",
+                "timing": "Fast",
+                "continuous": true,
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "狂逝の機械",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Shield",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "Protect",
+                "from": "BackRow",
+                "timing": "Trigger",
+                "phase": "Battle",
+                "on": "Attack",
+                "opponentTurn": true,
+                "continuous": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Protect"
+                  }
+                ]
+              },
+              {
+                "id": "Mill",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Mill",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Generate MC",
+                "from": "BackRow",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "requireFaceUp": true,
+                "limit": "CopyTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Generate"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99666,
+            "references": {"tags": ["狂逝の機械", "MC"]},
+            "name": "ィークギア・スレイブチェインホール",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "archetype": "狂逝の機械",
+            "tags": [
+              "狂逝の機械",
+              "E.R.A"
+            ],
+            "desc": "このカード名の①②③の効果はそれぞれ１ターンに１度しか発動できない。\n①：自分・相手ターンにフィールド上の性別を持つモンスター１体を対象に発動できる。\nそのモンスターに媚薬カウンターを１つ乗せる。\nこの時、媚薬カウンターが３以上になればそのモンスターの効果を無効にし場の「狂逝の機械」モンスター全てに媚薬カウンターを１つ乗せる。\n②：自分・相手のバトルフェイズ開始時に発動できる、\nフィールド上の性別を持つモンスター全てに媚薬カウンターを１つ乗せ、発情させる。\n③：自分メインフェイズに手札のこのカードを墓地に送り発動できる、\n自分・相手のデッキ・ＥＸデッキから牝モンスター１体を効果を無効にして相手の場に特殊召喚する。\nこの効果で召喚されるのが牝モンスターの時、衣服は失われ、接触が可能となる。\nこの効果を発動したターン終了時まで相手は戦闘ダメージを受けない。",
+            "abilities": [
+              {
+                "id": "Trap",
+                "from": "BackRow",
+                "timing": "Fast",
+                "continuous": true,
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Either",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Trap",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "Spread",
+                "from": "BackRow",
+                "timing": "Trigger",
+                "phase": "Battle",
+                "on": "PhaseStart",
+                "continuous": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Spread"
+                  }
+                ]
+              },
+              {
+                "id": "Donate",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Donate",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "ExtraDeck"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Generate MC",
+                "from": "BackRow",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "requireFaceUp": true,
+                "limit": "CopyTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Generate"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

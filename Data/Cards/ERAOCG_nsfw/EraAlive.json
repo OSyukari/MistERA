@@ -1,0 +1,755 @@
+{
+  "Cards": {
+    "modules": {
+      "EraAlive": {
+        "order": 250,
+        "data": [
+          {
+            "id": 59645,
+            "name": "AliVe♡Twin Ki-sikil",
+            "type": "Link Monster",
+            "tags": [
+              "Live",
+              "Alive",
+              "Ki",
+              "E.R.A"
+            ],
+            "archetype": "アライブツイン",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 500,
+            "def": 0,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "eraGender": "Female",
+            "desc": "1 Level 2 \"Ki-sikil\" monster. You can place this card face-up in your Spell & Trap Zone and add 1 \"Live♥Do\" Spell from your Deck to your hand. While in the S&T Zone: draw 1 when an opponent's monster declares a direct attack; gain 1000 LP at the start of the opponent's Battle Phase if they control no monsters. If destroyed: return a \"AliVe♡Twin Ki-sikil\" from GY to Extra Deck and draw 1.",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Ki",
+                      "minLevel": 2,
+                      "maxLevel": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "place",
+                "eraEvent": "place",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "absent": {
+                  "zone": "BackRow",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "cardId": 59645
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "ifSuccess": true,
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "LiveDo",
+                        "type": "Spell Card"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "directDraw",
+                "eraEvent": "tip",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Opponent",
+                "emptyField": true,
+                "steps": [
+                  {
+                    "$type": "Draw",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "id": "battleHeal",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "Battle",
+                "opponentTurn": true,
+                "absent": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 1000
+                  }
+                ]
+              },
+              {
+                "id": "floatDraw",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "ExtraDeck"
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59646,
+            "name": "AliVe♡Twin Lil-la",
+            "type": "Link Monster",
+            "tags": [
+              "Live",
+              "Alive",
+              "Lil",
+              "E.R.A"
+            ],
+            "archetype": "アライブツイン",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 500,
+            "def": 0,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "eraGender": "Female",
+            "desc": "1 Level 2 \"Lil-la\" monster. You can place this card face-up in your Spell & Trap Zone and add 1 \"Live♥Do\" Trap from your Deck to your hand. While in the S&T Zone: destroy an opponent's monster when it declares a direct attack; inflict 1000 damage at the start of the opponent's Battle Phase if they control no monsters. If destroyed: return a \"AliVe♡Twin Lil-la\" from GY to Extra Deck and draw 1.",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Lil",
+                      "minLevel": 2,
+                      "maxLevel": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "place",
+                "eraEvent": "place",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "absent": {
+                  "zone": "BackRow",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "cardId": 59646
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "ifSuccess": true,
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "LiveDo",
+                        "type": "Trap Card"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "directDestroy",
+                "eraEvent": "tip",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Opponent",
+                "emptyField": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "EventCard",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
+              },
+              {
+                "id": "battleBurn",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "Battle",
+                "opponentTurn": true,
+                "absent": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": -1000,
+                    "opponent": true
+                  }
+                ]
+              },
+              {
+                "id": "floatDraw",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "ExtraDeck"
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59647,
+            "name": "AliVe♡Twins Ki-sikil & Lil-la",
+            "type": "Link Monster",
+            "tags": [
+              "Live",
+              "Alive",
+              "Ki",
+              "Lil",
+              "E.R.A"
+            ],
+            "archetype": "アライブツイン",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2200,
+            "def": 0,
+            "linkRating": 2,
+            "linkMarkers": 5,
+            "eraGender": "Female",
+            "specialOnly": true,
+            "desc": "Cannot be Special Summoned normally. During the End Phase, if you do not control \"AliVe♡Twin Ki-sikil\" and \"AliVe♡Twin Lil-la\", banish this card from Extra Deck to shuffle your \"Live☆Twin\" monsters from GY/Banished into the Deck.",
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Ki",
+                      "minLevel": 2,
+                      "maxLevel": 2
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Lil",
+                      "minLevel": 2,
+                      "maxLevel": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "recycle",
+                "eraEvent": "phantom",
+                "from": "ExtraDeck",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "selfBanish": true,
+                "absent": {
+                  "zone": "BackRow",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Alive"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "All",
+                    "to": "Deck",
+                    "shuffle": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "also": [
+                        "Banished"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Live",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 159647,
+            "name": "AliVe♡Twins Ki-sikil & Lil-la Token",
+            "type": "Token",
+            "tags": [
+              "Live",
+              "Alive",
+              "Ki",
+              "Lil",
+              "E.R.A"
+            ],
+            "archetype": "アライブツイン",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2200,
+            "def": 0,
+            "level": 8,
+            "eraGender": "Female",
+            "desc": "Special Summoned by the effect of \"AliVe♡Twins Ki-sikil & Lil-la\"."
+          },
+          {
+            "id": 79695,
+            "name": "AliVe♡Twin Channel",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Alive",
+              "Live",
+              "E.R.A"
+            ],
+            "archetype": "アライブツイン",
+            "desc": "When an opponent's monster declares a direct attack: your opponent loses 200 LP, and you gain 200 LP.",
+            "abilities": [
+              {
+                "id": "open",
+                "eraEvent": "channel",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 200
+                  }
+                ]
+              },
+              {
+                "id": "fee",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Opponent",
+                "emptyField": true,
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": -200,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": 200
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79696,
+            "name": "Live♥Do Price",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "LiveDo",
+              "Alive",
+              "E.R.A"
+            ],
+            "archetype": "リビドー",
+            "desc": "If you control no monsters: destroy 1 card your opponent controls, then you can draw 1 card. You can only Special Summon \"Live☆Twin\" monsters this turn. While in GY, when an opponent's monster declares a direct attack: opponent loses 200 LP, you gain 200 LP.",
+            "abilities": [
+              {
+                "id": "price",
+                "eraEvent": "price",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "emptyField": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Opponent"
+                    }
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "optional": true,
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "allow": {
+                      "tag": "Live"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "fee",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Opponent",
+                "emptyField": true,
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": -200,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": 200
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79697,
+            "name": "Live♥Do Abduction",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "LiveDo",
+              "Alive",
+              "E.R.A"
+            ],
+            "archetype": "リビドー",
+            "desc": "If you control no monsters: place 1 opponent's female monster face-up in your Spell & Trap Zone; you can only Special Summon \"Live☆Twin\" monsters this turn. During your End Phase: return this card from GY to Deck, banish 1 non-\"Live☆Twin\" female monster from your S&T Zone, and gain 1000 LP.",
+            "abilities": [
+              {
+                "id": "abduct",
+                "eraEvent": "abduct",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "emptyField": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "takeControl": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "faceUp": true,
+                      "filter": {
+                        "eraGender": "Female"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "allow": {
+                      "tag": "Live"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "dump",
+                "eraEvent": "dump",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "sharedLimit": "abduct",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "ownTurn": true,
+                "requires": {
+                  "zone": "BackRow",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "eraGender": "Female",
+                    "withoutTag": "Live"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Deck",
+                    "shuffle": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "BackRow",
+                      "side": "Mine",
+                      "faceUp": true,
+                      "filter": {
+                        "eraGender": "Female",
+                        "withoutTag": "Live"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": 1000,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "fee",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Opponent",
+                "emptyField": true,
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": -200,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": 200
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99696,
+            "name": "Live♥Do Death★Troy",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "LiveDo",
+              "Alive",
+              "E.R.A"
+            ],
+            "archetype": "リビドー",
+            "desc": "When you take battle damage from an opponent's direct attack: destroy the attacking monster, inflict 1500 damage to your opponent, and gain 1500 LP. While in GY, when an opponent's monster declares a direct attack: opponent loses 200 LP, you gain 200 LP.",
+            "abilities": [
+              {
+                "id": "trojan",
+                "eraEvent": "trojan",
+                "from": "BackRow",
+                "play": true,
+                "dispose": true,
+                "emptyField": true,
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "BattleDamage",
+                "eventSide": "Opponent",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "EventCard",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": -1500,
+                    "opponent": true,
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": 1500,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "fee",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Opponent",
+                "emptyField": true,
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": -200,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": 200
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99697,
+            "name": "Live♥Do Temptation",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "LiveDo",
+              "Alive",
+              "E.R.A"
+            ],
+            "archetype": "リビドー",
+            "desc": "If you control no monsters: target 1 face-up monster your opponent controls; negate its effects and it loses 2000 ATK until the end of this turn. While in GY, when an opponent's monster declares a direct attack: opponent loses 200 LP, you gain 200 LP.",
+            "abilities": [
+              {
+                "id": "tempt",
+                "eraEvent": "tempt",
+                "from": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "emptyField": true,
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Attack",
+                    "amount": -2000
+                  }
+                ]
+              },
+              {
+                "id": "fee",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Attack",
+                "eventSide": "Opponent",
+                "emptyField": true,
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": -200,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": 200
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

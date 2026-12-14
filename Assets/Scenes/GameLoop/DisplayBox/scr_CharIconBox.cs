@@ -14,6 +14,8 @@ public class scr_CharIconBox : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public TextMeshProUGUI picture_AA;
     public Image picture;
     public RectTransform pictureBox;
+    // Card thumbnails only need the actor's icon handler, never room stats or observers.
+    [SerializeField] private AspectRatioFitter cardIconFitter;
 
     public TextMeshProUGUI nameBox;
     private RectTransform aaBox;
@@ -33,6 +35,7 @@ public class scr_CharIconBox : MonoBehaviour, IPointerEnterHandler, IPointerExit
     // Start is called before the first frame update
     private void Awake()
     {
+        if (cardIconFitter != null) return;
         thisBox = this.GetComponent<RectTransform>();
 
         internalSizeY = thisBox.sizeDelta.y;
@@ -238,6 +241,7 @@ public class scr_CharIconBox : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void OnDestroy()
     {
+        if (cardIconFitter != null) return;
         //Debug.Log("Destroy");
         scr_System_CampaignManager.current.Observer_CurrentTarget -= ReadCurrentChar;
         scr_UpdateHandler.current.Observer_PostUpdateTime_3 -= OnPostUpdateTime3;
@@ -332,11 +336,39 @@ public class scr_CharIconBox : MonoBehaviour, IPointerEnterHandler, IPointerExit
             StopCoroutine(currentlyRunning);
             currentlyRunning = null;
         }
-        currentlyRunning = StartCoroutine(routine);
+        currentlyRunning = StartCoroutine(cardIconFitter != null ? DrawCardIcon(routine) : routine);
+    }
+
+    public void BindCardIcon(Character_Trainable actor)
+    {
+        chara = actor;
+        currentHandler = null;
+        picture.enabled = false;
+        cardIconFitter.enabled = false;
+        if (isActiveAndEnabled) actor.PortraitManager.DrawIcon(this);
+    }
+
+    private IEnumerator DrawCardIcon(IEnumerator draw)
+    {
+        yield return draw;
+        // Icon handlers apply the room's native size and offsets as they finish loading.
+        // The card's own fitter takes over only after that work has completed.
+        var sprite = picture.sprite;
+        if (sprite == null || sprite.rect.height <= 0) yield break;
+        picture.rectTransform.localScale = Vector3.one;
+        cardIconFitter.aspectRatio = sprite.rect.width / sprite.rect.height;
+        cardIconFitter.enabled = true;
+        picture.enabled = true;
     }
 
     private void OnEnable()
     {
+        if (cardIconFitter != null)
+        {
+            // Deactivating a pooled tile interrupts an in-flight icon load.
+            if (chara != null && !picture.enabled) BindCardIcon(chara);
+            return;
+        }
         if (this.currentIcon != "")
         {
            // Debug.Log($"OnEnable {this.currentIcon} reset");

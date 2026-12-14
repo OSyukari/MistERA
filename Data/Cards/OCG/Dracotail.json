@@ -1,0 +1,1005 @@
+{
+  "Cards": {
+    "modules": {
+      "Dracotail": {
+        "order": 110,
+        "data": [
+          {
+            "id": 75003700,
+            "name": "Dracotail Lukias",
+            "type": "Effect Monster",
+            "tags": [
+              "Dracotail"
+            ],
+            "race": "Spellcaster",
+            "attribute": "EARTH",
+            "atk": 1800,
+            "def": 700,
+            "level": 4,
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "monster": true,
+                        "exceptId": 75003700
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "set",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "fusionMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 1498449,
+            "name": "Dracotail Faimena",
+            "type": "Effect Monster",
+            "tags": [
+              "Dracotail"
+            ],
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 1300,
+            "def": 2500,
+            "level": 5,
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Fusion Monster",
+                        "tag": "Dracotail"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "set",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "fusionMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 7375867,
+            "name": "Dracotail Mululu",
+            "type": "Effect Monster",
+            "tags": [
+              "Dracotail"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1100,
+            "def": 1500,
+            "level": 3,
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "type": "Fusion Monster"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "set",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "fusionMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "spellTrap": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Choose",
+                    "change": "Silence",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "faceUp": true,
+                      "silenceable": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 44482554,
+            "name": "Dracotail Pan",
+            "type": "Effect Monster",
+            "tags": [
+              "Dracotail"
+            ],
+            "race": "Dragon",
+            "attribute": "WIND",
+            "atk": 2700,
+            "def": 1700,
+            "level": 7,
+            "abilities": [
+              {
+                "id": "set",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "fusionMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "spellTrap": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSide": "Mine",
+                "exceptDamageStep": true,
+                "destroyedOther": true,
+                "eventFilter": {
+                  "type": "Fusion Monster"
+                },
+                "requires": {
+                  "zone": "Graveyard",
+                  "excludeSelf": true,
+                  "revivable": true,
+                  "filter": {
+                    "tag": "Dracotail",
+                    "type": "Effect Monster"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Deck"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "excludeSelf": true,
+                      "revivable": true,
+                      "filter": {
+                        "tag": "Dracotail",
+                        "type": "Effect Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 84477320,
+            "name": "Dracotail Phryxul",
+            "type": "Effect Monster",
+            "tags": [
+              "Dracotail"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 1500,
+            "level": 2,
+            "abilities": [
+              {
+                "id": "revive",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "revivable": true,
+                  "filter": {
+                    "tag": "Dracotail",
+                    "monster": true,
+                    "exceptId": 84477320
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "set",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "fusionMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 70871153,
+            "name": "Dracotail Urgula",
+            "type": "Effect Monster",
+            "tags": [
+              "Dracotail"
+            ],
+            "race": "Dragon",
+            "attribute": "FIRE",
+            "atk": 2400,
+            "def": 1000,
+            "level": 6,
+            "abilities": [
+              {
+                "id": "set",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "fusionMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "spellTrap": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "BackRow",
+                      "side": "Either"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "excludeSelf": true,
+                  "filter": {
+                    "tag": "Dracotail",
+                    "race": "Spellcaster",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Deck",
+                    "reason": "Move"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6153210,
+            "name": "Ketu Dracotail",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Dracotail"
+            ],
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Fusion Monster",
+                        "tag": "Dracotail"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 32548318,
+            "name": "Rahu Dracotail",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Dracotail"
+            ],
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "useDeck": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "type": "Fusion Monster"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 5431722,
+            "name": "Dracotail Flame",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Dracotail"
+            ],
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "target": {
+                  "zone": "BackRow",
+                  "side": "Either",
+                  "faceUp": true,
+                  "filter": {
+                    "type": "Spell Card"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "also": [
+                        "Banished"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "exceptId": 5431722
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 69932023,
+            "name": "Dracotail Horn",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Dracotail"
+            ],
+            "abilities": [
+              {
+                "id": "bounce",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Either",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "also": [
+                        "Banished"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Dracotail",
+                        "exceptId": 69932023
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 80208225,
+            "name": "Dracotail Sting",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Dracotail"
+            ],
+            "abilities": [
+              {
+                "id": "banish",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Dracotail",
+                    "kind": "Sting"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "also": [
+                        "Banished"
+                      ],
+                      "side": "Mine",
+                      "faceUp": true,
+                      "filter": {
+                        "tag": "Dracotail",
+                        "exceptId": 80208225
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 33760966,
+            "name": "Dracotail Arthalion",
+            "type": "Fusion Monster",
+            "tags": [
+              "Dracotail"
+            ],
+            "race": "Dragon",
+            "attribute": "EARTH",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 128,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Dracotail",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 127,
+                  "anyOf": [
+                    {
+                      "monster": true
+                    }
+                  ]
+                }
+              ],
+              "maxOutsideHand": 1,
+              "outsideHandTag": "Dracotail"
+            },
+            "abilities": [
+              {
+                "id": "bounce",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "Graveyard"
+                  ],
+                  "side": "Either",
+                  "faceDownOr": true,
+                  "filter": {
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Dracotail",
+                    "kind": "Bounce"
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "MonstersSentTogether",
+                "exceptDamageStep": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "banishOnLeave": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79755671,
+            "name": "Dracotail Gulamel",
+            "type": "Fusion Monster",
+            "tags": [
+              "Dracotail"
+            ],
+            "race": "Spellcaster",
+            "attribute": "WATER",
+            "atk": 2800,
+            "def": 2300,
+            "level": 7,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Dracotail",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "destroy",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "MonstersSentTogether",
+                "exceptDamageStep": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "banishOnLeave": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 42125140,
+            "name": "Dracotail Shaurus",
+            "type": "Fusion Monster",
+            "tags": [
+              "Dracotail"
+            ],
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2400,
+            "def": 1500,
+            "level": 6,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Dracotail",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "shuffle",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Dracotail"
+                  }
+                },
+                "secondTarget": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "shuffle": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "SecondTarget",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "shuffle": true
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "MonstersSentTogether",
+                "exceptDamageStep": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "banishOnLeave": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

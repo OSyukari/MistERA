@@ -48,12 +48,20 @@ namespace MistEra.Duels
         {
             var c = cards[i];
             if (CurrentPhase != Phase.Main || ChainCount != 0 || c.player != ActivePlayer ||
-                c.zone != CardZone.Monster || !c.up || c.card.linkRating > 0 || c.entered == Turn ||
+                c.zone != CardZone.Monster || !c.up && defense || c.card.linkRating > 0 || c.entered == Turn ||
                 c.changed == Turn || c.defending == defense || attackers.Contains((i,c.revision))) return false;
+            bool flip = !c.up;
+            c.up = true;
             c.defending = defense;
             c.changed = Turn;
             cards[i] = c;
             events.Clear();
+            if (flip)
+            {
+                BattleEvent(DuelEvent.Flipped, i);
+                BattleEvent(DuelEvent.Summoned, i);
+                summoned[c.player]++;
+            }
             return true;
         }
 
@@ -73,7 +81,8 @@ namespace MistEra.Duels
     internal enum TurnKind { Deploy, Change, Battle, Attack, Trigger, SecondMain }
 
     internal sealed record TurnAction(TurnKind Kind, int Slot = -1, int Target = -1, bool Defense = false,
-        ComboPlay Summon = null, int[] Attackers = null, string Detail = "", bool Verified = true, int Damage = 0)
+        ComboPlay Summon = null, int[] Attackers = null, string Detail = "", bool Verified = true, int Damage = 0,
+        DamageStep PauseAt = DamageStep.None)
     {
         internal ComboPlay Play() => new ComboPlay { turnAction = this, source = Slot };
 
@@ -89,7 +98,8 @@ namespace MistEra.Duels
                         if (!s.ChooseAttack(Attackers[n], prior[n])) return false;
                     return true;
                 case TurnKind.Change: return s.ChangeStance(Slot, Defense);
-                case TurnKind.Trigger: return s.CurrentPhase == Phase.Battle && Summon.Replay(s);
+                case TurnKind.Trigger: return s.CurrentPhase == Phase.Battle && Summon.Replay(s) &&
+                    s.FinishProjectedBattle();
                 case TurnKind.Battle:
                     if (s.Turn == 1 || s.CurrentPhase != Phase.Main || s.InSecondMain) return false;
                     s.BeginPhase(Phase.Battle);
@@ -99,7 +109,7 @@ namespace MistEra.Duels
                     s.BeginPhase(Phase.Main);
                     return true;
                 case TurnKind.Attack:
-                    return s.Fight(Slot, Target, out var detail, out var verified, out var damage) &&
+                    return s.Fight(Slot, Target, out var detail, out var verified, out var damage, PauseAt) &&
                         detail == Detail && verified == Verified && damage == Damage;
                 default: return false;
             }

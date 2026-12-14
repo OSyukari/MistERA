@@ -1,0 +1,1094 @@
+{
+  "Cards": {
+    "modules": {
+      "EraCrysisters": {
+        "order": 260,
+        "data": [
+          {
+            "id": 39780,
+            "name": "Crysister Elis",
+            "type": "Effect Monster",
+            "tags": [
+              "Crysisters",
+              "Sister",
+              "Elis",
+              "E.R.A"
+            ],
+            "archetype": "クライシスター",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 500,
+            "level": 4,
+            "eraGender": "Female",
+            "desc": "If Normal or Special Summoned: add 1 \"Crysister\" or \"Evil Spirit\" Spell from your Deck or GY to hand, then if \"Evil Spirit of Asmodeus\" is in your GY, inflict 800 damage. If sent to GY as Synchro Material: return 1 card your opponent controls to Deck.",
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "anyTag": [
+                          "Crysisters",
+                          "EvilSpirit"
+                        ],
+                        "type": "Spell Card"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": -800,
+                    "opponent": true,
+                    "ifSuccess": true,
+                    "optional": true
+                  }
+                ]
+              },
+              {
+                "id": "spin",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "synchroMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "shuffle": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Opponent"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39781,
+            "name": "Crysister Stella",
+            "type": "Effect Monster",
+            "tags": [
+              "Crysisters",
+              "Sister",
+              "Stella",
+              "E.R.A"
+            ],
+            "archetype": "クライシスター",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 300,
+            "level": 4,
+            "eraGender": "Female",
+            "desc": "If Normal or Special Summoned: discard 1 card; Special Summon 1 \"Elis\" monster from your Deck or GY. If sent to GY as Synchro Material: Special Summon 1 \"Sophia\" monster from your Deck or GY.",
+            "abilities": [
+              {
+                "id": "summonElis",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine"
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "Elis",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "summonSophia",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "synchroMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "Sophia",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39782,
+            "name": "Crysister Sophia",
+            "type": "Effect Monster",
+            "tags": [
+              "Crysisters",
+              "Sister",
+              "Sophia",
+              "E.R.A"
+            ],
+            "archetype": "クライシスター",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 100,
+            "level": 4,
+            "eraGender": "Female",
+            "desc": "If Normal or Special Summoned: Special Summon 1 \"Irene\" monster from your Deck or GY. If sent to GY as Synchro Material: return 1 monster from your opponent's GY to Deck.",
+            "abilities": [
+              {
+                "id": "summonIrene",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "Irene",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "returnGrave",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "synchroMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "shuffle": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Opponent",
+                      "filter": {
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39783,
+            "name": "Crysister Irene",
+            "type": "Effect Monster",
+            "tags": [
+              "Crysisters",
+              "Sister",
+              "Irene",
+              "E.R.A"
+            ],
+            "archetype": "クライシスター",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 400,
+            "level": 4,
+            "eraGender": "Female",
+            "desc": "If Normal or Special Summoned: Set 1 \"Evil Spirit\" Trap from your Deck or GY. If sent to GY as Synchro Material: add 1 \"Elis\" monster from your Deck or GY to hand.",
+            "abilities": [
+              {
+                "id": "setTrap",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "EvilSpirit",
+                        "type": "Trap Card"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "addElis",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "synchroMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "Elis",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59780,
+            "name": "Crysister Martha",
+            "type": "Synchro Monster",
+            "tags": [
+              "Crysisters",
+              "Sister",
+              "Martha",
+              "EvilSpirit",
+              "E.R.A"
+            ],
+            "archetype": "クライシスター",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2600,
+            "def": 1800,
+            "level": 8,
+            "tuner": true,
+            "eraGender": "Female",
+            "desc": "1 LIGHT Fiend Tuner + 1+ non-Tuner LIGHT Spellcaster monsters. Treated as an \"Evil Spirit\" Tuner. If Synchro Summoned: Special Summon 1 \"Elis\" monster from Deck or GY. During opponent's Main Phase (Quick Effect): Synchro Summon 1 \"Catharsister\" monster. If you control 2+ \"Catharsister\" Synchro Monsters: Special Summon this card from GY.",
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 3,
+              "tunerCount": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": true,
+                  "anyOf": [
+                    {
+                      "race": "Fiend",
+                      "attribute": "LIGHT"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 2,
+                  "tuner": false,
+                  "anyOf": [
+                    {
+                      "race": "Spellcaster",
+                      "attribute": "LIGHT"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "callElis",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "tag": "Elis",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "quickSynchro",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "opponentTurn": true,
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "synchro": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Catharsisters",
+                        "type": "Synchro Monster"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Catharsisters",
+                    "type": "Synchro Monster"
+                  }
+                },
+                "minimum": 2,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59781,
+            "name": "Catharsister Elistella",
+            "type": "Synchro Monster",
+            "tags": [
+              "Catharsisters",
+              "Crysisters",
+              "E.R.A"
+            ],
+            "archetype": "カタルシスター",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 2500,
+            "level": 12,
+            "eraGender": "Female",
+            "desc": "1 \"Evil Spirit\" Tuner + 1+ non-Tuner LIGHT Spellcaster monsters. If Synchro Summoned or during your Main Phase: place 1 \"Evil Spirit\" S/T from your GY or 1 monster from opponent's GY face-up in your S&T Zone. When opponent activates an effect: send 1 \"Evil Spirit\" or monster card from your S&T Zone to GY; return 1 opponent's field card and 1 GY card to Deck.",
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 4,
+              "tunerCount": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": true,
+                  "anyOf": [
+                    {
+                      "tag": "EvilSpirit"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 3,
+                  "tuner": false,
+                  "anyOf": [
+                    {
+                      "race": "Spellcaster",
+                      "attribute": "LIGHT"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "captureGrave",
+                "eraEvent": "capture",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "takeControl": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "anyTag": [
+                          "EvilSpirit"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "spinResponse",
+                "eraEvent": "service",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "opponentResponse": true,
+                "cost": {
+                  "zone": "BackRow",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "anyTag": [
+                      "EvilSpirit"
+                    ]
+                  }
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "shuffle": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow",
+                        "Graveyard"
+                      ],
+                      "side": "Opponent"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59782,
+            "name": "Catharsister Sophirene",
+            "type": "Synchro Monster",
+            "tags": [
+              "Catharsisters",
+              "Crysisters",
+              "E.R.A"
+            ],
+            "archetype": "カタルシスター",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 3000,
+            "level": 12,
+            "eraGender": "Female",
+            "desc": "1 \"Evil Spirit\" Tuner + 1+ non-Tuner LIGHT Spellcaster monsters. During Main Phase (Quick Effect): place 1 opponent's monster face-up in your S&T Zone. When opponent activates an effect: send 1 card from your S&T Zone to GY; negate the activation and return it to Deck.",
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 4,
+              "tunerCount": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": true,
+                  "anyOf": [
+                    {
+                      "tag": "EvilSpirit"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 3,
+                  "tuner": false,
+                  "anyOf": [
+                    {
+                      "race": "Spellcaster",
+                      "attribute": "LIGHT"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "abductField",
+                "eraEvent": "capture",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "takeControl": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "faceUp": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "negateSpin",
+                "eraEvent": "service",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "opponentResponse": true,
+                "cost": {
+                  "zone": "BackRow",
+                  "side": "Mine",
+                  "faceUp": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Negate",
+                    "activation": true,
+                    "destroy": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59783,
+            "name": "Catharsister Marfas",
+            "type": "XYZ Monster",
+            "tags": [
+              "Catharsisters",
+              "Crysisters",
+              "E.R.A"
+            ],
+            "archetype": "カタルシスター",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 3600,
+            "def": 2600,
+            "level": 12,
+            "eraGender": "Female",
+            "desc": "2 Level 12 \"Catharsister\" monsters. Quick Effect: detach 1 material; banish 1 card on opponent's field or GY. At the end of the Battle Phase: return this card to Extra Deck and Special Summon 2 \"Catharsister\" Synchro Monsters from your GY.",
+            "recipe": {
+              "kind": "Xyz",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "tag": "Catharsisters",
+                      "minLevel": 12,
+                      "maxLevel": 12
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "banish",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "cost": {
+                  "zone": "Attached",
+                  "attachedToSelf": true
+                },
+                "payTo": "Graveyard",
+                "detach": 1,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow",
+                        "Graveyard"
+                      ],
+                      "side": "Opponent"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "split",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "requires": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Catharsisters",
+                    "type": "Synchro Monster"
+                  }
+                },
+                "minimum": 2,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "ExtraDeck"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Catharsisters",
+                        "type": "Synchro Monster"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Catharsisters",
+                        "type": "Synchro Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79780,
+            "name": "Evil Spirit of Asmodeus",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "EvilSpirit",
+              "Crysisters",
+              "E.R.A"
+            ],
+            "archetype": "悪霊",
+            "attribute": "LIGHT",
+            "atk": 900,
+            "def": 900,
+            "level": 4,
+            "tuner": true,
+            "eraGender": "Male",
+            "desc": "Special Summon this card as a Level 4 LIGHT Fiend Tuner (ATK 900/DEF 900), your opponent gains 800 LP, then you can return 1 LIGHT Spellcaster from hand to Deck and draw 2 cards. You can only Special Summon LIGHT monsters from Extra Deck this turn.",
+            "abilities": [
+              {
+                "id": "manifest",
+                "eraEvent": "manifest",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": 800,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "shuffle": true,
+                    "optional": true,
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "race": "Spellcaster",
+                        "attribute": "LIGHT"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 2,
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "attribute": "LIGHT"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79781,
+            "name": "Exosister Luxuria",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Crysisters",
+              "E.R.A"
+            ],
+            "archetype": "クライシスター",
+            "desc": "Pay 800 LP: send 1 \"Martha\" monster from Extra Deck to GY; Special Summon 1 Level 4 LIGHT Spellcaster \"Crysister\" monster from your Deck.",
+            "abilities": [
+              {
+                "id": "corrupt",
+                "eraEvent": "corrupt",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "payLife": 800,
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "ExtraDeck",
+                  "filter": {
+                    "tag": "Martha"
+                  }
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Crysisters",
+                        "race": "Spellcaster",
+                        "attribute": "LIGHT",
+                        "minLevel": 4,
+                        "maxLevel": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79782,
+            "name": "Exosister Pollute",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Crysisters",
+              "E.R.A"
+            ],
+            "archetype": "クライシスター",
+            "desc": "Pay 800 LP: return 2 \"Crysister\" monsters from your GY to Deck; Special Summon 1 \"Catharsister\" Synchro Monster from your Extra Deck. You can only Special Summon LIGHT monsters from Extra Deck this turn.",
+            "abilities": [
+              {
+                "id": "pollute",
+                "eraEvent": "pollute",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "payLife": 800,
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "tag": "Crysisters",
+                    "monster": true
+                  }
+                },
+                "minimum": 2,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "shuffle": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Crysisters",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "shuffle": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Crysisters",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "fromExtra": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Catharsisters",
+                        "type": "Synchro Monster"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "attribute": "LIGHT"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99780,
+            "name": "Evil Spirit of Malphas",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "EvilSpirit",
+              "Crysisters",
+              "E.R.A"
+            ],
+            "archetype": "悪霊",
+            "attribute": "LIGHT",
+            "atk": 900,
+            "def": 900,
+            "level": 4,
+            "tuner": true,
+            "eraGender": "Male",
+            "desc": "Special Summon this card as a Level 4 LIGHT Fiend Tuner (ATK 900/DEF 900), opponent gains 800 LP, then you can Synchro Summon 1 \"Catharsister\" monster.",
+            "abilities": [
+              {
+                "id": "manifest",
+                "eraEvent": "manifest",
+                "from": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": 800,
+                    "opponent": true
+                  },
+                  {
+                    "$type": "Fusion",
+                    "synchro": true,
+                    "use": "Choose",
+                    "optional": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Catharsisters",
+                        "type": "Synchro Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99781,
+            "name": "Evil Spirit Feedback",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "EvilSpirit",
+              "Crysisters",
+              "E.R.A"
+            ],
+            "archetype": "悪霊",
+            "desc": "Place 1 \"Evil Spirit\" S/T from your GY face-up in your S&T Zone, then return 1 card your opponent controls to Deck. During your Main Phase: banish this card from GY; Special Summon 1 face-up \"Evil Spirit\" S/T from your S&T Zone as a Tuner.",
+            "abilities": [
+              {
+                "id": "feedback",
+                "eraEvent": "feedback",
+                "from": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "tag": "EvilSpirit"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "EvilSpirit"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "shuffle": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Opponent"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "awaken",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "selfBanish": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "BackRow",
+                      "faceUp": true,
+                      "filter": {
+                        "tag": "EvilSpirit"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

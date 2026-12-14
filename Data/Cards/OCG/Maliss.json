@@ -1,0 +1,1049 @@
+{
+  "Cards": {
+    "modules": {
+      "Maliss": {
+        "order": 120,
+        "data": [
+          {
+            "id": 32061192,
+            "name": "Maliss <P> Dormouse",
+            "type": "Effect Monster",
+            "tags": [
+              "Maliss"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 900,
+            "def": 300,
+            "level": 3,
+            "abilities": [
+              {
+                "id": "banish",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Maliss",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "return",
+                "from": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Banished",
+                "eventSelf": true,
+                "payLife": 300,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "type": "Link Monster"
+                    }
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "ProtectEffectDestroy",
+                "sourceZone": "Monster",
+                "targetSide": "Either",
+                "targetPointer": true,
+                "targetFilter": {
+                  "type": "Link Monster",
+                  "tag": "Maliss"
+                }
+              }
+            ]
+          },
+          {
+            "id": 69272449,
+            "name": "Maliss <P> White Rabbit",
+            "type": "Effect Monster",
+            "tags": [
+              "Maliss"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 1200,
+            "def": 300,
+            "level": 3,
+            "abilities": [
+              {
+                "id": "set",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "differentFromGrave": true,
+                      "filter": {
+                        "tag": "Maliss",
+                        "type": "Trap Card"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "return",
+                "from": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Banished",
+                "eventSelf": true,
+                "payLife": 300,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "type": "Link Monster"
+                    }
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "ZeroBattleDamage",
+                "sourceZone": "Monster",
+                "targetSide": "Either",
+                "targetPointer": true,
+                "targetFilter": {
+                  "type": "Link Monster",
+                  "tag": "Maliss"
+                }
+              }
+            ]
+          },
+          {
+            "id": 96676583,
+            "name": "Maliss <P> Chessy Cat",
+            "type": "Effect Monster",
+            "tags": [
+              "Maliss"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 1500,
+            "def": 300,
+            "level": 3,
+            "abilities": [
+              {
+                "id": "draw",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Maliss"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 2,
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "return",
+                "from": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Banished",
+                "eventSelf": true,
+                "payLife": 300,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "type": "Link Monster"
+                    }
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "BattleDestroyBanish",
+                "sourceZone": "Monster",
+                "targetSide": "Either",
+                "targetPointer": true,
+                "targetFilter": {
+                  "type": "Link Monster",
+                  "tag": "Maliss"
+                }
+              }
+            ]
+          },
+          {
+            "id": 20938824,
+            "name": "Maliss <P> March Hare",
+            "type": "Effect Monster",
+            "tags": [
+              "Maliss"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 600,
+            "def": 300,
+            "level": 3,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "side": "Mine",
+                      "excludeSelf": true,
+                      "filter": {
+                        "tag": "Maliss"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Banished",
+                "eventSelf": true,
+                "payLife": 300,
+                "target": {
+                  "zone": "Banished",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Maliss",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "PreventOpponentTarget",
+                "sourceZone": "Monster",
+                "targetSide": "Either",
+                "targetPointer": true,
+                "targetFilter": {
+                  "type": "Link Monster",
+                  "tag": "Maliss"
+                }
+              }
+            ]
+          },
+          {
+            "id": 68337209,
+            "name": "Maliss in Underground",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "Maliss"
+            ],
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Hand",
+                        "Graveyard"
+                      ],
+                      "side": "Mine",
+                      "excludeSelf": true,
+                      "filter": {
+                        "tag": "Maliss"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "AttackBonus",
+                "sourceZone": "BackRow",
+                "targetSide": "Mine",
+                "stack": false,
+                "amount": 3000,
+                "targetFilter": {
+                  "type": "Link Monster",
+                  "tag": "Maliss"
+                },
+                "minDistinctBanished": 3,
+                "banishedFilter": {
+                  "type": "Trap Card",
+                  "tag": "Maliss"
+                }
+              }
+            ]
+          },
+          {
+            "id": 93453053,
+            "name": "Maliss in the Mirror",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Maliss"
+            ],
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "silenceable": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Monster"
+                      ],
+                      "side": "Mine",
+                      "faceUpOnField": true,
+                      "filter": {
+                        "tag": "Maliss",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence",
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Banished",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Maliss"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Banished",
+                    "reason": "Banish"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Maliss"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 20726052,
+            "name": "Maliss <C> GWC-06",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Maliss"
+            ],
+            "abilities": [
+              {
+                "id": "revive",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Banished",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "side": "Mine",
+                      "revivable": true,
+                      "filter": {
+                        "tag": "Maliss",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Gwc",
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "reviveFast",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "sharedLimit": "revive",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "allowSetTurn": true,
+                "dispose": true,
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Maliss"
+                  }
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Banished",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "side": "Mine",
+                      "revivable": true,
+                      "filter": {
+                        "tag": "Maliss",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Gwc",
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 94722358,
+            "name": "Maliss <C> MTP-07",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Maliss"
+            ],
+            "abilities": [
+              {
+                "id": "search",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Maliss",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Either"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "searchFast",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "sharedLimit": "search",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "allowSetTurn": true,
+                "dispose": true,
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Maliss"
+                  }
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Maliss",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Either"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 57111661,
+            "name": "Maliss <C> TB-11",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Maliss"
+            ],
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "fromExtra": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "ExtraDeck"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Maliss",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "summonFast",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "sharedLimit": "summon",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "allowSetTurn": true,
+                "dispose": true,
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Maliss"
+                  }
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "fromExtra": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "ExtraDeck"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Maliss",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 68059897,
+            "name": "Maliss <Q> Red Ransom",
+            "type": "Link Monster",
+            "tags": [
+              "Maliss"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2300,
+            "linkRating": 3,
+            "linkMarkers": 42,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Maliss",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 2
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Maliss",
+                        "type": "Spell Card"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "return",
+                "from": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Banished",
+                "eventSelf": true,
+                "payLife": 900,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "race": "Cyberse",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "SwapStats",
+                "sourceZone": "Monster",
+                "targetSide": "Opponent",
+                "requireSourcePoints": true,
+                "targetNonNormalNonLink": true
+              }
+            ]
+          },
+          {
+            "id": 95454996,
+            "name": "Maliss <Q> White Binder",
+            "type": "Link Monster",
+            "tags": [
+              "Maliss"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2300,
+            "linkRating": 3,
+            "linkMarkers": 168,
+            "recipe": {
+              "kind": "Link",
+              "min": 2,
+              "max": 3,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Maliss",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 2
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "banish",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either"
+                },
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Binder"
+                  }
+                ]
+              },
+              {
+                "id": "set",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Maliss",
+                        "type": "Trap Card"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "return",
+                "from": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Banished",
+                "eventSelf": true,
+                "payLife": 900,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 21848500,
+            "name": "Maliss <Q> Hearts Crypter",
+            "type": "Link Monster",
+            "tags": [
+              "Maliss"
+            ],
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 2500,
+            "linkRating": 3,
+            "linkMarkers": 133,
+            "recipe": {
+              "kind": "Link",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Maliss",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 2,
+                  "max": 2
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "banish",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "target": {
+                  "zone": "Banished",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Maliss"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "shuffle": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Either"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "return",
+                "from": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Banished",
+                "eventSelf": true,
+                "payLife": 900,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Source",
+                    "change": "Attack",
+                    "amount": 2500,
+                    "duration": "UntilLeaves",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

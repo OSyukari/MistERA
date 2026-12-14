@@ -1,0 +1,613 @@
+{
+  "Cards": {
+    "modules": {
+      "EraIndecenturion": {
+        "order": 280,
+        "data": [
+          {
+            "id": 59790,
+            "name": "Shadow-Fiend Almirabbit",
+            "type": "Synchro Monster",
+            "tags": [
+              "Indecenturion",
+              "CenturIon",
+              "E.R.A"
+            ],
+            "archetype": "インディセンチュリオン",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 12,
+            "specialOnly": true,
+            "desc": "Special Summoned by \"Magic Knight Trudea\". When Special Summoned: Special Summon 1 \"Centur-Ion Legatia\" from either GY or Banished.",
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 2,
+              "tunerCount": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": true
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": false
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "reviveLegatia",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "takeControl": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "also": [
+                        "Banished"
+                      ],
+                      "side": "Either",
+                      "filter": {
+                        "cardId": 15982593
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59791,
+            "name": "Beast Knight Primera",
+            "type": "XYZ Monster",
+            "tags": [
+              "Indecenturion",
+              "CenturIon",
+              "E.R.A"
+            ],
+            "archetype": "インディセンチュリオン",
+            "race": "Beast-Warrior",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 3500,
+            "level": 12,
+            "eraGender": "Female",
+            "onceSpecial": true,
+            "desc": "2 Level 12 \"Centur-Ion\" monsters. Main Phase (Quick Effect): detach 2 materials; destroy 1 monster opponent controls and inflict 1500 damage.",
+            "recipe": {
+              "kind": "Xyz",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "tag": "CenturIon",
+                      "minLevel": 12,
+                      "maxLevel": 12
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "milk",
+                "eraEvent": "milk",
+                "from": "Monster",
+                "timing": "Fast",
+                "phase": "Main",
+                "cost": {
+                  "zone": "Attached",
+                  "attachedToSelf": true
+                },
+                "payTo": "Graveyard",
+                "detach": 2,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Destroy",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent"
+                    }
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": -1500,
+                    "opponent": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59792,
+            "references": {"cards": [79693]},
+            "name": "Magic Knight Trudea",
+            "type": "Link Monster",
+            "tags": [
+              "Indecenturion",
+              "CenturIon",
+              "E.R.A"
+            ],
+            "archetype": "インディセンチュリオン",
+            "race": "Pyro",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 0,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "eraGender": "Female",
+            "onceSpecial": true,
+            "desc": "1 \"Centur-Ion Legatia\". If Link Summoned: add 1 \"Emblema of Enslavement\" or \"Indecenturion\" Spell/Trap from Deck to hand. Tribute this card: Special Summon 1 \"Shadow-Fiend Almirabbit\" from Extra Deck.",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "cardId": 15982593
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "anyTag": [
+                          "Indecenturion",
+                          "EraEmblema"
+                        ],
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "callRabbit",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "selfTribute": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "fromExtra": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "cardId": 59790
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59793,
+            "name": "Shadow-Fiend Wyvern",
+            "type": "Synchro Monster",
+            "tags": [
+              "Indecenturion",
+              "CenturIon",
+              "E.R.A"
+            ],
+            "archetype": "インディセンチュリオン",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 12,
+            "specialOnly": true,
+            "desc": "Special Summoned by \"Magic Knight Chimerea\". Can be used as Level 12 \"Centur-Ion\" Xyz Material.",
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 2,
+              "tunerCount": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": true
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": false
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "boost",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "selfBanish": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "cardId": 59794
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Attack",
+                    "amount": 1500
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 159793,
+            "name": "Shadow-Fiend Token",
+            "type": "Token",
+            "tags": [
+              "Indecenturion",
+              "E.R.A"
+            ],
+            "archetype": "インディセンチュリオン",
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 0,
+            "level": 12,
+            "desc": "Special Summoned by the effect of \"Shadow-Fiend Wyvern\"."
+          },
+          {
+            "id": 59794,
+            "name": "Beast Knight Atriisade",
+            "type": "XYZ Monster",
+            "tags": [
+              "Indecenturion",
+              "CenturIon",
+              "E.R.A"
+            ],
+            "archetype": "インディセンチュリオン",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 0,
+            "level": 12,
+            "eraGender": "Female",
+            "onceSpecial": true,
+            "desc": "2 Level 12 \"Centur-Ion\" monsters. Start of your Battle Phase: double this card's ATK (+3000) until End Phase.",
+            "recipe": {
+              "kind": "Xyz",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "tag": "CenturIon",
+                      "minLevel": 12,
+                      "maxLevel": 12
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "frenzy",
+                "eraEvent": "frenzy",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "Battle",
+                "ownTurn": true,
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Source",
+                    "change": "Attack",
+                    "amount": 3000
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59795,
+            "name": "Magic Knight Chimerea",
+            "type": "Link Monster",
+            "tags": [
+              "Indecenturion",
+              "CenturIon",
+              "E.R.A"
+            ],
+            "archetype": "インディセンチュリオン",
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1400,
+            "def": 0,
+            "linkRating": 1,
+            "linkMarkers": 2,
+            "eraGender": "Female",
+            "onceSpecial": true,
+            "desc": "1 \"Centur-Ion Auxila\". If Link Summoned: Special Summon 1 \"Centur-Ion Auxila\" from either GY or Banished. Tribute this card: Special Summon 1 \"Shadow-Fiend Wyvern\" from Extra Deck.",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "cardId": 71858682
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "reviveAuxila",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "takeControl": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "also": [
+                        "Banished"
+                      ],
+                      "side": "Either",
+                      "filter": {
+                        "cardId": 71858682
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "callWyvern",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "selfTribute": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "fromExtra": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "cardId": 59793
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79693,
+            "name": "Emblema of Enslavement",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "EraEmblema",
+              "Indecenturion",
+              "E.R.A"
+            ],
+            "archetype": "エンブレーマ",
+            "desc": "Target 1 opponent's face-up female monster; negate its effects and draw 2 cards. Main Phase from GY: banish 1 face-up female monster in either S&T Zone; add this card to hand.",
+            "abilities": [
+              {
+                "id": "brand",
+                "eraEvent": "brand",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "filter": {
+                    "eraGender": "Female"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence"
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 2,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "choice": {
+                      "zone": "BackRow",
+                      "side": "Either",
+                      "faceUp": true,
+                      "filter": {
+                        "eraGender": "Female"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Hand",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99693,
+            "name": "Indecenturion Temptation",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Indecenturion",
+              "CenturIon",
+              "E.R.A"
+            ],
+            "archetype": "インディセンチュリオン",
+            "desc": "When opponent activates a monster effect while you control an \"Indecenturion\" monster: negate the activation and destroy it, then gain 1500 LP. Banish from GY: return 1 \"Indecenturion\" Xyz from GY to Extra Deck and Special Summon 1 banished \"Indecenturion\" Synchro.",
+            "abilities": [
+              {
+                "id": "open",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Life",
+                    "amount": 500
+                  }
+                ]
+              },
+              {
+                "id": "temptNegate",
+                "eraEvent": "tempt",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "timing": "Response",
+                "opponentResponse": true,
+                "response": "Monster",
+                "limit": "CopyTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Indecenturion"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Negate",
+                    "activation": true,
+                    "destroy": true
+                  },
+                  {
+                    "$type": "Life",
+                    "amount": 1500,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "recycle",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "selfBanish": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "ExtraDeck",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "Indecenturion",
+                        "type": "XYZ Monster"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Banished",
+                      "filter": {
+                        "tag": "Indecenturion",
+                        "type": "Synchro Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

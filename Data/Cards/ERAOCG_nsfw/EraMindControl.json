@@ -1,0 +1,407 @@
+{
+  "Cards": {
+    "modules": {
+      "EraMindControl": {
+        "order": 152,
+        "data": [
+          {
+            "id": 79840,
+            "references": {"tags": ["MC"]},
+            "name": "マインド・コントロール－たくし上げ",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "desc": "①：相手プレイヤーにパンツを見せる。\nエンドフェイズに主人公が握っていると【100×手札のMCカードの枚数】の自傷ダメージを受けます。\nついでにMCカードを自分で使用した場合、自分に５００ダメージと相手に１ドローを与えます。",
+            "abilities": [
+              {
+                "id": "MC",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Control"
+                  }
+                ]
+              },
+              {
+                "id": "MC penalty",
+                "from": "Hand",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Penalty"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79841,
+            "references": {"tags": ["MC"]},
+            "name": "マインド・コントロール－ハメ乞い演舞",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "desc": "①：相手プレイヤーに下品な踊りを見せる。",
+            "abilities": [
+              {
+                "id": "MC",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Control"
+                  }
+                ]
+              },
+              {
+                "id": "MC penalty",
+                "from": "Hand",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Penalty"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79842,
+            "references": {"tags": ["MC"]},
+            "name": "マインド・コントロール－自慰の宣誓",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "desc": "①：相手プレイヤーにオナニーを見せる。",
+            "abilities": [
+              {
+                "id": "MC",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Control"
+                  }
+                ]
+              },
+              {
+                "id": "MC penalty",
+                "from": "Hand",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Penalty"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79843,
+            "references": {"tags": ["MC"]},
+            "name": "マインド・コントロール－乳弄り",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "desc": "①：相手プレイヤーに乳弄りを見せる。",
+            "abilities": [
+              {
+                "id": "MC",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Control"
+                  }
+                ]
+              },
+              {
+                "id": "MC penalty",
+                "from": "Hand",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Penalty"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79844,
+            "references": {"tags": ["MC"]},
+            "name": "マインド・コントロール－豆弄り",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "desc": "①：相手プレイヤーにクリ弄りを見せる。",
+            "abilities": [
+              {
+                "id": "MC",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Control"
+                  }
+                ]
+              },
+              {
+                "id": "MC penalty",
+                "from": "Hand",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Penalty"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79845,
+            "references": {"tags": ["MC"]},
+            "name": "マインド・コントロール－膣弄り",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "desc": "①：相手プレイヤーに膣弄りを見せる。",
+            "abilities": [
+              {
+                "id": "MC",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Control"
+                  }
+                ]
+              },
+              {
+                "id": "MC penalty",
+                "from": "Hand",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Penalty"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79846,
+            "references": {"tags": ["MC"]},
+            "name": "マインド・コントロール－菊弄り",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "desc": "①：相手プレイヤーにアナル弄りを見せる。",
+            "abilities": [
+              {
+                "id": "MC",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Control"
+                  }
+                ]
+              },
+              {
+                "id": "MC penalty",
+                "from": "Hand",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Penalty"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79847,
+            "references": {"tags": ["MC"]},
+            "name": "マインド・コントロール－精飲補給",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "desc": "①：精液で水分補給をする。",
+            "abilities": [
+              {
+                "id": "MC",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Control"
+                  }
+                ]
+              },
+              {
+                "id": "MC penalty",
+                "from": "Hand",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Penalty"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79848,
+            "references": {"tags": ["MC"]},
+            "name": "マインド・コントロール－チン嗅ぎ堪能",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "MC",
+            "tags": [
+              "MC",
+              "E.R.A"
+            ],
+            "desc": "①：相手プレイヤーの性器の臭いを嗅ぐ。",
+            "abilities": [
+              {
+                "id": "MC",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Control"
+                  }
+                ]
+              },
+              {
+                "id": "MC penalty",
+                "from": "Hand",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "mandatory": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Machine",
+                    "effect": "Penalty"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

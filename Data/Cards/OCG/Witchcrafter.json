@@ -1,0 +1,869 @@
+{"Cards":{"modules":{"Witchcrafter":
+{
+  "order": 100,
+  "data": [
+    {
+      "id": 21744288,
+      "name": "Witchcrafter Schmietta",
+      "type": "Effect Monster",
+      "tags": ["Witchcrafter"],
+      "race": "Spellcaster",
+      "attribute": "FIRE",
+      "atk": 1800,
+      "def": 600,
+      "level": 4,
+      "abilities": [
+        {
+          "id": "summon",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "phase": "Main",
+          "selfTribute": true,
+          "cost": { "zone": "Hand", "side": "Mine", "filter": { "type": "Spell Card" } },
+          "payTo": "Graveyard",
+          "payAs": "Discard",
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Monster",
+              "reason": "Summon",
+              "choice": {
+                "zone": "Deck",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "monster": true, "exceptId": 21744288 }
+              }
+            }
+          ]
+        },
+        {
+          "id": "send",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "selfBanish": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Graveyard",
+              "reason": "Move",
+              "choice": {
+                "zone": "Deck",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "exceptId": 21744288 }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 95245544,
+      "name": "Witchcrafter Pittore",
+      "type": "Effect Monster",
+      "tags": ["Witchcrafter"],
+      "race": "Spellcaster",
+      "attribute": "WATER",
+      "atk": 1000,
+      "def": 1500,
+      "level": 3,
+      "abilities": [
+        {
+          "id": "summon",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "phase": "Main",
+          "selfTribute": true,
+          "cost": { "zone": "Hand", "side": "Mine", "filter": { "type": "Spell Card" } },
+          "payTo": "Graveyard",
+          "payAs": "Discard",
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Monster",
+              "reason": "Summon",
+              "choice": {
+                "zone": "Deck",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "monster": true, "exceptId": 95245544 }
+              }
+            }
+          ]
+        },
+        {
+          "id": "draw",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "selfBanish": true,
+          "steps": [
+            { "$type": "Draw", "count": 1 },
+            { "$type": "Rule", "kind": "Pittore", "ifSuccess": true },
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Graveyard",
+              "reason": "Move",
+              "ifSuccess": true,
+              "choice": {
+                "zone": "Hand",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter" }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 59851535,
+      "name": "Witchcrafter Potterie",
+      "type": "Effect Monster",
+      "tags": ["Witchcrafter"],
+      "race": "Spellcaster",
+      "attribute": "EARTH",
+      "atk": 0,
+      "def": 2000,
+      "level": 2,
+      "abilities": [
+        {
+          "id": "summon",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "phase": "Main",
+          "selfTribute": true,
+          "cost": { "zone": "Hand", "side": "Mine", "filter": { "type": "Spell Card" } },
+          "payTo": "Graveyard",
+          "payAs": "Discard",
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Monster",
+              "reason": "Summon",
+              "choice": {
+                "zone": "Deck",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "monster": true, "exceptId": 59851535 }
+              }
+            }
+          ]
+        },
+        {
+          "id": "recover",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "selfBanish": true,
+          "absent": { "zone": "Hand", "side": "Mine" },
+          "target": {
+            "zone": "Graveyard",
+            "side": "Mine",
+            "excludeSelf": true,
+            "filter": { "tag": "Witchcrafter" }
+          },
+          "steps": [
+            { "$type": "Move", "use": "Target", "to": "Hand", "reason": "Move" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 64756282,
+      "name": "Witchcrafter Genni",
+      "type": "Effect Monster",
+      "tags": ["Witchcrafter"],
+      "race": "Spellcaster",
+      "attribute": "WIND",
+      "atk": 300,
+      "def": 500,
+      "level": 1,
+      "abilities": [
+        {
+          "id": "summon",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "phase": "Main",
+          "selfTribute": true,
+          "cost": { "zone": "Hand", "side": "Mine", "filter": { "type": "Spell Card" } },
+          "payTo": "Graveyard",
+          "payAs": "Discard",
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Monster",
+              "reason": "Summon",
+              "choice": {
+                "zone": "Deck",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "monster": true, "exceptId": 64756282 }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 58139997,
+      "name": "Witchcrafter Edel",
+      "type": "Effect Monster",
+      "tags": ["Witchcrafter"],
+      "race": "Spellcaster",
+      "attribute": "LIGHT",
+      "atk": 2000,
+      "def": 2300,
+      "level": 5,
+      "abilities": [
+        {
+          "id": "deploy",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "cost": { "zone": "Hand", "side": "Mine", "filter": { "type": "Spell Card" } },
+          "payTo": "Graveyard",
+          "payAs": "Discard",
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Monster",
+              "reason": "Summon",
+              "choice": {
+                "zone": "Hand",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "monster": true, "exceptId": 58139997 }
+              }
+            }
+          ]
+        },
+        {
+          "id": "revive",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "selfTribute": true,
+          "target": {
+            "zone": "Graveyard",
+            "side": "Mine",
+            "revivable": true,
+            "filter": { "race": "Spellcaster", "monster": true, "exceptId": 58139997 }
+          },
+          "steps": [
+            { "$type": "Move", "use": "Target", "to": "Monster", "reason": "Summon" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 84523092,
+      "name": "Witchcrafter Haine",
+      "type": "Effect Monster",
+      "tags": ["Witchcrafter"],
+      "race": "Spellcaster",
+      "attribute": "DARK",
+      "atk": 2400,
+      "def": 1000,
+      "level": 7,
+      "abilities": [
+        {
+          "id": "destroy",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "cost": { "zone": "Hand", "side": "Mine", "filter": { "type": "Spell Card" } },
+          "payTo": "Graveyard",
+          "payAs": "Discard",
+          "target": { "zone": "Monster", "also": ["BackRow"], "side": "Opponent", "faceUp": true },
+          "steps": [
+            { "$type": "Move", "use": "Target", "to": "Graveyard", "reason": "Destroy" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21522601,
+      "name": "Witchcrafter Madame Verre",
+      "type": "Effect Monster",
+      "tags": ["Witchcrafter"],
+      "race": "Spellcaster",
+      "attribute": "LIGHT",
+      "atk": 1000,
+      "def": 2800,
+      "level": 8,
+      "abilities": [
+        {
+          "id": "negate",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "requires": { "zone": "Monster", "side": "Opponent", "faceUp": true },
+          "cost": { "zone": "Hand", "side": "Mine", "filter": { "type": "Spell Card" } },
+          "payTo": "Graveyard",
+          "payAs": "Discard",
+          "steps": [
+            { "$type": "Rule", "kind": "SilenceOpponents" }
+          ]
+        },
+        {
+          "id": "reveal",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "phase": "Battle",
+          "steps": [
+            { "$type": "Rule", "kind": "Verre" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 71074418,
+      "name": "Witchcrafter Golem Aruru",
+      "type": "Effect Monster",
+      "tags": ["Witchcrafter"],
+      "race": "Spellcaster",
+      "attribute": "LIGHT",
+      "atk": 2800,
+      "def": 0,
+      "level": 8,
+      "abilities": [
+        {
+          "id": "bounce",
+          "from": "Hand",
+          "limit": "NameTurn",
+          "timing": "Response",
+          "opponentResponse": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "race": "Spellcaster" } },
+          "target": { "zone": "Monster", "also": ["BackRow"], "side": "Opponent" },
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" },
+            { "$type": "Move", "use": "Target", "to": "Hand", "reason": "Move", "ifSuccess": true }
+          ]
+        },
+        {
+          "id": "return",
+          "from": "Monster",
+          "limit": "CopyTurn",
+          "timing": "Trigger",
+          "on": "PhaseStart",
+          "phase": "Standby",
+          "opponentTurn": true,
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "Hand", "reason": "Move" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9603252,
+      "name": "Witchcrafter Vice-Madame",
+      "type": "Fusion Monster",
+      "tags": ["Witchcrafter"],
+      "race": "Spellcaster",
+      "attribute": "DARK",
+      "atk": 2700,
+      "def": 2800,
+      "level": 8,
+      "recipe": {
+        "kind": "Fusion",
+        "min": 2,
+        "max": 2,
+        "roles": [
+          { "min": 1, "max": 1, "anyOf": [{ "tag": "Witchcrafter", "monster": true }] },
+          { "min": 1, "max": 1, "anyOf": [{ "race": "Spellcaster", "monster": true }] }
+        ]
+      },
+      "abilities": [
+        {
+          "id": "destroy",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Response",
+          "respondsToType": "Spell Card",
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Graveyard",
+              "reason": "Destroy",
+              "choice": { "zone": "Monster", "also": ["BackRow"], "side": "Either" }
+            }
+          ]
+        },
+        {
+          "id": "summon",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Response",
+          "respondsToType": "Spell Card",
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Monster",
+              "reason": "Summon",
+              "choice": {
+                "zone": "Deck",
+                "also": ["Hand"],
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "monster": true, "maxLevel": 6 }
+              }
+            }
+          ]
+        },
+        {
+          "id": "recover",
+          "from": "Monster",
+          "limit": "NameTurn",
+          "timing": "Response",
+          "respondsToType": "Spell Card",
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Hand",
+              "reason": "Move",
+              "choice": {
+                "zone": "Graveyard",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "spellTrap": true }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 57916305,
+      "name": "Witchcrafter Creation",
+      "type": "Spell Card",
+      "race": "Normal",
+      "tags": ["Witchcrafter"],
+      "abilities": [
+        {
+          "id": "search",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "limit": "NameTurn",
+          "play": true,
+          "dispose": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Hand",
+              "reason": "Move",
+              "choice": {
+                "zone": "Deck",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "monster": true }
+              }
+            }
+          ]
+        },
+        {
+          "id": "recycle",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "sharedLimit": "search",
+          "timing": "Trigger",
+          "on": "PhaseStart",
+          "phase": "End",
+          "ownTurn": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } },
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "Hand", "reason": "Move" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 83301414,
+      "name": "Witchcrafter Holiday",
+      "type": "Spell Card",
+      "race": "Normal",
+      "tags": ["Witchcrafter"],
+      "abilities": [
+        {
+          "id": "revive",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "limit": "NameTurn",
+          "play": true,
+          "dispose": true,
+          "target": {
+            "zone": "Graveyard",
+            "side": "Mine",
+            "revivable": true,
+            "filter": { "tag": "Witchcrafter", "monster": true }
+          },
+          "steps": [
+            { "$type": "Move", "use": "Target", "to": "Monster", "reason": "Summon" }
+          ]
+        },
+        {
+          "id": "recycle",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "sharedLimit": "revive",
+          "timing": "Trigger",
+          "on": "PhaseStart",
+          "phase": "End",
+          "ownTurn": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } },
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "Hand", "reason": "Move" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35098357,
+      "name": "Witchcrafter Confusion Confession",
+      "type": "Spell Card",
+      "race": "Normal",
+      "tags": ["Witchcrafter"],
+      "abilities": [
+        {
+          "id": "fuse",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "limit": "NameTurn",
+          "play": true,
+          "dispose": true,
+          "steps": [
+            {
+              "$type": "Fusion",
+              "use": "Choose",
+              "choice": {
+                "zone": "ExtraDeck",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter" }
+              }
+            }
+          ]
+        },
+        {
+          "id": "recycle",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "sharedLimit": "fuse",
+          "timing": "Trigger",
+          "on": "PhaseStart",
+          "phase": "End",
+          "ownTurn": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } },
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "Hand", "reason": "Move" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 56894757,
+      "name": "Witchcrafter Draping",
+      "type": "Spell Card",
+      "race": "Quick-Play",
+      "tags": ["Witchcrafter"],
+      "abilities": [
+        {
+          "id": "bounce",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "play": true,
+          "dispose": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } },
+          "target": { "zone": "BackRow", "side": "Opponent" },
+          "steps": [
+            { "$type": "Move", "use": "Target", "to": "Hand", "reason": "Move" }
+          ]
+        },
+        {
+          "id": "recycle",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "sharedLimit": "bounce",
+          "timing": "Trigger",
+          "on": "PhaseStart",
+          "phase": "End",
+          "ownTurn": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } },
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "Hand", "reason": "Move" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 70226289,
+      "name": "Witchcrafter Unveiling",
+      "type": "Spell Card",
+      "race": "Quick-Play",
+      "tags": ["Witchcrafter"],
+      "abilities": [
+        {
+          "id": "summon",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "play": true,
+          "dispose": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Monster",
+              "reason": "Summon",
+              "choice": {
+                "zone": "Hand",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "monster": true }
+              }
+            }
+          ]
+        },
+        {
+          "id": "recycle",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "sharedLimit": "summon",
+          "timing": "Trigger",
+          "on": "PhaseStart",
+          "phase": "End",
+          "ownTurn": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } },
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "Hand", "reason": "Move" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 83289866,
+      "name": "Witchcrafter Bystreet",
+      "type": "Spell Card",
+      "race": "Continuous",
+      "tags": ["Witchcrafter"],
+      "abilities": [
+        {
+          "id": "protect",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "play": true,
+          "continuous": true,
+          "steps": [
+            {
+              "$type": "Modify",
+              "use": "Choose",
+              "change": "ProtectDestruction",
+              "optional": true,
+              "choice": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } }
+            }
+          ]
+        },
+        {
+          "id": "place",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "timing": "Trigger",
+          "on": "PhaseStart",
+          "phase": "End",
+          "ownTurn": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } },
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "BackRow", "reason": "Move" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19673561,
+      "name": "Witchcrafter Scroll",
+      "type": "Spell Card",
+      "race": "Continuous",
+      "tags": ["Witchcrafter"],
+      "abilities": [
+        {
+          "id": "place",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "timing": "Trigger",
+          "on": "PhaseStart",
+          "phase": "End",
+          "ownTurn": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } },
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "BackRow", "reason": "Move" }
+          ]
+        },
+        {
+          "id": "activate",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "play": true,
+          "continuous": true,
+          "steps": [
+            { "$type": "Rule", "kind": "Scroll" }
+          ]
+        },
+        {
+          "id": "battleDraw",
+          "from": "BackRow",
+          "timing": "Trigger",
+          "on": "Destroyed",
+          "eventSide": "Opponent",
+          "battleDestroyed": true,
+          "requireFaceUp": true,
+          "limit": "CopyTurn",
+          "steps": [
+            { "$type": "Draw", "count": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10805153,
+      "name": "Witchcrafter Collaboration",
+      "type": "Spell Card",
+      "race": "Normal",
+      "tags": ["Witchcrafter"],
+      "abilities": [
+        {
+          "id": "recycle",
+          "from": "Graveyard",
+          "limit": "NameTurn",
+          "timing": "Trigger",
+          "on": "PhaseStart",
+          "phase": "End",
+          "ownTurn": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } },
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "Hand", "reason": "Move" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 55072170,
+      "name": "Witchcrafter Masterpiece",
+      "type": "Trap Card",
+      "race": "Normal",
+      "tags": ["Witchcrafter"],
+      "abilities": [
+        {
+          "id": "copy",
+          "from": "BackRow",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "play": true,
+          "dispose": true,
+          "requires": { "zone": "Monster", "side": "Mine", "faceUp": true, "filter": { "tag": "Witchcrafter" } },
+          "target": { "zone": "Graveyard", "side": "Either", "filter": { "type": "Spell Card" } },
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Hand",
+              "reason": "Move",
+              "choice": { "zone": "Deck", "side": "Mine", "filter": { "type": "Spell Card" } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 94553671,
+      "name": "Witchcrafter Patronus",
+      "type": "Trap Card",
+      "race": "Continuous",
+      "tags": ["Witchcrafter"],
+      "abilities": [
+        {
+          "id": "activate",
+          "from": "BackRow",
+          "timing": "Fast",
+          "play": true,
+          "continuous": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Deck",
+              "reason": "Move",
+              "shuffle": true,
+              "optional": true,
+              "choice": {
+                "zone": "Graveyard",
+                "also": ["Banished"],
+                "side": "Mine",
+                "filter": { "race": "Spellcaster", "monster": true }
+              }
+            },
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Hand",
+              "reason": "Move",
+              "ifSuccess": true,
+              "choice": {
+                "zone": "Deck",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "type": "Spell Card" }
+              }
+            }
+          ]
+        },
+        {
+          "id": "search",
+          "from": "BackRow",
+          "limit": "NameTurn",
+          "timing": "Fast",
+          "requireFaceUp": true,
+          "target": {
+            "zone": "Graveyard",
+            "also": ["Banished"],
+            "side": "Mine",
+            "filter": { "race": "Spellcaster", "monster": true }
+          },
+          "steps": [
+            { "$type": "Move", "use": "Target", "to": "Deck", "reason": "Move", "shuffle": true },
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "to": "Hand",
+              "reason": "Move",
+              "ifSuccess": true,
+              "choice": {
+                "zone": "Deck",
+                "side": "Mine",
+                "filter": { "tag": "Witchcrafter", "type": "Spell Card" }
+              }
+            }
+          ]
+        },
+        {
+          "id": "recover",
+          "from": "Graveyard",
+          "timing": "Fast",
+          "limit": "NameTurn",
+          "selfBanish": true,
+          "target": {
+            "zone": "Banished",
+            "faceUp": true,
+            "filter": { "tag": "Witchcrafter", "type": "Spell Card" }
+          },
+          "steps": [
+            { "$type": "Rule", "kind": "Patronus" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+}}}

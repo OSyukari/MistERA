@@ -3,7 +3,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <Rules>../../Assets/Scripts</Rules>
+    <Rules>../../Assets/Scripts/OCG</Rules>
     <DefineConstants>$(DefineConstants);DUEL_DIAGNOSTICS</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
@@ -16,8 +16,15 @@
     <Compile Include="LiveBotChecks.cs;LiveRulesChecks.cs;LiveChecks.cs" />
     <Compile Include="MatchArchive.cs;MatchRunner.cs;MatchChecks.cs" />
     <Compile Include="BattlePosition.cs;Combat.cs;CombatChecks.cs;TurnPlanner.cs;TurnChecks.cs" />
+    <Compile Include="$(Rules)/DuelDamage.cs" Link="Rules/DuelDamage.cs" />
+    <Compile Include="$(Rules)/DuelEra*.cs" Link="Rules/%(Filename)%(Extension)" />
+    <Compile Include="$(Rules)/DuelBranded.cs" Link="Rules/DuelBranded.cs" />
+    <Compile Include="$(Rules)/DuelWitchcrafter.cs" Link="Rules/DuelWitchcrafter.cs" />
+    <Compile Include="$(Rules)/DuelDracotail.cs" Link="Rules/DuelDracotail.cs" />
+    <Compile Include="$(Rules)/DuelForest.cs" Link="Rules/DuelForest.cs" />
     <Compile Include="$(Rules)/DeckCatalog.cs;$(Rules)/ComponentKnowledge.cs" Link="Rules/%(Filename)%(Extension)" />
-    <Compile Include="$(Rules)/cards.cs;$(Rules)/CardDefinitions.cs;
+    <Compile Include="$(Rules)/DuelStriker.cs;$(Rules)/DuelElfnote.cs;$(Rules)/DuelTactics.cs;$(Rules)/DuelSynchro.cs" Link="Rules/%(Filename)%(Extension)" />
+    <Compile Include="$(Rules)/cards.cs;$(Rules)/CardDefinitions.cs;$(Rules)/FieldRegistry.cs;
                       $(Rules)/ComboAssembly.cs;$(Rules)/ComboBoard.cs;$(Rules)/ComboDiscovery.cs;
                       $(Rules)/DeckAnalysis.cs;$(Rules)/DeckAnalysisSearch.cs;
                       $(Rules)/DuelAbility.cs;$(Rules)/DuelChain.cs;$(Rules)/DuelEquipment.cs;

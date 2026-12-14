@@ -1,0 +1,32 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "default": {
+        "duel_face_attr_dark": "暗",
+        "duel_face_attr_light": "光",
+        "duel_face_attr_earth": "地",
+        "duel_face_attr_water": "水",
+        "duel_face_attr_fire": "炎",
+        "duel_face_attr_wind": "風",
+        "duel_face_attr_divine": "神",
+        "duel_face_attr_spell": "魔",
+        "duel_face_attr_trap": "罠",
+        "duel_face_attack": "ATK ",
+        "duel_face_defense": "DEF ",
+        "duel_face_link": "LINK-",
+        "duel_face_rank": "★",
+        "duel_face_level": "★"
+      },
+      "zh-cn": {
+        "duel_face_monster": "{0}／{1}",
+        "duel_face_spell": "{0}魔法",
+        "duel_face_trap": "{0}陷阱"
+      },
+      "en-us": {
+        "duel_face_monster": "{0}/{1}",
+        "duel_face_spell": "{0} Spell",
+        "duel_face_trap": "{0} Trap"
+      }
+    }
+  }
+}

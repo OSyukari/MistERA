@@ -22,6 +22,8 @@ public class PartyMemberSnapshot
 public class EventInstance
 {
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] Action completion;
+    [JsonIgnore, Newtonsoft.Json.JsonIgnore] internal Action<string> duelLine;
+    [JsonIgnore, Newtonsoft.Json.JsonIgnore] internal Action<string> duelDebug;
     [JsonIgnore, Newtonsoft.Json.JsonIgnore] bool completionInvoked;
 
     /// <summary>Runtime-only, once per instance, including invalidation and external manager removal.</summary>
@@ -571,6 +573,8 @@ public class EventInstance
     [JsonIgnore] internal string CurrentEntryLabel => currentEntry?.label;
     [JsonIgnore] internal string ExpeditionSummary => string.IsNullOrEmpty(currentEntry?.expeditionSummary)
         ? DumpCurrentLine : UtilityEX.ParseEventEntry(this, currentEntry.expeditionSummary);
+
+    internal EventTrigger CurrentEventTrigger => (currentEvent ?? nextEvent)?.trigger ?? EventTrigger.None;
 
     public string CurrentEventID
     {

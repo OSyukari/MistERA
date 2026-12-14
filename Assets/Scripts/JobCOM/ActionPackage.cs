@@ -44,6 +44,11 @@ public abstract partial class ActionPackage
 {
     // Scoped to event execution; packages_previous must not retain the event owner.
     [JsonIgnore] internal EventInstance SourceEvent;
+    // A duel's projected pair can act from different rooms. Restrict this to the one event-owned
+    // request. Copies, ordinary commands and packages kept in the job history cannot inherit it.
+    [JsonIgnore] internal bool DuelProjection => ResolveInEvent && this is ActionPackage_Sex
+        && (SourceEvent?.CurrentEventID == EraDuelEvents.EventId
+            || SourceEvent?.CurrentEventTrigger == EventTrigger.OnDuelEffect);
     /// <summary>When set on a device vibration pulse AP, overrides base COM strength and pins the exact fitted organ.</summary>
     [JsonIgnore] internal float devicePulseStrength = 0f;
     [JsonIgnore] internal BodyInternal_Instance devicePulseOrgan = null;
@@ -1643,7 +1648,7 @@ public abstract partial class ActionPackage
                 isValid = false;
                 continue;
             }
-            if (ignoreActorRoom) continue;
+            if (ignoreActorRoom || DuelProjection) continue;
 
             var room = scr_System_CampaignManager.current.GetCharaRoomInstance(i.RefID);
             if (room != packageRoom)

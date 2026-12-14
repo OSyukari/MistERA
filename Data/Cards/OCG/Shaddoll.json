@@ -1,0 +1,419 @@
+{
+  "Cards": {
+    "modules": {
+      "Shaddoll": {
+        "order": 200,
+        "data": [
+          {
+            "id": 30328508,
+            "name": "Shaddoll Squamata",
+            "type": "Effect Monster",
+            "tags": [
+              "Shaddoll"
+            ],
+            "archetype": "Shaddoll",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 1000,
+            "level": 4,
+            "abilities": [
+              {
+                "id": "send",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Shaddoll",
+                        "exceptId": 30328508
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 4939890,
+            "name": "Shaddoll Hedgehog",
+            "type": "Effect Monster",
+            "tags": [
+              "Shaddoll"
+            ],
+            "archetype": "Shaddoll",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 200,
+            "level": 3,
+            "abilities": [
+              {
+                "id": "searchMonster",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Shaddoll",
+                        "monster": true,
+                        "exceptId": 4939890
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 3717252,
+            "name": "Shaddoll Beast",
+            "type": "Effect Monster",
+            "tags": [
+              "Shaddoll"
+            ],
+            "archetype": "Shaddoll",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2200,
+            "def": 1700,
+            "level": 5,
+            "abilities": [
+              {
+                "id": "drawOne",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Draw",
+                    "count": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 77723643,
+            "name": "Shaddoll Dragon",
+            "type": "Effect Monster",
+            "tags": [
+              "Shaddoll"
+            ],
+            "archetype": "Shaddoll",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1900,
+            "def": 0,
+            "level": 4,
+            "abilities": [
+              {
+                "id": "popST",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "target": {
+                  "zone": "BackRow",
+                  "side": "Either"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 37445295,
+            "name": "Shaddoll Falco",
+            "type": "Effect Monster",
+            "tags": [
+              "Shaddoll"
+            ],
+            "archetype": "Shaddoll",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 600,
+            "def": 1400,
+            "level": 2,
+            "tuner": true,
+            "abilities": [
+              {
+                "id": "reviveSelf",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 44394295,
+            "name": "Shaddoll Fusion",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Shaddoll"
+            ],
+            "archetype": "Shaddoll",
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Shaddoll",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6417578,
+            "name": "El Shaddoll Fusion",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Shaddoll"
+            ],
+            "archetype": "Shaddoll",
+            "abilities": [
+              {
+                "id": "quickFuse",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "tag": "Shaddoll",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 94977269,
+            "name": "El Shaddoll Winda",
+            "type": "Fusion Monster",
+            "tags": [
+              "Shaddoll"
+            ],
+            "archetype": "Shaddoll",
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2200,
+            "def": 800,
+            "level": 5,
+            "eraGender": "Female",
+            "auras": [
+              {
+                "kind": "ProtectEffectDestroy",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetFilter": {
+                  "cardId": 94977269
+                }
+              }
+            ],
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Shaddoll",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "attribute": "DARK",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "recoverST",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Shaddoll",
+                    "spellTrap": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 20366274,
+            "name": "El Shaddoll Construct",
+            "type": "Fusion Monster",
+            "tags": [
+              "Shaddoll",
+              "Construct"
+            ],
+            "archetype": "Shaddoll",
+            "race": "Fairy",
+            "attribute": "LIGHT",
+            "atk": 2800,
+            "def": 2500,
+            "level": 8,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Shaddoll",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "attribute": "LIGHT",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "millShaddoll",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Shaddoll"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recoverST",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Shaddoll",
+                    "spellTrap": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

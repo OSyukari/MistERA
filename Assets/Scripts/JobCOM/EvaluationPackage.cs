@@ -1138,7 +1138,7 @@ public partial class EvaluationPackage : I_ResultStorage
         bool returnVal = true;
         int diceroll = Dice(1, 21, 0);
 
-        if (this.Doer.isTemporaryActor) forceSuccess = Memory_Response.Accept;
+        if (this.Doer.isTemporaryActor && !p.DuelProjection) forceSuccess = Memory_Response.Accept;
 
         // A Doer acting on their own (no Master, or Master == Doer) at rate 100 ignores an injected Refuse. A
         // Master-ordered Doer at rate 100 (restrained/cannotRefuse/...) must still honor it, so it falls

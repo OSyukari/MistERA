@@ -739,9 +739,10 @@ public class scr_System_Serializer : MonoBehaviour
         {
             DirectoryInfo d = new DirectoryInfo(path);
 
-            //foreach (var file in d.GetFiles("*.json"))
+            string decks = Path.Combine(d.FullName, "Decks") + Path.DirectorySeparatorChar;
             foreach (var file in d.GetFiles("*.json", SearchOption.AllDirectories))
             {
+                if (file.FullName.StartsWith(decks, StringComparison.OrdinalIgnoreCase)) continue;
                 if (safeMode)
                 {
                     bool skipped = false;

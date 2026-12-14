@@ -4,6 +4,114 @@ using MistEra.Duels;
 
 internal sealed partial class Program
 {
+    private static void CheckOcgChoices(CardsDB db)
+    {
+        var s = new DuelState(db);
+        int raye = s.Add(26077387, 0, CardZone.Monster);
+        int ace = s.Add(63288573, 0, CardZone.ExtraDeck);
+        if (!s.TryActivate(0, raye, 0, raye) || !s.ResolveTop(ace) ||
+            !LivePositions(s, ace).Select(m => m.position).Order().SequenceEqual(new[] { 5, 6 }))
+            throw new InvalidOperationException("Raye must deploy into a shared monster zone.");
+
+        s = new DuelState(db);
+        int droplet = s.Add(24299458, 0, CardZone.Hand);
+        s.Add(26077387, 0, CardZone.Hand);
+        s.Add(37351133, 0, CardZone.Hand);
+        s.Add(26077387, 1, CardZone.Monster);
+        s.Add(37351133, 1, CardZone.Monster);
+        var pair = Legal(s, 0, true).First(m => m.source == droplet && m.play?.activation.costs?.Length == 2);
+        if (!pair.apply(s) || s.ResolveTop() || !s.PendingChoice || !LiveChoices(s, 0).Single().apply(s) || s.PendingChoice)
+            throw new InvalidOperationException("Droplet must resolve with two distinct selections.");
+    }
+
+    private static void CheckDamageFlow(CardsDB db)
+    {
+        static LivePoint Step(LivePoint point, string kind) =>
+            point.After(point.Offers().Single(m => m.kind == kind), false);
+
+        var s = new DuelState(db);
+        int azalea = s.Add(98462037, 0, CardZone.Monster);
+        int spell = s.Add(63166095, 0, CardZone.Graveyard);
+        int target = s.Add(26077387, 1, CardZone.Monster);
+        s.BeginPhase(Phase.Main, true);
+        s.BeginPhase(Phase.Battle, true);
+        var start = Step(Step(new LivePoint(s), "attack"), "damage");
+        var optional = start.Offers();
+        if (start.TimingPass(optional) < 0 || !start.TimingAuto(optional))
+            throw new InvalidOperationException("Auto must show Azalea's Damage Step trigger.");
+        var passed = Step(Step(start, "pass"), "damage");
+        var used = Step(Step(Step(start, "activate"), "resolve"), "damage");
+        if (start.state.CurrentDamageStep != DamageStep.Start || start.state.Zone(spell) != CardZone.Graveyard ||
+            !passed.Settled || passed.state.Zone(azalea) != CardZone.Graveyard ||
+            passed.state.Zone(target) != CardZone.Graveyard || !used.Settled ||
+            used.state.Zone(azalea) != CardZone.Monster || used.state.Zone(spell) != CardZone.Banished ||
+            used.state.Zone(target) != CardZone.Graveyard || used.Offers().Any(m => m.kind == "attack"))
+            throw new InvalidOperationException("Live Azalea branches must finish independently.");
+
+        s = new DuelState(db);
+        s.Add(8491308, 0, CardZone.Monster);
+        int send = s.Add(63166095, 0, CardZone.Deck);
+        s.BeginPhase(Phase.Main, true);
+        s.BeginPhase(Phase.Battle, true);
+        var after = Step(Step(new LivePoint(s), "attack"), "damage");
+        var done = Step(Step(Step(Step(after, "activate"), "resolve"), "choice"), "damage");
+        if (after.state.CurrentDamageStep != DamageStep.AfterCalculation || after.state.Life(1) != 6500 ||
+            !done.Settled || done.state.Life(1) != 6500 || done.state.Zone(send) != CardZone.Graveyard)
+            throw new InvalidOperationException("Live Hayate must resume after selection without repeating damage.");
+    }
+
+    private static void CheckArchetypeChoices(CardsDB db)
+    {
+        var borrowed = new DuelState(db);
+        int returned = borrowed.Add(26077387, 1, CardZone.Graveyard);
+        borrowed.Add(43262273, 0, CardZone.BackRow, false);
+        borrowed.Add(49036338, 0, CardZone.Hand);
+        if (!borrowed.Move(returned, CardZone.Monster, MoveReason.Summon, 0) ||
+            !borrowed.Move(returned, CardZone.Hand, MoveReason.Move) ||
+            !borrowed.PromptOnTiming(0, false, Legal(borrowed, 0, false)))
+            throw new InvalidOperationException("Appointer must see the player receiving the returned card.");
+
+        var s = new DuelState(db);
+        int opening = s.Add(36637374, 1, CardZone.Graveyard);
+        int victim = s.Add(87746184, 1, CardZone.Monster);
+        int foe = s.Add(84815190, 0, CardZone.Monster);
+        var p = new LivePoint(s);
+        p = p.After(p.Offers().Single(m => m.kind == "activate" && m.source == foe && m.target == victim), false);
+        for (int i = 0; i < 2 && p.Offers().Any(m => m.kind == "pass"); i++)
+            p = p.After(p.Offers().Single(m => m.kind == "pass"), false);
+        p = p.After(p.Offers().Single(m => m.kind == "resolve"), false);
+        var choices = p.Offers();
+        if (p.actor != 1 || choices.Count != 2 || !p.state.PendingOpening)
+            throw new InvalidOperationException("Opening must offer protection to the Fusion's controller.");
+        var protect = p.After(choices.Single(m => m.pick?.slot == opening), false);
+        var decline = p.After(choices.Single(m => m.pick?.accept == false), false);
+        if (protect.state.Zone(victim) != CardZone.Monster || protect.state.Zone(opening) != CardZone.Banished ||
+            decline.state.Zone(victim) != CardZone.Graveyard || decline.state.Zone(opening) != CardZone.Graveyard)
+            throw new InvalidOperationException("Opening must resume the interrupted operation independently.");
+
+        s = new DuelState(db);
+        int spell = s.Add(94845588, 0, CardZone.Hand);
+        s.Add(66328392, 0, CardZone.Hand);
+        s.Add(3496543, 0, CardZone.Hand);
+        int boss = s.Add(46174776, 0, CardZone.ExtraDeck);
+        if (!s.TryActivate(0, spell, 0) || s.ResolveTop()) throw new InvalidOperationException("Hallowed prompt");
+        var select = LiveChoices(s, 0).Single();
+        if (select.pick?.group?.Length != 2 || !select.apply(s) || s.Zone(boss) != CardZone.Monster)
+            throw new InvalidOperationException("Hallowed needs both cards at resolution.");
+
+        s = new DuelState(db);
+        int silvy = s.Add(98385955, 0, CardZone.Monster);
+        int astellar = s.Add(25592142, 0, CardZone.Monster);
+        int silvera = s.Add(41924516, 0, CardZone.ExtraDeck);
+        int hidden = s.Add(26077387, 1, CardZone.Monster);
+        if (!s.TrySummon(0, silvera, [silvy, astellar]) || !s.TryActivate(0, silvera, 0) || !s.ResolveTop())
+            throw new InvalidOperationException("Silvera flip failed");
+        s.BeginPhase(Phase.Main, true);
+        if (!Legal(s, 1, true).Single(m => m.kind == "stance" && m.source == hidden).apply(s) ||
+            s.VisibleId(0, hidden) != 26077387 || s.InDefense(hidden))
+            throw new InvalidOperationException("A surviving face-down monster must be able to Flip Summon.");
+    }
+
     private static void CheckLiveRules()
     {
         const int Ki = 36326160, Lil = 73810864, Ash = 14558128, Imperm = 10045474;
@@ -13,6 +121,9 @@ internal sealed partial class Program
             if (!valid) throw new InvalidOperationException("Live rules · " + detail);
         }
         var db = TwinDeck();
+        CheckOcgChoices(db);
+        CheckDamageFlow(db);
+        CheckArchetypeChoices(db);
         foreach (int player in new[] { 0, 1 })
         {
             int other = 1 - player;

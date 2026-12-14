@@ -1,0 +1,75 @@
+{"Cards":{"modules":{"OCGSpells":
+{
+  "order": 80,
+  "data": [
+    {
+      "id": 70368879,
+      "name": "Upstart Goblin",
+      "type": "Spell Card",
+      "race": "Normal",
+      "abilities": [
+        {
+          "id": "draw",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "play": true,
+          "dispose": true,
+          "requires": { "zone": "Deck" },
+          "steps": [
+            { "$type": "Draw" },
+            { "$type": "Life", "opponent": true, "amount": 1000, "ifSuccess": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32807846,
+      "name": "Reinforcement of the Army",
+      "type": "Spell Card",
+      "race": "Normal",
+      "abilities": [
+        {
+          "id": "recruit",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "play": true,
+          "dispose": true,
+          "steps": [
+            {
+              "$type": "Move",
+              "use": "Choose",
+              "choice": {
+                "zone": "Deck",
+                "filter": { "race": "Warrior", "minLevel": 1, "maxLevel": 4 }
+              },
+              "to": "Hand",
+              "revealToOpponent": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35261759,
+      "name": "Pot of Desires",
+      "type": "Spell Card",
+      "race": "Normal",
+      "abilities": [
+        {
+          "id": "draw",
+          "from": "Hand",
+          "alternateFrom": "BackRow",
+          "play": true,
+          "dispose": true,
+          "limit": "NameTurn",
+          "activationLimit": true,
+          "banishDeckCost": 10,
+          "steps": [
+            { "$type": "Draw", "count": 2 }
+          ]
+        }
+      ]
+    }
+  ]
+}
+}}}

@@ -1,0 +1,71 @@
+{"Cards":{"modules":{"OCGXyz":
+{
+  "order": 81,
+  "data": [
+    {
+      "id": 6195332, "name": "Exstellarknight Constellar Ptolemy Ω7", "type": "XYZ Monster",
+      "references": {"tags": ["tellarknight", "Constellar"]},
+      "level": 7, "race": "Machine", "attribute": "LIGHT", "atk": 2700, "def": 2700,
+      "tags": ["tellarknight", "Constellar"], "recipe": { "kind": "Xyz", "min": 3, "max": 3 },
+      "abilities": [
+        {
+          "id": "shuffle", "from": "Monster", "timing": "Fast", "limit": "CopyTurn", "detach": 1,
+          "cost": { "zone": "Attached", "attachedToSelf": true }, "payTo": "Graveyard",
+          "target": { "zone": "Monster", "side": "Opponent" },
+          "steps": [{ "$type": "Rule", "kind": "ShuffleTargets" }]
+        }
+      ]
+    },
+    {
+      "id": 64626565, "name": "Dark Ceruvim Irisfil", "type": "XYZ Monster",
+      "level": 8, "race": "Fairy", "attribute": "LIGHT", "atk": 800, "def": 2500, "tags": [],
+      "recipe": { "kind": "Xyz" },
+      "abilities": [
+        {
+          "id": "empower", "from": "Monster", "timing": "Trigger", "on": "Special",
+          "eventSelf": true, "requireProcedure": true,
+          "steps": [{ "$type": "Rule", "kind": "BoostXyz" }]
+        }
+      ]
+    },
+    {
+      "id": 28331069, "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling", "type": "XYZ Monster",
+      "level": 8, "race": "Dragon", "attribute": "LIGHT", "atk": 4500, "def": 3000, "tags": ["Photon", "Galaxy-Eyes"],
+      "recipe": { "kind": "Xyz", "min": 3, "max": 3 },
+      "abilities": [
+        {
+          "id": "photon", "from": "Monster", "timing": "Trigger", "on": "Special",
+          "eventSelf": true, "requireProcedure": true,
+          "steps": [{ "$type": "Overlay", "kind": "Photon", "use": "Choose",
+            "choice": { "zone": "Deck", "filter": { "tag": "Photon", "monster": true } } }]
+        },
+        {
+          "id": "silence", "from": "Monster", "timing": "Fast", "detach": 3,
+          "cost": { "zone": "Attached", "attachedToSelf": true }, "payTo": "Graveyard",
+          "steps": [{ "$type": "Overlay", "kind": "Tribute", "use": "Choose",
+            "choice": { "zone": "Monster", "faceUp": true, "excludeSelf": true } }]
+        }
+      ]
+    },
+    {
+      "id": 90448279, "name": "Divine Arsenal AA-ZEUS - Sky Thunder", "type": "XYZ Monster",
+      "level": 12, "race": "Machine", "attribute": "LIGHT", "atk": 3000, "def": 3000, "tags": [],
+      "recipe": { "kind": "Xyz" },
+      "abilities": [
+        {
+          "id": "clear", "from": "Monster", "timing": "Fast", "detach": 2,
+          "requires": { "zone": "Monster", "also": ["BackRow"], "side": "Either", "excludeSelf": true },
+          "cost": { "zone": "Attached", "attachedToSelf": true }, "payTo": "Graveyard",
+          "steps": [{ "$type": "Rule", "kind": "ClearOthers" }]
+        },
+        {
+          "id": "attach", "from": "Monster", "timing": "Trigger", "on": "Destroyed",
+          "eventSide": "Mine", "destroyedOther": true, "limit": "CopyTurn",
+          "steps": [{ "$type": "Overlay", "kind": "Attach", "use": "Choose",
+            "choice": { "zone": "Deck", "also": ["Hand", "ExtraDeck"] } }]
+        }
+      ]
+    }
+  ]
+}
+}}}

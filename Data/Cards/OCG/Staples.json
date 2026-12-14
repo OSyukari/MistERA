@@ -1,0 +1,97 @@
+{"Cards":{"modules":{"Staples":
+{
+  "order": 40,
+  "data": [
+    {
+      "id": 14558128,
+      "name": "Ash Blossom & Joyous Spring",
+      "type": "Effect Monster",
+      "tags": [],
+      "abilities": [
+        {
+          "id": "negate",
+          "from": "Hand",
+          "limit": "NameTurn",
+          "timing": "Response",
+          "cost": {
+            "zone": "Hand",
+            "side": "Mine",
+            "self": true
+          },
+          "payTo": "Graveyard",
+          "payAs": "Discard",
+          "response": "DeckAccess",
+          "steps": [
+            {
+              "$type": "Negate"
+            }
+          ]
+        }
+      ],
+      "alias": 14558127,
+      "race": "Zombie",
+      "attribute": "FIRE",
+      "atk": 0,
+      "level": 3,
+      "def": 1800,
+      "tuner": true
+    },
+    {
+      "id": 10045474,
+      "name": "Infinite Impermanence",
+      "type": "Trap Card",
+      "tags": [],
+      "abilities": [
+        {
+          "id": "set",
+          "from": "BackRow",
+          "limit": "None",
+          "timing": "Fast",
+          "play": true,
+          "dispose": true,
+          "target": {
+            "zone": "Monster",
+            "side": "Opponent",
+            "faceUp": true,
+            "silenceable": true
+          },
+          "steps": [
+            {
+              "$type": "Modify",
+              "use": "Target",
+              "change": "Silence"
+            },
+            {
+              "$type": "Column",
+              "ifSuccess": true
+            }
+          ]
+        },
+        {
+          "id": "hand",
+          "from": "Hand",
+          "limit": "None",
+          "timing": "Fast",
+          "play": true,
+          "dispose": true,
+          "target": {
+            "zone": "Monster",
+            "side": "Opponent",
+            "faceUp": true,
+            "silenceable": true
+          },
+          "emptyField": true,
+          "steps": [
+            {
+              "$type": "Modify",
+              "use": "Target",
+              "change": "Silence"
+            }
+          ]
+        }
+      ],
+      "race": "Normal"
+    }
+  ]
+}
+}}}

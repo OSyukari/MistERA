@@ -35,6 +35,7 @@ function Get-SourceFiles([string]$Relative) {
             Get-SourceFiles $key
         } elseif (($key -like 'Data\*' -and $entry.Extension -in '.json','.png','.webp','.jpg','.jpeg') -or
                   ($key -like 'FontAssets\*' -and $entry.Extension -in '.ttf','.otf','.json') -or
+                  ($key -like 'Presets\Decks\*' -and $key -notlike 'Presets\Decks\Custom\*' -and $entry.Extension -in '.json','.ydk') -or
                   $key -eq 'Presets\Default Chara.json' -or ($key -notmatch '^(Data|FontAssets|Presets)\\')) {
             $key
         }

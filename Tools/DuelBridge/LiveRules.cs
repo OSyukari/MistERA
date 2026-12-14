@@ -21,12 +21,23 @@ namespace MistEra.Duels
         internal bool LiveSpecial(int slot) => Zone(slot) == CardZone.Monster && cards[slot].special &&
             cards[slot].up && cards[slot].entered == Turn;
 
+        internal bool ReplacementOption(int player, int slot, int material)
+        {
+            var c = cards[slot];
+            int current = c.replacementTurn == Turn && StillHere(c.replacement - 1, c.replacementRevision)
+                ? c.replacement - 1 : -1;
+            return c.up && current != material && (material < 0 || CanReplaceWith(player, material));
+        }
+
         // Effect resolution already applied the summon, costs, watches and
         // movement events. Only its provisional placement remains to commit.
         // A revived Link is a main-zone summon, even though it has a recipe.
         internal bool ArrivalZone(int slot, int column)
         {
             var c = cards[slot];
+            // Raye and Linkage summon directly to a shared zone, without a Link Summon.
+            if (!c.procedure && c.position >= 5 && c.card.tags?.Contains("DeployableAce") == true)
+                return LiveSpecial(slot) && column is 5 or 6 && Placement(c.player, true, true, [slot], column) == column;
             return (uint)column < 7 && LiveSpecial(slot) &&
                 Placement(c.player, c.procedure, c.card.linkRating > 0, [slot], column) == column;
         }
@@ -51,10 +62,11 @@ namespace MistEra.Duels
             if (zone == CardZone.BackRow)
             {
                 for (int col = 0; col < 5; col++)
-                    if (ColumnFree(player, col)) yield return col;
+                    if (ColumnFree(player, col) && (cards[slot].card.id != Vidolium || col == 0 || col == 4)) yield return col;
                 yield break;
             }
             bool extra = Zone(slot) == CardZone.ExtraDeck, link = cards[slot].card.linkRating > 0;
+            if (extra && cards[slot].card.id == Vidolium) link = true;
             int first = Placement(player, extra, link, leaving);
             if (first < 0) yield break;
             // Keep the planner's default placement first so the bot can replay its line.
@@ -69,7 +81,8 @@ namespace MistEra.Duels
         {
             if (column == -1) return true;
             var c = cards[slot];
-            if (c.zone == CardZone.BackRow && (uint)column < 5 && ColumnFree(c.player, column, slot))
+            if (c.zone == CardZone.BackRow && (uint)column < 5 && ColumnFree(c.player, column, slot) &&
+                (c.card.id != Vidolium || column == 0 || column == 4))
                 columns[slot] = column;
             else if (c.zone == CardZone.Monster && (uint)column < 5 &&
                 Placement(c.player, false, false, [slot], column) == column)
@@ -207,19 +220,37 @@ internal sealed partial class Program
             if (a.cost >= 0) label += " · Pay " + Identify(a.cost);
             if (a.target >= 0) label += " → " + Identify(a.target);
             if (a.secondTarget >= 0) label += " + " + Identify(a.secondTarget);
+            if (a.costs != null) label += " · Pay " + string.Join(" + ", a.costs.Select(i => Identify(i)));
+            if (a.targets != null) label += " → " + string.Join(" + ", a.targets.Select(i => Identify(i)));
             CardZone zone = ability.inherent ? CardZone.Monster :
                 ability.play && s.Zone(source) == CardZone.Hand ? CardZone.BackRow : CardZone.None;
             IEnumerable<int> positions = zone == CardZone.None ? [-1] : s.LivePlacements(player, source, zone);
             foreach (int pos in positions)
             {
+                if (ability.toCenter && pos != 2) continue;
                 string title = label + (pos < 0 ? "" : $" · {zone} {pos + 1}");
                 // Responses need the actual responding player, not ActivePlayer.
                 moves.Add(new("activate", title, source, a.target, pos < 0 ? null : zone.ToString(), pos, play,
-                    apply: t => t.TryActivate(player, source, a.abilityIndex, a.cost, a.target, a.secondTarget)
+                    apply: t => t.TryActivate(player, a)
                         && t.LivePlace(source, pos)));
             }
         }
         if (!full || player != s.ActivePlayer || s.ChainCount != 0) return moves;
+        for (int i = 0; i < s.Count; i++)
+        {
+            if (s.Zone(i) != CardZone.Monster || s.Controller(i) != player || s.VisibleId(player, i) != 64626565) continue;
+            int iris = i;
+            for (int j = -1; j < s.Count; j++)
+            {
+                if (j >= 0 && s.Zone(j) != CardZone.Attached) continue;
+                int material = j;
+                if (!s.ReplacementOption(player, iris, material)) continue;
+                string label = material < 0 ? "Cancel protection for " + Name(iris) :
+                    "Protect " + Name(iris) + " with " + Identify(material);
+                moves.Add(new("replacement", label, iris, material,
+                    apply:t => t.ChooseDestructionReplacement(player, iris, material)));
+            }
+        }
         if (s.CurrentPhase == Phase.Main)
         {
             var summons = new List<SummonOffer>();
@@ -264,14 +295,15 @@ internal sealed partial class Program
                 if (s.Zone(slot) != CardZone.Monster) continue;
                 bool defense = !s.InDefense(slot);
                 if (s.Fork().ChangeStance(slot, defense))
-                    moves.Add(new("stance", Name(slot) + (defense ? " · Defense" : " · Attack"),
+                    moves.Add(new("stance", Name(slot) + (s.VisibleId(1 - player, slot) == 0 ? " · Flip Summon" :
+                        defense ? " · Defense" : " · Attack"),
                         slot, apply:t => t.ChangeStance(slot, defense), stance:defense ? "Defense" : "Attack"));
             }
         }
         if (s.CurrentPhase == Phase.Battle)
         {
             var targets = Enumerable.Range(0, s.Count).Where(i => s.Controller(i) != player &&
-                s.Zone(i) == CardZone.Monster).DefaultIfEmpty(-1).ToArray();
+                s.Zone(i) == CardZone.Monster).Append(-1).ToArray();
             for (int i = 0; i < s.Count; i++)
             {
                 int source = i;
@@ -298,7 +330,11 @@ internal sealed partial class Program
             choices.Add(new("choice", text, selected, source, zone, pick:pick,
                 apply:t => t.ResolveTop(pick.slot, pick.accept, pick.group) || t.PendingChoice));
         }
-        if (s.PendingAction is FusionAction)
+        if (s.PendingOpening)
+        {
+            foreach (int pick in picks) Offer("Protect Fusion monsters with " + Identify(pick), new Decision(pick));
+        }
+        else if (s.PendingAction is FusionAction or StrikerAction { kind: StrikerKind.Link })
         {
             var groups = new List<SummonOffer>();
             s.CollectSummons(player, groups);
@@ -306,25 +342,50 @@ internal sealed partial class Program
             {
                 string materials = string.Join(" + ", summon.materials.Select(i =>
                     $"{s.BoardName(s.VisibleId(player, i))} ({s.Zone(i)} #{i})"));
-                Offer($"Fusion summon {Identify(summon.slot)} · Use {materials}",
+                var method = s.PendingAction is StrikerAction ? "Link" :
+                    s.PendingAction is FusionAction { synchro: true } ? "Synchro" : "Fusion";
+                Offer($"{method} summon {Identify(summon.slot)} · Use {materials}",
                     new Decision(summon.slot, group:summon.materials, selectedId:s.ChoiceId(player, summon.slot)), "Monster");
             }
         }
-        else if (s.PendingAction is SilenceGroupAction)
+        else if (s.PendingHallowed)
+        {
+            foreach (int summon in picks)
+                foreach (var group in s.HallowedGroups(summon))
+                    Offer("Summon " + Identify(summon) + " · Send " + string.Join(" + ", group.Select(i =>
+                        s.BoardName(s.VisibleId(player, i)) + " #" + i)), new Decision(summon, group:group), "Monster");
+        }
+        else if (s.PendingAction is RuleAction { kind: RuleKind.Verre })
+        {
+            foreach (var group in s.VerreGroups(player, picks))
+                Offer("Reveal " + string.Join(" + ", group.Select(Identify)), new Decision(-1, group:group));
+        }
+        else if (s.PendingAction is SilenceGroupAction || s.PendingDropletCount > 1)
         {
             var group = new List<int>();
-            int capacity = s.SilenceCapacity;
+            int required = s.PendingDropletCount;
+            int capacity = required > 0 ? required : s.SilenceCapacity;
             void Add(int start)
             {
                 for (int i = start; i < picks.Count; i++)
                 {
                     group.Add(picks[i]);
-                    Offer("Negate " + string.Join(" + ", group.Select(Identify)), new Decision(-1, group:group.ToArray()));
+                    if (required == 0 || group.Count == required)
+                        Offer("Negate " + string.Join(" + ", group.Select(Identify)), new Decision(-1, group:group.ToArray()));
                     if (group.Count < capacity) Add(i + 1);
                     group.RemoveAt(group.Count - 1);
                 }
             }
             Add(0);
+        }
+        else if (s.PendingSearchChoice)
+        {
+            foreach (int pick in picks)
+            {
+                int id = s.ChoiceId(player, pick);
+                Offer("Add " + Identify(pick), new Decision(pick, true, selectedId:id), "Hand");
+                Offer("Set " + Identify(pick), new Decision(pick, false, selectedId:id), "BackRow");
+            }
         }
         else
         {

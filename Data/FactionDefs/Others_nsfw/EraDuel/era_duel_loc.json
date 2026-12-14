@@ -1,0 +1,30 @@
+{
+    "Dictionary": {
+        "Entries": {
+            "zh-cn": {
+                "era_duel_1880_name": "艾克莉西娅",
+                "era_duel_1881_name": "弗勒德莉丝",
+                "era_duel_1883_name": "奎姆",
+                "era_duel_1884_name": "阿不思",
+                "era_duel_1888_name": "白圣骸",
+                "era_duel_1930_name": "阿斯特娅"
+            },
+            "en-us": {
+                "era_duel_1880_name": "Ecclesia",
+                "era_duel_1881_name": "Fleurdelis",
+                "era_duel_1883_name": "Quem",
+                "era_duel_1884_name": "Albaz",
+                "era_duel_1888_name": "White Relic",
+                "era_duel_1930_name": "Astellar"
+            },
+            "ja-jp": {
+                "era_duel_1880_name": "エクレシア",
+                "era_duel_1881_name": "フルルドリス",
+                "era_duel_1883_name": "クエム",
+                "era_duel_1884_name": "アルバス",
+                "era_duel_1888_name": "白聖骸",
+                "era_duel_1930_name": "アステーリャ"
+            }
+        }
+    }
+}

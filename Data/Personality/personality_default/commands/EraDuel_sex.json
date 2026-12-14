@@ -1,0 +1,25 @@
+{
+  "Character_Personalities": {
+    "looselist": [
+      {
+        "ID": "personality_default",
+        "Entry": {
+          "ID": "EraDuel_Target",
+          "template": "none",
+          "variants": [
+            {
+              "hideWhenNotFocused": false,
+              "displayType": "AlwaysDisplay",
+              "requirement": {
+                "requireSelfAction": false,
+                "requireTargetAction": false,
+                "requireEPSuccess": false
+              },
+              "responses": ["era_duel_target_reaction"]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

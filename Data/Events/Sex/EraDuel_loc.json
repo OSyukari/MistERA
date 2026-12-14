@@ -1,0 +1,22 @@
+{
+  "Dictionary": {
+    "Entries": {
+      "zh-cn": {
+        "EraDuel_Interaction": "决斗",
+        "era_duel_reveal": "一道光从$doer.firstname$的卡片延伸到$receiver.firstname$的卡片上，两人的身影浮现在场地上方。",
+        "era_duel_resume": "光芒渐渐消散，两张卡片落回场上。",
+        "era_duel_default_reaction": "$receiver.firstname$低头看了看发光的连线，又抬头望向$doer.firstname$。",
+        "era_duel_interrupted": "两人之间的光线断开了。决斗继续。",
+        "era_duel_target_reaction": "$self$低头看了看发光的连线，又抬头望向$target$。"
+      },
+      "en-us": {
+        "EraDuel_Interaction": "Duel",
+        "era_duel_reveal": "A line of light runs from $doer.firstname$’s card to $receiver.firstname$’s. Their figures rise above the field.",
+        "era_duel_resume": "The light fades. The cards settle back onto the field.",
+        "era_duel_default_reaction": "$receiver.firstname$ glances down at the glowing line, then back at $doer.firstname$.",
+        "era_duel_interrupted": "The link breaks before the two can finish. The duel continues.",
+        "era_duel_target_reaction": "$self$ glances down at the glowing line, then back at $target$."
+      }
+    }
+  }
+}

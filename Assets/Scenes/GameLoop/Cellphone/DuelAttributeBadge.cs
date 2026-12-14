@@ -1,0 +1,69 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+// Draw a circular seal even if the containing rect is stretched.
+public sealed class DuelAttributeBadge : MaskableGraphic
+{
+    [System.Serializable]
+    struct BadgeColors
+    {
+        public Color fill;
+        public Color ink;
+    }
+
+    [Header("Monster attributes")]
+    [SerializeField] BadgeColors dark, light, earth, water, fire, wind, divine;
+    [Header("Other cards")]
+    [SerializeField] BadgeColors spell, trap;
+    [Header("Edge")]
+    [SerializeField] Color rim;
+    [SerializeField, Range(0, 1)] float rimFraction;
+
+    public bool TryColors(CardsDB.CardInfo card, out Color fill, out Color ink)
+    {
+        BadgeColors colors;
+        if (card.type == "Spell Card") colors = spell;
+        else if (card.type == "Trap Card") colors = trap;
+        else switch (card.attribute)
+        {
+            case CardAttribute.DARK: colors = dark; break;
+            case CardAttribute.LIGHT: colors = light; break;
+            case CardAttribute.EARTH: colors = earth; break;
+            case CardAttribute.WATER: colors = water; break;
+            case CardAttribute.FIRE: colors = fire; break;
+            case CardAttribute.WIND: colors = wind; break;
+            case CardAttribute.DIVINE: colors = divine; break;
+            default: fill = ink = default; return false;
+        }
+        fill = colors.fill;
+        ink = colors.ink;
+        return true;
+    }
+
+    protected override void OnPopulateMesh(VertexHelper mesh)
+    {
+        mesh.Clear();
+        Rect rect = rectTransform.rect;
+        float radius = Mathf.Min(rect.width, rect.height) * .5f;
+        if (radius <= 0) return;
+        const int segments = 64;
+        mesh.AddVert(rect.center, color, Vector2.zero);
+        for (int i = 0; i < segments; ++i)
+        {
+            float angle = i * (Mathf.PI * 2 / segments);
+            Vector2 outer = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * radius;
+            Vector2 inner = outer * (1 - rimFraction);
+            mesh.AddVert(rect.center + inner, color, Vector2.zero);
+            mesh.AddVert(rect.center + inner, rim, Vector2.zero);
+            mesh.AddVert(rect.center + outer, rim, Vector2.zero);
+        }
+        for (int i = 0; i < segments; ++i)
+        {
+            int a = 1 + 3 * i;
+            int b = 1 + 3 * ((i + 1) % segments);
+            mesh.AddTriangle(0, a, b);
+            mesh.AddTriangle(a + 1, a + 2, b + 2);
+            mesh.AddTriangle(a + 1, b + 2, b + 1);
+        }
+    }
+}

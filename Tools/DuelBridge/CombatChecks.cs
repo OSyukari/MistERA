@@ -1,13 +1,11 @@
 using System;
-using System.IO;
 using MistEra.Duels;
 
 internal sealed partial class Program
 {
     private static void CheckCombat()
     {
-        var db = DeckCatalog.Load(Path.Combine(Scripts, "Cards")).FromJson(
-            File.ReadAllText(Path.Combine(Scripts, "Decks", "EvilTwin.json")));
+        var db = TwinDeck();
         void Require(bool condition, string message)
         {
             if (!condition) throw new InvalidOperationException("Combat check failed: " + message);

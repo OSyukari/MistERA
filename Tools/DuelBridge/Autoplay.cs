@@ -56,7 +56,7 @@ internal sealed partial class Program
             var effect = state.ReactionAbility(a);
             if (effect.phase != Phase.End || a.target < 0) continue;
             var next = state.Fork();
-            if (!next.TryActivate(player, a.source, a.abilityIndex, a.cost, a.target, a.secondTarget) ||
+            if (!next.TryActivate(player, a) ||
                 !next.ResolveTop() || next.PendingChoice || next.ChainCount != 0) continue;
             string label = state.BoardName(state.VisibleId(player, a.source)) + " · " + effect.id +
                 " → " + state.BoardName(state.VisibleId(player, a.target));

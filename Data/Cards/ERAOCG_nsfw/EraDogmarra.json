@@ -1,0 +1,1342 @@
+{
+  "Cards": {
+    "modules": {
+      "EraDogmarra": {
+        "order": 151,
+        "data": [
+          {
+            "id": 39770,
+            "references": {"cards": [79775]},
+            "name": "パーピヤス・ドラグマーラ",
+            "type": "Ritual Monster",
+            "race": "Spellcaster",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 500,
+            "level": 4,
+            "specialOnly": true,
+            "eraGender": "Male",
+            "desc": "「淫教の夜宴」により降臨。\nこのカード名の①③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが特殊召喚した場合、または相手のエンドフェイズに発動できる。\n自分・相手の墓地から牝性モンスター１体を自分フィールドに効果を無効にして特殊召喚する。\n持ち主が相手のモンスターを特殊召喚した場合、このデュエル中その持ち主を自分に書き換える。\n②：このカードが戦闘・効果で破壊される場合、代わりに自分フィールドの牝性モンスター１体を墓地に送る。\n③：自分のメインフェイズにこのカードを手札から捨てて発動できる。\nデッキから「ドラグマーラ」魔法カード１枚を手札に加える。",
+            "abilities": [
+              {
+                "id": "reclaim",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Reclaim",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "reclaimEnd",
+                "from": "Monster",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "opponentTurn": true,
+                "limit": "NameTurn",
+                "sharedLimit": "reclaim",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Reclaim",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "discard",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "type": "Spell Card",
+                        "tag": "ドラグマーラ"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39771,
+            "references": {"cards": [79775]},
+            "name": "アナンダ・ドラグマーラ",
+            "type": "Ritual Monster",
+            "race": "Spellcaster",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 500,
+            "level": 8,
+            "specialOnly": true,
+            "desc": "「淫教の夜宴」により降臨。\nこのカード名の①②④の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分のメインフェイズに発動できる。\nモンスターゾーンに存在するこのカードを魔法＆罠ゾーンに置く。\n②：自分・相手のメインフェイズにこのカードが魔法＆罠ゾーンにあるなら発動できる。\n自分・相手の墓地から牝性モンスター１体を自分フィールドに効果を無効にして特殊召喚する。\n持ち主が相手のモンスターを特殊召喚した場合、このデュエル中その持ち主を自分に書き換える。\n③：このカードが魔法＆罠ゾーンに存在する限り、自分フィールドの牝性モンスターの攻撃力は１０００アップする。\n④：自分のメインフェイズにこのカードを手札から捨てて発動できる。\nデッキからレベル４か８の魔法使い族・光属性・牝性モンスター１体を手札に加える。",
+            "abilities": [
+              {
+                "id": "place",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "BackRow"
+                  }
+                ]
+              },
+              {
+                "id": "reclaim",
+                "from": "BackRow",
+                "timing": "Fast",
+                "phase": "Main",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Reclaim",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "discard",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "FindLight",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "race": "Spellcaster",
+                        "eraGender": "Female",
+                        "attribute": "LIGHT"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39772,
+            "references": {"cards": [79775]},
+            "name": "ザ・キーラー・ドラグマーラ",
+            "type": "Ritual Monster",
+            "race": "Spellcaster",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "attribute": "DARK",
+            "atk": 3500,
+            "def": 3500,
+            "level": 12,
+            "specialOnly": true,
+            "eraGender": "Male",
+            "desc": "「淫教の夜宴」により降臨。\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分のメインフェイズに発動できる。\n相手の手札・魔法＆罠ゾーンから魔法・罠カードを全てデッキに戻し、その数まで相手のEXデッキから牝性モンスターを墓地に送る。\n②：自分のメインフェイズにこのカードを手札から捨てて発動できる。\n相手のデッキ・墓地から牝性カード１枚を召喚条件を無視して相手フィールドに特殊召喚する。\nこの効果で特殊召喚したモンスターの効果は無効化される。",
+            "abilities": [
+              {
+                "id": "purge",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Purge"
+                  },
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Mill",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    },
+                    "optional": true
+                  }
+                ]
+              },
+              {
+                "id": "discard",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Donate",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39773,
+            "name": "ドラグマーラのカーマ・クエム",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "烙印の聖女",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "tuner": true,
+            "eraGender": "Female",
+            "eraLinks": [
+              1883
+            ],
+            "desc": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが召喚・特殊召喚した場合に発動できる。\nデッキから「ドラグマーラ」魔法・罠カード１枚を手札に加える。\n②：自分・相手のメインフェイズに発動できる。\n自分・相手のフィールドのモンスターを融合素材として、レベル８以上の融合モンスター１体を融合召喚する。\nその際、１体目の融合素材は「淫教の性女クエム」でなければならない。\n③：お互いのエンドフェイズに発動できる。\n墓地から「ドラグマーラ」儀式モンスター１体をデッキに戻す事で、このカードを墓地から手札に加える。",
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ドラグマーラ",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "fusion",
+                "from": "Monster",
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "type": "Fusion Monster",
+                        "minLevel": 8
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recycle",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Deck",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "type": "Ritual Monster",
+                        "tag": "ドラグマーラ"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39774,
+            "name": "ドラグマーラのパールヴァティ・エクレシア",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "エクレシア",
+              "烙印の聖女",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "eraGender": "Female",
+            "eraLinks": [
+              1880
+            ],
+            "desc": "このカード名の①,②,③の効果はそれぞれ１ターンに１度しか使用できない。\n①：相手フィールドにモンスターが存在する場合に発動できる。\nこのカードを手札から特殊召喚する。\n②：このカードが召喚・特殊召喚に成功した場合に発動できる。\n自分の手札・デッキ・墓地から「ドラグマーラの飼竜アルバス」１体を特殊召喚する。\n③：このカードがフィールドから墓地へ送られた場合に発動できる。\n相手のEXデッキから牝性モンスター１体を墓地へ送る。",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "pet",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "CallPet",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "cardId": 39776
+                      },
+                      "also": [
+                        "Deck",
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "mill",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "onFieldBefore": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Mill",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39775,
+            "name": "ドラグマーラのドゥルガー・フルルドリス",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "フルルドリス",
+              "烙印の聖女",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "eraGender": "Female",
+            "eraLinks": [
+              1881
+            ],
+            "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：性別を持つモンスターがフィールドに存在する場合、自分・相手のメインフェイズに発動できる。\nこのカードを手札から特殊召喚する。\nその後、相手フィールド上に存在する表側表示モンスターの性別によって以下の効果をすべて適用する。\n●雄性・無性：相手フィールド上のモンスター１体を対象とする。そのモンスターの効果を無効にする。\n●牝性：自分の墓地からレベル４の「烙印の聖女」モンスター１体を特殊召喚するか手札に加える。\n②：このカードがフィールド上に表側表示で存在する限り、自分フィールド上の牝性モンスターは貫通攻撃を持ち、\n自分の「ドラグマーラ」モンスターがモンスターとの戦闘で相手に与えるダメージは倍になる。",
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Knight"
+                  },
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Mute",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent"
+                    }
+                  },
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Recover",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "minLevel": 4,
+                        "maxLevel": 4,
+                        "tag": "烙印の聖女"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Destination",
+                    "optional": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39776,
+            "references": {"tags": ["Fallen of Albaz"], "cards": [68468459]},
+            "name": "ドラグマーラのヴァーハナ・アルバス",
+            "type": "Effect Monster",
+            "race": "Dragon",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "アルバス",
+              "アルバスの落胤",
+              "E.R.A",
+              "Albaz",
+              "Fallen of Albaz",
+              "Mentions Albaz"
+            ],
+            "attribute": "LIGHT",
+            "atk": 1800,
+            "def": 0,
+            "level": 4,
+            "eraGender": "Male",
+            "eraLinks": [
+              1884
+            ],
+            "desc": "このカード名の②の効果は１ターンに１度しか発動できない。\n①：このカードはモンスターゾーンに存在する限り、カード名を「アルバスの落胤」として扱う。\n②：自分フィールド上にこのカード以外の「ドラグマーラ」モンスターが存在する場合、自分・相手のメインフェイズに発動できる。\n自分・相手フィールドのモンスターを融合素材とし、融合モンスター１体をEXデッキから融合召喚する。\nその際、１番目の融合素材は「アルバスの落胤」でなければならず、この効果で光属性以外のモンスターを融合召喚した場合、\nそのモンスターは牝性となり効果は無効化される。\n③：自分フィールド上にこのカードの元々の攻撃力より高い攻撃力を持つ他の牝性モンスターが存在する限り、このモンスターは牝性になる。",
+            "abilities": [
+              {
+                "id": "fusion",
+                "from": "Monster",
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "ドラグマーラ"
+                  },
+                  "faceUp": true,
+                  "excludeSelf": true
+                },
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59773,
+            "references": {"cards": [159773]},
+            "name": "マカラ・ドラグマーラ",
+            "type": "Fusion Monster",
+            "race": "Spellcaster",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "eraGender": "Female",
+            "eraLinks": [
+              1883
+            ],
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "cardId": 39773
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "eraGender": "Female"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "「淫教の性女クエム」＋牝性モンスター\nこのカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが融合召喚した場合に発動できる。\n墓地から「ドラグマーラ」カード１枚を手札に加える。\n②：このカードをリリースして発動できる。\n相手フィールドに「淫教の性女トークン」を３体まで可能な限り攻撃表示で特殊召喚する。\n③：相手のエンドフェイズにこのカードが墓地に存在する場合に発動できる。\nこのカードをEXデッキに戻し、デッキ・墓地からレベル４か８の魔法使い族・光属性・牝性モンスター１体を特殊召喚する。",
+            "abilities": [
+              {
+                "id": "return",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "ドラグマーラ"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "tokens",
+                "from": "Monster",
+                "selfTribute": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Tokens"
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "opponentTurn": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "ExtraDeck"
+                  },
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "FindLight",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "race": "Spellcaster",
+                        "eraGender": "Female",
+                        "attribute": "LIGHT"
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 159773,
+            "name": "ドラグマーラのカーマ　トークン",
+            "type": "Token",
+            "race": "Spellcaster",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "eraGender": "Female",
+            "eraLinks": [
+              1880,
+              1881,
+              1888
+            ],
+            "desc": "淫教の贄に選ばれた少女。\n神へのご奉仕にその未来の全てを捧げられた。"
+          },
+          {
+            "id": 59774,
+            "name": "サラスヴァティー・ドラグマーラ",
+            "type": "Fusion Monster",
+            "race": "Spellcaster",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "烙印の聖女",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 3000,
+            "level": 10,
+            "eraGender": "Female",
+            "eraLinks": [
+              1883
+            ],
+            "recipe": {
+              "kind": "Fusion",
+              "min": 3,
+              "max": 3,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "cardId": 39773
+                    }
+                  ]
+                },
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "eraGender": "Female"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "「淫教の性女クエム」＋牝性モンスター＋牝性モンスター\nこのカード名の③の効果は１ターンに１度しか使用できない。\n①：相手フィールドの雄性モンスターの攻撃力・守備力はお互いの墓地の牝性モンスターの数×３００ポイントダウンする。\n②：このカードがモンスターゾーンに存在する限り、\nフィールド上の攻撃力１５００以下の雄性モンスターの効果は無効化される。\n③：このカードがフィールドから墓地へ送られた場合に発動できる。\nこのカードをEXデッキに戻す。その後、手札・墓地から「ドラグマーラ」儀式モンスター１体を儀式召喚扱いで特殊召喚する。",
+            "abilities": [
+              {
+                "id": "ritual",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "onFieldBefore": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "ExtraDeck"
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "type": "Ritual Monster",
+                        "tag": "ドラグマーラ"
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59775,
+            "references": {"cards": [68468459]},
+            "name": "The Warden & The Pet",
+            "type": "Fusion Monster",
+            "race": "Dragon",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "エクレシア",
+              "アルバス",
+              "E.R.A",
+              "Dogmatika",
+              "Albaz",
+              "AlbazFusion",
+              "Mentions Albaz"
+            ],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 1500,
+            "level": 8,
+            "eraGender": "Female",
+            "eraLinks": [
+              1880,
+              1884
+            ],
+            "recipe": {
+              "kind": "Fusion",
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "Fallen of Albaz"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "tag": "エクレシア"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "「アルバスの落胤」＋「エクレシア」モンスター\nこのカード名の②、③の効果はそれぞれ１ターンに１度しか使用できない。\n①：相手のターンの間、このカードの攻撃力は５０００アップする。\n②：自分フィールドにこのカード以外の「ドラグマーラ」モンスターが存在する状態で、\n相手がモンスターの効果を発動した時、「ドラグマーラ」モンスター１体リリースして発動できる。\nその発動を無効にし破壊する。\n③：このカードがフィールドから墓地へ送られた場合に発動できる。\n自分の墓地からレベル４の「エクレシア」モンスター１体を特殊召喚する。",
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "Monster",
+                "timing": "Response",
+                "opponentResponse": true,
+                "response": "Monster",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "ドラグマーラ"
+                  },
+                  "faceUp": true,
+                  "excludeSelf": true
+                },
+                "cost": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "ドラグマーラ"
+                  },
+                  "faceUp": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Negate",
+                    "activation": true,
+                    "destroy": true
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "onFieldBefore": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "minLevel": 4,
+                        "maxLevel": 4,
+                        "tag": "エクレシア"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79775,
+            "name": "ドラグマーラ・サバト",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "儀式魔法",
+              "E.R.A",
+              "パーピヤス・ドラグマーラ",
+              "アナンダ・ドラグマーラ",
+              "ザ・キーラー・ドラグマーラ",
+              "Dogmatika"
+            ],
+            "desc": "「ドラグマーラ」儀式モンスターの降臨に必要。\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分・相手のフィールドから牝性モンスターをリリースし、\nリリースした数×４と同じレベルになる「ドラグマーラ」儀式モンスター１体を自分の手札・墓地から召喚条件を無視して儀式召喚する。\n②：相手のエンドフェイズに発動できる。\n墓地から牝性モンスター１体をデッキの下に戻し、墓地のこのカードを手札に加える。",
+            "abilities": [
+              {
+                "id": "ritual",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Ritual",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "type": "Ritual Monster",
+                        "tag": "ドラグマーラ"
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  },
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Release",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recycle",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "opponentTurn": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Deck",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79776,
+            "references": {"cards": [179776]},
+            "name": "ドラグマーラの烙印",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "烙印",
+              "E.R.A",
+              "Dogmatika",
+              "Branded"
+            ],
+            "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：「淫教の性女トークン」１体を相手フィールドに攻撃表示で特殊召喚し、\nデッキから「ドラグマーラ」モンスター１体を手札に加える。\n②：相手のエンドフェイズに発動できる。\n墓地から「ドラグマーラ」儀式モンスター１体をデッキに戻し、墓地のこのカードを手札に加える。",
+            "abilities": [
+              {
+                "id": "token",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Deck",
+                  "filter": {
+                    "tag": "ドラグマーラ",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Tokens"
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ドラグマーラ",
+                        "monster": true
+                      }
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "recycle",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "opponentTurn": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Deck",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "type": "Ritual Monster",
+                        "tag": "ドラグマーラ"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 179776,
+            "name": "ドラグマーラのカーマ　トークン",
+            "type": "Token",
+            "race": "Spellcaster",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "eraGender": "Female",
+            "desc": "淫教の贄に選ばれた少女。\n神へのご奉仕にその未来の全てを捧げられた。\n（このトークンはモンスターゾーンを離れる場合に除外される）"
+          },
+          {
+            "id": 79777,
+            "name": "ドラグマーラの教育施設",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードの発動時の効果処理として、デッキからレベル４か８の魔法使い族・光属性・牝性モンスター１体を手札に加える事ができる。\n手札に加えた場合、相手のデッキ・墓地から牝性モンスター１体を効果を無効にして相手フィールドに特殊召喚する。\n②：自分のメインフェイズに発動できる。\n自分の手札・フィールドからモンスター１体をリリースし、\n相手フィールドに存在する牝性モンスター１体のコントロールと所有権を得る。",
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "play": true,
+                "continuous": true,
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "FindLight",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "race": "Spellcaster",
+                        "eraGender": "Female",
+                        "attribute": "LIGHT"
+                      }
+                    },
+                    "optional": true
+                  },
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Donate",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "transfer",
+                "from": "BackRow",
+                "continuous": true,
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Monster",
+                  "filter": {
+                    "monster": true
+                  },
+                  "also": [
+                    "Hand"
+                  ]
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Transfer",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99770,
+            "name": "グローリーホール・ドラグマーラ",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "desc": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：相手が牝性でないモンスターの効果を発動した時に発動できる。\n自分フィールドの牝性モンスター１体をリリースし、その効果を無効にし破壊する。\n②：自分・相手のメインフェイズに発動できる。\n墓地から牝性モンスター１体を効果を無効にして特殊召喚する。",
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "BackRow",
+                "timing": "Response",
+                "opponentResponse": true,
+                "play": true,
+                "continuous": true,
+                "response": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Monster",
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  },
+                  "faceUp": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Negate",
+                    "destroy": true
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "BackRow",
+                "timing": "Fast",
+                "phase": "Main",
+                "continuous": true,
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Convert",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99771,
+            "name": "ドラグマーラの尋問",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "ドラグマーラ",
+            "tags": [
+              "ドラグマーラ",
+              "ドラグマ",
+              "E.R.A",
+              "Dogmatika"
+            ],
+            "desc": "このカード名の①②の効果は１ターンに１度、いずれか１つしか使用できない。\n①：相手の墓地に存在する牝性のカード１枚を選んで自分の墓地に置き、相手の手札を確認する。\n自分フィールド・墓地に選んだカードと同名のカードが２枚以上存在する場合、\nさらに相手のデッキを確認できる。\n②：墓地のこのカードをデッキに戻して発動できる。\nデッキから「ドラグマーラ」儀式モンスター１体と、「淫教の尋問」以外の「ドラグマーラ」魔法・罠カード１枚を手札に加える。",
+            "abilities": [
+              {
+                "id": "inspect",
+                "from": "BackRow",
+                "timing": "Fast",
+                "dispose": true,
+                "play": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "Inspect",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "InspectDeck",
+                    "optional": true
+                  },
+                  {
+                    "$type": "Dogmarra",
+                    "kind": "CloseInspection",
+                    "optional": true
+                  }
+                ]
+              },
+              {
+                "id": "pair",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "sharedLimit": "inspect",
+                "requires": {
+                  "zone": "Deck",
+                  "filter": {
+                    "tag": "ドラグマーラ",
+                    "exceptId": 99771,
+                    "spellTrap": true
+                  }
+                },
+                "cost": {
+                  "zone": "Graveyard",
+                  "self": true
+                },
+                "payTo": "Deck",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "type": "Ritual Monster",
+                        "tag": "ドラグマーラ"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ドラグマーラ",
+                        "exceptId": 99771,
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

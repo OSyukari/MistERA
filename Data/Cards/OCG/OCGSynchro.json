@@ -1,0 +1,235 @@
+{"Cards":{"modules":{"OCGSynchro":
+{
+  "order": 80,
+  "data": [
+    {
+      "id": 30983281, "name": "Accel Synchro Stardust Dragon", "type": "Synchro Monster",
+      "level": 8, "race": "Dragon", "attribute": "WIND", "atk": 2500, "def": 2000, "tags": ["Stardust"],
+      "recipe": { "kind": "Synchro", "max": 6 },
+      "abilities": [
+        {
+          "id": "revive", "timing": "Trigger", "from": "Monster", "on": "Special", "eventSelf": true,
+          "requireProcedure": true, "limit": "NameTurn",
+          "steps": [{ "$type": "Move", "use": "Choose", "to": "Monster", "reason": "Summon",
+            "choice": { "zone": "Graveyard", "filter": { "tuner": true, "hasLevel": true, "maxLevel": 2 } } }]
+        },
+        {
+          "id": "accelerate", "from": "Monster", "timing": "Fast", "phase": "Main", "limit": "NameTurn",
+          "cost": { "zone": "Monster", "self": true }, "payTo": "Graveyard", "payAs": "Tribute",
+          "steps": [
+            { "$type": "Move", "use": "Choose", "to": "Monster", "reason": "Summon", "summonAsSynchro": true,
+              "choice": { "zone": "ExtraDeck", "filter": { "cardId": 44508094 } } },
+            { "$type": "Fusion", "use": "Choose", "synchro": true, "shield": true, "ifSuccess": true,
+              "choice": { "zone": "ExtraDeck" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40251688, "name": "Infernoble Knight Captain Roland", "type": "Synchro Monster",
+      "level": 5, "race": "Warrior", "attribute": "FIRE", "atk": 2000, "def": 500, "tuner": true,
+      "tags": ["Infernoble Knight", "Noble Knight"], "equipment": { "attack": 500 },
+      "recipe": { "kind": "Synchro", "max": 5 },
+      "abilities": [
+        {
+          "id": "prepare", "timing": "Trigger", "from": "Monster", "on": "Special", "eventSelf": true,
+          "requireProcedure": true, "limit": "NameTurn",
+          "steps": [{ "$type": "Rule", "kind": "ScheduleSearch" }]
+        },
+        {
+          "id": "equip", "timing": "Fast", "from": "Graveyard", "phase": "Main", "limit": "NameTurn",
+          "target": { "zone": "Monster", "faceUp": true, "filter": { "race": "Warrior" } },
+          "steps": [{ "$type": "Equip", "use": "Target" }]
+        },
+        {
+          "id": "search", "timing": "Fast", "from": "Monster", "phase": "End", "limit": "CopyTurn",
+          "mandatory": true, "delayedSearch": true,
+          "steps": [
+            { "$type": "Move", "use": "Choose", "to": "Graveyard",
+              "choice": { "zone": "Deck", "filter": { "type": "Spell Card", "race": "Equip" } } },
+            { "$type": "Move", "use": "Choose", "to": "Hand", "ifSuccess": true, "revealToOpponent": true,
+              "choice": { "zone": "Deck", "filter": { "monster": true, "race": "Warrior" } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 72444406, "name": "Enigmaster Packbit", "type": "Synchro Monster",
+      "level": 8, "race": "Cyberse", "attribute": "WATER", "atk": 2900, "def": 2500, "tags": [],
+      "recipe": { "kind": "Synchro", "max": 6 },
+      "abilities": [
+        {
+          "id": "place", "timing": "Trigger", "from": "Monster", "on": "Special", "eventSelf": true,
+          "requireProcedure": true, "limit": "NameTurn",
+          "target": { "zone": "Graveyard", "also": ["Monster"], "side": "Either", "faceUp": true,
+            "trapDestination": true, "filter": { "monster": true } },
+          "steps": [
+            { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Discard", "choice": { "zone": "Hand" } },
+            { "$type": "Move", "use": "Target", "to": "BackRow", "trapPlacement": true, "ifSuccess": true }
+          ]
+        },
+        {
+          "id": "placeFromGrave", "timing": "Trigger", "from": "Graveyard", "on": "SentToGrave", "eventSelf": true,
+          "limit": "NameTurn", "sharedLimit": "place",
+          "target": { "zone": "Graveyard", "also": ["Monster"], "side": "Either", "faceUp": true,
+            "trapDestination": true, "filter": { "monster": true } },
+          "steps": [
+            { "$type": "Move", "use": "Choose", "to": "Graveyard", "reason": "Discard", "choice": { "zone": "Hand" } },
+            { "$type": "Move", "use": "Target", "to": "BackRow", "trapPlacement": true, "ifSuccess": true }
+          ]
+        },
+        {
+          "id": "release", "timing": "Fast", "from": "BackRow", "asTrap": true, "requireFaceUp": true,
+          "limit": "NameTurn",
+          "steps": [{ "$type": "Move", "use": "Choose", "to": "Monster", "reason": "Summon",
+            "choice": { "zone": "BackRow", "faceUp": true, "filter": { "monster": true } } }]
+        }
+      ]
+    },
+    {
+      "id": 84815190, "name": "Baronne de Fleur", "type": "Synchro Monster",
+      "level": 10, "race": "Warrior", "attribute": "WIND", "atk": 3000, "def": 2400, "tags": [],
+      "recipe": { "kind": "Synchro", "max": 6 },
+      "abilities": [
+        {
+          "id": "destroy", "from": "Monster", "limit": "CopyTurn",
+          "target": { "zone": "Monster", "also": ["BackRow"], "side": "Either" },
+          "steps": [{ "$type": "Move", "use": "Target", "to": "Graveyard", "reason": "Destroy" }]
+        },
+        {
+          "id": "negate", "from": "Monster", "limit": "NameTurn", "onceFaceUp": true, "timing": "Response",
+          "steps": [{ "$type": "Negate", "activation": true, "destroy": true }]
+        },
+        {
+          "id": "return", "from": "Monster", "limit": "CopyTurn",
+          "timing": "Trigger", "on": "PhaseStart", "phase": "Standby",
+          "target": { "zone": "Graveyard", "filter": { "monster": true, "hasLevel": true, "maxLevel": 9 } },
+          "steps": [
+            { "$type": "Move", "use": "Source", "to": "ExtraDeck" },
+            { "$type": "Move", "use": "Target", "to": "Monster", "reason": "Summon", "ifSuccess": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 44508094, "name": "Stardust Dragon", "type": "Synchro Monster",
+      "level": 8, "race": "Dragon", "attribute": "WIND", "atk": 2500, "def": 2000, "tags": ["Stardust"],
+      "recipe": { "kind": "Synchro", "max": 6 },
+      "abilities": [
+        {
+          "id": "protect", "from": "Monster", "timing": "Response", "response": "FieldDestruction",
+          "cost": { "zone": "Monster", "self": true }, "payTo": "Graveyard", "payAs": "Tribute",
+          "steps": [{ "$type": "Negate", "activation": true, "destroy": true, "permitEndRevival": true }]
+        },
+        {
+          "id": "revive", "from": "Graveyard", "timing": "Trigger", "on": "PhaseStart", "phase": "End",
+          "afterTributeNegate": true, "limit": "CopyTurn",
+          "steps": [{ "$type": "Move", "use": "Source", "to": "Monster", "reason": "Summon" }]
+        }
+      ]
+    },
+    {
+      "id": 93125329, "name": "Golden Cloud Beast - Malong", "type": "Synchro Monster",
+      "level": 6, "race": "Dragon", "attribute": "LIGHT", "atk": 2200, "def": 1000, "tags": [], "tuner": true,
+      "recipe": { "kind": "Synchro", "max": 6 },
+      "abilities": [
+        {
+          "id": "raise", "from": "Monster", "timing": "Trigger", "on": "Special", "eventSelf": true,
+          "limit": "CopyChain", "sharedLimit": "level",
+          "steps": [{ "$type": "Modify", "use": "Source", "change": "Level", "amount": 1, "duration": "UntilLeaves" }]
+        },
+        {
+          "id": "lower", "from": "Monster", "timing": "Trigger", "on": "Special", "eventSelf": true,
+          "limit": "CopyChain", "sharedLimit": "level",
+          "steps": [{ "$type": "Modify", "use": "Source", "change": "Level", "amount": -1, "duration": "UntilLeaves" }]
+        },
+        {
+          "id": "bounce", "from": "Graveyard", "timing": "Trigger", "on": "SentToGrave", "eventSelf": true,
+          "limit": "NameTurn", "target": { "zone": "Monster", "also": ["BackRow"], "side": "Opponent", "faceUp": true },
+          "steps": [{ "$type": "Move", "use": "Target", "to": "Hand" }]
+        }
+      ]
+    },
+    {
+      "id": 53971455, "name": "Despian Luluwalilith", "type": "Synchro Monster",
+      "level": 12, "race": "Spellcaster", "attribute": "LIGHT", "atk": 2500, "def": 2500, "tags": ["Despia"],
+      "recipe": { "kind": "Synchro", "max": 6, "roles": [
+        { "tuner": true, "anyOf": [{ "minLevel": 4, "maxLevel": 4 }] }, { "tuner": false, "max": 5 }
+      ] },
+      "abilities": [
+        {
+          "id": "empower", "from": "Monster", "timing": "Trigger", "on": "LeftExtraDeck", "limit": "CopyTurn",
+          "requireFaceUp": true,
+          "steps": [
+            { "$type": "Rule", "kind": "BoostTeam", "amount": 500 },
+            { "$type": "Modify", "use": "Choose", "change": "Silence", "optional": true, "ifSuccess": true,
+              "choice": { "zone": "Monster", "also": ["BackRow"], "side": "Either", "silenceable": true } }
+          ]
+        },
+        {
+          "id": "summon", "from": "Graveyard", "timing": "Trigger", "on": "PhaseStart", "phase": "End",
+          "sentThisTurn": true, "limit": "NameTurn",
+          "steps": [{ "$type": "Move", "use": "Choose", "to": "Monster", "reason": "Summon",
+            "choice": { "zone": "Hand", "also": ["Deck"],
+              "filter": { "monster": true, "attribute": "LIGHT", "race": "Spellcaster", "equalStats": true } } }]
+        }
+      ]
+    },
+    {
+      "id": 50954680, "name": "Crystal Wing Synchro Dragon", "type": "Synchro Monster",
+      "level": 8, "race": "Dragon", "attribute": "WIND", "atk": 3000, "def": 2500, "tags": ["Synchro Dragon"],
+      "recipe": { "kind": "Synchro", "max": 6, "roles": [
+        { "tuner": true }, { "tuner": false, "max": 5, "anyOf": [{ "type": "Synchro Monster" }] }
+      ] },
+      "abilities": [
+        {
+          "id": "negate", "from": "Monster", "timing": "Response", "response": "Monster", "limit": "CopyTurn",
+          "steps": [{ "$type": "Negate", "activation": true, "destroy": true, "gainDestroyedAttack": true }]
+        },
+        {
+          "id": "battle", "from": "Monster", "timing": "Trigger", "on": "Calculation",
+          "battleParticipant": true, "mandatory": true,
+          "steps": [{ "$type": "Rule", "kind": "CrystalBoost" }]
+        }
+      ]
+    },
+    {
+      "id": 5041348, "name": "Draco Berserker of the Tenyi", "type": "Synchro Monster",
+      "level": 8, "race": "Wyrm", "attribute": "DARK", "atk": 3000, "def": 0, "tags": ["Tenyi"],
+      "recipe": { "kind": "Synchro", "max": 6 },
+      "abilities": [
+        {
+          "id": "banish", "from": "Monster", "timing": "Response", "response": "Monster",
+          "opponentResponse": true, "limit": "NameTurn",
+          "steps": [{ "$type": "Rule", "kind": "BanishSource" }]
+        },
+        {
+          "id": "battle", "from": "Monster", "timing": "Trigger", "on": "Destroyed",
+          "battleDestroyed": true, "eventSide": "Opponent", "limit": "NameTurn", "mandatory": true,
+          "steps": [{ "$type": "Rule", "kind": "Berserker" }]
+        }
+      ]
+    },
+    {
+      "id": 60465049, "name": "Psychic End Punisher", "type": "Synchro Monster",
+      "level": 11, "race": "Psychic", "attribute": "LIGHT", "atk": 3500, "def": 3500, "tags": [],
+      "recipe": { "kind": "Synchro", "max": 6 },
+      "abilities": [
+        {
+          "id": "banish", "from": "Monster", "limit": "CopyTurn", "payLife": 1000,
+          "target": { "zone": "Monster" },
+          "secondTarget": { "zone": "Monster", "also": ["BackRow"], "side": "Opponent" },
+          "steps": [
+            { "$type": "Move", "use": "Target", "to": "Banished", "reason": "Banish" },
+            { "$type": "Move", "use": "SecondTarget", "to": "Banished", "reason": "Banish" }
+          ]
+        },
+        {
+          "id": "boost", "from": "Monster", "timing": "Trigger", "on": "PhaseStart", "phase": "Battle",
+          "steps": [{ "$type": "Rule", "kind": "LifeGapBoost" }]
+        }
+      ]
+    }
+  ]
+}
+}}}

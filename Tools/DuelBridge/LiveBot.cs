@@ -18,7 +18,8 @@ namespace MistEra.Duels
         // legal offers on the authoritative board without copying a result back.
         internal DuelState(DuelState source, CardsDB secondDeck) : this(source)
         {
-            if (ActivePlayer != 1 || ChainCount != 0 || PendingChoice || resolving || attackLive)
+            if (ActivePlayer != 1 || ChainCount != 0 || PendingChoice || resolving || attackLive ||
+                CurrentDamageStep != DamageStep.None)
                 throw new InvalidOperationException("Expected an open second-seat position.");
             catalog = secondDeck;
             ActivePlayer = 0;
@@ -220,6 +221,10 @@ internal sealed partial class Program
             }
             if (state.PendingChoice)
                 return ChoosePrompt(state, player, moves);
+            // These offers expire within the attack. Even after LP changes,
+            // neither seat has an open position to feed to the turn planner.
+            if (state.CurrentDamageStep != DamageStep.None)
+                return Respond(state, player, moves);
             if (moves[0].kind == "discard")
             {
                 int index = moves.FindIndex(m => moves.Any(other => m.source != other.source &&
@@ -526,12 +531,12 @@ internal sealed partial class Program
         // Resolve the offered link and any immediate removal it enables on
         // private forks. Never commit future trigger targets or prompt picks.
         private readonly record struct Position(int result, int defended, int cleared, int pressure,
-            int capacity, int cards, int followUp, int hand, int timing)
+            int capacity, int cards, int followUp, int hand, int battleMargin, int timing)
         {
             internal bool BetterThan(Position other) =>
-                (result,defended,cleared,pressure,capacity,cards,followUp,hand,timing).CompareTo(
+                (result,defended,cleared,pressure,capacity,cards,followUp,hand,battleMargin,timing).CompareTo(
                 (other.result,other.defended,other.cleared,other.pressure,other.capacity,other.cards,
-                    other.followUp,other.hand,other.timing)) > 0;
+                    other.followUp,other.hand,other.battleMargin,other.timing)) > 0;
         }
 
         // Resolve known lower links only while they require no further decisions.
@@ -552,6 +557,8 @@ internal sealed partial class Program
             bool stopped = before.LiveTopActor == 1-player && before.LiveOutcome == "Resolved" &&
                 state.ChainCount == before.ChainCount && state.LiveOutcome != "Resolved";
             var end = ProjectLinks(state);
+            bool battle = before.CurrentDamageStep != DamageStep.None;
+            if (battle && before.VisibleCombatants(player)) end = end.ProjectBattle();
             int result = end.Life(player) == 0 ? -1 : end.Life(1-player) == 0 ? 1 : 0;
             int cleared = 0, pressure = 0, cards = 0, hand = 0;
             for (int i = 0; i < end.Count; i++)
@@ -573,7 +580,8 @@ internal sealed partial class Program
             int capacity = end.ReactionReserve(before,player,out int followUp);
             bool defended = stopped || effect?.on == DuelEvent.Attack ||
                 before.Threatens(state,player,before.LiveTopActor == 1-player);
-            return new(result,defended ? 1 : 0,cleared,pressure,capacity,cards,followUp,hand,timing);
+            return new(result,defended ? 1 : 0,cleared,pressure,capacity,cards,followUp,hand,
+                battle ? end.Life(player) - end.Life(1-player) : 0,timing);
         }
 
         private static (Position? outcome,string reason,Decision[] picks) ProbeResponse(
@@ -634,7 +642,7 @@ internal sealed partial class Program
                         !mandatory && (a.source >= before.Count || before.Revision(a.source) == fork.Revision(a.source))) continue;
                     if (remaining-- <= 0) break;
                     var after = fork.Fork();
-                    if (!after.TryActivate(player,a.source,a.abilityIndex,a.cost,a.target,a.secondTarget)) continue;
+                    if (!after.TryActivate(player, a)) continue;
                     if (after.ChainCount > 0 && !after.Finished && StackTriggers(after,depth+1)) continue;
                     Visit(after,true);
                 }
@@ -688,7 +696,11 @@ internal sealed partial class Program
                 // to put bodies on the field in an otherwise idle window.
                 if (!fallback && outcome.result == pass.result)
                 {
-                    if (outcome.timing <= 0 && outcome.cleared <= pass.cleared &&
+                    if (state.CurrentDamageStep != DamageStep.None)
+                    {
+                        if (!outcome.BetterThan(pass)) continue;
+                    }
+                    else if (outcome.timing <= 0 && outcome.cleared <= pass.cleared &&
                         outcome.defended <= pass.defended && outcome.hand <= pass.hand) continue;
                     if (!outcome.BetterThan(pass) && effect.steps[0] is not WatchAction &&
                         effect.timing != Timing.Trigger && effect.phase != Phase.End) continue;
@@ -734,6 +746,9 @@ internal sealed partial class Program
             if (opposingLink && (fork.TopActivationNegated || fork.TopEffectNegated))
                 return (100,"negate the top chain link");
             if (effect.on == DuelEvent.Attack) return (90,"respond to the attack");
+            if (effect.on == DuelEvent.Battled && effect.steps[0] is ZoneAction
+                { to: CardZone.Graveyard, choice.filter.tag: "Striker" })
+                return state.StrikerSetup(fork, player);
             int value = 0;
             var factors = new List<string>();
             void Add(int points,string label)
@@ -782,6 +797,37 @@ namespace MistEra.Duels
 {
     public sealed partial class DuelState
     {
+        internal bool VisibleCombatants(int player) =>
+            (!StillHere(attacking, attackRevision) || VisibleId(player, attacking) != 0) &&
+            (!StillHere(defending, defendRevision) || VisibleId(player, defending) != 0);
+
+        // Compare a response with passing through the same remaining windows.
+        // Never advance the authoritative position or predict a hidden choice.
+        internal DuelState ProjectBattle()
+        {
+            if (Finished || ChainCount != 0 || CurrentDamageStep == DamageStep.None) return this;
+            var projected = Fork();
+            return projected.FinishProjectedBattle() ? projected : this;
+        }
+
+        internal (int,string) StrikerSetup(DuelState after, int player)
+        {
+            int sent = -1, remaining = 0;
+            foreach (int i in deck)
+            {
+                if (Controller(i) != player) continue;
+                if (after.Zone(i) == CardZone.Graveyard) sent = i;
+                else remaining++;
+            }
+            if (sent < 0 || remaining == 0) return (0, "preserve the final draw");
+            // Inspect only the selected card once it has become public.
+            if (after.VisibleId(player,sent) == 26077387 && !GraveContains(player,26077387))
+                return (3, "prepare Raye to return from the Graveyard");
+            if (after.cards[sent].card.type == "Spell Card")
+                return (2, "prepare a Sky Striker Spell for recovery");
+            return (0, "no new Graveyard resource");
+        }
+
         internal int VisibleThreat(int viewer,int slot)
         {
             if (VisibleId(viewer,slot) == 0) return 0;

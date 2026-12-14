@@ -1,0 +1,2020 @@
+{
+  "Cards": {
+    "modules": {
+      "WhiteForestAzamina": {
+        "order": 130,
+        "data": [
+          {
+            "id": 25592142,
+            "name": "Astellar of the White Forest",
+            "type": "Effect Monster",
+            "tags": [
+              "WhiteForest"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 2,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "spellTrap": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "race": "Spellcaster",
+                        "attribute": "LIGHT",
+                        "monster": true,
+                        "tag": "WhiteForest"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSide": "Mine",
+                "eventFilter": {
+                  "spellTrap": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 61980241,
+            "name": "Elzette of the White Forest",
+            "type": "Effect Monster",
+            "tags": [
+              "WhiteForest"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 2,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "spellTrap": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "WhiteForest",
+                        "monster": true,
+                        "exceptId": 61980241
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Mine",
+                "opponentTurn": true,
+                "eventFilter": {
+                  "race": "Spellcaster",
+                  "attribute": "LIGHT"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 38648860,
+            "name": "Elzette, Azamina of the White Forest",
+            "type": "Effect Monster",
+            "tags": [
+              "WhiteForest",
+              "Azamina"
+            ],
+            "race": "Illusion",
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 2,
+            "abilities": [
+              {
+                "id": "deploy",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "WhiteForest",
+                          "Azamina"
+                        ],
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "fuse",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Azamina",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "synchroMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "SinfulSpoils"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 98385955,
+            "name": "Silvy of the White Forest",
+            "type": "Effect Monster",
+            "tags": [
+              "WhiteForest"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 200,
+            "level": 4,
+            "tuner": true,
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "WhiteForest",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "Graveyard"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "WhiteForest",
+                    "type": "Synchro Monster"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "ExtraDeck",
+                    "reason": "Move"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Source",
+                    "change": "Silence",
+                    "duration": "UntilLeaves",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 24779554,
+            "name": "Rucia of the White Forest",
+            "type": "Effect Monster",
+            "tags": [
+              "WhiteForest"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 800,
+            "def": 1500,
+            "level": 4,
+            "tuner": true,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "WhiteForest"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "draw",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "spellTrap": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Draw",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "Graveyard"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "WhiteForest",
+                    "type": "Synchro Monster"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "ExtraDeck",
+                    "reason": "Move"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Source",
+                    "change": "Silence",
+                    "duration": "UntilLeaves",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 72270339,
+            "name": "Diabellstar the Black Witch",
+            "type": "Effect Monster",
+            "tags": [
+              "Diabell",
+              "Diabellstar"
+            ],
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "inherent": true,
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "Monster",
+                    "BackRow"
+                  ],
+                  "side": "Mine",
+                  "excludeSelf": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "set",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Set",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "SinfulSpoils",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 60145298,
+            "name": "Diabellze the White Witch",
+            "type": "Effect Monster",
+            "tags": [
+              "WhiteForest",
+              "Diabell"
+            ],
+            "race": "Illusion",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2100,
+            "level": 8,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "spellTrap": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "send",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "SinfulSpoils",
+                          "Diabell"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 23151193,
+            "name": "Diabellstar Vengeance",
+            "type": "Effect Monster",
+            "tags": [
+              "SinfulSpoils",
+              "Diabell",
+              "Diabellstar"
+            ],
+            "race": "Fiend",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2100,
+            "level": 8,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "Graveyard"
+                  ],
+                  "side": "Mine",
+                  "excludeSelf": true,
+                  "filter": {
+                    "spellTrap": true
+                  }
+                },
+                "payTo": "Banished",
+                "payAs": "Banish",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "destroy",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "payHalf": true,
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 4398189,
+            "name": "Witch of the White Forest",
+            "type": "Spell Card",
+            "race": "Field",
+            "tags": [
+              "WhiteForest"
+            ],
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "WhiteForest",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "ForestLock",
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "tuner",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "continuous": true,
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "WhiteForest"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "GrantTuner"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99289828,
+            "name": "Tales of the White Forest",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "WhiteForest"
+            ],
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "dispose": true,
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "WhiteForest"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "WhiteForest",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "reset",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 35778533,
+            "name": "Beware the White Forest",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "WhiteForest"
+            ],
+            "abilities": [
+              {
+                "id": "destroy",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "dispose": true,
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "minLevel": 6,
+                    "monster": true
+                  }
+                },
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
+              },
+              {
+                "id": "reset",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 62995268,
+            "name": "Woes of the White Forest",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "WhiteForest"
+            ],
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Hand"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "WhiteForest",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "synchro": true,
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "WhiteForest",
+                        "type": "Synchro Monster"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "reset",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 93723936,
+            "name": "Scourge of the White Forest",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "WhiteForest"
+            ],
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "filter": {
+                    "type": "Synchro Monster"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either",
+                  "faceUp": true,
+                  "silenceable": true
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Mine",
+                      "revivable": true,
+                      "filter": {
+                        "race": "Illusion",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "reset",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 3496543,
+            "name": "Sinful Spoils of the White Forest",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "WhiteForest",
+              "SinfulSpoils"
+            ],
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "deploy",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "sharedLimit": "fuse",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "WhiteForest",
+                          "Azamina",
+                          "Diabell"
+                        ],
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "reset",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 66328392,
+            "name": "Deception of the Sinful Spoils",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "SinfulSpoils"
+            ],
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "optional": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "cardId": 94845588
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "Monster"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "monster": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Azamina"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "reset",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "sentThisTurn": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 94845588,
+            "references": {"tags": ["SinfulSpoils"]},
+            "name": "The Hallowed Azamina",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Azamina"
+            ],
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "fromExtra": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Azamina",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "Graveyard"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Azamina",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "shuffle": true
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 80845034,
+            "name": "WANTED: Seeker of Sinful Spoils",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "SinfulSpoils"
+            ],
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Diabellstar",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "draw",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "selfBanish": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "also": [
+                    "Banished"
+                  ],
+                  "side": "Mine",
+                  "excludeSelf": true,
+                  "filter": {
+                    "tag": "SinfulSpoils",
+                    "spellTrap": true,
+                    "exceptId": 80845034
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Deck",
+                    "reason": "Move"
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 78293584,
+            "name": "Filia Diabell",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Diabell"
+            ],
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Diabell",
+                        "monster": true,
+                        "minLevel": 8
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 64998567,
+            "name": "Curse of Diabell",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Diabell"
+            ],
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Graveyard",
+                "alternateFrom": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Diabell",
+                        "spellTrap": true,
+                        "exceptId": 64998567
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39491690,
+            "name": "Azamina Aphes",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "WhiteForest",
+              "Azamina"
+            ],
+            "abilities": [
+              {
+                "id": "bounce",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              },
+              {
+                "id": "reset",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 77313225,
+            "name": "Rciela, Sinister Soul of the White Forest",
+            "type": "Synchro Monster",
+            "tags": [
+              "WhiteForest"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2000,
+            "def": 1500,
+            "level": 6,
+            "tuner": true,
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 4,
+              "tunerCount": 1
+            },
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "spellTrap": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "WhiteForest"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 41924516,
+            "name": "Silvera, Wolf Tamer of the White Forest",
+            "type": "Synchro Monster",
+            "tags": [
+              "WhiteForest"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1900,
+            "def": 2400,
+            "level": 6,
+            "tuner": true,
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 4,
+              "tunerCount": 1
+            },
+            "abilities": [
+              {
+                "id": "suppress",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Silvera"
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "AttackBonus",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "amount": 500,
+                "targetAnyOf": [
+                  {
+                    "type": "Synchro Monster",
+                    "race": "Spellcaster"
+                  },
+                  {
+                    "type": "Synchro Monster",
+                    "race": "Illusion"
+                  }
+                ]
+              },
+              {
+                "kind": "Piercing",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetAnyOf": [
+                  {
+                    "type": "Synchro Monster",
+                    "race": "Spellcaster"
+                  },
+                  {
+                    "type": "Synchro Monster",
+                    "race": "Illusion"
+                  }
+                ]
+              },
+              {
+                "kind": "DoublePiercing",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetAnyOf": [
+                  {
+                    "type": "Synchro Monster",
+                    "race": "Spellcaster"
+                  },
+                  {
+                    "type": "Synchro Monster",
+                    "race": "Illusion"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 14307929,
+            "name": "Diabell, Queen of the White Forest",
+            "type": "Synchro Monster",
+            "tags": [
+              "WhiteForest",
+              "Diabell"
+            ],
+            "race": "Illusion",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2000,
+            "level": 8,
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 4,
+              "tunerCount": 1
+            },
+            "abilities": [
+              {
+                "id": "recover",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "requireExtraMaterial": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "spellTrap": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              },
+              {
+                "id": "tag",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "opponentResponse": true,
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "spellTrap": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "fromExtra": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "also": [
+                        "Graveyard",
+                        "Banished"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Synchro Monster",
+                        "maxLevel": 7
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 5800323,
+            "name": "Poplar of the White Forest",
+            "type": "Synchro Monster",
+            "tags": [
+              "WhiteForest"
+            ],
+            "race": "Illusion",
+            "attribute": "LIGHT",
+            "atk": 700,
+            "def": 2000,
+            "level": 4,
+            "tuner": true,
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 3,
+              "tunerCount": 1
+            },
+            "abilities": [
+              {
+                "id": "place",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "tag": "WhiteForest",
+                    "monster": true
+                  }
+                },
+                "secondTarget": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "tag": "WhiteForest",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Poplar"
+                  }
+                ]
+              },
+              {
+                "id": "synchro",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "opponentTurn": true,
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "synchro": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Synchro Monster"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 46396218,
+            "name": "Azamina Ilia Silvia",
+            "type": "Fusion Monster",
+            "tags": [
+              "Azamina"
+            ],
+            "race": "Illusion",
+            "attribute": "DARK",
+            "atk": 1900,
+            "def": 1500,
+            "level": 6,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Illusion",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Spellcaster",
+                      "attribute": "LIGHT",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "opponentResponse": true,
+                "selfTribute": true,
+                "steps": [
+                  {
+                    "$type": "Negate"
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "SinfulSpoils",
+                        "type": "Trap Card"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 73391962,
+            "name": "Azamina Mu Rcielago",
+            "type": "Fusion Monster",
+            "tags": [
+              "Azamina"
+            ],
+            "race": "Illusion",
+            "attribute": "DARK",
+            "atk": 2000,
+            "def": 2400,
+            "level": 6,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Illusion",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Spellcaster",
+                      "attribute": "LIGHT",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "Azamina",
+                          "SinfulSpoils"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "searchSpell",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "SinfulSpoils",
+                        "type": "Spell Card"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 46174776,
+            "name": "Azamina Moa Regina",
+            "type": "Fusion Monster",
+            "tags": [
+              "Azamina"
+            ],
+            "race": "Illusion",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2000,
+            "level": 8,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Illusion",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Fiend",
+                      "minLevel": 6,
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "revive",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "revivable": true,
+                  "filter": {
+                    "race": "Illusion",
+                    "monster": true,
+                    "exceptId": 46174776
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "destroy",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Either"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 85065943,
+            "name": "Saint Azamina",
+            "type": "Fusion Monster",
+            "tags": [
+              "Azamina"
+            ],
+            "race": "Illusion",
+            "attribute": "DARK",
+            "atk": 0,
+            "def": 4000,
+            "level": 10,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "type": "Fusion Monster",
+                      "minLevel": 6
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "type": "Synchro Monster",
+                      "minLevel": 6
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "summonedThisTurn": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "fromExtra": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "also": [
+                        "Deck"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Azamina",
+                        "monster": true,
+                        "maxLevel": 9
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

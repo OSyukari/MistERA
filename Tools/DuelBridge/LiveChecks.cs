@@ -41,7 +41,7 @@ internal sealed partial class Program
         void Reload()
         {
             var restored = Call("load",new {save = game.GetProperty("save")});
-            foreach (var field in new[] {"state","log","actor","prompt","moves","index"})
+            foreach (var field in new[] {"state","log","actor","prompt","moves","index","timingPass","timingAuto"})
                 Require(game.GetProperty(field).GetRawText() == restored.GetProperty(field).GetRawText(), "Restoring " + field);
             game = restored;
         }
@@ -54,10 +54,20 @@ internal sealed partial class Program
                 "Debug calculation changed a live session or the analysis cache");
             return result.GetProperty("lines");
         }
+        void Timing(bool canPass, bool prompt = true)
+        {
+            int pass = game.GetProperty("timingPass").GetInt32();
+            Require((pass >= 0) == canPass && (!canPass || Moves()[pass].GetProperty("kind").GetString() == "pass") &&
+                game.GetProperty("timingAuto").GetBoolean() == prompt,
+                "Timing at " + game.GetProperty("prompt") + " for P" + (Actor()+1));
+        }
+        Timing(false);
         Require(Calculate().EnumerateArray().Any(l => l.GetProperty("steps").ToString().Contains("Normal summon")),
             "Debug opening continuation");
         Choose("normal");
+        Timing(true); // Optional summon trigger.
         Choose("activate","partner");
+        Timing(true); // Response to a chain.
         Require(!game.GetProperty("canCalculate").GetBoolean(),"Calculation exposed during a pending chain");
         Require(Actor()==1,"Opponent response");
         int atChain = Index();
@@ -70,6 +80,7 @@ internal sealed partial class Program
         Reload();
         Choose("pass");
         Choose();
+        Timing(false); // Required selection, even with timing Off.
         Require(Actor()==0 && game.GetProperty("log").GetArrayLength()==Index()+1,"New branch");
         Require(Moves().Any(m => m.GetProperty("choiceId").GetInt32() == lil) &&
             game.GetProperty("state").GetProperty("cards").EnumerateArray()
@@ -77,6 +88,7 @@ internal sealed partial class Program
             "Search artwork must stay scoped to eligible choices");
         Reload();
         Choose("choice","Lil-la");
+        Timing(false);
         Reload();
         Require(Moves().Length == 8 && Moves().All(m => m.GetProperty("kind").GetString()=="position" &&
             m.GetProperty("zone").GetString()=="Monster" && m.GetProperty("position").GetInt32() is >= 1 and <= 4 &&
@@ -93,11 +105,34 @@ internal sealed partial class Program
             c.GetProperty("id").GetInt32()==lil && c.GetProperty("position").GetInt32()==4 &&
             c.GetProperty("stance").GetString()=="Defense"),"Arrival position");
 
+        game = Start([Card(ki), Card(10045474)], [Card(97268402)]);
+        Choose("normal");
+        Timing(true); // Veiler on the opponent's Normal Summon.
+        Choose("pass");
+        Choose("set");
+        Timing(true, false); // A legal Veiler with no matching hint.
+        int quiet = Index();
+        Reload();
+        game = Call("mode", new {token=Token(),player=1,mode="idle"});
+        Timing(false);
+        game = Call("mode", new {token=Token(),player=1,mode="player"});
+        Timing(true, false);
+        game = Call("step", new {token=Token(),action=game.GetProperty("timingPass").GetInt32()});
+        Timing(false);
+        Choose("phase","End");
+        Timing(true); // Last opportunity in Main Phase.
+        Reload();
+        game = Call("seek", new {token=Token(),index=quiet});
+        Timing(true, false);
+        game = Call("seek", new {token=Token(),index=quiet+2});
+        Timing(true);
+
         game = Start([Card(ki),Card(ki),Card(ki),Card(lil),Card(lil),Card(lil),Card(lurrie)],[Card(ki,"Deck")]);
         Choose("phase","End");
         Choose();
         Choose("phase","Draw");
         Choose("discard","Lurrie");
+        Timing(false); // Mandatory trigger.
         Require(Moves().Length == 1 && Moves()[0].GetProperty("kind").GetString()=="activate","Mandatory discard trigger");
         Choose("activate");
         Choose();

@@ -10,7 +10,8 @@ param(
     [switch]$UpgradeReload,
     [switch]$SleepSpot,
     [switch]$SleepVisitors,
-    [switch]$CardDefinitions
+    [switch]$CardDefinitions,
+    [switch]$DebugRoomPhone
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -25,6 +26,7 @@ if ($UpgradeReload) { $testName = 'UpgradeReloadTests.ReloadRestoresSuspendedAct
 if ($SleepSpot) { $testName = 'SleepSpotTests.CompletedSpotWaitsOnlyForItsOwnPendingCallback' }
 if ($SleepVisitors) { $testName = 'SleepSpotTests.BedtimeSearchIncludesAwakeVisitorsInSameRoom' }
 if ($CardDefinitions) { $testName = 'CardDefinitionTests.CardCatalogRoundTripAndTargetSelection' }
+if ($DebugRoomPhone) { $testName = 'RemoteCommunicationTests.DebugRoomStart_GrantsOneCellphoneOnlyInDebugRoom' }
 $sync = "$PSScriptRoot\Sync-MistEra.ps1"
 
 function Assert-PlainPath([string]$Path) {

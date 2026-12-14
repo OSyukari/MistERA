@@ -31,9 +31,9 @@ internal sealed partial class Scenario
         // Analysis and legacy saves rotate the active player to seat zero.
         // Fresh live openings keep physical seats and normalize only inside the planner.
         int seatZero = fixedSeats ? 0 : spec.Active;
-        var catalog = DeckCatalog.Load(Path.Combine(scriptsDirectory, "Cards"));
-        var db = catalog.FromJson(File.ReadAllText(Path.Combine(scriptsDirectory, "Decks", "EvilTwin.json")));
-        var pool = db.data.Where(c => c.copies > 0).ToDictionary(c => c.id);
+        var catalog = DeckCatalog.Load(Path.Combine(scriptsDirectory, "..", "..", "Data", "Cards"));
+        var db = catalog.FromJson(ReadPreset(scriptsDirectory, "EvilTwin.json"));
+        var pool = db.data.Where(c => c.type != "Token").ToDictionary(c => c.id);
         foreach (var card in pool.Values) card.copies = 0;
         for (int player = 0; player < 2; player++)
         {
@@ -47,7 +47,7 @@ internal sealed partial class Scenario
             foreach (var entry in side.Cards)
             {
                 if (entry == null || !pool.TryGetValue(entry.Id, out var card))
-                    throw new InvalidDataException($"Unknown Evil Twin deck card {entry?.Id}.");
+                    throw new InvalidDataException($"Unknown deck card {entry?.Id}.");
                 int copies = counts[entry.Id] = counts.GetValueOrDefault(entry.Id) + 1;
                 if (copies > 3) throw new InvalidDataException($"More than three copies of {card.name}.");
                 if (card.recipe == null) main++;

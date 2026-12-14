@@ -1,0 +1,1188 @@
+{
+  "Cards": {
+    "modules": {
+      "Elfnote": {
+        "order": 91,
+        "data": [
+          {
+            "id": 12375297,
+            "name": "Elfnote Power Patron",
+            "type": "Effect Monster",
+            "tags": [
+              "Elfnote",
+              "Power Patron"
+            ],
+            "level": 1,
+            "attribute": "FIRE",
+            "race": "Fiend",
+            "atk": 300,
+            "def": 200,
+            "tuner": true,
+            "abilities": [
+              {
+                "id": "tune",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "phase": "Main",
+                "target": {
+                  "zone": "Monster",
+                  "faceUp": true,
+                  "center": true
+                },
+                "steps": [
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Level",
+                    "amount": 3
+                  },
+                  {
+                    "$type": "Fusion",
+                    "synchro": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "filter": {
+                        "anyTag": [
+                          "Elfnote",
+                          "Junora"
+                        ]
+                      }
+                    },
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "eventSelf": true,
+                "on": "SentToGrave",
+                "synchroMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Elfnote"
+                      }
+                    },
+                    "revealToOpponent": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 85976588,
+            "name": "Elfnote Fortuna",
+            "type": "Effect Monster",
+            "tags": [
+              "Elfnote"
+            ],
+            "level": 6,
+            "attribute": "LIGHT",
+            "race": "Spellcaster",
+            "atk": 2200,
+            "def": 1800,
+            "abilities": [
+              {
+                "id": "center",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requireFaceUp": false,
+                "inherent": true,
+                "toCenter": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "place",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "BackRow",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Hand"
+                      ],
+                      "filter": {
+                        "tag": "Elfnote",
+                        "type": "Trap Card",
+                        "race": "Continuous"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "swap",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "opponentTurn": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Swap"
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "BackRow",
+                      "side": "Either",
+                      "faceUp": true
+                    },
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 13597785,
+            "name": "Elfnote Lucina",
+            "type": "Effect Monster",
+            "tags": [
+              "Elfnote"
+            ],
+            "level": 6,
+            "attribute": "FIRE",
+            "race": "Spellcaster",
+            "atk": 2500,
+            "def": 1800,
+            "abilities": [
+              {
+                "id": "center",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requireFaceUp": false,
+                "inherent": true,
+                "toCenter": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Elfnote",
+                        "monster": true,
+                        "exceptId": 13597785
+                      }
+                    },
+                    "revealToOpponent": true
+                  }
+                ]
+              },
+              {
+                "id": "swap",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "opponentTurn": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Swap"
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "faceUp": true,
+                      "currentLevelLimit": 6
+                    },
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59581480,
+            "name": "Elfnote Tinia",
+            "type": "Effect Monster",
+            "tags": [
+              "Elfnote"
+            ],
+            "level": 6,
+            "attribute": "WATER",
+            "race": "Spellcaster",
+            "atk": 2400,
+            "def": 1800,
+            "abilities": [
+              {
+                "id": "center",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requireFaceUp": false,
+                "inherent": true,
+                "toCenter": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "place",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "BackRow",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Elfnote",
+                        "type": "Spell Card",
+                        "race": "Continuous"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "swap",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "opponentTurn": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Swap"
+                  },
+                  {
+                    "$type": "Elfnote",
+                    "kind": "BanishHand",
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 56651978,
+            "name": "Elfnote Regina",
+            "type": "Effect Monster",
+            "tags": [
+              "Elfnote"
+            ],
+            "level": 6,
+            "attribute": "WIND",
+            "race": "Spellcaster",
+            "atk": 2000,
+            "def": 1800,
+            "abilities": [
+              {
+                "id": "call",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requireFaceUp": false,
+                "timing": "Fast",
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "Monster",
+                    "BackRow"
+                  ],
+                  "faceUpOnField": true,
+                  "excludeSelf": true,
+                  "filter": {
+                    "tag": "Elfnote"
+                  }
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Call"
+                  }
+                ]
+              },
+              {
+                "id": "ensemble",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "eventSelf": true,
+                "on": "Summoned",
+                "fromCenter": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Elfnote",
+                        "monster": true,
+                        "exceptId": 56651978
+                      }
+                    },
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "eventSelf": true,
+                "on": "SentToGrave",
+                "synchroMaterial": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 64491754,
+            "name": "Elfnotes: Welcome Home",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Elfnote"
+            ],
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "BackRow",
+                "play": true,
+                "continuous": true,
+                "alternateFrom": "Hand",
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              },
+              {
+                "id": "welcome",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "continuous": true,
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "Monster"
+                  ],
+                  "filter": {
+                    "monster": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "differentCostAttribute": true,
+                      "filter": {
+                        "monster": true,
+                        "tag": "Elfnote"
+                      }
+                    },
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "allow": {
+                      "type": "Synchro Monster"
+                    },
+                    "extraOnly": true
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "ProtectEffectDestroy",
+                "sourceZone": "BackRow",
+                "targetSide": "Mine",
+                "targetCenter": true
+              }
+            ]
+          },
+          {
+            "id": 24092792,
+            "name": "Elfnotes: Rhapsodia of Madness",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Elfnote"
+            ],
+            "abilities": [
+              {
+                "id": "activate",
+                "from": "BackRow",
+                "play": true,
+                "continuous": true,
+                "timing": "Fast",
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "continuous": true,
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "Monster"
+                  ],
+                  "filter": {
+                    "monster": true
+                  }
+                },
+                "payTo": "Graveyard",
+                "target": {
+                  "zone": "Graveyard",
+                  "differentCostAttribute": true,
+                  "filter": {
+                    "monster": true,
+                    "tag": "Elfnote"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "use": "Target",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Modify",
+                    "change": "Silence",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "also": [
+                        "BackRow"
+                      ],
+                      "side": "Opponent",
+                      "silenceable": true,
+                      "withSynchro": true
+                    },
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 42302563,
+            "name": "Elfnote Seraphim Strelitzia",
+            "type": "Synchro Monster",
+            "tags": [
+              "Elfnote"
+            ],
+            "level": 7,
+            "attribute": "FIRE",
+            "race": "Insect",
+            "atk": 0,
+            "def": 3000,
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 6
+            },
+            "abilities": [
+              {
+                "id": "chorus",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "monster": true,
+                        "tag": "Elfnote",
+                        "minLevel": 1,
+                        "maxLevel": 6
+                      }
+                    },
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "All",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either",
+                      "faceUp": true,
+                      "minCurrentLevel": 4
+                    },
+                    "change": "Level",
+                    "amount": -3,
+                    "optional": true,
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "allow": {
+                      "type": "Synchro Monster"
+                    },
+                    "extraOnly": true
+                  }
+                ]
+              }
+            ],
+            "auras": [
+              {
+                "kind": "CenterBaseAttack",
+                "sourceZone": "Monster",
+                "targetSide": "Mine",
+                "targetCenter": true,
+                "amount": 3000
+              }
+            ]
+          },
+          {
+            "id": 97556336,
+            "name": "Medius the Pure",
+            "type": "Effect Monster",
+            "tags": [
+              "Medius"
+            ],
+            "level": 4,
+            "attribute": "DARK",
+            "race": "Fairy",
+            "atk": 1800,
+            "def": 1800,
+            "abilities": [
+              {
+                "id": "patron",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "eventSelf": true,
+                "on": "Summoned",
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Patron",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "monster": true,
+                        "tag": "Power Patron"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Destination",
+                    "optional": true,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Deck",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Monster"
+                      ],
+                      "faceUpOnField": true,
+                      "filter": {
+                        "monster": true
+                      }
+                    },
+                    "shuffle": true
+                  },
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Revive",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 66532962,
+            "name": "Magistus Chorozo",
+            "type": "Fusion Monster",
+            "level": 4,
+            "race": "Spellcaster",
+            "attribute": "DARK",
+            "atk": 1000,
+            "def": 2800,
+            "tuner": true,
+            "recipe": {
+              "kind": "Fusion",
+              "contact": true,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "Fusion Monster"
+                    },
+                    {
+                      "type": "Synchro Monster"
+                    },
+                    {
+                      "type": "XYZ Monster"
+                    },
+                    {
+                      "type": "Xyz Monster"
+                    },
+                    {
+                      "type": "Link Monster"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "race": "Spellcaster"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "counterattack",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Attack",
+                "requireFaceUp": true,
+                "limit": "CopyTurn",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Either"
+                },
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Chorozo",
+                    "use": "Target"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "ifSuccess": true,
+                    "optional": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 72336818,
+            "name": "Pentestag",
+            "type": "Link Monster",
+            "race": "Cyberse",
+            "attribute": "DARK",
+            "atk": 1600,
+            "linkRating": 2,
+            "linkMarkers": 130,
+            "recipe": {
+              "kind": "Link",
+              "roles": [
+                {
+                  "min": 2,
+                  "max": 2,
+                  "anyOf": [
+                    {
+                      "effectMonster": true
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": 84271823,
+            "name": "Puzzlomino, the Drop-n-Deleter",
+            "type": "Link Monster",
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1300,
+            "linkRating": 2,
+            "linkMarkers": 34,
+            "recipe": {
+              "kind": "Link",
+              "distinctLevels": true
+            },
+            "abilities": [
+              {
+                "id": "level1",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "limit": "NameTurn",
+                "sharedLimit": "declare",
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Declare",
+                    "use": "EventCard",
+                    "level": 1
+                  }
+                ]
+              },
+              {
+                "id": "level2",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "limit": "NameTurn",
+                "sharedLimit": "declare",
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Declare",
+                    "use": "EventCard",
+                    "level": 2
+                  }
+                ]
+              },
+              {
+                "id": "level3",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "limit": "NameTurn",
+                "sharedLimit": "declare",
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Declare",
+                    "use": "EventCard",
+                    "level": 3
+                  }
+                ]
+              },
+              {
+                "id": "level4",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "limit": "NameTurn",
+                "sharedLimit": "declare",
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Declare",
+                    "use": "EventCard",
+                    "level": 4
+                  }
+                ]
+              },
+              {
+                "id": "level5",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "limit": "NameTurn",
+                "sharedLimit": "declare",
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Declare",
+                    "use": "EventCard",
+                    "level": 5
+                  }
+                ]
+              },
+              {
+                "id": "level6",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "limit": "NameTurn",
+                "sharedLimit": "declare",
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Declare",
+                    "use": "EventCard",
+                    "level": 6
+                  }
+                ]
+              },
+              {
+                "id": "level7",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "limit": "NameTurn",
+                "sharedLimit": "declare",
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Declare",
+                    "use": "EventCard",
+                    "level": 7
+                  }
+                ]
+              },
+              {
+                "id": "level8",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "limit": "NameTurn",
+                "sharedLimit": "declare",
+                "requireFaceUp": true,
+                "alreadyPresent": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Declare",
+                    "use": "EventCard",
+                    "level": 8
+                  }
+                ]
+              },
+              {
+                "id": "delete",
+                "from": "Monster",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "faceUp": true
+                },
+                "secondTarget": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "reason": "Destroy",
+                    "to": "Graveyard"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "SecondTarget",
+                    "reason": "Destroy",
+                    "to": "Graveyard"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 25661743,
+            "name": "Prohibited Power Patron Portal - Terminus",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Power Patron"
+            ],
+            "abilities": [
+              {
+                "id": "portal",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "dispose": true,
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Graveyard",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "ExtraDeck"
+                      ],
+                      "filter": {
+                        "tag": "Power Patron",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "use": "Choose",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "attribute": "DARK",
+                        "race": "Fairy"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Elfnote",
+                    "kind": "AttackLock"
+                  }
+                ]
+              },
+              {
+                "id": "intercept",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "DamageStepStart",
+                "limit": "NameTurn",
+                "selfBanish": true,
+                "steps": [
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Terminus"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 70488851,
+            "name": "Vidolium the Unstable Power Patron of Unity",
+            "type": "Pendulum Effect Monster",
+            "race": "Fairy",
+            "attribute": "DARK",
+            "tags": [
+              "Power Patron"
+            ],
+            "level": 12,
+            "atk": 5000,
+            "def": 0,
+            "specialOnly": true,
+            "abilities": [
+              {
+                "id": "scale",
+                "from": "Hand",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              },
+              {
+                "id": "call",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "sharedLimit": "pendulum",
+                "requireFaceUp": true,
+                "requires": {
+                  "zone": "Hand",
+                  "also": [
+                    "Graveyard"
+                  ],
+                  "revivable": true,
+                  "filter": {
+                    "monster": true,
+                    "tag": "Power Patron"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "reason": "Destroy",
+                    "to": "Graveyard"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "reason": "Summon",
+                    "to": "Monster",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Hand",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "filter": {
+                        "monster": true,
+                        "tag": "Power Patron"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "amplify",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "sharedLimit": "pendulum",
+                "continuous": true,
+                "requireFaceUp": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "reason": "Destroy",
+                    "to": "Graveyard"
+                  },
+                  {
+                    "$type": "Elfnote",
+                    "kind": "Boost"
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "ExtraDeck",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "eventSelf": true,
+                "on": "Moved",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "Power Patron"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "clear",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "mandatory": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "All",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either"
+                    },
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "faceDown": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{"Cards":{"modules":{"OCGStaples":
+{
+  "order": 50,
+  "data": [
+    {
+      "id": 97268402,
+      "name": "Effect Veiler",
+      "type": "Effect Monster",
+      "race": "Spellcaster", "attribute": "LIGHT", "level": 1, "atk": 0, "def": 0,
+      "tuner": true, "tags": [],
+      "abilities": [
+        {
+          "id": "silence", "from": "Hand", "timing": "Fast",
+          "phase": "Main", "opponentTurn": true,
+          "cost": { "zone": "Hand", "self": true }, "payTo": "Graveyard",
+          "target": { "zone": "Monster", "side": "Opponent", "faceUp": true, "silenceable": true },
+          "steps": [
+            { "$type": "Modify", "use": "Target", "change": "Silence" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 59438930,
+      "name": "Ghost Ogre & Snow Rabbit",
+      "type": "Effect Monster",
+      "race": "Psychic", "attribute": "LIGHT", "level": 3, "atk": 0, "def": 1800,
+      "tuner": true, "tags": [],
+      "abilities": [
+        {
+          "id": "destroy", "from": "Hand", "alternateFrom": "Monster", "timing": "Response",
+          "limit": "NameTurn",
+          "cost": { "zone": "Hand", "also": ["Monster"], "self": true, "faceUpOnField": true }, "payTo": "Graveyard",
+          "steps": [
+            { "$type": "Rule", "kind": "DestroyFieldSource" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35726888,
+      "name": "Foolish Burial Goods",
+      "type": "Spell Card", "race": "Normal", "tags": [],
+      "abilities": [
+        {
+          "id": "send", "from": "Hand", "alternateFrom": "BackRow", "timing": "Main",
+          "play": true, "dispose": true, "limit": "NameTurn", "activationLimit": true,
+          "steps": [
+            {
+              "$type": "Move", "use": "Choose", "to": "Graveyard",
+              "choice": { "zone": "Deck", "filter": { "spellTrap": true } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 94145021,
+      "name": "Droll & Lock Bird",
+      "type": "Effect Monster",
+      "race": "Spellcaster", "attribute": "WIND", "level": 1, "atk": 0, "def": 0, "tags": [],
+      "abilities": [
+        {
+          "id": "lock", "from": "Hand", "timing": "Fast", "on": "Added", "eventSide": "Opponent",
+          "cost": { "zone": "Hand", "self": true }, "payTo": "Graveyard",
+          "steps": [
+            { "$type": "Rule", "kind": "BlockDeckToHand" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 49036338,
+      "name": "PSY-Frame Driver",
+      "type": "Normal Monster", "race": "Psychic", "attribute": "LIGHT",
+      "level": 6, "atk": 2500, "def": 0, "tags": ["PSY-Frame"]
+    },
+    {
+      "id": 38814750,
+      "name": "PSY-Framegear Gamma",
+      "type": "Effect Monster", "race": "Psychic", "attribute": "LIGHT",
+      "level": 2, "atk": 1000, "def": 0, "tags": ["PSY-Frame", "PSY-Framegear"],
+      "tuner": true, "specialOnly": true,
+      "abilities": [
+        {
+          "id": "intercept", "from": "Hand", "timing": "Response",
+          "opponentResponse": true, "response": "Monster",
+          "absent": { "zone": "Monster" },
+          "steps": [
+            {
+              "$type": "Move", "use": "Choose", "to": "Monster", "reason": "Summon",
+              "temporaryPair": true,
+              "choice": { "zone": "Deck", "also": ["Hand", "Graveyard"], "filter": { "cardId": 49036338 } }
+            },
+            { "$type": "Negate", "activation": true, "destroy": true, "ifSuccess": true }
+          ]
+        }
+      ]
+    }
+  ]
+}
+}}}

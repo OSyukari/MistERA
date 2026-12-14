@@ -1,11 +1,31 @@
 // node Tools/DuelBridge/Board/live-checks.mjs [port] against the local server.
+// Use --timing for deterministic timing checks with no server or archive writes.
 // Uses the real browser handlers and replaces only DOM, storage and timers.
 import assert from "node:assert/strict";
 import {runInNewContext} from "node:vm";
+import {readFile} from "node:fs/promises";
 
 const base = "http://127.0.0.1:" + (process.argv[2] || "5187");
+const timingOnly = process.argv[2] === "--timing";
+const steps = [];
+let view;
+async function timingRequest(url,options) {
+  if (!url.startsWith("/api/"))
+    return new Response(await readFile(new URL(url === "/" ? "index.html" : url.slice(1),import.meta.url)));
+  if (url === "/api/catalog") return Response.json({cards:[]});
+  if (url === "/api/presets") return Response.json([{id:"timing",name:"Timing"}]);
+  const state = {turn:2,active:0,phase:"MP1",life:[8000,8000],
+    cards:[{slot:0,id:14558128,name:"Ash Blossom",zone:"Hand",player:0}]};
+  if (url === "/api/load?id=timing") return Response.json({state,targets:[]});
+  if (url === "/api/live/step") steps.push(JSON.parse(options.body));
+  else assert.ok(["/api/live/start","/api/live/seek","/api/live/load"].includes(url),url);
+  return Response.json({state,index:1,log:[{label:"Start"},{label:"Activation"}],save:{setup:{},commands:[],index:1},
+    modes:["player","player"],actor:0,token:"first",timingAuto:false,timingPass:1,prompt:"Respond to CL1",
+    moves:[{kind:"activate",source:0,cost:-1,target:-1,second:-1,ability:"negate"},{kind:"pass"}],...view});
+}
 let calculations = 0;
 const request = (url,options) => {
+  if (timingOnly) return timingRequest(url,options);
   if (url === "/api/live/calculate") calculations++;
   return fetch(base + url,options);
 };
@@ -52,10 +72,10 @@ const localStorage = {
   getItem(k) { return this[k] ?? null; },
   setItem(k,v) { this[k] = v; }
 };
-let tick;
+let tick, delay;
 const context = {document:doc, Option:Element, matchMedia:() => ({matches:false}), URLSearchParams,
   innerWidth:1600, innerHeight:900, window:{addEventListener(){}}, fetch:request, localStorage, confirm:()=>true, structuredClone,
-  setTimeout:fn => tick = fn, clearTimeout:()=>tick = null };
+  setTimeout:(fn,ms) => { delay = ms; return tick = fn; }, clearTimeout:()=>tick = null };
 for (const file of ["editor","app","play","log","live"]) {
   const response = await request("/" + file + ".js");
   assert.equal(response.status,200);
@@ -72,6 +92,68 @@ async function click(label,node = doc.body) {
 assert.ok(ui.error.hidden,ui.error.textContent);
 const opening = doc.body.querySelector(".new-duel");
 const field = name => all(opening).find(el => el["aria-label"] === name);
+if (timingOnly) {
+  const dock = doc.body.querySelector(".duel-dock");
+  await click("Start duel",opening);
+  assert.equal(delay,0);
+  view = {token:"auto"};
+  await tick();
+  assert.deepEqual(steps.pop(),{token:"first",action:1});
+  const first = tick;
+  await click("Auto",ui.player);
+  has(dock,"Pass");
+  assert.equal(tick,null);
+  await click("All",ui.player);
+  assert.ok(tick);
+  await first();
+  assert.equal(steps.length,0,"Cancelled Auto callback ran after switching Off");
+  const stale = tick;
+  await click("Pause",ui.livebar);
+  assert.equal(tick,null);
+  has(dock,"Pass");
+  await stale();
+  assert.equal(steps.length,0);
+  await click("Resume",ui.livebar);
+  view = {actor:1,timingAuto:true,token:"second"};
+  await tick();
+  assert.deepEqual(steps,[{token:"auto",action:1}]);
+  assert.equal(tick,null,"Auto must prompt at important windows");
+  has(dock,"Pass");
+  assert.equal(ui.player.querySelector(".live-timing").textContent,"Off");
+  assert.equal(ui.opponent.querySelector(".live-timing").textContent,"Auto");
+  await click("Auto",ui.opponent);
+  await click("All",ui.opponent);
+  const old = tick;
+  await click("Undo");
+  assert.equal(tick,null);
+  await old();
+  assert.equal(steps.length,1);
+  await click("Resume",ui.livebar);
+  const pending = tick;
+  await click("New duel",ui.livebar);
+  assert.equal(tick,null);
+  await pending();
+  assert.equal(steps.length,1);
+  await click("Cancel",opening);
+  assert.ok(tick);
+  await click("Save duel",ui.livebar);
+  const picker = ui.livebar.querySelector("select");
+  picker.value = ui.livebar.querySelector("input").value;
+  await picker.onchange();
+  assert.equal(tick,null);
+  has(dock,"Pass");
+  await click("Resume",ui.livebar);
+  view = {timingPass:-1,token:"third"};
+  await tick();
+  assert.deepEqual(steps[1],{token:"second",action:1});
+  assert.equal(tick,null,"Off must stop at an unskippable decision");
+  await click("Off",ui.player);
+  assert.equal(ui.player.querySelector(".live-timing").textContent,"Auto");
+  assert.equal(tick,null);
+  assert.ok(ui.error.hidden,ui.error.textContent);
+  console.log("Passed response timing, pause, stale callbacks, seek, load and per-seat settings.");
+  process.exit(0);
+}
 const first = field("Starting player");
 assert.ok(opening.open && !doc.body.classes.has("playing-duel"));
 assert.equal(first.value,"random");
@@ -95,6 +177,8 @@ assert.ok(!opening.open);
 assert.ok(ui.phase.children.includes("Player 2"));
 assert.equal(ui.player.querySelector(".live-mode").textContent,"idle");
 assert.equal(ui.opponent.querySelector(".live-mode").textContent,"player");
+assert.equal(ui.player.querySelectorAll(".live-timing").length,0);
+assert.equal(ui.opponent.querySelector(".live-timing").textContent,"Auto");
 assert.equal(ui.player.querySelectorAll(".card").length,5);
 assert.equal(ui.opponent.querySelectorAll(".card").length,5);
 async function saveOpening(name) {
@@ -130,6 +214,8 @@ assert.equal(ui.livebar.hidden,false);
 assert.ok(doc.body.classes.has("playing-duel"));
 assert.equal(ui.player.querySelector(".live-mode").textContent,"player");
 assert.equal(ui.opponent.querySelector(".live-mode").textContent,"bot");
+assert.equal(ui.player.querySelector(".live-timing").textContent,"Auto");
+assert.equal(ui.opponent.querySelectorAll(".live-timing").length,0);
 assert.match(ui.panel.querySelector(".log-archive").textContent,/^Match \S+/);
 assert.ok(!all(ui.opponent).some(n=>n.src),"Private bot hand revealed");
 const dock = doc.body.querySelector(".duel-dock");

@@ -24,6 +24,74 @@ namespace MistEra.Duels
             }
         }
         internal void CloseLiveWindow() => events.Clear();
+
+        // Hints only decide whether a human sees the full legal response list.
+        // The two masks distinguish events caused by the seat and its opponent.
+        [Flags]
+        private enum Hint { None = 0, Summon = 1, MainEnd = 2, End = 4, Hand = 8, Draw = 16, Damage = 32 }
+
+        // SetHintTiming groups for the fast effects in the shipped catalog.
+        // Chain links and attack declarations always prompt regardless of these masks.
+        private static Hint OpposingHints(int id) => id switch
+        {
+            95515789 or 72272462 or 1498449 or 7375867 or 42302563 or 36609519 or 9205574 or
+                4731783 or 20938824 or 21744288 or 95245544 or 59851535 or 64756282 or 58139997 => Hint.MainEnd,
+            33854624 or 6637331 or 60242223 or 6763530 or 44146295 or 51409648 or 38811586 or
+                5431722 or 69932023 or 93672138 or 21848500 or 72444406 or 30271097 or 6195332 or
+                28331069 or 90448279 or 34433770 or 76072561 or 80801743 or 23151193 or 3496543 or
+                39491690 or 85065943 or 84523092 or 70226289 => Hint.Summon | Hint.End,
+            80208225 or 85976588 or 13597785 or 59581480 or 56651978 => Hint.Summon | Hint.MainEnd | Hint.End,
+            12375297 or 2463794 or 27204311 or 97268402 or 30983281 or 78397661 or 41165831 or
+                67680512 or 5800323 => Hint.Summon | Hint.MainEnd,
+            28803166 or 93453053 or 26077387 or 55072170 or 94553671 => Hint.End,
+            32991300 => Hint.MainEnd | Hint.End,
+            23434538 or 84192580 or 42141493 or 10045474 or 93723936 or 21522601 => Hint.Summon,
+            43262273 => Hint.Hand,
+            32756828 => Hint.Summon | Hint.MainEnd,
+            24092792 => Hint.End,
+            20508881 => Hint.Draw | Hint.End,
+            24299458 => Hint.Summon | Hint.Damage,
+            _ => Hint.None
+        };
+
+        internal bool PromptOnTiming(int player, bool leavingPhase, List<Program.LiveMove> moves)
+        {
+            if (ChainCount > 0) return true;
+            Hint mine = Hint.None, other = Hint.None;
+            if (leavingPhase && CurrentPhase == Phase.Main) other |= Hint.MainEnd;
+            foreach (var e in events)
+            {
+                if (e.kind == DuelEvent.Attack) return true;
+                Hint hint = e.kind switch
+                {
+                    DuelEvent.Special or DuelEvent.Summoned => Hint.Summon,
+                    DuelEvent.PhaseStart when CurrentPhase == Phase.End => Hint.End,
+                    DuelEvent.PhaseStart when CurrentPhase == Phase.Draw => Hint.Draw,
+                    DuelEvent.DamageStepStart or DuelEvent.BeforeCalculation => Hint.Damage,
+                    _ when e.to == CardZone.Hand => Hint.Hand,
+                    _ => Hint.None
+                };
+                // A borrowed monster returns to its owner's hand. The move event
+                // otherwise identifies its previous controller.
+                int recipient = hint == Hint.Hand ? Owner(e.slot) : e.player;
+                if (recipient == player) mine |= hint;
+                else other |= hint;
+            }
+            foreach (var move in moves)
+            {
+                if (move.kind != "activate") continue;
+                var effect = ReactionAbility(move.play.activation);
+                if (effect.timing != Timing.Fast || effect.on != DuelEvent.None ||
+                    effect.delayedSearch || effect.phase == Phase.End) return true;
+                int id = cards[move.source].card.id;
+                if ((OpposingHints(id) & other) != 0) return true;
+                if (id == 24299458 && (mine & Hint.Damage) != 0 ||
+                    id == 20508881 && (mine & Hint.Draw) != 0 ||
+                    id == 24092792 && (mine & Hint.End) != 0 ||
+                    id == 21522601 && CurrentDamageStep == DamageStep.Calculation) return true;
+            }
+            return false;
+        }
         internal int LiveOrder(int slot) => deck.IndexOf(slot);
         internal string LiveStatus(int slot)
         {
@@ -34,6 +102,7 @@ namespace MistEra.Duels
             {
                 if (c.card.linkRating > 0) facts.Add("Link · attack only");
                 if (c.entered == Turn) facts.Add("Summoned this turn");
+                if (Doomed(slot)) facts.Add("Destroyed at the end of the Damage Step");
                 if (c.changed == Turn) facts.Add("Position changed this turn");
                 if (attackers.Contains((slot,c.revision))) facts.Add("Attacked this turn");
             }
@@ -102,6 +171,15 @@ internal sealed partial class Program
         private static bool IsTrigger(DuelState s, LiveMove move) =>
             move.kind == "activate" && s.ReactionAbility(move.play.activation).timing == Timing.Trigger;
 
+        // Only an explicit pass in an optional response window can be automated.
+        // Store it as an ordinary command so seeking and replay never consult UI settings.
+        internal int TimingPass(List<LiveMove> moves) =>
+            window is Window.Trigger or Window.Fast && moves.Count > 1 && moves[^1].kind == "pass"
+                ? moves.Count - 1 : -1;
+
+        internal bool TimingAuto(List<LiveMove> moves) =>
+            window == Window.Trigger || state.PromptOnTiming(actor, next != null, moves);
+
         private List<int> Hand() => Enumerable.Range(0, state.Count)
             .Where(i => state.Controller(i) == state.ActivePlayer && state.Zone(i) == CardZone.Hand).ToList();
 
@@ -134,6 +212,7 @@ internal sealed partial class Program
                 if (options.Any(m => s.ReactionAbility(m.play.activation).mandatory))
                 {
                     prompt = "Mandatory trigger";
+                    if (s.CurrentDamageStep != DamageStep.None) prompt = s.DamageLabel + " · " + prompt;
                     options.RemoveAll(m => !s.ReactionAbility(m.play.activation).mandatory);
                     return options;
                 }
@@ -141,6 +220,7 @@ internal sealed partial class Program
                     s.ChainCount > 0 ? $"Respond to CL{s.ChainCount} · {s.LiveTop}" :
                     next != null ? "Before " + PhaseName(next) : attacker >= 0 ? "Attack response" : "Fast effect window";
                 options.Add(new("pass","Pass"));
+                if (s.CurrentDamageStep != DamageStep.None) prompt = s.DamageLabel + " · " + prompt;
                 return options;
             }
             actor = -1;
@@ -151,7 +231,7 @@ internal sealed partial class Program
             }
             if (window == Window.Damage)
             {
-                prompt = "Resolve battle";
+                prompt = s.CurrentDamageStep == DamageStep.None ? "Resolve battle" : "Continue · " + s.DamageLabel;
                 return [new("damage", prompt, attacker, defender)];
             }
             if (window == Window.ChangePhase)
@@ -224,6 +304,8 @@ internal sealed partial class Program
             if (!debug && move.kind == "choice" && move.source >= 0 && before.Zone(move.source) == CardZone.Hand)
                 label = $"P{actor+1} · Choose from hand";
             var details = new List<string>();
+            if (!debug && before.PendingAction is RuleAction { kind: RuleKind.Verre })
+                s.HandCardConfirmed += (_, id) => details.Add("Revealed · " + s.BoardName(id));
             void Execute()
             {
                 if (move.apply == null || !move.apply(s)) throw new InvalidOperationException("Move rejected · " + move.label);
@@ -237,6 +319,9 @@ internal sealed partial class Program
             }
             else switch (move.kind)
             {
+                case "replacement":
+                    Execute();
+                    break;
                 case "position":
                     Execute();
                     arrivals = arrivals[1..];
@@ -283,9 +368,20 @@ internal sealed partial class Program
                     else Enter(Window.Trigger);
                     break;
                 case "damage":
-                    details.Add(CompleteAttack(s, attacker, defender));
-                    attacker = defender = -1;
-                    Enter(Window.Trigger);
+                    // Empty windows require no clicks. Offers passes an empty trigger/fast
+                    // window for each player, stopping at the first actual decision.
+                    do
+                    {
+                        details.Add(s.NextBattleWindow(attacker, defender));
+                        if (s.CurrentDamageStep == DamageStep.None)
+                        {
+                            attacker = defender = -1;
+                            Enter(Window.Open);
+                            break;
+                        }
+                        Enter(Window.Trigger);
+                        Offers();
+                    } while (window == Window.Damage);
                     break;
                 case "discard":
                     Execute();

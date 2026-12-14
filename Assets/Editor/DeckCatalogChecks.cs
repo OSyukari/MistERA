@@ -13,14 +13,57 @@ public static class DeckCatalogChecks
     private const int Ki = 36326160, Lil = 73810864, Frost = 54257392,
         Yama = 24269961, Requiem = 2463794, Token = 27204312;
 
+    private static void CheckMasterList(DeckCatalog disk, string manifest)
+    {
+        string root = Path.Combine(Application.dataPath, "..", "Data", "Cards");
+        var master = new MasterList();
+        Assert.IsTrue(master.List.Contains(master.Cards));
+        foreach (var file in Directory.GetFiles(root, "*.json", SearchOption.AllDirectories).OrderByDescending(path => path, StringComparer.Ordinal))
+        {
+            if (string.Equals(Path.GetFileName(Path.GetDirectoryName(file)), "Localization", StringComparison.OrdinalIgnoreCase)) continue;
+            var module = JsonConvert.DeserializeObject<MasterList>(File.ReadAllText(file), UtilityEX.SerializerSettings);
+            master.Cards.MergeWith(module.Cards);
+        }
+        master.Cards.RegisterAllID(new System.Collections.Generic.List<string>());
+        var catalog = master.Cards.Catalog;
+        Assert.IsNotNull(catalog);
+        CollectionAssert.AreEqual(disk.AllCards.Select(c => c.id), catalog.AllCards.Select(c => c.id));
+        CollectionAssert.AreEquivalent(disk.Fields.Keys, catalog.Fields.Keys);
+        Assert.AreEqual(disk.FromJson(manifest).ToJson(), catalog.FromJson(manifest).ToJson());
+        Assert.IsTrue(catalog.AllCards.All(c => c.copies == 0));
+        var overlay = JsonConvert.DeserializeObject<MasterList>(
+            @"{""Cards"":{""modules"":{""TestMod"":{""data"":[{""id"":2147483646,""name"":""Mod card"",""type"":""Spell Card"",
+                ""references"":{""tags"":[""Branded"",""TestModField""]}}]}}}}",
+            UtilityEX.SerializerSettings);
+        master.Cards.MergeWith(overlay.Cards);
+        master.Cards.RegisterAllID(new System.Collections.Generic.List<string>());
+        Assert.AreEqual("TestMod", master.Cards.Catalog.Module(2147483646));
+        Assert.IsFalse(catalog.Fields.Keys.Contains("TestModField"));
+        Assert.IsTrue(master.Cards.Catalog.Fields.Keys.Contains("TestModField"));
+        Assert.IsTrue(master.Cards.Catalog.Fields.Related(2147483646, 44362883));
+        Assert.IsTrue(master.Cards.Catalog.FromJson(manifest).Fields.Matches(2147483646, "Branded", FieldMode.Reference));
+        Assert.IsFalse(master.Cards is I_RemoveNSFW);
+    }
+
     public static void Run(CardsDB baseline, DeckAnalysis graph, DeckAnalysis.ComboReport deep)
     {
-        string scripts = Path.Combine(Application.dataPath, "Scripts");
-        var catalog = DeckCatalog.Load(Path.Combine(scripts, "Cards"));
-        string manifest = File.ReadAllText(Path.Combine(scripts, "Decks", "EvilTwin.json"));
+        var catalog = DuelCatalog.Current;
+        string manifest = File.ReadAllText(DeckCatalog.FindPreset(DuelCatalog.PresetRoot, "EvilTwin.json"));
+        CheckMasterList(catalog, manifest);
         var original = catalog.FromJson(manifest);
-        string expected = baseline.ToJson();
-        Assert.AreEqual(expected, original.ToJson(), "Default definitions, order and copy counts");
+        string expected = original.ToJson();
+        // Preserve the complete legacy snapshot (including its zero-copy tokens).
+        // New modules must not introduce physical copies into the Evil Twin deck.
+        var legacyIds = baseline.data.Select(c => c.id).ToHashSet();
+        var snapshot = JObject.Parse(expected);
+        foreach (var entry in snapshot["data"].Children<JObject>().ToArray())
+            if (!legacyIds.Contains((int)entry["id"]))
+            {
+                Assert.AreEqual(0, (int)entry["copies"]);
+                entry.Remove();
+            }
+        Assert.IsTrue(JToken.DeepEquals(JObject.Parse(baseline.ToJson()), snapshot),
+            "Default definitions, order and copy counts");
         Assert.AreEqual(40, original.data.Where(c => c.recipe == null).Sum(c => c.copies));
         Assert.AreEqual(15, original.data.Where(c => c.recipe != null).Sum(c => c.copies));
         Assert.AreEqual(0, original.GetDefinition(Token).copies);

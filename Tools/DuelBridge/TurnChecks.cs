@@ -8,6 +8,11 @@ internal sealed partial class Program
     private static void CheckTurns()
     {
         CheckLiveStrategy();
+        CheckTurnCombat();
+    }
+
+    private static void CheckTurnCombat()
+    {
         static void Require(bool condition, string reason)
         {
             if (!condition) throw new InvalidOperationException("Turn planning · " + reason);

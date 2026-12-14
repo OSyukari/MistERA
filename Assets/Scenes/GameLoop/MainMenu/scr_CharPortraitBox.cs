@@ -39,6 +39,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     /// Keep it disabled in the prefab: its anchors are recorded on Awake and restored when manual offsets are used.
     /// </summary>
     public AspectRatioFitter picture_fitter;
+    [SerializeField] private bool envelopeImages;
     protected Vector2 _pictureAnchorMin, _pictureAnchorMax;
     public scr_SpineLoader spineLoader;
     /// <summary>
@@ -308,13 +309,14 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
     }
 
     /// <summary>
-    /// Fitter only for image portraits (spine positions itself from the picture rect) with untouched x/y/size offsets (all 0).
+    /// Image portraits use the fitter with default offsets or when the containing frame requests it.
+    /// Spine and ImageSprite keep their native offsets and uniform scale.
     /// </summary>
     protected bool UsePictureFitter(PortraitManager.CharaPortrait p)
     {
         if (picture_fitter == null || !(p is PortraitManager.CharaPortrait_Image)) return false;
         if (picture.sprite == null || picture.sprite.rect.height <= 0) return false;
-        return HasDefaultOffsets(p);
+        return envelopeImages || HasDefaultOffsets(p);
     }
 
     protected static bool HasDefaultOffsets(PortraitManager.CharaPortrait p)
@@ -330,7 +332,7 @@ public class scr_CharPortraitBox : MonoBehaviour, IPointerEnterHandler, IPointer
         var rect = WebpRect;
         var fitter = webpPlayer.fitter;
         // like UsePictureFitter: layered sprite portraits (animated composites) always use native size + offsets
-        if (fitter != null && p is PortraitManager.CharaPortrait_Image && HasDefaultOffsets(p))
+        if (fitter != null && p is PortraitManager.CharaPortrait_Image && (envelopeImages || HasDefaultOffsets(p)))
         {
             rect.localScale = Vector3.one;
             fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;

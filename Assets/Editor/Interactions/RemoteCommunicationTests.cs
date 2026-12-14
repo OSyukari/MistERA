@@ -23,6 +23,59 @@ public class RemoteCommunicationTests
     };
 
     [Test]
+    public void DebugRoomStart_GrantsOneCellphoneOnlyInDebugRoom()
+    {
+        var oldCampaign = scr_System_CampaignManager.current;
+        var oldControl = scr_System_CentralControl.current;
+        var oldSerializer = scr_System_Serializer.current;
+        var host = new GameObject("Debug room phone test");
+        host.SetActive(false);
+        var player = ScriptableObject.CreateInstance<Character_Trainable>();
+        var companion = ScriptableObject.CreateInstance<Character_Trainable>();
+        try
+        {
+            var campaign = scr_System_CampaignManager.current = host.AddComponent<scr_System_CampaignManager>();
+            scr_System_CentralControl.current = host.AddComponent<scr_System_CentralControl>();
+            var serializer = scr_System_Serializer.current = host.AddComponent<scr_System_Serializer>();
+            serializer.MasterList = Newtonsoft.Json.JsonConvert.DeserializeObject<MasterList>(
+                File.ReadAllText(Path.Combine(ProjectRoot, "Data/ItemDefs/MiscellaneousDefs.json")));
+            serializer.MasterList.Items.RegisterAllID(new List<string>());
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var type = typeof(scr_System_CampaignManager);
+            var items = new Dictionary<int, Item_Instance>();
+            type.GetField("Index_ItemReferenceID", flags).SetValue(campaign, items);
+            type.GetField("deletedRefIDs", flags).SetValue(campaign, new List<int>());
+            type.GetField("refIDCounter", flags).SetValue(campaign, 1000000);
+            type.GetField("Index_referenceID", flags).SetValue(campaign,
+                new Dictionary<int,Character_Trainable> { [0] = player, [1] = companion });
+            void StartIn(string campaignID)
+            {
+                type.GetField("CurrentCampaignID", flags).SetValue(campaign, campaignID);
+                type.GetMethod("GrantDebugRoomPhone", flags).Invoke(campaign, null);
+            }
+            StartIn("campaign_starfarers");
+            StartIn("campaign_erav");
+            Assert.IsEmpty(items);
+            StartIn("campaign_debug_room");
+            Assert.AreEqual(1, player.Inventory.GetLocalItemCount("item_cellphone"));
+            Assert.IsTrue(RemoteCommunicationUtility.HasRemoteCommItem(player));
+            Assert.IsEmpty(companion.Inventory.ContentRefs);
+            StartIn("campaign_debug_room");
+            Assert.AreEqual(1, player.Inventory.GetLocalItemCount("item_cellphone"));
+            Assert.AreEqual(1, items.Count);
+        }
+        finally
+        {
+            scr_System_CampaignManager.current = oldCampaign;
+            scr_System_CentralControl.current = oldControl;
+            scr_System_Serializer.current = oldSerializer;
+            Object.DestroyImmediate(player);
+            Object.DestroyImmediate(companion);
+            Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
     public void CellphoneItem_HasAllowRemoteCommunicationTagAndLocalization()
     {
         var path = Path.Combine(ProjectRoot, "Data/ItemDefs/MiscellaneousDefs.json");

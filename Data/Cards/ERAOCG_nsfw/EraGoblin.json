@@ -1,0 +1,1034 @@
+{
+  "Cards": {
+    "modules": {
+      "EraGoblin": {
+        "order": 150,
+        "data": [
+          {
+            "id": 39650,
+            "name": "ゴブリン奇襲部隊",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1000,
+            "def": 0,
+            "level": 4,
+            "eraGender": "Male",
+            "desc": "①：自分・相手ターンに、相手フィールドに牝性モンスターが存在する場合に発動できる。\nこのカードを手札から特殊召喚する。\n②：フィールドのこのカードが墓地に送られた場合に発動できる。\n手札・デッキから「ゴブリン奇襲部隊」以外の「ゴブリン」モンスター１体を特殊召喚する。\nその後、相手フィールドに牝性モンスターが存在する場合、相手の牝性モンスター１体の攻撃力・守備力を１０００ダウンする。\n③：相手フィールドのモンスターが戦闘によって墓地に送られた場合に発動できる。\n墓地のこのカードを攻撃表示で特殊召喚する。",
+            "abilities": [
+              {
+                "id": "Ambush",
+                "from": "Hand",
+                "timing": "Fast",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "Reinforce",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "tag": "ゴブリン",
+                        "exceptId": 39650,
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Deck"
+                      ]
+                    }
+                  },
+                  {
+                    "$type": "Era",
+                    "kind": "Weaken",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    },
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "Regroup",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSide": "Opponent",
+                "battleDestroyed": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39651,
+            "name": "ゴブリン催眠部隊",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1000,
+            "def": 0,
+            "level": 4,
+            "eraGender": "Male",
+            "desc": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが召喚・特殊召喚した場合に発動できる。\n手札・墓地から「ゴブリン催眠部隊」以外の「ゴブリン」モンスターを１体特殊召喚する。\n②：自分のエンドフェイズ時に発動できる。\n自分フィールドのゴブリンモンスターの攻撃力の合計以下の攻撃力を持つ牝性モンスター１体のコントロールを得る。\n③：自分・相手のスタンバイフェイズに発動できる。\n自分フィールドの牝性モンスターの数×４００ライフポイント回復する。",
+            "abilities": [
+              {
+                "id": "Rally",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Hand",
+                      "filter": {
+                        "tag": "ゴブリン",
+                        "exceptId": 39651,
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Capture",
+                "from": "Monster",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "ownTurn": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Capture",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Recover",
+                "from": "Monster",
+                "timing": "Trigger",
+                "phase": "Standby",
+                "on": "PhaseStart",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "eraGender": "Female",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Heal"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39652,
+            "name": "ゴブリン調教部隊",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1600,
+            "def": 0,
+            "level": 4,
+            "eraGender": "Male",
+            "desc": "このカード名の①③の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分メインフェイズに発動できる。\n自分フィールドの「ゴブリン」モンスターの攻撃力の合計以下の攻撃力を持つ相手の牝性モンスター１体のコントロールを得て、\nこのカードを装備する。\n②：このカードを装備している牝性モンスターは攻撃誘導を得て、効果以外では表示形式を変更できない。\n③：牝性モンスターに装備されているこのカードを手札に戻して発動できる。\nこのカードが装備していたモンスターを「奴隷トークン(攻撃力５０/守備力５０)」に書き換え、\nデッキから「ゴブリン調教部隊」以外の「ゴブリン」モンスターカード１枚を手札に加える。",
+            "abilities": [
+              {
+                "id": "Train",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Train",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Transform",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "BackRow",
+                  "self": true,
+                  "equipped": true
+                },
+                "payTo": "Hand",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Transform"
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ゴブリン",
+                        "exceptId": 39652,
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 39653,
+            "name": "ゴブリン窃盗部隊",
+            "type": "Effect Monster",
+            "race": "Warrior",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 1000,
+            "def": 2000,
+            "level": 4,
+            "eraGender": "Male",
+            "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n①：手札のこのカードを公開して発動できる。\nこのカードを墓地に送り、デッキから「ゴブリン窃盗部隊」以外の「ゴブリン」カード１枚を手札に加える。\n②：このカードが牝性モンスターと戦闘を行う場合に発動できる。\nその戦闘を無効にし、その牝性モンスターの効果を無効化する。\n③：このカードは攻撃終了時に守備表示になり、攻撃誘導を持つ。",
+            "abilities": [
+              {
+                "id": "Steal",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ゴブリン",
+                        "exceptId": 39653
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Evade",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Attack",
+                "battleParticipant": true,
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Stop"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59650,
+            "name": "ゴブリン・アルファ",
+            "type": "Fusion Monster",
+            "race": "Warrior",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 2800,
+            "def": 2300,
+            "level": 8,
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Fusion",
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "ゴブリン"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "withoutTag": "ゴブリン",
+                      "eraGender": "Female"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "自分フィールド上に存在する「ゴブリン」モンスター＋「ゴブリン」以外の牝姓モンスター１体\nこのカードは融合召喚できず、１ターンに１度、\nバトルフェイズに自分・相手のフィールドから上記のモンスターを墓地に送った場合にEXデッキから特殊召喚できる。\n①：このカードは融合素材として使用した牝性モンスターを装備した状態で特殊召喚される。\n②：牝性モンスターはすべて守備表示となり、「ゴブリン」モンスターが攻撃する場合、その攻撃力分のダメージを相手に与える。\n③：自分フィールドに「ゴブリン」以外の牝性カードが存在する場合、相手のエンドフェイズに発動できる。\nデッキ・墓地から「ゴブリン」モンスターを手札に加える。",
+            "abilities": [
+              {
+                "id": "Resupply",
+                "from": "Monster",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "opponentTurn": true,
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "eraGender": "Female",
+                    "withoutTag": "ゴブリン"
+                  },
+                  "faceUpOnField": true,
+                  "also": [
+                    "BackRow"
+                  ]
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ゴブリン",
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59651,
+            "name": "ゴブリンズ・クラウド",
+            "type": "Link Monster",
+            "race": "Warrior",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 2800,
+            "def": 2400,
+            "linkRating": 3,
+            "linkMarkers": 7,
+            "eraGender": "Male",
+            "recipe": {
+              "kind": "Link",
+              "min": 1,
+              "max": 3,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "cardId": 59650
+                    }
+                  ]
+                },
+                {
+                  "min": 0,
+                  "max": 2
+                }
+              ]
+            },
+            "desc": "「ゴブリン・アルファ」を含むモンスター１体以上\nこのカード名の①③の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分のメインフェイズに発動できる。\n墓地からレベル４以下の「ゴブリン」モンスター２体を特殊召喚する。\n②：自分フィールドにこのカード以外の「ゴブリン」モンスターが存在する限り、\n相手はこのカードを攻撃と効果の対象にできない。\n③：自分・相手のエンドフェイズに発動できる。\n相手のフィールド・墓地の牝性モンスター１体を選び、このカードに装備する。\nこのカードの攻撃力・守備力は、装備したモンスターの攻撃力・守備力分アップし、\nこのカードが破壊される場合、代わりに装備したモンスターを破壊する。",
+            "abilities": [
+              {
+                "id": "Rebuild",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Graveyard",
+                  "filter": {
+                    "maxLevel": 4,
+                    "tag": "ゴブリン",
+                    "monster": true,
+                    "hasLevel": true
+                  },
+                  "faceUpOnField": true,
+                  "revivable": true
+                },
+                "minimum": 2,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "maxLevel": 4,
+                        "tag": "ゴブリン",
+                        "monster": true,
+                        "hasLevel": true
+                      },
+                      "faceUpOnField": true,
+                      "revivable": true
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "maxLevel": 4,
+                        "tag": "ゴブリン",
+                        "monster": true,
+                        "hasLevel": true
+                      },
+                      "faceUpOnField": true,
+                      "revivable": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Absorb",
+                "from": "Monster",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Equip",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59652,
+            "name": "プリンセス・ゴブリン",
+            "type": "XYZ Monster",
+            "race": "Warrior",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "attribute": "EARTH",
+            "atk": 2100,
+            "def": 1700,
+            "level": 4,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz",
+              "min": 1,
+              "max": 1,
+              "roles": [
+                {
+                  "anyOf": [
+                    {
+                      "tag": "ゴブリン",
+                      "eraGender": "Male"
+                    }
+                  ]
+                }
+              ]
+            },
+            "desc": "このカードは自分フィールドに存在するレベル４の雄性「ゴブリン」モンスター１体を墓地に送り、\n相手の墓地に存在する牝性モンスター１体を除外した場合にのみEXデッキからＸ召喚できる。\nこのカードの名前は、この方法で除外した牝性モンスターと同じになる。\nこの方法によるＸ召喚は１ターンに１度しか使用できない。\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分のメインフェイズにこのカードのＸ素材を１つ取り除く事で発動できる。\n自分のデッキ・墓地から「ゴブリン」モンスター１体を手札に加える。\n②：バトルフェイズ開始時に発動できる。\n相手フィールドに存在する雄性モンスター１体をこのカードのＸ素材とする。\n③：エンドフェイズに自分フィールドに雄性「ゴブリン」モンスターが存在する場合に発動する。\n自分のデッキの一番上のカードまたは自分の墓地の「ゴブリン」カード１枚をこのカードのＸ素材とし、自分フィールドの「ゴブリン」モンスターの攻撃力を３００アップする。",
+            "abilities": [
+              {
+                "id": "Recruit",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Attached",
+                  "attachedToSelf": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ゴブリン",
+                        "monster": true
+                      },
+                      "faceUpOnField": true,
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Royal decree",
+                "from": "Monster",
+                "timing": "Trigger",
+                "phase": "Battle",
+                "on": "PhaseStart",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Attach",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Male",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Royal guard",
+                "from": "Monster",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "mandatory": true,
+                "limit": "CopyTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "eraGender": "Male",
+                    "tag": "ゴブリン",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Boost",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 59655,
+            "references": {"tags": ["Diabell"], "exclusions": ["ゴブリン"]},
+            "name": "ディアベルズ・アス・ゴブリンライダーズ",
+            "type": "XYZ Monster",
+            "race": "Warrior",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリンライダー",
+              "ゴブリン",
+              "ディアベル",
+              "E.R.A",
+              "Diabell"
+            ],
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 7,
+            "eraGender": "Female",
+            "recipe": {
+              "kind": "Xyz"
+            },
+            "desc": "レベル７モンスター×２\n「ディアベルズ・アス・ゴブリンライダーズ」は１ターンに１度、\n自分・相手フィールドに存在する「ゴブリン」以外の「ディアベル」モンスターの上に重ねてX召喚する事もできる。\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：牝性モンスターが効果を発動した時、\n相手フィールドの表側表示モンスター１体を対象として発動できる。\nそのモンスターをこのカードのＸ素材とする。\n②：お互いのエンドフェイズに発動できる。\nデッキから「罪宝」魔法・罠カード１枚をこのカードのＸ素材とする。",
+            "abilities": [
+              {
+                "id": "Raid",
+                "from": "Monster",
+                "timing": "Response",
+                "response": "Monster",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "filter": {
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Attach",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "Plunder",
+                "from": "Monster",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Attach",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "SinfulSpoils",
+                        "spellTrap": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 66676,
+            "name": "ゴブリン・アステーリャ",
+            "type": "Effect Monster",
+            "race": "Spellcaster",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリン",
+              "白き森",
+              "E.R.A",
+              "WhiteForest"
+            ],
+            "attribute": "LIGHT",
+            "atk": 0,
+            "def": 0,
+            "level": 3,
+            "eraGender": "Female",
+            "eraLinks": [
+              1930
+            ],
+            "desc": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが召喚・特殊召喚した場合に発動できる。\nデッキから「ゴブリン」モンスターを１体手札に加える。\n②：自分メインフェイズに発動できる。\nデッキから魔法使い族モンスター１体を墓地へ送り、このカードのレベルを２にする。\n③：このカードがＳ素材として墓地へ送られた場合に発動できる。\nデッキから「罪宝」カード１枚を手札に加える。",
+            "abilities": [
+              {
+                "id": "Scout",
+                "from": "Monster",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "ゴブリン",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Tune",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Deck",
+                  "filter": {
+                    "race": "Spellcaster",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "LevelTwo"
+                  }
+                ]
+              },
+              {
+                "id": "Spoils",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "synchroMaterial": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Deck",
+                      "filter": {
+                        "tag": "SinfulSpoils"
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79651,
+            "name": "ゴブリンの巣穴",
+            "type": "Spell Card",
+            "race": "Field",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "desc": "このカード名の①の効果は１ターンに１度しか使用できない。\n自分フィールドは「ゴブリンの巣穴」となる。\n①：自分のメインフェイズに発動できる。\n墓地から「ゴブリン」カード１枚を手札に加える。\n②：自分フィールドに存在する「ゴブリン」モンスターは、相手プレイヤーに直接攻撃できる。",
+            "abilities": [
+              {
+                "id": "Open den",
+                "from": "Hand",
+                "play": true,
+                "continuous": true,
+                "alternateFrom": "BackRow",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Den"
+                  }
+                ]
+              },
+              {
+                "id": "Retrieve",
+                "from": "BackRow",
+                "requireFaceUp": true,
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "to": "Hand",
+                    "revealToOpponent": true,
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "ゴブリン"
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79652,
+            "name": "RUM－ゴブリンズ・コロネーション",
+            "type": "Spell Card",
+            "race": "Normal",
+            "archetype": "ゴブリン",
+            "tags": [
+              "RUM",
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "desc": "①：自分・相手のフィールドから「プリンセス・ゴブリン」以外の牝性モンスター１体を対象として発動できる。\n対象のモンスターを素材として除外し、「プリンセス・ゴブリン」１体をＸ召喚する。\nこの効果でＸ召喚した「プリンセス・ゴブリン」の名前は、素材にした牝性モンスターと同名カードとして扱う。",
+            "abilities": [
+              {
+                "id": "Coronation",
+                "from": "Hand",
+                "dispose": true,
+                "play": true,
+                "alternateFrom": "BackRow",
+                "requires": {
+                  "zone": "ExtraDeck",
+                  "filter": {
+                    "cardId": 59652,
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "target": {
+                  "zone": "Monster",
+                  "side": "Either",
+                  "filter": {
+                    "eraGender": "Female",
+                    "exceptId": 59652,
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Crown",
+                    "use": "Target"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 79653,
+            "name": "ゴブリンライダーズ・レインズ",
+            "type": "Spell Card",
+            "race": "Equip",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリンライダー",
+              "ゴブリン",
+              "罪宝",
+              "E.R.A",
+              "SinfulSpoils"
+            ],
+            "desc": "このカード名の①③の効果はそれぞれ１ターンに１度しか発動できない。\n①：デッキから「ゴブリン」モンスター１体を墓地に送り、\nこのカードを自分フィールドの牝性Xモンスター１体に装備できる。\n②：自分フィールドの「ゴブリン」カードが戦闘・効果で破壊される場合、\n代わりに装備モンスターのX素材を１つ取り除く事ができる。\n③：このカードが墓地に存在する場合に発動できる。\nフィールドの牝性XモンスターのX素材を１つ取り除く事で、このカードを手札に戻す。",
+            "abilities": [
+              {
+                "id": "Bind",
+                "from": "Hand",
+                "play": true,
+                "continuous": true,
+                "activationLimit": true,
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Deck",
+                  "filter": {
+                    "tag": "ゴブリン",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "target": {
+                  "zone": "Monster",
+                  "filter": {
+                    "type": "XYZ Monster",
+                    "eraGender": "Female",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Rope",
+                    "use": "Target"
+                  }
+                ]
+              },
+              {
+                "id": "Recover rope",
+                "from": "Graveyard",
+                "activationLimit": true,
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Attached",
+                  "side": "Either"
+                },
+                "payTo": "Graveyard",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "ReturnRope"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 99651,
+            "name": "ゴブリンの人質",
+            "type": "Trap Card",
+            "race": "Normal",
+            "archetype": "ゴブリン",
+            "tags": [
+              "ゴブリン",
+              "E.R.A"
+            ],
+            "desc": "①：自分フィールドに「ゴブリン」モンスターが存在する場合、相手のバトルフェイズに発動できる。\n相手の墓地の牝性モンスター１体を自分フィールドに特殊召喚し、バトルフェイズを終了させる。\n②：「ゴブリンの人質」の①の効果を発動したターンのエンドフェイズに発動できる。\nこのカードを墓地から除外し、相手の手札のカード１枚を自分の手札に加える。",
+            "abilities": [
+              {
+                "id": "Hostage",
+                "from": "BackRow",
+                "timing": "Fast",
+                "phase": "Battle",
+                "dispose": true,
+                "opponentTurn": true,
+                "play": true,
+                "requires": {
+                  "zone": "Monster",
+                  "filter": {
+                    "tag": "ゴブリン",
+                    "monster": true
+                  },
+                  "faceUpOnField": true
+                },
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "Rescue",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Opponent",
+                      "filter": {
+                        "eraGender": "Female",
+                        "monster": true
+                      },
+                      "faceUpOnField": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "Ransom",
+                "from": "Graveyard",
+                "timing": "Trigger",
+                "phase": "End",
+                "on": "PhaseStart",
+                "selfBanish": true,
+                "limit": "CopyTurn",
+                "steps": [
+                  {
+                    "$type": "Era",
+                    "kind": "TakeHand"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

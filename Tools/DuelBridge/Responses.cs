@@ -20,7 +20,7 @@ namespace MistEra.Duels
                     effect.steps[0] is not ZoneAction { use:Use.Choose, reason:MoveReason.Summon,
                         choice.zone:CardZone.Graveyard }) continue;
                 var fork = state.Fork();
-                if (!fork.TryActivate(player,offer.source,offer.abilityIndex,offer.cost,offer.target,offer.secondTarget) ||
+                if (!fork.TryActivate(player, offer) ||
                     fork.ResolveTop() || !fork.PendingChoice || fork.ChoosingPlayer != player) continue;
                 var targets = new List<int>();
                 fork.CollectChoices(player,targets);
@@ -74,7 +74,7 @@ namespace MistEra.Duels
                         on:DuelEvent.Special or DuelEvent.Summoned, steps:[DrawAction] }) continue;
                     if (attempts-- <= 0) return default;
                     var branch = state.Fork();
-                    if (!branch.TryActivate(player,pair.source,pair.abilityIndex,pair.cost,pair.target,pair.secondTarget) ||
+                    if (!branch.TryActivate(player, pair) ||
                         branch.ResolveTop() || !branch.PendingChoice ||
                         branch.ResolveTop(pop.source) || !branch.PendingChoice ||
                         !branch.ResolveTop(slot) || branch.ChainCount != 0 ||
@@ -82,7 +82,7 @@ namespace MistEra.Duels
                     // Both triggers must be offered in the same summon window.
                     // Stack removal above draw so no choice relies on a new card.
                     if (!branch.TryActivate(player,slot,ability.index) ||
-                        !branch.TryActivate(player,pop.source,pop.abilityIndex,pop.cost,pop.target,pop.secondTarget) ||
+                        !branch.TryActivate(player, pop) ||
                         !branch.ResolveTop() || Field(branch.Zone(proof.removedSlot)) ||
                         !branch.ResolveTop() || branch.ChainCount != 0) continue;
                     int draws = 0;
@@ -207,7 +207,7 @@ internal sealed partial class Program
                 if (a.secondTarget >= 0) label += " + " + Describe(a.secondTarget);
                 if (!seen.Add(label)) continue;
                 var s = window.Fork();
-                if (!s.TryActivate(1, a.source, a.abilityIndex, a.cost, a.target, a.secondTarget))
+                if (!s.TryActivate(1, a))
                 {
                     Gap("Cannot replay response " + label);
                     continue;

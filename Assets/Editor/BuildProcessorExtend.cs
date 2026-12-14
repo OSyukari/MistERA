@@ -115,7 +115,9 @@ class BuildProcessorExtend : IPostprocessBuildWithReport, IPreprocessBuildWithRe
             CopyDataTo($"{appPath}/", $"{rootDir}/", "CHANGELOG.md");
 
             CopyDataFrom($"{appPath}/Data/", $"{rootDir}/Data/", allExtensiosn, sfwKeywords);
-            CopyDataFrom($"{appPath}/Presets/", $"{rootDir}/Presets/", allExtensiosn);
+            // Ship the bundled deck lists, never the builder's private decks.
+            CopyDataFrom($"{appPath}/Presets/", $"{rootDir}/Presets/", allExtensiosn,
+                new List<string> { Path.Combine("Presets", "Decks", "Custom") });
 
             // asset pack portrait / image generation config; the asset packs themselves are distributed as mods
             CopyDataTo($"{appPath}/Mods/Assetpacks/", $"{rootDir}/Mods/Assetpacks/", "Image_Generation_Config.json");

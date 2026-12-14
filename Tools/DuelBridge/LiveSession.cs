@@ -235,14 +235,20 @@ internal sealed partial class Program
             };
         }
 
-        internal object View(string token) => new {
-            token, state = Snapshot(point.state, [], modes), point.actor, modes, point.prompt,
-            finished = point.result != null, index, canCalculate = point.CanCalculate,
-            moves = point.actor >= 0 && modes[point.actor] == "player" ? moves.Select(PlayerMove).ToArray() : [],
-            log = timeline.Select((p,i) => new {p.entry.label,p.entry.details,
-                bot = i == 0 ? null : commands[i-1].trace?.decision}).ToArray(),
-            save = Save(), archive = ArchiveStatus()
-        };
+        internal object View(string token)
+        {
+            bool human = point.actor >= 0 && modes[point.actor] == "player";
+            int timingPass = human ? point.TimingPass(moves) : -1;
+            return new {
+                token, state = Snapshot(point.state, [], modes), point.actor, modes, point.prompt,
+                timingPass, timingAuto = timingPass < 0 || point.TimingAuto(moves),
+                finished = point.result != null, index, canCalculate = point.CanCalculate,
+                moves = human ? moves.Select(PlayerMove).ToArray() : [],
+                log = timeline.Select((p,i) => new {p.entry.label,p.entry.details,
+                    bot = i == 0 ? null : commands[i-1].trace?.decision}).ToArray(),
+                save = Save(), archive = ArchiveStatus()
+            };
+        }
     }
 
     private static object LiveRequest(string route, string body)

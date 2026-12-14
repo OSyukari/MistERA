@@ -41,6 +41,14 @@ internal sealed partial class Scenario
     public static Scenario Load(string path, string scriptsDirectory)
         => Parse(File.ReadAllText(path), scriptsDirectory);
 
+    internal static string ReadPreset(string scriptsDirectory, string filename)
+    {
+        var root = Path.Combine(scriptsDirectory, "..", "..", "Presets", "Decks");
+        string path = DeckCatalog.FindPreset(root, filename)
+            ?? throw new FileNotFoundException($"Deck preset '{filename}' was not found under '{root}'.", filename);
+        return File.ReadAllText(path);
+    }
+
     internal static Scenario Parse(string json, string scriptsDirectory)
     {
         var options = new JsonSerializerOptions {
@@ -55,10 +63,10 @@ internal sealed partial class Scenario
             (spec.Hand == null) == (spec.Position == null) || spec.Seed == 0 ||
             spec.Targets is not { Length: > 0 } || spec.Budget is < 1 or > 55000)
             throw new InvalidDataException("Expected a named preset, deck filename, hand or position, targets and valid limits.");
-        var catalog = DeckCatalog.Load(Path.Combine(scriptsDirectory, "Cards"));
+        var catalog = DeckCatalog.Load(Path.Combine(scriptsDirectory, "..", "..", "Data", "Cards"));
         var db = Path.GetExtension(spec.Deck).ToLowerInvariant() switch
         {
-            ".json" => catalog.FromJson(File.ReadAllText(Path.Combine(scriptsDirectory, "Decks", spec.Deck))),
+            ".json" => catalog.FromJson(ReadPreset(scriptsDirectory, spec.Deck)),
             ".ydk" => catalog.FromYdk(File.ReadAllText(Path.Combine(scriptsDirectory, "..", "..",
                 "Tools", "DuelBridge", "Fixtures", spec.Deck))),
             _ => throw new InvalidDataException("Expected a JSON or YDK deck.")
@@ -78,8 +86,11 @@ internal sealed partial class Scenario
         {
             if (spec.OpponentHand.Count(id => id == Ogre) != 1)
                 throw new InvalidDataException("Only one scripted Ghost Ogre is supported.");
-            db.data.Add(DuelState.ScenarioOgre(Ogre));
-            db.OnAfterDeserialize();
+            if (!db.data.Any(card => card.id == Ogre))
+            {
+                db.data.Add(DuelState.ScenarioOgre(Ogre));
+                db.OnAfterDeserialize();
+            }
         }
         Graph = new DeckAnalysis(db);
         foreach (var goal in spec.Targets)
@@ -172,7 +183,7 @@ internal sealed partial class Scenario
                 hidden.Contains(a.source) || hidden.Contains(a.cost) ||
                 s.VisibleId(0, a.source) != step.Card || s.ScenarioCard(a.source).abilities[a.abilityIndex].id != step.Action ||
                 (a.cost < 0 ? 0 : a.costId) != step.Cost) continue;
-            if (!s.TryActivate(0, a.source, a.abilityIndex, a.cost, a.target, a.secondTarget)) return false;
+            if (!s.TryActivate(0, a)) return false;
             if (step.Response != 0)
             {
                 int answer = Find(step.Response, 1, CardZone.Hand);

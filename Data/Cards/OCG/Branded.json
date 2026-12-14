@@ -1,0 +1,2256 @@
+{
+  "Cards": {
+    "modules": {
+      "Branded": {
+        "order": 140,
+        "data": [
+          {
+            "id": 68468459,
+            "name": "Fallen of Albaz",
+            "type": "Effect Monster",
+            "tags": [
+              "Albaz",
+              "Mentions Albaz",
+              "Fallen of Albaz"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 0,
+            "level": 4,
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Monster",
+                "exceptDamageStep": true,
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine"
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Fusion Monster"
+                      }
+                    },
+                    "includeSource": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 62962630,
+            "name": "Aluber the Jester of Despia",
+            "type": "Effect Monster",
+            "tags": [
+              "Despia"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 1800,
+            "def": 0,
+            "level": 4,
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Branded",
+                        "spellTrap": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "sharedLimit": "search",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSide": "Mine",
+                "eventFilter": {
+                  "type": "Fusion Monster"
+                },
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "faceUp": true,
+                  "silenceable": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Modify",
+                    "use": "Target",
+                    "change": "Silence",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 95515789,
+            "references": {"cards": [68468459]},
+            "name": "Blazing Cartesia, the Virtuous",
+            "type": "Effect Monster",
+            "tags": [
+              "Mentions Albaz",
+              "Cartesia"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "tuner": true,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "also": [
+                    "Graveyard"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Albaz"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "fuse",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Fusion Monster",
+                        "minLevel": 8
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "requires": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "type": "Fusion Monster"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 45883110,
+            "references": {"cards": [68468459]},
+            "name": "Guiding Quem, the Virtuous",
+            "type": "Effect Monster",
+            "tags": [
+              "Despia",
+              "Dogmatika",
+              "Mentions Albaz"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 1500,
+            "def": 1500,
+            "level": 4,
+            "tuner": true,
+            "abilities": [
+              {
+                "id": "send",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "Albaz",
+                          "Mentions Albaz",
+                          "Branded"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "LeftExtraDeck",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "revivable": true,
+                  "filter": {
+                    "anyTag": [
+                      "Albaz",
+                      "Mentions Albaz"
+                    ],
+                    "monster": true,
+                    "exceptId": 45883110
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 25451383,
+            "references": {"cards": [68468459]},
+            "name": "Albion the Shrouded Dragon",
+            "type": "Effect Monster",
+            "tags": [
+              "Albaz",
+              "Mentions Albaz",
+              "Fallen of Albaz"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 8,
+            "abilities": [
+              {
+                "id": "cycle",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Deck",
+                  "side": "Mine",
+                  "filter": {
+                    "anyTag": [
+                      "Albaz",
+                      "Branded"
+                    ]
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Deck",
+                    "reason": "Move"
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "deploy",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "sharedLimit": "cycle",
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine",
+                  "excludeSelf": true,
+                  "filter": {
+                    "anyTag": [
+                      "Albaz",
+                      "Branded"
+                    ]
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 36577931,
+            "name": "Despian Tragedy",
+            "type": "Effect Monster",
+            "tags": [
+              "Despia"
+            ],
+            "race": "Fairy",
+            "attribute": "DARK",
+            "atk": 400,
+            "def": 400,
+            "level": 1,
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Graveyard",
+                "alternateFrom": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Despia",
+                        "monster": true,
+                        "exceptId": 36577931
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "set",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "sharedLimit": "search",
+                "selfBanish": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Branded",
+                    "spellTrap": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "BackRow",
+                    "reason": "Set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 45484331,
+            "references": {"cards": [68468459]},
+            "name": "Springans Kitt",
+            "type": "Effect Monster",
+            "tags": [
+              "Mentions Albaz"
+            ],
+            "race": "Beast",
+            "attribute": "DARK",
+            "atk": 1700,
+            "def": 1000,
+            "level": 4,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "requires": {
+                  "zone": "Monster",
+                  "also": [
+                    "Graveyard"
+                  ],
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "Mentions Albaz",
+                    "type": "Fusion Monster"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard",
+                        "Banished"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Branded",
+                        "spellTrap": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 19096726,
+            "references": {"cards": [68468459]},
+            "name": "Tri-Brigade Mercourier",
+            "type": "Effect Monster",
+            "tags": [
+              "Mentions Albaz"
+            ],
+            "race": "Winged Beast",
+            "attribute": "DARK",
+            "atk": 800,
+            "def": 0,
+            "level": 4,
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "Hand",
+                "alternateFrom": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "opponentResponse": true,
+                "response": "Monster",
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Mentions Albaz",
+                    "type": "Fusion Monster"
+                  }
+                },
+                "cost": {
+                  "zone": "Hand",
+                  "also": [
+                    "Monster"
+                  ],
+                  "side": "Mine",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Negate"
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Banished",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Banished",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "Albaz",
+                          "Mentions Albaz"
+                        ],
+                        "monster": true,
+                        "exceptId": 19096726
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 32731036,
+            "name": "The Bystial Lubellion",
+            "type": "Effect Monster",
+            "tags": [
+              "Bystial"
+            ],
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 3000,
+            "level": 8,
+            "specialOnly": true,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "inherent": true,
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "filter": {
+                    "race": "Dragon",
+                    "attribute": "DARK",
+                    "minLevel": 6
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine",
+                  "self": true
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Bystial",
+                        "monster": true,
+                        "exceptId": 32731036
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "place",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "BackRow",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "BrandedContinuous"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 33854624,
+            "name": "Bystial Magnamhut",
+            "type": "Effect Monster",
+            "tags": [
+              "Bystial"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 6,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "attribute": "LIGHT",
+                    "alternateAttribute": "DARK",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Banished",
+                    "reason": "Banish"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "ScheduleSearch"
+                  }
+                ]
+              },
+              {
+                "id": "endSearch",
+                "from": "Monster",
+                "timing": "Fast",
+                "phase": "End",
+                "limit": "CopyTurn",
+                "mandatory": true,
+                "delayedSearch": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "Graveyard"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "race": "Dragon",
+                        "monster": true,
+                        "exceptId": 33854624
+                      }
+                    },
+                    "revealToOpponent": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6637331,
+            "name": "Bystial Druiswurm",
+            "type": "Effect Monster",
+            "tags": [
+              "Bystial"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 6,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "attribute": "LIGHT",
+                    "alternateAttribute": "DARK",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Banished",
+                    "reason": "Banish"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "send",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "onFieldBefore": true,
+                "target": {
+                  "zone": "Monster",
+                  "side": "Opponent",
+                  "special": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 60242223,
+            "name": "Bystial Saronir",
+            "type": "Effect Monster",
+            "tags": [
+              "Bystial"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 6,
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "filter": {
+                    "attribute": "LIGHT",
+                    "alternateAttribute": "DARK",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Banished",
+                    "reason": "Banish"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "send",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "SentToGrave",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "Bystial",
+                          "Branded"
+                        ],
+                        "exceptId": 60242223
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 44362883,
+            "references": {"cards": [68468459]},
+            "name": "Branded Fusion",
+            "type": "Spell Card",
+            "race": "Normal",
+            "tags": [
+              "Branded"
+            ],
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "useDeck": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "AlbazFusion",
+                        "type": "Fusion Monster"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "type": "Fusion Monster"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 36637374,
+            "name": "Branded Opening",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Branded"
+            ],
+            "abilities": [
+              {
+                "id": "summon",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Discard",
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine",
+                      "excludeSelf": true
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Despia",
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "type": "Fusion Monster"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 82738008,
+            "references": {"cards": [68468459]},
+            "name": "Branded in Red",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Branded"
+            ],
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "anyTag": [
+                      "Despia",
+                      "Albaz"
+                    ],
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move"
+                  },
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "banishMaterials": true,
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Fusion Monster",
+                        "minLevel": 8
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 29948294,
+            "references": {"cards": [68468459]},
+            "name": "Branded in High Spirits",
+            "type": "Spell Card",
+            "race": "Quick-Play",
+            "tags": [
+              "Branded"
+            ],
+            "abilities": [
+              {
+                "id": "search",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Fusion Monster",
+                        "minLevel": 8,
+                        "maxLevel": 8
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Discard",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Hand",
+                      "side": "Mine",
+                      "filter": {
+                        "monster": true
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "Albaz",
+                          "Mentions Albaz"
+                        ],
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "sharedLimit": "search",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "requires": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "type": "Fusion Monster"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Source",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 18973184,
+            "references": {"cards": [68468459]},
+            "name": "Branded Lost",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Branded",
+              "BrandedContinuous"
+            ],
+            "abilities": [
+              {
+                "id": "search",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Mine",
+                "eventFilter": {
+                  "type": "Fusion Monster"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "Albaz",
+                          "Mentions Albaz"
+                        ],
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "activate",
+                "from": "Hand",
+                "alternateFrom": "BackRow",
+                "play": true,
+                "continuous": true,
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "Remain"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 34090915,
+            "name": "Branded Regained",
+            "type": "Spell Card",
+            "race": "Continuous",
+            "tags": [
+              "Branded",
+              "BrandedContinuous"
+            ],
+            "abilities": [
+              {
+                "id": "draw",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "on": "Banished",
+                "eventFilter": {
+                  "attribute": "LIGHT",
+                  "alternateAttribute": "DARK",
+                  "monster": true
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "EventCard",
+                    "to": "Deck",
+                    "reason": "Move"
+                  },
+                  {
+                    "$type": "Draw",
+                    "count": 1,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "BackRow",
+                "limit": "CopyTurn",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "on": "Summoned",
+                "eventSide": "Opponent",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "revivable": true,
+                  "filter": {
+                    "tag": "Bystial",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 32756828,
+            "name": "Branded Beast",
+            "type": "Trap Card",
+            "race": "Continuous",
+            "tags": [
+              "Branded",
+              "BrandedContinuous"
+            ],
+            "abilities": [
+              {
+                "id": "destroy",
+                "from": "BackRow",
+                "limit": "CopyTurn",
+                "timing": "Fast",
+                "phase": "Main",
+                "requireFaceUp": true,
+                "requires": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "faceUp": true,
+                  "filter": {
+                    "tag": "Bystial"
+                  }
+                },
+                "cost": {
+                  "zone": "Monster",
+                  "side": "Mine",
+                  "filter": {
+                    "race": "Dragon"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Tribute",
+                "target": {
+                  "zone": "Monster",
+                  "also": [
+                    "BackRow"
+                  ],
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
+              },
+              {
+                "id": "place",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "requireFaceUp": true,
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "BrandedContinuous"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "BackRow",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 17751597,
+            "references": {"cards": [68468459]},
+            "name": "Branded Retribution",
+            "type": "Trap Card",
+            "race": "Counter",
+            "tags": [
+              "Branded"
+            ],
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "counter": true,
+                "response": "SpecialSummon",
+                "play": true,
+                "dispose": true,
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "Retribution",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Mine",
+                      "faceUp": true,
+                      "filter": {
+                        "tag": "AlbazFusion",
+                        "type": "Fusion Monster"
+                      },
+                      "also": [
+                        "Graveyard"
+                      ]
+                    }
+                  },
+                  {
+                    "$type": "Branded",
+                    "kind": "Partner",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "filter": {
+                        "tag": "AlbazFusion",
+                        "type": "Fusion Monster"
+                      }
+                    },
+                    "ifSuccess": true
+                  },
+                  {
+                    "$type": "Negate",
+                    "activation": true,
+                    "destroy": true,
+                    "ifSuccess": true
+                  }
+                ]
+              },
+              {
+                "id": "recover",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "sharedLimit": "negate",
+                "selfBanish": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "excludeSelf": true,
+                  "filter": {
+                    "tag": "Branded",
+                    "spellTrap": true,
+                    "exceptId": 17751597
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Hand",
+                    "reason": "Move"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 6763530,
+            "name": "Branded Banishment",
+            "type": "Trap Card",
+            "race": "Normal",
+            "tags": [
+              "Branded"
+            ],
+            "abilities": [
+              {
+                "id": "revive",
+                "from": "BackRow",
+                "limit": "NameTurn",
+                "activationLimit": true,
+                "timing": "Fast",
+                "play": true,
+                "dispose": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "revivable": true,
+                  "filter": {
+                    "anyTag": [
+                      "Despia",
+                      "Mentions Albaz"
+                    ],
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  },
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "banishMaterials": true,
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Fusion Monster",
+                        "minLevel": 8
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 70534340,
+            "references": {"cards": [68468459]},
+            "name": "Lubellion the Searing Dragon",
+            "type": "Fusion Monster",
+            "tags": [
+              "Mentions Albaz",
+              "AlbazFusion"
+            ],
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 3000,
+            "level": 8,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Albaz"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "attribute": "DARK",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "fuse",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "cost": {
+                  "zone": "Hand",
+                  "side": "Mine"
+                },
+                "payTo": "Graveyard",
+                "payAs": "Discard",
+                "steps": [
+                  {
+                    "$type": "Fusion",
+                    "use": "Choose",
+                    "recycleFieldBanished": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "type": "Fusion Monster",
+                        "maxLevel": 8,
+                        "exceptId": 70534340
+                      }
+                    }
+                  },
+                  {
+                    "$type": "Rule",
+                    "kind": "Restrict",
+                    "extraOnly": true,
+                    "allow": {
+                      "type": "Fusion Monster"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 44146295,
+            "references": {"cards": [68468459]},
+            "name": "Mirrorjade the Iceblade Dragon",
+            "type": "Fusion Monster",
+            "tags": [
+              "Mentions Albaz",
+              "AlbazFusion"
+            ],
+            "race": "Wyrm",
+            "attribute": "DARK",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Albaz"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "type": "Fusion Monster"
+                    },
+                    {
+                      "type": "Synchro Monster"
+                    },
+                    {
+                      "type": "XYZ Monster"
+                    },
+                    {
+                      "type": "Link Monster"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "banish",
+                "from": "Monster",
+                "limit": "CopyTurn",
+                "timing": "Fast",
+                "cost": {
+                  "zone": "ExtraDeck",
+                  "side": "Mine",
+                  "filter": {
+                    "tag": "AlbazFusion",
+                    "type": "Fusion Monster"
+                  }
+                },
+                "payTo": "Graveyard",
+                "payAs": "Move",
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Banished",
+                    "reason": "Banish",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either"
+                    }
+                  },
+                  {
+                    "$type": "Branded",
+                    "kind": "Cooldown",
+                    "use": "Source"
+                  }
+                ]
+              },
+              {
+                "id": "wipe",
+                "from": "Graveyard",
+                "alternateFrom": "Banished",
+                "timing": "Trigger",
+                "on": "Moved",
+                "eventSelf": true,
+                "onFieldBefore": true,
+                "steps": [
+                  {
+                    "$type": "Rule",
+                    "kind": "ScheduleSearch"
+                  }
+                ]
+              },
+              {
+                "id": "endWipe",
+                "from": "Graveyard",
+                "timing": "Fast",
+                "phase": "End",
+                "limit": "CopyTurn",
+                "mandatory": true,
+                "delayedSearch": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "All",
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Opponent"
+                    },
+                    "to": "Graveyard",
+                    "reason": "Destroy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 24915933,
+            "references": {"cards": [95515789]},
+            "name": "Granguignol the Dusk Dragon",
+            "type": "Fusion Monster",
+            "tags": [
+              "Mentions Albaz"
+            ],
+            "race": "Spellcaster",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Cartesia"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "attribute": "LIGHT",
+                      "alternateAttribute": "DARK",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "send",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSelf": true,
+                "requireProcedure": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Graveyard",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "also": [
+                        "ExtraDeck"
+                      ],
+                      "side": "Mine",
+                      "filter": {
+                        "attribute": "LIGHT",
+                        "alternateAttribute": "DARK",
+                        "minLevel": 6,
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "tag",
+                "from": "Monster",
+                "alternateFrom": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Special",
+                "eventSide": "Opponent",
+                "selfBanish": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "fromExtra": true,
+                    "choice": {
+                      "zone": "ExtraDeck",
+                      "side": "Mine",
+                      "filter": {
+                        "tag": "Despia",
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 51409648,
+            "references": {"cards": [68468459]},
+            "name": "Rindbrumm the Striking Dragon",
+            "type": "Fusion Monster",
+            "tags": [
+              "Mentions Albaz",
+              "AlbazFusion"
+            ],
+            "race": "Winged Beast",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 8,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Albaz"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Beast"
+                    },
+                    {
+                      "race": "Beast-Warrior"
+                    },
+                    {
+                      "race": "Winged Beast"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "negate",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "response": "Monster",
+                "steps": [
+                  {
+                    "$type": "Negate"
+                  },
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "optional": true,
+                    "ifSuccess": true,
+                    "choice": {
+                      "zone": "Monster",
+                      "side": "Either"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "revive",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "opponentTurn": true,
+                "selfBanish": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Mine",
+                  "revivable": true,
+                  "filter": {
+                    "tag": "Albaz"
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 41373230,
+            "references": {"cards": [68468459]},
+            "name": "Titaniklad the Ash Dragon",
+            "type": "Fusion Monster",
+            "tags": [
+              "Mentions Albaz",
+              "AlbazFusion"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 2500,
+            "def": 2000,
+            "level": 8,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Albaz"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "monster": true
+                    }
+                  ]
+                }
+              ],
+              "minPartnerAttack": 2500,
+              "partnerTag": "Albaz"
+            },
+            "abilities": [
+              {
+                "id": "endSummon",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "sentThisTurn": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "Albaz",
+                          "Dogmatika"
+                        ],
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "endAdd",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "sharedLimit": "endSummon",
+                "timing": "Trigger",
+                "on": "PhaseStart",
+                "phase": "End",
+                "sentThisTurn": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Hand",
+                    "reason": "Move",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "Albaz",
+                          "Dogmatika"
+                        ],
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 38811586,
+            "references": {"cards": [68468459]},
+            "name": "Albion the Sanctifire Dragon",
+            "type": "Fusion Monster",
+            "tags": [
+              "Mentions Albaz",
+              "AlbazFusion"
+            ],
+            "race": "Dragon",
+            "attribute": "LIGHT",
+            "atk": 3000,
+            "def": 2500,
+            "level": 8,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Albaz"
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "race": "Spellcaster",
+                      "attribute": "LIGHT",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "revive",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Fast",
+                "opponentTurn": true,
+                "target": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "revivable": true,
+                  "filter": {
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "Split",
+                    "use": "Choose",
+                    "choice": {
+                      "zone": "Graveyard",
+                      "side": "Either",
+                      "filter": {
+                        "monster": true
+                      }
+                    }
+                  }
+                ],
+                "secondTarget": {
+                  "zone": "Graveyard",
+                  "side": "Either",
+                  "revivable": true,
+                  "filter": {
+                    "monster": true
+                  }
+                }
+              },
+              {
+                "id": "tribute",
+                "from": "Graveyard",
+                "timing": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "Tribute",
+                    "use": "Source"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 72272462,
+            "references": {"cards": [68468459]},
+            "name": "Despian Quaeritis",
+            "type": "Fusion Monster",
+            "tags": [
+              "Despia"
+            ],
+            "race": "Fiend",
+            "attribute": "LIGHT",
+            "atk": 2500,
+            "def": 2500,
+            "level": 8,
+            "recipe": {
+              "kind": "Fusion",
+              "min": 2,
+              "max": 2,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "tag": "Despia",
+                      "monster": true
+                    }
+                  ]
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "anyOf": [
+                    {
+                      "attribute": "LIGHT",
+                      "alternateAttribute": "DARK",
+                      "monster": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "float",
+                "from": "Graveyard",
+                "limit": "NameTurn",
+                "timing": "Trigger",
+                "on": "Destroyed",
+                "eventSelf": true,
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Choose",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "choice": {
+                      "zone": "Deck",
+                      "side": "Mine",
+                      "filter": {
+                        "anyTag": [
+                          "Albaz",
+                          "Despia"
+                        ],
+                        "monster": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "zero",
+                "from": "Monster",
+                "timing": "Fast",
+                "phase": "Main",
+                "limit": "NameTurn",
+                "steps": [
+                  {
+                    "$type": "Branded",
+                    "kind": "Zero",
+                    "use": "Source"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": 27572350,
+            "name": "Bystial Dis Pater",
+            "type": "Synchro Monster",
+            "tags": [
+              "Bystial"
+            ],
+            "race": "Dragon",
+            "attribute": "DARK",
+            "atk": 3500,
+            "def": 3500,
+            "level": 10,
+            "recipe": {
+              "kind": "Synchro",
+              "min": 2,
+              "max": 4,
+              "tunerCount": 1,
+              "roles": [
+                {
+                  "min": 1,
+                  "max": 1,
+                  "tuner": true
+                },
+                {
+                  "min": 1,
+                  "max": 3,
+                  "tuner": false,
+                  "anyOf": [
+                    {
+                      "race": "Dragon"
+                    }
+                  ]
+                }
+              ]
+            },
+            "abilities": [
+              {
+                "id": "revive",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "target": {
+                  "zone": "Banished",
+                  "side": "Either",
+                  "revivable": true,
+                  "filter": {
+                    "attribute": "LIGHT",
+                    "alternateAttribute": "DARK",
+                    "monster": true
+                  }
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Monster",
+                    "reason": "Summon",
+                    "takeControl": true
+                  }
+                ]
+              },
+              {
+                "id": "negate",
+                "from": "Monster",
+                "limit": "NameTurn",
+                "timing": "Response",
+                "opponentResponse": true,
+                "response": "Monster",
+                "target": {
+                  "zone": "Banished",
+                  "side": "Opponent"
+                },
+                "steps": [
+                  {
+                    "$type": "Move",
+                    "use": "Target",
+                    "to": "Deck",
+                    "reason": "Move",
+                    "shuffle": true
+                  },
+                  {
+                    "$type": "Negate",
+                    "ifSuccess": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

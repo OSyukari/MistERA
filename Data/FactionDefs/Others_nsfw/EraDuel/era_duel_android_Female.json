@@ -1,0 +1,12 @@
+{
+    "baseID": "era_duel_android_Female",
+    "firstName": "",
+    "lastName": "",
+    "hideFromPortraitSelection": true,
+    "race": "humanRace_android_complex",
+    "raceTemplate": "humanRaceAddon_standard",
+    "Template": {
+        "Appearance": "Female",
+        "personalityID": "personality_default"
+    }
+}
